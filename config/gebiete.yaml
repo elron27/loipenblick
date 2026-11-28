@@ -314,7 +314,7 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Kreuth, Blick auf die Loipe (foto-webcam.org)'
-    url: http://www.foto-webcam.org/webcam/kreuth/
+    url: https://www.foto-webcam.org/webcam/kreuth/
     geprueft_am: 2026-11-27
   nachbarn:
   - rottach-egern
@@ -940,10 +940,10 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Hochfelln Nord, Richtung Chiemsee (terra-hd)'
-    url: https://www.terra-hd.de/hochfelln
+    url: https://terra-hd.com/hochfelln/
     geprueft_am: 2026-11-27
   - name: 'Hochfelln Mittelstation (terra-hd)'
-    url: https://www.terra-hd.de/hochfelln-mittel/
+    url: https://terra-hd.com/hochfelln-mittel/
     geprueft_am: 2026-11-27
   nachbarn:
   - siegsdorf
@@ -984,7 +984,7 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Siegsdorf, Blick von Osterham (terra-hd)'
-    url: https://www.terra-hd.de/siegsdorf/
+    url: https://terra-hd.com/siegsdorf/
     geprueft_am: 2026-11-27
   nachbarn:
   - bergen
@@ -1517,7 +1517,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Jennerbahn (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3004&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/berchtesgaden-jennerbahn-3004
     geprueft_am: 2026-11-27
   nachbarn:
   - berchtesgaden
@@ -1532,7 +1532,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Hochschwarzeck Ramsau (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3006&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/ramsau-bei-berchtesgaden-hochschwarzeck-3006
     geprueft_am: 2026-11-27
   nachbarn:
   - schoenau-am-koenigssee
@@ -1562,7 +1562,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Lockstein Berchtesgaden (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3007&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/berchtesgaden-lockstein-3007
     geprueft_am: 2026-11-27
   - name: 'Jenner Süd (foto-webcam.eu)'
     url: https://www.foto-webcam.eu/webcam/jenner-sued/
@@ -1715,6 +1715,11 @@ gebiete:
   lat: 47.467
   lon: 11.485
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 6 (Webcam nur als Link, U49)
+  webcams:
+  - name: 'Hinterriß, Blick Richtung Eng und Karwendel (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/hinterriss-eng-5788
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '151'
@@ -1727,6 +1732,19 @@ gebiete:
   lat: 47.318
   lon: 11.694
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 6 (Webcams nur als Link, U49; D25 Beleuchtung)
+  webcams:
+  - name: 'Weerberg, Schiestlhof, Blick auf Dorf und Sportanlagen (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/weerberg-schiestlhof-5782
+    geprueft_am: 2026-11-28
+  - name: 'Weerberg, Hüttegglift, 1500 m (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/weerberg-huettegglift-5783
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Schiestlhofloipe Weerberg (2,5 km, klassisch und Skating)'
+    zeiten: 'Fr und Sa 16:30 bis 21:00 Uhr'
+    url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schiestlhofloipe
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '42'
@@ -2259,6 +2277,12 @@ gebiete:
   lat: 46.725
   lon: 12.222
   tourist_url: https://www.drei-zinnen.info
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Nordic Arena Toblach (Langlaufzentrum mit Verleih)'
+    url: https://www.suedtirol.com/skiurlaub-suedtirol/langlaufen/toblach
+    quelle: https://www.suedtirol.com/skiurlaub-suedtirol/langlaufen/toblach
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: innichen
   name: Innichen
@@ -2547,6 +2571,12 @@ gebiete:
   lat: 46.49
   lon: 9.899
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Schweiz/Suedtirol; Verleih nur als Link)
+  verleih:
+  - name: 'Fähndrich Sport (Langlaufausrüstung für Klassisch und Skating)'
+    url: https://engadin.ch/en/rent/faehndrich-sport-vermietung
+    quelle: https://engadin.ch/en/rent/faehndrich-sport-vermietung
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: samedan-bever
   name: Samedan und Bever
@@ -2555,6 +2585,12 @@ gebiete:
   lat: 46.54
   lon: 9.886
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Langlaufzentrum Samedan c/o Fähndrich Sport (Mietstation beim Loipeneinstieg)'
+    url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
+    quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zuoz-s-chanf
   name: Zuoz, S-chanf und La Punt
@@ -2571,6 +2607,12 @@ gebiete:
   lat: 46.708
   lon: 10.095
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Langlaufzentrum Zernez (Vermietung von Langlaufausrüstung)'
+    url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
+    quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: davos
   name: Davos
@@ -2579,6 +2621,21 @@ gebiete:
   lat: 46.787
   lon: 9.827
   tourist_url: https://www.davos.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Webcam nur als Link, U49; D25)
+  webcams:
+  - name: 'Davos, Langlaufzentrum (feratel)'
+    url: https://www.feratel.com/en/webcams/switzerland/graubuenden/davos-i-langlaufzentrum-4312
+    geprueft_am: 2026-11-28
+  hunde:
+    erlaubt: false
+    text: 'nur auf den fünf Hundetrails (Islen, Frauenkirch, Landwasser-Trail, Frauenkircher Skating-Route, D''Höf)'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Nachtloipe Davos (2,8 km)'
+    zeiten: 'täglich 18:30 bis 21:00 Uhr'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: klosters
   name: Klosters
@@ -2587,6 +2644,12 @@ gebiete:
   lat: 46.86
   lon: 9.924
   tourist_url: https://www.davos.ch
+  # Handrecherche 28.11.2026, Etappe 7 (D25)
+  beleuchtet:
+  - name: 'Nachtloipe Klosters (3,1 km)'
+    zeiten: 'Di und Do bis 21:00 Uhr'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: obergoms
   name: Obergoms (Oberwald bis Geschinen)
@@ -2595,6 +2658,21 @@ gebiete:
   lat: 46.514
   lon: 8.322
   tourist_url: https://www.goms.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Webcam und Verleih nur als Link; D25)
+  webcams:
+  - name: 'Nordisches Zentrum Goms, Geschinen (goms.ch)'
+    url: https://www.goms.ch/en/webcam/webcam-nordisches-zentrum-goms
+    geprueft_am: 2026-11-28
+  verleih:
+  - name: 'Gommer Sport, Ulrichen (Verkauf und Verleih Langlaufausrüstung)'
+    url: https://www.goms.ch/en/poi/gommer-sport
+    quelle: https://www.goms.ch/en/poi/gommer-sport
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Nachtloipe Ulrichen–Obergesteln (4,45 km)'
+    zeiten: '17:30 bis 21:30 Uhr'
+    url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/nachtloipe-ulrichen-obergesteln
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: goms-muenster
   name: Münster und Reckingen

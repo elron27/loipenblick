@@ -394,7 +394,7 @@ def test_d25_saisonpruefung_legt_hunde_und_beleuchtung_vor():
     licht = [a for a in angaben if a.art == "Beleuchtung"]
     assert {a.gebiet for a in hunde} >= {"Bayrischzell", "Faistenau"}
     assert any(a.gebiet == "Sachrang" and a.url == "https://www.aschau.de/langlauf" for a in licht)
-    assert all(a.geprueft_am == "2026-11-27" for a in hunde + licht)
+    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28") for a in hunde + licht)
 
 
 @pytest.mark.req("D9", ak=1)
@@ -429,3 +429,25 @@ def test_u49_handwebcams_sind_seiten_keine_rohen_bilder():
             assert w["url"].startswith(("https://", "http://")), (g["slug"], w)
             assert not w["url"].lower().endswith((".jpg", ".jpeg", ".png", ".webp")), (g["slug"], w)
             assert w.get("name"), (g["slug"], w)
+
+
+@pytest.mark.req("D25", ak=3)
+def test_d25_etappe6_schiestlhofloipe_beleuchtet_und_linkpruefung():
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    licht = gebiete["silberregion-karwendel"]["beleuchtet"][0]
+    assert licht["zeiten"] == "Fr und Sa 16:30 bis 21:00 Uhr" and "schiestlhofloipe" in licht["url"]
+    # Link-Pruefung 28.11.: terra-hd.de leitet auf terra-hd.com um, eingetragen ist die Zieladresse
+    alle = [w["url"] for g in gebiete.values() for w in (g.get("webcams") or [])]
+    assert not [u for u in alle if "terra-hd.de/" in u]
+
+
+@pytest.mark.req("D25", ak=3)
+def test_d25_etappe7_schweiz_suedtirol_und_keine_feratel_player_mehr_ausser_hohe_salve():
+    from loipen import saison
+    angaben = saison.lade(CONFIG_DIR)
+    davos = [a for a in angaben if a.gebiet == "Davos"]
+    assert {a.art for a in davos} >= {"Webcam", "Hunde", "Beleuchtung"}
+    assert any(a.gebiet.startswith("Obergoms") and a.art == "Verleih" for a in angaben)
+    assert any(a.gebiet == "Toblach" and a.art == "Verleih" for a in angaben)
+    player = [a.url for a in angaben if a.art == "Webcam" and "webtv.feratel.com" in (a.url or "")]
+    assert player == ["https://webtv.feratel.com/webtv/?design=v5&cam=5687"]  # Hohe Salve: keine Ansichtsseite bekannt

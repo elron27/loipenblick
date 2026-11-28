@@ -167,7 +167,75 @@ Gesucht, nicht gefunden:
   Sammelseiten ohne Betreiber; Gmund nur bei tourispo ohne Betreiber; Fischbachau weiter ohne Treffer.
   Bayernwebcam.de (Sachrang-Ortsansicht) war nicht lesbar.
 
+## Link-Prüfung (28.11.2026)
+
+Alle 53 Webcam- und Verleih-Links aus den Etappen 1–4 wurden je einmal abgerufen.
+
+- In Ordnung (Seite da, Inhalt passt, kein Offline-Hinweis): 40, darunter alle foto-webcam.eu-, panomax- und
+  feratel-Ansichtsseiten und die Verleihe Sportalm Bayrischzell, Sport Plenk, SonnenAlm, Hausberg Snowsport, Nordic
+  Center Kössen, KÄSTLE Hintersee, Sport M+R Brandner, Margreiter, Cross Country Academy, Skischule Leutasch.
+- Korrigiert: Kreuth auf https; Hochfelln, Hochfelln Mittelstation und Siegsdorf von terra-hd.de auf terra-hd.com
+  (die alte Adresse leitet weiter).
+- Ebbs (skylinewebcams): Seite da, aber "temporarily not live"; bleibt drin, bei der Saisonprüfung erneut ansehen.
+- feratel-Player-Links (webtv.feratel.com, per robots.txt gesperrt) durch Ansichtsseiten ersetzt: Jennerbahn (3004,
+  Schönau), Hochschwarzeck (3006, Ramsau), Lockstein (3007, Berchtesgaden). Für den Gipfel Hohe Salve (5687) nennt
+  kitzbueheler-alpen.com nur den Player; er bleibt, bis eine Ansichtsseite gefunden ist.
+- Nachgeprüft in Ordnung: Alpbachtal (panomax), Tux Wanglspitz (foto-webcam.eu), Sport Mühlberger Kössen
+  ("Langlaufski, Langlaufschuhe ... Skating Ski und Schuhe").
+- Nicht prüfbar: Unterwössen und Oberwössen (rundumwebcam, robots.txt nicht lesbar), Schwoich (schuler-sports.at,
+  Fehler beim Abruf).
+- Inhalt nicht eindeutig: Skischule Sachrang nennt auf der eigenen Seite nur alpinen Verleih, Sport Auer
+  (Faistenau) nennt Langlauf nur als Lage an der Loipe, Intersport Planer (Kössen) nur Skiverleih. Alle drei werden
+  auf der jeweiligen Quellseite (aschau.de, langlaufdorf.at, kaiserwinkl.com) als Langlaufverleih geführt und
+  bleiben deshalb eingetragen.
+
+## Etappe 6 (28.11.2026 nachts): Silberregion Karwendel, Hinterriß, Mieming, Gastein
+
+| Gebiet | Eingepflegt |
+|---|---|
+| Silberregion Karwendel | Webcams Schiestlhof (Blick auf Dorf und Sportanlagen) und Hüttegglift (feratel); Schiestlhofloipe Weerberg beleuchtet Fr und Sa 16:30–21:00 |
+| Hinterriß | Webcam Hinterriß Richtung Eng (feratel) |
+
+Gefunden, aber nicht eingepflegt:
+
+- Silberregion Karwendel: Silversport Weerberg nennt "Verleihcenter" und Langlaufski im Unterricht, aber keinen
+  ausdrücklichen Langlaufverleih. Weitere feratel-Kameras (Burglift, Kellerjoch, Jägerhof, Silberstadt Schwaz) nur
+  als Player-Links auf tirol.at.
+- Hinterriß: die Eng-Mautstraße ist im Winter gesperrt; kein Verleih, keine Hunde- oder Lichtangabe.
+- Mieming: innsbruck.info nennt nur die 13-km-Loipe in Obsteig; Webcam bei bergfex (robots-gesperrt), kein Verleih.
+- Gastein: Langlauf-Sportschule Gastein in Bad Gastein mit "(ski rental)" ohne ausdrücklich Langlauf, in Bad
+  Hofgastein ohne Verleih; Webcams nicht erreicht (bergfex gesperrt).
+
+## Etappe 7 (28.11.2026 nachts): Engadin, Davos, Goms, Toblach
+
+| Gebiet | Eingepflegt |
+|---|---|
+| Pontresina | Verleih Fähndrich Sport (Langlaufausrüstung beide Techniken) |
+| Samedan-Bever | Verleih Langlaufzentrum Samedan c/o Fähndrich Sport (Mietstation beim Loipeneinstieg) |
+| Zernez | Verleih Langlaufzentrum Zernez |
+| Davos | Webcam Langlaufzentrum (feratel); Hunde nur auf fünf Hundetrails; Nachtloipe 2,8 km täglich 18:30–21:00 |
+| Klosters | Nachtloipe 3,1 km Di und Do bis 21:00 |
+| Obergoms | Webcam Nordisches Zentrum Goms; Verleih Gommer Sport Ulrichen; Nachtloipe Ulrichen–Obergesteln 17:30–21:30 |
+| Toblach | Verleih Nordic Arena (suedtirol.com: "mit Service, Verleih und Einstiegsmöglichkeiten") |
+
+Gefunden, aber nicht eingepflegt:
+
+- Celerina: Langlaufzentrum Celerina vermietet "hundert Paar Langlaufski", hat aber bei uns kein eigenes Gebiet
+  (liegt zwischen St. Moritz und Samedan); bei der nächsten Gebietsprüfung zuordnen.
+- Pontresina: Schweizer Langlauf- und Bikezentrum und Cuntschet nennen nur Verkauf bzw. Schule, keinen Verleih.
+- Davos: die Verleih-Liste von davos.ch lädt dynamisch und nennt keine Namen; Dario-Cologna-Zentrum ohne Verleih.
+  Hundetrail-Länge auf derselben Seite widersprüchlich (16,5 bzw. 18,5 km).
+- Goms: Hunde widersprüchlich (goms.ch "with your dog", valais.ch "nicht erlaubt"), deshalb nicht eingetragen.
+  Sieben weitere Sportgeschäfte (Gluringen, Oberwald, Geschinen, Münster, Blitzingen, Obergesteln) nur als
+  "rent or buy" in einer Sammelliste, ohne Einzelbeleg.
+- Antholz: einzige Webcam zeigt den Biathlon-Schießstand (© Biathlon Antholz, nur über tourispo gefunden), keine
+  Langlaufangaben.
+- Veraltete Saisonzeiten (2023/24 bzw. 2025/26) auf graubuenden.ch für Celerina, Cuntschet und Davos; nur die
+  Verleih-Tatsache übernommen, keine Öffnungszeiten.
+
 ## Nächste Etappe
 
-Mieming, Silberregion Karwendel, Hinterriß; Südostbayern und Salzburger Land nach der Regionen-Reihenfolge;
-Verleih-Lücken Inzell und Berchtesgadener Land über die Sportgeschäfte vor Ort.
+Salzburger Land (Gastein-Webcams über gastein.com), weitere Schweizer und Südtiroler Gebiete (St. Moritz, Seiser
+Alm, Gröden, Antholz), Celerina als Gebiet; Verleih-Lücken Inzell, Tegernseer Tal und Berchtesgadener Land über die
+Sportgeschäfte vor Ort. Das Web-Abruf-Kontingent der Cloud (100 Seiten je Stunde) begrenzt eine Nacht auf etwa
+zwei Etappen.
