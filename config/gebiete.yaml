@@ -2364,6 +2364,12 @@ gebiete:
   lat: 46.725
   lon: 12.222
   tourist_url: https://www.drei-zinnen.info
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: null
+    text: 'Langlaufticket ab 16 € (Winter 2026/27, gilt in Drei Zinnen und Cortina), Tageskarte beim Kontrolleur 4 € teurer; Kinder bis 13 frei'
+    url: https://www.dreizinnen.com/en/events/cross-country-skiing-ticket-in-toblachdobbiaco-2026-2027_82154
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: innichen
   name: Innichen
@@ -2382,6 +2388,12 @@ gebiete:
   lat: 46.7
   lon: 12.352
   tourist_url: https://www.drei-zinnen.info
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: null
+    text: 'Langlaufticket nötig (Tages- und Wochenkarte Zone Sexten, Betrag nicht genannt, beim Kontrolleur 3 € teurer); Kinder bis 13 frei (Winter 2026/27)'
+    url: https://www.dreizinnen.com/en/events/cross-country-skiing-in-sesto-2026-2027_26304
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: niederdorf
   name: Niederdorf
@@ -2391,6 +2403,12 @@ gebiete:
   lat: 46.733
   lon: 12.172
   tourist_url: https://www.drei-zinnen.info
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: null
+    text: 'Langlaufticket ab 16 € (Winter 2026/27)'
+    url: https://www.dreizinnen.com/en/events/cross-country-skiing-ticket-in-niederdorfvillabassa-2026-2027_81433
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: prags
   name: Prags
@@ -2409,6 +2427,12 @@ gebiete:
   lat: 46.852
   lon: 12.117
   tourist_url: https://www.antholz.com
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: 14.0
+    text: 'Tageskarte Antholzertal 14 € (beim Kontrolleur 17 €), Woche 56 €, Saison 130 €; Kinder bis 14 frei (Winter 2026/27)'
+    url: https://antholzertal.com/en/sports-activities/cross-country-skiing/cross-country-skiing-tolls
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: gsies
   name: Gsieser Tal und Welsberg
@@ -2418,6 +2442,12 @@ gebiete:
   lat: 46.802
   lon: 12.185
   tourist_url: https://www.gsieser-tal.com
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: 15.0
+    text: 'Tageskarte Gsiesertal-Welsberg-Taisten 15 € (auf der Loipe 17 €), Woche 52 €, Saison 125 €; Kinder bis 13 frei'
+    url: https://gsieser-tal.secure.consisto.net/en/home/aktiv-in-der-natur/cross-country-skiing/tickets-rates.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: ahrntal
   name: Tauferer Ahrntal
@@ -2463,6 +2493,12 @@ gebiete:
   lat: 46.54
   lon: 11.64
   tourist_url: https://www.seiseralm.it
+  # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
+  loipengebuehr:
+    eur: null
+    text: 'kostenpflichtig (Tages-, Wochen- und Saisonkarte, Betrag nicht genannt); Kinder unter 14 frei'
+    url: https://www.seiseralm.it/de/aktiv/winter/langlaufen/langlauftickets.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
 - slug: groeden
   name: Gröden
