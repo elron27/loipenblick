@@ -93,3 +93,25 @@ Dolomiti NordicSki (alle Netze): Woche 65 €, Saison 145 €, Kinder bis 13,9 f
 Nicht eingetragen: Gröden (Preise Monte Pana 12 € nur aus einer Zusammenfassung des Web-Abrufs, nicht wörtlich
 geprüft), Ahrntal (nur suedtirol.com, ein privates Portal, ohne Betrag), Innichen und Prags (keine Seite, die das
 Gebiet ausdrücklich nennt), Kronplatz, St. Vigil, Gitschberg, Eisacktal, Eggental, Vinschgau, Cortina, Comelico.
+
+## Etappe 3 (28.11.2026 nachts): Schweiz
+
+Preise in CHF, deshalb bleibt `eur` leer und der Betrag steht im Text. Der landesweite Schweizer Langlaufpass
+kostet je nach Seite CHF 160 (Davos, Goms, Saastal, Engadin) oder CHF 140 (Adelboden-Lenk-Kandersteg, Gstaad,
+vermutlich Vorverkauf); er ist deshalb nirgends eingetragen.
+
+| Gebiete | Loipengebühr | Quelle |
+|---|---|---|
+| Oberengadin-Seen, St. Moritz, Pontresina, Samedan-Bever, Zuoz-S-chanf, Zernez, Scuol | Tagespass CHF 10, Woche CHF 30 (Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei | engadin-skimarathon.ch |
+| Davos, Klosters | Tageskarte CHF 10, mit Gästekarte CHF 9; Woche CHF 40; bis 16 frei | davos.ch |
+| Obergoms, Goms-Münster | Tageskarte CHF 16 inkl. MGBahn Oberwald–Fiesch, Saison CHF 159; bis 16 frei | goms.ch |
+| Saas-Fee, Saas-Grund, Saas-Almagell | Tageskarte CHF 14, mit SaastalCard CHF 7; bis 16 frei | saas-fee.ch |
+| Adelboden | Tageskarte CHF 10, mit Gästekarte CHF 7 | adelboden-lenk-kandersteg.ch |
+| Kandersteg | Tageskarte CHF 12, mit Gästekarte CHF 10; Sunnbüel und Läger kostenlos | adelboden-lenk-kandersteg.ch |
+| Lenk im Simmental | Tageskarte CHF 12, mit Simmental Card CHF 10 | adelboden-lenk-kandersteg.ch |
+| Jaunpass-Boltigen | Tageskarte CHF 10 | adelboden-lenk-kandersteg.ch |
+| Gstaad, Zweisimmen-Sparenmoos | Tagespass Saanenmöser–Reusch CHF 10, Regionalpass Saison CHF 80 | gstaad.ch |
+| Arosa Lenzerheide | Loipenpass Lenzerheide ab CHF 10 | arosalenzerheide.swiss |
+
+Nicht eingetragen: Andermatt (nur Wochenpass Urserental ab CHF 50, Sedrun nicht genannt), Engelberg (keine Preise),
+übrige Schweizer Gebiete nicht gesucht.

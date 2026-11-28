@@ -2734,6 +2734,12 @@ gebiete:
   lat: 46.435
   lon: 9.768
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: st-moritz
   name: St. Moritz und Celerina
@@ -2742,6 +2748,12 @@ gebiete:
   lat: 46.501
   lon: 9.855
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: pontresina
   name: Pontresina
@@ -2755,6 +2767,12 @@ gebiete:
   - name: 'Fähndrich Sport (Langlaufausrüstung für Klassisch und Skating)'
     url: https://engadin.ch/en/rent/faehndrich-sport-vermietung
     quelle: https://engadin.ch/en/rent/faehndrich-sport-vermietung
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
     geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: samedan-bever
@@ -2770,6 +2788,12 @@ gebiete:
     url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
     quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
     geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zuoz-s-chanf
   name: Zuoz, S-chanf und La Punt
@@ -2778,6 +2802,12 @@ gebiete:
   lat: 46.599
   lon: 9.967
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zernez
   name: Zernez
@@ -2791,6 +2821,12 @@ gebiete:
   - name: 'Langlaufzentrum Zernez (Vermietung von Langlaufausrüstung)'
     url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
     quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
     geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: davos
@@ -2815,6 +2851,12 @@ gebiete:
     zeiten: 'täglich 18:30 bis 21:00 Uhr'
     url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
     geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 9; Woche CHF 40; Kinder und Jugendliche bis 16 frei'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: klosters
   name: Klosters
@@ -2828,6 +2870,12 @@ gebiete:
   - name: 'Nachtloipe Klosters (3,1 km)'
     zeiten: 'Di und Do bis 21:00 Uhr'
     url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 9; Woche CHF 40; Kinder und Jugendliche bis 16 frei'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-pass
     geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: obergoms
@@ -2852,6 +2900,12 @@ gebiete:
     zeiten: '17:30 bis 21:30 Uhr'
     url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/nachtloipe-ulrichen-obergesteln
     geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 16 (inkl. MGBahn Oberwald bis Fiesch), 7 Tage CHF 77, Saison CHF 159; Kinder bis 16 frei'
+    url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: goms-muenster
   name: Münster und Reckingen
@@ -2860,6 +2914,12 @@ gebiete:
   lat: 46.464
   lon: 8.238
   tourist_url: https://www.goms.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 16 (inkl. MGBahn Oberwald bis Fiesch), 7 Tage CHF 77, Saison CHF 159; Kinder bis 16 frei'
+    url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: gastein
   name: Gastein
@@ -2904,6 +2964,12 @@ gebiete:
   lat: 46.4925
   lon: 7.559
   tourist_url: https://snow.myswitzerland.com/schneebericht/adelboden-102/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 7; Woche CHF 30, Saison CHF 60 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: aeschi-aeschiried
   name: Aeschi / Aeschiried
@@ -2960,6 +3026,12 @@ gebiete:
   lat: 46.7837
   lon: 9.6789
   tourist_url: https://snow.myswitzerland.com/schneebericht/arosa-lenzerheide-123/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Loipenpass Lenzerheide ab CHF 10'
+    url: https://www.arosalenzerheide.swiss/en/Lenzerheide/Winter/Cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: brigels
   name: Brigels
@@ -3096,6 +3168,12 @@ gebiete:
   lat: 46.7953
   lon: 10.2892
   tourist_url: https://snow.myswitzerland.com/schneebericht/engadin-scuol-zernez-60/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: engelberg
   name: Engelberg
@@ -3128,6 +3206,12 @@ gebiete:
   lat: 46.4675
   lon: 7.2821
   tourist_url: https://snow.myswitzerland.com/schneebericht/ferienregion-gstaad-227/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass Saanenmöser bis Reusch CHF 10, 7 Tage CHF 45, Saison CHF 80'
+    url: https://www.gstaad.ch/en/winter/cross-country-skiing.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: flumserberg
   name: Flumserberg
@@ -3232,6 +3316,12 @@ gebiete:
   lat: 46.5913
   lon: 7.3376
   tourist_url: https://snow.myswitzerland.com/schneebericht/jaunpass-boltigen-226/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Jaunpass CHF 10, Woche CHF 50, Saison CHF 80 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: kandersteg
   name: Kandersteg
@@ -3240,6 +3330,12 @@ gebiete:
   lat: 46.4938
   lon: 7.6733
   tourist_url: https://snow.myswitzerland.com/schneebericht/kandersteg-96/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 12, mit Gästekarte CHF 10; Woche CHF 45 bzw. 40; Saison CHF 90 (Preise ab 16 Jahren); Sunnbüel und Oeschinensee-Läger kostenlos'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: kiental-ramslauenen
   name: Kiental-Ramslauenen
@@ -3312,6 +3408,12 @@ gebiete:
   lat: 46.4532
   lon: 7.4373
   tourist_url: https://snow.myswitzerland.com/schneebericht/lenk-im-simmental-94/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Lenk CHF 12, mit Simmental Card CHF 10; Woche CHF 50 bzw. 45; Saison Lenk–Zweisimmen CHF 90 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: les-breuleux
   name: Les Breuleux
@@ -3480,6 +3582,12 @@ gebiete:
   lat: 46.0922
   lon: 7.958
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-almagell-270/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saas-fee
   name: Saas-Fee
@@ -3488,6 +3596,12 @@ gebiete:
   lat: 46.1057
   lon: 7.9277
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-fee-176/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saas-grund
   name: Saas-Grund
@@ -3496,6 +3610,12 @@ gebiete:
   lat: 46.128
   lon: 7.9384
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-grund-175/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saignelegier
   name: Saignelégier
@@ -3648,6 +3768,12 @@ gebiete:
   lat: 46.5528
   lon: 7.3712
   tourist_url: https://snow.myswitzerland.com/schneebericht/zweisimmen-sparenmoos-384/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Regionalpass Saanenmöser bis Reusch und Sparenmoos: 7 Tage CHF 45, Saison CHF 80'
+    url: https://www.gstaad.ch/en/winter/cross-country-skiing.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 
 # Kaernten (P28, 13.11.2026): Orte des Wintersportberichts Nassfeld-Pressegger See; Mitte = Ortsmitte
