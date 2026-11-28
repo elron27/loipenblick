@@ -1,0 +1,587 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-11-28'
+gebiete:
+  bodenmais:
+    haltestellen:
+    - name: Bretterschachten, Langlaufzentrum
+      art: Bus
+      lat: 49.073977
+      lon: 13.156423
+      url: https://www.openstreetmap.org/node/28298433
+      fuss_min: 1
+      herkunft: osm
+    - name: Haberbühl
+      art: Bus
+      lat: 49.089893
+      lon: 13.043824
+      url: https://www.openstreetmap.org/node/3437626110
+      fuss_min: 2
+      herkunft: osm
+    - name: Schöneck, Ort
+      art: Bus
+      lat: 49.014929
+      lon: 13.124788
+      url: https://www.openstreetmap.org/node/9785618328
+      fuss_min: 2
+      herkunft: osm
+    parkplaetze:
+    - id: way/199086836
+      name: null
+      lat: 49.08311
+      lon: 13.029677
+      url: https://www.openstreetmap.org/way/199086836
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1062263804
+      name: null
+      lat: 49.097548
+      lon: 13.070409
+      url: https://www.openstreetmap.org/way/1062263804
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/34972299
+      name: Schareben
+      lat: 49.130267
+      lon: 13.053241
+      url: https://www.openstreetmap.org/node/34972299
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  dreisessel-neureichenau:
+    haltestellen:
+    - name: Waldkirchen Bahnhof
+      art: Bus
+      lat: 48.737611
+      lon: 13.607711
+      url: https://www.openstreetmap.org/node/298205061
+      fuss_min: 1
+      herkunft: osm
+    - name: Haselberg
+      art: Bus
+      lat: 48.682155
+      lon: 13.707826
+      url: https://www.openstreetmap.org/node/1232646058
+      fuss_min: 1
+      herkunft: osm
+    - name: Sperlbrunn, Reischlhof
+      art: Bus
+      lat: 48.660887
+      lon: 13.750568
+      url: https://www.openstreetmap.org/node/10138795758
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: node/3240039788
+      name: Bundeswehr-Shop
+      lat: 48.776376
+      lon: 13.736169
+      url: https://www.openstreetmap.org/node/3240039788
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1482656552
+      name: null
+      lat: 48.682716
+      lon: 13.758639
+      url: https://www.openstreetmap.org/way/1482656552
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/840125205
+      name: null
+      lat: 48.68351
+      lon: 13.757575
+      url: https://www.openstreetmap.org/way/840125205
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  hohenbogen-furth:
+    haltestellen:
+    - name: Waldmünchen, Althütte
+      art: Bus
+      lat: 49.336273
+      lon: 12.766544
+      url: https://www.openstreetmap.org/node/1896326777
+      fuss_min: 1
+      herkunft: osm
+    - name: Waldmünchen, Gibacht
+      art: Bus
+      lat: 49.333395
+      lon: 12.774213
+      url: https://www.openstreetmap.org/node/11348618441
+      fuss_min: 2
+      herkunft: osm
+    - name: Neurittsteig
+      art: Bus
+      lat: 49.241329
+      lon: 13.052276
+      url: https://www.openstreetmap.org/node/5347773709
+      fuss_min: 3
+      herkunft: osm
+    parkplaetze:
+    - id: way/331708626
+      name: Wanderparkplatz am Gibacht
+      lat: 49.33349
+      lon: 12.77425
+      url: https://www.openstreetmap.org/way/331708626
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/471490760
+      name: Parkplatz Aktivzentrum Althütte
+      lat: 49.335682
+      lon: 12.765922
+      url: https://www.openstreetmap.org/way/471490760
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/759965991
+      name: null
+      lat: 49.334855
+      lon: 12.76606
+      url: https://www.openstreetmap.org/way/759965991
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  lamer-winkel:
+    haltestellen:
+    - name: Scheibensattel
+      art: Bus
+      lat: 49.15968
+      lon: 13.158516
+      url: https://www.openstreetmap.org/node/309864001
+      fuss_min: 1
+      herkunft: osm
+    - name: Eck
+      art: Bus
+      lat: 49.164024
+      lon: 12.989916
+      url: https://www.openstreetmap.org/node/3376614305
+      fuss_min: 1
+      herkunft: osm
+    - name: Arnbruck, Panoramabad
+      art: Bus
+      lat: 49.130096
+      lon: 12.991359
+      url: https://www.openstreetmap.org/node/9749009774
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: node/2302666447
+      name: Panoramabad
+      lat: 49.129769
+      lon: 12.990932
+      url: https://www.openstreetmap.org/node/2302666447
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/293337073
+      name: null
+      lat: 49.159399
+      lon: 13.15944
+      url: https://www.openstreetmap.org/way/293337073
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/372374980
+      name: null
+      lat: 49.129938
+      lon: 12.9916
+      url: https://www.openstreetmap.org/way/372374980
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  mauth-finsterau:
+    haltestellen:
+    - name: Finsterau Ski-Sportstadion
+      art: Bus
+      lat: 48.941493
+      lon: 13.574855
+      url: https://www.openstreetmap.org/node/603272381
+      fuss_min: 1
+      herkunft: osm
+    - name: Mauth P+R-Parkplatz
+      art: Bus
+      lat: 48.886599
+      lon: 13.577966
+      url: https://www.openstreetmap.org/node/1863460839
+      fuss_min: 1
+      herkunft: osm
+    - name: Hinterschmiding Herzogsreut Sportplatz
+      art: Bus
+      lat: 48.838407
+      lon: 13.642336
+      url: https://www.openstreetmap.org/node/9850706367
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: node/3020386225
+      name: null
+      lat: 48.81643
+      lon: 13.753935
+      url: https://www.openstreetmap.org/node/3020386225
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/3242382869
+      name: null
+      lat: 48.855165
+      lon: 13.732195
+      url: https://www.openstreetmap.org/node/3242382869
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/12861006692
+      name: null
+      lat: 48.883449
+      lon: 13.647775
+      url: https://www.openstreetmap.org/node/12861006692
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Skiverleih Denk
+      lat: 48.89309
+      lon: 13.649263
+      url: http://www.skiverleih-denk.de
+      osm: https://www.openstreetmap.org/node/1139558516
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 6
+    - name: Wintersportschule Heindl
+      lat: 48.893031
+      lon: 13.648671
+      url: https://wintersportschule-heindl.de/
+      osm: https://www.openstreetmap.org/node/12954390974
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 6
+  nationalpark-grafenau:
+    haltestellen:
+    - name: Spiegelau Abzw. Riedlhütte
+      art: Bus
+      lat: 48.914768
+      lon: 13.369128
+      url: https://www.openstreetmap.org/node/771728713
+      fuss_min: 1
+      herkunft: osm
+    - name: Riedlhütte Abzw. A.-Hilz-Straße
+      art: Bus
+      lat: 48.919729
+      lon: 13.385247
+      url: https://www.openstreetmap.org/node/1363296505
+      fuss_min: 1
+      herkunft: osm
+    - name: Altschönau Am Försterberg
+      art: Bus
+      lat: 48.906407
+      lon: 13.464046
+      url: https://www.openstreetmap.org/node/1372968642
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: node/1813472911
+      name: Anton-Hilz-Straße (Riedelhütte)
+      lat: 48.919438
+      lon: 13.385193
+      url: https://www.openstreetmap.org/node/1813472911
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/116765194
+      name: Wanderparkplatz-Obere Ilzleite
+      lat: 48.791892
+      lon: 13.389493
+      url: https://www.openstreetmap.org/way/116765194
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/129722745
+      name: Friedhofsparkplatz
+      lat: 48.908444
+      lon: 13.3908
+      url: https://www.openstreetmap.org/way/129722745
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  rusel-deggendorf:
+    haltestellen:
+    - name: AST (S) Greising / Moritz-Knüpfer-Platz
+      art: Bus
+      lat: 48.874999
+      lon: 13.023304
+      url: https://www.openstreetmap.org/node/9818992082
+      fuss_min: 1
+      herkunft: osm
+    - name: Schellenberg, Abzw.
+      art: Bus
+      lat: 48.874812
+      lon: 13.023394
+      url: https://www.openstreetmap.org/node/17972211
+      fuss_min: 2
+      herkunft: osm
+    - name: Rusel, Golfplatz
+      art: Bus
+      lat: 48.877391
+      lon: 13.085409
+      url: https://www.openstreetmap.org/node/5720998849
+      fuss_min: 3
+      herkunft: osm
+    parkplaetze:
+    - id: node/488558348
+      name: null
+      lat: 48.877818
+      lon: 13.087229
+      url: https://www.openstreetmap.org/node/488558348
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/296353158
+      name: Parkplatz Nord Ruselabsatz
+      lat: 48.875934
+      lon: 13.066293
+      url: https://www.openstreetmap.org/way/296353158
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/996661106
+      name: null
+      lat: 48.876216
+      lon: 13.064824
+      url: https://www.openstreetmap.org/way/996661106
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  sankt-englmar:
+    haltestellen:
+    - name: Predigtstuhl, St. Englmar
+      art: Bus
+      lat: 49.005502
+      lon: 12.833473
+      url: https://www.openstreetmap.org/node/322702825
+      fuss_min: 1
+      herkunft: osm
+    - name: Maibrunn
+      art: Bus
+      lat: 49.015856
+      lon: 12.781737
+      url: https://www.openstreetmap.org/node/278216250
+      fuss_min: 3
+      herkunft: osm
+    - name: Kalteck
+      art: Bus
+      lat: 48.94003
+      lon: 12.92127
+      url: https://www.openstreetmap.org/node/5720719485
+      fuss_min: 4
+      herkunft: osm
+    parkplaetze:
+    - id: node/606974086
+      name: null
+      lat: 49.005409
+      lon: 12.832349
+      url: https://www.openstreetmap.org/node/606974086
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/192332582
+      name: null
+      lat: 48.994975
+      lon: 12.819794
+      url: https://www.openstreetmap.org/way/192332582
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/327127269
+      name: null
+      lat: 49.005582
+      lon: 12.835518
+      url: https://www.openstreetmap.org/way/327127269
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Sport Bugl
+      lat: 49.001835
+      lon: 12.823298
+      url: https://www.openstreetmap.org/node/2185637435
+      osm: https://www.openstreetmap.org/node/2185637435
+      auto_min: 3
+      verleih_bestaetigt: true
+      herkunft: osm
+    - name: Bergshop24
+      lat: 49.005432
+      lon: 12.834249
+      url: https://www.bergshop24.net/
+      osm: https://www.openstreetmap.org/node/5409382309
+      auto_min: 1
+      verleih_bestaetigt: false
+      herkunft: osm
+      fuss_min: 3
+    - name: Bergshop24
+      lat: 49.004419
+      lon: 12.834379
+      url: https://www.bergshop24.net
+      osm: https://www.openstreetmap.org/node/6242511528
+      auto_min: 1
+      verleih_bestaetigt: false
+      herkunft: osm
+      fuss_min: 3
+  schoefweg-dreiburgenland:
+    haltestellen:
+    - name: Schöfweg Kniereit Nr. 3
+      art: Bus
+      lat: 48.83722
+      lon: 13.216271
+      url: https://www.openstreetmap.org/node/9645928341
+      fuss_min: 1
+      herkunft: osm
+    - name: Thurmansbang Lindau Ortsmitte
+      art: Bus
+      lat: 48.780757
+      lon: 13.297046
+      url: https://www.openstreetmap.org/node/9693577666
+      fuss_min: 1
+      herkunft: osm
+    - name: Allhartsmais, Abzw.
+      art: Bus
+      lat: 48.851464
+      lon: 13.218672
+      url: https://www.openstreetmap.org/node/364779629
+      fuss_min: 2
+      herkunft: osm
+    parkplaetze:
+    - id: node/1450697040
+      name: null
+      lat: 48.769766
+      lon: 13.060851
+      url: https://www.openstreetmap.org/node/1450697040
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/259656866
+      name: null
+      lat: 48.766006
+      lon: 13.318674
+      url: https://www.openstreetmap.org/way/259656866
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/13164972602
+      name: null
+      lat: 48.851157
+      lon: 13.218984
+      url: https://www.openstreetmap.org/node/13164972602
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  vorderer-bayerischer-wald:
+    haltestellen:
+    - name: Ruderszell
+      art: Bus
+      lat: 49.086705
+      lon: 12.454968
+      url: https://www.openstreetmap.org/node/3438031320
+      fuss_min: 1
+      herkunft: osm
+    - name: Arracher Höhe
+      art: Bus
+      lat: 49.092944
+      lon: 12.48795
+      url: https://www.openstreetmap.org/node/267922523
+      fuss_min: 4
+      herkunft: osm
+    - name: Wiesenfelden
+      art: Bus
+      lat: 49.04087
+      lon: 12.53907
+      url: https://www.openstreetmap.org/node/1826515888
+      fuss_min: 5
+      herkunft: osm
+    parkplaetze:
+    - id: node/603276777
+      name: null
+      lat: 49.086393
+      lon: 12.455242
+      url: https://www.openstreetmap.org/node/603276777
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/462967925
+      name: null
+      lat: 49.041532
+      lon: 12.543326
+      url: https://www.openstreetmap.org/way/462967925
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/339420699
+      name: null
+      lat: 49.091316
+      lon: 12.491324
+      url: https://www.openstreetmap.org/way/339420699
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  zwiesel-eisenstein:
+    haltestellen:
+    - name: Parkplatz Kaisersteigloipe
+      art: Bus
+      lat: 49.049342
+      lon: 13.201795
+      url: https://www.openstreetmap.org/node/2206272573
+      fuss_min: 1
+      herkunft: osm
+    - name: Deffernik
+      art: Bus
+      lat: 49.071236
+      lon: 13.229729
+      url: https://www.openstreetmap.org/node/3264138710
+      fuss_min: 1
+      herkunft: osm
+    - name: Dörfl Wasserhäuslweg
+      art: Bus
+      lat: 48.99708
+      lon: 13.299552
+      url: https://www.openstreetmap.org/node/5037848694
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: node/648466405
+      name: null
+      lat: 49.036888
+      lon: 13.195424
+      url: https://www.openstreetmap.org/node/648466405
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/873636755
+      name: Brennes
+      lat: 49.134486
+      lon: 13.14593
+      url: https://www.openstreetmap.org/node/873636755
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1338304601
+      name: null
+      lat: 49.022528
+      lon: 13.219839
+      url: https://www.openstreetmap.org/node/1338304601
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
