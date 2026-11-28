@@ -76,3 +76,20 @@ die Gebühr jedes Jahr als „nicht mehr gefunden“ gemeldet.
 2. Südtirol: Tageskarten je Dolomiti-NordicSki-Region (Drei Zinnen, Antholz, Gsies, Ahrntal, Seiser Alm, Gröden).
 3. Tirol-Lücken über tirol.at-Loipenseiten (dürfen wir nutzen, B31) nach Parkplatzangaben durchsuchen.
 4. Entscheidung Stefan: Feld für Parkinfo je Gebiet ohne Koordinate anzeigen (z. B. Tannheimer Tal Ticket)?
+
+## Etappe 2 (28.11.2026 abends): Südtirol
+
+| Gebiet | Loipengebühr | Quelle |
+|---|---|---|
+| Antholz | Tageskarte 14 € (Kontrolleur 17 €), Woche 56 €, Saison 130 €, Kinder bis 14 frei (2026/27) | antholzertal.com |
+| Gsies | Tageskarte 15 € (auf der Loipe 17 €), Woche 52 €, Saison 125 €, Kinder bis 13 frei (ohne Jahresangabe) | gsieser-tal.com |
+| Toblach | Langlaufticket ab 16 € (2026/27, gilt Drei Zinnen und Cortina), Kinder bis 13 frei | dreizinnen.com |
+| Niederdorf | Langlaufticket ab 16 € (2026/27) | dreizinnen.com |
+| Sexten | Ticket nötig, Betrag nicht genannt, Kinder bis 13 frei (2026/27) | dreizinnen.com |
+| Seiser Alm | kostenpflichtig, Betrag nicht genannt, Kinder unter 14 frei | seiseralm.it |
+
+Dolomiti NordicSki (alle Netze): Woche 65 €, Saison 145 €, Kinder bis 13,9 frei (dolomitinordicski.com, 2026/27).
+
+Nicht eingetragen: Gröden (Preise Monte Pana 12 € nur aus einer Zusammenfassung des Web-Abrufs, nicht wörtlich
+geprüft), Ahrntal (nur suedtirol.com, ein privates Portal, ohne Betrag), Innichen und Prags (keine Seite, die das
+Gebiet ausdrücklich nennt), Kronplatz, St. Vigil, Gitschberg, Eisacktal, Eggental, Vinschgau, Cortina, Comelico.
