@@ -1742,6 +1742,12 @@ gebiete:
   lat: 47.269
   lon: 11.509
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 4 Gebuehren Tirol-Luecken und Kaernten
+  loipengebuehr:
+    eur: null
+    text: 'Panoramaloipe Rinn: Loipenbenützung kostenlos; für die übrigen Loipen keine Angabe'
+    url: https://www.innsbruck.info/sport/m/langlaufzentrum-rinn-panoramaloipe.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '14701'
@@ -1802,6 +1808,12 @@ gebiete:
   lat: 47.082
   lon: 11.498
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 4 Gebuehren Tirol-Luecken und Kaernten
+  loipengebuehr:
+    eur: 0.0
+    text: 'keine: alle ausgewiesenen Loipen im Wipptal kostenlos'
+    url: https://www.wipptal.at/langlaufen
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '14825'
@@ -2058,6 +2070,12 @@ gebiete:
   lat: 46.956
   lon: 10.161
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 4 Gebuehren Tirol-Luecken und Kaernten
+  loipengebuehr:
+    eur: 9.0
+    text: 'Ischgl und Galtür: 9 € pro Tag, Nachmittag ab 14 Uhr 3 €, Woche 36 €; bei der Galtürer Bergbahn 50 bis 70 kostenlose Parkplätze für Langläufer'
+    url: https://www.ischgl.com/en/winter/off-piste/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '119'
@@ -2228,9 +2246,9 @@ gebiete:
   tourist_url: https://www.tirol.at
   # Handrecherche 28.11.2026, Parken und Gebuehren (Quelle je Eintrag, eur = Tageskarte Erwachsene ohne Gaestekarte)
   loipengebuehr:
-    eur: null
-    text: 'Sportloipe Kitzbühel (Golfplatz Schwarzsee-Reith): Loipe und Parken kostenlos; für die übrigen Loipen keine Angabe'
-    url: https://www.kitzbueheler-alpen.com/de/bri/touren/sportloipe-kitzbuehel.html
+    eur: 0.0
+    text: 'keine: Langlaufen in Kitzbühel ist kostenlos (70 km Loipen); bei der Sportloipe am Golfplatz Schwarzsee auch kostenloses Parken'
+    url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
     geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
@@ -3729,6 +3747,12 @@ gebiete:
   lat: 46.715
   lon: 13.3
   tourist_url: https://www.weissensee.com
+  # Handrecherche 28.11.2026, Etappe 4 Gebuehren Tirol-Luecken und Kaernten
+  loipengebuehr:
+    eur: 9.0
+    text: 'Tagesgäste ab 12 Jahren: Unterstützungsbeitrag 9 € (Tagesarmband, bei der Weissensee Information, der Gemeinde und den Loipenbutlern); Gäste von PremiumCard-Betrieben frei'
+    url: https://www.weissensee.com/en/Winter-World/Outdoor-Relax-World/Cross-Country-Skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die Tauernautobahn (A10, Tauern-Maut) oder die Felbertauernstraße (Maut).'
   wetterstation:
     id: '19700'

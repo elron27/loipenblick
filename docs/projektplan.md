@@ -32,7 +32,7 @@ Stand: 28.11.2026.
 
 ### Priorität 2: bald, aber kein Livegang-Hindernis
 
-- [ ] **Parken und Gebühren weiter recherchieren**: Schweiz-Rest (Etappe 3 erledigt; Wallis, Zentralschweiz, Jura, Waadt offen), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken über tirol.at, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
+- [ ] **Parken und Gebühren weiter recherchieren**: Schweiz-Rest (Etappe 3 erledigt; Wallis, Zentralschweiz, Jura, Waadt offen), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken (Etappe 4 erledigt; offen Kufsteinerland, Wilder Kaiser, Alpbachtal, Zillertal, St. Anton, Stubai, Kühtai, Imst, Kaunertal, Lechtal), Kärnten und Steiermark-Rest, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
 - [ ] **Parkinfo je Gebiet ohne Koordinate anzeigen?** (z. B. „Tannheimer Tal Ticket 5 € für 24 h per App“). Heute zeigt die Seite nur Parkplätze mit Koordinate. Wer: `Stefan` entscheidet.
 - [ ] **„Infos nachtragen“ für Besucher** (fehlende Angaben zu Parken, Gebühr, Webcam, Verleih melden). Gibt es noch nicht als Anforderung. Wer: `Claude` macht einen kleinen Plan, `Stefan` gibt frei.
 - [ ] **Mail-Abo und „Angabe falsch? Melden“ einschalten** (gebaut, aber aus): Postfach `abo@`, SMTP-Werte in die .env. Checkliste 10a. Wer: `Stefan`.
@@ -111,6 +111,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR folgt
 - [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
 
 - [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
