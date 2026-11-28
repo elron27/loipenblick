@@ -111,7 +111,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
-- [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR folgt
+- [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
 
 - [x] 28.11. Parken und Loipengebühren recherchiert: 26 Gebiete neu mit Loipengebühr (jetzt 40), u. a. Seefeld/Leutasch, Ötztal, Pitztal, Osttirol, Zugspitz Arena, Tannheimer Tal, Gastein, Ramsau, Tauplitz, Inzell, Chieming; Parkplatz Aschauerweiher; Saisonprüfung liest „Euro 12,00“ – PR #64
 - [x] 28.11. Nutzungsbedingungen aller öffentlich gezeigten Quellen geprüft (Tabelle mit Risiko und Empfehlung), Datenschutz-Vorlage mit dem Code abgeglichen: Online-Ortssuche (Photon) ergänzt und in der CSP freigegeben, Standort und Browser-Speicher präzisiert – [datenschutz-und-quellen.md](datenschutz-und-quellen.md), PR #62
