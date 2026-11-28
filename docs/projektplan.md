@@ -111,7 +111,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
-- [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR folgt
+- [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
 - [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
 
 - [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
