@@ -114,7 +114,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
-- [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR folgt
+- [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71
 - [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
 - [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
 - [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
