@@ -51,6 +51,10 @@ def handangaben(gebiete: list[dict], stammdaten: dict | None = None) -> list[Ang
         if hunde:
             liste.append(Angabe(name, "Hunde", hunde.get("text") or ("erlaubt" if hunde.get("erlaubt") else "nicht erlaubt"),
                                 hunde.get("url"), str(hunde.get("geprueft_am") or geprueft or "") or None))
+        # D26 AK 3: Parkinfo je Gebiet
+        pg = g.get("parken_gebiet") or {}
+        if pg.get("text"):
+            liste.append(Angabe(name, "Parken", pg["text"], pg.get("url"), str(pg.get("geprueft_am") or geprueft or "") or None))
         for b in g.get("beleuchtet") or []:
             liste.append(Angabe(name, "Beleuchtung", b.get("name") or "beleuchtete Loipe", b.get("url"),
                                 str(b.get("geprueft_am") or geprueft or "") or None))

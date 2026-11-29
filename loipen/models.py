@@ -172,6 +172,8 @@ class Gebiet(Base):
     # D25: Hunderegel {erlaubt, text, url, geprueft_am} und beleuchtete Loipen [{name, zeiten, url, geprueft_am}]
     hunde: Mapped[dict | None] = mapped_column(JSON)
     beleuchtet: Mapped[list | None] = mapped_column(JSON)
+    # D26: Parkinfo fuer das ganze Gebiet ohne festen Parkplatz {text, url, geprueft_am}
+    parken_gebiet: Mapped[dict | None] = mapped_column(JSON)
 
     region: Mapped[Region] = relationship(back_populates="gebiete")
     loipen: Mapped[list["Loipe"]] = relationship(back_populates="gebiet")
