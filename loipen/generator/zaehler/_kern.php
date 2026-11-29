@@ -84,7 +84,7 @@ function z_lies(string $datei): ?array
         return null;
     }
     $roh = (string) file_get_contents($datei);
-    if (str_starts_with($roh, Z_SPERRE)) {
+    if (strncmp($roh, Z_SPERRE, strlen(Z_SPERRE)) === 0) {
         $roh = substr($roh, strlen(Z_SPERRE));
     }
     $d = json_decode($roh, true);
@@ -101,7 +101,7 @@ function z_schreibe(string $datei, array $daten): void
 }
 
 /** Fuehrt $f unter einer exklusiven Sperre aus, damit gleichzeitige Aufrufe nichts verlieren. */
-function z_gesperrt(callable $f): mixed
+function z_gesperrt(callable $f)
 {
     $sperre = fopen(z_datenordner() . '/.sperre', 'c');
     if ($sperre === false) {
@@ -327,7 +327,7 @@ function z_sitzung_ok(string $s, ?int $zeit = null): bool
     return hash_equals(hash_hmac('sha256', 'auswertung:' . $teile[0], z_geheimnis()), $teile[1]);
 }
 
-function z_h(string|int $s): string
+function z_h($s): string
 {
     return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
