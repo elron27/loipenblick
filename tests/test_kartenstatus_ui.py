@@ -50,7 +50,10 @@ def test_u50_talprofil_kopf_zeigt_zustand_mit_farbe_und_form(seite):
     farbe = {}
     for k in koepfe:
         farbe.setdefault(k["s"], set()).add(k["fill"])
-        assert k["kreuz"] == (k["s"] == "geschlossen")
+        assert not k["kreuz"]  # im Talprofil kein rotes Kreuz (Stefan 29.11.), geschlossen ist sanft
+        if k["s"] == "geschlossen":
+            r, g, b = [int(k["fill"][i:i + 2], 16) for i in (1, 3, 5)]
+            assert b >= r  # kuehler Eis-Ton, kein Rot
         assert bool(k["strich"]) == (k["s"] == "unbekannt")
     assert all(len(f) == 1 for f in farbe.values())
     assert len({next(iter(f)) for f in farbe.values()}) == len(farbe)  # je Zustand eine eigene Farbe

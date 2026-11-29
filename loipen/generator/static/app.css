@@ -115,6 +115,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:8px 14px;list-style:none;font-size:13px;color:var(--ink)}
 .legende li{display:inline-flex;align-items:center;gap:6px}
 .legende .mk{width:20px;height:20px;cursor:default}
+.legende .mk.sanft{width:16px;height:16px;margin:2px}
 .sky .legende svg{min-width:0;width:14px;height:14px}
 .sky .legende{padding:6px 18px 12px}
 .mapw .legende{position:absolute;top:10px;left:58px;right:58px;width:max-content;max-width:calc(100% - 116px);z-index:1000;background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:6px 12px}

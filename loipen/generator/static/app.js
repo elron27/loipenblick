@@ -20,9 +20,13 @@ var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="
 var ZEICHEN_FARBE = {offen: "#04141f", eingeschraenkt: "#04141f", geschlossen: "#2a0a08", unbekannt: "#3d4b57"};
 function zeichenSvg(s, px) { return '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="' + ZEICHEN_FARBE[s] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[s] + "</svg>"; }
 /* U50 AK 2: kleine Legende zu Karte und Talprofil */
-function legende(extra) {
+/* Talprofil: Stefan 29.11. "rote Kreuze sieht niemand gern" -> geschlossen dort sanft im Eis-Ton, kleiner, ohne Zeichen */
+var TAL_FARBE = {geschlossen: "#7f98ab"};
+function talFarbe(s) { return TAL_FARBE[s] || FARBE[s]; }
+function legende(tal) {
   return '<ul class="legende" aria-label="Legende">' + ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].map(function (s) {
-    return '<li><span class="mk" data-s="' + s + '" style="background:' + FARBE[s] + '">' + zeichenSvg(s, 14) + "</span>" + (s === "unbekannt" ? "Keine Angabe" : WORT[s]) + "</li>"; }).join("") + (extra || "") + "</ul>";
+    var sanft = tal && s === "geschlossen";
+    return '<li><span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (sanft ? "" : zeichenSvg(s, 14)) + "</span>" + (s === "unbekannt" ? "Keine Angabe" : WORT[s]) + "</li>"; }).join("") + "</ul>";
 }
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
@@ -313,10 +317,10 @@ function talprofil(gebiete, schnee) {
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
     s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - 40) + '" stroke-width="1.5"/>' +
       (b.hoch ? '<line class="s-l s-f" x1="' + X + '" y1="' + (y - 55) + '" x2="' + b.x + '" y2="' + (b.y + 4) + '" stroke-width="1"/>' : "") +
-      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - 44) + '" r="11" fill="' + FARBE[best] + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
-      '<g transform="translate(' + (X - 7) + " " + (y - 51) + ') scale(.5833)" fill="none" stroke="' + ZEICHEN_FARBE[best] + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[best] + '</g><text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
+      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - 44) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
+      (best === "geschlossen" ? "" : '<g transform="translate(' + (X - 7) + " " + (y - 51) + ') scale(.5833)" fill="none" stroke="' + ZEICHEN_FARBE[best] + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[best] + "</g>") + '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
-  return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende();
+  return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
 }
 
 /* U48: Schneehoehe mit dem Namen der Messstation des Gebiets. Fehlt die Messung, sagt der Chip das fuer genau
