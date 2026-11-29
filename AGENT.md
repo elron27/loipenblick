@@ -1,6 +1,6 @@
 # AGENT.md – Welches Modell für welche Aufgabe
 
-> Erstellt am 29.11.2026 aus der Auswertung der PRs #2–#72. Stefan entscheidet, ob das Projekt-Standardmodell geändert wird.
+> Erstellt am 29.11.2026 aus der Auswertung der PRs #2–#72. **Entscheidung Stefan 29.11.2026: Projekt-Standard wird Sonnet 5.5** (Weg A in Abschnitt 6).
 > Ergänzt [CLAUDE.md](CLAUDE.md). Die Regeln dort (Checkliste, Fixture-Tests, Projektplan pflegen) gelten für jedes Modell gleich.
 
 ## 1. Ausgangslage
@@ -82,9 +82,11 @@ Faustregel: **Gibt es im Repo schon ein Vorbild, das der Thread nachahmen kann, 
 
 ## 6. Projekt-Standardmodell
 
-Zwei Wege, Stefan entscheidet:
+**Entschieden am 29.11.2026: Weg A.** Stefan stellt in den Projekteinstellungen Sonnet 5.5 als Standard für neue Threads ein. Aufträge an Opus-Typen (Abschnitt 4) müssen darum ausdrücklich „Modell: Opus 5.5“ nennen.
 
-- **A (empfohlen): Standard Sonnet 5.5**, Opus nur bei den Typen in Abschnitt 4. Spart grob ein Fünftel bis ein Viertel des Verbrauchs: Etwa die Hälfte der Aufgaben ist Routine und Sonnet kostet etwa die Hälfte; Routine-Aufgaben verbrauchen aber weniger Token als die schweren, darum eher am unteren Rand (Schätzung, nicht gemessen). Risiko: Ein vergessener Modell-Hinweis lässt eine schwere Aufgabe auf Sonnet laufen; Abschnitt 5 Punkt 3 fängt das ab.
+Zur Wahl standen:
+
+- **A (gewählt): Standard Sonnet 5.5**, Opus nur bei den Typen in Abschnitt 4. Spart grob ein Fünftel bis ein Viertel des Verbrauchs: Etwa die Hälfte der Aufgaben ist Routine und Sonnet kostet etwa die Hälfte; Routine-Aufgaben verbrauchen aber weniger Token als die schweren, darum eher am unteren Rand (Schätzung, nicht gemessen). Risiko: Ein vergessener Modell-Hinweis lässt eine schwere Aufgabe auf Sonnet laufen; Abschnitt 5 Punkt 3 fängt das ab.
 - **B: Standard Opus 5.5 bleibt**, Routine-Aufträge werden ausdrücklich auf Sonnet oder Haiku gesetzt. Sicherer für die Qualität, spart weniger, weil das Herunterstufen leicht vergessen wird.
 
 Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
