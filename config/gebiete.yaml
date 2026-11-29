@@ -2206,6 +2206,11 @@ gebiete:
   lat: 47.496
   lon: 10.55
   tourist_url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/geoeffnete-loipen
+  # Handrecherche 28.11.2026: Parkinfo fuer das ganze Tal (D26), kein einzelner Parkplatz
+  parken_gebiet:
+    text: 'Parkgebühren je nach Ort 1 bis 8 € (z. B. Schmieden 7 €, Vilsalpsee 8 €); Tannheimer Tal Ticket 5 € für 24 Stunden, nur über die App Parkster; im Winter Nachtparkverbot'
+    url: https://www.tannheimertal.com/en/service/faqs/parking-camping
+    geprueft_am: 2026-11-28
   # Handrecherche 28.11.2026, Parken und Gebuehren (Quelle je Eintrag, eur = Tageskarte Erwachsene ohne Gaestekarte)
   loipengebuehr:
     eur: 0.0
@@ -4199,6 +4204,11 @@ gebiete:
   lat: 47.405
   lon: 10.279
   tourist_url: https://www.oberstdorf.de/sommer/alpininfo/wintersportbericht/
+  # Handrecherche 28.11.2026: Zufahrt Rohrmoos (D26), kein einzelner Parkplatz
+  parken_gebiet:
+    text: 'Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus'
+    url: https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/
+    geprueft_am: 2026-11-28
   wetterstation:
     id: '03730'
     name: Oberstdorf

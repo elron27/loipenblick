@@ -382,6 +382,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # D25: Hunderegel (None = unbekannt) und beleuchtete Loipen
                 "hunde": g.hunde,
                 "beleuchtet": g.beleuchtet or [],
+                # D26: Parkinfo fuer das ganze Gebiet, ohne festen Parkplatz
+                "parken_gebiet": g.parken_gebiet,
                 # B32 AK 3: Pruefdatum der Handangaben; aelter als eine Saison zeigt die Seite "Stand Winter ..."
                 "hand_geprueft_am": g.hand_geprueft_am.isoformat() if g.hand_geprueft_am else None,
                 "schnee": {**schnee, "messtag": schnee["messtag"].isoformat() if schnee["messtag"] else None},

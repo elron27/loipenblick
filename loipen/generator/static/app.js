@@ -440,7 +440,7 @@ function seiteGebiet(slug) {
     '<h2 class="sec">Anreise</h2><ul class="plain">' +
     (g.grenzinfo ? '<li class="glass vignette"><span>Vignette</span><b>' + esc(g.grenzinfo) + "</b></li>" : "") +
     '<li class="glass"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>" +
-    (g.parkplaetze.length ? g.parkplaetze.map(function (p) { return '<li class="glass"><span><b>' + esc(p.name) + "</b><br><span class=\"fine\">Gebühr: " + esc(p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : "") + '</span></span><a class="btn" href="' + esc(navLink(p.lat, p.lon)) + '" rel="noopener">Navigation</a></li>'; }).join("") : (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? '<li class="glass"><span>Parkplätze</span><b>bei den einzelnen Loipen</b></li>' : '<li class="glass"><span>Parkplätze</span><b>noch nicht erfasst</b></li>')) +
+    (g.parkplaetze.length ? g.parkplaetze.map(function (p) { return '<li class="glass"><span><b>' + esc(p.name) + "</b><br><span class=\"fine\">Gebühr: " + esc(p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : "") + '</span></span><a class="btn" href="' + esc(navLink(p.lat, p.lon)) + '" rel="noopener">Navigation</a></li>'; }).join("") : (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? '<li class="glass"><span>Parkplätze</span><b>bei den einzelnen Loipen</b></li>' : (g.parken_gebiet ? "" : '<li class="glass"><span>Parkplätze</span><b>noch nicht erfasst</b></li>'))) + parkenGebietHtml(g) +
     (g.haltestellen.length ? g.haltestellen.map(haltestelleHtml).join("") : '<li class="glass"><span>Haltestelle</span><b>keine bekannt</b></li>') +
     ((g.verleih || []).length ? g.verleih.map(verleihHtml).join("") : '<li class="glass"><span>Skiverleih</span><b>keiner bekannt</b></li>') +
     hundeBeleuchtungHtml(g) + "</ul>" + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>" +
@@ -561,6 +561,13 @@ function verleihHtml(v) {
   return '<li class="glass"><span><b>' + esc(v.name) + '</b><br><span class="fine">Skiverleih' + (teile.length ? " · " + esc(teile.join(" · ")) : "") + "</span></span>" +
     (v.url ? '<a class="btn" href="' + esc(safeUrl(v.url)) + '" rel="noopener">Website</a>' : v.lat != null ? '<a class="btn" href="' + esc(navLink(v.lat, v.lon)) + '" rel="noopener">Navigation</a>' : "") + "</li>";
 }
+/* D26: Parkinfo fuer das ganze Gebiet ohne festen Parkplatz (z. B. Parkticket fuer das Tal), nur wenn bekannt */
+function parkenGebietHtml(g) {
+  var pg = g.parken_gebiet;
+  if (!pg || !pg.text) return "";
+  return '<li class="glass" id="parken-gebiet"><span><b>Parken im Gebiet</b><br><span class="fine">' + esc(pg.text) + "</span></span>" +
+    (pg.url ? '<a class="btn" href="' + esc(safeUrl(pg.url)) + '" rel="noopener">Quelle</a>' : "") + "</li>";
+}
 /* D25: Hunderegel und beleuchtete Loipen je Gebiet, nur wenn bekannt */
 function hundeBeleuchtungHtml(g) {
   var h = "";
@@ -596,6 +603,7 @@ function anreiseHtml(l) {
   }).join("");
   if (!p.length) h += '<li class="glass"><span>Parkplatz</span><b>noch keiner bekannt</b></li>' +
     (l.lat != null ? '<li class="glass"><span><b>Start der Loipe</b></span><a class="btn" href="' + esc(navLink(l.lat, l.lon)) + '" rel="noopener">Navigation</a></li>' : "");
+  h += parkenGebietHtml(l.gebiet);
   if (l.gebiet.grenzinfo) h += '<li class="glass vignette"><span>Vignette</span><b>' + esc(l.gebiet.grenzinfo) + "</b></li>";
   var gebuehr = l.gebiet.loipengebuehr || {};
   h += '<li class="glass" id="gebuehr"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>";
