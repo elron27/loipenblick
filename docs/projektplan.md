@@ -103,6 +103,10 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **SEO Phasen 3–5** (Themenseiten, Outreach beim ersten großen Schneefall, Messen). Noch nicht freigegeben. Wer: `Stefan` gibt frei.
 - [ ] **Schneekarte:** 7 Tage Sammeln beobachten, Archive nachladen, danach vier Designs zur Auswahl. Wer: `Claude`, Auswahl `Stefan`.
 - [ ] **Cookies mit Banner** nur, falls der Besucherzähler nicht reicht (E-14, B18). Wer: `Stefan` entscheidet.
+- [ ] **Endziel: ganzer deutschsprachiger Raum** (DE, AT, CH, LI, Südtirol; Stefan 27.11.). Gesamtkarte in [recherche-neue-regionen-2026-11-27.md](recherche-neue-regionen-2026-11-27.md).
+- [ ] **Etappe Mittelgebirge:** 1) Bayerischer Wald und 2) Fichtelgebirge erledigt (PR #59/#65, nur Testseite; tourinfra-Stammdaten für 328 Loipen und OSM-Auszug mit 48 Haltestellen, 48 Parkplätzen und 5 Verleihen gesammelt), 3) Folgerecherche ThüCAT/Thüringer Wald, Vorarlberg, Salzkammergut/Oberösterreich, Erzgebirge, 4) Outdooractive-Partnerzugang klären (Schwarzwald, Thüringer Wald), 5) Harz, Sauerland, Augsburg als Handangabe, Rhön und Alb zuletzt. Wer: `Claude`, Freigabe `Stefan`.
+- [ ] **Augsburg:** Welche Loipe ist gemeint? Dann als Gebiet mit Handangaben. Wer: `Stefan` sagt es.
+- [ ] **Erlaubnis-Mails** an Bayerischer Wald und Fichtelgebirge vor dem öffentlichen Zeigen. Entwurf fertig (Projektdateien `livegang/vorbereitung/erlaubnis-mails-p44.md`, nennt den tourinfra-Weg wegen der Chiemgau-Rückfrage), Adressen aus dem Impressum einsetzen. Wer: `Stefan` versendet.
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
 
 ---
@@ -111,6 +115,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
 - [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
 - [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
 - [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68

@@ -1,0 +1,249 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-11-28'
+gebiete:
+  kornberg:
+    haltestellen:
+    - name: Schönwald, Schule, Mast 1
+      art: Bus
+      lat: 50.196109
+      lon: 12.089812
+      url: https://www.openstreetmap.org/node/6267952670
+      fuss_min: 8
+      herkunft: osm
+    - name: Schönwald, Schule, Mast 2
+      art: Bus
+      lat: 50.195979
+      lon: 12.090548
+      url: https://www.openstreetmap.org/node/8881462220
+      fuss_min: 8
+      herkunft: osm
+    - name: Schönwald, Rathaus, Mast 1
+      art: Bus
+      lat: 50.198154
+      lon: 12.088245
+      url: https://www.openstreetmap.org/node/6267949170
+      fuss_min: 11
+      herkunft: osm
+    parkplaetze:
+    - id: way/51781566
+      name: null
+      lat: 50.184813
+      lon: 12.035935
+      url: https://www.openstreetmap.org/way/51781566
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/89061895
+      name: null
+      lat: 50.184213
+      lon: 12.035253
+      url: https://www.openstreetmap.org/way/89061895
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/89061897
+      name: null
+      lat: 50.183174
+      lon: 12.034669
+      url: https://www.openstreetmap.org/way/89061897
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  koesseine-luisenburg:
+    haltestellen:
+    - name: Marktredwitz, Waldstadion, Mast 2
+      art: Bus
+      lat: 50.010072
+      lon: 12.060064
+      url: https://www.openstreetmap.org/node/6266566095
+      fuss_min: 1
+      herkunft: osm
+    - name: Marktredwitz, Waldstadion, Mast 1
+      art: Bus
+      lat: 50.010143
+      lon: 12.060228
+      url: https://www.openstreetmap.org/node/6266566096
+      fuss_min: 1
+      herkunft: osm
+    - name: Wunsiedel, Luisenburg
+      art: Bus
+      lat: 50.013235
+      lon: 11.992192
+      url: https://www.openstreetmap.org/node/11153531565
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: way/26516516
+      name: null
+      lat: 50.014428
+      lon: 11.994923
+      url: https://www.openstreetmap.org/way/26516516
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/154145723
+      name: null
+      lat: 50.013435
+      lon: 11.992967
+      url: https://www.openstreetmap.org/way/154145723
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/154147027
+      name: null
+      lat: 50.014795
+      lon: 11.994368
+      url: https://www.openstreetmap.org/way/154147027
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  ochsenkopf:
+    haltestellen:
+    - name: BLSV Sportcamp
+      art: Bus
+      lat: 50.044402
+      lon: 11.796483
+      url: https://www.openstreetmap.org/node/10312900337
+      fuss_min: 2
+      herkunft: osm
+    - name: Gleisinger Fels
+      art: Bus
+      lat: 50.007834
+      lon: 11.838695
+      url: https://www.openstreetmap.org/node/2077406088
+      fuss_min: 3
+      herkunft: osm
+    - name: Grassemann
+      art: Bus
+      lat: 50.020192
+      lon: 11.790431
+      url: https://www.openstreetmap.org/node/2077498295
+      fuss_min: 3
+      herkunft: osm
+    parkplaetze:
+    - id: node/3350460693
+      name: null
+      lat: 50.010359
+      lon: 11.717258
+      url: https://www.openstreetmap.org/node/3350460693
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/97758669
+      name: null
+      lat: 49.97051
+      lon: 11.847227
+      url: https://www.openstreetmap.org/way/97758669
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/101221752
+      name: null
+      lat: 50.005419
+      lon: 11.771016
+      url: https://www.openstreetmap.org/way/101221752
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  steinwald:
+    haltestellen:
+    - name: Friedenfels, Trettmanns
+      art: Bus
+      lat: 49.885472
+      lon: 12.098522
+      url: https://www.openstreetmap.org/node/11219726121
+      fuss_min: 4
+      herkunft: osm
+    - name: Friedenfels, Schönfuß
+      art: Bus
+      lat: 49.881052
+      lon: 12.098365
+      url: https://www.openstreetmap.org/node/11219715202
+      fuss_min: 5
+      herkunft: osm
+    - name: Friedenfels, Granitwerk
+      art: Bus
+      lat: 49.880794
+      lon: 12.10315
+      url: https://www.openstreetmap.org/node/1744062070
+      fuss_min: 6
+      herkunft: osm
+    parkplaetze:
+    - id: node/736044023
+      name: null
+      lat: 49.924651
+      lon: 12.031124
+      url: https://www.openstreetmap.org/node/736044023
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/32271279
+      name: null
+      lat: 49.879387
+      lon: 12.037603
+      url: https://www.openstreetmap.org/way/32271279
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/33091555
+      name: null
+      lat: 49.925019
+      lon: 12.133988
+      url: https://www.openstreetmap.org/way/33091555
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  waldstein:
+    haltestellen:
+    - name: Kornbach, Mast 1
+      art: Bus
+      lat: 50.096089
+      lon: 11.789835
+      url: https://www.openstreetmap.org/node/6591138887
+      fuss_min: 3
+      herkunft: osm
+    - name: Kornbach, Mast 2
+      art: Bus
+      lat: 50.09601
+      lon: 11.790014
+      url: https://www.openstreetmap.org/node/2903477301
+      fuss_min: 4
+      herkunft: osm
+    - name: Zell Seniorenhaus Waldsteinweg 23
+      art: Bus
+      lat: 50.13049
+      lon: 11.825669
+      url: https://www.openstreetmap.org/node/6589783067
+      fuss_min: 5
+      herkunft: osm
+    parkplaetze:
+    - id: node/348216971
+      name: Hügelwiese
+      lat: 50.092288
+      lon: 11.762212
+      url: https://www.openstreetmap.org/node/348216971
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/680873723
+      name: Wanderparkplatz „Hinteres Buchhaus (2)“
+      lat: 50.139764
+      lon: 11.925148
+      url: https://www.openstreetmap.org/way/680873723
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1188505414
+      name: Wanderparkplatz
+      lat: 50.128745
+      lon: 11.829089
+      url: https://www.openstreetmap.org/way/1188505414
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
