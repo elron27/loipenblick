@@ -453,3 +453,14 @@ def test_d25_etappe7_schweiz_suedtirol_und_keine_feratel_player_mehr_ausser_hohe
     assert any(a.gebiet == "Toblach" and a.art == "Verleih" for a in angaben)
     player = [a.url for a in angaben if a.art == "Webcam" and "webtv.feratel.com" in (a.url or "")]
     assert player == ["https://webtv.feratel.com/webtv/?design=v5&cam=5687"]  # Hohe Salve: keine Ansichtsseite bekannt
+
+
+@pytest.mark.req("D26", ak=[1, 3])
+def test_d26_parkinfo_je_gebiet_in_konfig_und_saisonpruefung():
+    from loipen import saison
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    pg = gebiete["tannheimer-tal"]["parken_gebiet"]
+    assert pg["url"].startswith("https://www.tannheimertal.com") and "lat" not in pg
+    parken = [a for a in saison.lade(CONFIG_DIR) if a.art == "Parken"]
+    assert {a.gebiet for a in parken} >= {"Tannheimer Tal", "Oberstdorf"}
+    assert all(a.url and a.geprueft_am == "2026-11-28" for a in parken)

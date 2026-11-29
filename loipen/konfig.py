@@ -153,6 +153,8 @@ def abgleichen(session: Session, sources: dict, gebiete: dict, config_dir: Path 
         # D25: Hunderegel und beleuchtete Loipen, fehlt die Angabe, ist sie unbekannt
         gebiet.hunde = _json(g.get("hunde")) or None
         gebiet.beleuchtet = _json(g.get("beleuchtet")) or None
+        # D26: Parkinfo je Gebiet ohne Koordinate (z. B. Parkticket fuer das ganze Tal)
+        gebiet.parken_gebiet = _json(g.get("parken_gebiet")) or None
         alle[g["slug"]] = gebiet
     session.flush()
 
