@@ -7,6 +7,7 @@
 
 1. Jeder Auftrag nennt vier Dinge: **Ziel**, **Fertig-Kriterium** (welche Req-IDs aus `spec/`, welche Tests grün), **Grenzen** (was nicht angefasst wird) und **Stopp-Punkt** (wann der Plan oder ein Zwischenstand gezeigt wird). *(Seite: Checkliste statt offener Enden)*
 2. Bei Arbeit mit mehr als einer Stunde Umfang steht ein grobes **Zeitbudget** im Auftrag, z. B. „ca. 1 h, dann Zwischenstand“. Das Budget ist eine Richtschnur, kein Grund, Prüfungen auszulassen. *(Seite: Time signals)*
+2a. Jeder Auftrag nennt außerdem **Modell und Aufwand** nach der Tabelle in [`AGENT.md`](AGENT.md) (Stand 29.11.2026). Faustregel: Gibt es im Repo schon ein Vorbild, reicht Sonnet 5.5; muss es erst entstehen, Opus 5.5. *(Auswertung PRs #2–#72)*
 3. Keine Floskeln wie „denk gründlich nach“ und keine Bitte, den Denkweg auszuschreiben. Gründlichkeit wird über die Aufwandsstufe gesteuert: Standard `medium`; `high` nur für neue Quell-Parser mit Fallstricken oder Architekturentscheidungen. *(Seite: Calibrate effort, Thinking instructions)*
 
 ## 2. Selbstständig arbeiten
