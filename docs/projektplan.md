@@ -92,6 +92,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 ## 4. Backlog (später)
 
+- [ ] Neue Schneebericht-Seiten automatisch finden: `statusseiten` (Tegernsee, Bayrischzell, Fischbachau) ist eine feste Liste; neue Loipen bleiben „unbekannt“, bis jemand sie einträgt. Idee: je Tour der Langlaufen-Liste `<slug>-1` probieren und warnen. Wer: `Claude`.
 - [ ] **Dezember: zweiter Satz Schnappschüsse** mit echtem Schnee und echten Saisonwörtern (P18 AK 2). Wer: `Claude`.
 - [ ] **Nur am NAS prüfbar:** Hyper-Backup-Ordner, echte .env, Push in der Handy-App, Dauerbetrieb. Wer: `Stefan`.
 - [ ] **Workflow „Live-Prüfung“** einmal von Hand starten; optional Repo-Variable `LOIPEN_USER_AGENT`. Wer: `Stefan` (ein Klick auf GitHub unter „Actions“).
@@ -114,6 +115,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 29.11. Fischbachau „Kleine Runde Hundham“ zeigte „unbekannt“ statt „geschlossen“: ihre Schneebericht-Seite (`a-kleine-runde-hundham-1`) stand nicht in `statusseiten`. Eingetragen, Regressionstest mit echtem Schnappschuss; Bayrischzell und Tegernsee geprüft, dort fehlt keine Seite – PR (diese)
 - [x] 29.11. Modellwahl je Aufgabentyp ausgewertet (PRs #2–#72, alles lief auf Opus 5.5) und in AGENT.md festgehalten, CLAUDE.md Regel 2a; Stefan wählt Sonnet 5.5 als Standard, Koordinator hat die Projekteinstellung umgestellt – PR #73
 - [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71
 - [x] 28.11. Karte und Talprofil: geschlossen auf der Karte rot mit Kreuz, im Talprofil sanft im Eis-Ton (Stefan 29.11.), ohne Angabe hell gestrichelt, Legende, Marker mit 44-px-Tippfläche (U50) – PR #63
