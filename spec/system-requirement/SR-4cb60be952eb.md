@@ -9,7 +9,7 @@ umfang: ausbau1
 rationale: "Impeccable-Prüfung vom 25.11.2026, Vorschlag 2 und Markergröße; von Stefan am 28.11.2026 freigegeben."
 requirement-type: functional
 acceptance-criteria:
-  - Auf Karte und Talprofil sind geschlossen und ohne Angabe (hell, gestrichelter Rand, Fragezeichen) in Farbe und Form verschieden. Auf der Karte ist geschlossen gedämpftes Rot mit Kreuz, im Talprofil ein kleinerer Kopf im kühlen Eis-Ton ohne Zeichen (Stefan 29.11.2026).
+  - Auf Karte und Talprofil sind geschlossen und ohne Angabe (hell, gestrichelter Rand, Fragezeichen) in Farbe und Form verschieden. Auf der Karte ist geschlossen gedämpftes Rot mit Kreuz, im Talprofil ein kleinerer Kopf im kühlen Eis-Ton; die Talprofil-Köpfe tragen keine Zeichen (Stefan 29.11.2026).
   - Karte und Talprofil haben eine Legende mit allen vier Zuständen.
   - Jeder Kartenmarker hat eine Tippfläche von mindestens 44 × 44 px, auf Handy und Desktop.
 packages:
