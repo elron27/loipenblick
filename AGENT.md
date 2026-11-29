@@ -82,7 +82,7 @@ Faustregel: **Gibt es im Repo schon ein Vorbild, das der Thread nachahmen kann, 
 
 ## 6. Projekt-Standardmodell
 
-**Entschieden am 29.11.2026: Weg A.** Stefan stellt in den Projekteinstellungen Sonnet 5.5 als Standard für neue Threads ein. Aufträge an Opus-Typen (Abschnitt 4) müssen darum ausdrücklich „Modell: Opus 5.5“ nennen.
+**Entschieden am 29.11.2026: Weg A.** Das Standardmodell für neue Threads steht seit dem 29.11.2026 in den Projekteinstellungen auf Sonnet 5.5 (vorher Opus 5.5, umgestellt vom Koordinator). Aufträge an Opus-Typen (Abschnitt 4) müssen darum ausdrücklich „Modell: Opus 5.5“ nennen.
 
 Zur Wahl standen:
 
