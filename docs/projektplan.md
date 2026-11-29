@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 28.11.2026.
+Stand: 29.11.2026.
 
 **So wird die Datei gepflegt**
 
@@ -26,7 +26,7 @@ Stand: 28.11.2026.
 - [ ] **Antworten der Quellen entscheiden** und alle `nur_test`-Quellen durchgehen (siehe Abschnitt 3). Checkliste Schritt 15 und 15a. Wer: `beide`.
 - [ ] **Elf noch nie angefragte Quellen anfragen** (St. Anton, Kitzbüheler Alpen, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, MySwitzerland, Nassfeld, Steiermark) und entscheiden, ob Engadin, Davos, MySwitzerland und Nassfeld bis zur Antwort `nur_test` werden (ihre Bedingungen verbieten öffentliche bzw. Datenbank-Nutzung). Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 2.3. Wer: `Stefan` entscheidet und verschickt, `Claude` passt Mails und `sources.yaml` an.
 - [ ] **Kufsteinerland**: Impressum untersagt die „Speicherung in Datenbanken“. Entscheiden, ob nach der Frist trotzdem gezeigt wird. Wer: `Stefan`.
-- [ ] **Datenschutz zu klären** ([datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 1): echte Log-Frist bei netcup im CCP nachsehen (`LOIPEN_LOG_TAGE`, Standard 7), photon.komoot.io einmal im Browser auf Nutzungsregeln prüfen, Impressum von steiermark.com und kitzbueheler-alpen.com im Browser suchen. Wer: `Stefan`.
+- [ ] **Datenschutz zu klären** ([datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 1): echte Log-Frist bei netcup im CCP nachsehen (`LOIPEN_LOG_TAGE`, Standard 7), Impressum von steiermark.com und kitzbueheler-alpen.com im Browser suchen. Wer: `Stefan`.
 - [ ] **Livegang freigeben** (Hauptadresse statt test., Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. Checkliste Schritt 16. Wer: `Stefan`.
 - [ ] **Am Livegang-Tag:** Google Search Console und Bing Webmaster anmelden, UptimeRobot auf Hauptadresse umstellen. Checkliste 16a–16c. Wer: `Stefan`.
 
