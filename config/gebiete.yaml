@@ -284,6 +284,11 @@ gebiete:
   lat: 47.7163
   lon: 11.7213
   tourist_url: https://www.tegernsee.com/bad-wiessee
+  # Handrecherche 28.11.2026 (Webcam nur als Link, U49)
+  webcams:
+  - name: 'Skizentrum Sonnenbichl, Blick über den Tegernsee (foto-webcam.eu)'
+    url: https://www.foto-webcam.eu/webcam/sonnenbichl/
+    geprueft_am: 2026-11-28
   nachbarn:
   - gmund
   - tegernsee
@@ -317,7 +322,7 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Kreuth, Blick auf die Loipe (foto-webcam.org)'
-    url: http://www.foto-webcam.org/webcam/kreuth/
+    url: https://www.foto-webcam.org/webcam/kreuth/
     geprueft_am: 2026-11-27
   nachbarn:
   - rottach-egern
@@ -573,7 +578,32 @@ gebiete:
     url: https://www.aschau.de/langlauf
     geprueft_am: 2026-11-27
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
+  # Handrecherche 28.11.2026: Sachrang-Webcams laut https://www.aschau.de/wetter (Betreiber terra-hd, Partner u. a. Bergsteigerdorf Sachrang)
   webcams:
+  - name: 'Sachrang-Loipe, Bergerhof, Blick nach Südwest über die Loipe (terra-hd)'
+    url: https://terra-hd.com/sachrang2/
+    geprueft_am: 2026-11-28
+  - name: 'Bergsteigerdorf Sachrang, Ortsmitte Mitterleiten, Blick zum Zahmen Kaiser (terra-hd)'
+    url: https://terra-hd.com/sachrang/
+    geprueft_am: 2026-11-28
+  - name: 'Kaiserblick Skilift, Talstation, Video (terra-hd)'
+    url: https://terra-hd.com/sachrang-kaiserblick/
+    geprueft_am: 2026-11-28
+  - name: 'Niederndorferberg (Tirol), Blick ins Priental nach Sachrang (terra-hd)'
+    url: https://terra-hd.com/niederndorferberg/
+    geprueft_am: 2026-11-28
+  - name: 'Sachrang-Reichenau, 900 m, Blick nach Süden (terra-hd)'
+    url: https://terra-hd.com/sachrang-reichenau/
+    geprueft_am: 2026-11-28
+  - name: 'Ölbergkapelle Sachrang (terra-hd)'
+    url: https://terra-hd.com/sachrang-oelberg/
+    geprueft_am: 2026-11-28
+  - name: 'Priener Hütte, Geigelstein Süd, 1410 m (terra-hd)'
+    url: https://terra-hd.com/priener-huette1
+    geprueft_am: 2026-11-28
+  - name: 'Priener Hütte, Geigelstein West, 1410 m (terra-hd)'
+    url: https://terra-hd.com/priener-huette2
+    geprueft_am: 2026-11-28
   - name: 'Aschau, Kampenwandbahn (feratel, Nachbarort)'
     url: https://www.feratel.com/en/webcams/germany/bavaria/aschau-kampenwandbahn-3010
     geprueft_am: 2026-11-27
@@ -626,6 +656,14 @@ gebiete:
   lat: 47.7613
   lon: 12.6436
   tourist_url: https://www.ruhpolding.de/schneebericht-ruhpolding
+  # Handrecherche 28.11.2026 (Webcams nur als Link, U49): Chiemgau Arena = Start Fritz-Fischer-Loipe
+  webcams:
+  - name: 'Chiemgau Arena (feratel)'
+    url: https://www.feratel.com/en/webcams/germany/bavaria/ruhpolding-chiemgau-arena-3350
+    geprueft_am: 2026-11-28
+  - name: 'Ruhpolding, Bojern (feratel)'
+    url: https://www.feratel.com/en/webcams/germany/bavaria/ruhpolding-bojern-3351
+    geprueft_am: 2026-11-28
   # Handrecherche 27.11.2026, Etappe 4
   verleih:
   - name: 'Sport Plenk (Langlaufausrüstung)'
@@ -916,10 +954,10 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Hochfelln Nord, Richtung Chiemsee (terra-hd)'
-    url: https://www.terra-hd.de/hochfelln
+    url: https://terra-hd.com/hochfelln/
     geprueft_am: 2026-11-27
   - name: 'Hochfelln Mittelstation (terra-hd)'
-    url: https://www.terra-hd.de/hochfelln-mittel/
+    url: https://terra-hd.com/hochfelln-mittel/
     geprueft_am: 2026-11-27
   nachbarn:
   - siegsdorf
@@ -960,7 +998,7 @@ gebiete:
   # Handrecherche 27.11.2026 (Webcams und Verleih nur als Link, U49/D10; quelle = Seite, die den Verleih nennt)
   webcams:
   - name: 'Siegsdorf, Blick von Osterham (terra-hd)'
-    url: https://www.terra-hd.de/siegsdorf/
+    url: https://terra-hd.com/siegsdorf/
     geprueft_am: 2026-11-27
   nachbarn:
   - bergen
@@ -1505,7 +1543,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Jennerbahn (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3004&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/berchtesgaden-jennerbahn-3004
     geprueft_am: 2026-11-27
   nachbarn:
   - berchtesgaden
@@ -1520,7 +1558,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Hochschwarzeck Ramsau (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3006&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/ramsau-bei-berchtesgaden-hochschwarzeck-3006
     geprueft_am: 2026-11-27
   nachbarn:
   - schoenau-am-koenigssee
@@ -1561,7 +1599,7 @@ gebiete:
   # Handrecherche 27.11.2026, Etappe 2 bzw. D25 (Hunde, Beleuchtung)
   webcams:
   - name: 'Lockstein Berchtesgaden (feratel)'
-    url: https://webtv.feratel.com/webtv/?cam=3007&design=v5
+    url: https://www.feratel.com/en/webcams/germany/bavaria/berchtesgaden-lockstein-3007
     geprueft_am: 2026-11-27
   - name: 'Jenner Süd (foto-webcam.eu)'
     url: https://www.foto-webcam.eu/webcam/jenner-sued/
@@ -1714,6 +1752,11 @@ gebiete:
   lat: 47.467
   lon: 11.485
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 6 (Webcam nur als Link, U49)
+  webcams:
+  - name: 'Hinterriß, Blick Richtung Eng und Karwendel (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/hinterriss-eng-5788
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '151'
@@ -1726,6 +1769,19 @@ gebiete:
   lat: 47.318
   lon: 11.694
   tourist_url: https://www.tirol.at
+  # Handrecherche 28.11.2026, Etappe 6 (Webcams nur als Link, U49; D25 Beleuchtung)
+  webcams:
+  - name: 'Weerberg, Schiestlhof, Blick auf Dorf und Sportanlagen (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/weerberg-schiestlhof-5782
+    geprueft_am: 2026-11-28
+  - name: 'Weerberg, Hüttegglift, 1500 m (feratel)'
+    url: https://www.feratel.com/en/webcams/austria/tyrol/weerberg-huettegglift-5783
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Schiestlhofloipe Weerberg (2,5 km, klassisch und Skating)'
+    zeiten: 'Fr und Sa 16:30 bis 21:00 Uhr'
+    url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schiestlhofloipe
+    geprueft_am: 2026-11-28
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '42'
@@ -2372,6 +2428,12 @@ gebiete:
   lat: 46.725
   lon: 12.222
   tourist_url: https://www.drei-zinnen.info
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Nordic Arena Toblach (Langlaufzentrum mit Verleih)'
+    url: https://www.suedtirol.com/skiurlaub-suedtirol/langlaufen/toblach
+    quelle: https://www.suedtirol.com/skiurlaub-suedtirol/langlaufen/toblach
+    geprueft_am: 2026-11-28
   # Handrecherche 28.11.2026, Etappe 2 Gebuehren Suedtirol (eur = Tageskarte an der Verkaufsstelle)
   loipengebuehr:
     eur: null
@@ -2680,6 +2742,12 @@ gebiete:
   lat: 46.435
   lon: 9.768
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: st-moritz
   name: St. Moritz und Celerina
@@ -2688,6 +2756,12 @@ gebiete:
   lat: 46.501
   lon: 9.855
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: pontresina
   name: Pontresina
@@ -2696,6 +2770,18 @@ gebiete:
   lat: 46.49
   lon: 9.899
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Schweiz/Suedtirol; Verleih nur als Link)
+  verleih:
+  - name: 'Fähndrich Sport (Langlaufausrüstung für Klassisch und Skating)'
+    url: https://engadin.ch/en/rent/faehndrich-sport-vermietung
+    quelle: https://engadin.ch/en/rent/faehndrich-sport-vermietung
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: samedan-bever
   name: Samedan und Bever
@@ -2704,6 +2790,18 @@ gebiete:
   lat: 46.54
   lon: 9.886
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Langlaufzentrum Samedan c/o Fähndrich Sport (Mietstation beim Loipeneinstieg)'
+    url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
+    quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-samedan-co-faehndrich-sport
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zuoz-s-chanf
   name: Zuoz, S-chanf und La Punt
@@ -2712,6 +2810,12 @@ gebiete:
   lat: 46.599
   lon: 9.967
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zernez
   name: Zernez
@@ -2720,6 +2824,18 @@ gebiete:
   lat: 46.708
   lon: 10.095
   tourist_url: https://www.engadin.ch
+  # Handrecherche 28.11.2026, Etappe 7
+  verleih:
+  - name: 'Langlaufzentrum Zernez (Vermietung von Langlaufausrüstung)'
+    url: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
+    quelle: https://www.graubuenden.ch/de/ausflugsziele/langlaufzentrum-zernez
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: davos
   name: Davos
@@ -2728,6 +2844,27 @@ gebiete:
   lat: 46.787
   lon: 9.827
   tourist_url: https://www.davos.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Webcam nur als Link, U49; D25)
+  webcams:
+  - name: 'Davos, Langlaufzentrum (feratel)'
+    url: https://www.feratel.com/en/webcams/switzerland/graubuenden/davos-i-langlaufzentrum-4312
+    geprueft_am: 2026-11-28
+  hunde:
+    erlaubt: false
+    text: 'nur auf den fünf Hundetrails (Islen, Frauenkirch, Landwasser-Trail, Frauenkircher Skating-Route, D''Höf)'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Nachtloipe Davos (2,8 km)'
+    zeiten: 'täglich 18:30 bis 21:00 Uhr'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 9; Woche CHF 40; Kinder und Jugendliche bis 16 frei'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: klosters
   name: Klosters
@@ -2736,6 +2873,18 @@ gebiete:
   lat: 46.86
   lon: 9.924
   tourist_url: https://www.davos.ch
+  # Handrecherche 28.11.2026, Etappe 7 (D25)
+  beleuchtet:
+  - name: 'Nachtloipe Klosters (3,1 km)'
+    zeiten: 'Di und Do bis 21:00 Uhr'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-centres
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 9; Woche CHF 40; Kinder und Jugendliche bis 16 frei'
+    url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: obergoms
   name: Obergoms (Oberwald bis Geschinen)
@@ -2744,6 +2893,27 @@ gebiete:
   lat: 46.514
   lon: 8.322
   tourist_url: https://www.goms.ch
+  # Handrecherche 28.11.2026, Etappe 7 (Webcam und Verleih nur als Link; D25)
+  webcams:
+  - name: 'Nordisches Zentrum Goms, Geschinen (goms.ch)'
+    url: https://www.goms.ch/en/webcam/webcam-nordisches-zentrum-goms
+    geprueft_am: 2026-11-28
+  verleih:
+  - name: 'Gommer Sport, Ulrichen (Verkauf und Verleih Langlaufausrüstung)'
+    url: https://www.goms.ch/en/poi/gommer-sport
+    quelle: https://www.goms.ch/en/poi/gommer-sport
+    geprueft_am: 2026-11-28
+  beleuchtet:
+  - name: 'Nachtloipe Ulrichen–Obergesteln (4,45 km)'
+    zeiten: '17:30 bis 21:30 Uhr'
+    url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/nachtloipe-ulrichen-obergesteln
+    geprueft_am: 2026-11-28
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 16 (inkl. MGBahn Oberwald bis Fiesch), 7 Tage CHF 77, Saison CHF 159; Kinder bis 16 frei'
+    url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: goms-muenster
   name: Münster und Reckingen
@@ -2752,6 +2922,12 @@ gebiete:
   lat: 46.464
   lon: 8.238
   tourist_url: https://www.goms.ch
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 16 (inkl. MGBahn Oberwald bis Fiesch), 7 Tage CHF 77, Saison CHF 159; Kinder bis 16 frei'
+    url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: gastein
   name: Gastein
@@ -2796,6 +2972,12 @@ gebiete:
   lat: 46.4925
   lon: 7.559
   tourist_url: https://snow.myswitzerland.com/schneebericht/adelboden-102/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 10, mit Gästekarte CHF 7; Woche CHF 30, Saison CHF 60 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: aeschi-aeschiried
   name: Aeschi / Aeschiried
@@ -2852,6 +3034,12 @@ gebiete:
   lat: 46.7837
   lon: 9.6789
   tourist_url: https://snow.myswitzerland.com/schneebericht/arosa-lenzerheide-123/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Loipenpass Lenzerheide ab CHF 10'
+    url: https://www.arosalenzerheide.swiss/en/Lenzerheide/Winter/Cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: brigels
   name: Brigels
@@ -2988,6 +3176,12 @@ gebiete:
   lat: 46.7953
   lon: 10.2892
   tourist_url: https://snow.myswitzerland.com/schneebericht/engadin-scuol-zernez-60/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
+    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: engelberg
   name: Engelberg
@@ -3020,6 +3214,12 @@ gebiete:
   lat: 46.4675
   lon: 7.2821
   tourist_url: https://snow.myswitzerland.com/schneebericht/ferienregion-gstaad-227/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tagespass Saanenmöser bis Reusch CHF 10, 7 Tage CHF 45, Saison CHF 80'
+    url: https://www.gstaad.ch/en/winter/cross-country-skiing.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: flumserberg
   name: Flumserberg
@@ -3124,6 +3324,12 @@ gebiete:
   lat: 46.5913
   lon: 7.3376
   tourist_url: https://snow.myswitzerland.com/schneebericht/jaunpass-boltigen-226/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Jaunpass CHF 10, Woche CHF 50, Saison CHF 80 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: kandersteg
   name: Kandersteg
@@ -3132,6 +3338,12 @@ gebiete:
   lat: 46.4938
   lon: 7.6733
   tourist_url: https://snow.myswitzerland.com/schneebericht/kandersteg-96/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte CHF 12, mit Gästekarte CHF 10; Woche CHF 45 bzw. 40; Saison CHF 90 (Preise ab 16 Jahren); Sunnbüel und Oeschinensee-Läger kostenlos'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: kiental-ramslauenen
   name: Kiental-Ramslauenen
@@ -3204,6 +3416,12 @@ gebiete:
   lat: 46.4532
   lon: 7.4373
   tourist_url: https://snow.myswitzerland.com/schneebericht/lenk-im-simmental-94/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Lenk CHF 12, mit Simmental Card CHF 10; Woche CHF 50 bzw. 45; Saison Lenk–Zweisimmen CHF 90 (Preise ab 16 Jahren)'
+    url: https://adelboden-lenk-kandersteg.ch/en/activities/winter/cross-country-skiing/cross-country-ski-pass
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: les-breuleux
   name: Les Breuleux
@@ -3372,6 +3590,12 @@ gebiete:
   lat: 46.0922
   lon: 7.958
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-almagell-270/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saas-fee
   name: Saas-Fee
@@ -3380,6 +3604,12 @@ gebiete:
   lat: 46.1057
   lon: 7.9277
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-fee-176/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saas-grund
   name: Saas-Grund
@@ -3388,6 +3618,12 @@ gebiete:
   lat: 46.128
   lon: 7.9384
   tourist_url: https://snow.myswitzerland.com/schneebericht/saas-grund-175/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Tageskarte Saastal CHF 14, mit SaastalCard CHF 7; Woche CHF 44 bzw. 22; Kinder bis 16 frei'
+    url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: saignelegier
   name: Saignelégier
@@ -3540,6 +3776,12 @@ gebiete:
   lat: 46.5528
   lon: 7.3712
   tourist_url: https://snow.myswitzerland.com/schneebericht/zweisimmen-sparenmoos-384/
+  # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
+  loipengebuehr:
+    eur: null
+    text: 'Regionalpass Saanenmöser bis Reusch und Sparenmoos: 7 Tage CHF 45, Saison CHF 80'
+    url: https://www.gstaad.ch/en/winter/cross-country-skiing.html
+    geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 
 # Kaernten (P28, 13.11.2026): Orte des Wintersportberichts Nassfeld-Pressegger See; Mitte = Ortsmitte

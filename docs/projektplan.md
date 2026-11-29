@@ -16,7 +16,7 @@ Stand: 28.11.2026.
 
 ### Priorität 1: bis zum Livegang am 11.12.
 
-- [ ] **Loipen näher recherchieren, weitere Etappen**: Mieming, Silberregion Karwendel, Hinterriß, dann Südostbayern und Salzburger Land; Verleih-Lücken Inzell und Berchtesgadener Land. Etappen 1–4 erledigt (PR #57, PR #61), Stand und Lücken in [recherche-handdaten-2026-11-27.md](recherche-handdaten-2026-11-27.md). Wer: `Claude`, gut für freie Kapazität.
+- [ ] **Loipen näher recherchieren, weitere Etappen**: Salzburger Land (Gastein), weitere Gebiete in der Schweiz und Südtirol, Celerina als Gebiet; Verleih-Lücken Inzell, Tegernseer Tal und Berchtesgadener Land. Etappen 1–7 erledigt (PR #57, PR #61, PR #66, Etappen 6–7 am 28.11.), Stand und Lücken in [recherche-handdaten-2026-11-27.md](recherche-handdaten-2026-11-27.md). Wer: `Claude`, gut für freie Kapazität.
 - [x] **NAS aktualisieren**, damit die Testseite den aktuellen Stand zeigt (zuletzt war sie mehrere Versionen hinterher). Ablauf in [nas-update.md](nas-update.md). Wer: `Stefan`.
 - [x] **Absturz-Log am NAS einschalten** (B34): Image neu holen ([nas-update.md](nas-update.md)). Danach steht das Log in `backup/logs/worker.log`, mit der neuen `docker-compose.yml` in `logs/worker.log` neben der `.env`. Für die Mail die `LOIPEN_SMTP_*`-Werte eintragen (Abschnitt 2). Wer: `Stefan`, Claude führt Schritt für Schritt.
 - [x] **Impressum-Adresse klären** (eigene Adresse oder Familienadresse mit Zustellungsvollmacht). Checkliste Schritt 3. Wer: `Stefan`.
@@ -32,7 +32,7 @@ Stand: 28.11.2026.
 
 ### Priorität 2: bald, aber kein Livegang-Hindernis
 
-- [ ] **Parken und Gebühren weiter recherchieren**: Schweiz (Loipenpass), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken über tirol.at, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
+- [ ] **Parken und Gebühren weiter recherchieren**: Schweiz-Rest (Etappe 3 erledigt; Wallis, Zentralschweiz, Jura, Waadt offen), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken über tirol.at, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
 - [ ] **Parkinfo je Gebiet ohne Koordinate anzeigen?** (z. B. „Tannheimer Tal Ticket 5 € für 24 h per App“). Heute zeigt die Seite nur Parkplätze mit Koordinate. Wer: `Stefan` entscheidet.
 - [ ] **„Infos nachtragen“ für Besucher** (fehlende Angaben zu Parken, Gebühr, Webcam, Verleih melden). Gibt es noch nicht als Anforderung. Wer: `Claude` macht einen kleinen Plan, `Stefan` gibt frei.
 - [ ] **Mail-Abo und „Angabe falsch? Melden“ einschalten** (gebaut, aber aus): Postfach `abo@`, SMTP-Werte in die .env. Checkliste 10a. Wer: `Stefan`.
@@ -116,8 +116,10 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
 - [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
+- [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
+- [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
+- [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
 - [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
-
 - [x] 28.11. Parken und Loipengebühren recherchiert: 26 Gebiete neu mit Loipengebühr (jetzt 40), u. a. Seefeld/Leutasch, Ötztal, Pitztal, Osttirol, Zugspitz Arena, Tannheimer Tal, Gastein, Ramsau, Tauplitz, Inzell, Chieming; Parkplatz Aschauerweiher; Saisonprüfung liest „Euro 12,00“ – PR #64
 - [x] 28.11. Nutzungsbedingungen aller öffentlich gezeigten Quellen geprüft (Tabelle mit Risiko und Empfehlung), Datenschutz-Vorlage mit dem Code abgeglichen: Online-Ortssuche (Photon) ergänzt und in der CSP freigegeben, Standort und Browser-Speicher präzisiert – [datenschutz-und-quellen.md](datenschutz-und-quellen.md), PR #62
 - [x] 27.11. Loipen-Recherche Etappe 4: St. Johann, Seefeld, Leutasch, Tux, Gerlos, Verleih Ruhpolding/Berchtesgaden, Webcams Pillerseetal – PR #61
