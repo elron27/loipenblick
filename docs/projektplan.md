@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 28.11.2026.
+Stand: 29.11.2026.
 
 **So wird die Datei gepflegt**
 
@@ -114,6 +114,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 29.11. Modellwahl je Aufgabentyp ausgewertet (PRs #2–#72, alles lief auf Opus 5.5) und in AGENT.md festgehalten, CLAUDE.md Regel 2a; Stefan wählt Sonnet 5.5 als Standard, Koordinator hat die Projekteinstellung umgestellt – PR #73
 - [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71
 - [x] 28.11. Karte und Talprofil: geschlossen auf der Karte rot mit Kreuz, im Talprofil sanft im Eis-Ton (Stefan 29.11.), ohne Angabe hell gestrichelt, Legende, Marker mit 44-px-Tippfläche (U50) – PR #63
 - [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
