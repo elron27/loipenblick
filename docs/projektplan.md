@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 27.11.2026.
+Stand: 28.11.2026.
 
 **So wird die Datei gepflegt**
 
@@ -16,7 +16,7 @@ Stand: 27.11.2026.
 
 ### Priorität 1: bis zum Livegang am 11.12.
 
-- [ ] **Loipen näher recherchieren, weitere Etappen**: Mieming, Silberregion Karwendel, Hinterriß, dann Südostbayern und Salzburger Land; Verleih-Lücken Inzell und Berchtesgadener Land. Etappen 1–4 erledigt (PR #57, PR #61), Stand und Lücken in [recherche-handdaten-2026-11-27.md](recherche-handdaten-2026-11-27.md). Wer: `Claude`, gut für freie Kapazität.
+- [ ] **Loipen näher recherchieren, weitere Etappen**: Salzburger Land (Gastein), weitere Gebiete in der Schweiz und Südtirol, Celerina als Gebiet; Verleih-Lücken Inzell, Tegernseer Tal und Berchtesgadener Land. Etappen 1–7 erledigt (PR #57, PR #61, PR #66, Etappen 6–7 am 28.11.), Stand und Lücken in [recherche-handdaten-2026-11-27.md](recherche-handdaten-2026-11-27.md). Wer: `Claude`, gut für freie Kapazität.
 - [x] **NAS aktualisieren**, damit die Testseite den aktuellen Stand zeigt (zuletzt war sie mehrere Versionen hinterher). Ablauf in [nas-update.md](nas-update.md). Wer: `Stefan`.
 - [x] **Absturz-Log am NAS einschalten** (B34): Image neu holen ([nas-update.md](nas-update.md)). Danach steht das Log in `backup/logs/worker.log`, mit der neuen `docker-compose.yml` in `logs/worker.log` neben der `.env`. Für die Mail die `LOIPEN_SMTP_*`-Werte eintragen (Abschnitt 2). Wer: `Stefan`, Claude führt Schritt für Schritt.
 - [x] **Impressum-Adresse klären** (eigene Adresse oder Familienadresse mit Zustellungsvollmacht). Checkliste Schritt 3. Wer: `Stefan`.
@@ -24,11 +24,16 @@ Stand: 27.11.2026.
 - [x] **Testseite auf Handy und PC durchklicken** (Standort, Karte, Impressum, Datenschutz, Push, Zähler). Checkliste Schritt 12. Wer: `Stefan`.
 - [ ] **Wortlaut DWD-Quellenhinweis** auf dwd.de nachsehen und in einen Thread schreiben. Checkliste Schritt 14. Wer: `Stefan`.
 - [ ] **Antworten der Quellen entscheiden** und alle `nur_test`-Quellen durchgehen (siehe Abschnitt 3). Checkliste Schritt 15 und 15a. Wer: `beide`.
+- [ ] **Elf noch nie angefragte Quellen anfragen** (St. Anton, Kitzbüheler Alpen, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, MySwitzerland, Nassfeld, Steiermark) und entscheiden, ob Engadin, Davos, MySwitzerland und Nassfeld bis zur Antwort `nur_test` werden (ihre Bedingungen verbieten öffentliche bzw. Datenbank-Nutzung). Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 2.3. Wer: `Stefan` entscheidet und verschickt, `Claude` passt Mails und `sources.yaml` an.
+- [ ] **Kufsteinerland**: Impressum untersagt die „Speicherung in Datenbanken“. Entscheiden, ob nach der Frist trotzdem gezeigt wird. Wer: `Stefan`.
+- [ ] **Datenschutz zu klären** ([datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 1): echte Log-Frist bei netcup im CCP nachsehen (`LOIPEN_LOG_TAGE`, Standard 7), photon.komoot.io einmal im Browser auf Nutzungsregeln prüfen, Impressum von steiermark.com und kitzbueheler-alpen.com im Browser suchen. Wer: `Stefan`.
 - [ ] **Livegang freigeben** (Hauptadresse statt test., Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. Checkliste Schritt 16. Wer: `Stefan`.
 - [ ] **Am Livegang-Tag:** Google Search Console und Bing Webmaster anmelden, UptimeRobot auf Hauptadresse umstellen. Checkliste 16a–16c. Wer: `Stefan`.
 
 ### Priorität 2: bald, aber kein Livegang-Hindernis
 
+- [ ] **Parken und Gebühren weiter recherchieren**: Schweiz-Rest (Etappe 3 erledigt; Wallis, Zentralschweiz, Jura, Waadt offen), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken (Etappe 4 erledigt; offen Kufsteinerland, Wilder Kaiser, Alpbachtal, Zillertal, St. Anton, Stubai, Kühtai, Imst, Kaunertal, Lechtal), Kärnten und Steiermark-Rest, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
+- [ ] **Parkinfo je Gebiet ohne Koordinate anzeigen?** (z. B. „Tannheimer Tal Ticket 5 € für 24 h per App“). Heute zeigt die Seite nur Parkplätze mit Koordinate. Wer: `Stefan` entscheidet.
 - [ ] **„Infos nachtragen“ für Besucher** (fehlende Angaben zu Parken, Gebühr, Webcam, Verleih melden). Gibt es noch nicht als Anforderung. Wer: `Claude` macht einen kleinen Plan, `Stefan` gibt frei.
 - [ ] **Mail-Abo und „Angabe falsch? Melden“ einschalten** (gebaut, aber aus): Postfach `abo@`, SMTP-Werte in die .env. Checkliste 10a. Wer: `Stefan`.
 - [ ] **Push für Besucher einschalten**: `LOIPEN_PUSH_PRAEFIX` setzen, mit ntfy-App testen. Checkliste 10b. Wer: `Stefan`.
@@ -89,7 +94,6 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ## 4. Backlog (später)
 
 - [ ] **Dezember: zweiter Satz Schnappschüsse** mit echtem Schnee und echten Saisonwörtern (P18 AK 2). Wer: `Claude`.
-- [ ] **Nutzungsbedingungen aller Quellen prüfen** vor der öffentlichen Seite (inkl. steiermark.com). Wer: `Claude`.
 - [ ] **Nur am NAS prüfbar:** Hyper-Backup-Ordner, echte .env, Push in der Handy-App, Dauerbetrieb. Wer: `Stefan`.
 - [ ] **Workflow „Live-Prüfung“** einmal von Hand starten; optional Repo-Variable `LOIPEN_USER_AGENT`. Wer: `Stefan` (ein Klick auf GitHub unter „Actions“).
 - [ ] **Let's Encrypt für die Hauptadresse** prüfen und „HTTP auf HTTPS“ an. Für test. läuft es schon. Wer: `Stefan`.
@@ -99,6 +103,10 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **SEO Phasen 3–5** (Themenseiten, Outreach beim ersten großen Schneefall, Messen). Noch nicht freigegeben. Wer: `Stefan` gibt frei.
 - [ ] **Schneekarte:** 7 Tage Sammeln beobachten, Archive nachladen, danach vier Designs zur Auswahl. Wer: `Claude`, Auswahl `Stefan`.
 - [ ] **Cookies mit Banner** nur, falls der Besucherzähler nicht reicht (E-14, B18). Wer: `Stefan` entscheidet.
+- [ ] **Endziel: ganzer deutschsprachiger Raum** (DE, AT, CH, LI, Südtirol; Stefan 27.11.). Gesamtkarte in [recherche-neue-regionen-2026-11-27.md](recherche-neue-regionen-2026-11-27.md).
+- [ ] **Etappe Mittelgebirge:** 1) Bayerischer Wald und 2) Fichtelgebirge erledigt (PR #59/#65, nur Testseite; tourinfra-Stammdaten für 328 Loipen und OSM-Auszug mit 48 Haltestellen, 48 Parkplätzen und 5 Verleihen gesammelt), 3) Folgerecherche ThüCAT/Thüringer Wald, Vorarlberg, Salzkammergut/Oberösterreich, Erzgebirge, 4) Outdooractive-Partnerzugang klären (Schwarzwald, Thüringer Wald), 5) Harz, Sauerland, Augsburg als Handangabe, Rhön und Alb zuletzt. Wer: `Claude`, Freigabe `Stefan`.
+- [ ] **Augsburg:** Welche Loipe ist gemeint? Dann als Gebiet mit Handangaben. Wer: `Stefan` sagt es.
+- [ ] **Erlaubnis-Mails** an Bayerischer Wald und Fichtelgebirge vor dem öffentlichen Zeigen. Entwurf fertig (Projektdateien `livegang/vorbereitung/erlaubnis-mails-p44.md`, nennt den tourinfra-Weg wegen der Chiemgau-Rückfrage), Adressen aus dem Impressum einsetzen. Wer: `Stefan` versendet.
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
 
 ---
@@ -108,6 +116,14 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
 - [x] 28.11. Karte und Talprofil: geschlossen auf der Karte rot mit Kreuz, im Talprofil sanft im Eis-Ton (Stefan 29.11.), ohne Angabe hell gestrichelt, Legende, Marker mit 44-px-Tippfläche (U50) – PR #63
+- [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
+- [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
+- [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
+- [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
+- [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
+- [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
+- [x] 28.11. Parken und Loipengebühren recherchiert: 26 Gebiete neu mit Loipengebühr (jetzt 40), u. a. Seefeld/Leutasch, Ötztal, Pitztal, Osttirol, Zugspitz Arena, Tannheimer Tal, Gastein, Ramsau, Tauplitz, Inzell, Chieming; Parkplatz Aschauerweiher; Saisonprüfung liest „Euro 12,00“ – PR #64
+- [x] 28.11. Nutzungsbedingungen aller öffentlich gezeigten Quellen geprüft (Tabelle mit Risiko und Empfehlung), Datenschutz-Vorlage mit dem Code abgeglichen: Online-Ortssuche (Photon) ergänzt und in der CSP freigegeben, Standort und Browser-Speicher präzisiert – [datenschutz-und-quellen.md](datenschutz-und-quellen.md), PR #62
 - [x] 27.11. Loipen-Recherche Etappe 4: St. Johann, Seefeld, Leutasch, Tux, Gerlos, Verleih Ruhpolding/Berchtesgaden, Webcams Pillerseetal – PR #61
 - [x] 27.11. Worker-Absturz behoben (Loipenseite scheiterte an OSM-Parkplätzen ohne Gebühr, Absturz bei jedem Start; kaputte Einzelseiten stoppen den Lauf nicht mehr). Log zusätzlich in `logs/worker.log` (rotierend), Mail mit Traceback und Log bei Absturz, hartem Abbruch und gesammelten Fehlern, Geheimnisse geschwärzt; ein Fehler im ersten Lauf beendet den Container nicht mehr (B34) – PR #60
 - [x] 27.11. Loipen näher recherchiert, Etappen 1–3 (Tegernsee bis Fuschlsee, Berchtesgaden, Kitzbüheler Alpen, Wilder Kaiser, Pillerseetal, Alpbachtal, Wildschönau): 36 Webcams, 10 Verleihe, Gebühren, Merkmale Einkehr/Familie; neue Felder Hunderegel und beleuchtete Loipen (D25) – PR #57
