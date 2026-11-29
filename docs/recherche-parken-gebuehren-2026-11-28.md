@@ -131,3 +131,7 @@ Saisonprüfung (B32) wird er automatisch gegengeprüft.
 
 Nicht abrufbar oder ohne Angabe: kufstein.com, wilderkaiser.info, fuegen.at, zillertalarena.com (Abruf scheitert),
 Schladming außer Ramsau (Pressetext 13.11. ohne Preise), Balderschwang und Hörnerdörfer (nur Links, kein Betrag).
+
+Stand nach Etappe 4: 71 von 267 Gebieten haben eine Loipengebühr (Etappen 1–4, PR #64, #67, #68, #69).
+Nächste sinnvolle Schritte: Tirol-Rest (Kufsteinerland, Wilder Kaiser, Zillertal, St. Anton, Stubai) über
+tirol.at-Loipenseiten, Kärnten- und Steiermark-Rest, Schweiz-Rest (Wallis, Zentralschweiz, Jura), Südostbayern-Lücken.
