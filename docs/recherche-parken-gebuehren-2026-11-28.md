@@ -115,3 +115,23 @@ vermutlich Vorverkauf); er ist deshalb nirgends eingetragen.
 
 Nicht eingetragen: Andermatt (nur Wochenpass Urserental ab CHF 50, Sedrun nicht genannt), Engelberg (keine Preise),
 übrige Schweizer Gebiete nicht gesucht.
+
+## Etappe 4 (29.11.2026 nachts): Tirol-Lücken und Kärnten
+
+| Gebiet | Loipengebühr | Quelle |
+|---|---|---|
+| Kitzbühel | jetzt kostenlos (statt nur Sportloipe): „Langlaufen in Kitzbühel ist kostenlos“, 70 km | kitzbuehel.com (Schnappschuss 19.11. in tests/fixtures) |
+| Wipptal | kostenlos (alle ausgewiesenen Loipen) | wipptal.at |
+| Paznaun (Ischgl, Galtür) | 9 € pro Tag, ab 14 Uhr 3 €, Woche 36 €; 50 bis 70 kostenlose Parkplätze an der Galtürer Bergbahn | ischgl.com |
+| Hall-Wattens | Panoramaloipe Rinn kostenlos, übrige ohne Angabe (`eur` leer) | innsbruck.info |
+| Weissensee (Kärnten) | Tagesgäste ab 12 Jahren 9 € Unterstützungsbeitrag (Tagesarmband), PremiumCard-Gäste frei | weissensee.com |
+
+Weissensee stammt aus einer Zusammenfassung des Web-Abrufs, die den Satz mit Betrag wörtlich zitiert; bei der
+Saisonprüfung (B32) wird er automatisch gegengeprüft.
+
+Nicht abrufbar oder ohne Angabe: kufstein.com, wilderkaiser.info, fuegen.at, zillertalarena.com (Abruf scheitert),
+Schladming außer Ramsau (Pressetext 13.11. ohne Preise), Balderschwang und Hörnerdörfer (nur Links, kein Betrag).
+
+Stand nach Etappe 4: 71 von 267 Gebieten haben eine Loipengebühr (Etappen 1–4, PR #64, #67, #68, #69).
+Nächste sinnvolle Schritte: Tirol-Rest (Kufsteinerland, Wilder Kaiser, Zillertal, St. Anton, Stubai) über
+tirol.at-Loipenseiten, Kärnten- und Steiermark-Rest, Schweiz-Rest (Wallis, Zentralschweiz, Jura), Südostbayern-Lücken.
