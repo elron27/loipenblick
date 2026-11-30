@@ -49,6 +49,9 @@ Erlaubnis-Status in `sources.yaml` (`nutzung.erlaubnis`):
 | Steiermark Tourismus | steiermark.com | Loipenstatus Tourenportal | noch suchen | nicht angefragt | |
 | Tourismusverband Ostbayern e.V. (Bayerischer Wald) | tourinfra Loipenmanager `bayerischer-wald` (253 Loipen, 11 Gebiete) | Loipenstatus, Strecken | Adresse aus dem Impressum von bayerischer-wald.de ergänzen (Sitz Regensburg) | **nicht angefragt**, Entwurf liegt bereit | Seit 28.11.2026 angebunden, `nur_test` (P44, E-24). Entwurf: Projektdateien `livegang/vorbereitung/erlaubnis-mails-p44.md`. |
 | Tourismuszentrale Fichtelgebirge e.V. | tourinfra Loipenmanager `fichtelgebirge` (75 Loipen, 5 Gebiete) | Loipenstatus, Strecken | Adresse aus dem Impressum von fichtelgebirge.bayern ergänzen (Sitz Fichtelberg, Tel. +49 9272 969030) | **nicht angefragt**, Entwurf liegt bereit | Seit 28.11.2026 angebunden, `nur_test` (P44, E-24). |
+| Ammergauer Alpen GmbH | tourinfra Loipenmanager `ammergau` (27 Loipen, 3 Gebiete) | Loipenstatus, Strecken | Adresse aus dem Impressum von ammergauer-alpen.de ergänzen | **nicht angefragt** | Seit 30.11.2026 angebunden, `nur_test` (P45, E-24). Nennt dieselbe Quelle wie die Seite `ammergauer-alpen.de/langlaufen/loipenbericht` (dort nur mit Cookies sichtbar). Frage wie bei Chiemgau: tourinfra-Weg nennen. |
+| Alpenwelt Karwendel GmbH (Mittenwald, Krün, Wallgau) | alpenwelt-karwendel.de/loipen-pistenbericht-bayern | Loipenstatus, Länge, Technik, Stand | Adresse aus dem Impressum von alpenwelt-karwendel.de ergänzen | **nicht angefragt** | Seit 30.11.2026 angebunden, `nur_test` (P45). robots.txt erlaubt den Abruf; Nutzungsbedingungen noch nicht geprüft. Keine Koordinaten auf der Seite. |
+| Tourist Information Kochel a. See / Walchensee | zwei-seen-land.de (Tourenseiten Loipe Kochel, Loipe Walchensee) | Loipenstatus, Länge | Adresse aus dem Impressum von kochel.de ergänzen | **nicht angefragt** | Seit 30.11.2026 angebunden, `nur_test` (P45). Nur zwei Loipen. |
 
 ## 2. Daten ohne Anfrage, aber mit Pflichten
 
@@ -86,6 +89,9 @@ nicht gewünscht ist, gilt das für alle zehn:
 | `ramsau` | TVB Ramsau am Dachstein | nicht angefragt |
 | `bayerischer-wald` | Tourismusverband Ostbayern e.V. | `nur_test` seit 28.11.2026, nicht angefragt (P44) |
 | `fichtelgebirge` | Tourismuszentrale Fichtelgebirge e.V. | `nur_test` seit 28.11.2026, nicht angefragt (P44) |
+| `ammergauer-alpen` | Ammergauer Alpen GmbH | `nur_test` seit 30.11.2026, nicht angefragt (P45) |
+| `alpenwelt-karwendel` | Alpenwelt Karwendel GmbH | `nur_test` seit 30.11.2026, nicht angefragt (P45) |
+| `zwei-seen-land` | Tourist Information Kochel a. See / Walchensee | `nur_test` seit 30.11.2026, nicht angefragt (P45) |
 
 ## 4. Ortsseiten für die Querprüfung von tirol.at (in Arbeit)
 

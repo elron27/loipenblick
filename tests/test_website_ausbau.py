@@ -120,7 +120,7 @@ def test_p13_abdeckung_je_region(seite):
     zeilen = seite.locator("table.tab tbody tr").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
-    assert len(zeilen) == 60  # P44: Bayerischer Wald, Fichtelgebirge; Bayerisches Inntal (30.11.)
+    assert len(zeilen) == 63  # P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land")).split("\t")
     assert berchtesgaden[1:] == ["5", "0", "0", "5", "0"]
     assert "Tirol Werbung (tirol.at)" in text(seite)
@@ -141,7 +141,7 @@ def test_u32_karte_laedt_strecken_nur_fuer_die_gewaehlte_region(seite):
     seite.open("#/karte")  # ohne Wahl: nur Regionen mit Streckenverlauf (U36), nicht alle
     seite.wait_for_selector("#map .mk, #map .mkc")
     seite.wait_for_timeout(500)
-    assert 0 < len(strecken_abrufe(seite)) < 10
+    assert 0 < len(strecken_abrufe(seite)) < 11  # P45: elf Regionen mit Strecken, nicht alle auf einmal
 
 
 # ---------- U32 AK 1: 750 Loipen ----------
