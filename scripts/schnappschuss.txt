@@ -27,3 +27,35 @@ tests/fixtures/recherche-2026-11-27/regionen/bergfex-rhoen.html https://www.berg
 tests/fixtures/recherche-2026-11-27/regionen/bergfex-albdonau.html https://www.bergfex.com/baden-wuerttemberg/langlaufen/alb-donau-kreis/loipen/
 tests/fixtures/recherche-2026-11-27/regionen/snow-online-harz.html https://www.snow-online.com/trail-reports/harz
 tests/fixtures/recherche-2026-11-27/regionen/muenchen-langlauf.html https://www.muenchen.de/freizeit/langlauf
+
+# Runde 29 (30.11.2026): restliche Allgaeu-Gebiete - Startseiten und Winterseiten der Orte (Quellensuche)
+tests/fixtures/recherche-2026-11-30/allgaeu/oberstaufen-de.html https://www.oberstaufen.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/immenstadt-de.html https://www.immenstadt.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/alpsee-gruenten-de.html https://www.alpsee-gruenten.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/kempten-de.html https://www.kempten.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/lindenberg-de.html https://www.lindenberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/wangen-de.html https://www.wangen.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/leutkirch-de.html https://www.leutkirch.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/kisslegg-de.html https://www.kisslegg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/nesselwang-de.html https://www.nesselwang.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/lechbruck-de-winter-sport-html.html https://www.lechbruck.de/winter-sport.html
+tests/fixtures/recherche-2026-11-30/allgaeu/seeg-de.html https://www.seeg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/schwangau-de.html https://www.schwangau.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/halblech-de.html https://www.halblech.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/kaufbeuren-de.html https://www.kaufbeuren.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/ottobeuren-de.html https://www.ottobeuren.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/bad-woerishofen-de.html https://www.bad-woerishofen.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/buchenberg-de.html https://www.buchenberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/wiggensbach-de.html https://www.wiggensbach.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/weitnau-de.html https://www.weitnau.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/oy-mittelberg-de.html https://www.oy-mittelberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/rettenberg-de.html https://www.rettenberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/sonthofen-de.html https://www.sonthofen.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/allgaeu-de.html https://www.allgaeu.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/allgaeuer-seenland-de.html https://www.allgaeuer-seenland.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/oberthingau-de.html https://www.oberthingau.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/marktoberdorf-de.html https://www.marktoberdorf.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/buchloe-de.html https://www.buchloe.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/sulzberg-at.html https://www.sulzberg.at/
+tests/fixtures/recherche-2026-11-30/allgaeu/weiler-simmerberg-de.html https://www.weiler-simmerberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu/heimenkirch-de.html https://www.heimenkirch.de/
