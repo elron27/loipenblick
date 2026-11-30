@@ -1284,3 +1284,121 @@ FEHLER The read operation timed out https://www.kaufbeuren.de/
 200   137228 tests/fixtures/recherche-2026-11-30/allgaeu/weiler-simmerberg-de.html https://www.weiler-simmerberg.de/
 200 https://www.heimenkirch.de/robots.txt
 200    18558 tests/fixtures/recherche-2026-11-30/allgaeu/heimenkirch-de.html https://www.heimenkirch.de/
+# Lauf 2026-11-30 07:48 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://module.tourinfra.com/robots.txt
+200   832351 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-arberland.json https://module.tourinfra.com/arberland/inc/ajax.php?ajaxtype=getLoipenmanager
+200  1602457 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-bayerischer-wald.json https://module.tourinfra.com/bayerischer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-bayerwald.json https://module.tourinfra.com/bayerwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-ferienregion-nationalpark.json https://module.tourinfra.com/ferienregion-nationalpark/inc/ajax.php?ajaxtype=getLoipenmanager
+200   304717 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-rhoen.json https://module.tourinfra.com/rhoen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-thueringer-wald.json https://module.tourinfra.com/thueringer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-harz.json https://module.tourinfra.com/harz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-schwarzwald.json https://module.tourinfra.com/schwarzwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-hochschwarzwald.json https://module.tourinfra.com/hochschwarzwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-schwaebische-alb.json https://module.tourinfra.com/schwaebische-alb/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-sauerland.json https://module.tourinfra.com/sauerland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-erzgebirge.json https://module.tourinfra.com/erzgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-27/regionen/tourinfra-oberhof.json https://module.tourinfra.com/oberhof/inc/ajax.php?ajaxtype=getLoipenmanager
+200 https://www.thueringer-wald.com/robots.txt
+200   205827 tests/fixtures/recherche-2026-11-27/regionen/thueringer-wald-langlauf-aktuell.html https://www.thueringer-wald.com/langlauf-aktuell
+200 https://thueringer-wald.com/robots.txt
+200   195718 tests/fixtures/recherche-2026-11-27/regionen/thueringer-wald-ski-nordisch.html https://thueringer-wald.com/ski-nordisch
+200 https://arberland-bayerischer-wald.de/robots.txt
+410   168573 tests/fixtures/recherche-2026-11-27/regionen/arberland-langlauf.html https://arberland-bayerischer-wald.de/cross-country-skiing-in-the-arberland/150/5579/21570
+200 https://ferienregion-nationalpark.de/robots.txt
+200   253943 tests/fixtures/recherche-2026-11-27/regionen/ferienregion-nationalpark-langlauf.html https://ferienregion-nationalpark.de/en/discover/time-out-in-the-holiday-region-bavarian-forest-national-park-hiking-discovering-and-experiencing-for-the-whole-family/cross-country-skiing-on-beautiful-trails-in-the-bavarian-forest.html
+200 https://bodenmais.de/robots.txt
+200   329007 tests/fixtures/recherche-2026-11-27/regionen/bodenmais-langlaufen.html https://bodenmais.de/en/sport-gesundheit/wintersport/langlaufen
+200 https://www.hochschwarzwald.de/robots.txt
+200   271283 tests/fixtures/recherche-2026-11-27/regionen/hochschwarzwald-langlauf.html https://www.hochschwarzwald.de/en/things-to-do/winter-activities/cross-country-skiing
+200 https://www.schwarzwald-tourismus.info/robots.txt
+200  1238237 tests/fixtures/recherche-2026-11-27/regionen/schwarzwald-tourismus-langlauf.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/langlauf
+200 https://www.harzinfo.de/robots.txt
+200   397966 tests/fixtures/recherche-2026-11-27/regionen/harzinfo-sonnenloipe.html https://www.harzinfo.de/en/tour/sonnenloipe-braunlage
+200 https://www.schmallenberger-sauerland.de/robots.txt
+200   161651 tests/fixtures/recherche-2026-11-27/regionen/schmallenberg-wintersport.html https://www.schmallenberger-sauerland.de/en/experience/active-offers/winter-sports
+200 https://www.bergfex.com/robots.txt
+403     5660 tests/fixtures/recherche-2026-11-27/regionen/bergfex-bayern-langlauf.html https://www.bergfex.com/bayern/langlaufen/mauth-finsterau/loipen/7807/
+403     5630 tests/fixtures/recherche-2026-11-27/regionen/bergfex-rhoen.html https://www.bergfex.com/hessen/langlaufen/rhoen/loipen/3460/
+403     5703 tests/fixtures/recherche-2026-11-27/regionen/bergfex-albdonau.html https://www.bergfex.com/baden-wuerttemberg/langlaufen/alb-donau-kreis/loipen/
+200 https://www.snow-online.com/robots.txt
+200    81316 tests/fixtures/recherche-2026-11-27/regionen/snow-online-harz.html https://www.snow-online.com/trail-reports/harz
+200 https://www.muenchen.de/robots.txt
+200   149786 tests/fixtures/recherche-2026-11-27/regionen/muenchen-langlauf.html https://www.muenchen.de/freizeit/langlauf
+200 https://www.oberstaufen.de/robots.txt
+200   261163 tests/fixtures/recherche-2026-11-30/allgaeu/oberstaufen-de.html https://www.oberstaufen.de/
+200 https://www.immenstadt.de/robots.txt
+200   241357 tests/fixtures/recherche-2026-11-30/allgaeu/immenstadt-de.html https://www.immenstadt.de/
+200 https://www.alpsee-gruenten.de/robots.txt
+200   176309 tests/fixtures/recherche-2026-11-30/allgaeu/alpsee-gruenten-de.html https://www.alpsee-gruenten.de/
+200 https://www.kempten.de/robots.txt
+200   960623 tests/fixtures/recherche-2026-11-30/allgaeu/kempten-de.html https://www.kempten.de/
+200 https://www.lindenberg.de/robots.txt
+200   113538 tests/fixtures/recherche-2026-11-30/allgaeu/lindenberg-de.html https://www.lindenberg.de/
+200 https://www.wangen.de/robots.txt
+200   164662 tests/fixtures/recherche-2026-11-30/allgaeu/wangen-de.html https://www.wangen.de/
+200 https://www.leutkirch.de/robots.txt
+200   272051 tests/fixtures/recherche-2026-11-30/allgaeu/leutkirch-de.html https://www.leutkirch.de/
+200 https://www.kisslegg.de/robots.txt
+200   201705 tests/fixtures/recherche-2026-11-30/allgaeu/kisslegg-de.html https://www.kisslegg.de/
+NICHT ERREICHBAR https://www.nesselwang.de: FEHLER <urlopen error timed out>
+NICHT ERREICHBAR https://www.lechbruck.de: FEHLER <urlopen error timed out>
+200 https://www.seeg.de/robots.txt
+200    80886 tests/fixtures/recherche-2026-11-30/allgaeu/seeg-de.html https://www.seeg.de/
+200 https://www.schwangau.de/robots.txt
+200   586402 tests/fixtures/recherche-2026-11-30/allgaeu/schwangau-de.html https://www.schwangau.de/
+200 https://www.halblech.de/robots.txt
+200   158354 tests/fixtures/recherche-2026-11-30/allgaeu/halblech-de.html https://www.halblech.de/
+200 https://www.kaufbeuren.de/robots.txt
+200    73783 tests/fixtures/recherche-2026-11-30/allgaeu/kaufbeuren-de.html https://www.kaufbeuren.de/
+200 https://www.ottobeuren.de/robots.txt
+200   482453 tests/fixtures/recherche-2026-11-30/allgaeu/ottobeuren-de.html https://www.ottobeuren.de/
+200 https://www.bad-woerishofen.de/robots.txt
+200   217377 tests/fixtures/recherche-2026-11-30/allgaeu/bad-woerishofen-de.html https://www.bad-woerishofen.de/
+200 https://www.buchenberg.de/robots.txt
+200    91761 tests/fixtures/recherche-2026-11-30/allgaeu/buchenberg-de.html https://www.buchenberg.de/
+200 https://www.wiggensbach.de/robots.txt
+200   113591 tests/fixtures/recherche-2026-11-30/allgaeu/wiggensbach-de.html https://www.wiggensbach.de/
+404 https://www.weitnau.de/robots.txt
+200    37947 tests/fixtures/recherche-2026-11-30/allgaeu/weitnau-de.html https://www.weitnau.de/
+200 https://www.oy-mittelberg.de/robots.txt
+200   101147 tests/fixtures/recherche-2026-11-30/allgaeu/oy-mittelberg-de.html https://www.oy-mittelberg.de/
+200 https://www.rettenberg.de/robots.txt
+200   419641 tests/fixtures/recherche-2026-11-30/allgaeu/rettenberg-de.html https://www.rettenberg.de/
+200 https://www.sonthofen.de/robots.txt
+200   327626 tests/fixtures/recherche-2026-11-30/allgaeu/sonthofen-de.html https://www.sonthofen.de/
+200 https://www.allgaeu.de/robots.txt
+200   140775 tests/fixtures/recherche-2026-11-30/allgaeu/allgaeu-de.html https://www.allgaeu.de/
+200 https://www.allgaeuer-seenland.de/robots.txt
+200   178744 tests/fixtures/recherche-2026-11-30/allgaeu/allgaeuer-seenland-de.html https://www.allgaeuer-seenland.de/
+200 https://www.oberthingau.de/robots.txt
+200      690 tests/fixtures/recherche-2026-11-30/allgaeu/oberthingau-de.html https://www.oberthingau.de/
+200 https://www.marktoberdorf.de/robots.txt
+200   113575 tests/fixtures/recherche-2026-11-30/allgaeu/marktoberdorf-de.html https://www.marktoberdorf.de/
+200 https://www.buchloe.de/robots.txt
+200    80559 tests/fixtures/recherche-2026-11-30/allgaeu/buchloe-de.html https://www.buchloe.de/
+200 https://www.sulzberg.at/robots.txt
+200     4959 tests/fixtures/recherche-2026-11-30/allgaeu/sulzberg-at.html https://www.sulzberg.at/
+200 https://www.weiler-simmerberg.de/robots.txt
+200   137228 tests/fixtures/recherche-2026-11-30/allgaeu/weiler-simmerberg-de.html https://www.weiler-simmerberg.de/
+200 https://www.heimenkirch.de/robots.txt
+200    18558 tests/fixtures/recherche-2026-11-30/allgaeu/heimenkirch-de.html https://www.heimenkirch.de/
+200   210539 tests/fixtures/recherche-2026-11-30/allgaeu2/leutkirch-de-de-Urlaub-Natur-Bewegung-Langlaufen-Loipenbericht.html https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+200 https://kempten.de/robots.txt
+200   308040 tests/fixtures/recherche-2026-11-30/allgaeu2/kempten-de-loipen-531-html.html https://kempten.de/loipen-531.html
+200    55680 tests/fixtures/recherche-2026-11-30/allgaeu2/alpsee-gruenten-de-wintersportbericht.html https://www.alpsee-gruenten.de/wintersportbericht
+200   110859 tests/fixtures/recherche-2026-11-30/allgaeu2/alpsee-gruenten-de-langlaufen-skating.html https://www.alpsee-gruenten.de/langlaufen-skating
+200   150662 tests/fixtures/recherche-2026-11-30/allgaeu2/oberstaufen-de-langlaufen.html https://www.oberstaufen.de/langlaufen
+200   538496 tests/fixtures/recherche-2026-11-30/allgaeu2/schwangau-de-langlauf.html https://www.schwangau.de/langlauf
+200 https://www.wangen-tourismus.de/robots.txt
+200    43633 tests/fixtures/recherche-2026-11-30/allgaeu2/wangen-tourismus-de-natur-aktiv-wintertraum-langlaufen-in-wangen.html https://www.wangen-tourismus.de/natur-aktiv/wintertraum/langlaufen-in-wangen
+200   178744 tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeuer-seenland-de-langlaufen.html https://www.allgaeuer-seenland.de/langlaufen
+ROBOTS-VERBOT https://www.nesselwang.de/langlaufen-im-allgaeu.html
+200    85426 tests/fixtures/recherche-2026-11-30/allgaeu2/buchenberg-de-tourismus-freizeit-winter-langlauf.html https://www.buchenberg.de/tourismus-freizeit/winter/langlauf
+200   137467 tests/fixtures/recherche-2026-11-30/allgaeu2/weiler-simmerberg-de-tourismus-freizeit-winter-1-loipen.html https://www.weiler-simmerberg.de/tourismus-freizeit/winter-1/loipen
+200    58798 tests/fixtures/recherche-2026-11-30/allgaeu2/buchloe-de-freizeit-tourismus-sport-bewegung-langlaufloipen.html https://www.buchloe.de/freizeit-tourismus/sport-bewegung/langlaufloipen/
+200    73779 tests/fixtures/recherche-2026-11-30/allgaeu2/halblech-de-allgaeu-im-winter-langlaufen-im-allgaeu.html https://www.halblech.de/allgaeu-im-winter/langlaufen-im-allgaeu
+200   113538 tests/fixtures/recherche-2026-11-30/allgaeu2/lindenberg-de.html https://www.lindenberg.de/
+200   132127 tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-langlauf-loipen.html https://www.allgaeu.de/draussen/langlauf/loipen
+200    98411 tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-schneebericht.html https://www.allgaeu.de/draussen/schneebericht
