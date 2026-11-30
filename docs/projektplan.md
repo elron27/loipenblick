@@ -107,6 +107,9 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **Etappe Mittelgebirge:** 1) Bayerischer Wald und 2) Fichtelgebirge erledigt (PR #59/#65, nur Testseite; tourinfra-Stammdaten für 328 Loipen und OSM-Auszug mit 48 Haltestellen, 48 Parkplätzen und 5 Verleihen gesammelt), 3) Folgerecherche ThüCAT/Thüringer Wald, Vorarlberg, Salzkammergut/Oberösterreich, Erzgebirge, 4) Outdooractive-Partnerzugang klären (Schwarzwald, Thüringer Wald), 5) Harz, Sauerland, Augsburg als Handangabe, Rhön und Alb zuletzt. Wer: `Claude`, Freigabe `Stefan`.
 - [ ] **Augsburg:** Welche Loipe ist gemeint? Dann als Gebiet mit Handangaben. Wer: `Stefan` sagt es.
 - [ ] **Erlaubnis-Mails** an Bayerischer Wald und Fichtelgebirge vor dem öffentlichen Zeigen. Entwurf fertig (Projektdateien `livegang/vorbereitung/erlaubnis-mails-p44.md`, nennt den tourinfra-Weg wegen der Chiemgau-Rückfrage), Adressen aus dem Impressum einsetzen. Wer: `Stefan` versendet.
+- [ ] **Oberland, Rest** (Lenggries, Bad Tölz/Tölzer Land, Garmisch-Partenkirchen, Jachenau, Murnau/Staffelsee, Holzkirchen, Weilheim/Schongau): kein eigener Online-Status gefunden (Einzelheiten in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md)). Nächster Schritt: die Gebiete mit Loipenlage aus OpenStreetMap/Waymarked Trails und ohne Status aufnehmen, sobald Stefan das will; Tourismusstellen fragen, ob es einen Loipenmanager gibt. Wer: `Stefan` entscheidet, `Claude`.
+- [ ] **Erlaubnis-Mails** an Ammergauer Alpen, Alpenwelt Karwendel und Tourist Information Kochel vor dem öffentlichen Zeigen (Adressen aus den Impressen einsetzen, Entwurf nach Vorbild `erlaubnis-mails-p44.md`). Wer: `Stefan` versendet, `Claude` bereitet vor.
+- [ ] **Hosts `www.alpenwelt-karwendel.de` und `www.zwei-seen-land.de`** in der Cloud-Umgebung „loipenblick“ ergänzen (Schnappschüsse laufen sonst nur über den Workflow). Wer: `Stefan`.
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
 
 ---
@@ -115,6 +118,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR (diese)
 - [x] 29.11. Fischbachau „Kleine Runde Hundham“ zeigte „unbekannt“ statt „geschlossen“: ihre Schneebericht-Seite (`a-kleine-runde-hundham-1`) stand nicht in `statusseiten`. Eingetragen, Regressionstest mit echtem Schnappschuss; Bayrischzell und Tegernsee geprüft, dort fehlt keine Seite – PR (diese)
 - [x] 29.11. Modellwahl je Aufgabentyp ausgewertet (PRs #2–#72, alles lief auf Opus 5.5) und in AGENT.md festgehalten, CLAUDE.md Regel 2a; Stefan wählt Sonnet 5.5 als Standard, Koordinator hat die Projekteinstellung umgestellt – PR #73
 - [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71

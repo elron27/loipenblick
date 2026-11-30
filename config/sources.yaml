@@ -19,6 +19,7 @@
 #   steiermark  Tourenportal von Steiermark Tourismus, Kategorie Langlauf (Status-Badge je Loipe, ohne Datum)
 #   stanton     Loipenzustand von St. Anton am Arlberg (Status, Schwierigkeit, Stand der Meldung)
 #   myswitzerland Schneebericht von Schweiz Tourismus, eine Seite je Ort (Daten infosnow.ch, Stand je Ort)
+#   alpenwelt_karwendel, zwei_seen_land  Oberland (P45): Loipenbericht Mittenwald/Kruen/Wallgau, Tourenseiten Kochel/Walchensee
 #   tourinfra wird auch fuer Engadin, Davos Klosters, Goms, Gastein, Ramsau und Seefeld genutzt (E-20)
 #
 # Pflichtangaben je Quelle (P17, P20, D15):
@@ -1401,3 +1402,55 @@ quellen:
         Pullenreuth: steinwald
         Schönwald: kornberg
         Marktleuthen: kornberg
+
+  # Oberland (P45, 30.11.2026): drei Quellen, Recherche docs/recherche-oberland-2026-11-30.md.
+  # Alle nur_test, bis die Betreiber zugestimmt haben (E-24); Erlaubnis-Anfragen stehen in docs/kontaktliste.md.
+  - key: ammergauer-alpen
+    adapter: tourinfra
+    name: Ammergauer Alpen (tourinfra Loipenmanager)
+    base_url: https://module.tourinfra.com/ammergau
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Loipenbericht von ammergauer-alpen.de/langlaufen/loipenbericht; Erlaubnis noch nicht angefragt"}
+    config:
+      json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
+      default_gebiet: oberammergau-ettal
+      gebiet_map:
+        Oberammergau: oberammergau-ettal
+        Ettal: oberammergau-ettal
+        Unterammergau: unterammergau-saulgrub
+        Saulgrub: unterammergau-saulgrub
+        Bad Kohlgrub: bad-kohlgrub
+        Bad Bayersoien: bad-kohlgrub
+
+  - key: alpenwelt-karwendel
+    adapter: alpenwelt_karwendel
+    name: Alpenwelt Karwendel (Loipenbericht)
+    base_url: https://www.alpenwelt-karwendel.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht der Alpenwelt Karwendel nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Loipenbericht von alpenwelt-karwendel.de/loipen-pistenbericht-bayern; Erlaubnis noch nicht angefragt"}
+    config:
+      pfad: /loipen-pistenbericht-bayern
+      default_gebiet: mittenwald
+      gebiet_map:
+        Wallgau: wallgau
+        Krün: kruen-klais
+        Klais: kruen-klais
+        Mittenwald: mittenwald
+
+  - key: zwei-seen-land
+    adapter: zwei_seen_land
+    name: Zwei-Seen-Land (Kochel am See, Walchensee)
+    base_url: https://www.zwei-seen-land.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Die Seite des Zwei-Seen-Lands nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Tourenseiten der Tourist Information Kochel; Erlaubnis noch nicht angefragt"}
+    config:
+      default_gebiet: kochel-walchensee
+      seiten: [a-loipe-kochel-a-see, a-loipe-walchensee]

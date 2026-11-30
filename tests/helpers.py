@@ -123,6 +123,11 @@ SEITEN_QUELLEN = {
     "nauders": {"de/Aktuelles/Einrichtungen-Nauders": "2026-11-19/einrichtungen.html"},
     "serfaus-fiss-ladis": {"de/winterurlaub/skigebiet-und-winteraktivitaeten/langlaufen": "2026-11-19/langlaufen.html",
                            "de/winterurlaub/skigebietsstatus-und-pistenplan": "2026-11-19/status.html"},
+    # P45 (30.11.2026): Oberland
+    "ammergauer-alpen": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-11-30/loipenmanager.json"},
+    "alpenwelt-karwendel": {"loipen-pistenbericht-bayern": "2026-11-30/loipen-pistenbericht-bayern.html"},
+    "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
+                       "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }
