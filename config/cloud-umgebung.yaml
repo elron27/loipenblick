@@ -54,3 +54,6 @@ hosts:
   - www.kleinwalsertal.com
   - www.fuessen.de
   - www.isny.de
+  # 30.11.2026: Handloipen Oberaudorf/Kiefersfelden; es wird nichts abgerufen, die Hosts stehen nur fuer die Quellenangabe
+  - www.tourismus-oberaudorf.de
+  - www.tourismus-kiefersfelden.de
