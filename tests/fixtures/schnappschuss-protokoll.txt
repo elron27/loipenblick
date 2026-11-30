@@ -1279,3 +1279,16 @@ FEHLER The read operation timed out https://overpass.kumi.systems/api/interprete
 404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-walchensee.json https://module.tourinfra.com/walchensee/inc/ajax.php?ajaxtype=getLoipenmanager
 404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-lenggries-brauneck.json https://module.tourinfra.com/lenggries-brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
 404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-brauneck.json https://module.tourinfra.com/brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-11-30 08:49 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://www.alpenwelt-karwendel.de/robots.txt
+200   108686 tests/fixtures/recherche-2026-11-30/oberland3/alpenwelt-loipenbericht-de.html https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern
+200 https://www.zwei-seen-land.de/robots.txt
+200    42395 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-kochel.html https://www.zwei-seen-land.de/a-loipe-kochel-a-see
+200    46515 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-walchensee.html https://www.zwei-seen-land.de/a-loipe-walchensee
+200    55037 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-start.html https://www.zwei-seen-land.de/
+200 https://lenggries.de/robots.txt
+200   167547 tests/fixtures/recherche-2026-11-30/oberland3/lenggries-langlauf-skaten.html https://lenggries.de/aktiv/winter/langlauf-skaten
+200 https://gapa-tourismus.de/robots.txt
+200   248466 tests/fixtures/recherche-2026-11-30/oberland3/gapa-loipen.html https://gapa-tourismus.de/de/Winter/Langlaufen%20-%20Loipen
+200 https://www.jachenau.de/robots.txt
+200    34117 tests/fixtures/recherche-2026-11-30/oberland3/jachenau-langlaufparadies.html https://www.jachenau.de/unser-langlaufparadies-1
