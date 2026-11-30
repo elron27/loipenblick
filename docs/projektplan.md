@@ -3,6 +3,8 @@
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
 Stand: 30.11.2026.
 
+> **Zum Abhaken zwischendurch:** [Aufgabenseite](https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia) mit allen Stefan-Aufgaben bis zum Livegang, nach Dauer sortiert, mit Abhängigkeiten, Filter 5/10/30 Min und gespeichertem Häkchen. Diese Datei bleibt die Quelle; wer hier eine Stefan-Aufgabe ergänzt oder abhakt, pflegt auch die Aufgabenseite nach (Datenbank-Sammlung `aufgaben`, Vorlage im Projektordner `aufgaben/`). Hakt Stefan dort ab, übernimmt der Koordinator das hierher.
+
 **So wird die Datei gepflegt**
 
 - `[ ]` = offen, `[x]` = erledigt. Erledigtes wandert mit Datum und PR nach unten in „Erledigt“.
@@ -19,6 +21,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Entscheidungen
 
+- [ ] **Früher live gehen, nur mit freigegebenen Quellen?** Vor dem 11.12. dürfen nur Quellen mit Zustimmung öffentlich sein (Tirol, Südtirol/Open Data Hub, Seefeld, Kaiserwinkl). Bei Ja baut Claude einen Schalter, der alle `ausstehend`-Quellen bis zum 11.12. auf der öffentlichen Seite ausblendet. Bringt Google rund eine Woche Vorlauf. [Thread „Baue Aufgabenübersicht für Livegang“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAnwc9KCmekSWSa5Rwh5vyN).
 - [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
 - [ ] **Elf noch nie angefragte Quellen**: anfragen oder bis zur Antwort `nur_test`? Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) 2.3. [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
 - [ ] **Kufsteinerland nach dem 11.12.**: Impressum untersagt Speichern in Datenbanken; trotzdem zeigen oder nicht? [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
@@ -46,7 +49,8 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 - [ ] **netcup: echte Log-Frist** im CCP nachsehen (Standard 7 Tage, `LOIPEN_LOG_TAGE`) und **PHP-Version von test.loipen-blick.de** prüfen (Mail-Abo und Meldungen laufen in PHP). [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh), [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Let's Encrypt für die Hauptadresse**, „HTTP auf HTTPS“, kontakt@/service@-Weiterleitung prüfen. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
-- [ ] **Am Livegang-Tag**: Google Search Console, Bing Webmaster, UptimeRobot und Healthchecks auf die Hauptadresse. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **Google Search Console jetzt schon anmelden** (Domain-Property, DNS-TXT im netcup-CCP, ca. 20 Min). Gefahrlos, Google nimmt dadurch nichts auf; die Sitemap folgt erst am Livegang-Tag. Checkliste 16a ohne den Sitemap-Schritt. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
+- [ ] **Am Livegang-Tag**: Sitemap in der Search Console senden, Bing Webmaster, UptimeRobot und Healthchecks auf die Hauptadresse. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Spendenlink** (PayPal.Me), **Mail-Abo-Postfach**, **Push-Präfix**, **Rechnungsbeträge** in `config/kosten.yaml`: Schritte in Abschnitt 1 Priorität 2. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **GitHub, ein Klick**: Workflow „Live-Prüfung“ unter „Actions“ einmal von Hand starten. [Thread „Prüfe Stand Livegang und Anforderungen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyHWPTghzUXDTjC1N2szXckW).
 
@@ -179,6 +183,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
 - [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR #77
 - [x] 30.11. Oberaudorf und Kiefersfelden ergänzt (zwei neue Gebiete, Region Bayerisches Inntal): 6 Loipen Oberaudorf (zus. 10,5 km), Mühlau/Dörfl (8,2 km, am Café Dörfl) und Laiming (3 km) Kiefersfelden, von Hand aus den Tourismusseiten; kein Loipenbericht vorhanden, Status „unbekannt“, Mühlau und Laiming laut Betreiber „geschlossen bis Saison 2026/27“; nur Testseite (Adapter `handloipen`) – PR folgt
 - [x] 30.11. Projektplan: Abschnitte „Offen bei Stefan“ und „Kontaktanfragen (Status, Frist)“ mit Thread-Links angelegt, Regel in AGENT.md Abschnitt 7 und CLAUDE.md 13a – PR (diese)
