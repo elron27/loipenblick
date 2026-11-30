@@ -102,7 +102,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                           abo_dateien=abo_dateien(session, settings), version=settings.version,
                           unplausibel=unplausibel, push=PushKonfig.aus_settings(settings).fuer_seite(),
                           zaehler_dateien=zaehler_dateien(session, settings),
-                          basis_url=settings.oeffentliche_url)
+                          basis_url=settings.oeffentliche_url, fruehstart_bis=settings.fruehstart_bis)
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein

@@ -185,15 +185,28 @@ def _mitte(gebiete: list[dict]) -> list[float] | None:
     return [round(sum(p[0] for p in punkte) / len(punkte), 3), round(sum(p[1] for p in punkte) / len(punkte), 3)]
 
 
-def sichtbar(quelle: Quelle, oeffentlich: bool) -> bool:
+def sichtbar(quelle: Quelle, oeffentlich: bool, nur_zugestimmt: bool = False) -> bool:
     """Eine Quelle ohne Zustimmung (erlaubnis nur_test) erscheint nur in der Testversion (docs/kontaktliste.md).
-    Eine abgelehnte Quelle (B30) erscheint nie, auch wenn noch alte Daten in der Datenbank liegen."""
-    erlaubnis = (quelle.config or {}).get("erlaubnis")
-    return (quelle.enabled and erlaubnis != "abgelehnt"
-            and not (oeffentlich and erlaubnis == "nur_test"))
+    Eine abgelehnte Quelle (B30) erscheint nie, auch wenn noch alte Daten in der Datenbank liegen.
+    nur_zugestimmt (B27 AK 4, E-46): Fruehstart vor dem Ende der Antwortfrist, oeffentlich nur liegt_vor."""
+    return quelle.enabled and erlaubnis_sichtbar((quelle.config or {}).get("erlaubnis"), oeffentlich, nur_zugestimmt)
 
 
-def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 7, oeffentlich: bool = False) -> dict:
+def erlaubnis_sichtbar(erlaubnis: str | None, oeffentlich: bool, nur_zugestimmt: bool = False) -> bool:
+    if erlaubnis == "abgelehnt":
+        return False
+    if oeffentlich and erlaubnis == "nur_test":
+        return False
+    return not (oeffentlich and nur_zugestimmt and erlaubnis != "liegt_vor")
+
+
+def nur_zugestimmt(oeffentlich: bool, fruehstart_bis: date | None, jetzt: datetime) -> bool:
+    """B27 AK 4: True, solange die oeffentliche Seite im Fruehstart ist (Stichtag nach heute, Europe/Berlin)."""
+    return bool(oeffentlich and fruehstart_bis and jetzt.astimezone(BERLIN).date() < fruehstart_bis)
+
+
+def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 7, oeffentlich: bool = False,
+         zugestimmt_allein: bool = False) -> dict:
     """Gibt {"index": ..., "regionen": {slug: {...}}, "strecken": {slug: {...}}, "verdeckt": {id: fuehrend}} zurueck.
     "verdeckt" (Dubletten) braucht die Saisonstatistik fuer den Quellenvergleich (U39)."""
     heute = jetzt.astimezone(BERLIN).date()
@@ -210,7 +223,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     test_gebiete, test_loipen = ({}, {}) if oeffentlich else nur_test_gebiete(gebiete_yaml)
 
     def gezeigt(l: Loipe) -> bool:
-        return (sichtbar(l.quelle, oeffentlich) and l.gebiet.slug not in gebiete_aus
+        return (sichtbar(l.quelle, oeffentlich, zugestimmt_allein) and l.gebiet.slug not in gebiete_aus
                 and (l.gebiet.slug, l.name) not in loipen_aus)
     aktive = [l for l in session.scalars(select(Loipe).join(Quelle).where(Loipe.active, Quelle.enabled))
               if gezeigt(l)]
@@ -421,8 +434,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             {"key": q.key, "name": q.name, "status": q.last_status, "letzter_lauf": _iso(q.last_run_at),
              "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": q.last_error}
             for q in session.scalars(select(Quelle).order_by(Quelle.key))
-            if (q.config or {}).get("erlaubnis") != "abgelehnt"
-            and not (oeffentlich and (q.config or {}).get("erlaubnis") == "nur_test")
+            if erlaubnis_sichtbar((q.config or {}).get("erlaubnis"), oeffentlich, zugestimmt_allein)
         ],
         "abdeckung": abdeckung,
         # Quellen ohne Zustimmung, die nur die Testversion zeigt (docs/kontaktliste.md)

@@ -1,7 +1,9 @@
 """Einstellungen aus Umgebungsvariablen bzw. .env (B4). Secrets stehen nie im Repository."""
 
+from datetime import date
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,6 +37,15 @@ class Settings(BaseSettings):
     upload_wartezeiten_s: str = "30,120,600"  # Pausen zwischen den drei Versuchen
     heartbeat_url: str | None = None  # B22, z. B. https://hc-ping.com/<uuid>
     oeffentlich: bool = False  # True erst nach Stefans Freigabe: Suchmaschinen erlaubt
+    # B27 AK 4/E-46: Fruehstart. Vor diesem Tag zeigt die oeffentliche Seite nur Quellen mit erlaubnis liegt_vor,
+    # ab dem Tag kommen die ausstehenden von selbst dazu (Antwortfrist der Erlaubnis-Mails). Leer = aus.
+    fruehstart_bis: date | None = None
+
+    @field_validator("fruehstart_bis", mode="before")
+    @classmethod
+    def _leer_ist_aus(cls, wert):
+        # LOIPEN_FRUEHSTART_BIS= (leer, wie in .env.example) heisst: kein Fruehstart
+        return None if isinstance(wert, str) and not wert.strip() else wert
     # B6: Impressum und Datenschutz. Anschrift mit "|" fuer Zeilenumbrueche.
     impressum_name: str | None = None
     impressum_anschrift: str | None = None

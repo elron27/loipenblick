@@ -21,7 +21,6 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Entscheidungen
 
-- [ ] **Früher live gehen, nur mit freigegebenen Quellen?** Vor dem 11.12. dürfen nur Quellen mit Zustimmung öffentlich sein (Tirol, Südtirol/Open Data Hub, Seefeld, Kaiserwinkl). Bei Ja baut Claude einen Schalter, der alle `ausstehend`-Quellen bis zum 11.12. auf der öffentlichen Seite ausblendet. Bringt Google rund eine Woche Vorlauf. [Thread „Baue Aufgabenübersicht für Livegang“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAnwc9KCmekSWSa5Rwh5vyN).
 - [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
 - [ ] **Elf noch nie angefragte Quellen**: anfragen oder bis zur Antwort `nur_test`? Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) 2.3. [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
 - [ ] **Kufsteinerland nach dem 11.12.**: Impressum untersagt Speichern in Datenbanken; trotzdem zeigen oder nicht? [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
@@ -118,6 +117,7 @@ Später (Mail-Abo, Livegang):
 - [ ] `LOIPEN_ABO_SCHLUESSEL`, `LOIPEN_ABO_ABSENDER`, `LOIPEN_ABO_MELDUNGEN_AN` – Mail-Abo und Meldungen.
 - [ ] `LOIPEN_DATENSCHUTZ_DATEI` – nur wenn du einen eigenen Datenschutztext nimmst.
 - [ ] `LOIPEN_OEFFENTLICH=true` und Upload-Pfad der Hauptadresse – **erst am Livegang-Tag**.
+- [ ] `LOIPEN_FRUEHSTART_BIS=2026-12-11` – **zusammen mit `LOIPEN_OEFFENTLICH=true`**, wenn vor dem 11.12. live gegangen wird (E-46): bis dahin nur Quellen mit Zustimmung öffentlich, danach die übrigen von selbst. Checkliste Schritt 15b.
 
 ---
 
@@ -183,6 +183,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 30.11. Stefan entscheidet: Frühstart vor dem 11.12. nur mit zugestimmten Quellen (E-46). Schalter `LOIPEN_FRUEHSTART_BIS` gebaut (B27 AK 4): öffentliche Seite zeigt bis zum Stichtag nur `liegt_vor`, ab dem Tag die ausstehenden von selbst; Testseite unverändert – PR (diese)
 - [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
 - [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR #77
 - [x] 30.11. Oberaudorf und Kiefersfelden ergänzt (zwei neue Gebiete, Region Bayerisches Inntal): 6 Loipen Oberaudorf (zus. 10,5 km), Mühlau/Dörfl (8,2 km, am Café Dörfl) und Laiming (3 km) Kiefersfelden, von Hand aus den Tourismusseiten; kein Loipenbericht vorhanden, Status „unbekannt“, Mühlau und Laiming laut Betreiber „geschlossen bis Saison 2026/27“; nur Testseite (Adapter `handloipen`) – PR folgt

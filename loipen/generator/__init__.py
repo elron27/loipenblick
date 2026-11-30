@@ -12,7 +12,7 @@ import logging
 import os
 import shutil
 import tempfile
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -23,7 +23,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from loipen.generator import seiten as seiten_mod
-from loipen.generator.daten import baue, sichtbar
+from loipen.generator.daten import baue, nur_zugestimmt, sichtbar
 from loipen.generator.icons import png_icon
 from loipen.konfig import CONFIG_DIR
 from loipen.models import Quelle
@@ -117,6 +117,7 @@ def erzeuge(
     push: dict | None = None,
     zaehler_dateien: dict[str, bytes] | None = None,
     basis_url: str | None = None,
+    fruehstart_bis: date | None = None,
 ) -> list[Path]:
     """Schreibt die Seite. rechtliches: name, anschrift (Zeilen mit "|" getrennt), email, hoster,
     log_tage, datenschutz_html, spenden_url. kacheln: url, attribution, fremd (B23).
@@ -124,10 +125,13 @@ def erzeuge(
     unplausibel: wird mit den Loipen gefuellt, deren Offen-Meldung unplausibel ist (D19 AK 5).
     push: server und praefix der oeffentlichen ntfy-Themen (N10), sonst kein Push-Hinweis auf der Seite.
     zaehler_dateien: Ordner zaehler/ fuer den Besucherzaehler (B13, E-42), siehe generator/zaehler.py.
-    basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17)."""
+    basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17).
+    fruehstart_bis: vor diesem Tag zeigt die oeffentliche Seite nur zugestimmte Quellen (B27 AK 4, E-46)."""
     site = Path(site_dir)
     jetzt = jetzt or datetime.now(ZoneInfo("Europe/Berlin"))
-    daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich)
+    zugestimmt_allein = nur_zugestimmt(oeffentlich, fruehstart_bis, jetzt)
+    daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich,
+                 zugestimmt_allein=zugestimmt_allein)
     if unplausibel is not None:
         unplausibel.update(daten["unplausibel"])
     stand = app_version()
@@ -194,7 +198,7 @@ def erzeuge(
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
     quellen = [{"name": q.name, "url": q.base_url, "host": _host(q.base_url)}
                for q in session.scalars(select(Quelle).where(Quelle.enabled).order_by(Quelle.name))
-               if sichtbar(q, oeffentlich)]
+               if sichtbar(q, oeffentlich, zugestimmt_allein)]
     werte = {"name": r.get("name"), "anschrift": anschrift, "email": r.get("email"), "hoster": r.get("hoster"),
              "log_tage": r.get("log_tage") or 7, "statistik_logs": bool(r.get("statistik_logs")),
              "kacheln_fremd": kacheln.get("fremd", True), "quellen": quellen,

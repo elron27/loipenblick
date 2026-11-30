@@ -191,3 +191,76 @@ def test_b31_seefeld_loipen_oeffentlich_mit_quellangabe_und_link(session, tmp_pa
     assert all(q["url"].startswith("https://www.seefeld.com/") for q in fuehrend + auch)
     hinweise = (tmp_path / "hinweise.html").read_text(encoding="utf-8")
     assert name in hinweise and 'href="https://www.seefeld.com"' in hinweise
+
+
+# B27 AK 4, E-46 (Stefan 30.11.2026): Fruehstart vor dem Ende der Antwortfrist nur mit zugestimmten Quellen
+
+def _welt_fruehstart(session):
+    w = Welt(session)
+    g = w.gebiet("mayrhofen", schnee_cm=None, messtag=None)
+    w.loipe(g, "Ginzling Loipe", "tirol", 3, stand=JETZT - timedelta(hours=2), km=3.0)
+    w.loipe(g, "Zillergrund", "zillertal", 4, stand=JETZT - timedelta(hours=2), km=2.0, lat=47.05)
+    w.loipe(g, "Brandberg", "brandberg", 4, stand=JETZT - timedelta(hours=2), km=4.0, lat=47.15)
+    w.quellen["tirol"].config = {**w.quellen["tirol"].config, "erlaubnis": "liegt_vor"}
+    w.quellen["zillertal"].config = {**w.quellen["zillertal"].config, "erlaubnis": "nur_test"}
+    w.quellen["brandberg"].config = {**w.quellen["brandberg"].config, "erlaubnis": "ausstehend"}
+    session.flush()
+    return w
+
+
+@pytest.mark.req("B27", ak=4)
+def test_b27_fruehstart_oeffentlich_nur_zugestimmte_quellen(session):
+    _welt_fruehstart(session)
+    frueh = baue(session, JETZT, CONFIG_DIR, oeffentlich=True, zugestimmt_allein=True)
+    assert set(loipen_nach_name(frueh)) == {"Ginzling Loipe"}
+    assert {q["key"] for q in frueh["index"]["quellen"]} == {"tirol"}
+    normal = baue(session, JETZT, CONFIG_DIR, oeffentlich=True)
+    assert set(loipen_nach_name(normal)) == {"Ginzling Loipe", "Brandberg"}
+
+
+@pytest.mark.req("B27", ak=4)
+def test_b27_fruehstart_aendert_die_testversion_nicht(session):
+    _welt_fruehstart(session)
+    test = baue(session, JETZT, CONFIG_DIR, oeffentlich=False, zugestimmt_allein=True)
+    assert set(loipen_nach_name(test)) == {"Ginzling Loipe", "Zillergrund", "Brandberg"}
+
+
+@pytest.mark.req("B27", ak=4)
+def test_b27_fruehstart_endet_am_stichtag_von_selbst():
+    from datetime import date, datetime
+    from zoneinfo import ZoneInfo
+
+    from loipen.generator.daten import nur_zugestimmt
+    berlin = ZoneInfo("Europe/Berlin")
+    stichtag = date(2026, 12, 11)
+    assert nur_zugestimmt(True, stichtag, datetime(2026, 12, 10, 23, 59, tzinfo=berlin))
+    assert not nur_zugestimmt(True, stichtag, datetime(2026, 12, 11, 0, 0, tzinfo=berlin))
+    # 23:30 UTC am 10.12. ist in Berlin schon der 11.12.
+    assert not nur_zugestimmt(True, stichtag, datetime(2026, 12, 10, 23, 30, tzinfo=ZoneInfo("UTC")))
+    assert not nur_zugestimmt(False, stichtag, datetime(2026, 12, 1, 12, 0, tzinfo=berlin))
+    assert not nur_zugestimmt(True, None, datetime(2026, 12, 1, 12, 0, tzinfo=berlin))
+
+
+@pytest.mark.req("B27", ak=4)
+def test_b27_fruehstart_impressum_und_quellenliste(session, tmp_path):
+    from datetime import date
+    _welt_fruehstart(session)
+    generator.erzeuge(session, tmp_path, JETZT, oeffentlich=True, rechtliches=RECHT, fruehstart_bis=date(2026, 12, 11))
+    index = json.loads((tmp_path / "daten.json").read_text(encoding="utf-8"))
+    assert {q["key"] for q in index["quellen"]} == {"tirol"}
+    hinweise = (tmp_path / "hinweise.html").read_text(encoding="utf-8")
+    assert "tirol.example" in hinweise and "brandberg.example" not in hinweise
+    spaeter = tmp_path / "spaeter"
+    generator.erzeuge(session, spaeter, JETZT, oeffentlich=True, rechtliches=RECHT, fruehstart_bis=date(2026, 11, 19))
+    assert "brandberg.example" in (spaeter / "hinweise.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.req("B27", ak=4)
+def test_b27_fruehstart_leer_in_der_env_ist_aus(monkeypatch):
+    from datetime import date
+
+    from loipen.config import Settings
+    monkeypatch.setenv("LOIPEN_FRUEHSTART_BIS", "")
+    assert Settings(_env_file=None).fruehstart_bis is None
+    monkeypatch.setenv("LOIPEN_FRUEHSTART_BIS", "2026-12-11")
+    assert Settings(_env_file=None).fruehstart_bis == date(2026, 12, 11)
