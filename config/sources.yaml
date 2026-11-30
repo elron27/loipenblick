@@ -1281,6 +1281,35 @@ quellen:
       pfad: /freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html
       default_gebiet: isny
 
+  # Allgaeu-Nachtrag 30.11.2026 (Stefan): Staedte Kempten und Leutkirch, beide nur Test.
+  - key: kempten
+    adapter: kempten
+    name: Stadt Kempten (Loipen in Kempten und Umgebung)
+    base_url: https://kempten.de
+    art: ortsseite
+    schliesst: [kempten]
+    rang: 2
+    strecke_hinweis: "Die Stadt Kempten beschreibt den Verlauf nur in Worten, ohne Koordinaten."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur SEO-Bots; Impressum nicht auf Freigabe zur Datenuebernahme geprueft, nicht angefragt; Status wird donnerstags aktualisiert"}
+    config:
+      pfad: /loipen-531.html
+      default_gebiet: kempten
+
+  - key: leutkirch
+    adapter: leutkirch
+    name: Stadt Leutkirch im Allgäu (Aktueller Loipenbericht)
+    base_url: https://www.leutkirch.de
+    art: ortsseite
+    schliesst: [leutkirch]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht Leutkirch nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur SEO-Bots; Impressum nicht auf Freigabe zur Datenuebernahme geprueft, nicht angefragt; ehrenamtliche Betreuer tragen Datum und Zustand ein"}
+    config:
+      pfad: /de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+      default_gebiet: leutkirch
+
   # Hoernerdoerfer: hoernerdoerfer.de bettet den Schneebericht von Intermaps ein (Listen-Layout "srm").
   # Ausnahme zu P17 nur fuer die Testversion wie Innsbruck und Zugspitz Arena (Stefan, 19.11.2026).
   - key: hoernerdoerfer
