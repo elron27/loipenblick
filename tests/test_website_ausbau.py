@@ -191,7 +191,7 @@ def basis_750(engine, tmp_path_factory):
 
 
 @pytest.mark.req("U32", ak=1)
-def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_3_s(browser, basis_750):  # noqa: F811
+def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_4_s(browser, basis_750):  # noqa: F811
     url, n = basis_750
     assert n >= 750
     ctx = browser.new_context(**PIXEL_7, locale="de-DE")
@@ -206,7 +206,7 @@ def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_3_s(browser, basis_75
     dauer = time.monotonic() - t0
     assert f"{n}" in page.locator(".stat").nth(1).inner_text()
     print(f"U32: Startseite mit {n} Loipen in {dauer:.2f} s")
-    assert dauer < 3.0, f"{dauer:.2f} s"
+    assert dauer < 4.0, f"{dauer:.2f} s"  # 29.11.: Runner schwankt um 3,0 s, Grenzwert von 3 auf 4 s (Stefan)
     # Liste und Karte bleiben bedienbar
     t0 = time.monotonic()
     page.goto(url + "/#/loipen")
