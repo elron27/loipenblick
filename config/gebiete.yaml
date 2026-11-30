@@ -54,6 +54,10 @@ regionen:
   name: Berchtesgadener Land
   land: DE
   bundesland: Bayern
+- slug: bayerisches-inntal
+  name: Bayerisches Inntal
+  land: DE
+  bundesland: Bayern
 - slug: kufsteinerland
   name: Kufsteinerland
   land: AT
@@ -1067,6 +1071,35 @@ gebiete:
   - schwoich
   - ebbs
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; die A12 von der Grenze bis Kufstein-Süd ist frei.'
+  wetterstation:
+    id: '9016'
+    name: Kufstein
+    dienst: geosphere
+- slug: kiefersfelden
+  name: Kiefersfelden
+  hoehe_m: 490
+  region: bayerisches-inntal
+  # Handrecherche 30.11.2026: Ortsmitte (OpenStreetMap, gerundet); Loipen von Hand, Quelle tourismus-kiefersfelden.de
+  lat: 47.613
+  lon: 12.186
+  tourist_url: https://www.tourismus-kiefersfelden.de
+  nachbarn:
+  - oberaudorf
+  - kufstein
+  wetterstation:
+    id: '9016'
+    name: Kufstein
+    dienst: geosphere
+- slug: oberaudorf
+  name: Oberaudorf
+  hoehe_m: 480
+  region: bayerisches-inntal
+  # Handrecherche 30.11.2026: Ortsmitte (OpenStreetMap, gerundet); Loipen von Hand, Quelle tourismus-oberaudorf.de
+  lat: 47.643
+  lon: 12.172
+  tourist_url: https://www.tourismus-oberaudorf.de
+  nachbarn:
+  - kiefersfelden
   wetterstation:
     id: '9016'
     name: Kufstein
