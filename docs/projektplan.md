@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 29.11.2026.
+Stand: 30.11.2026.
 
 **So wird die Datei gepflegt**
 
@@ -122,6 +122,7 @@ Neueste oben. Vor dem 19.11. nur die großen Schritte.
 - [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
 - [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
 - [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
+- [x] 30.11. Bergerfeld (Sachrang) lag auf der Karte am Berg: alte Stammdaten-Koordinaten (2,6 km neben der OSM-Strecke) auf den Start der Strecke im Tal gesetzt, Regressionstest prüft alle Stammdaten-Koordinaten gegen OSM-Strecken – PR folgt
 - [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
 - [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
 - [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
