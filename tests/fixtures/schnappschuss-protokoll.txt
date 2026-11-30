@@ -1240,3 +1240,42 @@ FEHLER The read operation timed out https://overpass.kumi.systems/api/interprete
 404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-oberammergau.json https://module.tourinfra.com/oberammergau/inc/ajax.php?ajaxtype=getLoipenmanager
 404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-mittenwald.json https://module.tourinfra.com/mittenwald/inc/ajax.php?ajaxtype=getLoipenmanager
 404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-karwendel.json https://module.tourinfra.com/karwendel/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-11-30 08:48 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://gapa-tourismus.de/robots.txt
+200   234053 tests/fixtures/recherche-2026-11-30/oberland2/gapa-tourismus-langlauf.html https://gapa-tourismus.de/en/Winter/Sports/Cross-Country-Skiing
+404   278592 tests/fixtures/recherche-2026-11-30/oberland2/gapa-tourismus-langlauf-de.html https://gapa-tourismus.de/Winter/Sport/Langlaufen
+200 https://www.toelzer-land.de/robots.txt
+200   120609 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-start.html https://www.toelzer-land.de/
+500    33018 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-winter.html https://www.toelzer-land.de/winter
+200    60450 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-wintererlebnis.html https://www.toelzer-land.de/toelzer-land-erleben/winterErlebnis
+200 https://lenggries.de/robots.txt
+404   141682 tests/fixtures/recherche-2026-11-30/oberland2/lenggries-langlaufen-en.html https://lenggries.de/en/active/winter/cross-country-skiing-and-skating
+200   183794 tests/fixtures/recherche-2026-11-30/oberland2/lenggries-start.html https://lenggries.de/
+200 https://www.kochel.de/robots.txt
+200    55037 tests/fixtures/recherche-2026-11-30/oberland2/kochel-start.html https://www.kochel.de/
+200 https://www.muenchen.de/robots.txt
+200   126991 tests/fixtures/recherche-2026-11-30/oberland2/muenchen-lenggries.html https://www.muenchen.de/freizeit/langlaufgebiet-lenggries-infos-zu-loipen
+200 https://www.jachenau.de/robots.txt
+200    49409 tests/fixtures/recherche-2026-11-30/oberland2/jachenau-langlauf.html https://www.jachenau.de/
+200 https://www.tourismus.murnau.de/robots.txt
+200   412744 tests/fixtures/recherche-2026-11-30/oberland2/murnau-langlauf.html https://www.tourismus.murnau.de/
+200 https://www.alpenwelt-karwendel.de/robots.txt
+404    84313 tests/fixtures/recherche-2026-11-30/oberland2/alpenwelt-mittenwald-bericht.html https://www.alpenwelt-karwendel.de/de/loipen-und-schneebericht
+200 https://module.tourinfra.com/robots.txt
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-tegernsee-schliersee.json https://module.tourinfra.com/tegernsee-schliersee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-isarwinkel-toelzer-land.json https://module.tourinfra.com/isarwinkel-toelzer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-toelz.json https://module.tourinfra.com/toelz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-gapa-tourismus.json https://module.tourinfra.com/gapa-tourismus/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-zugspitzland.json https://module.tourinfra.com/zugspitzland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-staffelsee.json https://module.tourinfra.com/staffelsee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-murnauer-moos.json https://module.tourinfra.com/murnauer-moos/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-jachenau.json https://module.tourinfra.com/jachenau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-holzkirchen-marktgemeinde.json https://module.tourinfra.com/holzkirchen-marktgemeinde/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-miesbacher-land.json https://module.tourinfra.com/miesbacher-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-oberbayern.json https://module.tourinfra.com/oberbayern/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-bayerische-voralpen.json https://module.tourinfra.com/bayerische-voralpen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-ammergau-naturpark.json https://module.tourinfra.com/ammergau-naturpark/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-kochel-am-see.json https://module.tourinfra.com/kochel-am-see/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-walchensee.json https://module.tourinfra.com/walchensee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-lenggries-brauneck.json https://module.tourinfra.com/lenggries-brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-brauneck.json https://module.tourinfra.com/brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
