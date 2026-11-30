@@ -8,6 +8,7 @@
 #   tirolat      Landesportal tirol.at (Kartenliste + Detailseiten im Wechsel)
 #   kitzalps     Loipenstatus-Seite der Kitzbueheler Alpen
 #   langlaufdorf langlaufdorf.at (Faistenau, Hintersee)
+#   handloipen   von Hand gepflegte Loipen ohne Zustand, nichts wird abgerufen (Oberaudorf, Kiefersfelden)
 #   stammdaten   nur Lage und Laenge, kein Zustand (berchtesgaden.de)
 #   seefeld      Loipenbericht der Olympiaregion Seefeld (gespurte km je Loipe)
 #   achensee     contwise-Schneebericht von achensee.com (gespurte km je Technik, Stand je Ort)
@@ -1454,3 +1455,56 @@ quellen:
     config:
       default_gebiet: kochel-walchensee
       seiten: [a-loipe-kochel-a-see, a-loipe-walchensee]
+
+  # Oberaudorf und Kiefersfelden (30.11.2026, Stefan: "fehlen Loipen"): die Tourismusseiten nennen Loipen mit
+  # Laenge, aber keinen Loipenbericht (Schneelage nur ueber bergfex, robots-gesperrt). Darum Handdaten ohne
+  # Abruf, Status "unbekannt". Erlaubnis nicht angefragt, nur Fakten (Name, km), darum nur_test.
+  - key: oberaudorf
+    adapter: handloipen
+    name: Tourismus Oberaudorf (Handdaten)
+    base_url: https://www.tourismus-oberaudorf.de
+    art: portal
+    rang: 9
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Handrecherche 30.11.2026, kein Abruf; Erlaubnis-Mail noch nicht verschickt"}
+    zeitplan:
+      saison_uhrzeiten: [7]
+      nebensaison_uhrzeiten: [7]
+    config:
+      default_gebiet: oberaudorf
+      loipen:
+        - {key: dorfloipe-oberaudorf, name: Dorfloipe Oberaudorf, laenge_km: 1.9, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+        - {key: dorfloipe-niederaudorf, name: Dorfloipe Niederaudorf, laenge_km: 2.7, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+        - {key: thalloipe-oberaudorf, name: Thalloipe Oberaudorf, laenge_km: 2.9, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+        - {key: sportplatzloipe-oberaudorf, name: Sportplatzloipe Oberaudorf, laenge_km: 2.0, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+        - {key: tatzelwurm-1, name: Loipe am Tatzelwurm 1, laenge_km: 0.5, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+        - {key: tatzelwurm-2, name: Loipe am Tatzelwurm 2, laenge_km: 0.5, technik: beides,
+           url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
+
+  - key: kiefersfelden-tourismus
+    adapter: handloipen
+    name: Tourismus Kiefersfelden (Handdaten)
+    base_url: https://www.tourismus-kiefersfelden.de
+    art: portal
+    rang: 9
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Handrecherche 30.11.2026, kein Abruf; Erlaubnis-Mail noch nicht verschickt"}
+    zeitplan:
+      saison_uhrzeiten: [7]
+      nebensaison_uhrzeiten: [7]
+    config:
+      default_gebiet: kiefersfelden
+      loipen:
+        - {key: muehlau-doerfl, name: Loipe Mühlau / Dörfl (Hochtal Mühlau), laenge_km: 8.2, technik: beides,
+           rundkurs: true, startpunkt: "Hochtal Mühlau, Einkehr Café Dörfl",
+           hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27; kleine Runde leicht, große anspruchsvoll. Das Café Dörfl nennt die Loipe auf seiner Seite als gespurt (undatiert).",
+           url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}
+        - {key: laiming, name: Loipe Laiming (Bippenwald), laenge_km: 3.0, technik: beides, rundkurs: true,
+           schwierigkeit: leicht,
+           hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27.",
+           url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}
