@@ -279,6 +279,18 @@ regionen:
   name: Fichtelgebirge
   land: DE
   bundesland: Bayern
+- slug: alpenwelt-karwendel
+  name: Alpenwelt Karwendel
+  land: DE
+  bundesland: Bayern
+- slug: ammergauer-alpen
+  name: Ammergauer Alpen
+  land: DE
+  bundesland: Bayern
+- slug: zwei-seen-land
+  name: Zwei-Seen-Land (Kochelsee, Walchensee)
+  land: DE
+  bundesland: Bayern
 gebiete:
 - slug: bad-wiessee
   name: Bad Wiessee
@@ -4445,3 +4457,59 @@ gebiete:
   lat: 50.188
   lon: 12.041
   tourist_url: https://www.fichtelgebirge.bayern
+- slug: mittenwald
+  name: Mittenwald
+  hoehe_m: 920
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.441
+  lon: 11.262
+  tourist_url: https://www.alpenwelt-karwendel.de
+- slug: kruen-klais
+  name: Krün und Klais
+  hoehe_m: 880
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.489
+  lon: 11.277
+  tourist_url: https://www.alpenwelt-karwendel.de
+- slug: wallgau
+  name: Wallgau
+  hoehe_m: 860
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.51
+  lon: 11.29
+  tourist_url: https://www.alpenwelt-karwendel.de
+- slug: oberammergau-ettal
+  name: Oberammergau und Ettal
+  hoehe_m: 840
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.58
+  lon: 11.063
+  tourist_url: https://www.ammergauer-alpen.de
+- slug: unterammergau-saulgrub
+  name: Unterammergau und Saulgrub
+  hoehe_m: 850
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.633
+  lon: 11.02
+  tourist_url: https://www.ammergauer-alpen.de
+- slug: bad-kohlgrub
+  name: Bad Kohlgrub und Bad Bayersoien
+  hoehe_m: 850
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.683
+  lon: 11.025
+  tourist_url: https://www.ammergauer-alpen.de
+- slug: kochel-walchensee
+  name: Kochel am See und Walchensee
+  hoehe_m: 620
+  region: zwei-seen-land
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.655
+  lon: 11.37
+  tourist_url: https://www.zwei-seen-land.de
