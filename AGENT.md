@@ -90,3 +90,14 @@ Zur Wahl standen:
 - **B: Standard Opus 5.5 bleibt**, Routine-Aufträge werden ausdrücklich auf Sonnet oder Haiku gesetzt. Sicherer für die Qualität, spart weniger, weil das Herunterstufen leicht vergessen wird.
 
 Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
+
+## 7. Offene Stefan-Punkte und Kontaktanfragen sofort eintragen
+
+*(Stefans Wunsch vom 30.11.2026; gilt für Koordinator und alle Threads, jedes Modell, auch Haiku.)*
+
+1. **Wann:** Sobald ein Thread merkt, dass er Stefan braucht (Entscheidung, Schritt am NAS, PC oder im netcup-Panel, Freigabe, Zugangsdaten), oder dass eine Kontaktanfrage ansteht, läuft oder eine Antwort kam, trägt er es **in demselben PR** in [`docs/projektplan.md`](docs/projektplan.md) ein. Nicht erst im Abschlusstext.
+2. **Wo:** Stefan-Bedarf unter „Offen bei Stefan“ (Entscheidungen, Am PC, Am NAS, netcup/Dienstleister). Kontaktanfragen in Abschnitt 3 „Kontaktanfragen (Status, Frist)“ mit Stand, nächstem Schritt, Frist und wer. Wortlaute und Adressen bleiben in `docs/kontaktliste.md`.
+3. **Thread-Link:** Jeder Eintrag verweist auf den Thread, in dem Stefan nachfragen kann: `[Thread „Titel“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=<Thread-Id>)`. Die eigene Thread-Id steht in der PR-Attribution; Ids anderer Threads liefert `list_threads`. Ist keine Id bekannt, genügen Titel und PR-Link.
+4. **Erledigt:** Wird ein Punkt erledigt, wird er abgehakt und, wenn nötig, mit Datum und PR unter „Erledigt“ eingetragen. Der Koordinator hakt ab, was ohne PR geschah (Stefans Schritte, Antworten Dritter).
+5. **Der Koordinator** prüft beim Verteilen eines Auftrags, ob der Auftrag neuen Stefan-Bedarf erzeugt, und lässt ihn eintragen; im Auftrag steht dann die Zeile „Projektplan: Stefan-Punkte und Kontaktanfragen eintragen“.
+6. Auch hier gilt: nur Namen von `.env`-Einträgen, nie Werte; keine Zugangsdaten.

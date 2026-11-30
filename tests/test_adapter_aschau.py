@@ -55,7 +55,7 @@ def test_p9_felder():
     assert (priental.gespurt_gesamt_km, priental.laenge_km) == (8.0, 8.0)  # "8 km" ohne Komma
     assert nacht.nachtloipe is True and berger.nachtloipe is False
     assert berger.schwierigkeit == Schwierigkeit.LEICHT and lengauer.schwierigkeit == Schwierigkeit.MITTEL
-    assert (berger.lat, berger.lon) == (47.7105, 12.2425)
+    assert (berger.lat, berger.lon) == (47.6949, 12.2705)
     assert {l.gebiet_slug for l in lauf().loipen} == {"sachrang"}
     assert [l.source_key for l in lauf().loipen] == [
         "nachtloipe", "bergerfeld", "langlaufrundkurs-lengauer-feld", "priental-loipe"
@@ -112,3 +112,36 @@ def test_u24_rundkurs_steht_in_der_konfiguration():
     loipen = {l.name: l for l in lauf().loipen}
     assert loipen["Langlaufrundkurs Lengauer Feld"].rundkurs is True
     assert loipen["Bergerfeld"].rundkurs is None  # nicht bekannt, Filter "Rundkurs" blendet sie aus
+
+
+@pytest.mark.req("P40", ak=2)
+def test_p40_stammdaten_koordinaten_liegen_an_der_osm_strecke():
+    """Regression 30.11.2026: Bergerfeld lag mit alten Koordinaten 2,6 km neben der Strecke am Berg, nicht im Tal.
+    Gilt fuer alle Stammdaten mit Koordinaten: passt ein OSM-Fixture dem Namen nach, muss die Loipe nahe daran liegen."""
+    import json
+
+    from loipen import osm
+    from tests.helpers import FIXTURES
+
+    osm_loipen = [o for f in (FIXTURES / "osm").glob("*.json") for o in json.loads(f.read_text(encoding="utf-8"))["loipen"]]
+    for quelle in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]:
+        for name, d in ((quelle.get("config") or {}).get("stammdaten") or {}).items():
+            if d.get("lat") is None:
+                continue
+            abstaende = [osm._abstand_zur_linie((d["lat"], d["lon"]), o["linien"]) for o in osm_loipen
+                         if osm.name_wert(name, o["namen"], "") >= osm.NAME_MIN]
+            assert not abstaende or min(abstaende) <= osm.STRECKE_NAH_KM, name
+
+
+@pytest.mark.req("P40", ak=2)
+def test_p40_bergerfeld_bekommt_die_osm_strecke_im_tal():
+    import json
+
+    from loipen import osm
+    from tests.helpers import FIXTURES
+
+    osm_loipen = json.loads((FIXTURES / "osm" / "priental.json").read_text(encoding="utf-8"))["loipen"]
+    berger = next(l for l in lauf().loipen if l.name == "Bergerfeld")
+    d = {"name": berger.name, "lat": berger.lat, "lon": berger.lon, "laenge_km": berger.laenge_km}
+    o = osm.strecke_fuer(d, {"name": "Sachrang", "lat": 47.695, "lon": 12.266}, osm_loipen)
+    assert o and o["namen"] == ["Rundkurs Bergerfeld"]
