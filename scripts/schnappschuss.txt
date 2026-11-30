@@ -59,3 +59,21 @@ tests/fixtures/recherche-2026-11-30/allgaeu/buchloe-de.html https://www.buchloe.
 tests/fixtures/recherche-2026-11-30/allgaeu/sulzberg-at.html https://www.sulzberg.at/
 tests/fixtures/recherche-2026-11-30/allgaeu/weiler-simmerberg-de.html https://www.weiler-simmerberg.de/
 tests/fixtures/recherche-2026-11-30/allgaeu/heimenkirch-de.html https://www.heimenkirch.de/
+
+# Runde 29b (30.11.2026): Allgaeu Winterseiten der Orte
+tests/fixtures/recherche-2026-11-30/allgaeu2/leutkirch-de-de-Urlaub-Natur-Bewegung-Langlaufen-Loipenbericht.html https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+tests/fixtures/recherche-2026-11-30/allgaeu2/kempten-de-loipen-531-html.html https://kempten.de/loipen-531.html
+tests/fixtures/recherche-2026-11-30/allgaeu2/alpsee-gruenten-de-wintersportbericht.html https://www.alpsee-gruenten.de/wintersportbericht
+tests/fixtures/recherche-2026-11-30/allgaeu2/alpsee-gruenten-de-langlaufen-skating.html https://www.alpsee-gruenten.de/langlaufen-skating
+tests/fixtures/recherche-2026-11-30/allgaeu2/oberstaufen-de-langlaufen.html https://www.oberstaufen.de/langlaufen
+tests/fixtures/recherche-2026-11-30/allgaeu2/schwangau-de-langlauf.html https://www.schwangau.de/langlauf
+tests/fixtures/recherche-2026-11-30/allgaeu2/wangen-tourismus-de-natur-aktiv-wintertraum-langlaufen-in-wangen.html https://www.wangen-tourismus.de/natur-aktiv/wintertraum/langlaufen-in-wangen
+tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeuer-seenland-de-langlaufen.html https://www.allgaeuer-seenland.de/langlaufen
+tests/fixtures/recherche-2026-11-30/allgaeu2/nesselwang-de-langlaufen-im-allgaeu-html.html https://www.nesselwang.de/langlaufen-im-allgaeu.html
+tests/fixtures/recherche-2026-11-30/allgaeu2/buchenberg-de-tourismus-freizeit-winter-langlauf.html https://www.buchenberg.de/tourismus-freizeit/winter/langlauf
+tests/fixtures/recherche-2026-11-30/allgaeu2/weiler-simmerberg-de-tourismus-freizeit-winter-1-loipen.html https://www.weiler-simmerberg.de/tourismus-freizeit/winter-1/loipen
+tests/fixtures/recherche-2026-11-30/allgaeu2/buchloe-de-freizeit-tourismus-sport-bewegung-langlaufloipen.html https://www.buchloe.de/freizeit-tourismus/sport-bewegung/langlaufloipen/
+tests/fixtures/recherche-2026-11-30/allgaeu2/halblech-de-allgaeu-im-winter-langlaufen-im-allgaeu.html https://www.halblech.de/allgaeu-im-winter/langlaufen-im-allgaeu
+tests/fixtures/recherche-2026-11-30/allgaeu2/lindenberg-de.html https://www.lindenberg.de/
+tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-langlauf-loipen.html https://www.allgaeu.de/draussen/langlauf/loipen
+tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-schneebericht.html https://www.allgaeu.de/draussen/schneebericht
