@@ -1,0 +1,1 @@
+# Aenderung startet den Workflow Inventur (.github/workflows/inventur.yml). Lauf 1: 02.12.2026
