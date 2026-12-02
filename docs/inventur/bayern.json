@@ -90,9 +90,9 @@
 "lon": 10.0523,
 "wege": 120,
 "laenge_km": 50.4,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 133.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-roth",
+"abstand_km": 0.0,
 "hoehe_m": 810
 },
 {
@@ -114,9 +114,9 @@
 "lon": 12.3987,
 "wege": 83,
 "laenge_km": 40.4,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 29.5,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-altglashutte",
+"abstand_km": 0.0,
 "hoehe_m": 860
 },
 {
@@ -222,9 +222,9 @@
 "lon": 11.605,
 "wege": 11,
 "laenge_km": 5.5,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 58.5,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-hogen",
+"abstand_km": 0.0,
 "hoehe_m": 520
 },
 {
@@ -294,9 +294,9 @@
 "lon": 11.5036,
 "wege": 1,
 "laenge_km": 6.5,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 38.0,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-nordhalben",
+"abstand_km": 0.0,
 "hoehe_m": 630
 },
 {
@@ -331,8 +331,8 @@
 "wege": 5,
 "laenge_km": 3.5,
 "abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 120.0,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 25.3,
 "hoehe_m": 520
 },
 {
@@ -342,9 +342,9 @@
 "lon": 11.2945,
 "wege": 43,
 "laenge_km": 21.7,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 55.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-kleintettau",
+"abstand_km": 0.0,
 "hoehe_m": 730
 },
 {
@@ -378,9 +378,9 @@
 "lon": 11.4731,
 "wege": 76,
 "laenge_km": 40.7,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 69.0,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-traunfeld",
+"abstand_km": 0.0,
 "hoehe_m": 560
 },
 {
@@ -402,9 +402,9 @@
 "lon": 11.2372,
 "wege": 4,
 "laenge_km": 8.8,
-"abgedeckt": false,
-"naechstes_gebiet": "kochel-walchensee",
-"abstand_km": 16.8,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-egenried",
+"abstand_km": 0.0,
 "hoehe_m": 660
 },
 {
@@ -438,9 +438,9 @@
 "lon": 11.8272,
 "wege": 22,
 "laenge_km": 7.7,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 30.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-niederpframmern",
+"abstand_km": 0.0,
 "hoehe_m": 620
 },
 {
@@ -450,9 +450,9 @@
 "lon": 11.0757,
 "wege": 15,
 "laenge_km": 26.1,
-"abgedeckt": false,
-"naechstes_gebiet": "vorderer-bayerischer-wald",
-"abstand_km": 103.3,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-oberhochstatt",
+"abstand_km": 0.0,
 "hoehe_m": 550
 },
 {
@@ -462,9 +462,9 @@
 "lon": 11.346,
 "wege": 1,
 "laenge_km": 2.7,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 56.0,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-bondorf",
+"abstand_km": 5.3,
 "hoehe_m": 520
 },
 {
@@ -474,9 +474,9 @@
 "lon": 12.2149,
 "wege": 67,
 "laenge_km": 20.4,
-"abgedeckt": false,
-"naechstes_gebiet": "sachrang",
-"abstand_km": 9.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-samerberg",
+"abstand_km": 0.0,
 "hoehe_m": 630
 },
 {
@@ -510,9 +510,9 @@
 "lon": 11.7301,
 "wege": 12,
 "laenge_km": 10.8,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 30.0,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-hohenkirchen-siegertsbrunn",
+"abstand_km": 0.0,
 "hoehe_m": 590
 },
 {
@@ -570,9 +570,9 @@
 "lon": 11.8851,
 "wege": 18,
 "laenge_km": 7.6,
-"abgedeckt": false,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 8.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-spitzingsee",
+"abstand_km": 0.0,
 "hoehe_m": 1040
 },
 {
@@ -606,9 +606,9 @@
 "lon": 9.9774,
 "wege": 34,
 "laenge_km": 16.1,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 135.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-oberwildflecken",
+"abstand_km": 0.0,
 "hoehe_m": 900
 },
 {
@@ -619,8 +619,8 @@
 "wege": 27,
 "laenge_km": 14.6,
 "abgedeckt": false,
-"naechstes_gebiet": "kochel-walchensee",
-"abstand_km": 22.6,
+"naechstes_gebiet": "osm-holzkirchen",
+"abstand_km": 16.1,
 "hoehe_m": 620
 },
 {
@@ -630,9 +630,9 @@
 "lon": 11.6486,
 "wege": 38,
 "laenge_km": 6.4,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 22.3,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-schwarzenbach-am-wald",
+"abstand_km": 0.0,
 "hoehe_m": 720
 },
 {
@@ -643,8 +643,8 @@
 "wege": 2,
 "laenge_km": 3.7,
 "abgedeckt": false,
-"naechstes_gebiet": "fuessen",
-"abstand_km": 11.1,
+"naechstes_gebiet": "osm-lauterbach",
+"abstand_km": 10.2,
 "hoehe_m": 810
 },
 {
@@ -655,8 +655,8 @@
 "wege": 15,
 "laenge_km": 12.2,
 "abgedeckt": true,
-"naechstes_gebiet": "gmund",
-"abstand_km": 6.7,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 4.1,
 "hoehe_m": 750
 },
 {
@@ -690,9 +690,9 @@
 "lon": 11.38,
 "wege": 10,
 "laenge_km": 15.2,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 58.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-bondorf",
+"abstand_km": 0.0,
 "hoehe_m": 520
 },
 {
@@ -714,9 +714,9 @@
 "lon": 11.4174,
 "wege": 11,
 "laenge_km": 9.8,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 51.1,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-riegelstein",
+"abstand_km": 0.0,
 "hoehe_m": 560
 },
 {
@@ -751,8 +751,8 @@
 "wege": 1,
 "laenge_km": 3.7,
 "abgedeckt": false,
-"naechstes_gebiet": "pfronten",
-"abstand_km": 28.9,
+"naechstes_gebiet": "osm-oberdiessen",
+"abstand_km": 21.9,
 "hoehe_m": 840
 },
 {
@@ -762,9 +762,9 @@
 "lon": 11.8446,
 "wege": 14,
 "laenge_km": 9.7,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 26.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-glonn",
+"abstand_km": 0.0,
 "hoehe_m": 650
 },
 {
@@ -786,9 +786,9 @@
 "lon": 11.441,
 "wege": 7,
 "laenge_km": 6.6,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 45.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-reichenbach",
+"abstand_km": 0.0,
 "hoehe_m": 730
 },
 {
@@ -811,8 +811,8 @@
 "wege": 3,
 "laenge_km": 3.6,
 "abgedeckt": true,
-"naechstes_gebiet": "kreuth",
-"abstand_km": 6.7,
+"naechstes_gebiet": "osm-spitzingsee",
+"abstand_km": 3.7,
 "hoehe_m": 990
 },
 {
@@ -823,8 +823,8 @@
 "wege": 8,
 "laenge_km": 21.0,
 "abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 20.9,
+"naechstes_gebiet": "osm-holzkirchen",
+"abstand_km": 9.5,
 "hoehe_m": 680
 },
 {
@@ -835,8 +835,8 @@
 "wege": 15,
 "laenge_km": 8.7,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 124.8,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 9.6,
 "hoehe_m": 600
 },
 {
@@ -846,9 +846,9 @@
 "lon": 11.6766,
 "wege": 51,
 "laenge_km": 39.7,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 14.7,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-holzkirchen",
+"abstand_km": 0.0,
 "hoehe_m": 720
 },
 {
@@ -858,9 +858,9 @@
 "lon": 12.1271,
 "wege": 4,
 "laenge_km": 4.0,
-"abgedeckt": false,
-"naechstes_gebiet": "kornberg",
-"abstand_km": 11.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-fassmannsreuth",
+"abstand_km": 0.0,
 "hoehe_m": 600
 },
 {
@@ -870,9 +870,9 @@
 "lon": 10.4111,
 "wege": 3,
 "laenge_km": 7.6,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 63.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 0.0,
 "hoehe_m": 570
 },
 {
@@ -882,9 +882,9 @@
 "lon": 10.8118,
 "wege": 6,
 "laenge_km": 8.4,
-"abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 34.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-oberdiessen",
+"abstand_km": 0.0,
 "hoehe_m": 710
 },
 {
@@ -895,8 +895,8 @@
 "wege": 7,
 "laenge_km": 19.2,
 "abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 11.2,
+"naechstes_gebiet": "osm-holzkirchen",
+"abstand_km": 10.4,
 "hoehe_m": 710
 },
 {
@@ -918,9 +918,9 @@
 "lon": 9.6288,
 "wege": 2,
 "laenge_km": 9.9,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 156.5,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-waldzell",
+"abstand_km": 0.0,
 "hoehe_m": 320
 },
 {
@@ -930,9 +930,9 @@
 "lon": 11.2643,
 "wege": 9,
 "laenge_km": 27.8,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 55.4,
+"abgedeckt": true,
+"naechstes_gebiet": "graefenberg",
+"abstand_km": 1.8,
 "hoehe_m": 520
 },
 {
@@ -942,9 +942,9 @@
 "lon": 11.0655,
 "wege": 4,
 "laenge_km": 6.4,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 60.4,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-brux",
+"abstand_km": 0.0,
 "hoehe_m": 480
 },
 {
@@ -955,8 +955,8 @@
 "wege": 52,
 "laenge_km": 22.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 13.1,
+"naechstes_gebiet": "kempten",
+"abstand_km": 8.3,
 "hoehe_m": 920
 },
 {
@@ -978,9 +978,9 @@
 "lon": 11.5446,
 "wege": 5,
 "laenge_km": 24.0,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 56.7,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-hegendorf",
+"abstand_km": 0.0,
 "hoehe_m": 510
 },
 {
@@ -1026,9 +1026,9 @@
 "lon": 10.4752,
 "wege": 15,
 "laenge_km": 8.8,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 117.3,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 0.0,
 "hoehe_m": 570
 },
 {
@@ -1038,9 +1038,9 @@
 "lon": 12.1108,
 "wege": 1,
 "laenge_km": 6.0,
-"abgedeckt": false,
-"naechstes_gebiet": "bayrischzell",
-"abstand_km": 9.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-flintsbach-am-inn",
+"abstand_km": 0.0,
 "hoehe_m": 490
 },
 {
@@ -1086,9 +1086,9 @@
 "lon": 11.1684,
 "wege": 1,
 "laenge_km": 4.9,
-"abgedeckt": false,
-"naechstes_gebiet": "vorderer-bayerischer-wald",
-"abstand_km": 96.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-ohlangen",
+"abstand_km": 0.0,
 "hoehe_m": 600
 },
 {
@@ -1158,9 +1158,9 @@
 "lon": 10.9317,
 "wege": 6,
 "laenge_km": 11.5,
-"abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 11.9,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-peiting",
+"abstand_km": 0.0,
 "hoehe_m": 730
 },
 {
@@ -1170,9 +1170,9 @@
 "lon": 11.3377,
 "wege": 2,
 "laenge_km": 7.8,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 44.7,
+"abgedeckt": true,
+"naechstes_gebiet": "pottenstein",
+"abstand_km": 5.0,
 "hoehe_m": 470
 },
 {
@@ -1182,9 +1182,9 @@
 "lon": 11.4767,
 "wege": 7,
 "laenge_km": 7.0,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 36.1,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-baierbrunn",
+"abstand_km": 0.0,
 "hoehe_m": 640
 },
 {
@@ -1242,9 +1242,9 @@
 "lon": 12.3033,
 "wege": 5,
 "laenge_km": 8.6,
-"abgedeckt": false,
-"naechstes_gebiet": "marquartstein-grassau",
-"abstand_km": 14.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-atzing",
+"abstand_km": 0.0,
 "hoehe_m": 590
 },
 {
@@ -1290,9 +1290,9 @@
 "lon": 11.3027,
 "wege": 8,
 "laenge_km": 14.2,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 72.9,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-leinburg",
+"abstand_km": 0.0,
 "hoehe_m": 390
 },
 {
@@ -1302,9 +1302,9 @@
 "lon": 10.9934,
 "wege": 1,
 "laenge_km": 4.7,
-"abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 32.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-obermuhlhausen",
+"abstand_km": 0.0,
 "hoehe_m": 660
 },
 {
@@ -1314,9 +1314,9 @@
 "lon": 10.9837,
 "wege": 8,
 "laenge_km": 4.1,
-"abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 43.1,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-schoffelding",
+"abstand_km": 0.0,
 "hoehe_m": 630
 },
 {
@@ -1350,9 +1350,9 @@
 "lon": 11.8603,
 "wege": 1,
 "laenge_km": 5.0,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 9.8,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 0.0,
 "hoehe_m": 720
 },
 {
@@ -1387,8 +1387,8 @@
 "wege": 16,
 "laenge_km": 12.7,
 "abgedeckt": false,
-"naechstes_gebiet": "wertach",
-"abstand_km": 30.3,
+"naechstes_gebiet": "kempten",
+"abstand_km": 18.2,
 "hoehe_m": 710
 },
 {
@@ -1398,9 +1398,9 @@
 "lon": 9.4299,
 "wege": 10,
 "laenge_km": 23.9,
-"abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 170.3,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-habichsthal",
+"abstand_km": 0.0,
 "hoehe_m": 400
 },
 {
@@ -1434,9 +1434,9 @@
 "lon": 12.3169,
 "wege": 7,
 "laenge_km": 1.6,
-"abgedeckt": false,
-"naechstes_gebiet": "schleching",
-"abstand_km": 8.3,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-samerberg",
+"abstand_km": 7.6,
 "hoehe_m": 610
 },
 {
@@ -1447,8 +1447,8 @@
 "wege": 2,
 "laenge_km": 1.0,
 "abgedeckt": false,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 17.8,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 10.8,
 "hoehe_m": 510
 },
 {
@@ -1459,8 +1459,8 @@
 "wege": 1,
 "laenge_km": 0.9,
 "abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 16.7,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 9.8,
 "hoehe_m": 530
 },
 {
@@ -1471,8 +1471,8 @@
 "wege": 1,
 "laenge_km": 2.4,
 "abgedeckt": true,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 6.5,
+"naechstes_gebiet": "osm-spitzingsee",
+"abstand_km": 5.7,
 "hoehe_m": 820
 },
 {
@@ -1483,8 +1483,8 @@
 "wege": 4,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 12.2,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 8.6,
 "hoehe_m": 680
 },
 {
@@ -1494,9 +1494,9 @@
 "lon": 11.5648,
 "wege": 26,
 "laenge_km": 15.5,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 23.9,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-elbersreuth",
+"abstand_km": 0.0,
 "hoehe_m": 580
 },
 {
@@ -1555,8 +1555,8 @@
 "wege": 1,
 "laenge_km": 0.3,
 "abgedeckt": true,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 4.9,
+"naechstes_gebiet": "osm-spitzingsee",
+"abstand_km": 4.7,
 "hoehe_m": 780
 },
 {
@@ -1567,8 +1567,8 @@
 "wege": 2,
 "laenge_km": 2.1,
 "abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 24.1,
+"naechstes_gebiet": "osm-peiting",
+"abstand_km": 13.0,
 "hoehe_m": 810
 },
 {
@@ -1579,8 +1579,8 @@
 "wege": 5,
 "laenge_km": 10.4,
 "abgedeckt": true,
-"naechstes_gebiet": "gmund",
-"abstand_km": 7.3,
+"naechstes_gebiet": "osm-parsberg",
+"abstand_km": 3.9,
 "hoehe_m": 710
 },
 {
@@ -1591,8 +1591,8 @@
 "wege": 6,
 "laenge_km": 1.7,
 "abgedeckt": false,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 15.8,
+"naechstes_gebiet": "osm-samerberg",
+"abstand_km": 11.9,
 "hoehe_m": 460
 },
 {
@@ -1603,8 +1603,8 @@
 "wege": 1,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "fischbachau",
-"abstand_km": 21.7,
+"naechstes_gebiet": "osm-samerberg",
+"abstand_km": 12.7,
 "hoehe_m": 450
 },
 {
@@ -1614,9 +1614,9 @@
 "lon": 10.103,
 "wege": 12,
 "laenge_km": 6.9,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 18.0,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 6.7,
 "hoehe_m": 690
 },
 {
@@ -1723,8 +1723,8 @@
 "wege": 12,
 "laenge_km": 13.1,
 "abgedeckt": false,
-"naechstes_gebiet": "kochel-walchensee",
-"abstand_km": 30.8,
+"naechstes_gebiet": "osm-baierbrunn",
+"abstand_km": 11.4,
 "hoehe_m": 660
 },
 {
@@ -1734,9 +1734,9 @@
 "lon": 11.6306,
 "wege": 1,
 "laenge_km": 8.5,
-"abgedeckt": false,
-"naechstes_gebiet": "gmund",
-"abstand_km": 27.0,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-sauerlach",
+"abstand_km": 0.0,
 "hoehe_m": 640
 },
 {
@@ -1794,9 +1794,9 @@
 "lon": 11.6333,
 "wege": 17,
 "laenge_km": 12.7,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 64.2,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-riedelhof",
+"abstand_km": 0.0,
 "hoehe_m": 520
 },
 {
@@ -1807,8 +1807,8 @@
 "wege": 4,
 "laenge_km": 3.8,
 "abgedeckt": false,
-"naechstes_gebiet": "vorderer-bayerischer-wald",
-"abstand_km": 57.5,
+"naechstes_gebiet": "osm-richt",
+"abstand_km": 10.4,
 "hoehe_m": 430
 },
 {
@@ -1818,9 +1818,9 @@
 "lon": 11.7402,
 "wege": 8,
 "laenge_km": 8.0,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 63.5,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-richt",
+"abstand_km": 0.0,
 "hoehe_m": 460
 },
 {
@@ -1831,8 +1831,8 @@
 "wege": 1,
 "laenge_km": 2.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 12.1,
+"naechstes_gebiet": "kempten",
+"abstand_km": 11.7,
 "hoehe_m": 950
 },
 {
@@ -1878,9 +1878,9 @@
 "lon": 10.8831,
 "wege": 9,
 "laenge_km": 5.0,
-"abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 10.8,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-lauterbach",
+"abstand_km": 0.0,
 "hoehe_m": 840
 },
 {
@@ -1891,8 +1891,8 @@
 "wege": 11,
 "laenge_km": 7.4,
 "abgedeckt": true,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 7.2,
+"naechstes_gebiet": "osm-lauterbach",
+"abstand_km": 3.5,
 "hoehe_m": 870
 },
 {
@@ -1926,9 +1926,9 @@
 "lon": 9.9327,
 "wege": 4,
 "laenge_km": 0.9,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 137.6,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-riedenberg",
+"abstand_km": 4.2,
 "hoehe_m": 760
 },
 {
@@ -1938,9 +1938,9 @@
 "lon": 9.8915,
 "wege": 4,
 "laenge_km": 5.5,
-"abgedeckt": false,
-"naechstes_gebiet": "waldstein",
-"abstand_km": 140.1,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-riedenberg",
+"abstand_km": 0.0,
 "hoehe_m": 680
 },
 {
@@ -1962,9 +1962,9 @@
 "lon": 12.2448,
 "wege": 8,
 "laenge_km": 9.0,
-"abgedeckt": false,
-"naechstes_gebiet": "steinwald",
-"abstand_km": 29.9,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-letzau",
+"abstand_km": 0.0,
 "hoehe_m": 610
 },
 {
@@ -1999,8 +1999,8 @@
 "wege": 15,
 "laenge_km": 24.5,
 "abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 32.5,
+"naechstes_gebiet": "osm-oberdiessen",
+"abstand_km": 12.3,
 "hoehe_m": 720
 },
 {
@@ -2011,8 +2011,8 @@
 "wege": 1,
 "laenge_km": 4.0,
 "abgedeckt": false,
-"naechstes_gebiet": "bad-kohlgrub",
-"abstand_km": 28.0,
+"naechstes_gebiet": "osm-oberdiessen",
+"abstand_km": 16.4,
 "hoehe_m": 760
 },
 {

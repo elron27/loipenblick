@@ -19,8 +19,8 @@
 "wege": 164,
 "laenge_km": 101.1,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 157.1,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 148.7,
 "hoehe_m": 910
 },
 {
@@ -43,8 +43,8 @@
 "wege": 13,
 "laenge_km": 4.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 135.0,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 101.8,
 "hoehe_m": 480
 },
 {
@@ -55,8 +55,8 @@
 "wege": 215,
 "laenge_km": 149.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 117.1,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 36.0,
 "hoehe_m": 650
 },
 {
@@ -67,8 +67,8 @@
 "wege": 4,
 "laenge_km": 3.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 84.7,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 46.0,
 "hoehe_m": 600
 },
 {
@@ -79,8 +79,8 @@
 "wege": 78,
 "laenge_km": 40.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 89.6,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 76.3,
 "hoehe_m": 710
 },
 {
@@ -91,8 +91,8 @@
 "wege": 112,
 "laenge_km": 62.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 96.0,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 85.4,
 "hoehe_m": 910
 },
 {
@@ -103,8 +103,8 @@
 "wege": 12,
 "laenge_km": 10.7,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 97.0,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 92.0,
 "hoehe_m": 910
 },
 {
@@ -115,8 +115,8 @@
 "wege": 181,
 "laenge_km": 71.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 88.4,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 70.5,
 "hoehe_m": 790
 },
 {
@@ -139,8 +139,8 @@
 "wege": 26,
 "laenge_km": 7.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 156.9,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 85.9,
 "hoehe_m": 540
 },
 {
@@ -163,8 +163,8 @@
 "wege": 67,
 "laenge_km": 34.4,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 100.4,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 88.2,
 "hoehe_m": 770
 },
 {
@@ -187,8 +187,8 @@
 "wege": 24,
 "laenge_km": 15.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 100.3,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 83.5,
 "hoehe_m": 790
 },
 {
@@ -199,8 +199,8 @@
 "wege": 11,
 "laenge_km": 6.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 130.5,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 19.2,
 "hoehe_m": 610
 },
 {
@@ -235,8 +235,8 @@
 "wege": 26,
 "laenge_km": 9.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 219.9,
+"naechstes_gebiet": "osm-waldzell",
+"abstand_km": 79.6,
 "hoehe_m": 440
 },
 {
@@ -247,8 +247,8 @@
 "wege": 4,
 "laenge_km": 6.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 20.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 9.9,
 "hoehe_m": 670
 },
 {
@@ -259,8 +259,8 @@
 "wege": 26,
 "laenge_km": 10.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 91.4,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 78.9,
 "hoehe_m": 780
 },
 {
@@ -271,8 +271,8 @@
 "wege": 18,
 "laenge_km": 11.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 128.9,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 27.1,
 "hoehe_m": 640
 },
 {
@@ -283,8 +283,8 @@
 "wege": 25,
 "laenge_km": 15.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 98.8,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 85.8,
 "hoehe_m": 710
 },
 {
@@ -295,8 +295,8 @@
 "wege": 70,
 "laenge_km": 23.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 45.6,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 35.0,
 "hoehe_m": 690
 },
 {
@@ -331,8 +331,8 @@
 "wege": 46,
 "laenge_km": 22.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 125.2,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 10.7,
 "hoehe_m": 610
 },
 {
@@ -343,8 +343,8 @@
 "wege": 22,
 "laenge_km": 45.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 103.2,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 79.2,
 "hoehe_m": 730
 },
 {
@@ -367,8 +367,8 @@
 "wege": 3,
 "laenge_km": 2.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 162.4,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 137.6,
 "hoehe_m": 710
 },
 {
@@ -391,8 +391,8 @@
 "wege": 7,
 "laenge_km": 21.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 138.2,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 65.6,
 "hoehe_m": 510
 },
 {
@@ -439,8 +439,8 @@
 "wege": 10,
 "laenge_km": 26.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 90.2,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 87.2,
 "hoehe_m": 950
 },
 {
@@ -475,8 +475,8 @@
 "wege": 31,
 "laenge_km": 11.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 101.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 89.9,
 "hoehe_m": 790
 },
 {
@@ -487,8 +487,8 @@
 "wege": 3,
 "laenge_km": 5.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 156.8,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 82.6,
 "hoehe_m": 530
 },
 {
@@ -499,8 +499,8 @@
 "wege": 4,
 "laenge_km": 8.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 154.0,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 74.4,
 "hoehe_m": 480
 },
 {
@@ -523,8 +523,8 @@
 "wege": 48,
 "laenge_km": 25.6,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 100.8,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 36.6,
 "hoehe_m": 640
 },
 {
@@ -535,8 +535,8 @@
 "wege": 8,
 "laenge_km": 8.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 93.6,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 80.7,
 "hoehe_m": 800
 },
 {
@@ -547,8 +547,8 @@
 "wege": 161,
 "laenge_km": 178.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 93.7,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 67.6,
 "hoehe_m": 810
 },
 {
@@ -571,8 +571,8 @@
 "wege": 2,
 "laenge_km": 4.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 118.2,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 45.3,
 "hoehe_m": 680
 },
 {
@@ -583,8 +583,8 @@
 "wege": 28,
 "laenge_km": 10.4,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 77.8,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 66.4,
 "hoehe_m": 770
 },
 {
@@ -595,8 +595,8 @@
 "wege": 1,
 "laenge_km": 11.4,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 100.7,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 57.9,
 "hoehe_m": 770
 },
 {
@@ -607,8 +607,8 @@
 "wege": 3,
 "laenge_km": 13.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 83.7,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 54.5,
 "hoehe_m": 710
 },
 {
@@ -619,8 +619,8 @@
 "wege": 4,
 "laenge_km": 6.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 155.4,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 133.1,
 "hoehe_m": 670
 },
 {
@@ -630,9 +630,9 @@
 "lon": 10.4641,
 "wege": 24,
 "laenge_km": 14.5,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 117.1,
+"abgedeckt": true,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 0.8,
 "hoehe_m": 560
 },
 {
@@ -667,8 +667,8 @@
 "wege": 24,
 "laenge_km": 11.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 92.1,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 80.2,
 "hoehe_m": 740
 },
 {
@@ -679,8 +679,8 @@
 "wege": 14,
 "laenge_km": 7.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 80.6,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 65.4,
 "hoehe_m": 740
 },
 {
@@ -691,8 +691,8 @@
 "wege": 7,
 "laenge_km": 4.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 84.6,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 70.6,
 "hoehe_m": 650
 },
 {
@@ -703,8 +703,8 @@
 "wege": 2,
 "laenge_km": 3.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 206.0,
+"naechstes_gebiet": "osm-waldzell",
+"abstand_km": 74.7,
 "hoehe_m": 390
 },
 {
@@ -714,9 +714,9 @@
 "lon": 10.0809,
 "wege": 45,
 "laenge_km": 27.6,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 16.5,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 4.8,
 "hoehe_m": 710
 },
 {
@@ -727,8 +727,8 @@
 "wege": 17,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 77.0,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 76.3,
 "hoehe_m": 760
 },
 {
@@ -751,8 +751,8 @@
 "wege": 6,
 "laenge_km": 7.4,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 109.1,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 17.7,
 "hoehe_m": 570
 },
 {
@@ -763,8 +763,8 @@
 "wege": 1,
 "laenge_km": 4.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 102.7,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 64.6,
 "hoehe_m": 750
 },
 {
@@ -775,8 +775,8 @@
 "wege": 11,
 "laenge_km": 10.0,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 82.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 75.5,
 "hoehe_m": 800
 },
 {
@@ -799,8 +799,8 @@
 "wege": 10,
 "laenge_km": 4.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 114.4,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 17.8,
 "hoehe_m": 610
 },
 {
@@ -823,8 +823,8 @@
 "wege": 1,
 "laenge_km": 2.2,
 "abgedeckt": false,
-"naechstes_gebiet": "ochsenkopf",
-"abstand_km": 154.9,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 54.0,
 "hoehe_m": 530
 },
 {
@@ -859,8 +859,8 @@
 "wege": 6,
 "laenge_km": 13.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 49.6,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 45.8,
 "hoehe_m": 800
 },
 {
@@ -907,8 +907,8 @@
 "wege": 6,
 "laenge_km": 2.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 116.4,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 47.4,
 "hoehe_m": 600
 },
 {
@@ -919,8 +919,8 @@
 "wege": 1,
 "laenge_km": 1.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 115.6,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 44.0,
 "hoehe_m": 560
 },
 {
@@ -931,8 +931,8 @@
 "wege": 1,
 "laenge_km": 5.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 147.5,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 47.9,
 "hoehe_m": 480
 },
 {
@@ -979,8 +979,8 @@
 "wege": 6,
 "laenge_km": 4.1,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 151.6,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 143.5,
 "hoehe_m": 780
 },
 {
@@ -1003,8 +1003,8 @@
 "wege": 18,
 "laenge_km": 7.3,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 79.0,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 68.5,
 "hoehe_m": 820
 },
 {
@@ -1027,8 +1027,8 @@
 "wege": 11,
 "laenge_km": 6.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 104.6,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 26.9,
 "hoehe_m": 560
 },
 {
@@ -1039,8 +1039,8 @@
 "wege": 8,
 "laenge_km": 13.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 121.6,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 20.0,
 "hoehe_m": 550
 },
 {
@@ -1051,8 +1051,8 @@
 "wege": 2,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 96.0,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 95.4,
 "hoehe_m": 950
 },
 {
@@ -1063,8 +1063,8 @@
 "wege": 9,
 "laenge_km": 11.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 129.0,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 22.6,
 "hoehe_m": 610
 },
 {
@@ -1075,8 +1075,8 @@
 "wege": 3,
 "laenge_km": 6.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 14.1,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 9.6,
 "hoehe_m": 680
 },
 {
@@ -1098,9 +1098,9 @@
 "lon": 10.0238,
 "wege": 9,
 "laenge_km": 13.9,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 9.5,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 5.6,
 "hoehe_m": 700
 },
 {
@@ -1111,8 +1111,8 @@
 "wege": 10,
 "laenge_km": 14.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 23.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 20.7,
 "hoehe_m": 680
 },
 {
@@ -1123,8 +1123,8 @@
 "wege": 3,
 "laenge_km": 20.3,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 96.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 88.6,
 "hoehe_m": 850
 },
 {
@@ -1159,8 +1159,8 @@
 "wege": 4,
 "laenge_km": 11.3,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 149.3,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 70.9,
 "hoehe_m": 490
 },
 {
@@ -1183,8 +1183,8 @@
 "wege": 9,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 154.0,
+"naechstes_gebiet": "osm-amerdingen",
+"abstand_km": 138.5,
 "hoehe_m": 760
 },
 {
