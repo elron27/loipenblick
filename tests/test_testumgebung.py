@@ -93,3 +93,21 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
         + 59 + 21 \
         + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 43  # P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
+
+
+def test_live_aufzeichnung_kuerzt_zu_lange_dateinamen(tmp_path):
+    """02.12.2026: GeoSphere-Abfragen mit langer Stationsliste brachen die Aufzeichnung ab (Errno 36)."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+
+    a = live_pruefung.Aufzeichner(None, tmp_path)
+    url = "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d?station_ids=" + ",".join(
+        str(i) for i in range(10000, 10200))
+    datei = a._datei(url)
+    assert len(datei.name) < 200 and datei.name.startswith("v1_station_historical_klima-v2-1d__")
+    assert datei == a._datei(url) and datei != a._datei(url + ",1")
+    a._speichere(url, b"x")
+    assert datei.read_bytes() == b"x"

@@ -225,3 +225,31 @@ Je Gebiet die Felder, die bei mindestens einer Loipe bzw. im Gebiet fehlen.
 | Chiemgau | Siegsdorf | 2 | Loipengebühr, Parkplatz im Gebiet, Parkinfo (Text) ohne Koordinate, Hunderegel, beleuchtete Loipen | – |
 | Chiemgau | Bergen | 2 | Parkplatz im Gebiet, Parkinfo (Text) ohne Koordinate, Hunderegel, beleuchtete Loipen | – |
 | Chiemgau | Unterwössen | 5 | Parkplatz im Gebiet, Parkinfo (Text) ohne Koordinate, Hunderegel, beleuchtete Loipen | – |
+
+## Live-Stand (Live-Prüfung vom 02.12.2026, 17:56)
+
+Die Live-Prüfung (PR #90) hat die Lückentabelle erstmals mit echten Quellen erzeugt. Sie zählt 2113 Loipen in 293 Gebieten. Die Fixture-Zahlen oben bleiben die Vergleichsbasis, die Live-Zahlen sind die ehrlichere.
+
+| Feld | vorhanden | Anteil |
+| --- | ---: | ---: |
+| Länge | 1560 von 2113 | 74 % |
+| Schwierigkeit | 870 | 41 % |
+| Technik | 1298 | 61 % |
+| Beleuchtung bekannt | 926 | 44 % |
+| Startpunkt | 1581 | 75 % |
+| Streckenverlauf | 737 | 35 % |
+| Parkplatz an der Loipe | 141 | 7 % |
+
+Gebiete (293): Loipengebühr 74 (25 %), Webcam 63 (22 %), Verleih 95 (32 %), Hunderegel 8 (3 %), beleuchtete Loipen 20 (7 %).
+
+Bayern (582 Loipen, 94 Gebiete): Länge 99 %, Schwierigkeit 70 %, Startpunkt 80 %, Streckenverlauf 74 %, Gebühr 14 % der Gebiete, Webcam 40 %, Verleih 20 %, Hunderegel 1 %. Baden-Württemberg: 12 Loipen (nur Isny und das Württembergische Allgäu), alle ohne Koordinate und Streckenverlauf.
+
+### Probleme der Live-Quellen am selben Tag
+
+- kleinwalsertal: HTTP 403 (Quelle sperrt den Abruf).
+- steiermark: HTTP 503 (vermutlich vorübergehend).
+- osttirol: 0 Loipen, „Seitenaufbau geändert?“.
+- tegernsee: 0 Loipen, keine Schneebericht-Seite liefert einen Loipenzustand.
+- Unbekannte Statuswörter: fuessen „geöffnet ❄️“, myswitzerland „fahrbar-gut“, tirol „Heute geschlossen“.
+
+Diese Quellprobleme brauchen jeweils zuerst einen Fixture-Test mit echtem Schnappschuss, dann die Reparatur (CLAUDE.md Regel 10).
