@@ -11,6 +11,7 @@ from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapte
 from loipen.adapters.kaernten import NlwBerichtAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
+from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
 from loipen.adapters.seefeld import SeefeldAdapter
@@ -50,4 +51,6 @@ ADAPTERS: dict[str, Adapter] = {
     # P38: Allgaeu ueber Gemeinde- und Tourismusseiten (nur Test)
     "tramino_wsb": TraminoWsbAdapter(), "tramino_box": TraminoBoxAdapter(), "eopoi": EoPoiAdapter(),
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),
+    # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
+    "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
 }

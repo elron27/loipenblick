@@ -338,7 +338,10 @@ function schneeChip(g) {
 /* ---------- Seiten ---------- */
 function seiteHeute(q) {
   var o = S.ort, nah = S.gebiete.slice().sort(function (a, b) { return (dist(o, a) == null) - (dist(o, b) == null) || dist(o, a) - dist(o, b); });
-  var zeig = nah.slice(0, 10);
+  /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
+     Platz weg, solange es genug andere Gebiete gibt. */
+  var ohneOsm = nah.filter(function (g) { return g.slug.indexOf("osm-") !== 0; });
+  var zeig = (ohneOsm.length >= 10 ? ohneOsm : nah).slice(0, 10);
   var offene = S.loipen.filter(befahrbar), sonderOffen = S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;
   offene.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
   offene.sort(function (a, b) { return RANG[a.status] - RANG[b.status] || (a.entf || 1e9) - (b.entf || 1e9); });

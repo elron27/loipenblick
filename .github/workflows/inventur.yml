@@ -1,0 +1,34 @@
+name: Inventur
+
+# Loipen in OpenStreetMap je Landkreis zaehlen und mit unseren Gebieten abgleichen (Bayern, Baden-Wuerttemberg).
+# Laeuft, wenn sich scripts/inventur.txt auf einem claude/-Branch aendert, oder von Hand. Ergebnis:
+# docs/inventur-loipen.md und docs/inventur/*.json auf demselben Branch.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/inventur.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inventur:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml rasterio
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Inventur (bis zu 3 Versuche)
+        run: python scripts/osm_inventur.py || python scripts/osm_inventur.py || python scripts/osm_inventur.py
+      - name: Ergebnis auf den Branch legen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/inventur-loipen.md docs/inventur
+          git diff --cached --quiet || git commit -m "Inventur Loipen Bayern und Baden-Württemberg ($(date -u +%F))"
+          git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}" && git push

@@ -1,29 +1,7 @@
-# Runde 28 (27.11.2026): neue Regionen (Bayerischer Wald, Mittelgebirge, Augsburg) – Kandidaten und tourinfra-Kundenkuerzel
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-arberland.json https://module.tourinfra.com/arberland/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-bayerischer-wald.json https://module.tourinfra.com/bayerischer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-bayerwald.json https://module.tourinfra.com/bayerwald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-ferienregion-nationalpark.json https://module.tourinfra.com/ferienregion-nationalpark/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-rhoen.json https://module.tourinfra.com/rhoen/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-thueringer-wald.json https://module.tourinfra.com/thueringer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-harz.json https://module.tourinfra.com/harz/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-schwarzwald.json https://module.tourinfra.com/schwarzwald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-hochschwarzwald.json https://module.tourinfra.com/hochschwarzwald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-schwaebische-alb.json https://module.tourinfra.com/schwaebische-alb/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-sauerland.json https://module.tourinfra.com/sauerland/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-erzgebirge.json https://module.tourinfra.com/erzgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/tourinfra-oberhof.json https://module.tourinfra.com/oberhof/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-11-27/regionen/thueringer-wald-langlauf-aktuell.html https://www.thueringer-wald.com/langlauf-aktuell
-tests/fixtures/recherche-2026-11-27/regionen/thueringer-wald-ski-nordisch.html https://thueringer-wald.com/ski-nordisch
-tests/fixtures/recherche-2026-11-27/regionen/arberland-langlauf.html https://arberland-bayerischer-wald.de/cross-country-skiing-in-the-arberland/150/5579/21570
-tests/fixtures/recherche-2026-11-27/regionen/ferienregion-nationalpark-langlauf.html https://ferienregion-nationalpark.de/en/discover/time-out-in-the-holiday-region-bavarian-forest-national-park-hiking-discovering-and-experiencing-for-the-whole-family/cross-country-skiing-on-beautiful-trails-in-the-bavarian-forest.html
-tests/fixtures/recherche-2026-11-27/regionen/bodenmais-langlaufen.html https://bodenmais.de/en/sport-gesundheit/wintersport/langlaufen
-tests/fixtures/recherche-2026-11-27/regionen/hochschwarzwald-langlauf.html https://www.hochschwarzwald.de/en/things-to-do/winter-activities/cross-country-skiing
-tests/fixtures/recherche-2026-11-27/regionen/schwarzwald-tourismus-langlauf.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/langlauf
-tests/fixtures/recherche-2026-11-27/regionen/harzinfo-sonnenloipe.html https://www.harzinfo.de/en/tour/sonnenloipe-braunlage
-tests/fixtures/recherche-2026-11-27/regionen/schmallenberg-wintersport.html https://www.schmallenberger-sauerland.de/en/experience/active-offers/winter-sports
-tests/fixtures/recherche-2026-11-27/regionen/bergfex-bayern-langlauf.html https://www.bergfex.com/bayern/langlaufen/mauth-finsterau/loipen/7807/
-tests/fixtures/recherche-2026-11-27/regionen/bergfex-rhoen.html https://www.bergfex.com/hessen/langlaufen/rhoen/loipen/3460/
-tests/fixtures/recherche-2026-11-27/regionen/bergfex-albdonau.html https://www.bergfex.com/baden-wuerttemberg/langlaufen/alb-donau-kreis/loipen/
-tests/fixtures/recherche-2026-11-27/regionen/snow-online-harz.html https://www.snow-online.com/trail-reports/harz
-tests/fixtures/recherche-2026-11-27/regionen/muenchen-langlauf.html https://www.muenchen.de/freizeit/langlauf
+# Runde 33 (02.12.2026): BayernCloud Tourismus (Bayern Tourismus Marketing), API-Spezifikation und Widget-Konfiguration; Frage: gibt es Loipen mit Status?
+tests/fixtures/recherche-2026-12-02/bayerncloud/api-spezifikation.html https://data.bayerncloud.digital/docs/api/contents/specification
+tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+tests/fixtures/recherche-2026-12-02/bayerncloud/data-start.html https://data.bayerncloud.digital/
