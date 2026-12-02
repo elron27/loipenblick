@@ -1,0 +1,151 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-02'
+gebiete:
+  bad-kohlgrub:
+    haltestellen:
+    - name: Bad Kohlgrub, Feuerwehrhaus
+      art: Bus
+      lat: 47.669394
+      lon: 11.042025
+      url: https://www.openstreetmap.org/node/335576013
+      fuss_min: 8
+      herkunft: osm
+    - name: Bushaltestelle Erlestrasse
+      art: Bus
+      lat: 47.6676
+      lon: 11.051583
+      url: https://www.openstreetmap.org/node/14204342122
+      fuss_min: 8
+      herkunft: osm
+    - name: Bad Bayersoien, Eisplatz
+      art: Bus
+      lat: 47.690008
+      lon: 10.997109
+      url: https://www.openstreetmap.org/node/645296061
+      fuss_min: 9
+      herkunft: osm
+    parkplaetze:
+    - id: node/1081020407
+      name: Kurgebiet
+      lat: 47.693827
+      lon: 11.001742
+      url: https://www.openstreetmap.org/node/1081020407
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/594251382
+      name: null
+      lat: 47.671446
+      lon: 11.050719
+      url: https://www.openstreetmap.org/way/594251382
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/779581985
+      name: null
+      lat: 47.671479
+      lon: 11.048082
+      url: https://www.openstreetmap.org/way/779581985
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  oberammergau-ettal:
+    haltestellen:
+    - name: Abzw. Zieglerhof
+      art: Bus
+      lat: 47.569608
+      lon: 11.082326
+      url: https://www.openstreetmap.org/node/503570624
+      fuss_min: 1
+      herkunft: osm
+    - name: Ettaler Mühle
+      art: Bus
+      lat: 47.5696
+      lon: 11.075529
+      url: https://www.openstreetmap.org/node/9340951615
+      fuss_min: 1
+      herkunft: osm
+    - name: Hexenstube
+      art: Bus
+      lat: 47.590484
+      lon: 11.071574
+      url: https://www.openstreetmap.org/node/2016622505
+      fuss_min: 2
+      herkunft: osm
+    parkplaetze:
+    - id: node/8371755104
+      name: null
+      lat: 47.572708
+      lon: 11.059592
+      url: https://www.openstreetmap.org/node/8371755104
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/35331973
+      name: null
+      lat: 47.569857
+      lon: 11.075299
+      url: https://www.openstreetmap.org/way/35331973
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/243627318
+      name: null
+      lat: 47.581127
+      lon: 11.067215
+      url: https://www.openstreetmap.org/way/243627318
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  unterammergau-saulgrub:
+    haltestellen:
+    - name: Linderhof, Schloß
+      art: Bus
+      lat: 47.569705
+      lon: 10.956967
+      url: https://www.openstreetmap.org/node/1346242588
+      fuss_min: 3
+      herkunft: osm
+    - name: Linderhof, Forsthaus
+      art: Bus
+      lat: 47.56671
+      lon: 10.95892
+      url: https://www.openstreetmap.org/node/412054968
+      fuss_min: 5
+      herkunft: osm
+    - name: Saulgrub, Bahnhof
+      art: Bus
+      lat: 47.665766
+      lon: 11.024624
+      url: https://www.openstreetmap.org/node/4676477164
+      fuss_min: 5
+      herkunft: osm
+    parkplaetze:
+    - id: way/300789680
+      name: PP BUS
+      lat: 47.56962
+      lon: 10.95806
+      url: https://www.openstreetmap.org/way/300789680
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1192022449
+      name: null
+      lat: 47.649738
+      lon: 11.004758
+      url: https://www.openstreetmap.org/way/1192022449
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/24610778
+      name: Parkplatz Linderhof
+      lat: 47.569463
+      lon: 10.955974
+      url: https://www.openstreetmap.org/way/24610778
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih: []
