@@ -6,3 +6,17 @@ tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-start.html https://
 tests/fixtures/recherche-2026-11-30/oberland3/lenggries-langlauf-skaten.html https://lenggries.de/aktiv/winter/langlauf-skaten
 tests/fixtures/recherche-2026-11-30/oberland3/gapa-loipen.html https://gapa-tourismus.de/de/Winter/Langlaufen%20-%20Loipen
 tests/fixtures/recherche-2026-11-30/oberland3/jachenau-langlaufparadies.html https://www.jachenau.de/unser-langlaufparadies-1
+# Runde 33 (2.12.2026): Baden-Wuerttemberg (Schwarzwald, Schwaebische Alb), eigene Runde neben Runde 32 des Bayern-Threads
+tests/fixtures/recherche-2026-12-02/bw/loipenportal-nordschwarzwald.html http://www.loipenportal.de/nordschwarzwald
+tests/fixtures/recherche-2026-12-02/bw/freudenstadt-loipen.html https://www.freudenstadt-loipen.de/
+tests/fixtures/recherche-2026-12-02/bw/sphaere-alb-loipenbericht.html http://www.biosphaere-alb.com/wordpress/?p=914
+tests/fixtures/recherche-2026-12-02/bw/hochschwarzwald-loipen-uebersicht.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen
+tests/fixtures/recherche-2026-12-02/bw/hochschwarzwald-schneebericht.html https://www.hochschwarzwald.de/service/schneebericht
+tests/fixtures/recherche-2026-12-02/bw/schwarzwald-tourismus-schneebericht.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/schneebericht
+tests/fixtures/recherche-2026-12-02/bw/schwarzwald-tourismus-alle-loipen.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/langlauf/alle-loipen
+tests/fixtures/recherche-2026-12-02/bw/baiersbronn-wintersportbericht.html https://www.baiersbronn.de/service/wintersportbericht
+tests/fixtures/recherche-2026-12-02/bw/feldberg-schneebericht.html https://www.feldberg-erlebnis.de/aktuelles/schneebericht
+tests/fixtures/recherche-2026-12-02/bw/belchen-schneebericht.html https://www.schwarzwaldregion-belchen.de/de/schneebericht/
+tests/fixtures/recherche-2026-12-02/bw/westerheim-winteraktivitaeten.html https://www.westerheim.de/freizeit-tourismus/freizeitangebote/winteraktivitaeten
+tests/fixtures/recherche-2026-12-02/bw/kaltenbronn-langlauf.html https://infozentrum-kaltenbronn.de/langlauf-winter/
+tests/fixtures/recherche-2026-12-02/bw/dobel-loipen.html https://www.dobel.de/dobel-im-winter/loipen
