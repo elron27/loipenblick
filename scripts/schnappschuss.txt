@@ -5,3 +5,8 @@ tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayer
 tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
 tests/fixtures/recherche-2026-12-02/bayerncloud/data-start.html https://data.bayerncloud.digital/
+tests/fixtures/loipenportal/2026-12-02/robots.txt https://www.loipenportal.de/robots.txt
+tests/fixtures/loipenportal/2026-12-02/start.html https://www.loipenportal.de/
+tests/fixtures/loipenportal/2026-12-02/tegernsee-schliersee.html https://www.loipenportal.de/tegernsee-schliersee
+tests/fixtures/loipenportal/2026-12-02/allgaeu.html https://www.loipenportal.de/allgaeu
+tests/fixtures/loipenportal/2026-12-02/impressum.html https://www.loipenportal.de/?p=impressum
