@@ -22,10 +22,10 @@ Gezählt wird, was die Seite zeigt. „Fehlt“ heißt: Die Seite zeigt nichts d
 | Langlaufverleih je Gebiet | 194 von 291 (67 %) | Bayern 16 von 52, Bayerischer Wald 2 von 11 |
 | Hunderegel, beleuchtete Loipen je Gebiet | 283 bzw. 277 von 291 | fast überall (nur wenige Handangaben) |
 
-**Baden-Württemberg ist praktisch nicht abgedeckt:** ein Gebiet (Isny und Maierhöfen, 12 Loipen). Schwarzwald, Schwäbische Alb,
-Oberschwaben und Bodensee fehlen ganz, Leutkirch und Kempten stehen in PR #76. **Bayern** hat 52 Gebiete in 14 Regionen; es fehlen
-Garmisch-Partenkirchen, Isarwinkel, Schliersee/Spitzingsee, Rosenheimer Land, Westallgäu, Rhön, Frankenwald, Oberpfalz und
-Fränkische Schweiz. Die Lückenliste mit Quellen steht im Abschnitt „Abdeckung Bayern und Baden-Württemberg“ weiter unten.
+**Abdeckung (nicht Thema dieser Auswertung):** In Baden-Württemberg liegt nur ein Gebiet vor (Isny und Maierhöfen, 12 Loipen); Leutkirch und
+Kempten stehen in PR #76, die Recherche zu Schwarzwald und Schwäbischer Alb in PR #85. Fehlende Regionen in Bayern und Baden-Württemberg
+suchen die Threads „Finde alle Loipen in Bayern“ und „Finde alle Loipen in Baden-Württemberg“. Diese Auswertung zählt nur, wie vollständig die
+Angaben der schon vorhandenen Loipen sind.
 
 Wie man liest: Eine Lücke heißt nicht, dass es die Angabe gibt. Hunde, Beleuchtung und Webcams sind oft schlicht nicht vorhanden; die Seite
 kann „keine“ nicht von „unbekannt“ unterscheiden (Aufgabe für ein späteres Feld „geprüft, nichts gefunden“).
