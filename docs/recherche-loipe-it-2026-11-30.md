@@ -43,3 +43,15 @@ Nicht geprüft (Cloud erreicht loipe.it nicht per Shell, Geräteverbindung brach
 1. **SIS anfragen** (info@stiftung.ski): Darf Loipenblick (nichtkommerziell, Quellenangabe, Link) den Loipenstatus der Regionen Tegernsee-Schliersee und Allgäu abrufen? Das wäre auch der günstigste Weg für Oberstaufen/Immenstadt und gäbe eine Basis für Harz/Thüringer Wald später. Entwurf schreibt `Claude`, Versand nur durch Stefan.
 2. **Schliersee** unabhängig davon von Hand ergänzen (Loipennamen aus schliersee.de/Gemeinde, Status „unbekannt“), nach Freigabe der Handrecherche.
 3. loipe.it **nicht** als Datenquelle, aber als Mitbewerber im Blick behalten. Die Partnerseite zeigt: Betreiber können dort Korrekturen melden, das spricht für Quellenpflege beim Betreiber statt Kopieren.
+
+## Nachtrag 02.12.2026: Vergleich der Gebietsnamen (nur Titel gelesen, nichts gespeichert)
+
+Gelesen wurden die Seitentitel aller 332 Gebiete mit ID unter 9.500 und jedes 8. Gebiet ab ID 11.000 (467 Stück, viele davon leer). Ergebnis:
+
+- **Die kuratierte Gruppe (ID < 9.500)** ist überwiegend Thüringer Wald, Harz, Schwarzwald, Sauerland, Frankreich, Nordamerika. Im Alpenraum sind es nur etwa 40 Gebiete, fast alle haben wir schon (Tegernsee-Orte, Bayrischzell, Fischbachau, Seefeld, Leutasch, Scharnitz, Tannheimer Tal, Ammergauer Alpen, Alpenwelt Karwendel, Kaunertal, Reutte, Lechtal, Rothenthurm, Einsiedeln, Ramsau am Dachstein).
+- **Die große Gruppe (ID ≥ 11.000, ca. 3.700 Gebiete)** ist weltweit gestreut (Finnland, Frankreich, Nordamerika, Italien). Eine Stichprobe nennt kaum Neues für uns.
+- **Lücken, die in der Stichprobe auffielen und bei uns fehlen:** Schliersee, Immenstadt, Sonthofen, Blaichach, Oberstaufen (Quelle jeweils Loipenportal), Hartpenning und Baierbrunn bei München (Oberland), Loipengebiet Zugspitzland (Garmisch-Grainau), Radstadt-Altenmarkt, Hochkönig, Wurzeralm/Pyhrn-Priel (Oberösterreich), Frankenwald, Bad Steben, Pressig. Einzelne davon sind inzwischen schon in anderen Threads (Oberland PR #77, Bayern-Inventur 02.12.).
+- **Parkplätze und Ausstattung:** Die Gebietsseite zeigt „Parken“ nur als Knopf (vermutlich Kartenlink) und unter Ausstattung ein Symbol „Parkplatz/WC/Verleih“ ohne Adresse, Gebühr oder Koordinate. Nach den sichtbaren Angaben ist das nur ein Merkmals-Häkchen, nichts, was wir nicht schon besser haben (OSM-Parkplätze, Handrecherche mit Gebühr).
+- **Strecken:** Länge und Höhenunterschied je Loipe stehen dort, kommen aber vermutlich aus der Quelle (Loipenportal oder OSM). Aus OSM bekommen wir sie selbst.
+
+Fazit: Ein Snapshot lohnt nicht. Die brauchbaren Lücken sind schon als Aufgaben bekannt; für jede gilt der Weg über die Originalquelle.
