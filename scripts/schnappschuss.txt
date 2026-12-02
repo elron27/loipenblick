@@ -42,7 +42,6 @@ tests/fixtures/recherche-2026-12-02/tourinfra/altmuehltal.json https://module.to
 tests/fixtures/recherche-2026-12-02/tourinfra/fraenkisches-seenland.json https://module.tourinfra.com/fraenkisches-seenland/inc/ajax.php?ajaxtype=getLoipenmanager
 tests/fixtures/recherche-2026-12-02/tourinfra/steigerwald.json https://module.tourinfra.com/steigerwald/inc/ajax.php?ajaxtype=getLoipenmanager
 tests/fixtures/recherche-2026-12-02/tourinfra/hassberge.json https://module.tourinfra.com/hassberge/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-02/tourinfra/haßberge.json https://module.tourinfra.com/haßberge/inc/ajax.php?ajaxtype=getLoipenmanager
 tests/fixtures/recherche-2026-12-02/tourinfra/rhoen-bayern.json https://module.tourinfra.com/rhoen-bayern/inc/ajax.php?ajaxtype=getLoipenmanager
 tests/fixtures/recherche-2026-12-02/tourinfra/bad-kissingen.json https://module.tourinfra.com/bad-kissingen/inc/ajax.php?ajaxtype=getLoipenmanager
 tests/fixtures/recherche-2026-12-02/tourinfra/bischofsheim.json https://module.tourinfra.com/bischofsheim/inc/ajax.php?ajaxtype=getLoipenmanager
