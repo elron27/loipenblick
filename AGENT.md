@@ -102,6 +102,10 @@ Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
 5. **Der Koordinator** prüft beim Verteilen eines Auftrags, ob der Auftrag neuen Stefan-Bedarf erzeugt, und lässt ihn eintragen; im Auftrag steht dann die Zeile „Projektplan: Stefan-Punkte und Kontaktanfragen eintragen“.
 6. Auch hier gilt: nur Namen von `.env`-Einträgen, nie Werte; keine Zugangsdaten.
 
-## 8. Quellen: erst einbinden, dann fragen
+## 8. Neue Quellen: erst einbinden, dann fragen
 
-Gilt für alle Threads (Stefan, 02.12.2026, CLAUDE.md Regel 20). Eine neue Quelle wird zuerst als `nur_test` angebunden, mit Fixture-Regressionstest, und erst danach um Erlaubnis gefragt. Die Erlaubnis-Mail bereitet der Thread vor und legt sie in `livegang/vorbereitung/` ab, Stefan versendet sie. `nur_test` bleibt unsichtbar für die öffentliche Seite. Nicht angebunden werden Quellen, deren robots.txt den Abruf sperrt, und Bezahldienste (z. B. Intermaps ohne Vertrag).
+*(Stefans Standardregel vom 02.12.2026; gilt für Koordinator und alle Threads.)*
+
+1. Neue Quellen werden zuerst eingebunden, auch mit Status, wenn robots.txt und Nutzungsbedingungen den Abruf zulassen. Sie laufen auf `erlaubnis: nur_test`, also nur auf der Testseite, nicht öffentlich.
+2. Danach werden die Betreiber um Erlaubnis gefragt. Der Thread bereitet die Erlaubnismail nur vor (Entwurf unter `/mnt/project-files/livegang/vorbereitung/`, Eintrag in `docs/kontaktliste.md` und im Projektplan); **Stefan versendet sie**.
+3. Ausnahmen bleiben: bei robots-Sperre oder ausdrücklicher Ablehnung wird nicht eingebunden (dokumentieren), und öffentlich geschaltet wird nur mit `liegt_vor`.
