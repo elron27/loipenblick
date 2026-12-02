@@ -54,7 +54,8 @@ class FixtureFetcher:
 
     def _lies(self, url: str) -> str | bytes:
         self.abgerufen.append(url)
-        pfad = url[len(self.base_url):].strip("/")
+        # http und https gleich behandeln (loipenportal.de und biosphaere-alb.com laufen ueber http, die Attrappe ruft https)
+        pfad = url.split("://", 1)[-1][len(self.base_url.split("://", 1)[-1]):].strip("/")
         if pfad in self.ersetze:
             return self.ersetze[pfad]
         if pfad in self.seiten:
