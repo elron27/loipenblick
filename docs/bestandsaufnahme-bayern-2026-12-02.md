@@ -51,9 +51,12 @@ Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
   nochmal prüfen.
 - 404 (kein Kunde): Schliersee, Spitzingsee, Samerberg, Rosenheim, Prien, Oberpfälzer Wald, Waldmünchen, Rennsteig,
   Steigerwald, Allgäu-Kürzel, Garmisch, Tölzer Land und weitere (Liste in `tests/fixtures/schnappschuss-protokoll.txt`).
-- BayernCloud Tourismus (Bayern Tourismus Marketing GmbH, bayerncloud@bayern.info): bietet ein „Wintersportwidget“ mit
-  gespurten Loipen, kostenlos; eine abfragbare Schnittstelle ist nicht dokumentiert. Eine Anfrage dort könnte viele
-  bayerische Gebiete auf einmal öffnen (Entscheidung Stefan, siehe Projektplan).
+- **BayernCloud Tourismus** (Bayern Tourismus Marketing GmbH, Schnappschuss-Runde 33): Das Wintersportwidget zeigt „Echtzeit-Daten
+  aus rund 200 Wintersportgebieten“ inklusive Loipenstatus, wird aber über Intermaps ausgeliefert (Konfiguration auf
+  mapsaas.intermaps.com, Beispiel-Widget `sdds4.intermaps.com/basic_report`); Intermaps ist bei uns als Bezahldienst
+  ausgeschlossen. Die REST-API liegt auf `data.bayerncloud.digital` (Token nötig); deren robots.txt verbietet den Abruf der
+  Spezifikation, und die öffentlichen Beispiele kennen keine Loipen als Datentyp. Fazit: **heute nicht parsbar**. Die Mail
+  an bayerncloud@bayern.info (Entwurf `erlaubnis-mails-p46.md`) fragt gezielt nach API-Zugang, Lizenz und Loipendaten.
 
 ## 4. Fazit
 
