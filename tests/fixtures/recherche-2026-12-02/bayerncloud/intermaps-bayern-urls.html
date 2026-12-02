@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Bayern URLs</title>
+    <style>
+      html, body {
+        width: 100%;
+        height: 98%;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-image: url('https://intermaps-lynx.s3.eu-west-1.amazonaws.com/images/bkgbayern.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      .links {
+        background-color: rgba(255, 255, 255, 0.8);
+        padding: 10px;
+        width: calc(100% - 250px);
+        max-width: 1000px;
+        height: 100%;
+        margin-left: 190px;
+        overflow: auto;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .logo {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+
+      .cc {
+        background-color: rgba(255, 255, 255, 0.8);;
+        color:rgb(0, 0, 0);
+        font-size: 12px;
+        margin-top: 3px;
+        padding: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="https://intermaps-lynx.s3.eu-west-1.amazonaws.com/images/intermaps_logo_blue_100.png">
+
+    <div class="links">
+      <h1>Karten-Widget Wintersportmodul der BayernCloud Tourismus (MapSaaS)</h1>
+
+      
+        <h2>Information zur Integration in Websites</h2>
+        <p>Unterhalb finden Sie die wichtigsten Informationen um das Karten-Widget des BayernCloud Tourismus-Wintersportmoduls (MAP System as a Service) einzustellen</p>
+        <span>Link zur Visualisierung - </span>
+      
+
+      <a href="/bayern" target="_blank">
+        Map Link
+      </a>
+      <p>https://mapsaas.intermaps.com/bayern</p>
+      
+        <h3>Links in verschiedenen Sprachen</h3>
+      
+
+      
+        <a href="/bayern?lang=de" target="_blank">
+          https://mapsaas.intermaps.com/bayern?lang=de
+        </a>
+        <br />
+      
+        <a href="/bayern?lang=en" target="_blank">
+          https://mapsaas.intermaps.com/bayern?lang=en
+        </a>
+        <br />
+      
+      
+        <h3>Map Links</h3>
+        
+          <a href="/bayern?map=thunderforest_landscape" target="_blank">
+            <!-- [object Object] -->
+            https://mapsaas.intermaps.com/bayern?map=thunderforest_landscape
+          </a>
+          <br />
+        
+      
+
+      
+      <h3>Die beste Methode um das um das Karten-Widget einzubinden ist die Benutzung eines iFrames</h3>
+      <p> - Das Attribut allowfullscreen sollte gesetzt werden: </p>
+      <p>&lt;iframe src="https://mapsaas.intermaps.com/bayern" frameborder="0" <b>allowfullscreen</b>&gt;&lt;/iframe&gt;</p>
+      <p>- CSS kann benutzt werden, um die Größe des iframes zu bestimmen, indem eine ID vergeben wird und in der style Sektion im Dokument oder einem
+        externen Stylesheet für diese ID passende Werte für Breite und Höhe gesetzt werden.
+      </p>
+      <p>zum Beispiel: </p>
+      <p>&lt;iframe <b>id="map"</b> src="https://mapsaas.intermaps.com/bayern" frameborder="0" allowfullscreen&gt;&lt;/iframe&gt;</p>
+      <p>und im CSS: </p>
+      <b>#map {
+        width: 100%;
+        height: 800px;
+        }</b>
+      <p>- alternativ können die Werte auch direkt in das iframe-Element geschrieben werden</p>
+      <p>zum Beispiel: </p>
+      <p>&lt;iframe src="https://mapsaas.intermaps.com/bayern" frameborder="0"
+      <b>style="width:100%; height:700px"</b> allowfullscreen&gt;&lt;/iframe&gt;</p>
+      <p>die Werte für width und height sollten passend zur einbindenden Website gewählt werden</p>
+      <h3>Andere Konfigurations-Parameter</h3>
+      <h4>Parameter "ctrlZoom=true"</h4>
+      <p>Dieser Parameter kann verwendet werden, um unabsichtliches Zoomen beim über die Karte scrollen zu verhindern:</p>
+      - dazu &ctrlZoom=true nach dem Kartenlink anhängen <br />
+      <a href="https://mapsaas.intermaps.com/bayern?ctrlZoom=true" target="_blank">
+        https://mapsaas.intermaps.com/bayern?ctrlZoom=true
+      </a><br />
+      <p>Menü ausblenden</p>
+      <a href="/bayern?menu=false" target="_blank">https://mapsaas.intermaps.com/bayern?menu=false</a> <br />
+      <p>Kontrollen ausblenden</p>
+      <a href="/bayern?controls=false" target="_blank">https://mapsaas.intermaps.com/bayern?controls=false</a> <br />
+      <p>Einen Startpunkt und Zoomlevel setzen (lat_long_zoomlevel)</p>
+      <a href="/bayern?pos=48.7142202_11.5_7.5" target="_blank">
+        https://mapsaas.intermaps.com/bayern?pos=48.7142202_11.5_7.5</a> <br />
+      <p>Denken Sie daran, & anstatt ? ab dem zweiten Parameter zu verwenden</p>
+      
+
+      <a href="https://mapsaas.intermaps.com/bayern?ctrlZoom=true&controls=false" target="_blank">
+        https://mapsaas.intermaps.com/bayern?ctrlZoom=true&controls=false
+      </a>
+
+      
+
+      <h3>Menu Links</h3>
+      
+        
+        
+          <a href="/bayern?topic=resorts" target="_blank">
+            <b>https://mapsaas.intermaps.com/bayern?topic=resorts</b>
+          </a>
+        
+        
+          <ul>
+            
+          </ul>
+        
+      
+      
+        <h3>Listen/Detail Beispiele</h3>
+      
+      
+      
+
+      
+      <a href="/bayern/detail?latlon=48.7142202,11.5" target="_blank">
+        Koordinaten-Detail</p>
+      </a>
+      <p>https://mapsaas.intermaps.com/bayern/detail?latlon=48.7142202,11.5</p>
+      <h3>Automatischer Kartenbereich</h3>
+      <p>Der sichtbare Kartenbereich wird automatisch angepasst wenn mehrere Orte ausgewählt werden (unter Benutzung von sddsResortIds).</p>
+      <p>Beispiel zum Setzen von mehreren Orten:</p>
+      
+      <p>https://mapsaas.intermaps.com/bayern?region_ids=20020,20019,20017,688,20018</p>
+      
+        
+          <h3>MAPSaaS Links</h3>
+          
+            <a href="/bayern?region_id=696"  target="_blank">
+              Luggi-Leitner Lift
+            </a> - ?region_id=696
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=696&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=762"  target="_blank">
+              Reit im Winkl
+            </a> - ?region_id=762
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=762&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=824"  target="_blank">
+              Predigtstuhl
+            </a> - ?region_id=824
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=824&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=2997"  target="_blank">
+              Oberjoch
+            </a> - ?region_id=2997
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=2997&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3073"  target="_blank">
+              Kampenwand
+            </a> - ?region_id=3073
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3073&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3074"  target="_blank">
+              Skigebiet Hörnle - Bad Kohlgrub
+            </a> - ?region_id=3074
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3074&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3229"  target="_blank">
+              Geißkopf
+            </a> - ?region_id=3229
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3229&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3232"  target="_blank">
+              Buchenberg - Buching
+            </a> - ?region_id=3232
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3232&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3233"  target="_blank">
+              Tegelberg
+            </a> - ?region_id=3233
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3233&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3235"  target="_blank">
+              Alpsee Bergwelt
+            </a> - ?region_id=3235
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3235&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3237"  target="_blank">
+              Kranzberg
+            </a> - ?region_id=3237
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3237&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3238"  target="_blank">
+              Alpspitzbahn - Nesselwang
+            </a> - ?region_id=3238
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3238&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3239"  target="_blank">
+              Mittag-Ski-Center
+            </a> - ?region_id=3239
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3239&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3240"  target="_blank">
+              Hohenbogen
+            </a> - ?region_id=3240
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3240&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3241"  target="_blank">
+              Hochfelln
+            </a> - ?region_id=3241
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3241&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3243"  target="_blank">
+              Oberaudorf-Hocheck
+            </a> - ?region_id=3243
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3243&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3244"  target="_blank">
+              Hochgrat - Oberstaufen
+            </a> - ?region_id=3244
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3244&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3245"  target="_blank">
+              Ochsenkopf
+            </a> - ?region_id=3245
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3245&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3253"  target="_blank">
+              Unternberg - Ruhpolding
+            </a> - ?region_id=3253
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3253&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3254"  target="_blank">
+              Buron Skilifte - Wertach
+            </a> - ?region_id=3254
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3254&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3257"  target="_blank">
+              Götschen - Ski Center
+            </a> - ?region_id=3257
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3257&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3258"  target="_blank">
+              Imbergbahn - Skiarena Steibis
+            </a> - ?region_id=3258
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3258&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3260"  target="_blank">
+              Wendelstein
+            </a> - ?region_id=3260
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3260&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=3263"  target="_blank">
+              Hündle - Thalkirchdorf
+            </a> - ?region_id=3263
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=3263&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=4006"  target="_blank">
+              Jenner am Königssee Berchtesgaden
+            </a> - ?region_id=4006
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=4006&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=4007"  target="_blank">
+              Skilifte Rossfeld
+            </a> - ?region_id=4007
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=4007&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=4073"  target="_blank">
+              Pröller Skidreieck
+            </a> - ?region_id=4073
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=4073&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=4661"  target="_blank">
+              Eckbauerbahn
+            </a> - ?region_id=4661
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=4661&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=4864"  target="_blank">
+              Skizentrum Mitterdorf
+            </a> - ?region_id=4864
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=4864&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5069"  target="_blank">
+              Skizentrum Steckenberg
+            </a> - ?region_id=5069
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5069&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5093"  target="_blank">
+              Skilifte Obersalzberg
+            </a> - ?region_id=5093
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5093&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5304"  target="_blank">
+              Aktivzentrum Bodenmais
+            </a> - ?region_id=5304
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5304&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5305"  target="_blank">
+              Langlaufzentrum Bayerisch Eisenstein
+            </a> - ?region_id=5305
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5305&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5306"  target="_blank">
+              Langlaufzentrum Neurittsteig
+            </a> - ?region_id=5306
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5306&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5307"  target="_blank">
+              Langlaufgebiet Rusel-Oberbreitenau-Hausstein
+            </a> - ?region_id=5307
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5307&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5308"  target="_blank">
+              Langlaufzentrum Sankt Englmar
+            </a> - ?region_id=5308
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5308&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5309"  target="_blank">
+              Langlaufzentrum Frath/Drachselsried
+            </a> - ?region_id=5309
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5309&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5311"  target="_blank">
+              Langlaufgebiet Dreiländereck - Almberg, Haidel und Dreisessel
+            </a> - ?region_id=5311
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5311&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5312"  target="_blank">
+              Nordisches Zentrum Breitenberg/Jägerbild
+            </a> - ?region_id=5312
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5312&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5313"  target="_blank">
+              Langlaufgebiet Lamer Winkel
+            </a> - ?region_id=5313
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5313&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5315"  target="_blank">
+              Langlaufgebiet Kohlau/Rinchnach
+            </a> - ?region_id=5315
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5315&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5316"  target="_blank">
+              Langlaufgebiet Schöfweg
+            </a> - ?region_id=5316
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5316&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5317"  target="_blank">
+              DSV nordic aktiv Region Oberer Bayerischer Wald / Böhmischer Wald
+            </a> - ?region_id=5317
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5317&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5318"  target="_blank">
+              Langlaufzentrum Zwiesel
+            </a> - ?region_id=5318
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5318&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5319"  target="_blank">
+              Langlaufgebiet Vorderer Bayerischer Wald
+            </a> - ?region_id=5319
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5319&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5320"  target="_blank">
+              Langlaufzentrum Grafenau
+            </a> - ?region_id=5320
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5320&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5321"  target="_blank">
+              Langlaufgebiet Dreiburgenland
+            </a> - ?region_id=5321
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5321&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5322"  target="_blank">
+              Skigebiet Althütte
+            </a> - ?region_id=5322
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5322&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5323"  target="_blank">
+              Skigebiet Eck-Riedelstein
+            </a> - ?region_id=5323
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5323&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5325"  target="_blank">
+              Skigebiet Grainet
+            </a> - ?region_id=5325
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5325&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5326"  target="_blank">
+              Skigebiet Hauzenberg
+            </a> - ?region_id=5326
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5326&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5327"  target="_blank">
+              Skigebiet Neuschönau
+            </a> - ?region_id=5327
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5327&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5328"  target="_blank">
+              Skigebiet Silberberg
+            </a> - ?region_id=5328
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5328&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5329"  target="_blank">
+              Skigebiet Brotjacklriegel &amp; Sturmriegel
+            </a> - ?region_id=5329
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5329&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5330"  target="_blank">
+              Skigebiet Voithenberg-Gibacht
+            </a> - ?region_id=5330
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5330&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5331"  target="_blank">
+              Skigebiet Waldkirchen
+            </a> - ?region_id=5331
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5331&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5332"  target="_blank">
+              Skilift Bischofsreut - Marchhäuser
+            </a> - ?region_id=5332
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5332&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5333"  target="_blank">
+              Mühlberglift Hinterschmiding-Herzogsreut
+            </a> - ?region_id=5333
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5333&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5334"  target="_blank">
+              Skilift Wegscheid
+            </a> - ?region_id=5334
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5334&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5335"  target="_blank">
+              Loipen Wintersportzentrum Eck
+            </a> - ?region_id=5335
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5335&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5336"  target="_blank">
+              Skilift Riedlberg
+            </a> - ?region_id=5336
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5336&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5337"  target="_blank">
+              Skilift Rabenstein
+            </a> - ?region_id=5337
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5337&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5338"  target="_blank">
+              Skilift Glasberg
+            </a> - ?region_id=5338
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5338&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5339"  target="_blank">
+              Skilift Lohwaldhäng
+            </a> - ?region_id=5339
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5339&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5340"  target="_blank">
+              Kaisersteig Rabenstein
+            </a> - ?region_id=5340
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5340&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5341"  target="_blank">
+              Skigebiet Neureichenau - Lackenhäuser
+            </a> - ?region_id=5341
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5341&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5342"  target="_blank">
+              Skigebiet Altreichenau
+            </a> - ?region_id=5342
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5342&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5343"  target="_blank">
+              Skilift Tittling
+            </a> - ?region_id=5343
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5343&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5344"  target="_blank">
+              Skilift Ebersdorf
+            </a> - ?region_id=5344
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5344&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5345"  target="_blank">
+              Skilift Erlenberg
+            </a> - ?region_id=5345
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5345&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5346"  target="_blank">
+              Skilift Eppenschlag
+            </a> - ?region_id=5346
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5346&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5347"  target="_blank">
+              Skilift Riedlhütte
+            </a> - ?region_id=5347
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5347&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5348"  target="_blank">
+              Skilift Greising
+            </a> - ?region_id=5348
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5348&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5349"  target="_blank">
+              Skilift Kalteck
+            </a> - ?region_id=5349
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5349&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5350"  target="_blank">
+              Skigebiet Frauenau
+            </a> - ?region_id=5350
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5350&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5351"  target="_blank">
+              Loipengebiet Gibacht-Cerchov-Voithenberg
+            </a> - ?region_id=5351
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5351&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5352"  target="_blank">
+              Langlaufzentrum Lohberg-Scheiben
+            </a> - ?region_id=5352
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5352&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5353"  target="_blank">
+              Langlaufzentrum Grandsberg-Achslach-Hirschenstein
+            </a> - ?region_id=5353
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5353&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5354"  target="_blank">
+              Loipengebiet Zwieselerwaldhaus
+            </a> - ?region_id=5354
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5354&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5355"  target="_blank">
+              Loipengebiet Langdorf
+            </a> - ?region_id=5355
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5355&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5356"  target="_blank">
+              Bodenmais Glück-Auf-Stadion
+            </a> - ?region_id=5356
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5356&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5357"  target="_blank">
+              Langlaufzentrum Spiegelau-Klingenbrunn
+            </a> - ?region_id=5357
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5357&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5358"  target="_blank">
+              Loipengebiet St. Oswald - Riedlhütte
+            </a> - ?region_id=5358
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5358&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5359"  target="_blank">
+              Loipengebiet Neuschönau
+            </a> - ?region_id=5359
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5359&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5360"  target="_blank">
+              Loipengebiet Frauenau
+            </a> - ?region_id=5360
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5360&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5361"  target="_blank">
+              Winterwandern &amp; Rodeln Grafenau
+            </a> - ?region_id=5361
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5361&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5362"  target="_blank">
+              Loipengebiet Arnbruck
+            </a> - ?region_id=5362
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5362&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5363"  target="_blank">
+              Loipengebiet Grainet
+            </a> - ?region_id=5363
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5363&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5364"  target="_blank">
+              Skigebiet Steinberglift
+            </a> - ?region_id=5364
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5364&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5365"  target="_blank">
+              Tannenbaumloipe klassisch
+            </a> - ?region_id=5365
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5365&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5366"  target="_blank">
+              Loipengebiet Neureichenau-Altreichenau-Lackenhäuser
+            </a> - ?region_id=5366
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5366&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5367"  target="_blank">
+              Loipengebiet Altreichenau
+            </a> - ?region_id=5367
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5367&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5368"  target="_blank">
+              Schneeschuh Wanderwege Zellertal
+            </a> - ?region_id=5368
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5368&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5369"  target="_blank">
+              Loipengebiet Dreisessel
+            </a> - ?region_id=5369
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5369&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5370"  target="_blank">
+              Dammkar
+            </a> - ?region_id=5370
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5370&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5372"  target="_blank">
+              Barmsee
+            </a> - ?region_id=5372
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5372&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5373"  target="_blank">
+              Farchant
+            </a> - ?region_id=5373
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5373&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5376"  target="_blank">
+              Hochplatte - Marquartstein
+            </a> - ?region_id=5376
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5376&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5377"  target="_blank">
+              Inzell Kessel-Lifte
+            </a> - ?region_id=5377
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5377&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5378"  target="_blank">
+              Schleching - Ettenhausen
+            </a> - ?region_id=5378
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5378&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5380"  target="_blank">
+              Hempelsberg - Geiersberg / Oberwarmensteinach
+            </a> - ?region_id=5380
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5380&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5382"  target="_blank">
+              Schwärzenlifte und Skilifte Eschach
+            </a> - ?region_id=5382
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5382&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5383"  target="_blank">
+              Hornbahn
+            </a> - ?region_id=5383
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5383&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5384"  target="_blank">
+              Thalerhöhe Skilifte Missen-Wiederhofen
+            </a> - ?region_id=5384
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5384&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5385"  target="_blank">
+              Liftanlagen Oberwilhams
+            </a> - ?region_id=5385
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5385&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5386"  target="_blank">
+              Oberstaufen
+            </a> - ?region_id=5386
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5386&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5387"  target="_blank">
+              Skilifte Sinswang
+            </a> - ?region_id=5387
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5387&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5388"  target="_blank">
+              Spieserlifte
+            </a> - ?region_id=5388
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5388&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5389"  target="_blank">
+              Sonnenhanglift
+            </a> - ?region_id=5389
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5389&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5390"  target="_blank">
+              Adelharzlifte
+            </a> - ?region_id=5390
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5390&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5391"  target="_blank">
+              Sonnenlifte Pfronten-Röfleuten
+            </a> - ?region_id=5391
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5391&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5392"  target="_blank">
+              Breitenbergbahn
+            </a> - ?region_id=5392
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5392&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5393"  target="_blank">
+              Kreuthlift Bad Oberdorf
+            </a> - ?region_id=5393
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5393&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5394"  target="_blank">
+              Loipengebiet Mittenwald
+            </a> - ?region_id=5394
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5394&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5395"  target="_blank">
+              Loipengebiet Kaltenbrunn und Klais
+            </a> - ?region_id=5395
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5395&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5396"  target="_blank">
+              Loipengebiet Gerold, Krün und Wallgau
+            </a> - ?region_id=5396
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5396&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5397"  target="_blank">
+              Loipengebiet Wallgau-Vorderiss
+            </a> - ?region_id=5397
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5397&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5398"  target="_blank">
+              Ohlstadt
+            </a> - ?region_id=5398
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5398&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5399"  target="_blank">
+              Skigebiet Oberau-Rabenkopf
+            </a> - ?region_id=5399
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5399&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5400"  target="_blank">
+              Loipengebiet Graswangtal/Ettal/Oberammergau
+            </a> - ?region_id=5400
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5400&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5402"  target="_blank">
+              Loipengebiet Oberammergau/Unterammergau/Saulgrub
+            </a> - ?region_id=5402
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5402&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5403"  target="_blank">
+              Loipengebiet Hemmersuppenalm
+            </a> - ?region_id=5403
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5403&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5404"  target="_blank">
+              Loipengebiet Achental
+            </a> - ?region_id=5404
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5404&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5405"  target="_blank">
+              Loipengebiet Bergen
+            </a> - ?region_id=5405
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5405&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5406"  target="_blank">
+              Loipengebiet Siegsdorf
+            </a> - ?region_id=5406
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5406&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5407"  target="_blank">
+              Loipengebiet Chieming
+            </a> - ?region_id=5407
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5407&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5408"  target="_blank">
+              Loipengebiet Kornberg
+            </a> - ?region_id=5408
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5408&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5409"  target="_blank">
+              Loipengebiet Kösseine - Luisenburg
+            </a> - ?region_id=5409
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5409&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5410"  target="_blank">
+              Loipengebiet Waldstein
+            </a> - ?region_id=5410
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5410&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5411"  target="_blank">
+              Loipengebiet Steinwald
+            </a> - ?region_id=5411
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5411&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5412"  target="_blank">
+              Skigebiet Auf der Rieder - Eschenlohe
+            </a> - ?region_id=5412
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5412&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5413"  target="_blank">
+              Skilifte Grün-Maibrunn
+            </a> - ?region_id=5413
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5413&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5414"  target="_blank">
+              Skilift Solla - Freyung
+            </a> - ?region_id=5414
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5414&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5415"  target="_blank">
+              Loipengebiet Haidmühle - Bischofsreut - Frauenberg
+            </a> - ?region_id=5415
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5415&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5416"  target="_blank">
+              Loipengebiet Hinterschmiding
+            </a> - ?region_id=5416
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5416&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5417"  target="_blank">
+              Loipengebiet  Neureichenau
+            </a> - ?region_id=5417
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5417&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5418"  target="_blank">
+              Langlaufzentrum Schön-Zottling
+            </a> - ?region_id=5418
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5418&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5419"  target="_blank">
+              Kapellenberg
+            </a> - ?region_id=5419
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5419&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5420"  target="_blank">
+              Loipengebiet Sonnen
+            </a> - ?region_id=5420
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5420&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5421"  target="_blank">
+              Skigebiet Sankt Englmar
+            </a> - ?region_id=5421
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5421&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5422"  target="_blank">
+              Eissportzentrum Regen
+            </a> - ?region_id=5422
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5422&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5423"  target="_blank">
+              Winterwanderwege, Rodelbahnen &amp; Schneeschuhtouren Zwiesel
+            </a> - ?region_id=5423
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5423&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5424"  target="_blank">
+              Winterwanderwege &amp; Rodelhänge Sankt Englmar
+            </a> - ?region_id=5424
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5424&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5425"  target="_blank">
+              Skitouren &amp; Schneeschuhtouren Sankt Englmar
+            </a> - ?region_id=5425
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5425&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5426"  target="_blank">
+              Outdoor-Areal Sankt Oswald-Riedlhütte
+            </a> - ?region_id=5426
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5426&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5427"  target="_blank">
+              Outdoor-Areal Spiegelau
+            </a> - ?region_id=5427
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5427&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5428"  target="_blank">
+              Loipengebiet Garmisch-Partenkirchen / Grainau
+            </a> - ?region_id=5428
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5428&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5429"  target="_blank">
+              Outdoor-Areal Alpenwelt Karwendel
+            </a> - ?region_id=5429
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5429&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5430"  target="_blank">
+              Outdoor-Areal Garmisch-Partenkirchen, Grainau, Farchant
+            </a> - ?region_id=5430
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5430&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5431"  target="_blank">
+              Outdoor-Areal Zugspitzland
+            </a> - ?region_id=5431
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5431&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5432"  target="_blank">
+              Loipengebiet Winklmoosalm
+            </a> - ?region_id=5432
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5432&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5433"  target="_blank">
+              Loipengebiet Reit im Winkl
+            </a> - ?region_id=5433
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5433&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5434"  target="_blank">
+              Outdoor-Areal Hemmersuppenalm
+            </a> - ?region_id=5434
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5434&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5435"  target="_blank">
+              Outdoor-Areal Winklmoosalm
+            </a> - ?region_id=5435
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5435&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5436"  target="_blank">
+              Outdoor-Areal Reit im Winkl
+            </a> - ?region_id=5436
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5436&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5437"  target="_blank">
+              Langlaufzentrum Mauth - Finsterau
+            </a> - ?region_id=5437
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5437&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5439"  target="_blank">
+              Langlaufzentrum Aschauerweiher
+            </a> - ?region_id=5439
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5439&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5440"  target="_blank">
+              Loipen Auerdörfl Oberau
+            </a> - ?region_id=5440
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5440&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5441"  target="_blank">
+              Loipen Scharitzkehl
+            </a> - ?region_id=5441
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5441&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5442"  target="_blank">
+              Rodelbahn Oberau-Gmerk
+            </a> - ?region_id=5442
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5442&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5443"  target="_blank">
+              Kollerlift
+            </a> - ?region_id=5443
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5443&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5444"  target="_blank">
+              Grünsteinlift
+            </a> - ?region_id=5444
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5444&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5445"  target="_blank">
+              Schönau a. Königssee
+            </a> - ?region_id=5445
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5445&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5447"  target="_blank">
+              Loipengebiet Marktschellenberg Scheffau
+            </a> - ?region_id=5447
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5447&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5448"  target="_blank">
+              Loipengebiet Rupertiwinkel
+            </a> - ?region_id=5448
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5448&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5449"  target="_blank">
+              Rodelbahn Hirscheckblitz Ramsau
+            </a> - ?region_id=5449
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5449&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5450"  target="_blank">
+              Rodelbahn Jennerhex
+            </a> - ?region_id=5450
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5450&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5451"  target="_blank">
+              Rodelbahn Obersalzberg
+            </a> - ?region_id=5451
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5451&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5452"  target="_blank">
+              Rodelbahn Eckaualm Ramsau
+            </a> - ?region_id=5452
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5452&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5453"  target="_blank">
+              Rodelbahn Vorderbrand
+            </a> - ?region_id=5453
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5453&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5455"  target="_blank">
+              Rodelbahn Spinnerwinklweg
+            </a> - ?region_id=5455
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5455&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5456"  target="_blank">
+              Zauberwald am Hintersee
+            </a> - ?region_id=5456
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5456&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5457"  target="_blank">
+              Höhenloipen Taubensee
+            </a> - ?region_id=5457
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5457&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5458"  target="_blank">
+              Skilift Aschau/Sachrang
+            </a> - ?region_id=5458
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5458&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5459"  target="_blank">
+              Herzogstand
+            </a> - ?region_id=5459
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5459&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5460"  target="_blank">
+              Blomberg
+            </a> - ?region_id=5460
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5460&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5464"  target="_blank">
+              Wintersportzentrum Pfronten
+            </a> - ?region_id=5464
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5464&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5471"  target="_blank">
+              Loipengebiet Saulgrub/Bad Kohlgrub/Bad Bayersoien
+            </a> - ?region_id=5471
+
+            <a href="https://sdds4.intermaps.com/basic_report/reportdesign_bayern25.aspx?region_id=5471&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5270"  target="_blank">
+              Großer Arber
+            </a> - ?region_id=5270
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=5270&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20013"  target="_blank">
+              Wasserkuppe
+            </a> - ?region_id=20013
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20013&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20015"  target="_blank">
+              Arnsberg
+            </a> - ?region_id=20015
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20015&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20016"  target="_blank">
+              Kreuzberg
+            </a> - ?region_id=20016
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20016&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20014"  target="_blank">
+              Gersfeld
+            </a> - ?region_id=20014
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20014&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20012"  target="_blank">
+              Rhön
+            </a> - ?region_id=20012
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20012&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20017"  target="_blank">
+              Sudelfeld
+            </a> - ?region_id=20017
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20017&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20020"  target="_blank">
+              Brauneck
+            </a> - ?region_id=20020
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20020&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20018"  target="_blank">
+              Spitzingsee - Tegernsee
+            </a> - ?region_id=20018
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20018&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20019"  target="_blank">
+              Wallberg
+            </a> - ?region_id=20019
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20019&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20058"  target="_blank">
+              Grasgehren
+            </a> - ?region_id=20058
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20058&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20059"  target="_blank">
+              Riedberger Horn
+            </a> - ?region_id=20059
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20059&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20060"  target="_blank">
+              Hörnerbahn Bolsterlang
+            </a> - ?region_id=20060
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20060&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20064"  target="_blank">
+              Ofterschwang
+            </a> - ?region_id=20064
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20064&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20066"  target="_blank">
+              Balderschwang
+            </a> - ?region_id=20066
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20066&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20067"  target="_blank">
+              Fischen
+            </a> - ?region_id=20067
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20067&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20134"  target="_blank">
+              Garmisch Classic
+            </a> - ?region_id=20134
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20134&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=20141"  target="_blank">
+              Zugspitze  - Zugspitzplatt
+            </a> - ?region_id=20141
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=20141&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21063"  target="_blank">
+              Laber-Bergbahn
+            </a> - ?region_id=21063
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21063&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21082"  target="_blank">
+              Bad Dürrnberg - Zinkenlifte
+            </a> - ?region_id=21082
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21082&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21084"  target="_blank">
+              Bergwelt Hahnenkamm
+            </a> - ?region_id=21084
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21084&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21102"  target="_blank">
+              Füssener Jöchle - Grän/Tannheimer Tal
+            </a> - ?region_id=21102
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21102&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21141"  target="_blank">
+              Neunerköpfle - Tannheim
+            </a> - ?region_id=21141
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21141&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21188"  target="_blank">
+              Steinplatte - Winklmoosalm
+            </a> - ?region_id=21188
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21188&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21190"  target="_blank">
+              Tannheimer Tal
+            </a> - ?region_id=21190
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21190&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21271"  target="_blank">
+              Fellhorn Kanzelwand - Kleinwalsertal
+            </a> - ?region_id=21271
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21271&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21273"  target="_blank">
+              Nebelhornbahn
+            </a> - ?region_id=21273
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21273&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21278"  target="_blank">
+              Söllereckbahn
+            </a> - ?region_id=21278
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21278&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21287"  target="_blank">
+              Heuberg Arena - Oberstdorf Kleinwalsertal
+            </a> - ?region_id=21287
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21287&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21289"  target="_blank">
+              Ifen 
+            </a> - ?region_id=21289
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21289&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21414"  target="_blank">
+              Kolbensattel Oberammergau
+            </a> - ?region_id=21414
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21414&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21415"  target="_blank">
+              Hochschwarzeck
+            </a> - ?region_id=21415
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21415&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=21431"  target="_blank">
+              Jungholz
+            </a> - ?region_id=21431
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=21431&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+            <a href="/bayern?region_id=5270"  target="_blank">
+              The Porkies
+            </a> - ?region_id=5270
+
+            <a href="https://srm.intermaps.com/srm_basic_report/srm_reportdesign_bayern25.aspx?region_id=5270&font=bayern"  target="_blank">
+
+              Report-Link
+            </a><br />
+            <br />
+          
+        
+      
+    </div>
+    <p class="cc">CC BY-SA 4.0 Ferienregion Nationalpark Bayerischer Wald GmbH / woidlife photography</p>
+  </body>
+</html>
