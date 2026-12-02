@@ -54,7 +54,8 @@ class FixtureFetcher:
 
     def _lies(self, url: str) -> str | bytes:
         self.abgerufen.append(url)
-        pfad = url[len(self.base_url):].strip("/")
+        # http und https gleich behandeln (loipenportal.de und biosphaere-alb.com laufen ueber http, die Attrappe ruft https)
+        pfad = url.split("://", 1)[-1][len(self.base_url.split("://", 1)[-1]):].strip("/")
         if pfad in self.ersetze:
             return self.ersetze[pfad]
         if pfad in self.seiten:
@@ -129,6 +130,13 @@ SEITEN_QUELLEN = {
     "alpenwelt-karwendel": {"loipen-pistenbericht-bayern": "2026-11-30/loipen-pistenbericht-bayern.html"},
     "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
                        "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
+    # P49 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
+    "freudenstadt-loipen": {"": "2026-12-02/index.html"},
+    "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html"},
+    "hochschwarzwald": {"planen-buchen/touren-finden/langlauf-loipen": "2026-12-02/langlauf-loipen.html",  # P51
+                        **{f"planen-buchen/touren-finden/langlauf-loipen?page={n}": f"2026-12-02/langlauf-loipen-p{n}.html"
+                           for n in range(2, 13)}},
+    "alb-sphaere": {"wordpress/?p=914": "2026-12-02/loipenbericht.html"},  # P50
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

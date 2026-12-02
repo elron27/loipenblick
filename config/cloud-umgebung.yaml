@@ -62,3 +62,10 @@ hosts:
   - www.tourismus-kiefersfelden.de
   # 02.12.2026: osm-lage-bayern (P47); es wird nichts abgerufen, der Host steht nur fuer den Quellenhinweis (OpenStreetMap)
   - www.openstreetmap.org
+  # P46 (2.12.2026): Nordschwarzwald, noch von Stefan in der Umgebung zu ergaenzen
+  - www.loipenportal.de
+  - www.freudenstadt-loipen.de
+  # P47 (2.12.2026): Schwaebische Alb
+  - www.biosphaere-alb.com
+  # P48 (2.12.2026): Hochschwarzwald
+  - www.hochschwarzwald.de
