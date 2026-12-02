@@ -54,6 +54,10 @@ regionen:
   name: Berchtesgadener Land
   land: DE
   bundesland: Bayern
+- slug: bayerisches-inntal
+  name: Bayerisches Inntal
+  land: DE
+  bundesland: Bayern
 - slug: kufsteinerland
   name: Kufsteinerland
   land: AT
@@ -275,6 +279,57 @@ regionen:
   name: Fichtelgebirge
   land: DE
   bundesland: Bayern
+- slug: fraenkische-schweiz
+  name: Fränkische Schweiz
+  land: DE
+  bundesland: Bayern
+- slug: alpenwelt-karwendel
+  name: Alpenwelt Karwendel
+  land: DE
+  bundesland: Bayern
+- slug: ammergauer-alpen
+  name: Ammergauer Alpen
+  land: DE
+  bundesland: Bayern
+- slug: zwei-seen-land
+  name: Zwei-Seen-Land (Kochelsee, Walchensee)
+  land: DE
+  bundesland: Bayern
+
+# OSM-LAGE-BEGINN
+- slug: osm-rhoen
+  name: Rhön (Bayern)
+  land: DE
+  bundesland: Bayern
+- slug: osm-frankenwald
+  name: Frankenwald und Obermain
+  land: DE
+  bundesland: Bayern
+- slug: osm-franken
+  name: Frankenalb und Mittelfranken
+  land: DE
+  bundesland: Bayern
+- slug: osm-spessart
+  name: Spessart
+  land: DE
+  bundesland: Bayern
+- slug: osm-oberpfalz
+  name: Oberpfalz
+  land: DE
+  bundesland: Bayern
+- slug: osm-miesbacher-land
+  name: Miesbacher Land
+  land: DE
+  bundesland: Bayern
+- slug: osm-rosenheimer-land
+  name: Rosenheimer Land
+  land: DE
+  bundesland: Bayern
+- slug: osm-voralpenland
+  name: Voralpenland und Schwaben
+  land: DE
+  bundesland: Bayern
+# OSM-LAGE-ENDE
 gebiete:
 - slug: bad-wiessee
   name: Bad Wiessee
@@ -1067,6 +1122,35 @@ gebiete:
   - schwoich
   - ebbs
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; die A12 von der Grenze bis Kufstein-Süd ist frei.'
+  wetterstation:
+    id: '9016'
+    name: Kufstein
+    dienst: geosphere
+- slug: kiefersfelden
+  name: Kiefersfelden
+  hoehe_m: 490
+  region: bayerisches-inntal
+  # Handrecherche 30.11.2026: Ortsmitte (OpenStreetMap, gerundet); Loipen von Hand, Quelle tourismus-kiefersfelden.de
+  lat: 47.613
+  lon: 12.186
+  tourist_url: https://www.tourismus-kiefersfelden.de
+  nachbarn:
+  - oberaudorf
+  - kufstein
+  wetterstation:
+    id: '9016'
+    name: Kufstein
+    dienst: geosphere
+- slug: oberaudorf
+  name: Oberaudorf
+  hoehe_m: 480
+  region: bayerisches-inntal
+  # Handrecherche 30.11.2026: Ortsmitte (OpenStreetMap, gerundet); Loipen von Hand, Quelle tourismus-oberaudorf.de
+  lat: 47.643
+  lon: 12.172
+  tourist_url: https://www.tourismus-oberaudorf.de
+  nachbarn:
+  - kiefersfelden
   wetterstation:
     id: '9016'
     name: Kufstein
@@ -4204,6 +4288,16 @@ gebiete:
   lat: 47.405
   lon: 10.279
   tourist_url: https://www.oberstdorf.de/sommer/alpininfo/wintersportbericht/
+  loipengebuehr:
+    eur: 0.0
+    text: 'Loipennutzung kostenlos; Loipenkarte 2 € in den Tourist-Infos (Plan, keine Pflicht)'
+    url: https://www.oberstdorf.de/winter/langlaufen/
+    geprueft_am: 2026-12-02
+  beleuchtet:
+  - name: 'Nachtloipe Nordic Zentrum (ab ca. Weihnachten, je nach Schneelage)'
+    zeiten: 'Di, Mi und Fr ca. 17:00 bis 19:00 Uhr'
+    url: https://www.oberstdorf.de/winter/langlaufen/nachtloipe.html
+    geprueft_am: 2026-12-02
   # Handrecherche 28.11.2026: Zufahrt Rohrmoos (D26), kein einzelner Parkplatz
   parken_gebiet:
     text: 'Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus'
@@ -4269,6 +4363,16 @@ gebiete:
   lat: 47.690
   lon: 10.040
   tourist_url: https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html
+  loipengebuehr:
+    eur: null
+    text: 'Saison-Loipenpickerl 25 € (ermäßigt 10 € mit Gästekarte), laut Seite freiwilliger Beitrag zur Loipenpflege; Tageskarte nicht genannt'
+    url: https://www.isny.de/freizeit-urlaub/wintersport/loipenpickerl-isny.html
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcam nur als Link (U49)
+  webcams:
+  - name: 'Langlaufstadion Isny (WSV Isny)'
+    url: https://www.isny.de/webcam.html
+    geprueft_am: 2026-12-02
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
@@ -4308,6 +4412,20 @@ gebiete:
   lat: 49.071
   lon: 13.22
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Langlaufzentrum Oberlüftenegg, Frauenau'
+    zeiten: 'täglich bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
+  - name: 'Langlaufzentrum Zwiesel'
+    zeiten: 'täglich bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
+  - name: 'Nachtloipe Bayerisch Eisenstein'
+    zeiten: 'Di und Do 17:30 bis 20:30 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: sankt-englmar
   name: Sankt Englmar und Grandsberg
   hoehe_m: 900
@@ -4340,6 +4458,12 @@ gebiete:
   lat: 48.888
   lon: 13.427
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Übungsloipe Klingenbrunn, Spiegelau'
+    zeiten: 'Di bis Fr 17:00 bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: schoefweg-dreiburgenland
   name: Schöfweg und Dreiburgenland
   hoehe_m: 800
@@ -4356,6 +4480,12 @@ gebiete:
   lat: 48.85
   lon: 13.615
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Nachtloipe im Stadion Mauth-Finsterau'
+    zeiten: 'Di und Do 17:00 bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: dreisessel-neureichenau
   name: Dreisessel, Neureichenau und Wegscheid
   hoehe_m: 800
@@ -4364,6 +4494,12 @@ gebiete:
   lat: 48.735
   lon: 13.75
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Skatingloipe Altreichenau'
+    zeiten: 'Di und Do 17:00 bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: hohenbogen-furth
   name: Hohenbogen, Furth im Wald und Waldmünchen
   hoehe_m: 700
@@ -4372,6 +4508,12 @@ gebiete:
   lat: 49.334
   lon: 12.79
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Wiesenloipe Neukirchen b. Hl. Blut'
+    zeiten: 'Di, Do und Fr 18:30 bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: ochsenkopf
   name: Ochsenkopf (Bischofsgrün, Fichtelberg, Warmensteinach)
   hoehe_m: 850
@@ -4434,3 +4576,425 @@ gebiete:
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
+- slug: graefenberg
+  name: Gräfenberg
+  hoehe_m: 400
+  region: fraenkische-schweiz
+  # Mitte der Loipeneinstiege laut tourinfra (gerundet)
+  lat: 49.65
+  lon: 11.262
+  tourist_url: https://www.fraenkische-schweiz.com
+- slug: pegnitz
+  name: Pegnitz
+  hoehe_m: 430
+  region: fraenkische-schweiz
+  # Mitte der Loipeneinstiege laut tourinfra (gerundet)
+  lat: 49.76
+  lon: 11.52
+  tourist_url: https://www.fraenkische-schweiz.com
+- slug: pottenstein
+  name: Pottenstein
+  hoehe_m: 400
+  region: fraenkische-schweiz
+  # Loipeneinstieg Golfplatz laut tourinfra (gerundet)
+  lat: 49.753
+  lon: 11.407
+  tourist_url: https://www.fraenkische-schweiz.com
+- slug: mittenwald
+  name: Mittenwald
+  hoehe_m: 920
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.441
+  lon: 11.262
+  tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Kirche St. Peter und Paul Mittenwald (Panomax)'
+    url: https://alpenwelt-karwendel.panomax.com/kirche
+- slug: kruen-klais
+  name: Krün und Klais
+  hoehe_m: 880
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.489
+  lon: 11.277
+  tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Barmsee bei Krün (wetter.com)'
+    url: https://www.wetter.com/hd-live-webcams/deutschland/webcam-alpenwelt-karwendel/5d6506cda5b4b90cb2639c27/
+- slug: wallgau
+  name: Wallgau
+  hoehe_m: 860
+  region: alpenwelt-karwendel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.51
+  lon: 11.29
+  tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Rathaus Wallgau (Panomax)'
+    url: https://alpenwelt-karwendel.panomax.com/wallgau
+- slug: oberammergau-ettal
+  name: Oberammergau und Ettal
+  hoehe_m: 840
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.58
+  lon: 11.063
+  tourist_url: https://www.ammergauer-alpen.de
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Laber, Oberammergau (Panomax)'
+    url: https://oberammergau.panomax.com/laber
+  - name: 'Kolbensattel (Panomax)'
+    url: https://oberammergau.panomax.com/kolbensattel
+  - name: 'Kloster Ettal'
+    url: https://webcam.ettal.de/
+- slug: unterammergau-saulgrub
+  name: Unterammergau und Saulgrub
+  hoehe_m: 850
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.633
+  lon: 11.02
+  tourist_url: https://www.ammergauer-alpen.de
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Unterammergau, Blick zum Pürschling (foto-webcam.eu)'
+    url: https://www.foto-webcam.eu/webcam/unterammergau/
+- slug: bad-kohlgrub
+  name: Bad Kohlgrub und Bad Bayersoien
+  hoehe_m: 850
+  region: ammergauer-alpen
+  # Mitte der Loipeneinstiege laut tourinfra (Median, gerundet)
+  lat: 47.683
+  lon: 11.025
+  tourist_url: https://www.ammergauer-alpen.de
+- slug: kochel-walchensee
+  name: Kochel am See und Walchensee
+  hoehe_m: 620
+  region: zwei-seen-land
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.655
+  lon: 11.37
+  tourist_url: https://www.zwei-seen-land.de
+# OSM-GEBIETE-BEGINN
+- slug: osm-roth
+  name: Roth (Loipennetz aus OpenStreetMap)
+  region: osm-rhoen
+  hoehe_m: 810
+  lat: 50.482
+  lon: 10.0523
+  tourist_url: https://www.openstreetmap.org/#map=14/50.482/10.0523
+- slug: osm-traunfeld
+  name: Traunfeld (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 560
+  lat: 49.4234
+  lon: 11.4731
+  tourist_url: https://www.openstreetmap.org/#map=14/49.4234/11.4731
+- slug: osm-altglashutte
+  name: Altglashütte (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 860
+  lat: 49.7512
+  lon: 12.3987
+  tourist_url: https://www.openstreetmap.org/#map=14/49.7512/12.3987
+- slug: osm-holzkirchen
+  name: Holzkirchen (Loipennetz aus OpenStreetMap)
+  region: osm-miesbacher-land
+  hoehe_m: 720
+  lat: 47.876
+  lon: 11.6766
+  tourist_url: https://www.openstreetmap.org/#map=14/47.876/11.6766
+- slug: osm-oberhochstatt
+  name: Oberhochstatt (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 550
+  lat: 49.0054
+  lon: 11.0757
+  tourist_url: https://www.openstreetmap.org/#map=14/49.0054/11.0757
+- slug: osm-hegendorf
+  name: Hegendorf (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 510
+  lat: 49.529
+  lon: 11.5446
+  tourist_url: https://www.openstreetmap.org/#map=14/49.529/11.5446
+- slug: osm-habichsthal
+  name: Habichsthal (Loipennetz aus OpenStreetMap)
+  region: osm-spessart
+  hoehe_m: 400
+  lat: 50.0713
+  lon: 9.4299
+  tourist_url: https://www.openstreetmap.org/#map=14/50.0713/9.4299
+- slug: osm-kleintettau
+  name: Kleintettau (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 730
+  lat: 50.4735
+  lon: 11.2945
+  tourist_url: https://www.openstreetmap.org/#map=14/50.4735/11.2945
+- slug: osm-samerberg
+  name: Samerberg (Loipennetz aus OpenStreetMap)
+  region: osm-rosenheimer-land
+  hoehe_m: 630
+  lat: 47.7707
+  lon: 12.2149
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7707/12.2149
+- slug: osm-oberwildflecken
+  name: Oberwildflecken (Loipennetz aus OpenStreetMap)
+  region: osm-rhoen
+  hoehe_m: 900
+  lat: 50.3678
+  lon: 9.9774
+  tourist_url: https://www.openstreetmap.org/#map=14/50.3678/9.9774
+- slug: osm-elbersreuth
+  name: Elbersreuth (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 580
+  lat: 50.241
+  lon: 11.5648
+  tourist_url: https://www.openstreetmap.org/#map=14/50.241/11.5648
+- slug: osm-bondorf
+  name: Bondorf (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 520
+  lat: 49.5721
+  lon: 11.38
+  tourist_url: https://www.openstreetmap.org/#map=14/49.5721/11.38
+- slug: osm-leinburg
+  name: Leinburg (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 390
+  lat: 49.4506
+  lon: 11.3027
+  tourist_url: https://www.openstreetmap.org/#map=14/49.4506/11.3027
+- slug: osm-riedelhof
+  name: Riedelhof (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 520
+  lat: 49.4065
+  lon: 11.6333
+  tourist_url: https://www.openstreetmap.org/#map=14/49.4065/11.6333
+- slug: osm-peiting
+  name: Peiting (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 730
+  lat: 47.77
+  lon: 10.9317
+  tourist_url: https://www.openstreetmap.org/#map=14/47.77/10.9317
+- slug: osm-hohenkirchen-siegertsbrunn
+  name: Höhenkirchen-Siegertsbrunn (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 590
+  lat: 48.0205
+  lon: 11.7301
+  tourist_url: https://www.openstreetmap.org/#map=14/48.0205/11.7301
+- slug: osm-waldzell
+  name: Waldzell (Loipennetz aus OpenStreetMap)
+  region: osm-spessart
+  hoehe_m: 320
+  lat: 49.9337
+  lon: 9.6288
+  tourist_url: https://www.openstreetmap.org/#map=14/49.9337/9.6288
+- slug: osm-riegelstein
+  name: Riegelstein (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 560
+  lat: 49.6349
+  lon: 11.4174
+  tourist_url: https://www.openstreetmap.org/#map=14/49.6349/11.4174
+- slug: osm-glonn
+  name: Glonn (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 650
+  lat: 47.9774
+  lon: 11.8446
+  tourist_url: https://www.openstreetmap.org/#map=14/47.9774/11.8446
+- slug: osm-letzau
+  name: Letzau (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 610
+  lat: 49.6666
+  lon: 12.2448
+  tourist_url: https://www.openstreetmap.org/#map=14/49.6666/12.2448
+- slug: osm-egenried
+  name: Egenried (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 660
+  lat: 47.7764
+  lon: 11.2372
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7764/11.2372
+- slug: osm-amerdingen
+  name: Amerdingen (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 570
+  lat: 48.7042
+  lon: 10.4752
+  tourist_url: https://www.openstreetmap.org/#map=14/48.7042/10.4752
+- slug: osm-atzing
+  name: Atzing (Loipennetz aus OpenStreetMap)
+  region: osm-rosenheimer-land
+  hoehe_m: 590
+  lat: 47.8441
+  lon: 12.3033
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8441/12.3033
+- slug: osm-sauerlach
+  name: Sauerlach (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 640
+  lat: 47.9828
+  lon: 11.6306
+  tourist_url: https://www.openstreetmap.org/#map=14/47.9828/11.6306
+- slug: osm-oberdiessen
+  name: Oberdießen (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 710
+  lat: 47.9576
+  lon: 10.8118
+  tourist_url: https://www.openstreetmap.org/#map=14/47.9576/10.8118
+- slug: osm-richt
+  name: Richt (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 460
+  lat: 49.3804
+  lon: 11.7402
+  tourist_url: https://www.openstreetmap.org/#map=14/49.3804/11.7402
+- slug: osm-niederpframmern
+  name: Niederpframmern (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 620
+  lat: 48.0201
+  lon: 11.8272
+  tourist_url: https://www.openstreetmap.org/#map=14/48.0201/11.8272
+- slug: osm-spitzingsee
+  name: Spitzingsee (Loipennetz aus OpenStreetMap)
+  region: osm-miesbacher-land
+  hoehe_m: 1040
+  lat: 47.6559
+  lon: 11.8851
+  tourist_url: https://www.openstreetmap.org/#map=14/47.6559/11.8851
+- slug: osm-winzer
+  name: Winzer (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 570
+  lat: 48.2053
+  lon: 10.4111
+  tourist_url: https://www.openstreetmap.org/#map=14/48.2053/10.4111
+- slug: osm-baierbrunn
+  name: Baierbrunn (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 640
+  lat: 48.024
+  lon: 11.4767
+  tourist_url: https://www.openstreetmap.org/#map=14/48.024/11.4767
+- slug: osm-reichenbach
+  name: Reichenbach (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 730
+  lat: 50.4376
+  lon: 11.441
+  tourist_url: https://www.openstreetmap.org/#map=14/50.4376/11.441
+- slug: osm-nordhalben
+  name: Nordhalben (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 630
+  lat: 50.3826
+  lon: 11.5036
+  tourist_url: https://www.openstreetmap.org/#map=14/50.3826/11.5036
+- slug: osm-schwarzenbach-am-wald
+  name: Schwarzenbach am Wald (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 720
+  lat: 50.2752
+  lon: 11.6486
+  tourist_url: https://www.openstreetmap.org/#map=14/50.2752/11.6486
+- slug: osm-brux
+  name: Brüx (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 480
+  lat: 50.3414
+  lon: 11.0655
+  tourist_url: https://www.openstreetmap.org/#map=14/50.3414/11.0655
+- slug: osm-flintsbach-am-inn
+  name: Flintsbach am Inn (Loipennetz aus OpenStreetMap)
+  region: osm-rosenheimer-land
+  hoehe_m: 490
+  lat: 47.7217
+  lon: 12.1108
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7217/12.1108
+- slug: osm-hogen
+  name: Högen (Loipennetz aus OpenStreetMap)
+  region: osm-oberpfalz
+  hoehe_m: 520
+  lat: 49.4782
+  lon: 11.605
+  tourist_url: https://www.openstreetmap.org/#map=14/49.4782/11.605
+- slug: osm-riedenberg
+  name: Riedenberg (Loipennetz aus OpenStreetMap)
+  region: osm-rhoen
+  hoehe_m: 680
+  lat: 50.3072
+  lon: 9.8915
+  tourist_url: https://www.openstreetmap.org/#map=14/50.3072/9.8915
+- slug: osm-parsberg
+  name: Parsberg (Loipennetz aus OpenStreetMap)
+  region: osm-miesbacher-land
+  hoehe_m: 720
+  lat: 47.7841
+  lon: 11.8603
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7841/11.8603
+- slug: osm-lauterbach
+  name: Lauterbach (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 840
+  lat: 47.6978
+  lon: 10.8831
+  tourist_url: https://www.openstreetmap.org/#map=14/47.6978/10.8831
+- slug: osm-ohlangen
+  name: Ohlangen (Loipennetz aus OpenStreetMap)
+  region: osm-franken
+  hoehe_m: 600
+  lat: 49.0843
+  lon: 11.1684
+  tourist_url: https://www.openstreetmap.org/#map=14/49.0843/11.1684
+- slug: osm-obermuhlhausen
+  name: Obermühlhausen (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 660
+  lat: 47.9751
+  lon: 10.9934
+  tourist_url: https://www.openstreetmap.org/#map=14/47.9751/10.9934
+- slug: osm-schoffelding
+  name: Schöffelding (Loipennetz aus OpenStreetMap)
+  region: osm-voralpenland
+  hoehe_m: 630
+  lat: 48.0696
+  lon: 10.9837
+  tourist_url: https://www.openstreetmap.org/#map=14/48.0696/10.9837
+- slug: osm-fassmannsreuth
+  name: Faßmannsreuth (Loipennetz aus OpenStreetMap)
+  region: osm-frankenwald
+  hoehe_m: 600
+  lat: 50.2749
+  lon: 12.1271
+  tourist_url: https://www.openstreetmap.org/#map=14/50.2749/12.1271
+# OSM-GEBIETE-ENDE

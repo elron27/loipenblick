@@ -1402,3 +1402,211 @@ ROBOTS-VERBOT https://www.nesselwang.de/langlaufen-im-allgaeu.html
 200   113538 tests/fixtures/recherche-2026-11-30/allgaeu2/lindenberg-de.html https://www.lindenberg.de/
 200   132127 tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-langlauf-loipen.html https://www.allgaeu.de/draussen/langlauf/loipen
 200    98411 tests/fixtures/recherche-2026-11-30/allgaeu2/allgaeu-de-draussen-schneebericht.html https://www.allgaeu.de/draussen/schneebericht
+# Lauf 2026-11-30 08:45 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://www.alpenwelt-karwendel.de/robots.txt
+200   101005 tests/fixtures/recherche-2026-11-30/oberland/alpenwelt-loipenbericht.html https://www.alpenwelt-karwendel.de/en/cross-country-skiing-trail-and-slope-report
+200 https://alpenwelt-karwendel.de/robots.txt
+200    78104 tests/fixtures/recherche-2026-11-30/oberland/alpenwelt-langlaufen.html https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-alpenwelt-karwendel
+200 https://www.ammergauer-alpen.de/robots.txt
+200   488080 tests/fixtures/recherche-2026-11-30/oberland/ammergau-loipenbericht.html https://www.ammergauer-alpen.de/en/langlaufen/loipenbericht
+200   484410 tests/fixtures/recherche-2026-11-30/oberland/ammergau-loipenbericht-de.html https://www.ammergauer-alpen.de/langlaufen/loipenbericht
+200   404590 tests/fixtures/recherche-2026-11-30/oberland/ammergau-ettaler-runde.html https://www.ammergauer-alpen.de/en/tour/langlaufloipe-ettaler-runde
+200 https://lenggries.de/robots.txt
+200   150442 tests/fixtures/recherche-2026-11-30/oberland/lenggries-schneebericht.html https://lenggries.de/en/active/winter/snow-report
+404   141682 tests/fixtures/recherche-2026-11-30/oberland/lenggries-langlaufen.html https://lenggries.de/aktiv/winter/langlaufen
+200 https://www.toelzer-land.de/robots.txt
+404    33011 tests/fixtures/recherche-2026-11-30/oberland/toelzer-land-langlaufen.html https://www.toelzer-land.de/langlaufen
+404    33011 tests/fixtures/recherche-2026-11-30/oberland/toelzer-land-loipen.html https://www.toelzer-land.de/winter/langlaufen-loipen
+200 https://www.muenchen.de/robots.txt
+200   126191 tests/fixtures/recherche-2026-11-30/oberland/muenchen-toelz.html https://www.muenchen.de/freizeit/langlaufgebiet-bad-toelz-infos-zu-loipen
+200 https://zugspitz-region.de/robots.txt
+404   192871 tests/fixtures/recherche-2026-11-30/oberland/zugspitz-region-langlaufen.html https://zugspitz-region.de/langlaufen
+200 https://www.gapa.de/robots.txt
+404   278592 tests/fixtures/recherche-2026-11-30/oberland/gapa-langlaufen.html https://www.gapa.de/de/winter/langlaufen
+200 https://www.kochel.de/robots.txt
+200    40287 tests/fixtures/recherche-2026-11-30/oberland/kochel-langlaufen.html https://www.kochel.de/langlaufen
+200 https://www.tourismus.murnau.de/robots.txt
+200   442279 tests/fixtures/recherche-2026-11-30/oberland/murnau-tourismus.html https://www.tourismus.murnau.de/en/sonstiges/ausflugsziele
+200 https://www.holzkirchen.de/robots.txt
+404     1595 tests/fixtures/recherche-2026-11-30/oberland/holzkirchen-loipen.html https://www.holzkirchen.de/freizeit-tourismus/langlaufen
+200 https://www.karwendel-urlaub.de/robots.txt
+200   268894 tests/fixtures/recherche-2026-11-30/oberland/karwendel-urlaub-mittenwald.html https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+200   226638 tests/fixtures/recherche-2026-11-30/oberland/karwendel-urlaub-sylvenstein.html https://www.karwendel-urlaub.de/was-tun/langlaufen/sylvensteinsee/
+200   243220 tests/fixtures/recherche-2026-11-30/oberland/karwendel-urlaub-jachenau.html https://www.karwendel-urlaub.de/?p=3912
+200 https://module.tourinfra.com/robots.txt
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-alpenwelt-karwendel.json https://module.tourinfra.com/alpenwelt-karwendel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-alpenwelt.json https://module.tourinfra.com/alpenwelt/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-ammergauer-alpen.json https://module.tourinfra.com/ammergauer-alpen/inc/ajax.php?ajaxtype=getLoipenmanager
+200    97870 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-ammergau.json https://module.tourinfra.com/ammergau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-toelzer-land.json https://module.tourinfra.com/toelzer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-bad-toelz.json https://module.tourinfra.com/bad-toelz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-lenggries.json https://module.tourinfra.com/lenggries/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-isarwinkel.json https://module.tourinfra.com/isarwinkel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-zugspitz-region.json https://module.tourinfra.com/zugspitz-region/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-zugspitzregion.json https://module.tourinfra.com/zugspitzregion/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-garmisch-partenkirchen.json https://module.tourinfra.com/garmisch-partenkirchen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-gapa.json https://module.tourinfra.com/gapa/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-kochel.json https://module.tourinfra.com/kochel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-kochelsee.json https://module.tourinfra.com/kochelsee/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-murnau.json https://module.tourinfra.com/murnau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-holzkirchen.json https://module.tourinfra.com/holzkirchen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-oberland.json https://module.tourinfra.com/oberland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-tegernsee.json https://module.tourinfra.com/tegernsee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-tegernseer-tal.json https://module.tourinfra.com/tegernseer-tal/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-miesbach.json https://module.tourinfra.com/miesbach/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-pfaffenwinkel.json https://module.tourinfra.com/pfaffenwinkel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-schongau.json https://module.tourinfra.com/schongau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-blaues-land.json https://module.tourinfra.com/blaues-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-oberammergau.json https://module.tourinfra.com/oberammergau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-mittenwald.json https://module.tourinfra.com/mittenwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland/tourinfra-karwendel.json https://module.tourinfra.com/karwendel/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-11-30 08:48 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://gapa-tourismus.de/robots.txt
+200   234053 tests/fixtures/recherche-2026-11-30/oberland2/gapa-tourismus-langlauf.html https://gapa-tourismus.de/en/Winter/Sports/Cross-Country-Skiing
+404   278592 tests/fixtures/recherche-2026-11-30/oberland2/gapa-tourismus-langlauf-de.html https://gapa-tourismus.de/Winter/Sport/Langlaufen
+200 https://www.toelzer-land.de/robots.txt
+200   120609 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-start.html https://www.toelzer-land.de/
+500    33018 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-winter.html https://www.toelzer-land.de/winter
+200    60450 tests/fixtures/recherche-2026-11-30/oberland2/toelzer-land-wintererlebnis.html https://www.toelzer-land.de/toelzer-land-erleben/winterErlebnis
+200 https://lenggries.de/robots.txt
+404   141682 tests/fixtures/recherche-2026-11-30/oberland2/lenggries-langlaufen-en.html https://lenggries.de/en/active/winter/cross-country-skiing-and-skating
+200   183794 tests/fixtures/recherche-2026-11-30/oberland2/lenggries-start.html https://lenggries.de/
+200 https://www.kochel.de/robots.txt
+200    55037 tests/fixtures/recherche-2026-11-30/oberland2/kochel-start.html https://www.kochel.de/
+200 https://www.muenchen.de/robots.txt
+200   126991 tests/fixtures/recherche-2026-11-30/oberland2/muenchen-lenggries.html https://www.muenchen.de/freizeit/langlaufgebiet-lenggries-infos-zu-loipen
+200 https://www.jachenau.de/robots.txt
+200    49409 tests/fixtures/recherche-2026-11-30/oberland2/jachenau-langlauf.html https://www.jachenau.de/
+200 https://www.tourismus.murnau.de/robots.txt
+200   412744 tests/fixtures/recherche-2026-11-30/oberland2/murnau-langlauf.html https://www.tourismus.murnau.de/
+200 https://www.alpenwelt-karwendel.de/robots.txt
+404    84313 tests/fixtures/recherche-2026-11-30/oberland2/alpenwelt-mittenwald-bericht.html https://www.alpenwelt-karwendel.de/de/loipen-und-schneebericht
+200 https://module.tourinfra.com/robots.txt
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-tegernsee-schliersee.json https://module.tourinfra.com/tegernsee-schliersee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-isarwinkel-toelzer-land.json https://module.tourinfra.com/isarwinkel-toelzer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-toelz.json https://module.tourinfra.com/toelz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-gapa-tourismus.json https://module.tourinfra.com/gapa-tourismus/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-zugspitzland.json https://module.tourinfra.com/zugspitzland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-staffelsee.json https://module.tourinfra.com/staffelsee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-murnauer-moos.json https://module.tourinfra.com/murnauer-moos/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-jachenau.json https://module.tourinfra.com/jachenau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-holzkirchen-marktgemeinde.json https://module.tourinfra.com/holzkirchen-marktgemeinde/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-miesbacher-land.json https://module.tourinfra.com/miesbacher-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-oberbayern.json https://module.tourinfra.com/oberbayern/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-bayerische-voralpen.json https://module.tourinfra.com/bayerische-voralpen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-ammergau-naturpark.json https://module.tourinfra.com/ammergau-naturpark/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-kochel-am-see.json https://module.tourinfra.com/kochel-am-see/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-walchensee.json https://module.tourinfra.com/walchensee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-lenggries-brauneck.json https://module.tourinfra.com/lenggries-brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-11-30/oberland2/tourinfra-brauneck.json https://module.tourinfra.com/brauneck/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-11-30 08:49 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://www.alpenwelt-karwendel.de/robots.txt
+200   108686 tests/fixtures/recherche-2026-11-30/oberland3/alpenwelt-loipenbericht-de.html https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern
+200 https://www.zwei-seen-land.de/robots.txt
+200    42395 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-kochel.html https://www.zwei-seen-land.de/a-loipe-kochel-a-see
+200    46515 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-walchensee.html https://www.zwei-seen-land.de/a-loipe-walchensee
+200    55037 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-start.html https://www.zwei-seen-land.de/
+200 https://lenggries.de/robots.txt
+200   167547 tests/fixtures/recherche-2026-11-30/oberland3/lenggries-langlauf-skaten.html https://lenggries.de/aktiv/winter/langlauf-skaten
+200 https://gapa-tourismus.de/robots.txt
+200   248466 tests/fixtures/recherche-2026-11-30/oberland3/gapa-loipen.html https://gapa-tourismus.de/de/Winter/Langlaufen%20-%20Loipen
+200 https://www.jachenau.de/robots.txt
+200    34117 tests/fixtures/recherche-2026-11-30/oberland3/jachenau-langlaufparadies.html https://www.jachenau.de/unser-langlaufparadies-1
+# Lauf 2026-11-30 19:17 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://www.alpenwelt-karwendel.de/robots.txt
+200   108686 tests/fixtures/recherche-2026-11-30/oberland3/alpenwelt-loipenbericht-de.html https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern
+200 https://www.zwei-seen-land.de/robots.txt
+200    42395 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-kochel.html https://www.zwei-seen-land.de/a-loipe-kochel-a-see
+200    46515 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-walchensee.html https://www.zwei-seen-land.de/a-loipe-walchensee
+200    55037 tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-start.html https://www.zwei-seen-land.de/
+200 https://lenggries.de/robots.txt
+200   167547 tests/fixtures/recherche-2026-11-30/oberland3/lenggries-langlauf-skaten.html https://lenggries.de/aktiv/winter/langlauf-skaten
+200 https://gapa-tourismus.de/robots.txt
+200   248466 tests/fixtures/recherche-2026-11-30/oberland3/gapa-loipen.html https://gapa-tourismus.de/de/Winter/Langlaufen%20-%20Loipen
+200 https://www.jachenau.de/robots.txt
+200    34117 tests/fixtures/recherche-2026-11-30/oberland3/jachenau-langlaufparadies.html https://www.jachenau.de/unser-langlaufparadies-1
+# Lauf 2026-12-02 05:53 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://module.tourinfra.com/robots.txt
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/schliersee.json https://module.tourinfra.com/schliersee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/schliersee-tourismus.json https://module.tourinfra.com/schliersee-tourismus/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/alpenregion-tegernsee-schliersee.json https://module.tourinfra.com/alpenregion-tegernsee-schliersee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/spitzingsee.json https://module.tourinfra.com/spitzingsee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/miesbach.json https://module.tourinfra.com/miesbach/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/samerberg.json https://module.tourinfra.com/samerberg/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/frasdorf.json https://module.tourinfra.com/frasdorf/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/rosenheim.json https://module.tourinfra.com/rosenheim/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/rosenheimer-land.json https://module.tourinfra.com/rosenheimer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/chiemsee.json https://module.tourinfra.com/chiemsee/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/chiemsee-alpenland.json https://module.tourinfra.com/chiemsee-alpenland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/prien.json https://module.tourinfra.com/prien/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/aschau.json https://module.tourinfra.com/aschau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/priental.json https://module.tourinfra.com/priental/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/inntal.json https://module.tourinfra.com/inntal/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/oberaudorf.json https://module.tourinfra.com/oberaudorf/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/kiefersfelden.json https://module.tourinfra.com/kiefersfelden/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-02/tourinfra/traunstein.json https://module.tourinfra.com/traunstein/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-02/tourinfra/waging.json https://module.tourinfra.com/waging/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/waginger-see.json https://module.tourinfra.com/waginger-see/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/teisendorf.json https://module.tourinfra.com/teisendorf/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/rupertiwinkel.json https://module.tourinfra.com/rupertiwinkel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/berchtesgadener-land.json https://module.tourinfra.com/berchtesgadener-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bad-reichenhall.json https://module.tourinfra.com/bad-reichenhall/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/burghausen.json https://module.tourinfra.com/burghausen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/altoetting.json https://module.tourinfra.com/altoetting/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/passau.json https://module.tourinfra.com/passau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/oberpfaelzer-wald.json https://module.tourinfra.com/oberpfaelzer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/oberpfalz.json https://module.tourinfra.com/oberpfalz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/neunburg.json https://module.tourinfra.com/neunburg/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/waldmuenchen.json https://module.tourinfra.com/waldmuenchen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/schoensee.json https://module.tourinfra.com/schoensee/inc/ajax.php?ajaxtype=getLoipenmanager
+200   607581 tests/fixtures/recherche-2026-12-02/tourinfra/cham.json https://module.tourinfra.com/cham/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/regensburg.json https://module.tourinfra.com/regensburg/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/frankenwald.json https://module.tourinfra.com/frankenwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/rennsteig.json https://module.tourinfra.com/rennsteig/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-02/tourinfra/spessart.json https://module.tourinfra.com/spessart/inc/ajax.php?ajaxtype=getLoipenmanager
+200    44341 tests/fixtures/recherche-2026-12-02/tourinfra/fraenkische-schweiz.json https://module.tourinfra.com/fraenkische-schweiz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/fraenkische-schweiz-tourismus.json https://module.tourinfra.com/fraenkische-schweiz-tourismus/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/altmuehltal.json https://module.tourinfra.com/altmuehltal/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/fraenkisches-seenland.json https://module.tourinfra.com/fraenkisches-seenland/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/steigerwald.json https://module.tourinfra.com/steigerwald/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/hassberge.json https://module.tourinfra.com/hassberge/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/rhoen-bayern.json https://module.tourinfra.com/rhoen-bayern/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bad-kissingen.json https://module.tourinfra.com/bad-kissingen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bischofsheim.json https://module.tourinfra.com/bischofsheim/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/allgaeu.json https://module.tourinfra.com/allgaeu/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/allgaeu-bayerisch-schwaben.json https://module.tourinfra.com/allgaeu-bayerisch-schwaben/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/unterallgaeu.json https://module.tourinfra.com/unterallgaeu/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/ostallgaeu.json https://module.tourinfra.com/ostallgaeu/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/oberallgaeu.json https://module.tourinfra.com/oberallgaeu/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/oberstaufen.json https://module.tourinfra.com/oberstaufen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/hindelang.json https://module.tourinfra.com/hindelang/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bad-hindelang.json https://module.tourinfra.com/bad-hindelang/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/immenstadt.json https://module.tourinfra.com/immenstadt/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/sonthofen.json https://module.tourinfra.com/sonthofen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/kempten.json https://module.tourinfra.com/kempten/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/marktoberdorf.json https://module.tourinfra.com/marktoberdorf/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/nesselwang.json https://module.tourinfra.com/nesselwang/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/garmisch.json https://module.tourinfra.com/garmisch/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/garmisch-partenkirchen.json https://module.tourinfra.com/garmisch-partenkirchen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/werdenfelser-land.json https://module.tourinfra.com/werdenfelser-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/zugspitze.json https://module.tourinfra.com/zugspitze/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-02/tourinfra/murnau.json https://module.tourinfra.com/murnau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/lenggries.json https://module.tourinfra.com/lenggries/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bad-toelz.json https://module.tourinfra.com/bad-toelz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/toelzer-land.json https://module.tourinfra.com/toelzer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/isarwinkel.json https://module.tourinfra.com/isarwinkel/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/jachenau.json https://module.tourinfra.com/jachenau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/holzkirchen.json https://module.tourinfra.com/holzkirchen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/augsburg.json https://module.tourinfra.com/augsburg/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/donau-ries.json https://module.tourinfra.com/donau-ries/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/dillingen.json https://module.tourinfra.com/dillingen/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/ostbayern.json https://module.tourinfra.com/ostbayern/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bayern.json https://module.tourinfra.com/bayern/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/bayerwald-ilz.json https://module.tourinfra.com/bayerwald-ilz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/ilz.json https://module.tourinfra.com/ilz/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/dreiburgenland.json https://module.tourinfra.com/dreiburgenland/inc/ajax.php?ajaxtype=getLoipenmanager
+200    48107 tests/fixtures/recherche-2026-12-02/tourinfra/deggendorf.json https://module.tourinfra.com/deggendorf/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/freyung.json https://module.tourinfra.com/freyung/inc/ajax.php?ajaxtype=getLoipenmanager
+200   250009 tests/fixtures/recherche-2026-12-02/tourinfra/grafenau.json https://module.tourinfra.com/grafenau/inc/ajax.php?ajaxtype=getLoipenmanager
+404      153 tests/fixtures/recherche-2026-12-02/tourinfra/regen.json https://module.tourinfra.com/regen/inc/ajax.php?ajaxtype=getLoipenmanager
+200   226630 tests/fixtures/recherche-2026-12-02/tourinfra/passauer-land.json https://module.tourinfra.com/passauer-land/inc/ajax.php?ajaxtype=getLoipenmanager

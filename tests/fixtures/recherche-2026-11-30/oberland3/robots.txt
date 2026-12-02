@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /ServiceInterface/
+Disallow: /data/
+Allow: /data/_jachenau/mediadb/
+Allow: /data/_jachenau/sitemaps/
+
+User-agent: TurnitinBot
+Disallow: /
+User-agent: SEOkicks-Robot
+Disallow: /
+User-agent: SimplePie
+Disallow: /
+User-agent: Speedy
+Disallow: /
+User-agent: jobs.de-Robot
+Disallow: /
+
+Sitemap: https://www.jachenau.de/data/_jachenau/sitemaps/de.xml
+Sitemap: https://www.jachenau.de/data/_jachenau/sitemaps/en.xml
+Sitemap: https://www.jachenau.de/data/_jachenau/sitemaps/fr.xml
+Sitemap: https://www.jachenau.de/data/_jachenau/sitemaps/it.xml
+Sitemap: https://www.jachenau.de/data/_jachenau/sitemaps/nl.xml

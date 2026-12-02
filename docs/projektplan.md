@@ -1,14 +1,59 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 30.11.2026.
+Stand: 02.12.2026.
+
+> **Zum Abhaken zwischendurch:** [Aufgabenseite](https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia) mit allen Stefan-Aufgaben bis zum Livegang, nach Dauer sortiert, mit Abhängigkeiten, Filter 5/10/30 Min und gespeichertem Häkchen. Diese Datei bleibt die Quelle; wer hier eine Stefan-Aufgabe ergänzt oder abhakt, pflegt auch die Aufgabenseite nach (Datenbank-Sammlung `aufgaben`, Vorlage im Projektordner `aufgaben/`). Hakt Stefan dort ab, übernimmt der Koordinator das hierher.
 
 **So wird die Datei gepflegt**
 
 - `[ ]` = offen, `[x]` = erledigt. Erledigtes wandert mit Datum und PR nach unten in „Erledigt“.
 - **Wer:** `Stefan` = nur du kannst es tun. `Claude` = ein Thread macht es. `beide` = Claude bereitet vor, du entscheidest oder klickst.
 - Jeder Thread hakt hier ab, was er erledigt hat, und trägt neue Aufgaben ein, die aus deinen Nachrichten entstehen. Du kannst auch selbst abhaken, im Browser auf GitHub mit dem Stift-Symbol.
+- **Neue Punkte, bei denen Stefan gebraucht wird, und neue Kontaktanfragen** trägt jeder Thread (auch der Koordinator) sofort ein: unter „Offen bei Stefan“ bzw. in Abschnitt 3, mit Thread-Link (Format `https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=<Thread-Id>`, Titel als Linktext; ohne bekannte Id Titel und PR-Link).
 - Hintergrund steht in [livegang.md](livegang.md) und Schritt für Schritt in [livegang-checkliste-stefan.md](livegang-checkliste-stefan.md). Diese Datei verweist nur darauf.
+
+---
+
+## Offen bei Stefan
+
+Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im netcup-Panel, Freigaben, Mails. Kontaktanfragen an Dritte stehen gesammelt in Abschnitt 3. Hinter jedem Punkt steht der Thread, in dem du nachfragen kannst (Links öffnen den Thread im Projekt). Wer neuen Stefan-Bedarf entdeckt, trägt ihn hier sofort ein ([AGENT.md](../AGENT.md) Abschnitt 7). Ist ein Punkt erledigt, wird er hier und, wo er auch steht, in Abschnitt 1 abgehakt.
+
+### Entscheidungen
+
+- [ ] **Früher live gehen, nur mit freigegebenen Quellen?** Vor dem 11.12. dürfen nur Quellen mit Zustimmung öffentlich sein (Tirol, Südtirol/Open Data Hub, Seefeld, Kaiserwinkl). Bei Ja baut Claude einen Schalter, der alle `ausstehend`-Quellen bis zum 11.12. auf der öffentlichen Seite ausblendet. Bringt Google rund eine Woche Vorlauf. [Thread „Baue Aufgabenübersicht für Livegang“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAnwc9KCmekSWSa5Rwh5vyN).
+- [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
+- [ ] **Elf noch nie angefragte Quellen**: anfragen oder bis zur Antwort `nur_test`? Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) 2.3. [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
+- [ ] **Kufsteinerland nach dem 11.12.**: Impressum untersagt Speichern in Datenbanken; trotzdem zeigen oder nicht? [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
+- [ ] **seefeld-tourinfra**: Rückfrage an region@seefeld.com, ob auch der Loipenmanager freigegeben ist? [Thread „Trage Seefeld-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyJLdpNrdH1b2cBQuE8Z5g9k).
+- [ ] **Lungau/Kärnten-Rest** (nur bergfex) und **Zugspitz Arena** (nur Intermaps, Bezahldienst): anbinden oder lassen? [Thread „Binde Lungau, Kärnten und Steiermark an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy4EoS7GHrsmvb4CLaMnijZB), [Thread „Recherchiere neue Loipen-Regionen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp).
+- [ ] **OSM-Lage-Gebiete ansehen (nur Testseite):** 43 Loipennetze in Rhön, Frankenwald, Franken, Spessart, Oberpfalz, Miesbacher Land, Rosenheimer Land, Voralpenland, zusammen 573 km, Status immer „unbekannt“ (Lage aus OpenStreetMap, nicht jede Spur wird gespurt). Behalten, kürzen oder löschen? Löschen = Block `OSM-LAGE` in `config/gebiete.yaml`/`sources.yaml` entfernen (Claude macht es auf Zuruf). [Thread „Finde alle Loipen in Bayern“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma), [bestandsaufnahme-bayern-2026-12-02.md](bestandsaufnahme-bayern-2026-12-02.md).
+- [ ] **Augsburg-Regel (erst ab 15 cm Schnee zeigen)**: Claude schreibt die Anforderung, du gibst sie frei. [Thread „Recherchiere neue Loipen-Regionen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp), PR #70.
+- [ ] **Design-Vorschläge** aus der Impeccable-Prüfung (Filter am Handy, Startseite schlanker, alte Daten ehrlich zeigen). [Thread „Prüfe Website mit Impeccable-Skill“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyKxUQY6v8Psr8yGjKFQfWm9).
+- [ ] **SEO Phasen 3–5** freigeben (Themenseiten, Outreach, Messen) und **Cookie-Banner** nur falls nötig. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
+- [ ] **Livegang freigeben** (Hauptadresse, Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+
+### Am PC
+
+- [ ] **ReqSeq-Texte von P38 ergänzen** (Kempten und Leutkirch, ab PR #76) und bei P45 (Oberland, PR #77) nachsehen. Geht nur bei dir am PC. [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), [Thread „Binde Loipen Oberland (Tölz, Garmisch) an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3EKyJARw7QDUyij2Rq4v3z).
+- [ ] **kontakt@loipen-blick.de in Outlook einbinden**, damit Antworten der Quellbetreiber ankommen (Weiterleitung oder Postfach, Checkliste Schritt 10). [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **Impressum von steiermark.com und kitzbueheler-alpen.com** im Browser suchen (Adresse für die Anfrage, Datenschutz). [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
+- [ ] **Wortlaut des DWD-Quellenhinweises** auf dwd.de nachsehen und in einen Thread schreiben. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+
+### Am NAS
+
+- [ ] **Image-Update** (Projekt stoppen, Bereinigen, Image `ghcr.io/elron27/loipenblick` löschen, neu erstellen, [nas-update.md](nas-update.md)). Nötig nach jedem Merge, der etwas Sichtbares ändert; zuletzt für die Zähler-Korrektur und die neuen Gebiete (Fußzeile muss neuer sein als a008d60). [Thread „Baue Besucherzähler für Release“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy2LyF7tsoG9qCfjqY52c5uN).
+- [ ] **`.env` ergänzen** (nur Namen, siehe Abschnitt 2): `LOIPEN_ZAEHLER_PASSWORT`, `LOIPEN_SMTP_*`, `LOIPEN_USER_AGENT`, `LOIPEN_OEFFENTLICHE_URL`; danach Container neu erstellen und das Zähler-Passwort einmal am PC und Handy eintragen. [Thread „Baue Besucherzähler für Release“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy2LyF7tsoG9qCfjqY52c5uN), [Thread „Sichere Worker-Log bei Absturz per Mail und Datei“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyMVoGrayYTnV9hz3FUdnGdn).
+- [ ] **Nur am NAS prüfbar**: Hyper-Backup-Ordner, Push in der Handy-App, Dauerbetrieb, Absturz-Log in `logs/worker.log`. [Thread „Sichere Worker-Log bei Absturz per Mail und Datei“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyMVoGrayYTnV9hz3FUdnGdn).
+
+### Im netcup-Panel und bei Dienstleistern
+
+- [ ] **netcup: echte Log-Frist** im CCP nachsehen (Standard 7 Tage, `LOIPEN_LOG_TAGE`) und **PHP-Version von test.loipen-blick.de** prüfen (Mail-Abo und Meldungen laufen in PHP). [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh), [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **Let's Encrypt für die Hauptadresse**, „HTTP auf HTTPS“, kontakt@/service@-Weiterleitung prüfen. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **Google Search Console jetzt schon anmelden** (Domain-Property, DNS-TXT im netcup-CCP, ca. 20 Min). Gefahrlos, Google nimmt dadurch nichts auf; die Sitemap folgt erst am Livegang-Tag. Checkliste 16a ohne den Sitemap-Schritt. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
+- [ ] **Am Livegang-Tag**: Sitemap in der Search Console senden, Bing Webmaster, UptimeRobot und Healthchecks auf die Hauptadresse. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **Spendenlink** (PayPal.Me), **Mail-Abo-Postfach**, **Push-Präfix**, **Rechnungsbeträge** in `config/kosten.yaml`: Schritte in Abschnitt 1 Priorität 2. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [ ] **GitHub, ein Klick**: Workflow „Live-Prüfung“ unter „Actions“ einmal von Hand starten. [Thread „Prüfe Stand Livegang und Anforderungen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyHWPTghzUXDTjC1N2szXckW).
 
 ---
 
@@ -17,6 +62,7 @@ Stand: 30.11.2026.
 ### Priorität 1: bis zum Livegang am 11.12.
 
 - [ ] **Loipen näher recherchieren, weitere Etappen**: Salzburger Land (Gastein), weitere Gebiete in der Schweiz und Südtirol, Celerina als Gebiet; Verleih-Lücken Inzell, Tegernseer Tal und Berchtesgadener Land. Etappen 1–7 erledigt (PR #57, PR #61, PR #66, Etappen 6–7 am 28.11.), Stand und Lücken in [recherche-handdaten-2026-11-27.md](recherche-handdaten-2026-11-27.md). Wer: `Claude`, gut für freie Kapazität.
+- [ ] **Datenlücken auffüllen** (Thread „Analysiere Datenlücken und vervollständige Loipendaten“, Start 02.12.2026): Zahlen je Feld und Region in [datenluecken-2026-12-02.md](datenluecken-2026-12-02.md) (`python scripts/datenluecken.py --seite site`, D27; Auswertung PR #86 erledigt 02.12., Etappe 8 Handdaten und OSM-Auszug Oberland/Inntal in Arbeit). Danach Etappen je Region aus erlaubten Quellen (tourinfra-Stammdaten, OSM, Ortsseiten, Handrecherche), nichts erfunden. Wer: `Claude`.
 - [x] **NAS aktualisieren**, damit die Testseite den aktuellen Stand zeigt (zuletzt war sie mehrere Versionen hinterher). Ablauf in [nas-update.md](nas-update.md). Wer: `Stefan`.
 - [x] **Absturz-Log am NAS einschalten** (B34): Image neu holen ([nas-update.md](nas-update.md)). Danach steht das Log in `backup/logs/worker.log`, mit der neuen `docker-compose.yml` in `logs/worker.log` neben der `.env`. Für die Mail die `LOIPEN_SMTP_*`-Werte eintragen (Abschnitt 2). Wer: `Stefan`, Claude führt Schritt für Schritt.
 - [x] **Impressum-Adresse klären** (eigene Adresse oder Familienadresse mit Zustellungsvollmacht). Checkliste Schritt 3. Wer: `Stefan`.
@@ -32,6 +78,7 @@ Stand: 30.11.2026.
 
 ### Priorität 2: bald, aber kein Livegang-Hindernis
 
+- [ ] **Oberaudorf/Kiefersfelden: Status und Strecken**: Tourismusbüros nennen keinen Loipenbericht (Schneelage nur über bergfex, robots-gesperrt). Offen: Erlaubnis-Mail an Tourismus Oberaudorf und Tourismus Kiefersfelden, im Dezember prüfen, ob Mühlau/Dörfl und Laiming wieder öffnen (Café Dörfl nennt die Loipe „gespurt“, undatiert), OSM-Strecken über `scripts/osm-abgleich.txt`. Wer: `Claude`.
 - [ ] **Parken und Gebühren weiter recherchieren**: Schweiz-Rest (Etappe 3 erledigt; Wallis, Zentralschweiz, Jura, Waadt offen), Südtirol-Rest (Gröden, Ahrntal, Kronplatz, Eisacktal, Vinschgau; Etappe 2 erledigt), Tirol-Lücken (Etappe 4 erledigt; offen Kufsteinerland, Wilder Kaiser, Alpbachtal, Zillertal, St. Anton, Stubai, Kühtai, Imst, Kaunertal, Lechtal), Kärnten und Steiermark-Rest, Südostbayern-Lücken (Tegernsee, Berchtesgaden, Fischbachau, Siegsdorf). Stand und Lücken in [recherche-parken-gebuehren-2026-11-28.md](recherche-parken-gebuehren-2026-11-28.md). Wer: `Claude`.
 - [ ] **„Infos nachtragen“ für Besucher** (fehlende Angaben zu Parken, Gebühr, Webcam, Verleih melden). Gibt es noch nicht als Anforderung. Wer: `Claude` macht einen kleinen Plan, `Stefan` gibt frei.
 - [ ] **Mail-Abo und „Angabe falsch? Melden“ einschalten** (gebaut, aber aus): Postfach `abo@`, SMTP-Werte in die .env. Checkliste 10a. Wer: `Stefan`.
@@ -78,17 +125,38 @@ Später (Mail-Abo, Livegang):
 
 ---
 
-## 3. Wartet auf Antworten Dritter
+## 3. Kontaktanfragen (Status, Frist)
 
-Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen zeigen wir die Quelle mit Quellenhinweis (Regel aus der Livegang-Planung). Stand je Stelle in [kontaktliste.md](kontaktliste.md).
+Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen zeigen wir die Quelle mit Quellenhinweis (Regel aus der Livegang-Planung). Einzelheiten und Wortlaute je Stelle in [kontaktliste.md](kontaktliste.md). „Wer“ nennt, wer den nächsten Schritt tut. Neue Anfragen und Antworten werden hier sofort eingetragen, mit Datum und Thread.
 
-- [ ] **Chiemgau GmbH** – vorerst keine Freigabe (20.11.), unsere Antwort ging am 21.11. raus. Bis dahin nur Testseite. Wenn bis Mitte Dezember nichts kommt: green-solutions (Systemanbieter) fragen. Wer: warten, dann `beide`.
-- [ ] **Kitzbüheler Alpen** – noch nicht angefragt, Adresse fehlt. Wer: `Stefan` sucht Adresse im Impressum, `Claude` passt die Mail an.
-- [ ] **Seefeld, tourinfra-Loipenmanager** – Zusage vom 27.11. nennt nur seefeld.com, tourinfra bleibt `ausstehend` (siehe Priorität 3).
-- [ ] **Kaiserwinkl** – Zusage liegt vor, der Verband meldet sich wegen eines Widgets noch einmal. Dann neu entscheiden.
-- [ ] **Ohne Antwort bisher:** Tegernseer Tal, Bayrischzell, Fischbachau, Aschau (Sachrang), Tannheimer Tal, Kufsteinerland, Faistenau, Berchtesgaden, Lungau.
-- [ ] **Noch gar nicht angefragt** (vor öffentlicher Anzeige nötig oder bewusst `nur_test`): Zillertal, St. Anton, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, infosnow.ch, Nassfeld, Steiermark, Ortsseiten der Querprüfung. Liste in der Kontaktliste.
-- [ ] **Schneekarte:** Lawinenwarndienste (Euregio, LWD Bayern, Salzburg) vor Livegang der Schneekarte anfragen. Wer: `Claude` Entwurf, `Stefan` verschickt.
+### Läuft, Antwort steht aus
+
+| Stelle | Stand | Nächster Schritt / Frist | Wer | Thread |
+|---|---|---|---|---|
+| Chiemgau GmbH (Tremel) | 20.11. vorerst keine Freigabe, will tourinfra/green-solutions klären; unsere Antwort 21.11. | Quelle bleibt `nur_test`. Kommt bis Mitte Dezember nichts: green-solutions fragen | warten, dann `beide` | [Thread „Beantworte Chiemgau-Rückfrage zur Datennutzung“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGySuUGYfjmyYSCihFqGJTdNk) |
+| Tegernseer Tal, Bayrischzell, Fischbachau, Aschau (Sachrang), Tannheimer Tal, Faistenau, Berchtesgaden, Lungau | angefragt 19.11., keine Antwort | **11.12.**, dann mit Quellenhinweis zeigen; Tirol Werbung und Kaiserwinkl haben schon geantwortet | `beide` | [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA) |
+| Kufsteinerland | angefragt 19.11., keine Antwort; Impressum verbietet Datenbank-Speicherung | nach **11.12.** entscheiden, ob gezeigt wird | `Stefan` | [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh) |
+| Kaiserwinkl | erlaubt 24.11. mit Vorbehalt | Verband meldet sich wegen eines Widgets; dann neu entscheiden | warten | [Thread „Trage Kaiserwinkl-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy8uFwnaDGyHUiG3xjRBYMn8) |
+| Seefeld | seefeld.com erlaubt 27.11.; `seefeld-tourinfra` nicht erwähnt | kurze Rückfrage an region@seefeld.com (Entscheidung oben) | `Stefan` | [Thread „Trage Seefeld-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyJLdpNrdH1b2cBQuE8Z5g9k) |
+
+### Noch zu verschicken
+
+| Stelle | Stand | Nächster Schritt | Wer | Thread |
+|---|---|---|---|---|
+| Kitzbüheler Alpen | nie angefragt, Adresse fehlt | Adresse im Impressum suchen, Mail anpassen und senden | `Stefan` sucht, `Claude` passt an | [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh) |
+| Bayerischer Wald (Tourismusverband Ostbayern), Fichtelgebirge | Mail-Entwurf fertig (`erlaubnis-mails-p44.md` im Projektordner `livegang/vorbereitung/`), Quelle `nur_test` | Adressen aus den Impressen einsetzen, senden | `Stefan` | [Thread „Binde Bayerischer Wald und Fichtelgebirge an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7eeqpY8jt4qnqvFKbvMWBM) |
+| Elf nie angefragte Quellen: St. Anton, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, infosnow.ch/MySwitzerland, Nassfeld, Steiermark, Kitzbüheler Alpen | Entwürfe in `erlaubnis-mails.md` im Projektordner `livegang/vorbereitung/`; Engadin, Davos, MySwitzerland, Nassfeld verbieten öffentliche Nutzung in ihren Bedingungen | Entscheidung oben, dann `Claude` passt Mails und `sources.yaml` an, `Stefan` verschickt | `beide` | [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh) |
+| Fränkische Schweiz, BayernCloud Tourismus (Bayern Tourismus Marketing) | Mail-Entwürfe fertig (`erlaubnis-mails-p46.md` im Projektordner `livegang/vorbereitung/`), Fränkische Schweiz `nur_test`, BayernCloud noch nicht angebunden | Adressen aus den Impressen einsetzen, senden; bei BayernCloud danach ein Benutzerkonto auf data.bayerncloud.digital anlegen (Zugangsdaten nie in den Chat) | `Stefan` | [Thread „Finde alle Loipen in Bayern“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma) |
+| Zillertal Tourismus | nicht angefragt (Impressum untersagt Speichern ohne Einwilligung) | erst nach Vorführung der Seite | `Stefan` | [Thread „Recherchiere neue Loipen-Regionen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp) |
+| Lawinenwarndienste (Euregio, LWD Bayern, Salzburg) | nicht angefragt | vor Livegang der Schneekarte; `Claude` Entwurf, `Stefan` verschickt | `beide` | [Thread „Schneekarte-Sammeljob aufbauen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyMqVFsnLaDtaUucUszm8WUA) |
+| Widget-Betreiber Allgäu (OYA media, green-solutions, eberl online) | nicht angefragt | Entscheidung oben; bei Ja schreibt `Claude` den Entwurf | `Stefan` | [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA) |
+| Neu angebundene Quellen, die noch `nur_test` sind: Kempten und Leutkirch (PR #76), Ammergauer Alpen, Alpenwelt Karwendel, Kochel/Walchensee (PR #77) | angebunden, nicht angefragt | vor dem öffentlichen Zeigen anfragen; Adressen stehen in der Kontaktliste | `beide` | [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), [Thread „Binde Loipen Oberland (Tölz, Garmisch) an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3EKyJARw7QDUyij2Rq4v3z) |
+
+### Erledigt, keine Anfrage mehr offen
+
+- Tirol Werbung: erlaubt 23.11. (E-37). Seefeld seefeld.com: erlaubt 27.11. (E-45). Kaiserwinkl: erlaubt 24.11. (E-41).
+- Achensee: abgelehnt 20.11., Quelle abgeschaltet (B30).
+- Ortsseiten der Querprüfung (Zillertal, Innsbruck, Allgäu u. a.): stehen als `nur_test`, siehe Kontaktliste.
 
 ---
 
@@ -107,8 +175,13 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **Cookies mit Banner** nur, falls der Besucherzähler nicht reicht (E-14, B18). Wer: `Stefan` entscheidet.
 - [ ] **Endziel: ganzer deutschsprachiger Raum** (DE, AT, CH, LI, Südtirol; Stefan 27.11.). Gesamtkarte in [recherche-neue-regionen-2026-11-27.md](recherche-neue-regionen-2026-11-27.md).
 - [ ] **Etappe Mittelgebirge:** 1) Bayerischer Wald und 2) Fichtelgebirge erledigt (PR #59/#65, nur Testseite; tourinfra-Stammdaten für 328 Loipen und OSM-Auszug mit 48 Haltestellen, 48 Parkplätzen und 5 Verleihen gesammelt), 3) Folgerecherche ThüCAT/Thüringer Wald, Vorarlberg, Salzkammergut/Oberösterreich, Erzgebirge, 4) Outdooractive-Partnerzugang klären (Schwarzwald, Thüringer Wald), 5) Harz, Sauerland, Augsburg als Handangabe, Rhön und Alb zuletzt. Wer: `Claude`, Freigabe `Stefan`.
+- [ ] **Dezember nachprüfen (Bayern):** tourinfra-Kürzel `traunstein`, `waging`, `spessart`, `murnau` antworten mit leerer Tabelle (Kunde, aber ohne Daten vor der Saison); `passauer-land` hat 2 Loipen mehr als der Bayerische Wald (Büchlberg, Geiersberg). Dann Schnappschuss-Runde wiederholen. Wer: `Claude`. [Thread „Finde alle Loipen in Bayern“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma).
+- [ ] **Bayern weiter schließen:** Lenggries/Tölzer Land (146 km in OSM), Oberallgäu, Westallgäu und Ostallgäu laufen in eigenen Threads; Inventur: [inventur-loipen.md](inventur-loipen.md), Wiederholung per `scripts/inventur.txt`.  Wer: `Claude`, versenden `Stefan`. [Thread „Finde alle Loipen in Bayern“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma).
 - [ ] **Augsburg:** Welche Loipe ist gemeint? Dann als Gebiet mit Handangaben. Wer: `Stefan` sagt es.
 - [ ] **Erlaubnis-Mails** an Bayerischer Wald und Fichtelgebirge vor dem öffentlichen Zeigen. Entwurf fertig (Projektdateien `livegang/vorbereitung/erlaubnis-mails-p44.md`, nennt den tourinfra-Weg wegen der Chiemgau-Rückfrage), Adressen aus dem Impressum einsetzen. Wer: `Stefan` versendet.
+- [ ] **Oberland, Rest** (Lenggries, Bad Tölz/Tölzer Land, Garmisch-Partenkirchen, Jachenau, Murnau/Staffelsee, Holzkirchen, Weilheim/Schongau): kein eigener Online-Status gefunden (Einzelheiten in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md)). Nächster Schritt: die Gebiete mit Loipenlage aus OpenStreetMap/Waymarked Trails und ohne Status aufnehmen, sobald Stefan das will; Tourismusstellen fragen, ob es einen Loipenmanager gibt. Wer: `Stefan` entscheidet, `Claude`.
+- [ ] **Erlaubnis-Mails** an Ammergauer Alpen, Alpenwelt Karwendel und Tourist Information Kochel vor dem öffentlichen Zeigen (Adressen aus den Impressen einsetzen, Entwurf nach Vorbild `erlaubnis-mails-p44.md`). Wer: `Stefan` versendet, `Claude` bereitet vor.
+- [ ] **Hosts `www.alpenwelt-karwendel.de` und `www.zwei-seen-land.de`** in der Cloud-Umgebung „loipenblick“ ergänzen (Schnappschüsse laufen sonst nur über den Workflow). Wer: `Stefan`.
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
 
 ---
@@ -118,6 +191,11 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
 - [x] 30.11. Allgäu-Restgebiete geprüft (Liste von loipen-allgaeu.de, 46 Seiten per Schnappschuss) und Kempten sowie Leutkirch als Ortsseiten `nur_test` angebunden – dieser PR
+- [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
+- [x] 02.12. Bayern-Bestandsaufnahme und Inventur: OSM-Inventur Bayern/Baden-Württemberg (Workflow `Inventur`), tourinfra-Probe mit 84 Kürzeln (neu: Fränkische Schweiz, 7 Loipen, nur Testseite), 43 OSM-Lage-Gebiete ohne Status (P46, P47, nur Testseite) – PR (dieser)
+- [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR #77
+- [x] 30.11. Oberaudorf und Kiefersfelden ergänzt (zwei neue Gebiete, Region Bayerisches Inntal): 6 Loipen Oberaudorf (zus. 10,5 km), Mühlau/Dörfl (8,2 km, am Café Dörfl) und Laiming (3 km) Kiefersfelden, von Hand aus den Tourismusseiten; kein Loipenbericht vorhanden, Status „unbekannt“, Mühlau und Laiming laut Betreiber „geschlossen bis Saison 2026/27“; nur Testseite (Adapter `handloipen`) – PR folgt
+- [x] 30.11. Projektplan: Abschnitte „Offen bei Stefan“ und „Kontaktanfragen (Status, Frist)“ mit Thread-Links angelegt, Regel in AGENT.md Abschnitt 7 und CLAUDE.md 13a – PR (diese)
 - [x] 29.11. Fischbachau „Kleine Runde Hundham“ zeigte „unbekannt“ statt „geschlossen“: ihre Schneebericht-Seite (`a-kleine-runde-hundham-1`) stand nicht in `statusseiten`. Eingetragen, Regressionstest mit echtem Schnappschuss; Bayrischzell und Tegernsee geprüft, dort fehlt keine Seite – PR (diese)
 - [x] 29.11. Modellwahl je Aufgabentyp ausgewertet (PRs #2–#72, alles lief auf Opus 5.5) und in AGENT.md festgehalten, CLAUDE.md Regel 2a; Stefan wählt Sonnet 5.5 als Standard, Koordinator hat die Projekteinstellung umgestellt – PR #73
 - [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71
@@ -125,6 +203,7 @@ Neueste oben. Vor dem 19.11. nur die großen Schritte.
 - [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
 - [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
 - [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
+- [x] 30.11. Bergerfeld (Sachrang) lag auf der Karte am Berg: alte Stammdaten-Koordinaten (2,6 km neben der OSM-Strecke) auf den Start der Strecke im Tal gesetzt, Regressionstest prüft alle Stammdaten-Koordinaten gegen OSM-Strecken – PR #78
 - [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
 - [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
 - [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67

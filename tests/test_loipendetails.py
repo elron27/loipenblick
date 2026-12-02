@@ -48,7 +48,7 @@ def roh(key: str) -> list[dict]:
 
 def test_alle_tourinfra_quellen_haben_einen_schnappschuss():
     assert set(QUELLEN) == {"chiemgau", "tannheimer", "seefeld-tourinfra", "engadin", "davos-klosters",
-                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge"}  # P44
+                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen", "fraenkische-schweiz"}  # P44, P45, P46
     for key in QUELLEN:
         assert lauf(key).loipen, key
 
@@ -396,7 +396,7 @@ def test_d25_saisonpruefung_legt_hunde_und_beleuchtung_vor():
     licht = [a for a in angaben if a.art == "Beleuchtung"]
     assert {a.gebiet for a in hunde} >= {"Bayrischzell", "Faistenau"}
     assert any(a.gebiet == "Sachrang" and a.url == "https://www.aschau.de/langlauf" for a in licht)
-    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28") for a in hunde + licht)
+    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28", "2026-12-02") for a in hunde + licht)
 
 
 @pytest.mark.req("D9", ak=1)

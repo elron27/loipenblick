@@ -50,6 +50,10 @@ def test_b7_daten_liegen_als_json_je_region(site):
     assert {r["slug"] for r in index["regionen"]} == {
         "tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land",
         "bayerischer-wald", "fichtelgebirge",  # P44
+        "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land",  # P45
+        "bayerisches-inntal",  # Handloipen 30.11.
+        "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
+        "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland",
         "kufsteinerland", "kaiserwinkl", "wilder-kaiser", "kitzbueheler-alpen", "fuschlseeregion",
         "alpbachtal-wildschoenau", "zillertal", "achensee-karwendel", "innsbruck-umgebung", "seefeld-mieming",
         "oetztal-pitztal", "oberland-arlberg", "ausserfern", "osttirol",
@@ -142,6 +146,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
     assert {q["key"] for q in lies(site, "daten.json")["quellen"]} == {
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
         "bayerischer-wald", "fichtelgebirge",  # P44
+        "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
+        "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern",  # P46, P47  # Handloipen 30.11.
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",
         "engadin", "davos-klosters", "goms", "gastein", "ramsau", "seefeld-tourinfra", "myswitzerland",
