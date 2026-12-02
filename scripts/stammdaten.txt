@@ -10,5 +10,7 @@
 # Lauf 6: tourinfra 328 Loipen gespeichert; osm scheiterte (Bayern-Auszug weder von Geofabrik noch vom Spiegel).
 # Lauf 7 (28.11.2026): nur osm noch einmal, gespeichert (16 Gebiete).
 # Lauf 8 (02.12.2026, D27): die vier neuen Regionen aus P45 und Oberaudorf/Kiefersfelden ohne Haltestellen, Parkplaetze, Verleih
-osm --region alpenwelt-karwendel --region ammergauer-alpen --region bayerisches-inntal --region zwei-seen-land
+# (Lauf 9 am 02.12.2026 erfolgreich, config/osm gespeichert; Auftrag entfernt, damit kein Neustart läuft)
 # Lauf 8: tourinfra gespeichert (Ammergau 27 Loipen); osm scheiterte am Geofabrik-Abruf. Lauf 9 (02.12.2026): nur osm noch einmal.
+# Lauf 10 (02.12.2026): leerer Lauf ohne neue Eintraege, nur damit der Workflow nach Entfernen der Auftraege gruen endet
+tourinfra
