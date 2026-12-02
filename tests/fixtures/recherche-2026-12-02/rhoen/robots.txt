@@ -1,15 +1,3 @@
-User-agent: *
-Disallow: /*?fCMS
-Disallow: /*lostpassword
-Disallow: /*.txt$
-Disallow: /*addpdfprinter
-Disallow: /*contrast=
-Disallow: /*fontsize=
-Disallow: /*setContrast=
-Disallow: /*setFontsize=
-Disallow: /*setLang=
-Disallow: /*a[st]=
-Disallow: /*_bskt=
-Disallow: /*&_ud=
-Disallow: /*_func=md
-Disallow: /*?_dc=
+User-Agent: *
+Disallow:
+Sitemap: https://www.rhön.de:443/sitemap.xml
