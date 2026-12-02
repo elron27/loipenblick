@@ -4404,6 +4404,11 @@ gebiete:
   lat: 49.074
   lon: 13.157
   tourist_url: https://www.bayerischer-wald.de
+  verleih:
+  - name: 'Langlaufverleih Bodenmais: Ski- & Snowboardschule Koller, Sport Pöschl, Weinberger (Liste)'
+    url: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
+    quelle: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
+    geprueft_am: 2026-12-02
 - slug: zwiesel-eisenstein
   name: Zwiesel, Bayerisch Eisenstein und Frauenau
   hoehe_m: 750
@@ -4412,6 +4417,11 @@ gebiete:
   lat: 49.071
   lon: 13.22
   tourist_url: https://www.bayerischer-wald.de
+  verleih:
+  - name: 'Intersport Huber, Zwiesel (Verleih von Ski-, Langlauf- und Snowboards)'
+    url: https://www.intersport-huber.de
+    quelle: https://www.nationalpark-ferienland-bayerischer-wald.de/wp-content/uploads/2022/03/ferienregion-langlaufen-winter.pdf
+    geprueft_am: 2026-12-02
   # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
   beleuchtet:
   - name: 'Langlaufzentrum Oberlüftenegg, Frauenau'
