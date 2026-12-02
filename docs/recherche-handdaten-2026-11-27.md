@@ -242,7 +242,7 @@ Gefunden, aber nicht eingepflegt:
 | Oberstdorf | Gebühr 0 € (Loipenkarte 2 € nur als Plan), Nachtloipe Di, Mi, Fr ca. 17–19 Uhr |
 | Bayerischer Wald | 6 Flutlichtloipen (Frauenau, Zwiesel, Bayerisch Eisenstein, Mauth-Finsterau, Spiegelau, Altreichenau) |
 
-Nicht eingepflegt: Panomax-Krün/Mittenwald (Überschrift und Beschreibung widersprechen sich), Hörnle-Player (feratel-Player ist robots-gesperrt), Krün-Nachtloipe (keine Zeiten), Schönbrunn und Riedlhütte (Zeit nur per Telefon bzw. Gebietszuordnung unklar), Greising (Zeiten extern), Verleih in Ammergau und Karwendel (nur Seite „Verleih und Skischulen“ genannt, nicht gelesen), Gebühren im Bayerischen Wald und im Tegernseer Tal (nur in einem externen Modul bzw. PDF). Fichtelgebirge und Isny noch nicht gelesen.
+Nicht eingepflegt: Panomax-Krün/Mittenwald (Überschrift und Beschreibung widersprechen sich), Hörnle-Player (feratel-Player ist robots-gesperrt), Krün-Nachtloipe (keine Zeiten), Schönbrunn und Riedlhütte (Zeit nur per Telefon bzw. Gebietszuordnung unklar), Greising (Zeiten extern), Verleih in Ammergau und Karwendel (nur Seite „Verleih und Skischulen“ genannt, nicht gelesen), Gebühren im Bayerischen Wald und im Tegernseer Tal (nur in einem externen Modul bzw. PDF). Fichtelgebirge: fichtelgebirge.bayern lässt die robots.txt nicht lesen, nichts eingetragen. Isny: Saison-Loipenpickerl 25 € (freiwillig) und Webcam Langlaufstadion eingetragen; Verleih und Hunde nicht gefunden, isny-tourismus.de robots nicht lesbar. Tegernseer Tal: Kreuth-Webcam war schon eingetragen, Gebühr nur im Loipenplan-PDF (URL nicht ermittelt).
 
 ## Nächste Etappe
 

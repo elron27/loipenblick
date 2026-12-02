@@ -4324,6 +4324,16 @@ gebiete:
   lat: 47.690
   lon: 10.040
   tourist_url: https://www.isny.de/freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html
+  loipengebuehr:
+    eur: null
+    text: 'Saison-Loipenpickerl 25 € (ermäßigt 10 € mit Gästekarte), laut Seite freiwilliger Beitrag zur Loipenpflege; Tageskarte nicht genannt'
+    url: https://www.isny.de/freizeit-urlaub/wintersport/loipenpickerl-isny.html
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcam nur als Link (U49)
+  webcams:
+  - name: 'Langlaufstadion Isny (WSV Isny)'
+    url: https://www.isny.de/webcam.html
+    geprueft_am: 2026-12-02
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
