@@ -1,4 +1,4 @@
-"""Adapter fuer die Schwaebische Alb (P47): Loipen- und Schneebericht von Sphaere-Online (biosphaere-alb.com).
+"""Adapter fuer die Schwaebische Alb (P50): Loipen- und Schneebericht von Sphaere-Online (biosphaere-alb.com).
 
 Befund des Schnappschusses vom 2.12.2026 (tests/fixtures/alb-sphaere/2026-12-02/): ein WordPress-Beitrag mit einer von
 Hand gepflegten Tabelle "ORT / LOIPEN | Spur | Schnee | Aktualisiert | Skilift-Info". Je Ort eine Zeile: in der ersten

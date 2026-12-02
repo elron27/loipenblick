@@ -1,41 +1,7 @@
-# Runde 31 (30.11.2026): Oberland dritter Durchgang (Alpenwelt deutsch, Zwei-Seen-Land Kochel/Walchensee, Lenggries, GaPa, Jachenau)
-tests/fixtures/recherche-2026-11-30/oberland3/alpenwelt-loipenbericht-de.html https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern
-tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-kochel.html https://www.zwei-seen-land.de/a-loipe-kochel-a-see
-tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-loipe-walchensee.html https://www.zwei-seen-land.de/a-loipe-walchensee
-tests/fixtures/recherche-2026-11-30/oberland3/zwei-seen-land-start.html https://www.zwei-seen-land.de/
-tests/fixtures/recherche-2026-11-30/oberland3/lenggries-langlauf-skaten.html https://lenggries.de/aktiv/winter/langlauf-skaten
-tests/fixtures/recherche-2026-11-30/oberland3/gapa-loipen.html https://gapa-tourismus.de/de/Winter/Langlaufen%20-%20Loipen
-tests/fixtures/recherche-2026-11-30/oberland3/jachenau-langlaufparadies.html https://www.jachenau.de/unser-langlaufparadies-1
-# Runde 33 (2.12.2026): Baden-Wuerttemberg (Schwarzwald, Schwaebische Alb), eigene Runde neben Runde 32 des Bayern-Threads
-tests/fixtures/recherche-2026-12-02/bw/loipenportal-nordschwarzwald.html http://www.loipenportal.de/nordschwarzwald
-tests/fixtures/recherche-2026-12-02/bw/freudenstadt-loipen.html https://www.freudenstadt-loipen.de/
-tests/fixtures/recherche-2026-12-02/bw/sphaere-alb-loipenbericht.html http://www.biosphaere-alb.com/wordpress/?p=914
-tests/fixtures/recherche-2026-12-02/bw/hochschwarzwald-loipen-uebersicht.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen
-tests/fixtures/recherche-2026-12-02/bw/hochschwarzwald-schneebericht.html https://www.hochschwarzwald.de/service/schneebericht
-tests/fixtures/recherche-2026-12-02/bw/schwarzwald-tourismus-schneebericht.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/schneebericht
-tests/fixtures/recherche-2026-12-02/bw/schwarzwald-tourismus-alle-loipen.html https://www.schwarzwald-tourismus.info/erleben/winterurlaub/langlauf/alle-loipen
-tests/fixtures/recherche-2026-12-02/bw/baiersbronn-wintersportbericht.html https://www.baiersbronn.de/service/wintersportbericht
-tests/fixtures/recherche-2026-12-02/bw/feldberg-schneebericht.html https://www.feldberg-erlebnis.de/aktuelles/schneebericht
-tests/fixtures/recherche-2026-12-02/bw/belchen-schneebericht.html https://www.schwarzwaldregion-belchen.de/de/schneebericht/
-tests/fixtures/recherche-2026-12-02/bw/westerheim-winteraktivitaeten.html https://www.westerheim.de/freizeit-tourismus/freizeitangebote/winteraktivitaeten
-tests/fixtures/recherche-2026-12-02/bw/kaltenbronn-langlauf.html https://infozentrum-kaltenbronn.de/langlauf-winter/
-tests/fixtures/recherche-2026-12-02/bw/dobel-loipen.html https://www.dobel.de/dobel-im-winter/loipen
-# Runde 34 (2.12.2026): Hochschwarzwald (toubiz-Liste Seiten 2-12, Detailseiten fuer den Zustand), Schwarzwald-Schneebericht-Teilseiten
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p2.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=2
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p3.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=3
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p4.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=4
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p5.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=5
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p6.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=6
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p7.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=7
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p8.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=8
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p9.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=9
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p10.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=10
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p11.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=11
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p12.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=12
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-adlerwald-loipe.html https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-farnbergloipe.html https://www.hochschwarzwald.de/touren/farnbergloipe-49ca6aaf55
-tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-aeulemer-kreuz-spur.html https://www.hochschwarzwald.de/touren/aeulemer-kreuz-spur-20bac44712
-tests/fixtures/recherche-2026-12-02/bw2/schwarzwald-tourismus-tour-farnbergloipe.html https://www.schwarzwald-tourismus.info/touren/farnbergloipe-49ca6aaf55
-tests/fixtures/recherche-2026-12-02/bw2/kaltenbronn-start.html https://infozentrum-kaltenbronn.de/
-tests/fixtures/recherche-2026-12-02/bw2/unterstmatt-pistenbericht.html https://unterstmatt.de/pistenbericht/
-tests/fixtures/recherche-2026-12-02/bw2/notschrei-start.html https://www.notschrei-skilifte.de/
+# Runde 33 (02.12.2026): BayernCloud Tourismus (Bayern Tourismus Marketing), API-Spezifikation und Widget-Konfiguration; Frage: gibt es Loipen mit Status?
+tests/fixtures/recherche-2026-12-02/bayerncloud/api-spezifikation.html https://data.bayerncloud.digital/docs/api/contents/specification
+tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+tests/fixtures/recherche-2026-12-02/bayerncloud/data-start.html https://data.bayerncloud.digital/

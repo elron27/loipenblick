@@ -233,6 +233,28 @@ Gefunden, aber nicht eingepflegt:
 - Veraltete Saisonzeiten (2023/24 bzw. 2025/26) auf graubuenden.ch für Celerina, Cuntschet und Davos; nur die
   Verleih-Tatsache übernommen, keine Öffnungszeiten.
 
+## Etappe 8 (02.12.2026): Oberland, Oberstdorf, Bayerischer Wald
+
+| Gebiet | Eingepflegt |
+|---|---|
+| Mittenwald, Krün/Klais, Wallgau | Gebühr 0 € (laut Reiseblog karwendel-urlaub.de, nicht amtlich; Parken kostet, Betrag unbekannt); je eine Webcam (Panomax Kirche Mittenwald, Barmsee Krün, Rathaus Wallgau) |
+| Oberammergau/Ettal, Unterammergau/Saulgrub | Webcams Laber, Kolbensattel, Kloster Ettal, Unterammergau (foto-webcam.eu) |
+| Oberstdorf | Gebühr 0 € (Loipenkarte 2 € nur als Plan), Nachtloipe Di, Mi, Fr ca. 17–19 Uhr |
+| Bayerischer Wald | 6 Flutlichtloipen (Frauenau, Zwiesel, Bayerisch Eisenstein, Mauth-Finsterau, Spiegelau, Altreichenau) |
+
+Nicht eingepflegt: Panomax-Krün/Mittenwald (Überschrift und Beschreibung widersprechen sich), Hörnle-Player (feratel-Player ist robots-gesperrt), Krün-Nachtloipe (keine Zeiten), Schönbrunn und Riedlhütte (Zeit nur per Telefon bzw. Gebietszuordnung unklar), Greising (Zeiten extern), Verleih in Ammergau und Karwendel (nur Seite „Verleih und Skischulen“ genannt, nicht gelesen), Gebühren im Bayerischen Wald und im Tegernseer Tal (nur in einem externen Modul bzw. PDF). Fichtelgebirge: fichtelgebirge.bayern lässt die robots.txt nicht lesen, nichts eingetragen. Isny: Saison-Loipenpickerl 25 € (freiwillig) und Webcam Langlaufstadion eingetragen; Verleih und Hunde nicht gefunden, isny-tourismus.de robots nicht lesbar. Tegernseer Tal: Kreuth-Webcam war schon eingetragen, Gebühr nur im Loipenplan-PDF (URL nicht ermittelt).
+
+## Etappe 9 (02.12.2026): Bayerischer Wald Verleih, Gebühren-Befund
+
+Eingepflegt: Langlaufverleih Bodenmais (Verleihliste bodenmais.de: Koller, Pöschl, Weinberger, ausdrücklich „Cross-country ski rental“) und Intersport Huber in Zwiesel (Broschüre der Ferienregion Nationalpark, 2022, ausdrücklich „Langlauf“).
+
+Gefunden, aber nicht eingepflegt:
+
+- Loipengebühr: Für keinen Ort im Bayerischen Wald ein Tagesbetrag. Bodenmais hat einen Langlaufpass als Abzeichen (Kostenbeitrag ohne Betrag), Zwiesel nennt kostenloses Parken an den Loipen (2022), die Nachtloipen sind laut Ferienregion kostenfrei (2022). Parken Mauth/Finsterau 1,50 bis 6 € (2022). Alles veraltet, deshalb nur in dieser Notiz.
+- Verleih ohne ausdrückliches „Langlauf“ (Mauth, Finsterau, Bayerisch Eisenstein, Frauenau, Spiegelau, Riedlhütte, Grafenau) und Neuschönau (Broschüre 2016/17): bei der nächsten Etappe über die Betriebsseiten prüfen.
+- Hunde: keine Loipenregel gefunden.
+- **Fränkische Schweiz** (nicht im Bestand): Pottenstein-PDF „Loipen und Skilifte 2024“ (Stand November 2024) nennt Loipen in Pottenstein (3, 5 bis 8 km) und Anzahl Loipen in Betzenstein (11), Alfeld-Waller (8), Lichtenegg (6), Gößweinstein (4), Gräfenberg (4) u. a.; Übersicht und Schneebericht auf frankenjura.com (nicht gelesen). Hinweis an den Bayern-Thread.
+
 ## Nächste Etappe
 
 Salzburger Land (Gastein-Webcams über gastein.com), weitere Schweizer und Südtiroler Gebiete (St. Moritz, Seiser

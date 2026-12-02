@@ -1,4 +1,4 @@
-# Erlaubnis-Mails Baden-Württemberg (P46, P47, P48)
+# Erlaubnis-Mails Baden-Württemberg (P49, P50, P51)
 
 Stand 2.12.2026. Entwürfe zum Absenden durch Stefan, nichts ist verschickt. Die Adressen stehen in den Impressen der Seiten (gelesen am 2.12.2026, bitte vor dem Absenden noch einmal ansehen). Absender wie bei den Mails vom 19.11. Die Quellen laufen bis zur Antwort nur auf der Testseite (`erlaubnis: nur_test`).
 

@@ -56,7 +56,7 @@ ADAPTERS: dict[str, Adapter] = {
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
-    # P46/P47: Nordschwarzwald und Schwaebische Alb (nur Test)
+    # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
     "alb_sphaere": SphaereAlbAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
 }

@@ -49,9 +49,10 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "bayerischer-wald": 253, "fichtelgebirge": 75,  # P44
            "ammergauer-alpen": 27, "alpenwelt-karwendel": 15, "zwei-seen-land": 2,  # P45
            "oberaudorf": 6, "kiefersfelden-tourismus": 2,  # Handloipen 30.11.
-           "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P46
-           "alb-sphaere": 42,  # P47
-           "hochschwarzwald": 140,  # P48
+           "fraenkische-schweiz": 7, "osm-lage-bayern": 43,  # P46, P47
+           "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P49
+           "alb-sphaere": 42,  # P50
+           "hochschwarzwald": 140,  # P51
            "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
            "alpbachtal": 7, "wildschoenau": 6, "wilderkaiser": 10,
            # P31: Ortsseiten Oetztal bis Paznaun (Oetztal: 6 von 22 Detailseiten im Schnappschuss)

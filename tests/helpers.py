@@ -96,6 +96,7 @@ SEITEN_QUELLEN = {
     "tannheimer": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-11-13/loipenmanager.json"},
     **{k: {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-11-27/loipenmanager.json"}
        for k in ("bayerischer-wald", "fichtelgebirge")},  # P44
+    "fraenkische-schweiz": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-12-02/loipenmanager.json"},  # P46
     "seefeld": {"de/loipenbericht.html": "2026-11-13/loipenbericht.html"},
     "achensee": {"de/live/schneebericht": "2026-11-13/schneebericht.html"},
     "kufsteinerland": {"de/schneebericht.html": "2026-11-13/schneebericht.html"},
@@ -129,13 +130,13 @@ SEITEN_QUELLEN = {
     "alpenwelt-karwendel": {"loipen-pistenbericht-bayern": "2026-11-30/loipen-pistenbericht-bayern.html"},
     "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
                        "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
-    # P46 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
+    # P49 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
     "freudenstadt-loipen": {"": "2026-12-02/index.html"},
     "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html"},
-    "hochschwarzwald": {"planen-buchen/touren-finden/langlauf-loipen": "2026-12-02/langlauf-loipen.html",  # P48
+    "hochschwarzwald": {"planen-buchen/touren-finden/langlauf-loipen": "2026-12-02/langlauf-loipen.html",  # P51
                         **{f"planen-buchen/touren-finden/langlauf-loipen?page={n}": f"2026-12-02/langlauf-loipen-p{n}.html"
                            for n in range(2, 13)}},
-    "alb-sphaere": {"wordpress/?p=914": "2026-12-02/loipenbericht.html"},  # P47
+    "alb-sphaere": {"wordpress/?p=914": "2026-12-02/loipenbericht.html"},  # P50
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

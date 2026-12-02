@@ -1,4 +1,4 @@
-"""Nordschwarzwald (P46): Loipenfoerderverein Freudenstadt und Loipenportal Nordschwarzwald.
+"""Nordschwarzwald (P49): Loipenfoerderverein Freudenstadt und Loipenportal Nordschwarzwald.
 
 Schnappschuesse vom 2.12.2026 (Workflow Schnappschuss, Runde 33), vor Saisonbeginn: der Verein meldet alles
 geschlossen, das Portal 14 Loipen geschlossen und 46 ohne Meldung. Mock: keine; ein "offen" kommt in den Seiten
@@ -26,7 +26,7 @@ def lauf(key: str, adapter, ersetze=None):
                        FixtureFetcher(key, q["base_url"], seiten=SEITEN_QUELLEN[key], ersetze=ersetze))
 
 
-@pytest.mark.req("P46", ak=1)
+@pytest.mark.req("P49", ak=1)
 def test_p46_freudenstadt_alle_zeilen_mit_stand():
     r = lauf("freudenstadt-loipen", FreudenstadtLoipenAdapter())
     assert len(r.loipen) == 12 and not r.warnungen and not [d for d in r.loipen if d.unbekannte_begriffe]
@@ -41,7 +41,7 @@ def test_p46_freudenstadt_alle_zeilen_mit_stand():
     assert all(d.schneehoehe_cm == 0 for d in r.loipen)
 
 
-@pytest.mark.req("P46", ak=1)
+@pytest.mark.req("P49", ak=1)
 def test_p46_freudenstadt_offen_wird_gelesen():
     html = FixtureFetcher("freudenstadt-loipen", "https://www.freudenstadt-loipen.de",
                           seiten=SEITEN_QUELLEN["freudenstadt-loipen"]).get("https://www.freudenstadt-loipen.de/")
@@ -51,7 +51,7 @@ def test_p46_freudenstadt_offen_wird_gelesen():
     assert [d.status for d in r.loipen[1:]] == [Status.GESCHLOSSEN] * 11
 
 
-@pytest.mark.req("P46", ak=2)
+@pytest.mark.req("P49", ak=2)
 def test_p46_loipenportal_loipen_ohne_verbindungsstuecke():
     r = lauf("loipenportal-nordschwarzwald", LoipenportalNordschwarzwaldAdapter())
     assert len(r.loipen) == 39 and not r.warnungen and not [d for d in r.loipen if d.unbekannte_begriffe]
@@ -65,7 +65,7 @@ def test_p46_loipenportal_loipen_ohne_verbindungsstuecke():
     assert all(d.quelle_aktualisiert_at is None for d in ohne_meldung)
 
 
-@pytest.mark.req("P46", ak=2)
+@pytest.mark.req("P49", ak=2)
 def test_p46_loipenportal_felder():
     r = lauf("loipenportal-nordschwarzwald", LoipenportalNordschwarzwaldAdapter())
     nach_name = {d.name: d for d in r.loipen}
@@ -79,7 +79,7 @@ def test_p46_loipenportal_felder():
     assert len({d.source_key for d in r.loipen}) == 39
 
 
-@pytest.mark.req("P46", ak=2)
+@pytest.mark.req("P49", ak=2)
 def test_p46_loipenportal_unbekannter_ort_warnt():
     q = quelle("loipenportal-nordschwarzwald")
     karte = {k: v for k, v in q["config"]["gebiet_map"].items() if k != "Forbach"}
@@ -89,7 +89,7 @@ def test_p46_loipenportal_unbekannter_ort_warnt():
     assert any("Forbach" in w for w in r.warnungen)
 
 
-@pytest.mark.req("P46", ak=3)
+@pytest.mark.req("P49", ak=3)
 def test_p46_quellen_nur_test_mit_rang_und_gebiete_mit_lage():
     verein, portal = quelle("freudenstadt-loipen"), quelle("loipenportal-nordschwarzwald")
     for q in (verein, portal):
@@ -105,7 +105,7 @@ def test_p46_quellen_nur_test_mit_rang_und_gebiete_mit_lage():
     assert "www.freudenstadt-loipen.de" in umgebung and "www.loipenportal.de" in umgebung
 
 
-# --- Schwaebische Alb (P47) ---
+# --- Schwaebische Alb (P50) ---
 
 from loipen.adapters.alb import SphaereAlbAdapter  # noqa: E402
 
@@ -113,7 +113,7 @@ ALB = ("westerheim", "st-johann-alb", "roemerstein", "muensingen", "mehrstetten"
        "heroldstatt", "grabenstetten", "blaubeuren-seissen", "wiesensteig")
 
 
-@pytest.mark.req("P47", ak=1)
+@pytest.mark.req("P50", ak=1)
 def test_p47_alb_zustand_je_ort_aus_dem_bericht():
     r = lauf("alb-sphaere", SphaereAlbAdapter())
     assert len(r.loipen) == 42 and not r.warnungen and r.vollstaendig
@@ -132,7 +132,7 @@ def test_p47_alb_zustand_je_ort_aus_dem_bericht():
     assert next(d for d in r.loipen if d.name == "Flutlicht-Loipe").nachtloipe is True
 
 
-@pytest.mark.req("P47", ak=1)
+@pytest.mark.req("P50", ak=1)
 def test_p47_alb_ja_wird_offen_und_fehlende_zeile_warnt():
     q = quelle("alb-sphaere")
     f = FixtureFetcher("alb-sphaere", q["base_url"], seiten=SEITEN_QUELLEN["alb-sphaere"])
@@ -150,7 +150,7 @@ def test_p47_alb_ja_wird_offen_und_fehlende_zeile_warnt():
     assert any("Grabenstetten" in w for w in r.warnungen) and not r.vollstaendig
 
 
-@pytest.mark.req("P47", ak=2)
+@pytest.mark.req("P50", ak=2)
 def test_p47_alb_gebiete_und_nur_test():
     assert quelle("alb-sphaere")["nutzung"]["erlaubnis"] == "nur_test"
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")
@@ -161,12 +161,12 @@ def test_p47_alb_gebiete_und_nur_test():
     assert "www.biosphaere-alb.com" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]
 
 
-# --- Hochschwarzwald (P48) ---
+# --- Hochschwarzwald (P51) ---
 
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter  # noqa: E402
 
 
-@pytest.mark.req("P48", ak=1)
+@pytest.mark.req("P51", ak=1)
 def test_p48_hochschwarzwald_140_loipen_aus_12_seiten():
     r = lauf("hochschwarzwald", HochschwarzwaldListeAdapter())
     assert len(r.loipen) == 140 and not r.warnungen and r.vollstaendig
@@ -181,7 +181,7 @@ def test_p48_hochschwarzwald_140_loipen_aus_12_seiten():
     assert next(d for d in r.loipen if d.name == "Gipfelrundloipe").laenge_km == 8.0
 
 
-@pytest.mark.req("P48", ak=2)
+@pytest.mark.req("P51", ak=2)
 def test_p48_fehlende_seite_macht_den_lauf_unvollstaendig():
     q = quelle("hochschwarzwald")
     seiten = {k: v for k, v in SEITEN_QUELLEN["hochschwarzwald"].items() if not k.endswith("page=7")}
@@ -190,7 +190,7 @@ def test_p48_fehlende_seite_macht_den_lauf_unvollstaendig():
     assert 100 < len(r.loipen) < 140
 
 
-@pytest.mark.req("P48", ak=3)
+@pytest.mark.req("P51", ak=3)
 def test_p48_quelle_nur_test_und_gebiet_mit_lage():
     assert quelle("hochschwarzwald")["nutzung"]["erlaubnis"] == "nur_test"
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")

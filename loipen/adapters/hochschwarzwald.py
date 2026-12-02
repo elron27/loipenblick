@@ -1,4 +1,4 @@
-"""Adapter fuer den Hochschwarzwald (P48): Loipenliste von hochschwarzwald.de (toubiz-Tourenportal).
+"""Adapter fuer den Hochschwarzwald (P51): Loipenliste von hochschwarzwald.de (toubiz-Tourenportal).
 
 Befund der Schnappschuesse vom 2.12.2026 (tests/fixtures/hochschwarzwald/2026-12-02/): /planen-buchen/touren-finden/langlauf-loipen
 liefert 12 Seiten (?page=n) mit zusammen 140 Loipen als HTML (Server gerendert). Je a.tb-teaser: Link

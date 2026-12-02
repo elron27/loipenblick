@@ -1,4 +1,4 @@
-"""Adapter fuer den Nordschwarzwald (P46): Loipenportal Nordschwarzwald und Loipenfoerderverein Freudenstadt.
+"""Adapter fuer den Nordschwarzwald (P49): Loipenportal Nordschwarzwald und Loipenfoerderverein Freudenstadt.
 
 Befund der Schnappschuesse vom 2.12.2026 (tests/fixtures/recherche-2026-12-02/bw/):
 - loipenportal.de/nordschwarzwald (Stiftung Sicherheit im Skisport, Pflege durch Kommunen und Vereine) liefert
