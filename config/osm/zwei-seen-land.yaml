@@ -1,0 +1,53 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-02'
+gebiete:
+  kochel-walchensee:
+    haltestellen:
+    - name: Kochel, Gasthaus Post
+      art: Bus
+      lat: 47.658262
+      lon: 11.368371
+      url: https://www.openstreetmap.org/node/4434516860
+      fuss_min: 5
+      herkunft: osm
+    - name: Gh. Schmied von Kochel
+      art: Bus
+      lat: 47.659565
+      lon: 11.367257
+      url: https://www.openstreetmap.org/node/620664
+      fuss_min: 8
+      herkunft: osm
+    - name: Kochel, Bahnhof
+      art: Bus
+      lat: 47.660243
+      lon: 11.370414
+      url: https://www.openstreetmap.org/node/298861784
+      fuss_min: 9
+      herkunft: osm
+    parkplaetze:
+    - id: way/1043158723
+      name: null
+      lat: 47.657717
+      lon: 11.369652
+      url: https://www.openstreetmap.org/way/1043158723
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/140303974
+      name: null
+      lat: 47.659636
+      lon: 11.36765
+      url: https://www.openstreetmap.org/way/140303974
+      fuss_min: 8
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/448778884
+      name: null
+      lat: 47.660116
+      lon: 11.369509
+      url: https://www.openstreetmap.org/way/448778884
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
