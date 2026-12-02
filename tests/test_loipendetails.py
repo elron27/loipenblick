@@ -396,7 +396,7 @@ def test_d25_saisonpruefung_legt_hunde_und_beleuchtung_vor():
     licht = [a for a in angaben if a.art == "Beleuchtung"]
     assert {a.gebiet for a in hunde} >= {"Bayrischzell", "Faistenau"}
     assert any(a.gebiet == "Sachrang" and a.url == "https://www.aschau.de/langlauf" for a in licht)
-    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28") for a in hunde + licht)
+    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28", "2026-12-02") for a in hunde + licht)
 
 
 @pytest.mark.req("D9", ak=1)

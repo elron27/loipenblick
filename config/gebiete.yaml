@@ -4249,6 +4249,16 @@ gebiete:
   lat: 47.405
   lon: 10.279
   tourist_url: https://www.oberstdorf.de/sommer/alpininfo/wintersportbericht/
+  loipengebuehr:
+    eur: 0.0
+    text: 'Loipennutzung kostenlos; Loipenkarte 2 € in den Tourist-Infos (Plan, keine Pflicht)'
+    url: https://www.oberstdorf.de/winter/langlaufen/
+    geprueft_am: 2026-12-02
+  beleuchtet:
+  - name: 'Nachtloipe Nordic Zentrum (ab ca. Weihnachten, je nach Schneelage)'
+    zeiten: 'Di, Mi und Fr ca. 17:00 bis 19:00 Uhr'
+    url: https://www.oberstdorf.de/winter/langlaufen/nachtloipe.html
+    geprueft_am: 2026-12-02
   # Handrecherche 28.11.2026: Zufahrt Rohrmoos (D26), kein einzelner Parkplatz
   parken_gebiet:
     text: 'Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus'
@@ -4353,6 +4363,20 @@ gebiete:
   lat: 49.071
   lon: 13.22
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Langlaufzentrum Oberlüftenegg, Frauenau'
+    zeiten: 'täglich bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
+  - name: 'Langlaufzentrum Zwiesel'
+    zeiten: 'täglich bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
+  - name: 'Nachtloipe Bayerisch Eisenstein'
+    zeiten: 'Di und Do 17:30 bis 20:30 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: sankt-englmar
   name: Sankt Englmar und Grandsberg
   hoehe_m: 900
@@ -4385,6 +4409,12 @@ gebiete:
   lat: 48.888
   lon: 13.427
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Übungsloipe Klingenbrunn, Spiegelau'
+    zeiten: 'Di bis Fr 17:00 bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: schoefweg-dreiburgenland
   name: Schöfweg und Dreiburgenland
   hoehe_m: 800
@@ -4401,6 +4431,12 @@ gebiete:
   lat: 48.85
   lon: 13.615
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Nachtloipe im Stadion Mauth-Finsterau'
+    zeiten: 'Di und Do 17:00 bis 20:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: dreisessel-neureichenau
   name: Dreisessel, Neureichenau und Wegscheid
   hoehe_m: 800
@@ -4409,6 +4445,12 @@ gebiete:
   lat: 48.735
   lon: 13.75
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Skatingloipe Altreichenau'
+    zeiten: 'Di und Do 17:00 bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: hohenbogen-furth
   name: Hohenbogen, Furth im Wald und Waldmünchen
   hoehe_m: 700
@@ -4417,6 +4459,12 @@ gebiete:
   lat: 49.334
   lon: 12.79
   tourist_url: https://www.bayerischer-wald.de
+  # Handrecherche 02.12.2026: Flutlichtloipen laut bayerischer-wald.de (D25)
+  beleuchtet:
+  - name: 'Wiesenloipe Neukirchen b. Hl. Blut'
+    zeiten: 'Di, Do und Fr 18:30 bis 21:00 Uhr'
+    url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
+    geprueft_am: 2026-12-02
 - slug: ochsenkopf
   name: Ochsenkopf (Bischofsgrün, Fichtelberg, Warmensteinach)
   hoehe_m: 850
@@ -4465,6 +4513,15 @@ gebiete:
   lat: 47.441
   lon: 11.262
   tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Kirche St. Peter und Paul Mittenwald (Panomax)'
+    url: https://alpenwelt-karwendel.panomax.com/kirche
 - slug: kruen-klais
   name: Krün und Klais
   hoehe_m: 880
@@ -4473,6 +4530,15 @@ gebiete:
   lat: 47.489
   lon: 11.277
   tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Barmsee bei Krün (wetter.com)'
+    url: https://www.wetter.com/hd-live-webcams/deutschland/webcam-alpenwelt-karwendel/5d6506cda5b4b90cb2639c27/
 - slug: wallgau
   name: Wallgau
   hoehe_m: 860
@@ -4481,6 +4547,15 @@ gebiete:
   lat: 47.51
   lon: 11.29
   tourist_url: https://www.alpenwelt-karwendel.de
+  loipengebuehr:
+    eur: 0.0
+    text: 'kostenlos laut Reiseblog der Region (karwendel-urlaub.de); Parken an offiziellen Loipenparkplätzen kostet, Betrag nicht genannt'
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/mittenwald/
+    geprueft_am: 2026-12-02
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Rathaus Wallgau (Panomax)'
+    url: https://alpenwelt-karwendel.panomax.com/wallgau
 - slug: oberammergau-ettal
   name: Oberammergau und Ettal
   hoehe_m: 840
@@ -4489,6 +4564,14 @@ gebiete:
   lat: 47.58
   lon: 11.063
   tourist_url: https://www.ammergauer-alpen.de
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Laber, Oberammergau (Panomax)'
+    url: https://oberammergau.panomax.com/laber
+  - name: 'Kolbensattel (Panomax)'
+    url: https://oberammergau.panomax.com/kolbensattel
+  - name: 'Kloster Ettal'
+    url: https://webcam.ettal.de/
 - slug: unterammergau-saulgrub
   name: Unterammergau und Saulgrub
   hoehe_m: 850
@@ -4497,6 +4580,10 @@ gebiete:
   lat: 47.633
   lon: 11.02
   tourist_url: https://www.ammergauer-alpen.de
+  # Handrecherche 02.12.2026: Webcams nur als Link (U49)
+  webcams:
+  - name: 'Unterammergau, Blick zum Pürschling (foto-webcam.eu)'
+    url: https://www.foto-webcam.eu/webcam/unterammergau/
 - slug: bad-kohlgrub
   name: Bad Kohlgrub und Bad Bayersoien
   hoehe_m: 850
