@@ -7,6 +7,7 @@ from loipen.adapters.ats import AtsAdapter
 from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
+from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
@@ -56,6 +57,6 @@ ADAPTERS: dict[str, Adapter] = {
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
     # P46/P47: Nordschwarzwald und Schwaebische Alb (nur Test)
-    "alb_sphaere": SphaereAlbAdapter(),
+    "alb_sphaere": SphaereAlbAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
 }

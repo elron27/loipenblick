@@ -51,7 +51,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land",
         "bayerischer-wald", "fichtelgebirge",  # P44
         "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land",  # P45
-        "nordschwarzwald", "schwaebische-alb",  # P46, P47
+        "nordschwarzwald", "schwaebische-alb", "hochschwarzwald",  # P46-P48
         "bayerisches-inntal",  # Handloipen 30.11.
         "kufsteinerland", "kaiserwinkl", "wilder-kaiser", "kitzbueheler-alpen", "fuschlseeregion",
         "alpbachtal-wildschoenau", "zillertal", "achensee-karwendel", "innsbruck-umgebung", "seefeld-mieming",
@@ -146,7 +146,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
         "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
-        "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere",  # P46, P47
+        "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere", "hochschwarzwald",  # P46-P48
         "oberaudorf", "kiefersfelden-tourismus",  # Handloipen 30.11.
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",

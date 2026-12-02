@@ -1605,3 +1605,21 @@ quellen:
         - {key: alb-grabenstetten-klassik-loipe-grabenstetten, zeile: "Grabenstetten", gebiet: grabenstetten, name: "Klassik-Loipe Grabenstetten", laenge_km: 20, technik: klassisch}
         - {key: alb-blaubeuren-seissen-loipe-blaubeuren-seisen, zeile: "Blaubeuren-Seißen", gebiet: blaubeuren-seissen, name: "Loipe Blaubeuren-Seißen", technik: klassisch}
         - {key: alb-wiesensteig-blasiberg-loipe, zeile: "Wiesensteig", gebiet: wiesensteig, name: "Bläsiberg-Loipe", laenge_km: 2, technik: unbekannt}
+
+  # Hochschwarzwald (P48, 2.12.2026): 140 Loipen der toubiz-Liste auf hochschwarzwald.de, nur Stammdaten (Laenge,
+  # Schwierigkeit); den Zustand liefert nur das Skript des Schneeberichts (toubiz-Schnittstelle), die ohne Zustimmung
+  # nicht abgerufen wird. Erlaubnis nicht angefragt.
+  - key: hochschwarzwald
+    adapter: hochschwarzwald
+    name: Hochschwarzwald Tourismus (Loipenliste)
+    base_url: https://www.hochschwarzwald.de
+    art: portal
+    rang: 9
+    strecke_hinweis: "Die Loipenliste des Hochschwarzwalds nennt keinen Streckenverlauf; die Detailseiten enthalten ihn, werden aber nicht abgerufen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, nicht abgerufen; Erlaubnis noch nicht angefragt"}
+    config:
+      pfad: /planen-buchen/touren-finden/langlauf-loipen
+      seiten: 12
+      mindestens: 100
+      default_gebiet: hochschwarzwald

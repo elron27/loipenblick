@@ -131,6 +131,9 @@ SEITEN_QUELLEN = {
     # P46 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
     "freudenstadt-loipen": {"": "2026-12-02/index.html"},
     "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html"},
+    "hochschwarzwald": {"planen-buchen/touren-finden/langlauf-loipen": "2026-12-02/langlauf-loipen.html",  # P48
+                        **{f"planen-buchen/touren-finden/langlauf-loipen?page={n}": f"2026-12-02/langlauf-loipen-p{n}.html"
+                           for n in range(2, 13)}},
     "alb-sphaere": {"wordpress/?p=914": "2026-12-02/loipenbericht.html"},  # P47
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},

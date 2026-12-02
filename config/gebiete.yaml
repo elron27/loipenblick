@@ -275,6 +275,10 @@ regionen:
   name: Schwäbische Alb
   land: DE
   bundesland: Baden-Württemberg
+- slug: hochschwarzwald
+  name: Hochschwarzwald
+  land: DE
+  bundesland: Baden-Württemberg
 - slug: kleinwalsertal
   name: Kleinwalsertal
   land: AT
@@ -4657,3 +4661,11 @@ gebiete:
   lat: 48.585
   lon: 9.63
   tourist_url: http://www.biosphaere-alb.com/wordpress/?p=914
+- slug: hochschwarzwald
+  name: Hochschwarzwald (Feldberg, Titisee, Notschrei, Thurner)
+  hoehe_m: 900
+  region: hochschwarzwald
+  # Mitte zwischen Titisee-Neustadt und Feldberg (P48, gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 47.9
+  lon: 8.1
+  tourist_url: https://www.hochschwarzwald.de/erleben/winter-aktivitaeten/langlauf

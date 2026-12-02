@@ -40,6 +40,7 @@ Erlaubnis-Status in `sources.yaml` (`nutzung.erlaubnis`):
 | Stiftung Sicherheit im Skisport / DSV (Loipenportal Nordschwarzwald) | loipenportal.de/nordschwarzwald (P46) | Loipenstatus, Länge, Technik | info@stiftung.ski | **Mail-Entwurf fertig, Stefan versendet** (2.12.2026) | Entwurf in `docs/erlaubnis-mails-bw-2026-12-02.md`; Quelle bis zur Antwort `nur_test`; Pflege der Daten liegt bei Kommunen und Vereinen |
 | Loipenförderverein Freudenstadt und Umgebung e.V. | freudenstadt-loipen.de (P46) | Loipenstatus Kniebis/Freudenstadt | info@freudenstadt-loipen.de | **Mail-Entwurf fertig, Stefan versendet** (2.12.2026) | wie oben |
 | Sphäre-Online / ALBentdecken (Sphäre-Verlag) | biosphaere-alb.com, Loipen- und Schneebericht Schwäbische Alb (P47) | Spur, Schnee, Datum je Ort | info@biosphaere-alb.com | **Mail-Entwurf fertig, Stefan versendet** (2.12.2026) | wie oben |
+| Hochschwarzwald Tourismus GmbH | hochschwarzwald.de, Loipenliste (P48) und Schneebericht (toubiz-Schnittstelle) | Loipenliste, Zustand | Adresse aus dem Impressum | **Mail-Entwurf fertig, Stefan versendet** (2.12.2026) | Entwurf in `docs/erlaubnis-mails-bw-2026-12-02.md`; Zustand erst nach Zustimmung |
 | TVB St. Anton am Arlberg | stantonamarlberg.com | Loipenzustand | noch suchen | nicht angefragt | |
 | Dolomiti NordicSki | dolomitinordicski.com | Loipenstatus Südtirol/Cortina | noch suchen | nicht angefragt | Impressum ohne Nutzungsregeln, beim Komitee fragen |
 | Engadin Tourismus | tourinfra Engadin | Loipenstatus | noch suchen | nicht angefragt | |

@@ -159,3 +159,42 @@ def test_p47_alb_gebiete_und_nur_test():
     for slug in ALB:
         assert orte[slug]["region"] == "schwaebische-alb" and orte[slug]["lat"] and orte[slug]["hoehe_m"]
     assert "www.biosphaere-alb.com" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]
+
+
+# --- Hochschwarzwald (P48) ---
+
+from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter  # noqa: E402
+
+
+@pytest.mark.req("P48", ak=1)
+def test_p48_hochschwarzwald_140_loipen_aus_12_seiten():
+    r = lauf("hochschwarzwald", HochschwarzwaldListeAdapter())
+    assert len(r.loipen) == 140 and not r.warnungen and r.vollstaendig
+    assert len({d.source_key for d in r.loipen}) == 140
+    assert {d.gebiet_slug for d in r.loipen} == {"hochschwarzwald"}
+    assert {d.status for d in r.loipen} == {Status.UNBEKANNT}
+    assert sum(d.laenge_km for d in r.loipen) == pytest.approx(905, abs=5)
+    assert {d.schwierigkeit for d in r.loipen} == {Schwierigkeit.LEICHT, Schwierigkeit.MITTEL, Schwierigkeit.SCHWER}
+    adler = next(d for d in r.loipen if d.name == "Adlerwald-Loipe")
+    assert adler.laenge_km == 3.1 and adler.schwierigkeit == Schwierigkeit.MITTEL
+    assert adler.source_url == "https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30"
+    assert next(d for d in r.loipen if d.name == "Gipfelrundloipe").laenge_km == 8.0
+
+
+@pytest.mark.req("P48", ak=2)
+def test_p48_fehlende_seite_macht_den_lauf_unvollstaendig():
+    q = quelle("hochschwarzwald")
+    seiten = {k: v for k, v in SEITEN_QUELLEN["hochschwarzwald"].items() if not k.endswith("page=7")}
+    r = HochschwarzwaldListeAdapter().run(q["base_url"], q["config"], FixtureFetcher("hochschwarzwald", q["base_url"], seiten=seiten))
+    assert not r.vollstaendig and any("Seite 7" in w for w in r.warnungen)
+    assert 100 < len(r.loipen) < 140
+
+
+@pytest.mark.req("P48", ak=3)
+def test_p48_quelle_nur_test_und_gebiet_mit_lage():
+    assert quelle("hochschwarzwald")["nutzung"]["erlaubnis"] == "nur_test"
+    gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")
+    assert {r["slug"]: r for r in gebiete["regionen"]}["hochschwarzwald"]["bundesland"] == "Baden-Württemberg"
+    ort = {g["slug"]: g for g in gebiete["gebiete"]}["hochschwarzwald"]
+    assert ort["region"] == "hochschwarzwald" and ort["lat"] and ort["hoehe_m"]
+    assert "www.hochschwarzwald.de" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]

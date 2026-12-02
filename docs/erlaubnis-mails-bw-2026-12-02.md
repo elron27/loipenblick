@@ -1,4 +1,4 @@
-# Erlaubnis-Mails Baden-Württemberg (P46, P47)
+# Erlaubnis-Mails Baden-Württemberg (P46, P47, P48)
 
 Stand 2.12.2026. Entwürfe zum Absenden durch Stefan, nichts ist verschickt. Die Adressen stehen in den Impressen der Seiten (gelesen am 2.12.2026, bitte vor dem Absenden noch einmal ansehen). Absender wie bei den Mails vom 19.11. Die Quellen laufen bis zur Antwort nur auf der Testseite (`erlaubnis: nur_test`).
 
@@ -70,3 +70,26 @@ Stefan
 (Kontakt-Mail)
 loipen-blick.de
 ```
+
+## 4. Hochschwarzwald Tourismus GmbH (Loipenliste und Schneebericht)
+
+**An:** (Adresse aus dem Impressum von hochschwarzwald.de)
+**Betreff:** Loipen im Hochschwarzwald auf loipen-blick.de zeigen – Ihr Einverständnis?
+
+```
+Guten Tag,
+
+ich betreibe privat, nicht kommerziell und ohne Werbung die Seite loipen-blick.de, eine Übersicht über den Loipenzustand in Bayern, Tirol, Salzburg und darüber hinaus.
+
+Dort möchte ich die Loipen des Hochschwarzwalds zeigen, wie Sie sie unter hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen veröffentlichen: Name, Länge und Schwierigkeit (derzeit 140 Loipen), mit Ihrem Namen als Quelle und einem Link auf die jeweilige Tourenseite. Beschreibungstexte und Bilder übernehme ich nicht.
+
+Gern würde ich auch den Zustand der Loipen aus Ihrem Schneebericht zeigen. Dieser wird, soweit ich sehe, über die toubiz-Schnittstelle geladen. Die habe ich bewusst nicht abgerufen. Gibt es einen Weg, den Sie bevorzugen, etwa eine freigegebene Schnittstelle? Die Liste lese ich höchstens dreimal am Tag.
+
+Sind Sie damit einverstanden? Wenn Sie einen bestimmten Quellenhinweis wünschen, richte ich mich gern danach. Auf Wunsch nehme ich Ihre Loipen jederzeit wieder heraus.
+
+Viele Grüße
+Stefan
+(Kontakt-Mail)
+loipen-blick.de
+```
+
