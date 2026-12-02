@@ -101,3 +101,11 @@ Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
 4. **Erledigt:** Wird ein Punkt erledigt, wird er abgehakt und, wenn nötig, mit Datum und PR unter „Erledigt“ eingetragen. Der Koordinator hakt ab, was ohne PR geschah (Stefans Schritte, Antworten Dritter).
 5. **Der Koordinator** prüft beim Verteilen eines Auftrags, ob der Auftrag neuen Stefan-Bedarf erzeugt, und lässt ihn eintragen; im Auftrag steht dann die Zeile „Projektplan: Stefan-Punkte und Kontaktanfragen eintragen“.
 6. Auch hier gilt: nur Namen von `.env`-Einträgen, nie Werte; keine Zugangsdaten.
+
+## 8. Erst einbinden, dann fragen
+
+*(Stefans Standardregel vom 02.12.2026; gilt für Koordinator und alle Threads.)*
+
+1. Neue Quellen werden zuerst eingebunden und auf Machbarkeit geprüft, als `nur_test` und nicht öffentlich. Erst danach werden die Betreiber um Erlaubnis gefragt.
+2. Die Erlaubnismails bereitet der Thread nur vor (Stil wie `docs/erlaubnis-mails-p44.md`, Adressen in `docs/kontaktliste.md`). **Stefan versendet sie selbst.** Der Thread trägt sie unter „Noch zu verschicken“ im Projektplan ein.
+3. Eine Quelle wird erst öffentlich, wenn die Freigabe vorliegt (Beleg-Pflicht B31). Bei Schweigen nach Frist gilt die Regel aus dem Projektplan.
