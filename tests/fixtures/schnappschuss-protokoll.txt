@@ -1390,3 +1390,13 @@ FEHLER The read operation timed out https://overpass.kumi.systems/api/interprete
 200   250009 tests/fixtures/recherche-2026-12-02/tourinfra/grafenau.json https://module.tourinfra.com/grafenau/inc/ajax.php?ajaxtype=getLoipenmanager
 404      153 tests/fixtures/recherche-2026-12-02/tourinfra/regen.json https://module.tourinfra.com/regen/inc/ajax.php?ajaxtype=getLoipenmanager
 200   226630 tests/fixtures/recherche-2026-12-02/tourinfra/passauer-land.json https://module.tourinfra.com/passauer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-12-02 14:52 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://data.bayerncloud.digital/robots.txt
+ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
+200 https://bayerncloud.digital/robots.txt
+200    49124 tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+200    83413 tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+200    84413 tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+404 https://mapsaas.intermaps.com/robots.txt
+200    80916 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+ROBOTS-VERBOT https://data.bayerncloud.digital/
