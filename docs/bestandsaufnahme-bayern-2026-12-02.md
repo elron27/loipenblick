@@ -22,7 +22,8 @@ liegt höchstens 8 km von der Netzmitte (Näherung, siehe Inventur).
 
 | Land | Netze | km in OSM | km abgedeckt | km Lücke |
 |---|---:|---:|---:|---:|
-| Bayern (vor Fränkische Schweiz) | 170 | 2826 | 1674 (59 %) | 1152 |
+| Bayern (vor Fränkische Schweiz und OSM-Lage) | 170 | 2826 | 1674 (59 %) | 1152 |
+| Bayern (nach PR #87, erneute Inventur) | 170 | 2826 | 2288 (81 %) | 538 |
 | Baden-Württemberg | 105 | 2392 | 76 (3 %) | 2316 |
 
 Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
@@ -59,6 +60,8 @@ Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
   an bayerncloud@bayern.info (Entwurf `erlaubnis-mails-p46.md`) fragt gezielt nach API-Zugang, Lizenz und Loipendaten.
 
 ## 4. Fazit
+
+Nach der OSM-Lage (PR #87) liegen 81 % der Loipen-Kilometer in Bayern nahe eines unserer Gebiete (vorher 59 %). Das heißt Lage, nicht Status.
 
 Status online gibt es für den Rest Bayerns fast nirgends. „Alle Loipen“ geht deshalb nur als Lage ohne Status
 (aus OpenStreetMap), oder über Anfragen bei BayernCloud und einzelnen Tourismusstellen.
