@@ -5,3 +5,11 @@ tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayer
 tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
 tests/fixtures/recherche-2026-12-02/bayerncloud/data-start.html https://data.bayerncloud.digital/
+
+# Runde 34 (02.12.2026): Fränkische Schweiz (frankenjura.com), Rhön, Frankenwald, Oberpfälzer Wald, Samerberg; Frage: gibt es eine maschinenlesbare Loipenliste mit Status?
+tests/fixtures/recherche-2026-12-02/frankenjura/loipen.html https://www.frankenjura.com/loipen
+tests/fixtures/recherche-2026-12-02/frankenjura/schneebericht.html https://www.frankenjura.com/schneebericht
+tests/fixtures/recherche-2026-12-02/rhoen/loipen.html https://www.rhoen.de/aktiv/wintersport/langlauf
+tests/fixtures/recherche-2026-12-02/frankenwald/loipen.html https://www.frankenwald-tourismus.de/winter/langlaufen
+tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/loipen.html https://www.oberpfaelzerwald.de/winter/langlaufen
+tests/fixtures/recherche-2026-12-02/samerberg/loipen.html https://www.samerberg.de/winter/langlaufen
