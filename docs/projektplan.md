@@ -24,7 +24,6 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
 - [ ] **Mail an das Loipenportal (SIS) prüfen und absenden**: Entwurf `erlaubnis-mails-sis.md` im Projektordner `livegang/vorbereitung/`. Anbindung zuerst als `nur_test`, öffentlich erst nach Zustimmung. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
 - [ ] **Host `www.loipenportal.de` in der Cloud-Umgebung „loipenblick“ ergänzen** (P48): Einstellung der Umgebung; neue Loipenportal-Schnappschüsse brauchen den Host. Kein neuer `.env`-Name. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
-- [ ] **ReqSeq-Text für P48 (Loipenportal) auf dem PC nachtragen**: Anforderung steht nur in den Tests und im Quellcode-Kommentar. Gleicher Thread.
 - [ ] **Elf noch nie angefragte Quellen**: anfragen oder bis zur Antwort `nur_test`? Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) 2.3. [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
 - [ ] **Kufsteinerland nach dem 11.12.**: Impressum untersagt Speichern in Datenbanken; trotzdem zeigen oder nicht? [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
 - [ ] **seefeld-tourinfra**: Rückfrage an region@seefeld.com, ob auch der Loipenmanager freigegeben ist? [Thread „Trage Seefeld-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyJLdpNrdH1b2cBQuE8Z5g9k).
@@ -190,6 +189,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 02.12. Loipenportal (SIS) als `nur_test`-Quelle angebunden (P48, Schliersee + Allgäu: Immenstadt, Sonthofen, Blaichach, Oberstaufen), ReqSeq-Anforderung SR-e05530 angelegt – PR #82
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
