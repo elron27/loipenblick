@@ -13,3 +13,10 @@ tests/fixtures/recherche-2026-12-02/rhoen/loipen.html https://www.rhoen.de/aktiv
 tests/fixtures/recherche-2026-12-02/frankenwald/loipen.html https://www.frankenwald-tourismus.de/winter/langlaufen
 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/loipen.html https://www.oberpfaelzerwald.de/winter/langlaufen
 tests/fixtures/recherche-2026-12-02/samerberg/loipen.html https://www.samerberg.de/winter/langlaufen
+
+# Runde 35 (02.12.2026): echte Winterseiten aus Runde 34 (Rhoen-Wintersportbericht, Frankenwald, Oberpfaelzer Wald, Samerberg-Schneebericht)
+tests/fixtures/recherche-2026-12-02/rhoen/wintersportbericht.html https://www.rhoen.info/wintersportbericht-rhoen
+tests/fixtures/recherche-2026-12-02/frankenwald/winter.html https://www.frankenwald-tourismus.de/draussen/winter
+tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
+tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
+tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
