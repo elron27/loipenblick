@@ -1,2 +1,3 @@
 # Aenderung startet den Workflow Inventur (.github/workflows/inventur.yml). Lauf 1: 02.12.2026
 # Lauf 2: 02.12.2026, GWDG-Spiegel ergaenzt
+# Lauf 3: 02.12.2026, Hoehe der Netzmitte (Copernicus GLO-30)

@@ -84,6 +84,12 @@ def main() -> int:
         log.info("%s: %d Wege, %d Orte, %d Landkreise", land, len(wege), len(orte), len(kreise))
         eigene = [g for g in gebiete if g.get("lat") is not None]
         netze = bewerten(wege, orte, kreise, eigene)
+        try:  # Hoehe der Netzmitte aus dem Copernicus-Hoehenmodell (wie scripts/hoehe_dem.py), auf 10 m gerundet
+            from hoehe_dem import Hoehenmodell
+            for n, h in zip(netze, Hoehenmodell().hoehen([(n["lat"], n["lon"]) for n in netze])):
+                n["hoehe_m"] = round(h / 10) * 10 if h is not None else None
+        except Exception as e:  # noqa: BLE001 - ohne Hoehe bleibt die Inventur gueltig
+            log.warning("Hoehen nicht lesbar: %s", e)
         (ROOT / "docs" / "inventur" / f"{land}.json").write_text(
             json.dumps(netze, ensure_ascii=False, indent=0), encoding="utf-8")
         teile.append(als_markdown(LAENDER[land], netze, f"{len(wege)} Wege, {len(kreise)} Landkreise/kreisfreie Städte im Auszug."))

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml rasterio
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
       - name: Inventur (bis zu 3 Versuche)
         run: python scripts/osm_inventur.py || python scripts/osm_inventur.py || python scripts/osm_inventur.py
