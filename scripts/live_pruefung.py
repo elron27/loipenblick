@@ -19,6 +19,7 @@ Die Datenbank sollte eine eigene, leere sein (Migrationen vorher: alembic upgrad
 """
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -33,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sqlalchemy import select  # noqa: E402
 
 from loipen import generator, osm  # noqa: E402
+from loipen.datenluecken import als_markdown as als_luecken, lies_seite as lies_luecken
 from loipen.bestandsaufnahme import als_markdown, lies_seite  # noqa: E402
 from loipen.ablauf import rufe_quelle_ab  # noqa: E402
 from loipen.config import get_settings  # noqa: E402
@@ -56,6 +58,8 @@ class Aufzeichner:
         name = t.path.strip("/").replace("/", "_") or "index"
         if t.query:
             name += "__" + re.sub(r"[^A-Za-z0-9._-]+", "_", t.query)
+        if len(name) > 150:  # Dateisysteme erlauben 255 Bytes (GeoSphere-Abfragen mit langer Stationsliste)
+            name = name[:120] + "__" + hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
         return self.ziel / t.netloc / name
 
     def _speichere(self, url: str, inhalt: bytes) -> None:
@@ -162,6 +166,10 @@ def main() -> int:
     bestand = lies_seite(ausgabe / "site")
     (ausgabe / "bestandsaufnahme.md").write_text(als_markdown(bestand, hinweis="Live-Prüfung mit echten Quellen."),
                                                  encoding="utf-8")
+    # D27: Datenluecken je Feld und Region aus derselben Seite, auch ins Log (Artefakt-Download geht aus der Cloud nicht)
+    luecken = als_luecken(lies_luecken(ausgabe / "site"), hinweis="Live-Prüfung mit echten Quellen.")
+    (ausgabe / "datenluecken.md").write_text(luecken, encoding="utf-8")
+    print(luecken)
     g = bestand.gesamt
     zeilen += ["", f"**Bestandsaufnahme (D20):** {g.strecke} von {g.loipen} Loipen mit Streckenverlauf "
                f"({g.strecke_osm} aus OpenStreetMap), {g.parken} mit Parkplatz ({g.parken_osm} aus OpenStreetMap); "
