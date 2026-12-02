@@ -1401,6 +1401,7 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
 200    80916 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
 ROBOTS-VERBOT https://data.bayerncloud.digital/
 # Lauf 2026-12-02 17:22 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+# Lauf 2026-12-02 17:20 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 200 https://data.bayerncloud.digital/robots.txt
 ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
 200 https://bayerncloud.digital/robots.txt
