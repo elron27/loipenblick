@@ -1539,7 +1539,7 @@ quellen:
       saison_uhrzeiten: [7]
       nebensaison_uhrzeiten: [7]
     config:
-      default_gebiet: osm-flintsbach-am-inn
+      default_gebiet: osm-riedelhof
       loipen:
         - {key: osm-roth, gebiet: osm-roth, name: "Loipennetz Roth", laenge_km: 50.4, technik: unbekannt, url: "https://www.openstreetmap.org/#map=14/50.482/10.0523", startpunkt: "Landkreis Rhön-Grabfeld", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt"}
         - {key: osm-traunfeld, gebiet: osm-traunfeld, name: "Loipennetz Traunfeld", laenge_km: 40.7, technik: unbekannt, url: "https://www.openstreetmap.org/#map=14/49.4234/11.4731", startpunkt: "Landkreis Neumarkt in der Oberpfalz", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt"}

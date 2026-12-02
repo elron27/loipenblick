@@ -56,7 +56,7 @@ def block_ersetzen(text: str, neu: str, vor: str | None = None) -> str:
     if muster.search(text):
         return muster.sub(lambda _: block, text)
     if vor:
-        i = text.index(vor)
+        i = text.index(vor) + 1
         return text[:i] + block + text[i:]
     return text.rstrip("\n") + "\n" + block
 

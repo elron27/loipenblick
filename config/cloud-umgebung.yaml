@@ -60,3 +60,5 @@ hosts:
   # 30.11.2026: Handloipen Oberaudorf/Kiefersfelden; es wird nichts abgerufen, die Hosts stehen nur fuer die Quellenangabe
   - www.tourismus-oberaudorf.de
   - www.tourismus-kiefersfelden.de
+  # 02.12.2026: osm-lage-bayern (P47); es wird nichts abgerufen, der Host steht nur fuer den Quellenhinweis (OpenStreetMap)
+  - www.openstreetmap.org

@@ -294,7 +294,9 @@ regionen:
 - slug: zwei-seen-land
   name: Zwei-Seen-Land (Kochelsee, Walchensee)
   land: DE
-  bundesland: Bayern# OSM-LAGE-BEGINN
+  bundesland: Bayern
+
+# OSM-LAGE-BEGINN
 - slug: osm-rhoen
   name: Rhön (Bayern)
   land: DE
@@ -328,7 +330,6 @@ regionen:
   land: DE
   bundesland: Bayern
 # OSM-LAGE-ENDE
-
 gebiete:
 - slug: bad-wiessee
   name: Bad Wiessee
