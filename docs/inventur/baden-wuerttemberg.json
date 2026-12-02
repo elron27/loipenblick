@@ -6,9 +6,9 @@
 "lon": 8.0935,
 "wege": 1202,
 "laenge_km": 539.6,
-"abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 67.3,
+"abgedeckt": true,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 3.7,
 "hoehe_m": 970
 },
 {
@@ -19,8 +19,8 @@
 "wege": 164,
 "laenge_km": 101.1,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 148.7,
+"naechstes_gebiet": "forbach-herrenwies",
+"abstand_km": 14.0,
 "hoehe_m": 910
 },
 {
@@ -30,9 +30,9 @@
 "lon": 8.2518,
 "wege": 343,
 "laenge_km": 127.0,
-"abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 137.6,
+"abgedeckt": true,
+"naechstes_gebiet": "baiersbronn-seebach",
+"abstand_km": 2.2,
 "hoehe_m": 800
 },
 {
@@ -43,8 +43,8 @@
 "wege": 13,
 "laenge_km": 4.1,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 101.8,
+"naechstes_gebiet": "grabenstetten",
+"abstand_km": 33.4,
 "hoehe_m": 480
 },
 {
@@ -55,8 +55,8 @@
 "wege": 215,
 "laenge_km": 149.9,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 36.0,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 31.6,
 "hoehe_m": 650
 },
 {
@@ -67,8 +67,8 @@
 "wege": 4,
 "laenge_km": 3.9,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 46.0,
+"naechstes_gebiet": "blaubeuren-seissen",
+"abstand_km": 10.1,
 "hoehe_m": 600
 },
 {
@@ -79,8 +79,8 @@
 "wege": 78,
 "laenge_km": 40.5,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 77.7,
+"naechstes_gebiet": "muensingen",
+"abstand_km": 9.4,
 "hoehe_m": 710
 },
 {
@@ -91,8 +91,8 @@
 "wege": 112,
 "laenge_km": 62.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 96.0,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 29.1,
 "hoehe_m": 910
 },
 {
@@ -103,8 +103,8 @@
 "wege": 12,
 "laenge_km": 10.7,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 97.0,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 38.6,
 "hoehe_m": 910
 },
 {
@@ -114,9 +114,9 @@
 "lon": 9.503,
 "wege": 181,
 "laenge_km": 71.5,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 70.5,
+"abgedeckt": true,
+"naechstes_gebiet": "muensingen",
+"abstand_km": 1.2,
 "hoehe_m": 790
 },
 {
@@ -139,8 +139,8 @@
 "wege": 26,
 "laenge_km": 7.8,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 85.9,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 52.8,
 "hoehe_m": 540
 },
 {
@@ -150,9 +150,9 @@
 "lon": 8.2232,
 "wege": 19,
 "laenge_km": 10.9,
-"abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 119.7,
+"abgedeckt": true,
+"naechstes_gebiet": "bad-peterstal-griesbach",
+"abstand_km": 4.7,
 "hoehe_m": 640
 },
 {
@@ -163,8 +163,8 @@
 "wege": 67,
 "laenge_km": 34.4,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 93.2,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 14.3,
 "hoehe_m": 770
 },
 {
@@ -175,8 +175,8 @@
 "wege": 89,
 "laenge_km": 73.2,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 83.6,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 56.0,
 "hoehe_m": 900
 },
 {
@@ -186,9 +186,9 @@
 "lon": 9.3526,
 "wege": 24,
 "laenge_km": 15.5,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 83.5,
+"abgedeckt": true,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 1.8,
 "hoehe_m": 790
 },
 {
@@ -259,8 +259,8 @@
 "wege": 26,
 "laenge_km": 10.9,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 83.8,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 12.2,
 "hoehe_m": 780
 },
 {
@@ -282,9 +282,9 @@
 "lon": 9.2864,
 "wege": 25,
 "laenge_km": 15.0,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 86.6,
+"abgedeckt": true,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 5.6,
 "hoehe_m": 710
 },
 {
@@ -295,8 +295,8 @@
 "wege": 70,
 "laenge_km": 23.8,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 45.6,
+"naechstes_gebiet": "mehrstetten",
+"abstand_km": 42.9,
 "hoehe_m": 690
 },
 {
@@ -307,8 +307,8 @@
 "wege": 14,
 "laenge_km": 4.1,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 74.1,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 56.2,
 "hoehe_m": 790
 },
 {
@@ -319,8 +319,8 @@
 "wege": 24,
 "laenge_km": 9.1,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 95.2,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 31.0,
 "hoehe_m": 930
 },
 {
@@ -342,9 +342,9 @@
 "lon": 9.4327,
 "wege": 22,
 "laenge_km": 45.5,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 79.2,
+"abgedeckt": true,
+"naechstes_gebiet": "grabenstetten",
+"abstand_km": 1.1,
 "hoehe_m": 730
 },
 {
@@ -355,8 +355,8 @@
 "wege": 14,
 "laenge_km": 10.9,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 40.7,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 23.6,
 "hoehe_m": 1090
 },
 {
@@ -367,8 +367,8 @@
 "wege": 3,
 "laenge_km": 2.1,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 137.6,
+"naechstes_gebiet": "forbach-herrenwies",
+"abstand_km": 28.7,
 "hoehe_m": 710
 },
 {
@@ -379,8 +379,8 @@
 "wege": 53,
 "laenge_km": 25.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 83.3,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 48.0,
 "hoehe_m": 890
 },
 {
@@ -391,8 +391,8 @@
 "wege": 7,
 "laenge_km": 21.1,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 65.6,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 35.4,
 "hoehe_m": 510
 },
 {
@@ -403,8 +403,8 @@
 "wege": 1,
 "laenge_km": 7.3,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 102.8,
+"naechstes_gebiet": "bad-peterstal-griesbach",
+"abstand_km": 27.9,
 "hoehe_m": 810
 },
 {
@@ -415,8 +415,8 @@
 "wege": 4,
 "laenge_km": 11.3,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 71.9,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 17.0,
 "hoehe_m": 830
 },
 {
@@ -427,8 +427,8 @@
 "wege": 3,
 "laenge_km": 7.2,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 89.5,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 44.3,
 "hoehe_m": 720
 },
 {
@@ -439,8 +439,8 @@
 "wege": 10,
 "laenge_km": 26.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 90.2,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 41.5,
 "hoehe_m": 950
 },
 {
@@ -451,8 +451,8 @@
 "wege": 4,
 "laenge_km": 8.4,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 113.0,
+"naechstes_gebiet": "kniebis-freudenstadt",
+"abstand_km": 26.3,
 "hoehe_m": 660
 },
 {
@@ -463,8 +463,8 @@
 "wege": 1,
 "laenge_km": 8.3,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 115.5,
+"naechstes_gebiet": "kniebis-freudenstadt",
+"abstand_km": 20.0,
 "hoehe_m": 670
 },
 {
@@ -475,8 +475,8 @@
 "wege": 31,
 "laenge_km": 11.0,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 98.2,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 21.1,
 "hoehe_m": 790
 },
 {
@@ -487,8 +487,8 @@
 "wege": 3,
 "laenge_km": 5.2,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 82.6,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 52.9,
 "hoehe_m": 530
 },
 {
@@ -499,8 +499,8 @@
 "wege": 4,
 "laenge_km": 8.9,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 74.4,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 51.0,
 "hoehe_m": 480
 },
 {
@@ -511,8 +511,8 @@
 "wege": 10,
 "laenge_km": 2.6,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 85.7,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 37.5,
 "hoehe_m": 720
 },
 {
@@ -523,8 +523,8 @@
 "wege": 48,
 "laenge_km": 25.6,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 36.6,
+"naechstes_gebiet": "heroldstatt",
+"abstand_km": 22.2,
 "hoehe_m": 640
 },
 {
@@ -534,9 +534,9 @@
 "lon": 9.3229,
 "wege": 8,
 "laenge_km": 8.8,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 82.9,
+"abgedeckt": true,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 7.8,
 "hoehe_m": 800
 },
 {
@@ -546,9 +546,9 @@
 "lon": 9.5948,
 "wege": 161,
 "laenge_km": 178.8,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 67.6,
+"abgedeckt": true,
+"naechstes_gebiet": "roemerstein",
+"abstand_km": 3.7,
 "hoehe_m": 810
 },
 {
@@ -559,8 +559,8 @@
 "wege": 59,
 "laenge_km": 38.9,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 50.1,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 14.4,
 "hoehe_m": 1010
 },
 {
@@ -571,8 +571,8 @@
 "wege": 2,
 "laenge_km": 4.2,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 45.3,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 24.7,
 "hoehe_m": 680
 },
 {
@@ -583,8 +583,8 @@
 "wege": 28,
 "laenge_km": 10.4,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 77.8,
+"naechstes_gebiet": "muensingen",
+"abstand_km": 26.7,
 "hoehe_m": 770
 },
 {
@@ -594,9 +594,9 @@
 "lon": 9.7142,
 "wege": 1,
 "laenge_km": 11.4,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 57.9,
+"abgedeckt": true,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 6.4,
 "hoehe_m": 770
 },
 {
@@ -606,9 +606,9 @@
 "lon": 9.7463,
 "wege": 3,
 "laenge_km": 13.1,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 54.5,
+"abgedeckt": true,
+"naechstes_gebiet": "blaubeuren-seissen",
+"abstand_km": 2.3,
 "hoehe_m": 710
 },
 {
@@ -619,8 +619,8 @@
 "wege": 4,
 "laenge_km": 6.0,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 133.1,
+"naechstes_gebiet": "forbach-herrenwies",
+"abstand_km": 29.5,
 "hoehe_m": 670
 },
 {
@@ -643,8 +643,8 @@
 "wege": 39,
 "laenge_km": 19.9,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 68.4,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 54.1,
 "hoehe_m": 840
 },
 {
@@ -667,8 +667,8 @@
 "wege": 24,
 "laenge_km": 11.8,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 88.9,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 18.2,
 "hoehe_m": 740
 },
 {
@@ -678,9 +678,9 @@
 "lon": 9.5497,
 "wege": 14,
 "laenge_km": 7.9,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 65.4,
+"abgedeckt": true,
+"naechstes_gebiet": "mehrstetten",
+"abstand_km": 5.2,
 "hoehe_m": 740
 },
 {
@@ -690,9 +690,9 @@
 "lon": 9.483,
 "wege": 7,
 "laenge_km": 4.0,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-winzer",
-"abstand_km": 70.6,
+"abgedeckt": true,
+"naechstes_gebiet": "muensingen",
+"abstand_km": 6.5,
 "hoehe_m": 650
 },
 {
@@ -727,8 +727,8 @@
 "wege": 17,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 77.0,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 48.0,
 "hoehe_m": 760
 },
 {
@@ -739,8 +739,8 @@
 "wege": 7,
 "laenge_km": 22.6,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 40.4,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 25.1,
 "hoehe_m": 960
 },
 {
@@ -762,9 +762,9 @@
 "lon": 9.6205,
 "wege": 1,
 "laenge_km": 4.0,
-"abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 64.6,
+"abgedeckt": true,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 1.8,
 "hoehe_m": 750
 },
 {
@@ -775,8 +775,8 @@
 "wege": 11,
 "laenge_km": 10.0,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 82.5,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 41.1,
 "hoehe_m": 800
 },
 {
@@ -787,8 +787,8 @@
 "wege": 17,
 "laenge_km": 5.3,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 78.6,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 50.2,
 "hoehe_m": 830
 },
 {
@@ -811,8 +811,8 @@
 "wege": 1,
 "laenge_km": 5.8,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 103.1,
+"naechstes_gebiet": "bad-peterstal-griesbach",
+"abstand_km": 24.0,
 "hoehe_m": 790
 },
 {
@@ -835,8 +835,8 @@
 "wege": 1,
 "laenge_km": 3.8,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 74.1,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 13.3,
 "hoehe_m": 740
 },
 {
@@ -847,8 +847,8 @@
 "wege": 5,
 "laenge_km": 18.1,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 92.9,
+"naechstes_gebiet": "kniebis-freudenstadt",
+"abstand_km": 50.5,
 "hoehe_m": 970
 },
 {
@@ -871,8 +871,8 @@
 "wege": 8,
 "laenge_km": 8.2,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 65.5,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 45.3,
 "hoehe_m": 810
 },
 {
@@ -883,8 +883,8 @@
 "wege": 1,
 "laenge_km": 9.2,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 50.1,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 20.4,
 "hoehe_m": 960
 },
 {
@@ -895,8 +895,8 @@
 "wege": 8,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 81.5,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 22.0,
 "hoehe_m": 830
 },
 {
@@ -907,8 +907,8 @@
 "wege": 6,
 "laenge_km": 2.2,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 47.4,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 21.6,
 "hoehe_m": 600
 },
 {
@@ -919,8 +919,8 @@
 "wege": 1,
 "laenge_km": 1.5,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 44.0,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 23.8,
 "hoehe_m": 560
 },
 {
@@ -943,8 +943,8 @@
 "wege": 2,
 "laenge_km": 8.7,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 61.8,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 40.7,
 "hoehe_m": 830
 },
 {
@@ -955,8 +955,8 @@
 "wege": 12,
 "laenge_km": 8.3,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 80.5,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 53.3,
 "hoehe_m": 890
 },
 {
@@ -967,8 +967,8 @@
 "wege": 5,
 "laenge_km": 5.7,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 72.2,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 59.1,
 "hoehe_m": 0
 },
 {
@@ -979,8 +979,8 @@
 "wege": 6,
 "laenge_km": 4.1,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 143.5,
+"naechstes_gebiet": "forbach-herrenwies",
+"abstand_km": 16.9,
 "hoehe_m": 780
 },
 {
@@ -991,8 +991,8 @@
 "wege": 2,
 "laenge_km": 1.4,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 74.4,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 59.3,
 "hoehe_m": 750
 },
 {
@@ -1003,8 +1003,8 @@
 "wege": 18,
 "laenge_km": 7.3,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 79.0,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 32.7,
 "hoehe_m": 820
 },
 {
@@ -1015,8 +1015,8 @@
 "wege": 1,
 "laenge_km": 0.4,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 57.0,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 20.4,
 "hoehe_m": 910
 },
 {
@@ -1051,8 +1051,8 @@
 "wege": 2,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 96.0,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 43.8,
 "hoehe_m": 950
 },
 {
@@ -1123,8 +1123,8 @@
 "wege": 3,
 "laenge_km": 20.3,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 96.5,
+"naechstes_gebiet": "st-johann-alb",
+"abstand_km": 35.3,
 "hoehe_m": 850
 },
 {
@@ -1135,8 +1135,8 @@
 "wege": 8,
 "laenge_km": 5.4,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 59.8,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 17.1,
 "hoehe_m": 960
 },
 {
@@ -1147,8 +1147,8 @@
 "wege": 6,
 "laenge_km": 12.2,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 46.8,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 19.2,
 "hoehe_m": 950
 },
 {
@@ -1159,8 +1159,8 @@
 "wege": 4,
 "laenge_km": 11.3,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 70.9,
+"naechstes_gebiet": "wiesensteig",
+"abstand_km": 46.5,
 "hoehe_m": 490
 },
 {
@@ -1170,9 +1170,9 @@
 "lon": 8.2591,
 "wege": 7,
 "laenge_km": 0.3,
-"abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 132.9,
+"abgedeckt": true,
+"naechstes_gebiet": "baiersbronn-seebach",
+"abstand_km": 6.1,
 "hoehe_m": 620
 },
 {
@@ -1183,8 +1183,8 @@
 "wege": 9,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-amerdingen",
-"abstand_km": 138.5,
+"naechstes_gebiet": "forbach-herrenwies",
+"abstand_km": 22.7,
 "hoehe_m": 760
 },
 {
@@ -1219,8 +1219,8 @@
 "wege": 4,
 "laenge_km": 3.9,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 56.9,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 17.4,
 "hoehe_m": 930
 },
 {
@@ -1231,8 +1231,8 @@
 "wege": 1,
 "laenge_km": 0.1,
 "abgedeckt": false,
-"naechstes_gebiet": "wasserfallen",
-"abstand_km": 78.8,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 19.4,
 "hoehe_m": 1200
 },
 {
@@ -1243,8 +1243,8 @@
 "wege": 1,
 "laenge_km": 5.1,
 "abgedeckt": false,
-"naechstes_gebiet": "degersheim",
-"abstand_km": 72.8,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 57.0,
 "hoehe_m": 800
 },
 {
@@ -1255,8 +1255,8 @@
 "wege": 1,
 "laenge_km": 3.8,
 "abgedeckt": false,
-"naechstes_gebiet": "gibswil",
-"abstand_km": 69.0,
+"naechstes_gebiet": "hochschwarzwald",
+"abstand_km": 35.9,
 "hoehe_m": 910
 }
 ]
