@@ -89,6 +89,8 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Priorität 3: offene Entscheidungen für dich
 
+- [ ] **Allgäu-Rest** (Befund [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md)): Kempten und Leutkirch sind `nur_test` angebunden; Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang liefern den Status nur über Browser-Widgets. Soll bei den Betreibern (OYA media, green-solutions, eberl online) nach einer Liste gefragt werden? Wer: `Stefan` entscheidet, `Claude` schreibt den Entwurf.
+- [ ] **Allgäu: Kempten und Leutkirch** ReqSeq-Texte (P38/E-27) um die beiden Städte ergänzen und Kempten/Leutkirch bei der Erlaubnis-Runde mitfragen. Wer: `Stefan` mit ReqSeq am PC.
 - [ ] **Design-Vorschläge** aus der Impeccable-Prüfung (Filter am Handy, Startseite schlanker, alte Daten ehrlich zeigen, …). Stefan gab am 28.11. Punkt 1 (Liste einklappen) und 2 (Kartenfarben) frei; Punkt 2 samt größeren Markern ist erledigt (U50). Liste im Projektordner `impeccable-pruefung/vorschlaege.md`. Wer: `Stefan` wählt, `Claude` baut.
 - [ ] **Lungau/Kärnten-Rest**: nur über bergfex erreichbar, anbinden oder lassen? Wer: `Stefan`.
 - [ ] **Zugspitz Arena**: nur über Intermaps (Bezahldienst), anbinden oder lassen? Wer: `Stefan`.
@@ -188,6 +190,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 30.11. Allgäu-Restgebiete geprüft (Liste von loipen-allgaeu.de, 46 Seiten per Schnappschuss) und Kempten sowie Leutkirch als Ortsseiten `nur_test` angebunden – dieser PR
 - [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
 - [x] 02.12. Bayern-Bestandsaufnahme und Inventur: OSM-Inventur Bayern/Baden-Württemberg (Workflow `Inventur`), tourinfra-Probe mit 84 Kürzeln (neu: Fränkische Schweiz, 7 Loipen, nur Testseite), 43 OSM-Lage-Gebiete ohne Status (P46, P47, nur Testseite) – PR (dieser)
 - [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR #77

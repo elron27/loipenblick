@@ -1,5 +1,6 @@
 """Registry der Adapter. Neue Adapter werden hier eingetragen (P1)."""
 
+from loipen.adapters.allgaeu_stadt import KemptenAdapter, LeutkirchAdapter
 from loipen.adapters.allgaeu_orte import FuessenAdapter, IntermapsListeAdapter, KleinwalsertalAdapter, TraminoBoxAdapter
 from loipen.adapters.aschau import AschauAdapter
 from loipen.adapters.ats import AtsAdapter
@@ -51,6 +52,8 @@ ADAPTERS: dict[str, Adapter] = {
     # P38: Allgaeu ueber Gemeinde- und Tourismusseiten (nur Test)
     "tramino_wsb": TraminoWsbAdapter(), "tramino_box": TraminoBoxAdapter(), "eopoi": EoPoiAdapter(),
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),
+    # Allgaeu-Nachtrag 30.11.2026: Staedte Kempten und Leutkirch (nur Test)
+    "kempten": KemptenAdapter(), "leutkirch": LeutkirchAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
 }
