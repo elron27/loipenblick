@@ -504,3 +504,25 @@ def test_d25_hunderegel_und_beleuchtete_loipen_auf_der_gebietsseite(seite):
     assert seite.locator(".beleuchtet").count() == 0
     # Recherche 27.11.2026: Verleih und Webcams als Link (D10, U49)
     assert "Sportalm Bayrischzell" in seite.locator("#view").inner_text()
+
+
+@pytest.mark.req("D26", ak=[1, 2])
+def test_d26_parkinfo_je_gebiet_auf_gebiets_und_loipenseite(seite, basis):
+    import urllib.request
+
+    def hole(rel):
+        with urllib.request.urlopen(f"{basis}/{rel}") as r:
+            return json.loads(r.read().decode("utf-8"))
+
+    tannheim = [l["id"] for r in hole("daten.json")["regionen"] for g in hole(r["datei"])["gebiete"]
+                if g["slug"] == "tannheimer-tal" for l in g["loipen"]]
+    seite.open("#/gebiet/tannheimer-tal")
+    info = seite.locator("#parken-gebiet")
+    assert "Tannheimer Tal Ticket 5 €" in info.inner_text() and "Nachtparkverbot" in info.inner_text()
+    assert "tannheimertal.com" in info.locator("a.btn", has_text="Quelle").get_attribute("href")
+    assert "noch nicht erfasst" not in seite.locator("#view").inner_text()
+    seite.open("#/gebiet/sachrang")
+    assert seite.locator("#parken-gebiet").count() == 0  # ohne Angabe erscheint nichts
+    assert tannheim
+    seite.open(f"#/loipe/{tannheim[0]}")
+    assert "Tannheimer Tal Ticket" in seite.locator("#anreise").inner_text()

@@ -1,0 +1,134 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-02'
+gebiete:
+  kiefersfelden:
+    haltestellen:
+    - name: Kiefersfelden, Bergwirt
+      art: Bus
+      lat: 47.614735
+      lon: 12.188465
+      url: https://www.openstreetmap.org/node/1703223584
+      fuss_min: 5
+      herkunft: osm
+    - name: Kiefersfelden
+      art: Bahn
+      lat: 47.609851
+      lon: 12.190503
+      url: https://www.openstreetmap.org/node/4696899514
+      fuss_min: 8
+      herkunft: osm
+    - name: Kiefersfelden, Bahnhof
+      art: Bus
+      lat: 47.610104
+      lon: 12.190423
+      url: https://www.openstreetmap.org/node/4455236586
+      fuss_min: 8
+      herkunft: osm
+    parkplaetze:
+    - id: way/219149619
+      name: null
+      lat: 47.612844
+      lon: 12.185559
+      url: https://www.openstreetmap.org/way/219149619
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/83737504
+      name: null
+      lat: 47.612828
+      lon: 12.189373
+      url: https://www.openstreetmap.org/way/83737504
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/144323923
+      name: null
+      lat: 47.612606
+      lon: 12.188725
+      url: https://www.openstreetmap.org/way/144323923
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    verleih:
+    - name: Schuler Sports
+      lat: 47.540132
+      lon: 12.140205
+      url: https://www.schuler-sports.at/
+      osm: https://www.openstreetmap.org/node/11973678273
+      auto_min: 14
+      verleih_bestaetigt: false
+      herkunft: osm
+  oberaudorf:
+    haltestellen:
+    - name: Mühlbach
+      art: Bus
+      lat: 47.639645
+      lon: 12.175584
+      url: https://www.openstreetmap.org/node/4414596216
+      fuss_min: 11
+      herkunft: osm
+    - name: Ochsenwirt/Hocheck
+      art: Bus
+      lat: 47.648154
+      lon: 12.169769
+      url: https://www.openstreetmap.org/node/13516883710
+      fuss_min: 13
+      herkunft: osm
+    - name: Oberaudorf, Bäckerbrunnen
+      art: Bus
+      lat: 47.648652
+      lon: 12.171973
+      url: https://www.openstreetmap.org/node/1264156445
+      fuss_min: 15
+      herkunft: osm
+    parkplaetze:
+    - id: way/61191676
+      name: Freizeitgebiet Luegsteinsee
+      lat: 47.642526
+      lon: 12.172049
+      url: https://www.openstreetmap.org/way/61191676
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1410895756
+      name: null
+      lat: 47.639767
+      lon: 12.170058
+      url: https://www.openstreetmap.org/node/1410895756
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/459865321
+      name: null
+      lat: 47.645066
+      lon: 12.166607
+      url: https://www.openstreetmap.org/way/459865321
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Brandauer Skiverleih
+      lat: 47.638116
+      lon: 12.289461
+      url: https://www.openstreetmap.org/node/611221271
+      osm: https://www.openstreetmap.org/node/611221271
+      auto_min: 13
+      verleih_bestaetigt: true
+      herkunft: osm
+    - name: Skischule Sachrang
+      lat: 47.686285
+      lon: 12.259714
+      url: https://www.skischule-sachrang.de/
+      osm: https://www.openstreetmap.org/way/472351298
+      auto_min: 15
+      verleih_bestaetigt: true
+      herkunft: osm
+    - name: Skischule Sachrang
+      lat: 47.686276
+      lon: 12.259694
+      url: https://www.skischule-sachrang.de/
+      osm: null
+      auto_min: 15
+      verleih_bestaetigt: true
+      herkunft: osm

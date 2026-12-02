@@ -8,7 +8,26 @@ var SYM = {
   geschlossen: '<path d="M18 6 6 18M6 6l12 12"/>',
   unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
 };
-var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#9fb3c2", unbekannt: "#c7d2da"};
+/* U50: geschlossen und unbekannt muessen auf Karte und Talprofil unterscheidbar sein, nicht zweimal grau.
+   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit gestricheltem Rand und Fragezeichen. */
+var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#d9837c", unbekannt: "#eef3f6"};
+/* Linienfarben der Strecken: auf hellen und abgedunkelten Kacheln mindestens 3:1 */
+var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#b4534c", unbekannt: "#6b7f8e"};
+var STRICH = {unbekannt: "3 9"};
+/* Zeichen im Marker und im Nadelkopf (ohne <circle>, damit nur der Kopf selbst ein Kreis ist) */
+var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="M12 6v7M12 18h.01"/>',
+  geschlossen: '<path d="M17 7 7 17M7 7l10 10"/>', unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
+var ZEICHEN_FARBE = {offen: "#04141f", eingeschraenkt: "#04141f", geschlossen: "#2a0a08", unbekannt: "#3d4b57"};
+function zeichenSvg(s, px) { return '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="' + ZEICHEN_FARBE[s] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[s] + "</svg>"; }
+/* U50 AK 2: kleine Legende zu Karte und Talprofil */
+/* Talprofil: Stefan 29.11. "rote Kreuze sieht niemand gern" -> geschlossen dort sanft im Eis-Ton und kleiner; keine Zeichen in den Koepfen */
+var TAL_FARBE = {geschlossen: "#7f98ab"};
+function talFarbe(s) { return TAL_FARBE[s] || FARBE[s]; }
+function legende(tal) {
+  return '<ul class="legende" aria-label="Legende">' + ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].map(function (s) {
+    var sanft = tal && s === "geschlossen";
+    return '<li><span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (tal ? "" : zeichenSvg(s, 14)) + "</span>" + (s === "unbekannt" ? "Keine Angabe" : WORT[s]) + "</li>"; }).join("") + "</ul>";
+}
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
 var TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -298,9 +317,11 @@ function talprofil(gebiete, schnee) {
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
     s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - 40) + '" stroke-width="1.5"/>' +
       (b.hoch ? '<line class="s-l s-f" x1="' + X + '" y1="' + (y - 55) + '" x2="' + b.x + '" y2="' + (b.y + 4) + '" stroke-width="1"/>' : "") +
-      '<circle cx="' + X + '" cy="' + (y - 44) + '" r="10" fill="' + FARBE[best] + '" stroke="var(--ink)" stroke-width="2"/><text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
+      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - 44) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
+      /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
+      '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
-  return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>";
+  return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
 }
 
 /* U48: Schneehoehe mit dem Namen der Messstation des Gebiets. Fehlt die Messung, sagt der Chip das fuer genau
@@ -317,7 +338,10 @@ function schneeChip(g) {
 /* ---------- Seiten ---------- */
 function seiteHeute(q) {
   var o = S.ort, nah = S.gebiete.slice().sort(function (a, b) { return (dist(o, a) == null) - (dist(o, b) == null) || dist(o, a) - dist(o, b); });
-  var zeig = nah.slice(0, 10);
+  /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
+     Platz weg, solange es genug andere Gebiete gibt. */
+  var ohneOsm = nah.filter(function (g) { return g.slug.indexOf("osm-") !== 0; });
+  var zeig = (ohneOsm.length >= 10 ? ohneOsm : nah).slice(0, 10);
   var offene = S.loipen.filter(befahrbar), sonderOffen = S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;
   offene.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
   offene.sort(function (a, b) { return RANG[a.status] - RANG[b.status] || (a.entf || 1e9) - (b.entf || 1e9); });
@@ -419,7 +443,7 @@ function seiteGebiet(slug) {
     '<h2 class="sec">Anreise</h2><ul class="plain">' +
     (g.grenzinfo ? '<li class="glass vignette"><span>Vignette</span><b>' + esc(g.grenzinfo) + "</b></li>" : "") +
     '<li class="glass"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>" +
-    (g.parkplaetze.length ? g.parkplaetze.map(function (p) { return '<li class="glass"><span><b>' + esc(p.name) + "</b><br><span class=\"fine\">Gebühr: " + esc(p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : "") + '</span></span><a class="btn" href="' + esc(navLink(p.lat, p.lon)) + '" rel="noopener">Navigation</a></li>'; }).join("") : (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? '<li class="glass"><span>Parkplätze</span><b>bei den einzelnen Loipen</b></li>' : '<li class="glass"><span>Parkplätze</span><b>noch nicht erfasst</b></li>')) +
+    (g.parkplaetze.length ? g.parkplaetze.map(function (p) { return '<li class="glass"><span><b>' + esc(p.name) + "</b><br><span class=\"fine\">Gebühr: " + esc(p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : "") + '</span></span><a class="btn" href="' + esc(navLink(p.lat, p.lon)) + '" rel="noopener">Navigation</a></li>'; }).join("") : (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? '<li class="glass"><span>Parkplätze</span><b>bei den einzelnen Loipen</b></li>' : (g.parken_gebiet ? "" : '<li class="glass"><span>Parkplätze</span><b>noch nicht erfasst</b></li>'))) + parkenGebietHtml(g) +
     (g.haltestellen.length ? g.haltestellen.map(haltestelleHtml).join("") : '<li class="glass"><span>Haltestelle</span><b>keine bekannt</b></li>') +
     ((g.verleih || []).length ? g.verleih.map(verleihHtml).join("") : '<li class="glass"><span>Skiverleih</span><b>keiner bekannt</b></li>') +
     hundeBeleuchtungHtml(g) + "</ul>" + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>" +
@@ -463,8 +487,9 @@ function widerrufZeigen() {
 }
 function punktIcon(status, text, titel) {
   var gross = text != null;
-  return L.divIcon({className: "", iconSize: gross ? [34, 34] : [22, 22], iconAnchor: gross ? [17, 17] : [11, 11],
-    html: '<span class="' + (gross ? "mkc" : "mk") + '" data-s="' + status + '" role="button" tabindex="0" aria-label="' + esc(titel) + '" style="background:' + FARBE[status] + '">' + (gross ? esc(text) : "") + "</span>"});
+  /* U50 AK 3: Tippflaeche 44 px (mit Handschuhen), sichtbar 28 px bzw. 38 px beim Buendel */
+  return L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [22, 22],
+    html: '<span class="' + (gross ? "mkc" : "mk") + '" data-s="' + status + '" role="button" tabindex="0" aria-label="' + esc(titel) + '" style="background:' + FARBE[status] + '">' + (gross ? esc(text) : zeichenSvg(status, 16)) + "</span>"});
 }
 function miniKarte(l) {
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
@@ -477,7 +502,7 @@ function miniKarteZeichnen(l) {
   var el = document.getElementById("minimap"); if (!el) return;
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
   var m = grundkarte(el, {scrollWheelZoom: false}), gruppe = [];
-  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: FARBE[l.status], weight: 6, opacity: .95}).addTo(m));
+  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: LINIE[l.status], weight: 6, opacity: .95, dashArray: STRICH[l.status]}).addTo(m));
   var start = pts.length ? (Array.isArray(pts[0][0]) ? pts[0][0] : pts[0]) : [l.lat, l.lon];
   gruppe.push(L.marker(start, {icon: punktIcon(l.status, null, l.name + ", Start")}).addTo(m));
   (l.parken || []).forEach(function (p) {
@@ -539,6 +564,13 @@ function verleihHtml(v) {
   return '<li class="glass"><span><b>' + esc(v.name) + '</b><br><span class="fine">Skiverleih' + (teile.length ? " · " + esc(teile.join(" · ")) : "") + "</span></span>" +
     (v.url ? '<a class="btn" href="' + esc(safeUrl(v.url)) + '" rel="noopener">Website</a>' : v.lat != null ? '<a class="btn" href="' + esc(navLink(v.lat, v.lon)) + '" rel="noopener">Navigation</a>' : "") + "</li>";
 }
+/* D26: Parkinfo fuer das ganze Gebiet ohne festen Parkplatz (z. B. Parkticket fuer das Tal), nur wenn bekannt */
+function parkenGebietHtml(g) {
+  var pg = g.parken_gebiet;
+  if (!pg || !pg.text) return "";
+  return '<li class="glass" id="parken-gebiet"><span><b>Parken im Gebiet</b><br><span class="fine">' + esc(pg.text) + "</span></span>" +
+    (pg.url ? '<a class="btn" href="' + esc(safeUrl(pg.url)) + '" rel="noopener">Quelle</a>' : "") + "</li>";
+}
 /* D25: Hunderegel und beleuchtete Loipen je Gebiet, nur wenn bekannt */
 function hundeBeleuchtungHtml(g) {
   var h = "";
@@ -574,6 +606,7 @@ function anreiseHtml(l) {
   }).join("");
   if (!p.length) h += '<li class="glass"><span>Parkplatz</span><b>noch keiner bekannt</b></li>' +
     (l.lat != null ? '<li class="glass"><span><b>Start der Loipe</b></span><a class="btn" href="' + esc(navLink(l.lat, l.lon)) + '" rel="noopener">Navigation</a></li>' : "");
+  h += parkenGebietHtml(l.gebiet);
   if (l.gebiet.grenzinfo) h += '<li class="glass vignette"><span>Vignette</span><b>' + esc(l.gebiet.grenzinfo) + "</b></li>";
   var gebuehr = l.gebiet.loipengebuehr || {};
   h += '<li class="glass" id="gebuehr"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>";
@@ -631,7 +664,7 @@ function unterTabs(el) {
 function seiteKarte(q) {
   (function () {
     var alle = filtere(q), liste = alle.filter(function (l) { return l.lat != null; }), ohne = alle.length - liste.length;
-    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte") + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div><div class="sel glass" id="sel"><span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort" + (ohne ? ', <a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " ohne Standort nur in der Liste</a>" : "") + ".</span></div></div>";
+    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte") + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende() + '<div class="sel glass" id="sel"><span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort" + (ohne ? ', <a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " ohne Standort nur in der Liste</a>" : "") + ".</span></div></div>";
     filterBinden(q, "/karte");
     var m = grundkarte(document.getElementById("map"));
     var ids = {}; liste.forEach(function (l) { ids[l.id] = l; });
@@ -650,7 +683,7 @@ function seiteKarte(q) {
       var st = S.strecken[slug] || {};
       Object.keys(st).forEach(function (id) {
         var l = ids[id]; if (!l || st[id].length < 2) return;
-        L.polyline(st[id], {color: FARBE[l.status], weight: l.status === "geschlossen" ? 4 : 6, opacity: l.status === "geschlossen" ? .75 : 1}).addTo(m).on("click", function () { waehle(l); });
+        L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1, dashArray: STRICH[l.status]}).addTo(m).on("click", function () { waehle(l); });
       });
     }
     function streckenFuer(slugs) { ladeStrecken(slugs).then(function () { slugs.forEach(zeichne); }).catch(function () {}); }

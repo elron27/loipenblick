@@ -233,6 +233,17 @@ Gefunden, aber nicht eingepflegt:
 - Veraltete Saisonzeiten (2023/24 bzw. 2025/26) auf graubuenden.ch für Celerina, Cuntschet und Davos; nur die
   Verleih-Tatsache übernommen, keine Öffnungszeiten.
 
+## Etappe 8 (02.12.2026): Oberland, Oberstdorf, Bayerischer Wald
+
+| Gebiet | Eingepflegt |
+|---|---|
+| Mittenwald, Krün/Klais, Wallgau | Gebühr 0 € (laut Reiseblog karwendel-urlaub.de, nicht amtlich; Parken kostet, Betrag unbekannt); je eine Webcam (Panomax Kirche Mittenwald, Barmsee Krün, Rathaus Wallgau) |
+| Oberammergau/Ettal, Unterammergau/Saulgrub | Webcams Laber, Kolbensattel, Kloster Ettal, Unterammergau (foto-webcam.eu) |
+| Oberstdorf | Gebühr 0 € (Loipenkarte 2 € nur als Plan), Nachtloipe Di, Mi, Fr ca. 17–19 Uhr |
+| Bayerischer Wald | 6 Flutlichtloipen (Frauenau, Zwiesel, Bayerisch Eisenstein, Mauth-Finsterau, Spiegelau, Altreichenau) |
+
+Nicht eingepflegt: Panomax-Krün/Mittenwald (Überschrift und Beschreibung widersprechen sich), Hörnle-Player (feratel-Player ist robots-gesperrt), Krün-Nachtloipe (keine Zeiten), Schönbrunn und Riedlhütte (Zeit nur per Telefon bzw. Gebietszuordnung unklar), Greising (Zeiten extern), Verleih in Ammergau und Karwendel (nur Seite „Verleih und Skischulen“ genannt, nicht gelesen), Gebühren im Bayerischen Wald und im Tegernseer Tal (nur in einem externen Modul bzw. PDF). Fichtelgebirge: fichtelgebirge.bayern lässt die robots.txt nicht lesen, nichts eingetragen. Isny: Saison-Loipenpickerl 25 € (freiwillig) und Webcam Langlaufstadion eingetragen; Verleih und Hunde nicht gefunden, isny-tourismus.de robots nicht lesbar. Tegernseer Tal: Kreuth-Webcam war schon eingetragen, Gebühr nur im Loipenplan-PDF (URL nicht ermittelt).
+
 ## Nächste Etappe
 
 Salzburger Land (Gastein-Webcams über gastein.com), weitere Schweizer und Südtiroler Gebiete (St. Moritz, Seiser

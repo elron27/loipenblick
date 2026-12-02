@@ -3,6 +3,207 @@
 # Handangaben gehoeren nach config/stammdaten/hand.yaml (sie gehen vor, D21 AK 3).
 herkunft: quelle
 quellen:
+  ammergauer-alpen:
+    '277994':
+      dauer_min: 30
+      hoehenmeter: 10
+      tiefster_punkt_m: 835
+      hoechster_punkt_m: 841
+      url: https://module.tourinfra.com/ammergau/details.php?id=277994
+      geprueft_am: '2026-12-02'
+    '284270':
+      dauer_min: 50
+      hoehenmeter: 21
+      tiefster_punkt_m: 838
+      hoechster_punkt_m: 893
+      url: https://module.tourinfra.com/ammergau/details.php?id=284270
+      geprueft_am: '2026-12-02'
+    '40592':
+      dauer_min: 60
+      hoehenmeter: 104
+      tiefster_punkt_m: 773
+      hoechster_punkt_m: 811
+      url: https://module.tourinfra.com/ammergau/details.php?id=40592
+      geprueft_am: '2026-12-02'
+    '40594':
+      dauer_min: 30
+      hoehenmeter: 20
+      tiefster_punkt_m: 789
+      hoechster_punkt_m: 805
+      url: https://module.tourinfra.com/ammergau/details.php?id=40594
+      geprueft_am: '2026-12-02'
+    '40625':
+      hoehenmeter: 30
+      tiefster_punkt_m: 829
+      hoechster_punkt_m: 857
+      url: https://module.tourinfra.com/ammergau/details.php?id=40625
+      geprueft_am: '2026-12-02'
+    '40629':
+      dauer_min: 45
+      hoehenmeter: 110
+      tiefster_punkt_m: 833
+      hoechster_punkt_m: 881
+      url: https://module.tourinfra.com/ammergau/details.php?id=40629
+      geprueft_am: '2026-12-02'
+    '40635':
+      dauer_min: 25
+      hoehenmeter: 50
+      tiefster_punkt_m: 809
+      hoechster_punkt_m: 839
+      url: https://module.tourinfra.com/ammergau/details.php?id=40635
+      geprueft_am: '2026-12-02'
+    '40637':
+      dauer_min: 30
+      hoehenmeter: 60
+      tiefster_punkt_m: 812
+      hoechster_punkt_m: 841
+      url: https://module.tourinfra.com/ammergau/details.php?id=40637
+      geprueft_am: '2026-12-02'
+    '40641':
+      dauer_min: 20
+      hoehenmeter: 136
+      tiefster_punkt_m: 835
+      hoechster_punkt_m: 879
+      url: https://module.tourinfra.com/ammergau/details.php?id=40641
+      geprueft_am: '2026-12-02'
+    '40650':
+      dauer_min: 46
+      hoehenmeter: 10
+      tiefster_punkt_m: 835
+      hoechster_punkt_m: 863
+      url: https://module.tourinfra.com/ammergau/details.php?id=40650
+      geprueft_am: '2026-12-02'
+    '40653':
+      dauer_min: 80
+      hoehenmeter: 68
+      tiefster_punkt_m: 840
+      hoechster_punkt_m: 908
+      url: https://module.tourinfra.com/ammergau/details.php?id=40653
+      geprueft_am: '2026-12-02'
+    '40724':
+      dauer_min: 30
+      hoehenmeter: 50
+      tiefster_punkt_m: 837
+      hoechster_punkt_m: 907
+      url: https://module.tourinfra.com/ammergau/details.php?id=40724
+      geprueft_am: '2026-12-02'
+    '40725':
+      dauer_min: 20
+      hoehenmeter: 20
+      tiefster_punkt_m: 860
+      hoechster_punkt_m: 891
+      url: https://module.tourinfra.com/ammergau/details.php?id=40725
+      geprueft_am: '2026-12-02'
+    '40826':
+      dauer_min: 60
+      hoehenmeter: 110
+      tiefster_punkt_m: 790
+      hoechster_punkt_m: 859
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/ammergau/details.php?id=40826
+      geprueft_am: '2026-12-02'
+    '40899':
+      dauer_min: 20
+      hoehenmeter: 63
+      tiefster_punkt_m: 824
+      hoechster_punkt_m: 879
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/ammergau/details.php?id=40899
+      geprueft_am: '2026-12-02'
+    '40900':
+      dauer_min: 80
+      hoehenmeter: 70
+      tiefster_punkt_m: 828
+      hoechster_punkt_m: 880
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/ammergau/details.php?id=40900
+      geprueft_am: '2026-12-02'
+    '40961':
+      dauer_min: 40
+      hoehenmeter: 88
+      tiefster_punkt_m: 830
+      hoechster_punkt_m: 900
+      url: https://module.tourinfra.com/ammergau/details.php?id=40961
+      geprueft_am: '2026-12-02'
+    '450889':
+      dauer_min: 25
+      hoehenmeter: 33
+      tiefster_punkt_m: 896
+      hoechster_punkt_m: 948
+      merkmale:
+      - einkehr
+      - kostenlos
+      url: https://module.tourinfra.com/ammergau/details.php?id=450889
+      geprueft_am: '2026-12-02'
+    '454426':
+      dauer_min: 20
+      hoehenmeter: 51
+      tiefster_punkt_m: 836
+      hoechster_punkt_m: 875
+      url: https://module.tourinfra.com/ammergau/details.php?id=454426
+      geprueft_am: '2026-12-02'
+    '454503':
+      dauer_min: 20
+      hoehenmeter: 35
+      tiefster_punkt_m: 812
+      hoechster_punkt_m: 834
+      url: https://module.tourinfra.com/ammergau/details.php?id=454503
+      geprueft_am: '2026-12-02'
+    '454580':
+      dauer_min: 20
+      hoehenmeter: 37
+      tiefster_punkt_m: 866
+      hoechster_punkt_m: 891
+      url: https://module.tourinfra.com/ammergau/details.php?id=454580
+      geprueft_am: '2026-12-02'
+    '458010':
+      dauer_min: 15
+      hoehenmeter: 10
+      tiefster_punkt_m: 850
+      hoechster_punkt_m: 850
+      merkmale:
+      - kostenlos
+      - kunstschnee
+      url: https://module.tourinfra.com/ammergau/details.php?id=458010
+      geprueft_am: '2026-12-02'
+    '616656':
+      dauer_min: 25
+      hoehenmeter: 0
+      tiefster_punkt_m: 844
+      hoechster_punkt_m: 867
+      url: https://module.tourinfra.com/ammergau/details.php?id=616656
+      geprueft_am: '2026-12-02'
+    '616657':
+      dauer_min: 50
+      hoehenmeter: 2
+      tiefster_punkt_m: 838
+      hoechster_punkt_m: 844
+      url: https://module.tourinfra.com/ammergau/details.php?id=616657
+      geprueft_am: '2026-12-02'
+    '616658':
+      dauer_min: 46
+      hoehenmeter: 23
+      tiefster_punkt_m: 832
+      hoechster_punkt_m: 839
+      url: https://module.tourinfra.com/ammergau/details.php?id=616658
+      geprueft_am: '2026-12-02'
+    '616659':
+      dauer_min: 80
+      hoehenmeter: 28
+      tiefster_punkt_m: 827
+      hoechster_punkt_m: 839
+      url: https://module.tourinfra.com/ammergau/details.php?id=616659
+      geprueft_am: '2026-12-02'
+    '616660':
+      dauer_min: 40
+      hoehenmeter: 37
+      tiefster_punkt_m: 835
+      hoechster_punkt_m: 876
+      url: https://module.tourinfra.com/ammergau/details.php?id=616660
+      geprueft_am: '2026-12-02'
   bayerischer-wald:
     '115133':
       dauer_min: 40
@@ -9102,6 +9303,134 @@ quellen:
         url: https://www.webcams.travel/webcam/1590018523
       url: https://module.tourinfra.com/fichtelgebirge/details.php?id=61422
       geprueft_am: '2026-11-28'
+  fraenkische-schweiz:
+    '101076':
+      dauer_min: 90
+      hoehenmeter: 122
+      tiefster_punkt_m: 449
+      hoechster_punkt_m: 494
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Schnaittach › Nordosten: Verein zur Förderung des Segelflug-Club Lauf e.V. - Lauf-Lillinghof Airport'
+        url: https://www.webcams.travel/webcam/1582545978
+      - name: Neunkirchen am Brand › Nordosten
+        url: https://www.webcams.travel/webcam/1680940092
+      - name: Neunkirchen am Brand › Westen
+        url: https://www.webcams.travel/webcam/1680940517
+      - name: 'Hetzendorf › Norden: Bayern, Deutschland'
+        url: https://www.webcams.travel/webcam/1517235650
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=101076
+      geprueft_am: '2026-12-02'
+    '101127':
+      dauer_min: 20
+      hoehenmeter: 32
+      tiefster_punkt_m: 473
+      hoechster_punkt_m: 490
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Schnaittach › Nordosten: Verein zur Förderung des Segelflug-Club Lauf e.V. - Lauf-Lillinghof Airport'
+        url: https://www.webcams.travel/webcam/1582545978
+      - name: Neunkirchen am Brand › Nordosten
+        url: https://www.webcams.travel/webcam/1680940092
+      - name: Neunkirchen am Brand › Westen
+        url: https://www.webcams.travel/webcam/1680940517
+      - name: 'Hetzendorf › Norden: Bayern, Deutschland'
+        url: https://www.webcams.travel/webcam/1517235650
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=101127
+      geprueft_am: '2026-12-02'
+    '101131':
+      dauer_min: 15
+      hoehenmeter: 32
+      tiefster_punkt_m: 473
+      hoechster_punkt_m: 490
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Schnaittach › Nordosten: Verein zur Förderung des Segelflug-Club Lauf e.V. - Lauf-Lillinghof Airport'
+        url: https://www.webcams.travel/webcam/1582545978
+      - name: Neunkirchen am Brand › Nordosten
+        url: https://www.webcams.travel/webcam/1680940092
+      - name: Neunkirchen am Brand › Westen
+        url: https://www.webcams.travel/webcam/1680940517
+      - name: 'Hetzendorf › Norden: Bayern, Deutschland'
+        url: https://www.webcams.travel/webcam/1517235650
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=101131
+      geprueft_am: '2026-12-02'
+    '88581':
+      dauer_min: 30
+      hoehenmeter: 47
+      tiefster_punkt_m: 450
+      hoechster_punkt_m: 493
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Siegmannsbrunn › Westen: Skywalk Pottenstein'
+        url: https://www.webcams.travel/webcam/1232544631
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913189
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913188
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913197
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88581
+      geprueft_am: '2026-12-02'
+    '88582':
+      dauer_min: 180
+      hoehenmeter: 326
+      tiefster_punkt_m: 450
+      hoechster_punkt_m: 572
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Siegmannsbrunn › Westen: Skywalk Pottenstein'
+        url: https://www.webcams.travel/webcam/1232544631
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913189
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913188
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913197
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88582
+      geprueft_am: '2026-12-02'
+    '88584':
+      dauer_min: 10
+      hoehenmeter: 3
+      tiefster_punkt_m: 478
+      hoechster_punkt_m: 513
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Siegmannsbrunn › Westen: Skywalk Pottenstein'
+        url: https://www.webcams.travel/webcam/1232544631
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913189
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913188
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913197
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88584
+      geprueft_am: '2026-12-02'
+    '88586':
+      dauer_min: 40
+      hoehenmeter: 78
+      tiefster_punkt_m: 424
+      hoechster_punkt_m: 454
+      merkmale:
+      - einkehr
+      - kostenlos
+      webcams:
+      - name: 'Siegmannsbrunn › Westen: Skywalk Pottenstein'
+        url: https://www.webcams.travel/webcam/1232544631
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913189
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913188
+      - name: 'Pottenstein: Sommerrodelbahn'
+        url: https://www.webcams.travel/webcam/1793913197
+      url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88586
+      geprueft_am: '2026-12-02'
   gastein:
     '181588':
       dauer_min: 30

@@ -48,7 +48,7 @@ def roh(key: str) -> list[dict]:
 
 def test_alle_tourinfra_quellen_haben_einen_schnappschuss():
     assert set(QUELLEN) == {"chiemgau", "tannheimer", "seefeld-tourinfra", "engadin", "davos-klosters",
-                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge"}  # P44
+                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen", "fraenkische-schweiz"}  # P44, P45, P46
     for key in QUELLEN:
         assert lauf(key).loipen, key
 
@@ -396,7 +396,7 @@ def test_d25_saisonpruefung_legt_hunde_und_beleuchtung_vor():
     licht = [a for a in angaben if a.art == "Beleuchtung"]
     assert {a.gebiet for a in hunde} >= {"Bayrischzell", "Faistenau"}
     assert any(a.gebiet == "Sachrang" and a.url == "https://www.aschau.de/langlauf" for a in licht)
-    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28") for a in hunde + licht)
+    assert all(a.geprueft_am in ("2026-11-27", "2026-11-28", "2026-12-02") for a in hunde + licht)
 
 
 @pytest.mark.req("D9", ak=1)
@@ -453,3 +453,14 @@ def test_d25_etappe7_schweiz_suedtirol_und_keine_feratel_player_mehr_ausser_hohe
     assert any(a.gebiet == "Toblach" and a.art == "Verleih" for a in angaben)
     player = [a.url for a in angaben if a.art == "Webcam" and "webtv.feratel.com" in (a.url or "")]
     assert player == ["https://webtv.feratel.com/webtv/?design=v5&cam=5687"]  # Hohe Salve: keine Ansichtsseite bekannt
+
+
+@pytest.mark.req("D26", ak=[1, 3])
+def test_d26_parkinfo_je_gebiet_in_konfig_und_saisonpruefung():
+    from loipen import saison
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    pg = gebiete["tannheimer-tal"]["parken_gebiet"]
+    assert pg["url"].startswith("https://www.tannheimertal.com") and "lat" not in pg
+    parken = [a for a in saison.lade(CONFIG_DIR) if a.art == "Parken"]
+    assert {a.gebiet for a in parken} >= {"Tannheimer Tal", "Oberstdorf"}
+    assert all(a.url and a.geprueft_am == "2026-11-28" for a in parken)

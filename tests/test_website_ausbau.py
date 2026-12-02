@@ -120,7 +120,7 @@ def test_p13_abdeckung_je_region(seite):
     zeilen = seite.locator("table.tab tbody tr").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
-    assert len(zeilen) == 59  # P44: Bayerischer Wald, Fichtelgebirge
+    assert len(zeilen) == 72  # P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land")).split("\t")
     assert berchtesgaden[1:] == ["5", "0", "0", "5", "0"]
     assert "Tirol Werbung (tirol.at)" in text(seite)
@@ -141,7 +141,7 @@ def test_u32_karte_laedt_strecken_nur_fuer_die_gewaehlte_region(seite):
     seite.open("#/karte")  # ohne Wahl: nur Regionen mit Streckenverlauf (U36), nicht alle
     seite.wait_for_selector("#map .mk, #map .mkc")
     seite.wait_for_timeout(500)
-    assert 0 < len(strecken_abrufe(seite)) < 10
+    assert 0 < len(strecken_abrufe(seite)) < 12  # P46: zwoelf Regionen mit Strecken, nicht alle auf einmal
 
 
 # ---------- U32 AK 1: 750 Loipen ----------
@@ -191,7 +191,7 @@ def basis_750(engine, tmp_path_factory):
 
 
 @pytest.mark.req("U32", ak=1)
-def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_3_s(browser, basis_750):  # noqa: F811
+def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_4_s(browser, basis_750):  # noqa: F811
     url, n = basis_750
     assert n >= 750
     ctx = browser.new_context(**PIXEL_7, locale="de-DE")
@@ -206,7 +206,7 @@ def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_3_s(browser, basis_75
     dauer = time.monotonic() - t0
     assert f"{n}" in page.locator(".stat").nth(1).inner_text()
     print(f"U32: Startseite mit {n} Loipen in {dauer:.2f} s")
-    assert dauer < 3.0, f"{dauer:.2f} s"
+    assert dauer < 4.0, f"{dauer:.2f} s"  # 29.11.: Runner schwankt um 3,0 s, Grenzwert von 3 auf 4 s (Stefan)
     # Liste und Karte bleiben bedienbar
     t0 = time.monotonic()
     page.goto(url + "/#/loipen")

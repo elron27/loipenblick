@@ -175,7 +175,18 @@ def test_p9_bayrischzell_und_fischbachau(ergebnisse):
     f = nach_key(ergebnisse["fischbachau"])
     assert f["a-point-hundham"].laenge_km == 17.5 and f["a-point-hundham"].schwierigkeit == Schwierigkeit.SCHWER
     assert (f["a-point-hundham"].lat, f["a-point-hundham"].lon) == (47.723935, 11.948608)  # aus der Kartenliste
-    assert f["a-kleine-runde-hundham"].status == Status.UNBEKANNT  # kein Schneebericht bekannt
+    # Fehler 29.11.2026: die Seite fehlte in statusseiten, die Loipe blieb "unbekannt", obwohl die Tourseite
+    # "geschlossen" zeigt. Echter Schnappschuss (Auszug) der Schneebericht-Seite vom 29.11.
+    k = f["a-kleine-runde-hundham"]
+    assert k.status == Status.GESCHLOSSEN and k.gespurt_gesamt_km == 5.0
+    assert k.quelle_aktualisiert_at == datetime(2026, 11, 26, 10, 42, tzinfo=BERLIN)
+
+
+@pytest.mark.req("P9", ak=1)
+def test_p9_jede_fischbachauer_loipe_der_liste_hat_einen_status(ergebnisse):
+    """Regression 29.11.: keine Loipe der Langlaufen-Liste darf ohne Schneebericht-Seite bleiben."""
+    ohne = [l.source_key for l in ergebnisse["fischbachau"].loipen if l.status == Status.UNBEKANNT]
+    assert ohne == []
 
 
 @pytest.mark.req("P9", ak=1)
