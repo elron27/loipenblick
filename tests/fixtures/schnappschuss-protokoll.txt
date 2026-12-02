@@ -1400,3 +1400,24 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
 404 https://mapsaas.intermaps.com/robots.txt
 200    80916 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
 ROBOTS-VERBOT https://data.bayerncloud.digital/
+# Lauf 2026-12-02 17:18 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://data.bayerncloud.digital/robots.txt
+ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
+200 https://bayerncloud.digital/robots.txt
+200    49124 tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+200    83413 tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+200    84413 tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+404 https://mapsaas.intermaps.com/robots.txt
+200    80916 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+ROBOTS-VERBOT https://data.bayerncloud.digital/
+404 https://www.frankenjura.com/robots.txt
+200        0 tests/fixtures/recherche-2026-12-02/frankenjura/loipen.html https://www.frankenjura.com/loipen
+200        0 tests/fixtures/recherche-2026-12-02/frankenjura/schneebericht.html https://www.frankenjura.com/schneebericht
+200 https://www.rhoen.de/robots.txt
+200   231609 tests/fixtures/recherche-2026-12-02/rhoen/loipen.html https://www.rhoen.de/aktiv/wintersport/langlauf
+404 https://www.frankenwald-tourismus.de/robots.txt
+404    35702 tests/fixtures/recherche-2026-12-02/frankenwald/loipen.html https://www.frankenwald-tourismus.de/winter/langlaufen
+200 https://www.oberpfaelzerwald.de/robots.txt
+404    54212 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/loipen.html https://www.oberpfaelzerwald.de/winter/langlaufen
+200 https://www.samerberg.de/robots.txt
+404    68435 tests/fixtures/recherche-2026-12-02/samerberg/loipen.html https://www.samerberg.de/winter/langlaufen

@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://samerberg.de/sitemap.xml
