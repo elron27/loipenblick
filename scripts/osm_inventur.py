@@ -45,7 +45,9 @@ def lade(land: str, ordner: Path) -> Path:
     pbf = ordner / f"{land}.osm.pbf"
     if pbf.exists():
         return pbf
-    for url in osm_auszug.AUSZUEGE[land]:
+    # Geofabrik war vom Runner aus oft nicht erreichbar: zusaetzlich der GWDG-Spiegel von Geofabrik
+    gwdg = f"https://ftp5.gwdg.de/pub/misc/openstreetmap/download.geofabrik.de/{land}-latest.osm.pbf"
+    for url in [*osm_auszug.AUSZUEGE[land], gwdg]:
         if isinstance(url, tuple):
             url = osm_auszug._aus_verzeichnis(*url)
             if not url:
