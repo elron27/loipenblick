@@ -57,6 +57,8 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ---
 
+> **Standardregel (Stefan, 02.12.2026):** Neue Quellen erst einbinden (`nur_test`, nicht öffentlich, robots/Bedingungen beachtet), danach die Betreiber um Erlaubnis fragen. Erlaubnismails werden nur vorbereitet, Stefan versendet sie. Siehe [AGENT.md](../AGENT.md) Abschnitt 8.
+
 ## 1. Offene Aufgaben nach Priorität
 
 ### Priorität 1: bis zum Livegang am 11.12.
