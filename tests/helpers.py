@@ -129,6 +129,8 @@ SEITEN_QUELLEN = {
     "alpenwelt-karwendel": {"loipen-pistenbericht-bayern": "2026-11-30/loipen-pistenbericht-bayern.html"},
     "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
                        "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
+    # P48 (02.12.2026): Loipenportal
+    "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html"},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

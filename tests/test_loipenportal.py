@@ -1,0 +1,89 @@
+"""Loipenportal (P48): Schliersee und Allgaeu-Orte ohne eigene Quelle.
+
+Schnappschuesse vom 02.12.2026 (Workflow Schnappschuss): Schliersee, Immenstadt, Sonthofen, Blaichach und
+Oberstaufen stehen auf "Status unbekannt", Tegernsee, Bayrischzell, Fischbachau und Oberstdorf auf
+"geschlossen" bzw. (eine Loipe) "geoeffnet". Mock: keine. Ein offener Status mit Schneehoehe ist in den
+Seiten nicht vorhanden und wird nur mit einer abgeleiteten Seite getestet (ersetze).
+"""
+
+import pytest
+
+from loipen.adapters.loipenportal import LoipenportalAdapter
+from loipen.konfig import CONFIG_DIR, lade_yaml
+from loipen.models import Status, Technik
+from tests.helpers import FixtureFetcher, SEITEN_QUELLEN
+
+
+def quelle() -> dict:
+    return next(q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if q["key"] == "loipenportal")
+
+
+def lauf(ersetze=None):
+    q = quelle()
+    return LoipenportalAdapter().run(q["base_url"], q["config"],
+                                     FixtureFetcher("loipenportal", q["base_url"], seiten=SEITEN_QUELLEN["loipenportal"],
+                                                    ersetze=ersetze))
+
+
+@pytest.mark.req("P48", ak=1)
+def test_p48_nur_luecken_orte_und_alle_zugeordnet():
+    e = lauf()
+    assert e.vollstaendig and not e.warnungen
+    nach = {}
+    for d in e.loipen:
+        nach.setdefault(d.gebiet_slug, []).append(d)
+    assert set(nach) == {"schliersee", "immenstadt", "sonthofen", "blaichach", "oberstaufen"}
+    assert (len(nach["schliersee"]), len(nach["immenstadt"]), len(nach["sonthofen"]),
+            len(nach["blaichach"]), len(nach["oberstaufen"])) == (6, 18, 17, 4, 13)
+    gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert set(nach) <= gebiete
+
+
+@pytest.mark.req("P48", ak=2)
+def test_p48_status_unbekannt_bleibt_unbekannt_und_nie_offen():
+    e = lauf()
+    assert {d.status for d in e.loipen} == {Status.UNBEKANNT}
+    assert all(d.quelle_aktualisiert_at is None for d in e.loipen)
+    assert not any(d.unbekannte_begriffe for d in e.loipen)
+
+
+@pytest.mark.req("P48", ak=3)
+def test_p48_geschlossen_mit_stand_schneehoehe_und_spurlaenge():
+    """Echte Bloecke (Fischbachau, Tegernsee) mit abweichender gebiet_map: Stand, Schneehoehe, Laenge, Technik."""
+    q = quelle()
+    config = {**q["config"], "gebiet_map": {"Fischbachau": "fischbachau", "Tegernsee / Rottach-Egern": "rottach-egern"}}
+    e = LoipenportalAdapter().run(q["base_url"], config, FixtureFetcher(
+        "loipenportal", q["base_url"], seiten=SEITEN_QUELLEN["loipenportal"]))
+    assert {d.status for d in e.loipen} == {Status.GESCHLOSSEN}
+    mit_schnee = [d for d in e.loipen if d.schneehoehe_cm is not None]
+    assert mit_schnee and all(d.gebiet_slug == "fischbachau" and 0 < d.schneehoehe_cm < 30 for d in mit_schnee)
+    assert all(d.quelle_aktualisiert_at is not None for d in e.loipen)
+    ellmau = next(d for d in e.loipen if d.name == "Ellmaurunde")
+    assert ellmau.laenge_km == 5.1 and ellmau.technik == Technik.BEIDES
+    assert ellmau.quelle_aktualisiert_at.date().isoformat() == "2026-12-02"
+
+
+@pytest.mark.req("P48", ak=3)
+def test_p48_offener_status_aus_abgeleiteter_seite():
+    q = quelle()
+    html = FixtureFetcher("loipenportal", q["base_url"], seiten=SEITEN_QUELLEN["loipenportal"]).get(
+        q["base_url"] + "/tegernsee-schliersee")
+    ort = html.index("Schliersee</h5>")
+    block = html.rfind('data-status="0"', 0, ort)
+    abgeleitet = html[:block] + html[block:].replace('data-status="0"', 'data-status="1"', 1)
+    e = lauf(ersetze={"tegernsee-schliersee": abgeleitet})
+    offen = [d for d in e.loipen if d.status == Status.OFFEN]
+    assert len(offen) == 1 and offen[0].gebiet_slug == "schliersee"
+
+
+@pytest.mark.req("P48", ak=4)
+def test_p48_quelle_nur_test_und_niedrigster_rang():
+    q = quelle()
+    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["rang"] == 4
+    assert q["nutzung"]["robots"] == "erlaubt"
+
+
+@pytest.mark.req("P48", ak=5)
+def test_p48_seitenaufbau_geaendert_gibt_warnung():
+    e = lauf(ersetze={"tegernsee-schliersee": "<html></html>", "allgaeu": "<html></html>"})
+    assert not e.loipen and len(e.warnungen) == 2

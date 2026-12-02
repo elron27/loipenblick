@@ -1474,6 +1474,26 @@ quellen:
       default_gebiet: kochel-walchensee
       seiten: [a-loipe-kochel-a-see, a-loipe-walchensee]
 
+  - key: loipenportal
+    adapter: loipenportal
+    name: Loipenportal (Stiftung Sicherheit im Skisport, DSV)
+    base_url: https://www.loipenportal.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Das Loipenportal nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Anfrage an info@stiftung.ski vorbereitet (erlaubnis-mails-sis.md), noch nicht versendet. Allgaeu steht dort ueberall auf unbekannt."}
+    config:
+      seiten: [tegernsee-schliersee, allgaeu]
+      default_gebiet: schliersee
+      # Nur Orte ohne bessere eigene Quelle (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf fehlen mit Absicht)
+      gebiet_map:
+        Schliersee: schliersee
+        Immenstadt: immenstadt
+        Sonthofen: sonthofen
+        Blaichach: blaichach
+        Oberstaufen: oberstaufen
+
   # Oberaudorf und Kiefersfelden (30.11.2026, Stefan: "fehlen Loipen"): die Tourismusseiten nennen Loipen mit
   # Laenge, aber keinen Loipenbericht (Schneelage nur ueber bergfex, robots-gesperrt). Darum Handdaten ohne
   # Abruf, Status "unbekannt". Erlaubnis nicht angefragt, nur Fakten (Name, km), darum nur_test.
