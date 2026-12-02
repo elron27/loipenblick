@@ -48,7 +48,7 @@ def roh(key: str) -> list[dict]:
 
 def test_alle_tourinfra_quellen_haben_einen_schnappschuss():
     assert set(QUELLEN) == {"chiemgau", "tannheimer", "seefeld-tourinfra", "engadin", "davos-klosters",
-                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen"}  # P44, P45
+                            "goms", "gastein", "ramsau", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen", "fraenkische-schweiz"}  # P44, P45, P46
     for key in QUELLEN:
         assert lauf(key).loipen, key
 
