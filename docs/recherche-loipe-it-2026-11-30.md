@@ -55,3 +55,14 @@ Gelesen wurden die Seitentitel aller 332 Gebiete mit ID unter 9.500 und jedes 8.
 - **Strecken:** Länge und Höhenunterschied je Loipe stehen dort, kommen aber vermutlich aus der Quelle (Loipenportal oder OSM). Aus OSM bekommen wir sie selbst.
 
 Fazit: Ein Snapshot lohnt nicht. Die brauchbaren Lücken sind schon als Aufgaben bekannt; für jede gilt der Weg über die Originalquelle.
+
+## Nachtrag 2 (02.12.2026): Lauf über alle 4.067 Gebiete
+
+Gelesen wurden die Seitentitel (nur Gebietsname, nichts gespeichert, höchstens ca. 3 Abrufe pro Sekunde). Nach etwa 700 Abrufen antwortete loipe.it mit **HTTP 429 (zu viele Anfragen)**. Ich habe den Lauf dort beendet und nicht umgangen. Gelesen sind **377 Gebiete**, davon die gesamte kuratierte Gruppe (ID unter 9.500) und 45 aus der großen Gruppe; **rund 3.690 Gebiete der großen Gruppe (ID ab 11.000, vermutlich OSM-Import, weltweit) sind nicht gelesen.** Wer sie braucht, muss langsamer lesen (unter 1 Abruf pro Sekunde, einige Stunden) oder besser die Originalquelle (OSM) nutzen.
+
+Befunde aus den 377:
+- Die Tiroler Einträge sind Tourismusverbände (Region St. Johann, Hohe Salve, Brixental, Pillerseetal, Kitzbühel, Wilder Kaiser, Kufsteinerland, Kaiserwinkl, Wildschönau, Serfaus-Fiss-Ladis, Innsbruck, Imst, Achensee, Osttirol, Pitztal, Tiroler Oberland, St. Anton, Silberregion Karwendel, Paznaun, Ötztal, Wipptal, Zillertal, Stubaital, Alpbachtal, Hall-Wattens, Sölden). Das ist dieselbe Gliederung wie bei uns (tirol.at). Fehlendes Tirol gibt es nicht.
+- Bayern/Allgäu: Schliersee, Immenstadt, Sonthofen, Blaichach, Oberstaufen (jetzt über das Loipenportal als nur_test angebunden, P48), Hartpenning, Baierbrunn, Zugspitzland (Garmisch), Chiemgau Arena, Frankenwald, Bad Steben, Pressig, Gersfeld/Rhön.
+- Österreich: Radstadt-Altenmarkt, Hochkönig, Wurzeralm und Pyhrn-Priel, Langlaufzentrum Rettenbachalm (OÖ), Höhenloipe Bodental (Kärnten).
+- Alles andere sind Thüringer Wald, Harz, Schwarzwald, Sauerland, Frankreich, Nordamerika, Finnland, Italien. Die Schweiz ist nur mit Engadin, Einsiedeln, Rothenthurm, Gantrisch, Flumserberg u. a. vertreten.
+- Ergebnis für uns: loipe.it enthält im Alpenraum **nichts, was wir nicht auch aus eigenen Originalquellen bekommen**. Die Menge kommt vom weltweiten Import, nicht von besseren Daten.
