@@ -101,3 +101,7 @@ Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
 4. **Erledigt:** Wird ein Punkt erledigt, wird er abgehakt und, wenn nötig, mit Datum und PR unter „Erledigt“ eingetragen. Der Koordinator hakt ab, was ohne PR geschah (Stefans Schritte, Antworten Dritter).
 5. **Der Koordinator** prüft beim Verteilen eines Auftrags, ob der Auftrag neuen Stefan-Bedarf erzeugt, und lässt ihn eintragen; im Auftrag steht dann die Zeile „Projektplan: Stefan-Punkte und Kontaktanfragen eintragen“.
 6. Auch hier gilt: nur Namen von `.env`-Einträgen, nie Werte; keine Zugangsdaten.
+
+## 8. Quellen: erst einbinden, dann fragen
+
+Gilt für alle Threads (Stefan, 02.12.2026, CLAUDE.md Regel 20). Eine neue Quelle wird zuerst als `nur_test` angebunden, mit Fixture-Regressionstest, und erst danach um Erlaubnis gefragt. Die Erlaubnis-Mail bereitet der Thread vor und legt sie in `livegang/vorbereitung/` ab, Stefan versendet sie. `nur_test` bleibt unsichtbar für die öffentliche Seite. Nicht angebunden werden Quellen, deren robots.txt den Abruf sperrt, und Bezahldienste (z. B. Intermaps ohne Vertrag).

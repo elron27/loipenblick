@@ -44,6 +44,7 @@
 
 18. Neues Fachgebiet: Blindspot-Pass, verbesserter Prompt mit Reihenfolge und Plan-Stopp, keine Umsetzung vor Freigabe. Bei Visuellem gibt es vier Designs zur Auswahl.
 19. Ein freigegebener Plan wird selbstständig umgesetzt. Nachgefragt wird nur, wenn keine eigene Lösung möglich ist.
+20. **Erst einbinden, dann fragen:** Neue Quellen werden zuerst technisch angebunden (Parser, Fixture-Test, `erlaubnis: nur_test`) und erst danach um Erlaubnis gefragt; die Mail wird vorbereitet, Stefan versendet. `nur_test` heißt: nur auf der Testseite sichtbar, nicht öffentlich, kein Beitrag zur Livegang-Seite. Öffentlich gezeigt wird eine Quelle erst nach Zustimmung oder nach der vereinbarten Frist (siehe Quellen-Regel). Ausnahme: Quellen, deren robots.txt den Abruf verbietet, und Bezahldienste werden nicht angebunden. *(Stefans Regel vom 2026-12-02)*
 
 ---
 *Bewusst nicht übernommen (gilt nur für API-Entwickler, nicht für unsere Zusammenarbeit): `max_tokens`, Prompt-Cache, Thinking-Display-Modi, Refusal-Klassifikatoren.*
