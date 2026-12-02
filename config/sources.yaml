@@ -1508,3 +1508,100 @@ quellen:
            schwierigkeit: leicht,
            hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27.",
            url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}
+
+  # Nordschwarzwald (P46, 2.12.2026): zwei strukturierte Loipenberichte mit Zustand und Stand. Keine Erlaubnis angefragt
+  # (Kontakte: Stiftung Sicherheit im Skisport, Loipenfoerderverein Freudenstadt), darum nur_test. Das Portal fuehrt
+  # dieselben Loipen wie der Verein (Kniebis, Zollstock); bei Dubletten gewinnt der Verein (Rang 2).
+  - key: freudenstadt-loipen
+    adapter: freudenstadt
+    name: Loipenförderverein Freudenstadt (Loipenbericht)
+    base_url: https://www.freudenstadt-loipen.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht des Loipenfördervereins Freudenstadt nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum und Datenschutz ohne Aussage zu automatischer Nutzung; Erlaubnis noch nicht angefragt (info@freudenstadt-loipen.de)"}
+    config:
+      pfad: /
+      default_gebiet: kniebis-freudenstadt
+
+  - key: loipenportal-nordschwarzwald
+    adapter: loipenportal_nordschwarzwald
+    name: Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport)
+    base_url: http://www.loipenportal.de
+    art: portal
+    rang: 3
+    strecke_hinweis: "Das Loipenportal Nordschwarzwald nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum nur mit Haftungsbeschraenkung; Erlaubnis noch nicht angefragt (info@stiftung.ski)"}
+    config:
+      pfad: /nordschwarzwald
+      default_gebiet: kniebis-freudenstadt
+      # Verbindungsstuecke (je Richtung ein Eintrag) sind keine Loipen
+      ueberspringen: [Verbindung]
+      gebiet_map:
+        Kniebis / Freudenstadt: kniebis-freudenstadt
+        Skifernwanderweg: kniebis-freudenstadt
+        Obertal-Buhlbach: obertal-buhlbach
+        Bad Peterstal-Griesbach: bad-peterstal-griesbach
+        Baiersbronn / Seebach: baiersbronn-seebach
+        Forbach: forbach-herrenwies
+        Unterstmatt: unterstmatt
+
+  # Schwaebische Alb (P47, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
+  # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter). Keine Erlaubnis angefragt.
+  - key: alb-sphaere
+    adapter: alb_sphaere
+    name: Sphäre-Online Loipen- und Schneebericht Schwäbische Alb
+    base_url: http://www.biosphaere-alb.com
+    art: portal
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht von Sphäre-Online nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt fehlt (404) = keine Sperre; Quelle ist ein Verlagsbeitrag (Sphäre-Verlag, CopyWrite); Erlaubnis noch nicht angefragt (info@biosphaere-alb.com)"}
+    config:
+      pfad: /wordpress/?p=914
+      default_gebiet: westerheim
+      loipen:
+        - {key: alb-westerheim-albbad-loipe, zeile: "Westerheim", gebiet: westerheim, name: "Albbad-Loipe", laenge_km: 10, technik: beides}
+        - {key: alb-westerheim-hohlen-loipe-schertelshohlen, zeile: "Westerheim", gebiet: westerheim, name: "Höhlen-Loipe (Schertelshöhlen)", laenge_km: 13, technik: klassisch}
+        - {key: alb-st-johann-alb-hesselbuch-loipe, zeile: "St. Johann", gebiet: st-johann-alb, name: "Hesselbuch-Loipe", laenge_km: 6, technik: klassisch}
+        - {key: alb-st-johann-alb-tales-loipe, zeile: "St. Johann", gebiet: st-johann-alb, name: "Täles-Loipe", laenge_km: 3, technik: klassisch}
+        - {key: alb-roemerstein-romerstein-loipe, zeile: "Römerstein", gebiet: roemerstein, name: "Römerstein-Loipe", laenge_km: 14, technik: beides}
+        - {key: alb-roemerstein-hesellift-loipe, zeile: "Römerstein", gebiet: roemerstein, name: "Hesellift-Loipe", laenge_km: 3.5, technik: skating}
+        - {key: alb-roemerstein-fuchslocher-loipe, zeile: "Römerstein", gebiet: roemerstein, name: "Fuchslöcher-Loipe", laenge_km: 3.0, technik: beides}
+        - {key: alb-roemerstein-aglishardt-loipen, zeile: "Römerstein", gebiet: roemerstein, name: "Aglishardt-Loipen", technik: klassisch}
+        - {key: alb-muensingen-alenbrunnen-loipe, zeile: "Münsingen", gebiet: muensingen, name: "Alenbrunnen-Loipe", technik: klassisch}
+        - {key: alb-muensingen-beutenlay-loipe, zeile: "Münsingen", gebiet: muensingen, name: "Beutenlay-Loipe", technik: beides}
+        - {key: alb-muensingen-heutal-loipe, zeile: "Münsingen", gebiet: muensingen, name: "Heutal-Loipe", technik: beides}
+        - {key: alb-muensingen-lautertal-loipe-buttenhausen, zeile: "Münsingen", gebiet: muensingen, name: "Lautertal-Loipe (Buttenhausen)", technik: klassisch}
+        - {key: alb-muensingen-bremelauer-loipe, zeile: "Münsingen", gebiet: muensingen, name: "Bremelauer-Loipe", technik: beides}
+        - {key: alb-muensingen-panorama-loipe-dottingen, zeile: "Münsingen", gebiet: muensingen, name: "Panorama-Loipe (Dottingen)", technik: klassisch}
+        - {key: alb-muensingen-buchhalden-loipe-dottingen, zeile: "Münsingen", gebiet: muensingen, name: "Buchhalden-Loipe (Dottingen)", technik: klassisch}
+        - {key: alb-muensingen-eisenruttel-loipe-dottingen, zeile: "Münsingen", gebiet: muensingen, name: "Eisenrüttel-Loipe (Dottingen)", technik: klassisch}
+        - {key: alb-muensingen-katzenloch-loipe-dottingen, zeile: "Münsingen", gebiet: muensingen, name: "Katzenloch-Loipe (Dottingen)", technik: beides}
+        - {key: alb-muensingen-buchtal-loipe-magolsheim, zeile: "Münsingen", gebiet: muensingen, name: "Buchtal-Loipe (Magolsheim)", technik: klassisch}
+        - {key: alb-muensingen-rummeltal-loipe-magolsheim, zeile: "Münsingen", gebiet: muensingen, name: "Rummeltal-Loipe (Magolsheim)", technik: klassisch}
+        - {key: alb-mehrstetten-berg-loipe, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Berg-Loipe", laenge_km: 7, technik: klassisch}
+        - {key: alb-mehrstetten-bodenhau-loipe, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Bodenhau-Loipe", laenge_km: 5, technik: klassisch}
+        - {key: alb-mehrstetten-bottental-loipe, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Böttental-Loipe", laenge_km: 12, technik: klassisch}
+        - {key: alb-mehrstetten-fohlenhof-loipe, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Fohlenhof-Loipe", laenge_km: 5, technik: klassisch}
+        - {key: alb-mehrstetten-skating-loipe-beim-skilift, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Skating-Loipe beim Skilift", laenge_km: 5, technik: skating}
+        - {key: alb-mehrstetten-wiesenburren-loipe, zeile: "Mehrstetten", gebiet: mehrstetten, name: "Wiesenburren-Loipe", laenge_km: 1.5, technik: klassisch}
+        - {key: alb-lenningen-schopfloch-pfulb-loipe, zeile: "Lenningen-Schopfloch", gebiet: lenningen-schopfloch, name: "Pfulb-Loipe", technik: unbekannt}
+        - {key: alb-lenningen-schopfloch-asch-loipe, zeile: "Lenningen-Schopfloch", gebiet: lenningen-schopfloch, name: "Asch-Loipe", technik: unbekannt}
+        - {key: alb-lenningen-schopfloch-berghau-loipe, zeile: "Lenningen-Schopfloch", gebiet: lenningen-schopfloch, name: "Berghau-Loipe", technik: unbekannt}
+        - {key: alb-laichingen-ramsloh-loipe, zeile: "Laichingen", gebiet: laichingen, name: "Ramsloh-Loipe", laenge_km: 5, technik: beides}
+        - {key: alb-laichingen-flutlicht-loipe, zeile: "Laichingen", gebiet: laichingen, name: "Flutlicht-Loipe", laenge_km: 4, technik: skating, nachtloipe: true}
+        - {key: alb-laichingen-loipe-laichingen-6-km, zeile: "Laichingen", gebiet: laichingen, name: "Loipe Laichingen 6 km", laenge_km: 6, technik: klassisch}
+        - {key: alb-laichingen-loipe-laichingen-12-km, zeile: "Laichingen", gebiet: laichingen, name: "Loipe Laichingen 12 km", laenge_km: 12, technik: klassisch}
+        - {key: alb-heroldstatt-heroldstatt-ost-7-5-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Heroldstatt Ost 7,5 km", laenge_km: 7.5, technik: klassisch}
+        - {key: alb-heroldstatt-heroldstatt-ost-9-5-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Heroldstatt Ost 9,5 km", laenge_km: 9.5, technik: klassisch}
+        - {key: alb-heroldstatt-heroldstatt-ost-11-5-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Heroldstatt Ost 11,5 km", laenge_km: 11.5, technik: klassisch}
+        - {key: alb-heroldstatt-heroldstatt-west-9-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Heroldstatt West 9 km", laenge_km: 9, technik: klassisch}
+        - {key: alb-heroldstatt-heroldstatt-nord-14-5-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Heroldstatt Nord 14,5 km", laenge_km: 14.5, technik: klassisch}
+        - {key: alb-heroldstatt-skating-loipe-heroldstatt-4-km, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Skating-Loipe Heroldstatt 4 km", laenge_km: 4, technik: skating}
+        - {key: alb-heroldstatt-skating-arena-suppinger-tal, zeile: "Heroldstatt Ost", gebiet: heroldstatt, name: "Skating-Arena Suppinger Tal", laenge_km: 6, technik: skating}
+        - {key: alb-grabenstetten-klassik-loipe-grabenstetten, zeile: "Grabenstetten", gebiet: grabenstetten, name: "Klassik-Loipe Grabenstetten", laenge_km: 20, technik: klassisch}
+        - {key: alb-blaubeuren-seissen-loipe-blaubeuren-seisen, zeile: "Blaubeuren-Seißen", gebiet: blaubeuren-seissen, name: "Loipe Blaubeuren-Seißen", technik: klassisch}
+        - {key: alb-wiesensteig-blasiberg-loipe, zeile: "Wiesensteig", gebiet: wiesensteig, name: "Bläsiberg-Loipe", laenge_km: 2, technik: unbekannt}

@@ -20,3 +20,22 @@ tests/fixtures/recherche-2026-12-02/bw/belchen-schneebericht.html https://www.sc
 tests/fixtures/recherche-2026-12-02/bw/westerheim-winteraktivitaeten.html https://www.westerheim.de/freizeit-tourismus/freizeitangebote/winteraktivitaeten
 tests/fixtures/recherche-2026-12-02/bw/kaltenbronn-langlauf.html https://infozentrum-kaltenbronn.de/langlauf-winter/
 tests/fixtures/recherche-2026-12-02/bw/dobel-loipen.html https://www.dobel.de/dobel-im-winter/loipen
+# Runde 34 (2.12.2026): Hochschwarzwald (toubiz-Liste Seiten 2-12, Detailseiten fuer den Zustand), Schwarzwald-Schneebericht-Teilseiten
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p2.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=2
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p3.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=3
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p4.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=4
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p5.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=5
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p6.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=6
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p7.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=7
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p8.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=8
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p9.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=9
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p10.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=10
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p11.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=11
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-loipen-p12.html https://www.hochschwarzwald.de/planen-buchen/touren-finden/langlauf-loipen?page=12
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-adlerwald-loipe.html https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-farnbergloipe.html https://www.hochschwarzwald.de/touren/farnbergloipe-49ca6aaf55
+tests/fixtures/recherche-2026-12-02/bw2/hochschwarzwald-tour-aeulemer-kreuz-spur.html https://www.hochschwarzwald.de/touren/aeulemer-kreuz-spur-20bac44712
+tests/fixtures/recherche-2026-12-02/bw2/schwarzwald-tourismus-tour-farnbergloipe.html https://www.schwarzwald-tourismus.info/touren/farnbergloipe-49ca6aaf55
+tests/fixtures/recherche-2026-12-02/bw2/kaltenbronn-start.html https://infozentrum-kaltenbronn.de/
+tests/fixtures/recherche-2026-12-02/bw2/unterstmatt-pistenbericht.html https://unterstmatt.de/pistenbericht/
+tests/fixtures/recherche-2026-12-02/bw2/notschrei-start.html https://www.notschrei-skilifte.de/
