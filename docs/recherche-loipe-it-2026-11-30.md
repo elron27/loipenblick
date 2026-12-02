@@ -66,3 +66,19 @@ Befunde aus den 377:
 - Österreich: Radstadt-Altenmarkt, Hochkönig, Wurzeralm und Pyhrn-Priel, Langlaufzentrum Rettenbachalm (OÖ), Höhenloipe Bodental (Kärnten).
 - Alles andere sind Thüringer Wald, Harz, Schwarzwald, Sauerland, Frankreich, Nordamerika, Finnland, Italien. Die Schweiz ist nur mit Engadin, Einsiedeln, Rothenthurm, Gantrisch, Flumserberg u. a. vertreten.
 - Ergebnis für uns: loipe.it enthält im Alpenraum **nichts, was wir nicht auch aus eigenen Originalquellen bekommen**. Die Menge kommt vom weltweiten Import, nicht von besseren Daten.
+
+## Nachtrag 3 (02.12.2026): Lücken einbinden, Stand je Gebiet
+
+Auftrag: alles einbinden, was geht (nur_test), danach fragen. Ergebnis der Quellensuche (WebSearch, Seitenabruf; loipe.it selbst war ab hier wegen HTTP 429 nicht mehr lesbar und wird nicht weiter abgefragt):
+
+| Gebiet | Schon bei uns? | Mögliche Quelle | Ergebnis |
+|---|---|---|---|
+| Baierbrunn, Chiemgau Arena, Zugspitzland, Frankenwald (Kleintettau) | ja (OSM-Lage, tourinfra, Tirol-Ortsseiten) | – | nichts zu tun |
+| Hartpenning (Holzkirchen) | Holzkirchen als OSM-Lage (Bayern-Inventur) | Gemeinde-Tourenseiten (destination.one) ohne Status | kein Status online, nichts anzubinden |
+| Bad Steben, Pressig (Frankenwald) | nein | keine Statusquelle gefunden | offen, Tourismuszentrale Frankenwald anfragen (Kontaktliste) |
+| Radstadt-Altenmarkt, Hochkönig (Salzburg) | nein | Salzburger Sportwelt und Hochkönig-Seiten brauchen JavaScript, nennen keine Loipenstatus | nur bergfex, nicht anbindbar |
+| Wurzeralm, Spital am Pyhrn (OÖ) | nein | oberoesterreich.at-Einzelseiten (Tourenpunkte), kein Status | nicht anbindbar |
+| Rettenbachalm / Bad Ischl | nein | salzkammergut.at „Loipenberichte“ lädt per JavaScript nach; robots erlaubt (Crawl-delay 5), keine Nutzungsbedingungen genannt | **Kandidat**, braucht einen Browser-Schnappschuss, um die nachgeladene JSON-Adresse zu finden |
+| Bodental, Wörthersee-Rosental u. a. Kärnten | nein | kaernten.at/service/wetter/loipenberichte: Status im HTML, aber laut Seite **Daten von bergfex** | bergfex ist robots-gesperrt, die Seite wäre eine Umgehung. Entscheidung bei Stefan (gehört zur offenen Frage „Lungau/Kärnten-Rest nur bergfex“) |
+
+Nächster Schritt: salzkammergut.at mit dem Browser-Schnappschuss (Netzwerk-Log) untersuchen, wenn der Mac wieder verbunden ist. Für alles andere gibt es heute keine Quelle, die wir sauber anbinden könnten.
