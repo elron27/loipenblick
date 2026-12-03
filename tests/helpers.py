@@ -136,8 +136,77 @@ SEITEN_QUELLEN = {
 }
 
 
+# Issue #93: Das Laden aller Beispielseiten dauert etwa 22 Sekunden und lief bisher in jedem Test neu. Der
+# geladene Stand wird deshalb nach dem ersten echten Laden als Abzug im Speicher gehalten und in allen
+# weiteren Tests (leere Datenbank, gleiche Argumente) in Millisekunden zurueckgespielt.
+_ABZUG: dict = {}
+
+
+def _tabellen():
+    from loipen.models import Base
+
+    return Base.metadata.sorted_tables
+
+
+def _rohverbindung(session):
+    return session.connection().connection.driver_connection
+
+
+def _datenbank_leer(session) -> bool:
+    from sqlalchemy import text
+
+    return all(session.execute(text(f'SELECT NOT EXISTS (SELECT 1 FROM "{t.name}")')).scalar() for t in _tabellen())
+
+
+def _abzug_ziehen(session) -> list[tuple[str, bytes]]:
+    from sqlalchemy import text
+
+    session.flush()
+    roh = _rohverbindung(session)
+    abzug = []
+    for t in _tabellen():
+        if session.execute(text(f'SELECT NOT EXISTS (SELECT 1 FROM "{t.name}")')).scalar():
+            continue
+        spalten = ", ".join(f'"{c.name}"' for c in t.columns)
+        with roh.cursor() as cur, cur.copy(f'COPY "{t.name}" ({spalten}) TO STDOUT') as kopie:
+            abzug.append((t.name, b"".join(bytes(teil) for teil in kopie)))
+    return abzug
+
+
+def _abzug_einspielen(session, abzug) -> None:
+    from sqlalchemy import text
+
+    roh = _rohverbindung(session)
+    tabellen = {t.name: t for t in _tabellen()}
+    for name, daten in abzug:
+        t = tabellen[name]
+        spalten = ", ".join(f'"{c.name}"' for c in t.columns)
+        with roh.cursor() as cur, cur.copy(f'COPY "{name}" ({spalten}) FROM STDIN') as kopie:
+            kopie.write(daten)
+        for c in t.columns:  # Zaehler hinter die eingespielten Kennungen setzen
+            if c.autoincrement is True or (c.primary_key and c.type.python_type is int):
+                seq = session.execute(text("SELECT pg_get_serial_sequence(:t, :c)"), {"t": name, "c": c.name}).scalar()
+                if seq:
+                    session.execute(text(f'SELECT setval(:s, GREATEST((SELECT COALESCE(MAX("{c.name}"), 1) FROM "{name}"), '
+                                         "(SELECT last_value FROM " + seq + ")))"), {"s": seq})
+
+
 def lade_alle_fixtures(session, jetzt, mit_wetter: bool = True) -> None:
-    """Alle Quellen aus den Beispielseiten abrufen, dazu (erfundenes) Wetter im DWD- und Bright-Sky-Format."""
+    """Alle Quellen aus den Beispielseiten abrufen, dazu (erfundenes) Wetter im DWD- und Bright-Sky-Format.
+
+    Mit leerer Datenbank und schon einmal geladenen gleichen Argumenten wird der gemerkte Stand eingespielt."""
+    schluessel = (jetzt, mit_wetter)
+    if schluessel in _ABZUG and _datenbank_leer(session):
+        _abzug_einspielen(session, _ABZUG[schluessel])
+        session.expire_all()
+        return
+    leer = _datenbank_leer(session)
+    _lade_alle_fixtures(session, jetzt, mit_wetter)
+    if leer:
+        _ABZUG[schluessel] = _abzug_ziehen(session)
+
+
+def _lade_alle_fixtures(session, jetzt, mit_wetter: bool = True) -> None:
     from sqlalchemy import select
 
     from loipen.ablauf import rufe_quelle_ab
