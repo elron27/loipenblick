@@ -173,6 +173,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **Let's Encrypt für die Hauptadresse** prüfen und „HTTP auf HTTPS“ an. Für test. läuft es schon. Wer: `Stefan`.
 - [ ] **kontakt@ / service@-Weiterleitung** endgültig prüfen. Wer: `Stefan`.
 - [ ] **UptimeRobot und Healthchecks** beim Livegang auf die Hauptadresse umstellen (für test. eingerichtet). Wer: `Stefan`.
+- [ ] **Testlauf weiter beschleunigen** (Rest von [Issue #93](https://github.com/elron27/loipenblick/issues/93)): `speichere_zustand` fragt je Loipe zweimal den letzten Zustand ab (auch im Betrieb langsamer als nötig), `pytest-xdist` mit eigener Testdatenbank je Worker. Nur, wenn der CI-Lauf nach dem Abzug noch zu lang ist. Wer: `Claude`.
 - [ ] **Mehr Angaben je Loipe für den Google-Index** ([Issue #54](https://github.com/elron27/loipenblick/issues/54)), Start Januar 2027 nach den ersten Search-Console-Daten. Wer: `Claude`.
 - [ ] **SEO Phasen 3–5** (Themenseiten, Outreach beim ersten großen Schneefall, Messen). Noch nicht freigegeben. Wer: `Stefan` gibt frei.
 - [ ] **Schneekarte:** 7 Tage Sammeln beobachten, Archive nachladen, danach vier Designs zur Auswahl. Wer: `Claude`, Auswahl `Stefan`.
@@ -195,6 +196,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 03.12. Testlauf beschleunigt ([Issue #93](https://github.com/elron27/loipenblick/issues/93)): die Beispieldaten werden einmal geladen und danach als Abzug zurückgespielt (21 s → 0,15 s je Test). Weitere Wege aus dem Issue (schnelleres `speichere_zustand`, `pytest-xdist`) bleiben offen, falls der CI-Lauf noch zu lang ist – PR (diese)
 - [x] 30.11. Frühstart verworfen (Stefan): kein Schalter für einen Livegang vor dem 11.12., PR #83 geschlossen. Livegang bleibt wie geplant nach der Antwortfrist – PR (diese)
 - [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
 - [x] 02.12. Bayern-Bestandsaufnahme und Inventur: OSM-Inventur Bayern/Baden-Württemberg (Workflow `Inventur`), tourinfra-Probe mit 84 Kürzeln (neu: Fränkische Schweiz, 7 Loipen, nur Testseite), 43 OSM-Lage-Gebiete ohne Status (P46, P47, nur Testseite) – PR #87
