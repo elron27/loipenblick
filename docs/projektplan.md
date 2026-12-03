@@ -196,6 +196,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 03.12. Talprofil: kleine Striche unter den Ortsnamen entfernt ([Issue #94](https://github.com/elron27/loipenblick/issues/94)). Die Verbindungslinie zur Nadel gibt es nur noch, wenn der Name sonst einer anderen Nadel näher stünde (U33 AK 2); Stefan hat Vorher/Nachher am 03.12. freigegeben – PR (diese)
 - [x] 03.12. Testlauf beschleunigt ([Issue #93](https://github.com/elron27/loipenblick/issues/93)): die Beispieldaten werden einmal geladen und danach als Abzug zurückgespielt (21 s → 0,15 s je Test). Weitere Wege aus dem Issue (schnelleres `speichere_zustand`, `pytest-xdist`) bleiben offen, falls der CI-Lauf noch zu lang ist – PR (diese)
 - [x] 30.11. Frühstart verworfen (Stefan): kein Schalter für einen Livegang vor dem 11.12., PR #83 geschlossen. Livegang bleibt wie geplant nach der Antwortfrist – PR (diese)
 - [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)

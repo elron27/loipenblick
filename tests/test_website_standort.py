@@ -70,16 +70,25 @@ def test_u33_talprofil_ohne_ueberlappende_namen(seite, ort):
 
 
 @pytest.mark.req("U33", ak=2)
-def test_u33_ausweichende_namen_haben_eine_linie(seite):
+def test_u33_name_hat_nur_dann_eine_linie_wenn_er_sonst_zur_falschen_nadel_gehoerte(seite):
     seite.open("#/?ort=Tannheimer Tal")
     seite.wait_for_selector(".sky svg text.s-t", state="attached")
-    zeilen = seite.evaluate("""() => [...document.querySelectorAll('.sky svg a')].map(a => {
-      const t = a.querySelector('text'), c = a.querySelector('circle');
-      return {weg: Math.abs(+t.getAttribute('x') - +c.getAttribute('cx')) > 1 || +t.getAttribute('y') < +c.getAttribute('cy') - 19,
-              linie: !!a.querySelector('line.s-f')};
-    })""")
-    assert any(z["weg"] for z in zeilen)  # bei den engen Gebieten muss mindestens ein Name ausweichen
-    assert all(z["linie"] == z["weg"] for z in zeilen), zeilen
+    r = seite.evaluate("""() => {
+      const a = [...document.querySelectorAll('.sky svg a')];
+      const koepfe = a.map(x => x.querySelector('circle'));
+      const falsch = [], weg = [], unnoetig = [];
+      a.forEach((x, i) => {
+        const t = x.querySelector('text'), tx = +t.getAttribute('x'), ty = +t.getAttribute('y');
+        const d = koepfe.map(c => Math.hypot(+c.getAttribute('cx') - tx, +c.getAttribute('cy') - (ty - 4)));
+        const eigene = d.indexOf(Math.min(...d)) === i, linie = !!x.querySelector('line.s-f');
+        if (!eigene && !linie) falsch.push(t.textContent);  // wuerde zur falschen Nadel gehoeren
+        if (eigene && linie) unnoetig.push(t.textContent);  // Issue #94: kleiner Strich ohne Sinn
+        if (Math.abs(tx - +koepfe[i].getAttribute('cx')) > 1 || ty < +koepfe[i].getAttribute('cy') - 19) weg.push(t.textContent);
+      });
+      return {falsch, unnoetig, weg};
+    }""")
+    assert r["weg"]  # bei den engen Gebieten muss mindestens ein Name ausweichen
+    assert r["falsch"] == [] and r["unnoetig"] == [], r
 
 
 def test_talprofil_beschriftung_einzeln(seite):
