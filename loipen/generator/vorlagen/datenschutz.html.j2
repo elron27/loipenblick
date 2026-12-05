@@ -43,6 +43,12 @@
 <h2>Falsche Angaben melden</h2>
 <p>Über „Angabe falsch? Melden“ bei einer Loipe kannst du uns einen Hinweis schicken. Wir erhalten die Loipe, die Art des Fehlers, deinen Text und, nur wenn du sie angibst, deine E-Mail-Adresse für Rückfragen. Die Meldung geht per Mail an den Betreiber und wird gelöscht, sobald sie bearbeitet ist; die Kopie auf dem Webhoster löscht der nächste Abgleich. Rechtsgrundlage ist unser berechtigtes Interesse an richtigen Angaben (Art. 6 Abs. 1 lit. f DSGVO), bei Angabe einer Adresse deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Eine Meldung ändert den angezeigten Status nicht.</p>
 {% endif %}
+{% if meldungen %}
+<h2 id="langlaeufer-meldungen">Meldungen von Langläufern</h2>
+<p>Mit „Ich war heute da“ kannst du bei einer Loipe oder einem Gebiet melden, wie der Zustand war. Gespeichert werden die Loipe oder das Gebiet, der Zeitpunkt, deine drei Auswahlen (wann, Spur, Schnee) und, nur wenn du ihn schreibst, ein kurzer Text. Name, E-Mail-Adresse oder Fotos fragen wir nicht ab. <strong>Die Meldung ist sofort für alle Besucher sichtbar.</strong> Schreib deshalb nichts über andere Personen hinein.</p>
+<p>Die Meldung liegt auf dem Webspace und wird nach {{ meldungen_stunden or 72 }} Stunden samt Text gelöscht. Der Betreiber bekommt jede Meldung samt Text als Push-Nachricht über den Benachrichtigungsdienst ntfy, damit er unpassende Meldungen sofort entfernen kann. An seinen Rechner gehen nur die Auswahlen ohne Text, für die Statistik der Loipe. Gegen Spam zählt das Formular Meldungen je Internetanschluss. Dafür speichern wir nur einen verschlüsselten Prüfwert, der jeden Tag wechselt, für höchstens 24 Stunden. Rechtsgrundlage ist unser berechtigtes Interesse an aktuellen Angaben zum Loipenzustand und an einer missbrauchsfreien Seite (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>Unter jeder Meldung kannst du mit „beanstanden“ einen Hinweis schicken, wenn sie gegen die <a href="hinweise.html#regeln-meldungen">Regeln für Meldungen</a> verstößt. Wir erhalten die Meldung, den gewählten Grund und deine Begründung, falls du eine schreibst. Willst du eine eigene Meldung löschen lassen, schreib uns mit Loipe und Uhrzeit an die oben genannte Adresse.</p>
+{% endif %}
 
 {% if spenden %}
 <h2>Unterstützen über {{ spenden.anbieter }}</h2>

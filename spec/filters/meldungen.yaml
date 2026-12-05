@@ -1,0 +1,13 @@
+reqseq-filter: 1
+name: meldungen
+description: "Langläufer-Meldungen zum Loipenzustand (Plan vom 05.12.2026, E-46)"
+where:
+  all:
+    - property: umfang
+      op: eq
+      value: meldungen
+    - type: [system-requirement]
+    - status: [draft, approved]
+sort:
+  - by: kennung
+    order: asc

@@ -13,6 +13,16 @@
 <p><a class="btn" href="{{ spenden.url }}" rel="noopener noreferrer">Über {{ spenden.anbieter }} unterstützen</a></p>
 <p class="fine">Der Beitrag ist freiwillig und geht an den Betreiber als Privatperson. Er begründet keine Gegenleistung, keinen Anspruch auf bestimmte Funktionen oder Daten und keine Mitgliedschaft. Eine Spendenquittung ist nicht möglich, weil Loipenblick keine gemeinnützige Organisation ist. Der Link führt zu {{ spenden.anbieter }}; dort gelten dessen Bedingungen und Datenschutzerklärung.</p>
 
+{% endif %}{% if meldungen %}<h2 id="regeln-meldungen">Regeln für Meldungen von Langläufern</h2>
+<p>Meldungen von Langläufern sind eigene Beobachtungen von Besuchern. Wir prüfen sie nicht vorab. Der angezeigte Status jeder Loipe kommt weiter nur von der Quelle, eine Meldung ändert ihn nie.</p>
+<ul class="text-liste">
+  <li><strong>Nur zum Zustand der Loipe:</strong> Spur, Schnee, Hindernisse, Sperrungen, die du selbst gesehen hast.</li>
+  <li><strong>Keine Personen:</strong> keine Namen, Kennzeichen, Beschreibungen von Menschen und keine Kontaktdaten.</li>
+  <li><strong>Keine Werbung, keine Links,</strong> keine Beleidigungen und nichts Rechtswidriges.</li>
+  <li><strong>Ehrlich bleiben:</strong> Melde nur, was du selbst erlebt hast, und wähle die Zeit passend.</li>
+</ul>
+<p>Was gegen diese Regeln verstößt, entfernen wir ohne Rückfrage. Hinweise darauf nimmt „beanstanden“ unter jeder Meldung entgegen{% if email %} oder eine Mail an <a href="mailto:{{ email }}">{{ email }}</a>{% endif %}. Meldungen verschwinden nach {{ meldungen_stunden or 72 }} Stunden von selbst.</p>
+
 {% endif %}<h2 id="betreiber">Für Gemeinden und Loipenbetreiber</h2>
 <p>Loipenblick zeigt den Zustand Ihrer Loipen mit Ihrem Namen als Quelle und einem Link auf Ihre Seite. Die Daten werden höchstens einige Male am Tag abgerufen, unter Beachtung der robots.txt.</p>
 <p>Etwas stimmt nicht, Sie wünschen einen anderen Quellenhinweis, eine Schnittstelle oder wollen nicht gelistet werden? {% if email %}Schreiben Sie an <a href="mailto:{{ email }}">{{ email }}</a>.{% else %}Die Kontaktadresse steht im <a href="impressum.html">Impressum</a>.{% endif %} Eine Quelle lässt sich jederzeit abschalten, ihre Daten verschwinden dann mit dem nächsten Lauf.</p>

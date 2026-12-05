@@ -138,7 +138,8 @@ def abo_dateien(session, settings) -> dict[str, bytes]:
     """E-18: Ordner abo/ nur, wenn Adresse, Schluessel und Absender in der .env stehen."""
     return abo_vorlage.dateien(session, AboKonfig.aus_settings(settings),
                                meldungen_an=settings.abo_meldungen_an or settings.impressum_email,
-                               datenordner=settings.abo_datenordner)
+                               datenordner=settings.abo_datenordner,
+                               meldungen=abo_vorlage.MeldungenKonfig.aus_settings(settings))
 
 
 def zaehler_dateien(session, settings) -> dict[str, bytes]:

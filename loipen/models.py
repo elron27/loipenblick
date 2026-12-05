@@ -331,6 +331,26 @@ class Abonnent(Base):
     letzte_mail_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class LanglaufMeldung(Base):
+    """Meldung eines Langlaeufers zum Loipenzustand (M8, E-46), nur die festen Felder.
+
+    Der Freitext und der Anschluss-Hash bleiben auf dem Webspace und verfallen dort nach 72 Stunden (M7).
+    Hier stehen nur Ziel, Zeit und die drei Auswahlen fuer Historie und Statistik. Eine am Webspace
+    entfernte Meldung wird markiert und zaehlt nicht mehr (M8 AK 3)."""
+
+    __tablename__ = "langlauf_meldungen"
+
+    id: Mapped[str] = mapped_column(String(16), primary_key=True)  # vergibt der Webspace
+    ziel: Mapped[str] = mapped_column(String(40))  # "l:<loipen-id>" oder "g:<gebiet-slug>"
+    gebiet: Mapped[str] = mapped_column(String(80), index=True)
+    zeit: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    wann: Mapped[str] = mapped_column(String(12))  # jetzt, heute, gestern
+    spur: Mapped[str] = mapped_column(String(12))  # frisch, aelter, keine
+    schnee: Mapped[str] = mapped_column(String(12))  # griffig, pulvrig, eisig, sulzig, abgefahren, steine
+    mit_text: Mapped[bool] = mapped_column(Boolean, default=False)
+    entfernt: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
 class OsmDaten(Base):
     """Verdichtete OpenStreetMap-Daten je Region (P40, P39): benannte Loipen (piste:type=nordic) und
     Parkplaetze. Lizenz ODbL; wird woechentlich neu geholt (loipen/osm.py)."""
