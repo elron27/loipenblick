@@ -91,6 +91,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Spendenlink**: PayPal.Me anlegen, Adresse in die .env. Checkliste 14a. Wer: `Stefan`.
 - [ ] **Besucherzähler einschalten**: Passwort in die .env, einmal am PC und Handy anmelden. Checkliste 14b. Wer: `Stefan`.
 - [ ] **Rechnungsbeträge** in `config/kosten.yaml` (Nachricht an einen Thread genügt). Checkliste 17. Wer: `beide`.
+- [ ] **Karte bedienbarer machen** (Stefan 05.12., Screenshot Handy): [#97](https://github.com/elron27/loipenblick/issues/97) Hinweis unten schließbar, [#98](https://github.com/elron27/loipenblick/issues/98) Legende als Filter nach Zustand, [#99](https://github.com/elron27/loipenblick/issues/99) Loipen-Auswahlfeld schließbar (Schließen-Button, Escape, Tippen auf die Karte). Wer: `Claude` baut. [Thread „Erstelle Karten-Issues auf GitHub“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyLbVkjyLiCBrzCn8t4RChAm)
 
 ### Priorität 3: offene Entscheidungen für dich
 
