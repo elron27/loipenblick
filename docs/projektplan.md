@@ -125,6 +125,7 @@ Wenn gewünscht:
 Später (Mail-Abo, Livegang):
 
 - [ ] `LOIPEN_ABO_SCHLUESSEL`, `LOIPEN_ABO_ABSENDER`, `LOIPEN_ABO_MELDUNGEN_AN` – Mail-Abo und Meldungen.
+- [ ] `LOIPEN_MELDUNGEN_AKTIV`, `LOIPEN_MELDUNGEN_OEFFENTLICH`, `LOIPEN_MELDUNGEN_VORAB_FREIGABE`, `LOIPEN_MELDUNGEN_STUNDEN` – Langläufer-Meldungen (E-46). Erst eintragen, wenn die Anzeige fertig ist; für die Testseite nur `LOIPEN_MELDUNGEN_AKTIV=true`, `OEFFENTLICH` bleibt bis zu Stefans Freigabe `false`. Der Sofort-Push geht an das vorhandene `LOIPEN_NTFY_URL`.
 - [ ] `LOIPEN_DATENSCHUTZ_DATEI` – nur wenn du einen eigenen Datenschutztext nimmst.
 - [ ] `LOIPEN_OEFFENTLICH=true` und Upload-Pfad der Hauptadresse – **erst am Livegang-Tag**.
 
@@ -190,7 +191,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **Erlaubnis-Mails** an Ammergauer Alpen, Alpenwelt Karwendel und Tourist Information Kochel vor dem öffentlichen Zeigen (Adressen aus den Impressen einsetzen, Entwurf nach Vorbild `erlaubnis-mails-p44.md`). Wer: `Stefan` versendet, `Claude` bereitet vor.
 - [ ] **Hosts `www.alpenwelt-karwendel.de` und `www.zwei-seen-land.de`** in der Cloud-Umgebung „loipenblick“ ergänzen (Schnappschüsse laufen sonst nur über den Workflow). Wer: `Stefan`.
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
-- [ ] **Langläufer-Meldungen** (Stufe 1, in Arbeit seit 05.12.: Anforderungen M1–M10, dann Designs, dann Bau nur für die Testseite) und **Betreiber-Seite** (Stufe 2) laut [Plan](https://claude.ai/artifact/GwLAg49otjcm44W16PKBJb); später Englisch/Italienisch und Hinweis „Langläufer melden anders“. Nicht übernommen von loipe.it: Konto, Fotos, native App, weltweiter OSM-Import. Geplante `.env`-Namen (erst mit der Umsetzung): `LOIPEN_MELDUNGEN_AKTIV`, `LOIPEN_MELDUNGEN_VORAB_FREIGABE`, `LOIPEN_MELDUNGEN_STUNDEN`. Wer: `Claude`, Freigabe `Stefan`. [Thread „Plane Nutzerkommentare zum Loipenzustand“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3PsUWwVHUjAd3jRaM3vcS1).
+- [ ] **Langläufer-Meldungen** (Stufe 1, in Arbeit seit 05.12.: Anforderungen M1–M10, dann Designs, dann Bau nur für die Testseite) und **Betreiber-Seite** (Stufe 2) laut [Plan](https://claude.ai/artifact/GwLAg49otjcm44W16PKBJb); später Englisch/Italienisch und Hinweis „Langläufer melden anders“. Nicht übernommen von loipe.it: Konto, Fotos, native App, weltweiter OSM-Import. Webspace- und NAS-Teil am 05.12. gebaut (abgeschaltet), Anzeige folgt nach der Designwahl. `.env`-Namen siehe Abschnitt 2. Wer: `Claude`, Freigabe `Stefan`. [Thread „Plane Nutzerkommentare zum Loipenzustand“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3PsUWwVHUjAd3jRaM3vcS1).
 
 ---
 
@@ -199,6 +200,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 05.12. Langläufer-Meldungen Webspace- und NAS-Teil gebaut (abgeschaltet): meldung/meldungen/beanstanden/moderation.php, Übernahme fester Felder, Migration 0014, Datenschutz und Regeln; 55 neue Tests grün – PR #101
 - [x] 05.12. Anforderungen Langläufer-Meldungen angelegt und von Stefan freigegeben: E-46, N-45, N-46, M1–M10, Umfang und Filter `meldungen` – PR #101
 - [x] 05.12. Plan „Langläufer-Meldungen und Abgleich mit loipe.it“ erstellt (Blindspot-Pass, Abgrenzung zu U17, Architektur über `abo/`, Funktionsvergleich, verbesserter Prompt); von Stefan als Auftrag übernommen – PR #101
 - [x] 05.12. Karte: Hinweis unten schließbar ([Issue #97](https://github.com/elron27/loipenblick/issues/97)), Legende als Zustandsfilter ([#98](https://github.com/elron27/loipenblick/issues/98)), Loipen-Auswahlfeld schließbar per Knopf, Escape und Tippen auf die freie Karte ([#99](https://github.com/elron27/loipenblick/issues/99)); U50 AK 4–6, 19 Playwright-Tests grün. Stefan gibt Vorher/Nachher (Projektordner `karte-issues-97-99/`) vor dem Merge frei – PR (diese)
