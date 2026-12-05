@@ -23,10 +23,13 @@ function zeichenSvg(s, px) { return '<svg viewBox="0 0 24 24" width="' + px + '"
 /* Talprofil: Stefan 29.11. "rote Kreuze sieht niemand gern" -> geschlossen dort sanft im Eis-Ton und kleiner; keine Zeichen in den Koepfen */
 var TAL_FARBE = {geschlossen: "#7f98ab"};
 function talFarbe(s) { return TAL_FARBE[s] || FARBE[s]; }
-function legende(tal) {
+function legende(tal, filter) {
+  /* Issue #98: auf der Karte ist jeder Eintrag ein Schalter (Zustandsfilter); im Talprofil nur Anzeige */
   return '<ul class="legende" aria-label="Legende">' + ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].map(function (s) {
-    var sanft = tal && s === "geschlossen";
-    return '<li><span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (tal ? "" : zeichenSvg(s, 14)) + "</span>" + (s === "unbekannt" ? "Keine Angabe" : WORT[s]) + "</li>"; }).join("") + "</ul>";
+    var sanft = tal && s === "geschlossen", wort = s === "unbekannt" ? "Keine Angabe" : WORT[s];
+    var mk = '<span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (tal ? "" : zeichenSvg(s, 14)) + "</span>";
+    if (filter) return '<li><button type="button" class="lgb" data-s="' + s + '" aria-pressed="' + (filter[s] !== false) + '" title="' + esc(wort) + ' ein- oder ausblenden">' + mk + '<span class="lbl">' + wort + "</span></button></li>";
+    return "<li>" + mk + wort + "</li>"; }).join("") + "</ul>";
 }
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
@@ -665,19 +668,71 @@ function unterTabs(el) {
   if (!el || !t || getComputedStyle(t).position !== "fixed") return 0;
   return el.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
 }
+/* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
+var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true};
 function seiteKarte(q) {
   (function () {
     var alle = filtere(q), liste = alle.filter(function (l) { return l.lat != null; }), ohne = alle.length - liste.length;
-    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte") + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende() + '<div class="sel glass" id="sel"><span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort" + (ohne ? ', <a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " ohne Standort nur in der Liste</a>" : "") + ".</span></div></div>";
+    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte") + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende(false, KARTE_FILTER) + '<div class="sel glass" id="sel" hidden></div></div>' +
+      /* Issue #97 AK 4: der Weg zu den Loipen ohne Standort bleibt, auch wenn der Hinweis zu ist */
+      (ohne ? '<p class="fine ohne-standort" id="ohne-standort"><a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " Loipen ohne Standort nur in der Liste</a></p>" : "");
     filterBinden(q, "/karte");
     var m = grundkarte(document.getElementById("map"));
     var ids = {}; liste.forEach(function (l) { ids[l.id] = l; });
-    function waehle(l) {
-      var sel = document.getElementById("sel");
-      sel.innerHTML = '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + km(l.laenge_km) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" href="#/loipe/' + l.id + '">Details</a>';
+    var sel = document.getElementById("sel"), gewaehlt = null, fokusZiel = null;
+    var marker = [], linien = [];
+    var ZU = '<button type="button" class="zu" data-zu="%" aria-label="%L"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+    function alleAus() { return ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].every(function (s) { return KARTE_FILTER[s] === false; }); }
+    /* Ein Feld unten: leere Karte, Loipenauswahl oder Hinweis (Issues #97, #98, #99) */
+    function zeigeSel() {
+      if (alleAus()) {
+        sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
+      } else if (gewaehlt) {
+        var l = gewaehlt;
+        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + km(l.laenge_km) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" href="#/loipe/' + l.id + '">Details</a>';
+      } else if (speicher("karte_hinweis_zu") !== true) {
+        sel.innerHTML = ZU.replace("%L", "Hinweis schließen").replace("%", "hinweis") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
+      } else { sel.innerHTML = ""; sel.hidden = true; return; }
+      sel.hidden = false;
       /* Am Handy liegt das Auswahlfeld sonst unter der Tab-Leiste: der Tipp auf den Marker schien nichts zu tun */
       if (unterTabs(sel) > 0 && sel.scrollIntoView) sel.scrollIntoView({block: "nearest"});
     }
+    function waehle(l, ziel) { gewaehlt = l; fokusZiel = ziel || null; zeigeSel(); }
+    function schliesseAuswahl() {
+      if (!gewaehlt) return false;
+      gewaehlt = null; zeigeSel();
+      var f = fokusZiel && document.body.contains(fokusZiel) ? fokusZiel : m.getContainer();
+      try { f.focus({preventScroll: true}); } catch (e) {}
+      return true;
+    }
+    sel.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-zu]"); if (!b) return;
+      if (b.dataset.zu === "hinweis") { speicher("karte_hinweis_zu", true); zeigeSel(); m.getContainer().focus({preventScroll: true}); }
+      else if (b.dataset.zu === "auswahl") schliesseAuswahl();
+      else { ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].forEach(function (z) { KARTE_FILTER[z] = true; }); filterAnwenden(); }
+    });
+    /* Escape schliesst die Auswahl; nur ein Handler, auch nach mehrfachem Aufbau der Seite */
+    if (window.__karteEsc) document.removeEventListener("keydown", window.__karteEsc);
+    window.__karteEsc = function (e) { if (e.key === "Escape" && document.getElementById("sel") === sel && gewaehlt) { e.preventDefault(); schliesseAuswahl(); } };
+    document.addEventListener("keydown", window.__karteEsc);
+    m.on("click", function () { schliesseAuswahl(); });  /* freie Karte; Marker und Bedienelemente erreichen das nicht */
+    /* Issue #98: Marker und Strecken nach den aktiven Zustaenden der Legende */
+    function filterAnwenden() {
+      cluster.clearLayers();
+      cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
+      linien.forEach(function (x) {
+        var an = KARTE_FILTER[x.l.status] !== false;
+        if (an && !m.hasLayer(x.pl)) x.pl.addTo(m); else if (!an && m.hasLayer(x.pl)) m.removeLayer(x.pl);
+      });
+      document.querySelectorAll(".mapw .legende .lgb").forEach(function (b) { b.setAttribute("aria-pressed", String(KARTE_FILTER[b.dataset.s] !== false)); });
+      if (gewaehlt && KARTE_FILTER[gewaehlt.status] === false) gewaehlt = null;
+      zeigeSel();
+    }
+    document.querySelector(".mapw .legende").addEventListener("click", function (e) {
+      var b = e.target.closest(".lgb"); if (!b) return;
+      KARTE_FILTER[b.dataset.s] = KARTE_FILTER[b.dataset.s] === false;
+      filterAnwenden();
+    });
     // Strecken; geschlossene dezent, offene kraeftig. U32 AK 2: nur fuer die gewaehlte Region laden,
     // ohne Wahl fuer die Regionen um den Ort und spaeter fuer die, in die hineingezoomt wird
     var gezeichnet = {};
@@ -687,7 +742,9 @@ function seiteKarte(q) {
       var st = S.strecken[slug] || {};
       Object.keys(st).forEach(function (id) {
         var l = ids[id]; if (!l || st[id].length < 2) return;
-        L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1, dashArray: STRICH[l.status]}).addTo(m).on("click", function () { waehle(l); });
+        var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1, dashArray: STRICH[l.status]}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
+        linien.push({pl: pl, l: l});
+        if (KARTE_FILTER[l.status] !== false) pl.addTo(m);
       });
     }
     function streckenFuer(slugs) { ladeStrecken(slugs).then(function () { slugs.forEach(zeichne); }).catch(function () {}); }
@@ -711,15 +768,17 @@ function seiteKarte(q) {
     });
     liste.forEach(function (l) {
       var mk = L.marker([l.lat, l.lon], {icon: punktIcon(l.status, null, l.name + ", " + WORT[l.status]), status: l.status, title: l.name});
-      mk.on("click", function () { waehle(l); });
-      cluster.addLayer(mk);
+      mk.on("click", function () { waehle(l, mk.getElement() && mk.getElement().querySelector(".mk")); });
+      marker.push({mk: mk, l: l});
     });
+    cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
     m.addLayer(cluster);
+    zeigeSel();
     function passend() {
       m.invalidateSize();
       /* Marker nicht unter dem Auswahlfeld unten verstecken: dort waeren sie nicht anklickbar */
-      var sel = document.getElementById("sel"), mapEl = document.getElementById("map");
-      var unten = Math.min(mapEl.offsetHeight * .6, (sel ? sel.offsetHeight : 0) + 28 + Math.max(0, unterTabs(mapEl)));
+      var mapEl = document.getElementById("map");
+      var unten = Math.min(mapEl.offsetHeight * .6, (sel.hidden ? 0 : sel.offsetHeight + 28) + Math.max(0, unterTabs(mapEl)));
       if (liste.length) m.fitBounds(L.latLngBounds(liste.map(function (l) { return [l.lat, l.lon]; })), {paddingTopLeft: [28, 28], paddingBottomRight: [28, unten], maxZoom: 13});
       else m.setView([47.7, 11.9], 9);
     }

@@ -32,7 +32,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Augsburg-Regel (erst ab 15 cm Schnee zeigen)**: Claude schreibt die Anforderung, du gibst sie frei. [Thread „Recherchiere neue Loipen-Regionen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp), PR #70.
 - [ ] **Design-Vorschläge** aus der Impeccable-Prüfung (Filter am Handy, Startseite schlanker, alte Daten ehrlich zeigen). [Thread „Prüfe Website mit Impeccable-Skill“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyKxUQY6v8Psr8yGjKFQfWm9).
 - [ ] **SEO Phasen 3–5** freigeben (Themenseiten, Outreach, Messen) und **Cookie-Banner** nur falls nötig. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
-- [ ] **Langläufer-Meldungen: Anforderungen M1–M10, N-45/N-46, E-46 freigeben** (Stopp 1 von 2, danach vier Designs zur Auswahl). Plan am 05.12. als Auftrag übernommen; Stefan-Vorgabe: Meldung sofort sichtbar, nur Testseite. Filter `meldungen` in `spec/`. [Thread „Plane Nutzerkommentare zum Loipenzustand“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3PsUWwVHUjAd3jRaM3vcS1).
+- [ ] **Langläufer-Meldungen: eins von vier Designs wählen** (Stopp 2; Anforderungen M1–M10, N-45/N-46, E-46 am 05.12. freigegeben). Plan am 05.12. als Auftrag übernommen; Stefan-Vorgabe: Meldung sofort sichtbar, nur Testseite. Filter `meldungen` in `spec/`. [Thread „Plane Nutzerkommentare zum Loipenzustand“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3PsUWwVHUjAd3jRaM3vcS1).
 - [ ] **Livegang freigeben** (Hauptadresse, Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 
 ### Am PC
@@ -92,6 +92,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Spendenlink**: PayPal.Me anlegen, Adresse in die .env. Checkliste 14a. Wer: `Stefan`.
 - [ ] **Besucherzähler einschalten**: Passwort in die .env, einmal am PC und Handy anmelden. Checkliste 14b. Wer: `Stefan`.
 - [ ] **Rechnungsbeträge** in `config/kosten.yaml` (Nachricht an einen Thread genügt). Checkliste 17. Wer: `beide`.
+- [ ] **Karte bedienbarer machen** (Stefan 05.12., Screenshot Handy): [#97](https://github.com/elron27/loipenblick/issues/97) Hinweis unten schließbar, [#98](https://github.com/elron27/loipenblick/issues/98) Legende als Filter nach Zustand, [#99](https://github.com/elron27/loipenblick/issues/99) Loipen-Auswahlfeld schließbar (Schließen-Button, Escape, Tippen auf die Karte). Wer: `Claude` baut. [Thread „Erstelle Karten-Issues auf GitHub“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyLbVkjyLiCBrzCn8t4RChAm)
 
 ### Priorität 3: offene Entscheidungen für dich
 
@@ -198,8 +199,9 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
-- [x] 05.12. Anforderungen Langläufer-Meldungen angelegt: E-46, N-45, N-46, M1–M10, Umfang und Filter `meldungen` – PR #101
+- [x] 05.12. Anforderungen Langläufer-Meldungen angelegt und von Stefan freigegeben: E-46, N-45, N-46, M1–M10, Umfang und Filter `meldungen` – PR #101
 - [x] 05.12. Plan „Langläufer-Meldungen und Abgleich mit loipe.it“ erstellt (Blindspot-Pass, Abgrenzung zu U17, Architektur über `abo/`, Funktionsvergleich, verbesserter Prompt); von Stefan als Auftrag übernommen – PR #101
+- [x] 05.12. Karte: Hinweis unten schließbar ([Issue #97](https://github.com/elron27/loipenblick/issues/97)), Legende als Zustandsfilter ([#98](https://github.com/elron27/loipenblick/issues/98)), Loipen-Auswahlfeld schließbar per Knopf, Escape und Tippen auf die freie Karte ([#99](https://github.com/elron27/loipenblick/issues/99)); U50 AK 4–6, 19 Playwright-Tests grün. Stefan gibt Vorher/Nachher (Projektordner `karte-issues-97-99/`) vor dem Merge frei – PR (diese)
 - [x] 03.12. Talprofil: kleine Striche unter den Ortsnamen entfernt ([Issue #94](https://github.com/elron27/loipenblick/issues/94)). Die Verbindungslinie zur Nadel gibt es nur noch, wenn der Name sonst einer anderen Nadel näher stünde (U33 AK 2); Stefan hat Vorher/Nachher am 03.12. freigegeben – PR (diese)
 - [x] 03.12. Testlauf beschleunigt ([Issue #93](https://github.com/elron27/loipenblick/issues/93)): die Beispieldaten werden einmal geladen und danach als Abzug zurückgespielt (21 s → 0,15 s je Test). Weitere Wege aus dem Issue (schnelleres `speichere_zustand`, `pytest-xdist`) bleiben offen, falls der CI-Lauf noch zu lang ist – PR (diese)
 - [x] 30.11. Frühstart verworfen (Stefan): kein Schalter für einen Livegang vor dem 11.12., PR #83 geschlossen. Livegang bleibt wie geplant nach der Antwortfrist – PR (diese)
