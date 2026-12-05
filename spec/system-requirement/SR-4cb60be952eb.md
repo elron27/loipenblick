@@ -12,6 +12,9 @@ acceptance-criteria:
   - Auf Karte und Talprofil sind geschlossen und ohne Angabe (hell, gestrichelter Rand, Fragezeichen) in Farbe und Form verschieden. Auf der Karte ist geschlossen gedämpftes Rot mit Kreuz, im Talprofil ein kleinerer Kopf im kühlen Eis-Ton; die Talprofil-Köpfe tragen keine Zeichen (Stefan 29.11.2026).
   - Karte und Talprofil haben eine Legende mit allen vier Zuständen.
   - Jeder Kartenmarker hat eine Tippfläche von mindestens 44 × 44 px, auf Handy und Desktop.
+  - Der Hinweis unten auf der Karte lässt sich mit einem Schließen-Knopf (mindestens 44 × 44 px) wegmachen; das Schließen wird im Browser gemerkt, die Karte nutzt den Platz, der Weg zu den Loipen ohne Standort bleibt (Issue #97).
+  - Die Legende der Karte ist ein Zustandsfilter: jeder Eintrag ist ein Schalter (mindestens 44 × 44 px, aria-pressed, ausgeschaltet leer und durchgestrichen) und blendet Marker, Bündel und Strecken dieses Zustands aus oder ein; sind alle aus, erscheint ein Hinweis mit Weg zurück. Der Filter bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurück. Die Legende im Talprofil bleibt reine Anzeige (Issue #98).
+  - Die Auswahl einer Loipe auf der Karte lässt sich schließen: Knopf (mindestens 44 × 44 px), Escape oder Tippen auf die freie Karte; der Fokus geht zurück an den Marker oder die Karte (Issue #99).
 packages:
   - { id: 7b29aa02-4a82-499c-9654-8d13c0c2d64c, version: n2:22b0303ec030d854, title: Oberfläche }
 derives-from:

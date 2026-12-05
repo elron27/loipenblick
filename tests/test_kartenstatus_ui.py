@@ -84,3 +84,225 @@ def test_u50_marker_haben_44_px_tippflaeche(browser, basis, breite):  # noqa: F8
     for k in (zoom, alles):
         assert leg["x"] + leg["width"] <= k["x"] or k["x"] + k["width"] <= leg["x"] or leg["y"] >= k["y"] + k["height"]
     ctx.close()
+
+
+# ---- Issues #97, #98, #99: Hinweis schliessen, Legende als Zustandsfilter, Auswahl schliessen ----
+
+KARTE = "#/karte?demo=1&region=tegernseer-tal"
+
+
+def _seite_karte(browser, basis, breite=360):  # noqa: F811
+    ctx = browser.new_context(viewport={"width": breite, "height": 800}, locale="de-DE")
+    p = ctx.new_page()
+    p.goto(f"{basis}/{KARTE}")
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    return ctx, p
+
+
+def _einzelmarker(p):
+    """Zoomt in ein Buendel hinein, bis ein einzelner Marker da ist."""
+    for _ in range(10):
+        if p.locator("#map .leaflet-marker-icon .mk").count():
+            break
+        p.evaluate("document.querySelector('#map .leaflet-marker-icon .mkc').click()")
+        p.wait_for_timeout(400)
+
+
+def _marker_antippen(p):
+    _einzelmarker(p)
+    p.evaluate("document.querySelector('#map .leaflet-marker-icon .mk').click()")
+    p.wait_for_selector("#sel .zu[data-zu=auswahl]")
+
+
+def _groesse(p, sel):
+    b = p.locator(sel).bounding_box()
+    return b["width"], b["height"]
+
+
+@pytest.mark.req("U50", ak=4)
+@pytest.mark.parametrize("breite", [1280, 360])
+def test_issue97_hinweis_ist_schliessbar_und_wird_gemerkt(browser, basis, breite):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, breite)
+    assert "Tippe auf einen Marker" in p.locator("#sel").inner_text()
+    knopf = p.get_by_role("button", name="Hinweis schließen")
+    w, h = _groesse(p, "#sel .zu")
+    assert w >= 44 and h >= 44
+    knopf.focus()  # per Tastatur erreichbar
+    p.keyboard.press("Enter")
+    assert p.locator("#sel").is_hidden()
+    assert p.locator("#sel").evaluate("e => e.offsetHeight") == 0
+    # Weg zu den Loipen ohne Standort bleibt, falls es welche gibt
+    assert p.locator("#ohne-standort a").count() <= 1
+    # gemerkt: neu laden, Hinweis bleibt zu
+    p.reload()
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    assert p.locator("#sel").is_hidden()
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=4)
+def test_issue97_karte_nutzt_den_platz_ohne_hinweis(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 360)
+    p.evaluate("localStorage.setItem('karte_hinweis_zu', 'true')")
+    p.reload()
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    assert p.locator("#sel").is_hidden() and p.locator("#sel").evaluate("e => e.innerHTML") == ""
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+@pytest.mark.parametrize("breite", [1280, 360])
+def test_issue98_legende_ist_schalter_mit_44_px(browser, basis, breite):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, breite)
+    knoepfe = p.locator(".mapw .legende button.lgb")
+    assert knoepfe.count() == 4
+    for i in range(4):
+        b = knoepfe.nth(i)
+        assert b.get_attribute("aria-pressed") == "true"
+        bb = b.bounding_box()
+        assert bb["width"] >= 44 and bb["height"] >= 44, bb
+    # Talprofil: weiter reine Anzeige
+    p.goto(f"{basis}/#/")
+    p.wait_for_selector(".sky .legende")
+    assert p.locator(".sky .legende button").count() == 0
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+def test_issue98_filter_blendet_marker_und_strecken_aus_und_ein(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    _einzelmarker(p)
+    z = p.evaluate("document.querySelector('#map .leaflet-marker-icon .mk').dataset.s")
+    p.locator(f".mapw .legende .lgb[data-s={z}]").click()
+    p.wait_for_timeout(300)
+    assert p.locator(f".mapw .legende .lgb[data-s={z}]").get_attribute("aria-pressed") == "false"
+    assert p.locator(f"#map .leaflet-marker-icon .mk[data-s={z}]").count() == 0
+    # ausgeschaltet: nicht nur Farbe, der Name ist durchgestrichen und das Zeichen leer
+    assert p.locator(f".legende .lgb[data-s={z}] .lbl").evaluate("e => getComputedStyle(e).textDecorationLine") == "line-through"
+    assert p.locator(f".legende .lgb[data-s={z}] .mk").evaluate("e => getComputedStyle(e).backgroundColor") == "rgba(0, 0, 0, 0)"
+    p.locator(f".mapw .legende .lgb[data-s={z}]").click()
+    p.wait_for_timeout(300)
+    assert p.locator(f"#map .leaflet-marker-icon .mk[data-s={z}]").count() >= 1
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+def test_issue98_strecken_folgen_dem_filter(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    p.wait_for_timeout(1500)
+    strecken = lambda: p.locator("#map path.leaflet-interactive").count()  # noqa: E731
+    n = strecken()
+    if n == 0:
+        ctx.close()
+        pytest.skip("Beispieldaten haben hier keine Strecken")
+    for s in ("offen", "eingeschraenkt", "geschlossen", "unbekannt"):
+        p.locator(f".mapw .legende .lgb[data-s={s}]").click()
+    assert strecken() == 0
+    p.get_by_role("button", name="Alle einblenden").click()
+    assert strecken() == n
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+def test_issue98_buendel_zaehlen_nur_sichtbare_und_alle_aus_zeigt_hinweis(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    p.wait_for_timeout(500)
+    zaehl = lambda: p.evaluate("[...document.querySelectorAll('#map .leaflet-marker-icon .mkc, #map .leaflet-marker-icon .mk')].reduce((n, e) => n + (e.classList.contains('mkc') ? +e.textContent : 1), 0)")  # noqa: E731
+    alle = zaehl()
+    p.locator(".mapw .legende .lgb[data-s=offen]").click()
+    p.wait_for_timeout(300)
+    assert zaehl() < alle
+    for s in ("eingeschraenkt", "geschlossen", "unbekannt"):
+        p.locator(f".mapw .legende .lgb[data-s={s}]").click()
+    p.wait_for_timeout(300)
+    assert p.locator("#sel").is_visible() and "Alle Zustände ausgeblendet" in p.locator("#sel").inner_text()
+    assert zaehl() == 0
+    # Weg zurueck
+    p.get_by_role("button", name="Alle einblenden").click()
+    p.wait_for_timeout(300)
+    assert zaehl() == alle
+    assert p.locator(".mapw .legende .lgb[aria-pressed=true]").count() == 4
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+def test_issue98_filter_bleibt_beim_ansichtswechsel_erhalten(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    p.locator(".mapw .legende .lgb[data-s=unbekannt]").click()
+    p.evaluate("location.hash = '#/loipen?demo=1'")
+    p.wait_for_selector(".lp")
+    p.evaluate(f"location.hash = '{KARTE}'")
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    assert p.locator(".mapw .legende .lgb[data-s=unbekannt]").get_attribute("aria-pressed") == "false"
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=5)
+def test_issue98_ausgeblendeter_zustand_schliesst_die_auswahl(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    _marker_antippen(p)
+    z = p.evaluate("document.querySelector('#sel .st').className.split(' ')[1]")
+    p.locator(f".mapw .legende .lgb[data-s={z}]").click()
+    p.wait_for_timeout(300)
+    assert p.locator("#sel .zu[data-zu=auswahl]").count() == 0
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=6)
+@pytest.mark.parametrize("breite", [1280, 360])
+def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, basis, breite):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, breite)
+    p.evaluate("localStorage.setItem('karte_hinweis_zu', 'true')")
+    p.reload()
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    _marker_antippen(p)
+    w, h = _groesse(p, "#sel .zu")
+    assert w >= 44 and h >= 44
+    assert p.locator("#sel .zu").get_attribute("aria-label") == "Auswahl schließen"
+    # Knopf
+    p.locator("#sel .zu").click()
+    assert p.locator("#sel").is_hidden()  # Hinweis kommt nicht zurueck, er war zu
+    # Escape
+    _marker_antippen(p)
+    p.keyboard.press("Escape")
+    assert p.locator("#sel").is_hidden()
+    # freie Karte (links oben ohne Marker, unter der Legende ist Platz am unteren Rand)
+    _marker_antippen(p)
+    karte = p.locator("#map").bounding_box()
+    frei = p.evaluate("""() => {
+      const r = document.getElementById('map').getBoundingClientRect();
+      for (let fy = .3; fy < .9; fy += .05) for (let fx = .05; fx < .96; fx += .05) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy;
+        const e = document.elementFromPoint(x, y);
+        if (e && (e.classList.contains('leaflet-tile') || e.classList.contains('leaflet-container') || e.classList.contains('leaflet-zoom-animated'))) return [x, y];
+      }
+      return null; }""")
+    assert frei, "keine freie Stelle auf der Karte"
+    p.mouse.click(*frei)
+    p.wait_for_timeout(300)
+    assert p.locator("#sel").is_hidden()
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=6)
+def test_issue99_fokus_geht_beim_schliessen_zurueck(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 1280)
+    p.evaluate("localStorage.setItem('karte_hinweis_zu', 'true')")
+    p.reload()
+    p.wait_for_selector("#map .leaflet-marker-icon")
+    _marker_antippen(p)
+    p.keyboard.press("Escape")
+    aktiv = p.evaluate("(document.activeElement.classList.contains('mk') || document.activeElement.classList.contains('leaflet-container'))")
+    assert aktiv
+    ctx.close()
+
+
+@pytest.mark.req("U50", ak=6)
+def test_issue99_auswahl_verdeckt_am_handy_die_tableiste_nicht(browser, basis):  # noqa: F811
+    ctx, p = _seite_karte(browser, basis, 360)
+    _marker_antippen(p)
+    p.wait_for_timeout(400)
+    sel = p.locator("#sel").bounding_box()
+    tabs = p.locator(".tabs").bounding_box()
+    assert sel["y"] + sel["height"] <= tabs["y"] + 1, (sel, tabs)
+    ctx.close()
