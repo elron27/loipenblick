@@ -270,3 +270,38 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .fakten div{border-left:2px solid var(--line);padding-left:10px}.fakten dt{color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.fakten dd{margin:0;font-weight:700}
 .text h3{margin:18px 0 4px;font-size:16px}
 @media(max-width:600px){.legende{font-size:12px;gap:2px 10px}.mapw .legende{gap:0 2px}.mapw .legende{padding:2px 4px}.legende .mk{width:18px;height:18px}}
+/* E-46: Meldungen von Langlaeufern, Entwurf B (Zeitleiste), eingeklappt */
+#lm{margin:14px 0 4px}
+.lm summary>span{display:grid;gap:2px;padding:8px 0}
+.lm-titel{font-weight:700}
+.lm-kurz{font-size:14px;font-weight:500;color:var(--mute)}
+.lm-zeit{list-style:none;margin:0;padding:0}
+.lm-zeit li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.lm-zeit li:first-child{border-top:0}
+.lm-uhr{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.lm-uhr small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
+.lm-wo{margin:0 0 4px;font-size:14px;font-weight:600}
+.lm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.lm-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--unk-bg);color:var(--ink);white-space:nowrap}
+.lm-tag.s{background:color-mix(in srgb,var(--cy) 16%,transparent)}
+.lm-tag.w{background:transparent;border:1px solid var(--line);font-weight:600}
+.lm-tx{margin:0;overflow-wrap:anywhere}
+.lm-bean summary{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;list-style:none}
+.lm-bean summary::-webkit-details-marker{display:none}
+.lm-bean form{display:grid;gap:10px;padding:4px 0 8px}
+.lm-bean .wahl{font-size:14px}
+.lm-seg,.lm-kach{border:0;margin:0;padding:0;min-width:0}
+.lm-seg legend,.lm-kach legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.lm-seg{display:flex;flex-wrap:wrap;gap:8px}
+.lm-seg label,.lm-kach label{position:relative;cursor:pointer}
+.lm-seg input,.lm-kach input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.lm-seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--glass);font-weight:600;font-size:15px}
+.lm-seg input:checked+span{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
+.lm-seg input:focus-visible+span,.lm-kach label:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:2px}
+.lm-kach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lm-kach legend{grid-column:1/-1}
+.lm-kach label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;min-height:64px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--glass);font-size:14px;font-weight:600;text-align:center}
+.lm-kach label:has(input:checked){background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
+.formular .zaehl{font-weight:400;justify-self:end}
+.formular .lm-bean summary{min-height:44px;padding:0;font-weight:500}
+.formular .lm-bean summary::after{content:none}
