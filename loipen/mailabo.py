@@ -28,7 +28,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from loipen.ereignisse import ARTEN, Ereignis
-from loipen.models import Abonnent, utcnow
+from loipen.models import Abonnent, LanglaufMeldung, utcnow
 
 log = logging.getLogger("loipen.mailabo")
 
@@ -82,6 +82,8 @@ class Abgleich:
     neu: int = 0
     abgemeldet: int = 0
     meldungen: list[dict] = field(default_factory=list)
+    langlauf: int = 0  # M8: neu uebernommene Langlaeufer-Meldungen
+    langlauf_push: list[dict] = field(default_factory=list)  # M5 AK 4: Push vom Webspace ging nicht durch
     anzahl: int = 0  # Zeilen, die nach dem Commit quittiert werden
 
 
@@ -149,7 +151,55 @@ def uebernimm(session: Session, eintraege: list[dict]) -> Abgleich:
                 ergebnis.abgemeldet += 1
         elif typ == "meldung":
             ergebnis.meldungen.append(e)
+        elif typ == "langlauf_meldung":
+            if not _langlauf_gueltig(e):
+                log.warning("Langlaeufer-Meldung ungueltig, uebersprungen")
+                continue
+            if session.get(LanglaufMeldung, e["id"]) is None:
+                # M8 AK 2: nur feste Felder; ein Text kaeme gar nicht erst an, wird aber auch nicht gelesen
+                session.add(LanglaufMeldung(id=e["id"], ziel=e["ziel"], gebiet=e["gebiet"], zeit=_zeit(e.get("zeit")),
+                                            wann=e["wann"], spur=e["spur"], schnee=e["schnee"],
+                                            mit_text=bool(e.get("mit_text"))))
+                session.flush()
+                ergebnis.langlauf += 1
+            if e.get("loeschlink"):
+                ergebnis.langlauf_push.append(e)
+        elif typ == "langlauf_meldung_entfernt":
+            m = session.get(LanglaufMeldung, str(e.get("id", "")))
+            if m is not None:
+                m.entfernt = True  # M8 AK 3
+                session.flush()
     return ergebnis
+
+
+LANGLAUF_WERTE = {
+    "wann": {"jetzt": "gerade eben", "heute": "heute früher", "gestern": "gestern"},
+    "spur": {"frisch": "frisch gespurt", "aelter": "gespurt, älter", "keine": "nicht gespurt"},
+    "schnee": {"griffig": "griffig", "pulvrig": "pulvrig", "eisig": "eisig", "sulzig": "sulzig",
+               "abgefahren": "abgefahren", "steine": "Steine/Erde"},
+}
+
+
+def _langlauf_gueltig(e: dict) -> bool:
+    return (
+        isinstance(e.get("id"), str) and len(e["id"]) == 16 and all(c in "0123456789abcdef" for c in e["id"])
+        and isinstance(e.get("ziel"), str) and e["ziel"][:2] in ("l:", "g:") and len(e["ziel"]) <= 40
+        and isinstance(e.get("gebiet"), str) and 0 < len(e["gebiet"]) <= 80
+        and all(e.get(k) in werte for k, werte in LANGLAUF_WERTE.items())
+    )
+
+
+def langlauf_als_push(m: dict) -> tuple[str, str]:
+    """M5 AK 4: Meldung, deren Sofort-Push vom Webspace scheiterte, mit dem Loeschlink (ohne Text)."""
+    name = str(m.get("name") or m.get("ziel") or "?")[:200]
+    w = {k: LANGLAUF_WERTE[k].get(str(m.get(k)), "?") for k in LANGLAUF_WERTE}
+    zeilen = [f"{name}: {w['spur']}, {w['schnee']} ({w['wann']})"]
+    if m.get("mit_text"):
+        zeilen.append("Mit Text, siehe Seite.")
+    if m.get("freigabelink"):
+        zeilen.append(f"Freigeben: {m['freigabelink']}")
+    zeilen.append(f"Entfernen: {m['loeschlink']}")
+    return f"Loipenblick: neue Langläufer-Meldung zu {name}", "\n".join(zeilen)
 
 
 def gleiche_ab(session: Session, cfg: AboKonfig, http: httpx.Client) -> Abgleich:
@@ -292,6 +342,11 @@ def lauf_abo(session_factory, cfg: AboKonfig, ereignisse: list[Ereignis], push: 
                 push(*meldung_als_push(m))
             except Exception:
                 log.exception("Meldung nicht als Push gesendet")
+        for m in abgleich.langlauf_push:
+            try:
+                push(*langlauf_als_push(m))
+            except Exception:
+                log.exception("Langlaeufer-Meldung nicht als Push gesendet")
     gesendet = 0
     if cfg.smtp_host or versand:
         try:

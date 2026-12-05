@@ -6,6 +6,7 @@ Strecken). Genau dieser Ordner wird im Heimnetz vom Container "vorschau" ausgeli
 spaeter unveraendert auf einen Webspace hochgeladen (B12).
 """
 
+import re
 import hashlib
 import json
 import logging
@@ -154,6 +155,12 @@ def erzeuge(
     if spende:  # U46 AK 1: ohne Adresse kein Eintrag, die App zeigt dann nichts
         index["spenden"] = spende
     index["abo"] = bool(abo_dateien)  # N5: Formulare nur, wenn der Webspace sie annimmt
+    meldungen = bool(abo_dateien) and "abo/meldung.php" in abo_dateien
+    index["meldungen"] = meldungen  # M9 AK 1: Knopf "Ich war heute da" nur mit den Skripten
+    meldungen_stunden = 72
+    if meldungen:
+        m = re.search(rb"'meldungen_stunden' => '(\d+)'", abo_dateien.get("abo/einstellungen.php", b""))
+        meldungen_stunden = int(m.group(1)) if m else 72
     index["push"] = push or None  # N10: ntfy-Themen je Loipe und Gebiet
     index["zaehler"] = bool(zaehler_dateien)  # B13: die App meldet Aufrufe nur, wenn der Webspace sie zaehlt
     if version:  # B4: Stand des Images in der Fusszeile, damit ein Update am NAS pruefbar ist
@@ -198,7 +205,7 @@ def erzeuge(
     werte = {"name": r.get("name"), "anschrift": anschrift, "email": r.get("email"), "hoster": r.get("hoster"),
              "log_tage": r.get("log_tage") or 7, "statistik_logs": bool(r.get("statistik_logs")),
              "kacheln_fremd": kacheln.get("fremd", True), "quellen": quellen,
-             "fehlt": rechtliches_fehlt(r), "abo": bool(abo_dateien), "spenden": spende,
+             "fehlt": rechtliches_fehlt(r), "abo": bool(abo_dateien), "meldungen": meldungen, "meldungen_stunden": meldungen_stunden, "spenden": spende,
              "push": push or None, "zaehler": bool(zaehler_dateien),
              "eigener_text": Markup(r["datenschutz_html"]) if r.get("datenschutz_html") else None}
     for name, titel, base in (("impressum", "Impressum", None), ("datenschutz", "Datenschutz", None),
