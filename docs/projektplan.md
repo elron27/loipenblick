@@ -196,6 +196,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 05.12. Karte: Hinweis unten schließbar ([Issue #97](https://github.com/elron27/loipenblick/issues/97)), Legende als Zustandsfilter ([#98](https://github.com/elron27/loipenblick/issues/98)), Loipen-Auswahlfeld schließbar per Knopf, Escape und Tippen auf die freie Karte ([#99](https://github.com/elron27/loipenblick/issues/99)); U50 AK 4–6, 19 Playwright-Tests grün. Stefan gibt Vorher/Nachher (Projektordner `karte-issues-97-99/`) vor dem Merge frei – PR (diese)
 - [x] 03.12. Talprofil: kleine Striche unter den Ortsnamen entfernt ([Issue #94](https://github.com/elron27/loipenblick/issues/94)). Die Verbindungslinie zur Nadel gibt es nur noch, wenn der Name sonst einer anderen Nadel näher stünde (U33 AK 2); Stefan hat Vorher/Nachher am 03.12. freigegeben – PR (diese)
 - [x] 03.12. Testlauf beschleunigt ([Issue #93](https://github.com/elron27/loipenblick/issues/93)): die Beispieldaten werden einmal geladen und danach als Abzug zurückgespielt (21 s → 0,15 s je Test). Weitere Wege aus dem Issue (schnelleres `speichere_zustand`, `pytest-xdist`) bleiben offen, falls der CI-Lauf noch zu lang ist – PR (diese)
 - [x] 30.11. Frühstart verworfen (Stefan): kein Schalter für einen Livegang vor dem 11.12., PR #83 geschlossen. Livegang bleibt wie geplant nach der Antwortfrist – PR (diese)
