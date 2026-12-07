@@ -16,7 +16,9 @@ STAND_QUELLEN = {"tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "lan
                  # P38 (Allgaeu)
                  "oberstdorf": "2026-11-20", "wertach": "2026-11-20", "pfronten": "2026-11-20",
                  "kleinwalsertal": "2026-11-20", "fuessen": "2026-11-20", "isny": "2026-11-20",
-                 "hoernerdoerfer": "2026-11-20"}
+                 "hoernerdoerfer": "2026-11-20",
+                 # Allgaeu-Nachtrag 30.11.2026
+                 "kempten": "2026-11-30", "leutkirch": "2026-11-30"}
 
 
 class FixtureFetcher:
