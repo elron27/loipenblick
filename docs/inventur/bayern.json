@@ -955,8 +955,8 @@
 "wege": 52,
 "laenge_km": 22.0,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 13.1,
+"naechstes_gebiet": "kempten",
+"abstand_km": 8.3,
 "hoehe_m": 920
 },
 {
@@ -1387,8 +1387,8 @@
 "wege": 16,
 "laenge_km": 12.7,
 "abgedeckt": false,
-"naechstes_gebiet": "wertach",
-"abstand_km": 30.3,
+"naechstes_gebiet": "kempten",
+"abstand_km": 18.2,
 "hoehe_m": 710
 },
 {
@@ -1614,9 +1614,9 @@
 "lon": 10.103,
 "wege": 12,
 "laenge_km": 6.9,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 18.0,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 6.7,
 "hoehe_m": 690
 },
 {
@@ -1831,8 +1831,8 @@
 "wege": 1,
 "laenge_km": 2.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 12.1,
+"naechstes_gebiet": "kempten",
+"abstand_km": 11.7,
 "hoehe_m": 950
 },
 {

@@ -96,6 +96,8 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Priorität 3: offene Entscheidungen für dich
 
+- [ ] **Allgäu-Rest** (Befund [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md)): Kempten und Leutkirch sind `nur_test` angebunden; Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang liefern den Status nur über Browser-Widgets. Soll bei den Betreibern (OYA media, green-solutions, eberl online) nach einer Liste gefragt werden? Wer: `Stefan` entscheidet, `Claude` schreibt den Entwurf.
+- [ ] **Allgäu: Kempten und Leutkirch** ReqSeq-Texte (P38/E-27) um die beiden Städte ergänzen und Kempten/Leutkirch bei der Erlaubnis-Runde mitfragen. Wer: `Stefan` mit ReqSeq am PC.
 - [ ] **Design-Vorschläge** aus der Impeccable-Prüfung (Filter am Handy, Startseite schlanker, alte Daten ehrlich zeigen, …). Stefan gab am 28.11. Punkt 1 (Liste einklappen) und 2 (Kartenfarben) frei; Punkt 2 samt größeren Markern ist erledigt (U50). Liste im Projektordner `impeccable-pruefung/vorschlaege.md`. Wer: `Stefan` wählt, `Claude` baut.
 - [ ] **Lungau/Kärnten-Rest**: nur über bergfex erreichbar, anbinden oder lassen? Wer: `Stefan`.
 - [ ] **Zugspitz Arena**: nur über Intermaps (Bezahldienst), anbinden oder lassen? Wer: `Stefan`.
@@ -203,6 +205,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 30.11. Allgäu-Restgebiete geprüft (Liste von loipen-allgaeu.de, 46 Seiten per Schnappschuss) und Kempten sowie Leutkirch als Ortsseiten `nur_test` angebunden – dieser PR
 - [x] 05.12. Langläufer-Meldungen Anzeige nach Design B (eingeklappt, von Stefan gewählt): Zeitleiste, Formular „Ich war heute da“, beanstanden, auf Loipen- und Gebietsseite; 6 Browser-Tests – PR #101
 - [x] 05.12. Stefan wählte Design B für die Langläufer-Meldungen, Wunsch: eingeklappt
 - [x] 05.12. Langläufer-Meldungen Webspace- und NAS-Teil gebaut (abgeschaltet): meldung/meldungen/beanstanden/moderation.php, Übernahme fester Felder, Migration 0014, Datenschutz und Regeln; 55 neue Tests grün – PR #101

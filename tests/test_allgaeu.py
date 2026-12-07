@@ -226,3 +226,78 @@ def test_p38_osm_strecken_fuer_isny_und_kleinwalsertal():
     assert len(isny) >= 4
     kwt = treffer("kleinwalsertal", KleinwalsertalAdapter(), "kleinwalsertal")
     assert kwt["Steinbockloipe: Ahorn-Runde [kl]"] == "Steinbock Loipe - Ahorn"
+
+
+# ---------- Nachtrag 30.11.2026: Staedte Kempten und Leutkirch (Schnappschuss 30.11.2026, Saisonbeginn) ----------
+
+@pytest.mark.req("P38", ak=3)
+def test_p38_kempten_stadtseite_ja_nein_laenge_start():
+    from loipen.adapters.allgaeu_stadt import KemptenAdapter
+    stand = "2026-11-30"
+    q = quelle("kempten")
+    r = KemptenAdapter().run(q["base_url"], q["config"], FixtureFetcher("kempten", q["base_url"], stand=stand))
+    assert r.warnungen == []
+    assert [(l.name, l.laenge_km) for l in r.loipen] == [
+        ("Bachtelweiher", 5.26), ("Durach Skatingrunde", 2.0), ("Durach große Runde", 4.96),
+        ("Durach-Flugplatz", 3.05), ("Heiligkreuz", 5.2), ("Stadtweiher Lugemanns", 6.3)]
+    assert {l.status for l in r.loipen} == {Status.GESCHLOSSEN}  # "Tour ist gespurt: Nein"
+    assert next(l for l in r.loipen if "Skatingrunde" in l.name).technik == Technik.SKATING
+    assert r.loipen[0].startpunkt == "Klingener Weg und Nähe Rößlings"
+    assert {l.gebiet_slug for l in r.loipen} == {"kempten"}
+
+
+@pytest.mark.req("P38", ak=3)
+def test_p38_kempten_gespurt_ja_ist_offen():
+    from loipen.adapters.allgaeu_stadt import KemptenAdapter
+    q = quelle("kempten")
+    html = ('<div class="sk-long-content"><p><strong>Loipe Test</strong></p><p>Tour ist gespurt: <strong>Ja</strong></p>'
+            '<p>Länge der Tour: 3,5 Kilometer</p></div>')
+    r = KemptenAdapter().run(q["base_url"], q["config"], FixtureFetcher("kempten", q["base_url"], stand="2026-11-30",
+                                                                    ersetze={"loipen-531.html": html}))
+    assert (r.loipen[0].status, r.loipen[0].laenge_km) == (Status.OFFEN, 3.5)
+
+
+@pytest.mark.req("P38", ak=3)
+def test_p38_leutkirch_tabelle_je_ortsteil():
+    from loipen.adapters.allgaeu_stadt import LeutkirchAdapter
+    q = quelle("leutkirch")
+    r = LeutkirchAdapter().run(q["base_url"], q["config"], FixtureFetcher("leutkirch", q["base_url"], stand="2026-11-30"))
+    assert r.warnungen == []
+    assert len(r.loipen) == 26
+    assert {l.status for l in r.loipen} == {Status.GESCHLOSSEN}  # Spalte "gespurt am" noch leer
+    flut = next(l for l in r.loipen if l.name == "Flutlicht-Loipe Wilhelmshöhe")
+    assert flut.technik == Technik.BEIDES  # zwei Zeilen Klassisch und Skating werden eine Loipe
+    adelegg = next(l for l in r.loipen if l.name == "Adelegg-Loipe 9,5 km")
+    assert (adelegg.laenge_km, adelegg.startpunkt) == (9.5, "Friesenhofen")
+    assert not any("Flutlichtangebot" in l.name for l in r.loipen)
+    assert len({l.source_key for l in r.loipen}) == 26
+
+
+@pytest.mark.req("P38", ak=3)
+def test_p38_leutkirch_mit_datum_und_zustand():
+    from loipen.adapters.allgaeu_stadt import LeutkirchAdapter
+    q = quelle("leutkirch")
+    html = ('<table><tr><th class="headlineCell">Leutkirch</th><th class="headlineCell">Laufstil</th>'
+            '<th class="headlineCell">gespurt am:</th><th class="headlineCell">Zustand</th></tr>'
+            '<tr><td>Testloipe</td><td>Klassisch</td><td>12.12.2026</td><td>+</td></tr>'
+            '<tr><td>Altschneeloipe</td><td>Skating</td><td>12.12.2026</td><td>-</td></tr></table>')
+    r = LeutkirchAdapter().run(q["base_url"], q["config"], FixtureFetcher(
+        "leutkirch", q["base_url"], stand="2026-11-30", ersetze={q["config"]["pfad"].strip("/"): html}))
+    a, b = r.loipen
+    assert (a.status, a.technik, a.quelle_aktualisiert_at) == (Status.OFFEN, Technik.KLASSISCH,
+                                                               datetime(2026, 12, 12, tzinfo=BERLIN))
+    assert b.status == Status.EINGESCHRAENKT
+
+
+@pytest.mark.req("P38", ak=4)
+def test_p38_kempten_leutkirch_quellen_und_gebiete():
+    from loipen.adapters.allgaeu_stadt import KemptenAdapter, LeutkirchAdapter
+    for key, klasse in [("kempten", KemptenAdapter), ("leutkirch", LeutkirchAdapter)]:
+        q = quelle(key)
+        assert isinstance(ADAPTERS[q["adapter"]], klasse)
+        assert (q["art"], q["rang"], q["nutzung"]["erlaubnis"]) == ("ortsseite", 2, "nur_test"), key
+        assert (FIX / key / "2026-11-30").is_dir()
+    y = lade_yaml(CONFIG_DIR / "gebiete.yaml")
+    g = {x["slug"]: x for x in y["gebiete"]}
+    assert g["kempten"]["region"] == "oberallgaeu" and g["leutkirch"]["region"] == "wuerttembergisches-allgaeu"
+    assert g["kempten"]["wetterstation"]["id"] == "02559"
