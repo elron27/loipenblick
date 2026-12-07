@@ -7,6 +7,7 @@ die Seite zeigt keine Formulare. So bleibt die lokale Vorschau auf dem NAS (B12)
 """
 
 import hashlib
+from dataclasses import dataclass
 from pathlib import Path
 
 from sqlalchemy import select
@@ -17,6 +18,25 @@ from loipen.mailabo import AboKonfig
 from loipen.models import Gebiet, Loipe
 
 PHP = Path(__file__).parent / "abo"
+# E-46: Skripte der Langlaeufer-Meldungen, nur wenn Meldungen eingeschaltet sind (M9 AK 1)
+MELDE_SKRIPTE = {"_meldungen.php", "meldung.php", "meldungen.php", "beanstanden.php", "moderation.php"}
+
+
+@dataclass
+class MeldungenKonfig:
+    """Langlaeufer-Meldungen (E-46). ntfy_url ist Stefans Betriebsthema fuer den Sofort-Push mit Loeschlink (M5)."""
+
+    aktiv: bool = False
+    vorab: bool = False
+    stunden: int = 72
+    ntfy_url: str | None = None
+    ntfy_token: str | None = None
+
+    @classmethod
+    def aus_settings(cls, s) -> "MeldungenKonfig":
+        aktiv = bool(s.meldungen_aktiv) and (not s.oeffentlich or bool(s.meldungen_oeffentlich))
+        return cls(aktiv=aktiv, vorab=bool(s.meldungen_vorab_freigabe), stunden=int(s.meldungen_stunden or 72),
+                   ntfy_url=s.ntfy_url, ntfy_token=None)
 
 
 def php_str(s: str) -> str:
@@ -45,14 +65,22 @@ def ziele(session: Session, config_dir: Path = CONFIG_DIR) -> dict[str, str]:
     return z
 
 
+def meldeziele(session: Session, ziel_namen: dict[str, str]) -> dict[str, str]:
+    """Ziel -> Gebiet fuer die Meldungen (M2 AK 1): eine Loipe gehoert zu ihrem Gebiet."""
+    gebiet_von = {f"l:{lid}": slug for lid, slug in session.execute(select(Loipe.id, Gebiet.slug).join(Gebiet))}
+    return {z: (z[2:] if z.startswith("g:") else gebiet_von[z]) for z in ziel_namen if z.startswith("g:") or z in gebiet_von}
+
+
 def dateien(session: Session, cfg: AboKonfig, meldungen_an: str | None = None,
-            datenschutz: str = "datenschutz.html", datenordner: str = "") -> dict[str, bytes]:
+            datenschutz: str = "datenschutz.html", datenordner: str = "",
+            meldungen: MeldungenKonfig | None = None) -> dict[str, bytes]:
     """Relativer Pfad unter site/ -> Inhalt. Leer, wenn das Abo nicht eingerichtet ist."""
     if not cfg.aktiv:
         return {}
+    meldungen = meldungen or MeldungenKonfig()
     out: dict[str, bytes] = {}
     for datei in sorted(PHP.rglob("*")):
-        if datei.is_file():
+        if datei.is_file() and (meldungen.aktiv or datei.name not in MELDE_SKRIPTE):
             out["abo/" + datei.relative_to(PHP).as_posix()] = datei.read_bytes()
     einstellungen = {
         "seitenname": cfg.seitenname,
@@ -62,7 +90,15 @@ def dateien(session: Session, cfg: AboKonfig, meldungen_an: str | None = None,
         "datenschutz": datenschutz,
         "meldungen_an": meldungen_an or "",
         "datenordner": datenordner,
+        "meldungen_aktiv": "1" if meldungen.aktiv else "0",
+        "meldungen_vorab": "1" if meldungen.vorab else "0",
+        "meldungen_stunden": str(meldungen.stunden),
+        "meldungen_ntfy": (meldungen.ntfy_url or "") if meldungen.aktiv else "",
+        "meldungen_ntfy_token": (meldungen.ntfy_token or "") if meldungen.aktiv else "",
     }
+    z = ziele(session)
     out["abo/einstellungen.php"] = php_array(einstellungen).encode()
-    out["abo/ziele.php"] = php_array(ziele(session)).encode()
+    out["abo/ziele.php"] = php_array(z).encode()
+    if meldungen.aktiv:
+        out["abo/meldeziele.php"] = php_array(meldeziele(session, z)).encode()
     return out

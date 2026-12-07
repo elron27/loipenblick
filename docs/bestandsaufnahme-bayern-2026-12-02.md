@@ -58,6 +58,12 @@ Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
   ausgeschlossen. Die REST-API liegt auf `data.bayerncloud.digital` (Token nötig); deren robots.txt verbietet den Abruf der
   Spezifikation, und die öffentlichen Beispiele kennen keine Loipen als Datentyp. Fazit: **heute nicht parsbar**. Die Mail
   an bayerncloud@bayern.info (Entwurf `erlaubnis-mails-p46.md`) fragt gezielt nach API-Zugang, Lizenz und Loipendaten.
+- **Rhön, Frankenwald, Oberpfälzer Wald, Samerberg, frankenjura.com (Runden 34/35)**: Rhön (rhoen.info) zeigt den Wintersportbericht
+  als Widget (ThüCAT und Intermaps, Intermaps ausgeschlossen), die Seite enthält keinen Loipenstatus im HTML. Frankenwald
+  („rund 500 km gespurte Loipen“) und Oberpfälzer Wald (Silberhütte, Nordic-Sport-Centrum u. a.) beschreiben ihre Loipen nur als Text
+  ohne Liste und Status. Samerberg verweist auf einen PDF-Flyer („Loipen- und Winterkarte“) und Outdooractive-Karten. frankenjura.com
+  lieferte leere Seiten (nur per Browser lesbar). Fazit: **keine parsbare Statusquelle**; diese Gebiete bleiben bei OSM-Lage, und
+  eine Anfrage an die Tourismusstellen (Rhön: ThüCAT/Intermaps-Betreiber, Frankenwald, Oberpfälzer Wald) wäre der nächste Weg.
 
 ## 4. Fazit
 

@@ -25,6 +25,7 @@ hosts:
   - api.brightsky.dev
   - opendata.dwd.de
   - www.seefeld.com
+  - www.loipenportal.de  # P48 (02.12.2026), muss Stefan in der Umgebung noch ergaenzen
   - www.achensee.com
   - www.kaiserwinkl.com
   - www.dolomitinordicski.com

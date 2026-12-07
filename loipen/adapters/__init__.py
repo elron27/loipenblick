@@ -14,6 +14,7 @@ from loipen.adapters.kaernten import NlwBerichtAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
 from loipen.adapters.nordschwarzwald import FreudenstadtLoipenAdapter, LoipenportalNordschwarzwaldAdapter
+from loipen.adapters.loipenportal import LoipenportalAdapter
 from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
@@ -59,4 +60,6 @@ ADAPTERS: dict[str, Adapter] = {
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
     "alb_sphaere": SphaereAlbAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
+    # P48: Loipenportal (SIS/DSV), nur Test
+    "loipenportal": LoipenportalAdapter(),
 }
