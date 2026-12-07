@@ -269,14 +269,15 @@ function beschriftung(punkte) {
   reihe.forEach(function (i) {
     var p = punkte[i], w = textBreite(p.name), y0 = p.kopf - 18, wahl = null;
     var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
-    for (var y = y0; y >= 14 && !wahl; y -= 6) {
-      [0, -1, 1].forEach(function (seite) {
-        if (wahl) return;
+    /* Erst genau ueber der eigenen Nadel so hoch wie noetig, erst danach seitlich ausweichen: eine seitlich
+       verschobene Beschriftung braucht eine Verbindungslinie, und die sah in der Talsicht wie ein Streifen aus. */
+    [0, -1, 1].forEach(function (seite) {
+      for (var y = y0; y >= 14 && !wahl; y -= 6) {
         var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
         var b = {l: xx - w / 2, r: xx + w / 2, o: y - ZEILE_PX + 4, u: y + 4};
         if (frei(b, i)) wahl = {x: xx, y: y, box: b};
-      });
-    }
+      }
+    });
     if (!wahl) { var b = {l: x - w / 2, r: x + w / 2, o: 14 - ZEILE_PX + 4, u: 18}; wahl = {x: x, y: 14, box: b}; }
     wahl.hoch = wahl.y < y0 - 1 || Math.abs(wahl.x - p.x) > 1;
     boxen.push(wahl.box); aus[i] = wahl;
