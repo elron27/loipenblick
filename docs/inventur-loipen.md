@@ -56,33 +56,33 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 
 3844 Wege, 44 Landkreise/kreisfreie Städte im Auszug.
 
-105 Loipennetze, 2392 km in OpenStreetMap; davon 91 km (4 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 2301 km.
+105 Loipennetze, 2392 km in OpenStreetMap; davon 1144 km (48 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 1248 km.
 
 | Landkreis | Netze | km in OSM | km abgedeckt | km Lücke | größte Lücken (Ort, km) |
 |---|---:|---:|---:|---:|---|
-| Landkreis Breisgau-Hochschwarzwald | 3 | 555 | 0 | 555 | Breitnau 540; Löffingen 11; St. Peter 4 |
-| Landkreis Reutlingen | 11 | 266 | 0 | 266 | Münsingen 72; Hülben 46; Ödenwaldstetten 40; Undingen 34 |
 | Ostalbkreis | 10 | 228 | 0 | 228 | Bartholomä 150; Schweindorf 22; Brünstholz 14; Lauchheim 12 |
-| Alb-Donau-Kreis | 4 | 221 | 0 | 221 | Feldstetten 179; Altheim (Alb) 26; Seißen 13; Weidach 4 |
 | Zollernalbkreis | 7 | 165 | 0 | 165 | Hermannsdorf 63; Meßstetten 26; Schönfeld 26; Truchtelfingen 20 |
 | Landkreis Tuttlingen | 11 | 156 | 0 | 156 | Böttingen 73; Emmingen ab Egg 20; Delkhofen 18; Renquishausen 8 |
-| Landkreis Freudenstadt | 2 | 127 | 0 | 127 | Hinterlangenbach 127; Buhlbach 0 |
 | Landkreis Ravensburg | 9 | 178 | 76 | 102 | Hofs 28; Schmidsfelden 21; Vogt 14; Urlau 14 |
 | Landkreis Rastatt | 1 | 101 | 0 | 101 | Kaltenbronn 101 |
+| Landkreis Reutlingen | 11 | 266 | 168 | 98 | Ödenwaldstetten 40; Undingen 34; Trochtelfingen 12; Meidelstetten 11 |
 | Landkreis Waldshut | 7 | 93 | 0 | 93 | Oberlehen 39; Engelschwand 23; Unteribach 12; Frohnschwand 9 |
 | Rems-Murr-Kreis | 4 | 45 | 0 | 45 | Welzheim 21; Murrhardt 11; Nassach 8; Großhöchberg 5 |
 | Landkreis Sigmaringen | 4 | 36 | 0 | 36 | Nusplingen 10; Herdwangen 10; Kreenheinstetten 8; Hochberg 7 |
 | Landkreis Biberach | 2 | 34 | 0 | 34 | Hopferbach 24; Ittenhausen 10 |
+| Alb-Donau-Kreis | 4 | 221 | 192 | 30 | Altheim (Alb) 26; Weidach 4 |
 | Landkreis Rottweil | 3 | 24 | 0 | 24 | Beffendorf 8; Rötenberg 8; Remsbach 7 |
 | Schwarzwald-Baar-Kreis | 4 | 19 | 0 | 19 | St. Georgen 9; Fürstenberg 4; Hubertshofen 3; Bad Dürrheim 3 |
 | Landkreis Heidenheim | 4 | 33 | 14 | 18 | Oggenhausen 7; Bolheim 6; Nattheim 5 |
-| Ortenaukreis | 2 | 17 | 0 | 17 | Bad Peterstal 11; Reichenbach 6 |
 | Landkreis Calw | 4 | 16 | 0 | 16 | Igelsloch 6; Aichelberg 4; Agenbach 3; Höfen (Enz) 2 |
-| Landkreis Göppingen | 2 | 15 | 0 | 15 | Bad Ditzenbach 11; Wiesensteig 4 |
+| Landkreis Breisgau-Hochschwarzwald | 3 | 555 | 540 | 15 | Löffingen 11; St. Peter 4 |
 | Bodenseekreis | 1 | 14 | 0 | 14 | Höchsten 14 |
 | Rhein-Neckar-Kreis | 2 | 13 | 0 | 13 | Vorderheubach 9; Schwanheim 4 |
 | Landkreis Schwäbisch Hall | 2 | 11 | 0 | 11 | Grab 9; Goldbach 2 |
 | Landkreis Lörrach | 1 | 11 | 0 | 11 | Gersbach 11 |
 | Landkreis Konstanz | 3 | 10 | 0 | 10 | Tengen 9; Stockach 1; Nenzingen 0 |
+| Ortenaukreis | 2 | 17 | 11 | 6 | Reichenbach 6 |
 | Stuttgart | 1 | 4 | 0 | 4 | Rohr 4 |
 | Landkreis Emmendingen | 1 | 0 | 0 | 0 | Waldkirch 0 |
+| Landkreis Freudenstadt | 2 | 127 | 127 | 0 |  |
+| Landkreis Göppingen | 2 | 15 | 15 | 0 |  |
