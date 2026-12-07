@@ -48,3 +48,22 @@
 
 ---
 *Bewusst nicht übernommen (gilt nur für API-Entwickler, nicht für unsere Zusammenarbeit): `max_tokens`, Prompt-Cache, Thinking-Display-Modi, Refusal-Klassifikatoren.*
+
+<!-- vistagent:start -->
+## An Vistagent berichten
+
+Jeder Agent (Koordinator und Thread) meldet seinen Zustand, damit der Besitzer ihn in der Übersicht sieht.
+
+Gemeldet wird mit `vistagent report` zu diesen Zeitpunkten, sonst wird der Zustand nirgends festgelegt:
+
+1. Beim Start der Arbeit: `--state working`.
+2. Wenn du eine Entscheidung oder Eingabe des Besitzers brauchst: `--state blocked` und `--needs "<ein Satz, als Entscheidung formuliert>"`.
+3. Wenn du einen Pull Request öffnest, der auf Review wartet: `--state review-ready` und `--pr-url <url>`.
+4. Wenn der Besitzer das Ergebnis bestätigt: zusätzlich `--confirmed`. Nie von dir aus `--confirmed` setzen.
+5. Wenn deine Arbeit scheitert: `--state failed` und den Grund in `--needs`.
+
+Immer `--id` (stabil für deinen Thread), `--title` (kurz), `--started-by` (Id des Agenten, der dich gestartet hat; der Koordinator hat keinen) und, wenn vorhanden, `--link` (Link zu deinem Thread) angeben.
+„Fertig“ setzt du nie selbst: Vistagent zeigt einen Agenten erst als fertig, wenn er bestätigt und sein Pull Request gemergt ist.
+Die Meldung geht auf den Branch `vistagent-status` und berührt deinen Arbeitsbaum nie.
+`vistagent report` steht für `pnpm --dir <Clone von Vistagent> exec tsx src/cli.ts report --repo .`.
+<!-- vistagent:end -->
