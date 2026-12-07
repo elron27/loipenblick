@@ -51,6 +51,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land",
         "bayerischer-wald", "fichtelgebirge",  # P44
         "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land",  # P45
+        "nordschwarzwald", "schwaebische-alb", "hochschwarzwald",  # P49-P51
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
         "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland",
@@ -148,7 +149,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
         "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
-        "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal",  # P46, P47, P48  # Handloipen 30.11.
+        "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal",  # P46, P47  # Handloipen 30.11.
+        "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere", "hochschwarzwald",  # P49-P51
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",
         "engadin", "davos-klosters", "goms", "gastein", "ramsau", "seefeld-tourinfra", "myswitzerland",
