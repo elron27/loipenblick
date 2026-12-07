@@ -50,6 +50,12 @@ class Settings(BaseSettings):
     abo_absender: str | None = None  # z. B. abo@loipenblick.de, Postfach beim Webhoster
     abo_meldungen_an: str | None = None  # Meldungen falscher Angaben (N9); leer = impressum_email
     abo_datenordner: str = ""  # leer = abo/daten auf dem Webspace; besser ausserhalb des Web-Ordners
+    # E-46: Langlaeufer-Meldungen zum Loipenzustand (M1-M10), braucht das Abo oben. Standard aus (M9 AK 1).
+    # Auf der oeffentlichen Seite (oeffentlich=True) nur zusaetzlich mit meldungen_oeffentlich (M9 AK 3).
+    meldungen_aktiv: bool = False
+    meldungen_oeffentlich: bool = False
+    meldungen_vorab_freigabe: bool = False  # True = erst nach Freigabe im Push sichtbar (M9 AK 2)
+    meldungen_stunden: int = 72  # so lange sichtbar, danach am Webspace geloescht (M7)
     seitenname: str = "Loipenblick"
     # B13/E-42: Besucherzaehler ohne Cookies (PHP im Ordner zaehler/). Leer = aus. Mindestens 12 Zeichen.
     # Auf dem Webspace liegt nur ein PBKDF2-Wert; das Passwort oeffnet zaehler/auswertung.php.

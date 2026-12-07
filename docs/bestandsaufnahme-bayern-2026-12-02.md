@@ -22,7 +22,8 @@ liegt höchstens 8 km von der Netzmitte (Näherung, siehe Inventur).
 
 | Land | Netze | km in OSM | km abgedeckt | km Lücke |
 |---|---:|---:|---:|---:|
-| Bayern (vor Fränkische Schweiz) | 170 | 2826 | 1674 (59 %) | 1152 |
+| Bayern (vor Fränkische Schweiz und OSM-Lage) | 170 | 2826 | 1674 (59 %) | 1152 |
+| Bayern (nach PR #87, erneute Inventur) | 170 | 2826 | 2288 (81 %) | 538 |
 | Baden-Württemberg | 105 | 2392 | 76 (3 %) | 2316 |
 
 Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
@@ -51,11 +52,22 @@ Größte Lücken in Bayern (km in OSM ohne Gebiet bei uns):
   nochmal prüfen.
 - 404 (kein Kunde): Schliersee, Spitzingsee, Samerberg, Rosenheim, Prien, Oberpfälzer Wald, Waldmünchen, Rennsteig,
   Steigerwald, Allgäu-Kürzel, Garmisch, Tölzer Land und weitere (Liste in `tests/fixtures/schnappschuss-protokoll.txt`).
-- BayernCloud Tourismus (Bayern Tourismus Marketing GmbH, bayerncloud@bayern.info): bietet ein „Wintersportwidget“ mit
-  gespurten Loipen, kostenlos; eine abfragbare Schnittstelle ist nicht dokumentiert. Eine Anfrage dort könnte viele
-  bayerische Gebiete auf einmal öffnen (Entscheidung Stefan, siehe Projektplan).
+- **BayernCloud Tourismus** (Bayern Tourismus Marketing GmbH, Schnappschuss-Runde 33): Das Wintersportwidget zeigt „Echtzeit-Daten
+  aus rund 200 Wintersportgebieten“ inklusive Loipenstatus, wird aber über Intermaps ausgeliefert (Konfiguration auf
+  mapsaas.intermaps.com, Beispiel-Widget `sdds4.intermaps.com/basic_report`); Intermaps ist bei uns als Bezahldienst
+  ausgeschlossen. Die REST-API liegt auf `data.bayerncloud.digital` (Token nötig); deren robots.txt verbietet den Abruf der
+  Spezifikation, und die öffentlichen Beispiele kennen keine Loipen als Datentyp. Fazit: **heute nicht parsbar**. Die Mail
+  an bayerncloud@bayern.info (Entwurf `erlaubnis-mails-p46.md`) fragt gezielt nach API-Zugang, Lizenz und Loipendaten.
+- **Rhön, Frankenwald, Oberpfälzer Wald, Samerberg, frankenjura.com (Runden 34/35)**: Rhön (rhoen.info) zeigt den Wintersportbericht
+  als Widget (ThüCAT und Intermaps, Intermaps ausgeschlossen), die Seite enthält keinen Loipenstatus im HTML. Frankenwald
+  („rund 500 km gespurte Loipen“) und Oberpfälzer Wald (Silberhütte, Nordic-Sport-Centrum u. a.) beschreiben ihre Loipen nur als Text
+  ohne Liste und Status. Samerberg verweist auf einen PDF-Flyer („Loipen- und Winterkarte“) und Outdooractive-Karten. frankenjura.com
+  lieferte leere Seiten (nur per Browser lesbar). Fazit: **keine parsbare Statusquelle**; diese Gebiete bleiben bei OSM-Lage, und
+  eine Anfrage an die Tourismusstellen (Rhön: ThüCAT/Intermaps-Betreiber, Frankenwald, Oberpfälzer Wald) wäre der nächste Weg.
 
 ## 4. Fazit
+
+Nach der OSM-Lage (PR #87) liegen 81 % der Loipen-Kilometer in Bayern nahe eines unserer Gebiete (vorher 59 %). Das heißt Lage, nicht Status.
 
 Status online gibt es für den Rest Bayerns fast nirgends. „Alle Loipen“ geht deshalb nur als Lage ohne Status
 (aus OpenStreetMap), oder über Anfragen bei BayernCloud und einzelnen Tourismusstellen.

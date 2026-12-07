@@ -20,8 +20,8 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-24.04
-    # 30 Minuten reichten seit dem 16.11.2026 nicht mehr (26 Quellen, 5 s Abstand je Abruf)
-    timeout-minutes: 75
+    # 30 Minuten reichten seit dem 16.11. nicht mehr, 75 seit dem 20.11. nicht mehr (17 von 19 Läufen abgebrochen, 02.12.2026); OpenStreetMap hat einen eigenen Workflow (osm.yml) und läuft hier nicht mit
+    timeout-minutes: 180
     services:
       postgres:
         image: postgres:16-alpine
@@ -47,7 +47,7 @@ jobs:
       - name: Echte Quellen und Wetter abrufen
         env:
           QUELLE: ${{ inputs.quelle }}
-        run: python scripts/live_pruefung.py --ausgabe .live ${QUELLE:+--quelle "$QUELLE"}
+        run: python scripts/live_pruefung.py --ausgabe .live --ohne-osm ${QUELLE:+--quelle "$QUELLE"}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

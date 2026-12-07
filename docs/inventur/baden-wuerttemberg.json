@@ -79,8 +79,8 @@
 "wege": 78,
 "laenge_km": 40.5,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 76.3,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 77.7,
 "hoehe_m": 710
 },
 {
@@ -91,8 +91,8 @@
 "wege": 112,
 "laenge_km": 62.9,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 85.4,
+"naechstes_gebiet": "isny",
+"abstand_km": 96.0,
 "hoehe_m": 910
 },
 {
@@ -103,8 +103,8 @@
 "wege": 12,
 "laenge_km": 10.7,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 92.0,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 97.0,
 "hoehe_m": 910
 },
 {
@@ -163,8 +163,8 @@
 "wege": 67,
 "laenge_km": 34.4,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 88.2,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 93.2,
 "hoehe_m": 770
 },
 {
@@ -247,8 +247,8 @@
 "wege": 4,
 "laenge_km": 6.2,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 9.9,
+"naechstes_gebiet": "isny",
+"abstand_km": 20.5,
 "hoehe_m": 670
 },
 {
@@ -259,8 +259,8 @@
 "wege": 26,
 "laenge_km": 10.9,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 78.9,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 83.8,
 "hoehe_m": 780
 },
 {
@@ -283,8 +283,8 @@
 "wege": 25,
 "laenge_km": 15.0,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 85.8,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 86.6,
 "hoehe_m": 710
 },
 {
@@ -295,8 +295,8 @@
 "wege": 70,
 "laenge_km": 23.8,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 35.0,
+"naechstes_gebiet": "isny",
+"abstand_km": 45.6,
 "hoehe_m": 690
 },
 {
@@ -439,8 +439,8 @@
 "wege": 10,
 "laenge_km": 26.5,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 87.2,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 90.2,
 "hoehe_m": 950
 },
 {
@@ -475,8 +475,8 @@
 "wege": 31,
 "laenge_km": 11.0,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 89.9,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 98.2,
 "hoehe_m": 790
 },
 {
@@ -535,8 +535,8 @@
 "wege": 8,
 "laenge_km": 8.8,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 80.7,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 82.9,
 "hoehe_m": 800
 },
 {
@@ -583,8 +583,8 @@
 "wege": 28,
 "laenge_km": 10.4,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 66.4,
+"naechstes_gebiet": "isny",
+"abstand_km": 77.8,
 "hoehe_m": 770
 },
 {
@@ -667,8 +667,8 @@
 "wege": 24,
 "laenge_km": 11.8,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 80.2,
+"naechstes_gebiet": "osm-winzer",
+"abstand_km": 88.9,
 "hoehe_m": 740
 },
 {
@@ -714,9 +714,9 @@
 "lon": 10.0809,
 "wege": 45,
 "laenge_km": 27.6,
-"abgedeckt": true,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 4.8,
+"abgedeckt": false,
+"naechstes_gebiet": "isny",
+"abstand_km": 16.5,
 "hoehe_m": 710
 },
 {
@@ -727,8 +727,8 @@
 "wege": 17,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 76.3,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 77.0,
 "hoehe_m": 760
 },
 {
@@ -775,8 +775,8 @@
 "wege": 11,
 "laenge_km": 10.0,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 75.5,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 82.5,
 "hoehe_m": 800
 },
 {
@@ -859,8 +859,8 @@
 "wege": 6,
 "laenge_km": 13.5,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 45.8,
+"naechstes_gebiet": "isny",
+"abstand_km": 49.6,
 "hoehe_m": 800
 },
 {
@@ -1003,8 +1003,8 @@
 "wege": 18,
 "laenge_km": 7.3,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 68.5,
+"naechstes_gebiet": "isny",
+"abstand_km": 79.0,
 "hoehe_m": 820
 },
 {
@@ -1051,8 +1051,8 @@
 "wege": 2,
 "laenge_km": 8.5,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 95.4,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 96.0,
 "hoehe_m": 950
 },
 {
@@ -1075,8 +1075,8 @@
 "wege": 3,
 "laenge_km": 6.9,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 9.6,
+"naechstes_gebiet": "isny",
+"abstand_km": 14.1,
 "hoehe_m": 680
 },
 {
@@ -1098,9 +1098,9 @@
 "lon": 10.0238,
 "wege": 9,
 "laenge_km": 13.9,
-"abgedeckt": true,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 5.6,
+"abgedeckt": false,
+"naechstes_gebiet": "isny",
+"abstand_km": 9.5,
 "hoehe_m": 700
 },
 {
@@ -1111,8 +1111,8 @@
 "wege": 10,
 "laenge_km": 14.1,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 20.7,
+"naechstes_gebiet": "isny",
+"abstand_km": 23.5,
 "hoehe_m": 680
 },
 {
@@ -1123,8 +1123,8 @@
 "wege": 3,
 "laenge_km": 20.3,
 "abgedeckt": false,
-"naechstes_gebiet": "leutkirch",
-"abstand_km": 88.6,
+"naechstes_gebiet": "degersheim",
+"abstand_km": 96.5,
 "hoehe_m": 850
 },
 {

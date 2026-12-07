@@ -12,6 +12,7 @@ from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapte
 from loipen.adapters.kaernten import NlwBerichtAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
+from loipen.adapters.loipenportal import LoipenportalAdapter
 from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
@@ -56,4 +57,6 @@ ADAPTERS: dict[str, Adapter] = {
     "kempten": KemptenAdapter(), "leutkirch": LeutkirchAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
+    # P48: Loipenportal (SIS/DSV), nur Test
+    "loipenportal": LoipenportalAdapter(),
 }

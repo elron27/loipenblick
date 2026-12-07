@@ -6,7 +6,7 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 
 4993 Wege, 104 Landkreise/kreisfreie Städte im Auszug.
 
-170 Loipennetze, 2826 km in OpenStreetMap; davon 2295 km (81 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 531 km.
+170 Loipennetze, 2826 km in OpenStreetMap; davon 2288 km (81 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 538 km.
 
 | Landkreis | Netze | km in OSM | km abgedeckt | km Lücke | größte Lücken (Ort, km) |
 |---|---:|---:|---:|---:|---|
@@ -15,7 +15,7 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 | Landkreis Lindau | 3 | 132 | 41 | 90 | Hopfen 64; Scheidegg 27 |
 | Landkreis Ostallgäu | 8 | 121 | 73 | 49 | Gennachhausen 24; Willofs 13; Bidingen 4; Bayerniederhofen 4 |
 | Landkreis Regen | 9 | 251 | 205 | 45 | Gehmannsberg 32; Neuhütte 13 |
-| ausserhalb | 5 | 37 | 14 | 24 | Schmidsfelden 14; Forheim 9; Spiegelhütte 1 |
+| ausserhalb | 5 | 37 | 7 | 30 | Schmidsfelden 14; Forheim 9; Greiters 7; Spiegelhütte 1 |
 | Landkreis Garmisch-Partenkirchen | 6 | 248 | 225 | 23 | Schmölz 15; Ohlstadt 8 |
 | Landkreis Cham | 4 | 29 | 11 | 18 | Rittsteig 15; Himmelreich 3 |
 | Landkreis Traunstein | 12 | 218 | 202 | 17 | Winklmoosalm 8; Egerdach 6; Rettenbach 3 |
@@ -56,7 +56,7 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 
 3844 Wege, 44 Landkreise/kreisfreie Städte im Auszug.
 
-105 Loipennetze, 2392 km in OpenStreetMap; davon 132 km (6 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 2260 km.
+105 Loipennetze, 2392 km in OpenStreetMap; davon 91 km (4 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 2301 km.
 
 | Landkreis | Netze | km in OSM | km abgedeckt | km Lücke | größte Lücken (Ort, km) |
 |---|---:|---:|---:|---:|---|
@@ -67,9 +67,9 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 | Zollernalbkreis | 7 | 165 | 0 | 165 | Hermannsdorf 63; Meßstetten 26; Schönfeld 26; Truchtelfingen 20 |
 | Landkreis Tuttlingen | 11 | 156 | 0 | 156 | Böttingen 73; Emmingen ab Egg 20; Delkhofen 18; Renquishausen 8 |
 | Landkreis Freudenstadt | 2 | 127 | 0 | 127 | Hinterlangenbach 127; Buhlbach 0 |
+| Landkreis Ravensburg | 9 | 178 | 76 | 102 | Hofs 28; Schmidsfelden 21; Vogt 14; Urlau 14 |
 | Landkreis Rastatt | 1 | 101 | 0 | 101 | Kaltenbronn 101 |
 | Landkreis Waldshut | 7 | 93 | 0 | 93 | Oberlehen 39; Engelschwand 23; Unteribach 12; Frohnschwand 9 |
-| Landkreis Ravensburg | 9 | 178 | 118 | 60 | Schmidsfelden 21; Vogt 14; Wangen im Allgäu 12; Zaisenhofen 7 |
 | Rems-Murr-Kreis | 4 | 45 | 0 | 45 | Welzheim 21; Murrhardt 11; Nassach 8; Großhöchberg 5 |
 | Landkreis Sigmaringen | 4 | 36 | 0 | 36 | Nusplingen 10; Herdwangen 10; Kreenheinstetten 8; Hochberg 7 |
 | Landkreis Biberach | 2 | 34 | 0 | 34 | Hopferbach 24; Ittenhausen 10 |
