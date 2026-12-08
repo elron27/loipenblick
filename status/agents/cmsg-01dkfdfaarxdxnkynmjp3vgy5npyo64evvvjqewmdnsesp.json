@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgy5npyo64evvvjqewmdnsesp",
+  "title": "Recherchiere neue Loipen-Regionen (Bayerischer Wald, Mittelgebirge)",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/70",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:42.877Z"
+}
