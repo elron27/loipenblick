@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyran9grpcsfjjwmbfw7kn98",
+  "title": "Baue Karten-Verbesserungen (Issues 97–99)",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyRaN9gRpcsFjJWMBFW7kn98",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/102",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:32.115Z"
+}
