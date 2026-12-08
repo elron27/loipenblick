@@ -203,7 +203,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
-- [x] 08.12. Chiemgau GmbH erlaubt Loipendaten nur nicht kommerziell, Beleg `docs/erlaubnisse/chiemgau-2026-12-08.md`, B31 AK 7, Quelle bleibt `nur_test`, Mailentwurf an Greensolutions (Lampl) vorbereitet – PR (diese)
+- [x] 08.12. Chiemgau GmbH erlaubt Loipendaten nur nicht kommerziell, Beleg `docs/erlaubnisse/chiemgau-2026-12-08.md`, B31 AK 7, Quelle bleibt `nur_test`, Mailentwurf an Greensolutions (Lampl) vorbereitet – PR #106
 - [x] 02.12. Loipenportal (SIS) als `nur_test`-Quelle angebunden (P48, Schliersee + Allgäu: Immenstadt, Sonthofen, Blaichach, Oberstaufen), ReqSeq-Anforderung SR-e05530 angelegt – PR #82
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
