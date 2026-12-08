@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgy3ctfsyxrseuwnhv9xeyukq",
+  "title": "Finde alle Loipen in Baden-Württemberg",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "Vier Erlaubnismails (livegang/vorbereitung/erlaubnis-mails-bw.md) versenden und BW-Restpunkte abnehmen",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3ctfsyXrSeUwnHV9XEyUkQ",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/104",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:15.530Z"
+}
