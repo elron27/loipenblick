@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgy59u2utzq3rqccamszvboab",
+  "title": "Finde Loipen-Lücken über loipe.it",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/82",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:37.486Z"
+}
