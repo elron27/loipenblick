@@ -84,7 +84,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .herotxt{padding:26px 24px 0}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-cy);font-weight:700;hyphens:none;overflow-wrap:normal}.eyebrow .nw{white-space:nowrap}
 .herotxt h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(34px,6.5vw,72px);line-height:1.02;margin:10px 0 8px;max-width:16ch}
 .herotxt h1 .akz{color:var(--sky-mi)}.herotxt p{margin:0;max-width:46ch;color:var(--mute)}
-.s-far{fill:var(--far)}.s-ridge{fill:url(#rg)}.s-rim{stroke:var(--rim);fill:none;stroke-width:1.6;opacity:.7}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}.s-f{opacity:.35}
+.s-far{fill:var(--far)}.s-ridge{fill:url(#rg)}.s-rim{stroke:var(--rim);fill:none;stroke-width:1.6;opacity:.7}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round}
 /* Liste und Filter */
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 .filter .tog,.filter select,.filter input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:15px;padding:0 14px}

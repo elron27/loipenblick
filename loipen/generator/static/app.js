@@ -242,6 +242,8 @@ function nahesterOrt() { return S.ort; }
 /* ---------- Talprofil ---------- */
 /* Talprofil-Beschriftung (U33): je Name eine Position, die keinen anderen Namen und keinen Nadelkopf
    ueberdeckt. Eingabe [{name, x, kopf}] (kopf = Mitte des Nadelkopfs), Ausgabe [{x, y, hoch, box}]. */
+/* Nadelkopf sitzt direkt auf dem Bergruecken, ohne Stiel und ohne Verbindungslinie */
+var KOPF_ABSTAND = 12;
 var ZEICHEN_PX = 7.4, ZEILE_PX = 17;
 /* Textbreite echt messen (Schrift des Geraets), sonst schaetzen: geschaetzte Breiten passten nicht zu
    jeder Schrift, auf manchen Systemen ragte ein Name dann in eine Nachbarnadel (U33). */
@@ -265,21 +267,46 @@ function beschriftung(punkte) {
   }
   /* Nadeln mit tiefem Kopf zuerst: sie haben unten am wenigsten Platz */
   var reihe = punkte.map(function (p, i) { return i; }).sort(function (a, b) { return punkte[b].kopf - punkte[a].kopf || punkte[a].x - punkte[b].x; });
+  /* Ein langer Name darf auf zwei Zeilen umbrechen, damit er schmal genug bleibt, um ohne Linie zu seiner Nadel zu gehoeren */
+  function varianten(name) {
+    var v = [[name]], m = name.length / 2, best = -1;
+    for (var k = 0; k < name.length; k++) if (name[k] === " " && (best < 0 || Math.abs(k - m) < Math.abs(best - m))) best = k;
+    if (best > 0) v.push([name.slice(0, best), name.slice(best + 1)]);
+    var kurz = name.replace(/\s*\(.*$/, "");  /* Klammerzusatz weglassen, der volle Name steht im Tooltip */
+    if (kurz && kurz !== name) { v.push([kurz]); var w2 = varianten(kurz); if (w2.length > 1) v.push(w2[1]); }
+    var ersteswort = kurz.split(/[\s,]+/)[0];  /* letzte Stufe: nur das erste Wort, der volle Name steht im Tooltip */
+    if (ersteswort && ersteswort !== kurz) v.push([ersteswort]);
+    return v;
+  }
   var aus = [];
   reihe.forEach(function (i) {
-    var p = punkte[i], w = textBreite(p.name), y0 = p.kopf - 18, wahl = null;
-    var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
-    /* Erst genau ueber der eigenen Nadel so hoch wie noetig, erst danach seitlich ausweichen: eine seitlich
-       verschobene Beschriftung braucht eine Verbindungslinie, und die sah in der Talsicht wie ein Streifen aus. */
-    [0, -1, 1].forEach(function (seite) {
-      for (var y = y0; y >= 14 && !wahl; y -= 6) {
-        var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
-        var b = {l: xx - w / 2, r: xx + w / 2, o: y - ZEILE_PX + 4, u: y + 4};
-        if (frei(b, i)) wahl = {x: xx, y: y, box: b};
-      }
+    var p = punkte[i], wahl = null;
+    /* Keine Linien im Talprofil (Stefan 08.12.): der Name steht ueber der eigenen Nadel so hoch wie noetig;
+       er rutscht nie zur Seite und wird bei Bedarf gekuerzt, damit er ohne Verbindungslinie eindeutig zu ihr gehoert. */
+    /* Ohne Linie gehoert ein Name nur dann zu seiner Nadel, wenn deren Kopf in seiner Breite liegt, nichts anderes
+       dazwischen steht und der Abstand klein ist (Tester 08.12.: Namen weit ueber Nachbarnadeln wirkten falsch). */
+    function eigene(bx) {
+      var k0 = koepfe[i], mx = (k0.l + k0.r) / 2;
+      if (mx < bx.l || mx > bx.r || k0.o - bx.u > 55) return false;
+      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l || x > bx.r || k.o < bx.u - 11 || k.o > k0.o; });
+    }
+    varianten(p.name).forEach(function (zeilen) {
+      if (wahl) return;
+      var w = Math.max.apply(null, zeilen.map(textBreite)), h = zeilen.length * ZEILE_PX, y0 = p.kopf - 18;
+      var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
+      [0].forEach(function (seite) {
+        for (var y = y0; y - h + ZEILE_PX >= 10 && !wahl; y -= 6) {
+          var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
+          var bx = {l: xx - w / 2, r: xx + w / 2, o: y - h + 4, u: y + 4};
+          if (frei(bx, i) && eigene(bx)) wahl = {x: xx, y: y, box: bx, zeilen: zeilen};
+        }
+      });
     });
-    if (!wahl) { var b = {l: x - w / 2, r: x + w / 2, o: 14 - ZEILE_PX + 4, u: 18}; wahl = {x: x, y: 14, box: b}; }
-    wahl.hoch = wahl.y < y0 - 1 || Math.abs(wahl.x - p.x) > 1;
+    if (!wahl) {  // Notloesung: einzeilig ganz oben
+      var w1 = textBreite(p.name), x1 = Math.max(w1 / 2 + 2, Math.min(900 - w1 / 2 - 2, p.x));
+      wahl = {x: x1, y: 14, box: {l: x1 - w1 / 2, r: x1 + w1 / 2, o: 14 - ZEILE_PX + 4, u: 18}, zeilen: [p.name]};
+    }
+    wahl.hoch = true;
     boxen.push(wahl.box); aus[i] = wahl;
   });
   return aus;
@@ -313,21 +340,16 @@ function talprofil(gebiete, schnee) {
   s += '<path class="s-ridge" d="' + q + 'L900 340Z"/><path class="s-rim" d="' + rim + '"/>';
   /* Namen so tief wie moeglich direkt ueber der Nadel. Kollision wird zweidimensional geprueft (Breite
      und Hoehe des Textes, Nadelkoepfe), weil die Nadeln je nach Ortshoehe verschieden hoch stehen. Wer
-     ausweichen muss, rueckt nach oben und Verbindungslinie nur, wenn er einer anderen Nadel naeher stuende (U33, Issue #94). */
-  var lage = beschriftung(sorted.map(function (g, i) { return {name: g.name, x: px[i], kopf: py[i] - 44}; }));
+     ausweichen muss, rueckt nach oben und nie eine Linie (U33, Stefan 08.12.). */
+  var lage = beschriftung(sorted.map(function (g, i) { return {name: g.name, x: px[i], kopf: py[i] - KOPF_ABSTAND}; }));
   sorted.forEach(function (g, i) {
     var y = py[i], X = px[i], b = lage[i];
     var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
-    /* Linie nur, wenn der Name sonst zu einer anderen Nadel zu gehoeren schiene (Issue #94: sonst sind es
-       kleine Striche ohne erkennbaren Sinn) */
-    var naechste = 0, dmin = Infinity;
-    sorted.forEach(function (h, k) { var d = Math.hypot(px[k] - b.x, py[k] - 44 - (b.y - 4)); if (d < dmin) { dmin = d; naechste = k; } });
-    s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - 40) + '" stroke-width="1.5"/>' +
-      (naechste !== i ? '<line class="s-l s-f" x1="' + X + '" y1="' + (y - 55) + '" x2="' + b.x + '" y2="' + (b.y + 4) + '" stroke-width="1"/>' : "") +
-      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - 44) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
+    s += '<a href="#/gebiet/' + esc(g.slug) + '">' +
+      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
-      '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
+      '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
   return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
 }

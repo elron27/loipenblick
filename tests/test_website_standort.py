@@ -70,25 +70,29 @@ def test_u33_talprofil_ohne_ueberlappende_namen(seite, ort):
 
 
 @pytest.mark.req("U33", ak=2)
-def test_u33_name_hat_nur_dann_eine_linie_wenn_er_sonst_zur_falschen_nadel_gehoerte(seite):
-    seite.open("#/?ort=Tannheimer Tal")
+@pytest.mark.parametrize("ort", ["Tannheimer Tal", "Kufstein", "Rottach-Egern", "Seefeld", "Berchtesgaden", "Holzkirchen", "Oberstdorf", "Innsbruck", "Mittenwald", "Schladming", "Immenstadt", "München"])
+@pytest.mark.parametrize("breite", [360, 1280])
+def test_u33_talprofil_zeichnet_keine_linie_und_jeder_name_gehoert_zur_naechsten_nadel(seite, ort, breite):
+    """Stefan 08.12.: im Talprofil erscheint kein Strich (kein Stiel, keine Verbindungslinie); der Name
+    steht entweder ueber seiner Nadel oder hat seine eigene Nadel als naechste."""
+    seite.set_viewport_size({"width": breite, "height": 800})
+    seite.open(f"#/?ort={ort}")
     seite.wait_for_selector(".sky svg text.s-t", state="attached")
     r = seite.evaluate("""() => {
       const a = [...document.querySelectorAll('.sky svg a')];
       const koepfe = a.map(x => x.querySelector('circle'));
-      const falsch = [], weg = [], unnoetig = [];
+      const falsch = [];
       a.forEach((x, i) => {
-        const t = x.querySelector('text'), tx = +t.getAttribute('x'), ty = +t.getAttribute('y');
-        const d = koepfe.map(c => Math.hypot(+c.getAttribute('cx') - tx, +c.getAttribute('cy') - (ty - 4)));
-        const eigene = d.indexOf(Math.min(...d)) === i, linie = !!x.querySelector('line.s-f');
-        if (!eigene && !linie) falsch.push(t.textContent);  // wuerde zur falschen Nadel gehoeren
-        if (eigene && linie) unnoetig.push(t.textContent);  // Issue #94: kleiner Strich ohne Sinn
-        if (Math.abs(tx - +koepfe[i].getAttribute('cx')) > 1 || ty < +koepfe[i].getAttribute('cy') - 19) weg.push(t.textContent);
+        const t = x.querySelector('text'), bb = t.getBBox(), c = koepfe[i], cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
+        const dazwischen = koepfe.some((k, j) => j !== i && +k.getAttribute('cx') >= bb.x && +k.getAttribute('cx') <= bb.x + bb.width
+          && +k.getAttribute('cy') > bb.y + bb.height - 11 && +k.getAttribute('cy') < cy);
+        const mx = bb.x + bb.width / 2, my = bb.y + bb.height / 2, d = koepfe.map(k => Math.hypot(+k.getAttribute('cx') - mx, +k.getAttribute('cy') - my));
+        if (cx < bb.x || cx > bb.x + bb.width || cy - (bb.y + bb.height) > 70 || dazwischen || d.indexOf(Math.min(...d)) !== i) falsch.push(t.textContent);
       });
-      return {falsch, unnoetig, weg};
+      return {n: a.length, linien: document.querySelectorAll('.sky svg a line, .sky svg line').length, falsch};
     }""")
-    assert r["weg"]  # bei den engen Gebieten muss mindestens ein Name ausweichen
-    assert r["falsch"] == [] and r["unnoetig"] == [], r
+    assert r["n"] >= 3
+    assert r["linien"] == 0 and r["falsch"] == [], r
 
 
 def test_talprofil_beschriftung_einzeln(seite):
