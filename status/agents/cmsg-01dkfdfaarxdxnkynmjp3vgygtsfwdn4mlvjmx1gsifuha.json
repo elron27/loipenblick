@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgygtsfwdn4mlvjmx1gsifuha",
+  "title": "Binde restliche Allgäu-Gebiete an",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/76",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:18.307Z"
+}
