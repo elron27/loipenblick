@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgy7eeqpy8jt4qnqvfkbvmwbm",
+  "title": "Binde Bayerischer Wald und Fichtelgebirge an",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "blocked",
+  "needs": "Ist der Thread fertig oder fehlt noch etwas (Rest Mittelgebirge)?",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7eeqpY8jt4qnqvFKbvMWBM",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/65",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:48.283Z"
+}
