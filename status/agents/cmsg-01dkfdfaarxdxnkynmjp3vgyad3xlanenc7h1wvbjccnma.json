@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyad3xlanenc7h1wvbjccnma",
+  "title": "Finde alle Loipen in Bayern",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/91",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:40.260Z"
+}
