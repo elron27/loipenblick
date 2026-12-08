@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyazqtbbxh7nakcgonzgnnpb",
+  "title": "Analysiere Datenlücken und vervollständige Loipendaten",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAzqTbbxh7naKCgonZgNNpb",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/90",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:23.867Z"
+}
