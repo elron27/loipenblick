@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyuaoidkbgqasxcd7kwg7yul",
+  "title": "Merge offene PRs bei grüner CI",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "blocked",
+  "needs": "Kann der Thread geschlossen werden, und soll der fehlgeschlagene Live-Pruefung-Workflow auf main geprüft werden?",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyUaoiDkBgQasXcD7KWg7YUL",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/92",
+    "state": "closed"
+  },
+  "updated": "2026-12-08T06:26:21.090Z"
+}
