@@ -70,7 +70,7 @@ def test_u33_talprofil_ohne_ueberlappende_namen(seite, ort):
 
 
 @pytest.mark.req("U33", ak=2)
-@pytest.mark.parametrize("ort", ["Tannheimer Tal", "Kufstein", "Rottach-Egern", "Seefeld", "Berchtesgaden", "Holzkirchen", "Oberstdorf", "Innsbruck", "Mittenwald", "Schladming", "Immenstadt", "München"])
+@pytest.mark.parametrize("ort", ["Tannheimer Tal", "Kufstein", "Rottach-Egern", "Seefeld", "Berchtesgaden", "Holzkirchen", "Oberstdorf", "Innsbruck", "Mittenwald", "Schladming", "Immenstadt", "München", "Sölden", "Reutte"])
 @pytest.mark.parametrize("breite", [360, 1280])
 def test_u33_talprofil_zeichnet_keine_linie_und_jeder_name_gehoert_zur_naechsten_nadel(seite, ort, breite):
     """Stefan 08.12.: im Talprofil erscheint kein Strich (kein Stiel, keine Verbindungslinie); der Name
@@ -87,7 +87,7 @@ def test_u33_talprofil_zeichnet_keine_linie_und_jeder_name_gehoert_zur_naechsten
         const dazwischen = koepfe.some((k, j) => j !== i && +k.getAttribute('cx') >= bb.x && +k.getAttribute('cx') <= bb.x + bb.width
           && +k.getAttribute('cy') > bb.y + bb.height - 11 && +k.getAttribute('cy') < cy);
         const mx = bb.x + bb.width / 2, my = bb.y + bb.height / 2, d = koepfe.map(k => Math.hypot(+k.getAttribute('cx') - mx, +k.getAttribute('cy') - my));
-        if (cx < bb.x || cx > bb.x + bb.width || cy - (bb.y + bb.height) > 70 || dazwischen || d.indexOf(Math.min(...d)) !== i) falsch.push(t.textContent);
+        if (Math.abs(bb.x + bb.width / 2 - cx) > 21 || cx < bb.x || cx > bb.x + bb.width || cy - (bb.y + bb.height) > 52 || dazwischen || d.indexOf(Math.min(...d)) !== i) falsch.push(t.textContent);
       });
       return {n: a.length, linien: document.querySelectorAll('.sky svg a line, .sky svg line').length, falsch};
     }""")

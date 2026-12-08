@@ -270,11 +270,11 @@ function beschriftung(punkte) {
   /* Ein langer Name darf auf zwei Zeilen umbrechen, damit er schmal genug bleibt, um ohne Linie zu seiner Nadel zu gehoeren */
   function varianten(name) {
     var v = [[name]], m = name.length / 2, best = -1;
-    for (var k = 0; k < name.length; k++) if (name[k] === " " && (best < 0 || Math.abs(k - m) < Math.abs(best - m))) best = k;
-    if (best > 0) v.push([name.slice(0, best), name.slice(best + 1)]);
+    for (var k = 0; k < name.length; k++) if ((name[k] === " " || (name[k] === "-" && k < name.length - 1)) && (best < 0 || Math.abs(k - m) < Math.abs(best - m))) best = k;
+    if (best > 0) v.push(name[best] === "-" ? [name.slice(0, best + 1), name.slice(best + 1)] : [name.slice(0, best), name.slice(best + 1)]);
     var kurz = name.replace(/\s*\(.*$/, "");  /* Klammerzusatz weglassen, der volle Name steht im Tooltip */
     if (kurz && kurz !== name) { v.push([kurz]); var w2 = varianten(kurz); if (w2.length > 1) v.push(w2[1]); }
-    var ersteswort = kurz.split(/[\s,]+/)[0];  /* letzte Stufe: nur das erste Wort, der volle Name steht im Tooltip */
+    var ersteswort = kurz.split(/[\s,-]+/)[0];  /* letzte Stufe: nur das erste Wort */
     if (ersteswort && ersteswort !== kurz) v.push([ersteswort]);
     return v;
   }
@@ -287,8 +287,10 @@ function beschriftung(punkte) {
        dazwischen steht und der Abstand klein ist (Tester 08.12.: Namen weit ueber Nachbarnadeln wirkten falsch). */
     function eigene(bx) {
       var k0 = koepfe[i], mx = (k0.l + k0.r) / 2;
-      if (mx < bx.l || mx > bx.r || k0.o - bx.u > 55) return false;
-      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l || x > bx.r || k.o < bx.u - 11 || k.o > k0.o; });
+      if (mx < bx.l || mx > bx.r || k0.o - bx.u > 40) return false;
+      /* kein fremder Kopf in der Breite des Namens zwischen Name und eigenem Kopf, und keiner direkt darueber
+         (sonst liest sich der Name als Beschriftung des darueberliegenden Kopfs) */
+      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l - 6 || x > bx.r + 6 || k.u < bx.o - 34 || k.o > k0.o; });
     }
     varianten(p.name).forEach(function (zeilen) {
       if (wahl) return;
@@ -298,7 +300,7 @@ function beschriftung(punkte) {
         for (var y = y0; y - h + ZEILE_PX >= 10 && !wahl; y -= 6) {
           var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
           var bx = {l: xx - w / 2, r: xx + w / 2, o: y - h + 4, u: y + 4};
-          if (frei(bx, i) && eigene(bx)) wahl = {x: xx, y: y, box: bx, zeilen: zeilen};
+          if (Math.abs(xx - p.x) <= 20 && frei(bx, i) && eigene(bx)) wahl = {x: xx, y: y, box: bx, zeilen: zeilen};
         }
       });
     });
