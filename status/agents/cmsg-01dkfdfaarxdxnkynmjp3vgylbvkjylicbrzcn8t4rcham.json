@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgylbvkjylicbrzcn8t4rcham",
+  "title": "Erstelle Karten-Issues auf GitHub",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "review-ready",
+  "needs": "",
+  "confirmed": true,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyLbVkjyLiCBrzCn8t4RChAm",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/100",
+    "state": "merged"
+  },
+  "updated": "2026-12-08T06:26:29.454Z"
+}
