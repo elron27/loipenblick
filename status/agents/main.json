@@ -1,0 +1,10 @@
+{
+  "id": "main",
+  "title": "Coordinator",
+  "role": "coordinator",
+  "started_by": null,
+  "state": "working",
+  "needs": "",
+  "confirmed": false,
+  "updated": "2026-12-08T06:25:50.652Z"
+}
