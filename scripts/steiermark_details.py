@@ -44,6 +44,10 @@ def main() -> int:
             verlauf = lies_gpx(gpx.read_text(encoding="utf-8", errors="replace"))
             detail = a.details / f"{m.group(1)}.html"
             text = werte_aus_beschreibung(detail.read_text(encoding="utf-8"), t["name"]) if detail.exists() else {}
+            if "nachtloipe" not in text and detail.exists():
+                # Die Beschreibung nennt keine Beleuchtung: "nein", mit Hinweis (Regel D28 fuer Quellen mit voller Beschreibung)
+                text["nachtloipe"] = False
+                text["hinweise"] = {"nachtloipe": "Beschreibung nennt keine Beleuchtung"}
             if len(verlauf) >= 2:
                 eintraege[_schluessel(t["name"])] = {
                     "verlauf": verlauf, **text, "url": "https://www.steiermark.com" + t["href"], "geprueft_am": a.stand}

@@ -49,3 +49,9 @@ def test_d28_text_technik_rundkurs_flutlicht_aus_echten_seiten():
     assert w(_seite("7187609.html"), "Nachtloipe")["nachtloipe"] is True                    # "abends beleuchtet"
     assert w(_seite("36479364.html"), "Sauschneiderboden Loipe")["rundkurs"] is True        # "Rundkurs von etwa 1,2 km"
     assert w("<html>nichts</html>") == {}
+
+
+def test_d28_hinweis_wird_an_der_herkunft_gespeichert():
+    loipe = SimpleNamespace(verlauf=None, herkunft=None, nachtloipe=None)
+    uebernimm_stammdaten(loipe, {"nachtloipe": False, "hinweise": {"nachtloipe": "Beschreibung nennt keine Beleuchtung"}}, "quelle")
+    assert loipe.nachtloipe is False and loipe.herkunft["nachtloipe"]["hinweis"] == "Beschreibung nennt keine Beleuchtung"

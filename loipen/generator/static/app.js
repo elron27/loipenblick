@@ -533,7 +533,7 @@ var MERKMAL = {einkehr: "Einkehr", familientauglich: "familientauglich", hoehenl
 /* D28: Herkunft einer Angabe, die nicht aus der Loipenquelle stammt (Hand, OSM, berechnet) */
 function kernVon(l, feld) {
   var v = l.kern_von && l.kern_von[feld];
-  return v && HERKUNFT[v.herkunft] ? '<span class="fine">' + esc(HERKUNFT[v.herkunft]) + "</span>" : "";
+  return v && (v.hinweis || HERKUNFT[v.herkunft]) ? '<span class="fine">' + esc(v.hinweis || HERKUNFT[v.herkunft]) + "</span>" : "";
 }
 var HERKUNFT = {quelle: "laut Quelle", hand: "von Hand recherchiert", osm: "laut OpenStreetMap", berechnet: "aus dem Höhenmodell berechnet"};
 function dauerText(min) { return min >= 60 ? Math.floor(min / 60) + " h " + (min % 60 ? (min % 60) + " min" : "") : min + " min"; }

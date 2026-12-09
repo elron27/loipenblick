@@ -126,6 +126,8 @@ quellen:
       - [47.33702, 13.74325]
       - [47.33716, 13.7431]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Almenrunde-Skatingloipe_tour_1430756
       geprueft_am: '2026-12-09'
     ardninger-moorloipe:
@@ -250,6 +252,8 @@ quellen:
       - [47.58344, 14.35277]
       - [47.58506, 14.35097]
       - [47.58558, 14.35067]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Ardninger-Moorloipe_tour_324497
       geprueft_am: '2026-12-09'
     bad-aussee-sonnenloipe-1:
@@ -375,6 +379,8 @@ quellen:
       - [47.6104, 13.76457]
       - [47.61045, 13.76443]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Bad-Aussee-Sonnenloipe-1_tour_324979
       geprueft_am: '2026-12-09'
     bad-aussee-sonnenloipe-2:
@@ -500,6 +506,8 @@ quellen:
       - [47.60916, 13.76609]
       - [47.61038, 13.76462]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Bad-Aussee-Sonnenloipe-2_tour_1430774
       geprueft_am: '2026-12-09'
     blaa-alm-rettenbach-loipe:
@@ -554,6 +562,8 @@ quellen:
       - [47.673, 13.74344]
       - [47.6719, 13.74317]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blaa-Alm-Rettenbach-Loipe_tour_325053
       geprueft_am: '2026-12-09'
     blaa-alm-runde:
@@ -617,6 +627,8 @@ quellen:
       - [47.67486, 13.74586]
       - [47.67478, 13.74607]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blaa-Alm-Runde_tour_54674281
       geprueft_am: '2026-12-09'
     blochplatz-loipe-joglland-loipe-st-jakob-im-walde:
@@ -687,6 +699,8 @@ quellen:
       - [47.47978, 15.7508]
       - [47.47932, 15.75079]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blochplatz-Loipe-Joglland-Loipe-St.Jakob-im-Walde_tour_853718
       geprueft_am: '2026-12-09'
     dachstein-gletscher-hallstaetter-loipe:
@@ -812,6 +826,8 @@ quellen:
       - [47.47384, 13.62387]
       - [47.47368, 13.62384]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Dachstein-Gletscher-Hallstaetter-Loipe_tour_1430848
       geprueft_am: '2026-12-09'
     dachstein-gletscher-ramsauer-loipe:
@@ -937,6 +953,8 @@ quellen:
       - [47.46927, 13.62563]
       - [47.46909, 13.62565]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Dachstein-Gletscher-Ramsauer-Loipe_tour_23598424
       geprueft_am: '2026-12-09'
     doerferloipe-haus-aich:
@@ -1061,6 +1079,8 @@ quellen:
       - [47.41753, 13.80769]
       - [47.41782, 13.8087]
       - [47.41832, 13.80944]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Doerferloipe-Haus-Aich_tour_853546
       geprueft_am: '2026-12-09'
     flutlicht-loipe-joglland-loipe-st-jakob-im-walde:
@@ -1265,6 +1285,8 @@ quellen:
       - [47.56952, 14.01435]
       - [47.56876, 14.01525]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Freiberg-Loipe-in-Tauplitz_tour_1135
       geprueft_am: '2026-12-09'
     goessler-loipe:
@@ -1390,6 +1412,8 @@ quellen:
       - [47.63524, 13.90709]
       - [47.63548, 13.90655]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Goessler-Loipe_tour_853945
       geprueft_am: '2026-12-09'
     halserloipe:
@@ -1515,6 +1539,8 @@ quellen:
       - [47.42114, 13.63378]
       - [47.4216, 13.63415]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Halserloipe_tour_95571814
       geprueft_am: '2026-12-09'
     haus-loipe-jogllandloipe-st-jakob-im-walde:
@@ -1582,6 +1608,8 @@ quellen:
       - [47.47985, 15.75083]
       - [47.47932, 15.75079]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Haus-Loipe-Jogllandloipe-St.Jakob-im-Walde_tour_853712
       geprueft_am: '2026-12-09'
     hausloipe-hinterwildalpen:
@@ -1708,6 +1736,8 @@ quellen:
       - [47.64522, 14.93422]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hausloipe-Hinterwildalpen_tour_59833194
       geprueft_am: '2026-12-09'
     hebalm-runde:
@@ -1833,6 +1863,8 @@ quellen:
       - [46.92238, 15.01833]
       - [46.92292, 15.01569]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hebalm-Runde_tour_1430692
       geprueft_am: '2026-12-09'
     herold-loipe:
@@ -1957,6 +1989,8 @@ quellen:
       - [47.42082, 13.64427]
       - [47.42135, 13.64352]
       - [47.42161, 13.6428]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Herold-Loipe_tour_95764991
       geprueft_am: '2026-12-09'
     hochmoor-loipe-teichalm:
@@ -2073,6 +2107,8 @@ quellen:
       - [47.34888, 15.46492]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hochmoor-Loipe-Teichalm_tour_1430537
       geprueft_am: '2026-12-09'
     hoehenloipe-kaiserau:
@@ -2127,6 +2163,8 @@ quellen:
       - [47.52851, 14.48288]
       - [47.52927, 14.48425]
       technik: klassisch
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
       geprueft_am: '2026-12-09'
     hoehenloipe-lachtal:
@@ -2231,6 +2269,8 @@ quellen:
       - [47.25088, 14.35845]
       - [47.25095, 14.3585]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Lachtal_tour_1220
       geprueft_am: '2026-12-09'
     hoehenloipe-planneralm:
@@ -2356,6 +2396,8 @@ quellen:
       - [47.40322, 14.19843]
       - [47.4034, 14.19822]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Planneralm_tour_1430781
       geprueft_am: '2026-12-09'
     hoehenloipe-prebersee:
@@ -2481,6 +2523,8 @@ quellen:
       - [47.18977, 13.87264]
       - [47.18685, 13.86055]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Prebersee_tour_1120
       geprueft_am: '2026-12-09'
     kampelekogel-runde:
@@ -2605,6 +2649,8 @@ quellen:
       - [46.91081, 15.02984]
       - [46.91053, 15.02985]
       - [46.91034, 15.02985]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kampelekogel-Runde_tour_1212
       geprueft_am: '2026-12-09'
     kluglift-runde:
@@ -2729,6 +2775,8 @@ quellen:
       - [46.91038, 15.02972]
       - [46.91034, 15.02971]
       - [46.91033, 15.0297]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kluglift-Runde_tour_56681307
       geprueft_am: '2026-12-09'
     knoppenmoos-loipe-k3:
@@ -2854,6 +2902,8 @@ quellen:
       - [47.56289, 13.87442]
       - [47.56335, 13.87507]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Knoppenmoos-Loipe-K3_tour_854096
       geprueft_am: '2026-12-09'
     kreischberg-hoehenloipe:
@@ -2888,6 +2938,8 @@ quellen:
       - [47.07605, 14.05123]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kreischberg-Hoehenloipe_tour_853575
       geprueft_am: '2026-12-09'
     krungl-loipe-m2:
@@ -3012,6 +3064,8 @@ quellen:
       - [47.54943, 13.96819]
       - [47.54932, 13.96894]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Krungl-Loipe-M2_tour_1430758
       geprueft_am: '2026-12-09'
     kulm-loipe-m1:
@@ -3137,6 +3191,8 @@ quellen:
       - [47.54451, 13.97386]
       - [47.54464, 13.97348]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulm-Loipe-M1_tour_1430746
       geprueft_am: '2026-12-09'
     kulmberg-waldloipe:
@@ -3261,6 +3317,8 @@ quellen:
       - [47.41172, 13.64494]
       - [47.41181, 13.64615]
       - [47.41181, 13.64615]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulmberg-Waldloipe_tour_95571816
       geprueft_am: '2026-12-09'
     kulmloipe:
@@ -3385,6 +3443,8 @@ quellen:
       - [47.41667, 13.6789]
       - [47.4167, 13.67883]
       - [47.41684, 13.67848]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulmloipe_tour_95571813
       geprueft_am: '2026-12-09'
     kunstschnee-loipe-m4-langlaufen-im-ausseerland-bei-wenig-schnee:
@@ -3411,6 +3471,8 @@ quellen:
       - [47.54583, 13.92586]
       - [47.54577, 13.92608]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kunstschnee-Loipe-M4-Langlaufen-im-Ausseerland-bei-wenig-Schnee_tour_1255
       geprueft_am: '2026-12-09'
     laerchwald-loipe-auf-der-tauplitzalm:
@@ -3536,6 +3598,8 @@ quellen:
       - [47.59328, 13.98735]
       - [47.59336, 13.98775]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Laerchwald-Loipe-auf-der-Tauplitzalm_tour_324532
       geprueft_am: '2026-12-09'
     langlaufloipe-loser-skiarena-zur-blaa-alm:
@@ -3625,6 +3689,8 @@ quellen:
       - [47.66322, 13.7429]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Langlaufloipe-Loser-Skiarena-zur-Blaa-Alm_tour_854112
       geprueft_am: '2026-12-09'
     langlaufzentrum-hall-nationalparkloipen-zirnitz-muehlau-steinfeld:
@@ -3750,6 +3816,8 @@ quellen:
       - [47.6051, 14.44596]
       - [47.6053, 14.44538]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Langlaufzentrum-Hall-Nationalparkloipen-Zirnitz-Muehlau-Steinfeld_tour_1430820
       geprueft_am: '2026-12-09'
     loipe-beim-golfplatz:
@@ -3875,6 +3943,8 @@ quellen:
       - [47.10081, 14.10815]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-beim-Golfplatz_tour_1580290
       geprueft_am: '2026-12-09'
     loipe-hinterwald:
@@ -4000,6 +4070,8 @@ quellen:
       - [47.36806, 14.12595]
       - [47.35587, 14.15454]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Hinterwald_tour_324160
       geprueft_am: '2026-12-09'
     loipe-ranten-seebach:
@@ -4043,6 +4115,8 @@ quellen:
       - [47.16035, 14.04033]
       - [47.16094, 14.03957]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Ranten-Seebach_tour_853601
       geprueft_am: '2026-12-09'
     loipe-stoderzinken:
@@ -4168,6 +4242,8 @@ quellen:
       - [47.46499, 13.81938]
       - [47.45548, 13.8121]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Stoderzinken_tour_37828651
       geprueft_am: '2026-12-09'
     loipe-vorderwald:
@@ -4292,6 +4368,8 @@ quellen:
       - [47.38882, 14.11709]
       - [47.38895, 14.11771]
       - [47.39108, 14.12084]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Vorderwald_tour_854031
       geprueft_am: '2026-12-09'
     mitterberg-skatingloipe:
@@ -4399,6 +4477,8 @@ quellen:
       - [47.45618, 13.93701]
       - [47.4568, 13.93773]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Mitterberg-Skatingloipe_tour_39483731
       geprueft_am: '2026-12-09'
     muehlen-hoerfeldloipe:
@@ -4488,6 +4568,8 @@ quellen:
       - [47.02806, 14.50794]
       - [47.02828, 14.50768]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Muehlen-Hoerfeldloipe_tour_854454
       geprueft_am: '2026-12-09'
     murtalloipe:
@@ -4614,6 +4696,8 @@ quellen:
       - [47.08923, 13.99437]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Murtalloipe_tour_1580296
       geprueft_am: '2026-12-09'
     nachtloipe:
@@ -4865,6 +4949,8 @@ quellen:
       - [47.54953, 13.92207]
       - [47.54992, 13.92245]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Neuhofen-Loipe-M3_tour_1430761
       geprueft_am: '2026-12-09'
     obersdorf-loipe-m5-langlaufen-durch-das-naturschutzgebiet-laasen:
@@ -4991,6 +5077,8 @@ quellen:
       - [47.55594, 13.91386]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Obersdorf-Loipe-M5-Langlaufen-durch-das-Naturschutzgebiet-Laasen_tour_324649
       geprueft_am: '2026-12-09'
     oedensee-loipe-k1-flache-loipe-rund-um-den-oedensee-im-ausseerland:
@@ -5116,6 +5204,8 @@ quellen:
       - [47.56874, 13.83884]
       - [47.56922, 13.839]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Oedensee-Loipe-K1-Flache-Loipe-rund-um-den-Oedensee-im-Ausseerland_tour_324242
       geprueft_am: '2026-12-09'
     panorama-loipe:
@@ -5241,6 +5331,8 @@ quellen:
       - [47.60739, 13.76771]
       - [47.61026, 13.7649]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panorama-Loipe_tour_853916
       geprueft_am: '2026-12-09'
     panoramaloipe-hinterwildalpen:
@@ -5366,6 +5458,8 @@ quellen:
       - [47.64696, 14.93485]
       - [47.64689, 14.93483]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panoramaloipe-Hinterwildalpen_tour_59833195
       geprueft_am: '2026-12-09'
     panoramaloipe-langlaufzentrum-hochwechsel-rabl-kreuz-waldbach-moenichwald:
@@ -5491,6 +5585,8 @@ quellen:
       - [47.51674, 15.86264]
       - [47.51692, 15.86271]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panoramaloipe-Langlaufzentrum-Hochwechsel/Rabl-Kreuz-Waldbach-Moenichwald_tour_1430468
       geprueft_am: '2026-12-09'
     pichlmoos-loipe-k2-einsteiger-loipe-im-ausseerland-mit-oedensee-anbindung:
@@ -5616,6 +5712,8 @@ quellen:
       - [47.56653, 13.85209]
       - [47.56658, 13.85196]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Pichlmoos-Loipe-K2-Einsteiger-Loipe-im-Ausseerland-mit-Oedensee-Anbindung_tour_1430900
       geprueft_am: '2026-12-09'
     pyhrnloipe:
@@ -5741,6 +5839,8 @@ quellen:
       - [47.59883, 14.28229]
       - [47.601, 14.28424]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Pyhrnloipe_tour_10591119
       geprueft_am: '2026-12-09'
     rittisberg-1500:
@@ -5865,6 +5965,8 @@ quellen:
       - [47.41937, 13.61196]
       - [47.41942, 13.61275]
       - [47.41944, 13.61317]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Rittisberg-1500_tour_18047722
       geprueft_am: '2026-12-09'
     rollerstrecke-biathlon-stadion:
@@ -5991,6 +6093,8 @@ quellen:
       - [47.40799, 13.63874]
       technik: skating
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Rollerstrecke-Biathlon-Stadion_tour_96239513
       geprueft_am: '2026-12-09'
     sauschneiderboden-loipe:
@@ -6068,6 +6172,8 @@ quellen:
       - [47.18851, 13.98023]
       - [47.18864, 13.98019]
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sauschneiderboden-Loipe_tour_36479364
       geprueft_am: '2026-12-09'
     schilanglauf-hohentauern:
@@ -6193,6 +6299,8 @@ quellen:
       - [47.43404, 14.47751]
       - [47.43355, 14.4802]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Schilanglauf-Hohentauern_tour_324985
       geprueft_am: '2026-12-09'
     schwarzsee-hochmoor-loipe:
@@ -6317,6 +6425,8 @@ quellen:
       - [46.92091, 13.88397]
       - [46.92058, 13.88359]
       - [46.91833, 13.8825]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Schwarzsee-Hochmoor-Loipe_tour_60493647
       geprueft_am: '2026-12-09'
     seerunde-und-grenzloipe:
@@ -6568,6 +6678,8 @@ quellen:
       - [47.34977, 15.46457]
       technik: beides
       rundkurs: true
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sommeralm-Loipe-Sommeralm_tour_1430526
       geprueft_am: '2026-12-09'
     sonnenloipe-auf-der-poellauer-hoehe:
@@ -6608,6 +6720,8 @@ quellen:
       - [47.19846, 14.2036]
       - [47.19825, 14.20324]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sonnenloipe-auf-der-Poellauer-Hoehe_tour_1580658
       geprueft_am: '2026-12-09'
     spechtensee-loipe:
@@ -6733,6 +6847,8 @@ quellen:
       - [47.56093, 14.0836]
       - [47.56115, 14.08339]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Spechtensee-Loipe_tour_7514664
       geprueft_am: '2026-12-09'
     sport-loipe-m7:
@@ -6858,6 +6974,8 @@ quellen:
       - [47.53302, 13.9248]
       - [47.53334, 13.92473]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-M7_tour_324438
       geprueft_am: '2026-12-09'
     sport-loipe-v-joglland-loipe-st-jakob-im-walde:
@@ -6983,6 +7101,8 @@ quellen:
       - [47.47982, 15.75087]
       - [47.47934, 15.75079]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-V-Joglland-Loipe-St.Jakob-im-Walde_tour_853706
       geprueft_am: '2026-12-09'
     sport-loipe-vii-joglland-loipe-st-jakob-im-walde:
@@ -7108,6 +7228,8 @@ quellen:
       - [47.47973, 15.75092]
       - [47.4793, 15.75071]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-VII-Joglland-Loipe-St.Jakob-im-Walde_tour_853701
       geprueft_am: '2026-12-09'
     stadion-loipe:
@@ -7157,6 +7279,8 @@ quellen:
       - [47.10992, 14.16027]
       - [47.11002, 14.15935]
       - [47.11129, 14.15568]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Stadion-Loipe_tour_55778472
       geprueft_am: '2026-12-09'
     stadionloipe:
@@ -7282,6 +7406,8 @@ quellen:
       - [47.41731, 13.6538]
       - [47.41743, 13.65411]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Stadionloipe_tour_95571811
       geprueft_am: '2026-12-09'
     standardloipe-ost:
@@ -7407,6 +7533,8 @@ quellen:
       - [47.42389, 13.69802]
       - [47.42388, 13.69778]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Standardloipe-Ost_tour_95571812
       geprueft_am: '2026-12-09'
     standardloipe-west:
@@ -7532,6 +7660,8 @@ quellen:
       - [47.42747, 13.61603]
       - [47.42714, 13.61588]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Standardloipe-West_tour_95630078
       geprueft_am: '2026-12-09'
     steirerloipe-vorberg:
@@ -7657,6 +7787,8 @@ quellen:
       - [47.41275, 13.62923]
       - [47.41277, 13.62897]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Steirerloipe-Vorberg_tour_324524
       geprueft_am: '2026-12-09'
     sturzhahn-loipe-auf-der-tauplitzalm:
@@ -7782,6 +7914,8 @@ quellen:
       - [47.59528, 14.00309]
       - [47.59505, 14.00296]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sturzhahn-Loipe-auf-der-Tauplitzalm_tour_324661
       geprueft_am: '2026-12-09'
     sunnseitenloipe-hinterwildalpen:
@@ -7907,6 +8041,8 @@ quellen:
       - [47.64683, 14.93457]
       - [47.64684, 14.93456]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sunnseitenloipe-Hinterwildalpen_tour_59833197
       geprueft_am: '2026-12-09'
     talloipe-lassnitz:
@@ -7961,6 +8097,8 @@ quellen:
       - [47.0607, 14.24566]
       - [47.06085, 14.24583]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Talloipe-Lassnitz_tour_324614
       geprueft_am: '2026-12-09'
     tettermoor-skatingloipe:
@@ -8086,6 +8224,8 @@ quellen:
       - [47.35098, 13.7244]
       - [47.35093, 13.72446]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Tettermoor-Skatingloipe_tour_1187
       geprueft_am: '2026-12-09'
     thermen-loipe-m6:
@@ -8211,6 +8351,8 @@ quellen:
       - [47.54445, 13.92729]
       - [47.54502, 13.92717]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Thermen-Loipe-M6_tour_324742
       geprueft_am: '2026-12-09'
     uebungsloipe-reschenboden:
@@ -8262,6 +8404,8 @@ quellen:
       - [47.37373, 14.12175]
       - [47.37413, 14.12161]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Uebungsloipe-Reschenboden_tour_41237190
       geprueft_am: '2026-12-09'
     verbindung-krungl-v6:
@@ -8291,6 +8435,8 @@ quellen:
       - [47.54435, 13.97291]
       - [47.54457, 13.97315]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindung-Krungl-V6_tour_324338
       geprueft_am: '2026-12-09'
     verbindungsloipe-v1:
@@ -8306,6 +8452,8 @@ quellen:
       - [47.55246, 14.00957]
       - [47.5526, 14.01004]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V1_tour_58157944
       geprueft_am: '2026-12-09'
     verbindungsloipe-v2:
@@ -8326,6 +8474,8 @@ quellen:
       - [47.54723, 13.97543]
       - [47.54689, 13.97595]
       - [47.54643, 13.97687]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V2_tour_58157951
       geprueft_am: '2026-12-09'
     verbindungsloipe-v3:
@@ -8356,6 +8506,8 @@ quellen:
       - [47.5488, 13.95117]
       - [47.54851, 13.95102]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V3_tour_61397693
       geprueft_am: '2026-12-09'
     verbindungsloipe-v4:
@@ -8382,6 +8534,8 @@ quellen:
       - [47.55087, 13.93601]
       - [47.55044, 13.93615]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V4_tour_58157957
       geprueft_am: '2026-12-09'
     verbindungsloipe-v5:
@@ -8397,6 +8551,8 @@ quellen:
       - [47.55098, 13.92247]
       - [47.55, 13.92253]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V5_tour_58157968
       geprueft_am: '2026-12-09'
     verbindungsloipe-v7:
@@ -8409,6 +8565,8 @@ quellen:
       - [47.56319, 13.91109]
       - [47.56274, 13.91118]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V7_tour_58157966
       geprueft_am: '2026-12-09'
     verbindungsloipe-v8:
@@ -8421,6 +8579,8 @@ quellen:
       - [47.56684, 13.89377]
       - [47.56662, 13.89375]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V8_tour_58157964
       geprueft_am: '2026-12-09'
     verbindungsloipe-v9:
@@ -8466,6 +8626,8 @@ quellen:
       - [47.56071, 13.90461]
       - [47.56087, 13.90473]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V9_tour_58157967
       geprueft_am: '2026-12-09'
     vorbergloipe:
@@ -8590,6 +8752,8 @@ quellen:
       - [47.41211, 13.63073]
       - [47.41237, 13.62995]
       - [47.41277, 13.62897]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Vorbergloipe_tour_95571815
       geprueft_am: '2026-12-09'
     weirerteich-loipe:
@@ -8714,6 +8878,8 @@ quellen:
       - [47.0607, 14.24631]
       - [47.06076, 14.24604]
       - [47.06085, 14.24583]
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weirerteich-Loipe_tour_35482033
       geprueft_am: '2026-12-09'
     weitental-loipe:
@@ -8839,6 +9005,8 @@ quellen:
       - [46.92338, 13.87225]
       - [46.92319, 13.87227]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weitental-Loipe_tour_60493648
       geprueft_am: '2026-12-09'
     weltcuploipe:
@@ -8964,6 +9132,8 @@ quellen:
       - [47.41776, 13.65452]
       - [47.41778, 13.65459]
       technik: skating
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weltcuploipe_tour_95571810
       geprueft_am: '2026-12-09'
     winkl-runde-schleife-lend-weyern:
@@ -9089,5 +9259,7 @@ quellen:
       - [47.44914, 13.89709]
       - [47.44838, 13.89908]
       technik: beides
+      nachtloipe: false
+      hinweise: {nachtloipe: Beschreibung nennt keine Beleuchtung}
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Winkl-Runde-Schleife-Lend-Weyern_tour_24215137
       geprueft_am: '2026-12-09'
