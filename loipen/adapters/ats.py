@@ -115,6 +115,12 @@ def lese_statusseite(html: str) -> dict | None:
         wert = (el.css("strong::text").get() or "").strip()
         infos[label] = wert
         zeilen.append(f"{label}: {wert}")
+    # Seitenvariante (Tegernsee, 09.12.2026): Beschriftung "Zustand", "Gesamtlaenge", "Schwierigkeit"
+    # statt "Loipenzustand", "Loipenlaenge gesamt", "Schwierigkeitsgrad". Gleiche Felder, andere Namen.
+    for neu, alt in (("Loipenzustand", "Zustand"), ("Loipenlänge gesamt", "Gesamtlänge"),
+                     ("Schwierigkeitsgrad", "Schwierigkeit")):
+        if neu not in infos and alt in infos:
+            infos[neu] = infos[alt]
     if "Loipenzustand" not in infos:
         return None
     aktualisiert = _text(sel.css("p.updated"))

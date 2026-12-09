@@ -62,7 +62,8 @@ class OsttirolAdapter:
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
         url = base_url.rstrip("/") + config.get("pfad", PFAD)
-        sel = Selector(fetcher.get(url))
+        html = fetcher.get(url)
+        sel = Selector(html)
         gesehen: set[str] = set()
         for item in sel.css("div.gsmap-list-item"):
             link = item.css(".gsmap-list-item-title a")[:1]
@@ -97,5 +98,10 @@ class OsttirolAdapter:
             d.rohtext = "; ".join([roh or "ohne Status", *(f"{k}: {v}" for k, v in werte.items())])
             ergebnis.loipen.append(d)
         if not ergebnis.loipen:
-            ergebnis.warnungen.append("Keine Loipen in der Liste gefunden, Seitenaufbau geaendert?")
+            # Diagnose fuer die Live-Pruefung (09.12.2026: live 0 Loipen, Fixture ok): Titel, Laenge, Treffer
+            titel = _text(sel.css("title"))[:80]
+            ergebnis.warnungen.append(
+                f"Keine Loipen in der Liste gefunden, Seitenaufbau geaendert? "
+                f"(Titel '{titel}', {len(html)} Zeichen, gsmap-Treffer {html.count('gsmap-list-item')})"
+            )
         return ergebnis
