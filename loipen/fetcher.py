@@ -133,12 +133,15 @@ class HoeflicherFetcher:
             warten = max(warten, float(nach))
         return min(warten, MAX_WARTEN_S)
 
-    def _senden(self, url: str, kopf: dict[str, str] | None = None) -> httpx.Response:
-        """Ein GET mit Wiederholung bei Aussetzern (B28). Der letzte Fehler geht an den Aufrufer."""
+    def _senden(self, url: str, kopf: dict[str, str] | None = None, json_body: dict | None = None) -> httpx.Response:
+        """Ein GET (mit json_body ein POST) mit Wiederholung bei Aussetzern (B28). Der letzte Fehler geht an den Aufrufer."""
         versuch = 0
         while True:
             try:
-                antwort = self._client.get(url, headers=kopf)
+                if json_body is None:
+                    antwort = self._client.get(url, headers=kopf)
+                else:
+                    antwort = self._client.post(url, json=json_body, headers=kopf)
             except (httpx.TransportError, httpx.TimeoutException) as e:
                 if versuch >= self.wiederholungen:
                     raise
@@ -152,6 +155,18 @@ class HoeflicherFetcher:
             versuch += 1
             self._sleep(warten)
             self._letzter_abruf[self._host(url)] = self._clock()
+
+    def post_json(self, url: str, body: dict) -> str:
+        """Lesende JSON-Abfrage (GraphQL) per POST, wie sie das oeffentliche Widget der Quelle selbst stellt.
+
+        Wie get: robots.txt und Abstand je Domain gelten, aber ohne Cache.
+        """
+        url = self.ziel(url)
+        self._vorbereiten(url)
+        antwort = self._senden(url, {"Accept": "application/json"}, json_body=body)
+        if antwort.status_code >= 400:
+            raise HttpFehler(url, antwort.status_code)
+        return antwort.text
 
     def get_bytes(self, url: str) -> bytes:
         """Wie get, aber fuer Binaerdateien (z. B. ZIP vom DWD). Ohne Cache."""

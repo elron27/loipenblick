@@ -20,6 +20,7 @@
 #   steiermark  Tourenportal von Steiermark Tourismus, Kategorie Langlauf (Status-Badge je Loipe, ohne Datum)
 #   stanton     Loipenzustand von St. Anton am Arlberg (Status, Schwierigkeit, Stand der Meldung)
 #   myswitzerland Schneebericht von Schweiz Tourismus, eine Seite je Ort (Daten infosnow.ch, Stand je Ort)
+#   reo_cloud  REO-Cloud Landkreis Miesbach (P52, GraphQL per POST)
 #   alpenwelt_karwendel, zwei_seen_land  Oberland (P45): Loipenbericht Mittenwald/Kruen/Wallgau, Tourenseiten Kochel/Walchensee
 #   tourinfra wird auch fuer Engadin, Davos Klosters, Goms, Gastein, Ramsau und Seefeld genutzt (E-20)
 #
@@ -1502,6 +1503,39 @@ quellen:
     config:
       default_gebiet: kochel-walchensee
       seiten: [a-loipe-kochel-a-see, a-loipe-walchensee]
+
+  # REO-Cloud (Regionalentwicklung Oberland KU, Landkreis Miesbach), 09.12.2026: 75 Loipen mit Status aus der
+  # oeffentlichen GraphQL-Schnittstelle, die das Widget auf regionalentwicklung-oberland.de/schneebericht abfragt.
+  # Rang 3: die eigenen Seiten von Tegernsee, Bayrischzell und Fischbachau (Rang 2) gehen bei Dubletten vor.
+  - key: regionalentwicklung-oberland
+    adapter: reo_cloud
+    name: Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach)
+    base_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die REO-Cloud nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Abruf per POST wie im oeffentlichen Widget (datahub.tourismus-kompetenz.de, ohne Schluessel); Impressum nennt keine Nutzungsbedingungen; Erlaubnis-Mail an die Regionalentwicklung Oberland vorbereitet (erlaubnis-mails-reo.md), noch nicht versendet"}
+    config:
+      api_url: https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht
+      kategorie_id: 47802
+      default_gebiet: holzkirchen
+      gebiet_map:
+        Bad Wiessee: bad-wiessee
+        Gmund am Tegernsee: gmund
+        Kreuth: kreuth
+        Rottach-Egern: rottach-egern
+        Tegernsee: tegernsee
+        Bayrischzell: bayrischzell
+        Fischbachau: fischbachau
+        Schliersee: schliersee
+        Hausham: schliersee
+        Holzkirchen: holzkirchen
+        Otterfing: otterfing
+        Valley: valley
+        Waakirchen: waakirchen
+        Warngau: warngau
+        Weyarn: weyarn
 
   - key: loipenportal
     adapter: loipenportal

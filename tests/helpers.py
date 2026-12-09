@@ -8,7 +8,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 # Quellen mit Schnappschuss-Ordner nach Datum (B19, CLAUDE.md Regel 10)
-STAND_QUELLEN = {"tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "langlaufdorf": "2026-11-12",
+STAND_QUELLEN = {"regionalentwicklung-oberland": "2026-12-09", "tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "langlaufdorf": "2026-11-12",
                  "berchtesgaden": "2026-11-12", "myswitzerland": "2026-11-13",
                  # P34 (E-24)
                  "alpbachtal": "2026-11-19", "wildschoenau": "2026-11-19", "wilderkaiser": "2026-11-19",
@@ -48,6 +48,16 @@ class FixtureFetcher:
     def get(self, url: str) -> str:
         inhalt = self._lies(url)
         return inhalt if isinstance(inhalt, str) else inhalt.decode("utf-8")
+
+    def post_json(self, url: str, body: dict) -> str:
+        """Wie HoeflicherFetcher.post_json: die Antwort der Schnittstelle liegt als graphql-<name>.json im Schnappschuss.
+
+        Es gibt nur die eine Abfrage des REO-Adapters (Kategorie Langlaufen, erste Seite); jede weitere Seite ist leer.
+        """
+        self.abgerufen.append(url + " POST " + body["query"])
+        if "after:0," not in body["query"]:
+            return '{"data":{"getActivityListing":{"totalCount":0,"edges":[]}}}'
+        return (self.verzeichnis / self.stand / "graphql-langlaufen.json").read_text(encoding="utf-8")
 
     def get_bytes(self, url: str) -> bytes:
         """Wie HoeflicherFetcher.get_bytes, z. B. fuer PDF-Berichte (P28)."""
