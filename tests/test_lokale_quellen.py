@@ -263,3 +263,16 @@ def test_p44_neue_quellen_nur_test_und_gebiete_vollstaendig():
     for x in neu:
         assert 48.5 < x["lat"] < 50.3 and 11.5 < x["lon"] < 13.9
         assert regionen[x["region"]]["land"] == "DE"
+
+
+# ---------- Passauer Land (tourinfra, 09.12.2026) ----------
+# Schnappschuss Runde 36: 52 Loipen, 50 davon schon im Bayerischen Wald; nur Buechlberg und Geiersberg werden uebernommen.
+
+@pytest.mark.req("P44", ak=1)
+def test_p44_passauer_land_nur_die_fehlenden_loipen():
+    r = lauf("passauer-land", TourinfraAdapter())
+    assert sorted(d.source_key for d in r.loipen) == ["101425", "46377"]
+    assert {d.gebiet_slug for d in r.loipen} == {"buechlberg", "geiersberg"}
+    assert not [w for w in r.warnungen if "gebiet_map" in w]
+    bw = {d.source_key for d in lauf("bayerischer-wald", TourinfraAdapter()).loipen}
+    assert not bw & {d.source_key for d in r.loipen}
