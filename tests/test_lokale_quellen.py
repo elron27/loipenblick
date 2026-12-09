@@ -259,7 +259,7 @@ def test_p44_neue_quellen_nur_test_und_gebiete_vollstaendig():
     g = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     regionen = {r["slug"]: r for r in g["regionen"]}
     neu = [x for x in g["gebiete"] if x["region"] in ("bayerischer-wald", "fichtelgebirge")]
-    assert len(neu) == 16
+    assert len(neu) == 18  # 16 + Buechlberg und Geiersberg (Passauer Land, 09.12.)
     for x in neu:
         assert 48.5 < x["lat"] < 50.3 and 11.5 < x["lon"] < 13.9
         assert regionen[x["region"]]["land"] == "DE"
