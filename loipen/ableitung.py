@@ -66,7 +66,7 @@ def rundkurs_aus_verlauf(punkte) -> bool | None:
 
 def ableiten(d: dict, punkte) -> dict:
     """Ergaenzt d (eine Loipe der Seite) um abgeleitete Pflichtfelder und gibt d["abgeleitet"] zurueck."""
-    von: dict[str, str] = {}
+    von: dict[str, str] = dict(d.get("abgeleitet") or {})  # z. B. Angaben einer verdeckten Dublette
     ls = linien(punkte)
     if d.get("rundkurs") is None and ls:
         r = rundkurs_aus_verlauf(punkte)

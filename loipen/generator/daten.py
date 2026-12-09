@@ -224,6 +224,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     lage: dict[int, tuple[float, float]] = {}
     laenge: dict[int, tuple[float, str]] = {}
     strecke: dict[int, tuple[dict, str]] = {}  # P40: Streckenverlauf einer verdeckten Quelle
+    grund: dict[int, dict[str, tuple]] = {}  # D28: Grundangaben verdeckter Dubletten, die der fuehrenden Quelle fehlen
     nach_id = {l.id: l for l in aktive}
     for versteckt, fuehrend in sorted(verdeckt.items()):
         v = nach_id[versteckt]
@@ -239,6 +240,11 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         # ebenso die Laenge, wenn die fuehrende Quelle keine nennt (13.11.2026)
         if v.laenge_km is not None and fuehrend not in laenge:
             laenge[fuehrend] = (v.laenge_km, v.quelle.name)
+        # D28: ebenso Schwierigkeit, Technik, Rundkurs und Beleuchtung der verdeckten Dublette
+        for feld in ("schwierigkeit", "technik", "rundkurs", "nachtloipe"):
+            wert = getattr(v, feld)
+            if wert not in (None, "", "unbekannt"):
+                grund.setdefault(fuehrend, {}).setdefault(feld, (wert, v.quelle.name))
         # P40 AK 1: ebenso der Streckenverlauf
         if v.verlauf and fuehrend not in strecke:
             strecke[fuehrend] = (v.verlauf, v.quelle.name)
@@ -329,6 +335,11 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None
                 if d["laenge_km"] is None and l.id in laenge:
                     d["laenge_km"], d["laenge_von"] = laenge[l.id]
+                d["abgeleitet"] = {}
+                for feld, (wert, quelle_name) in (grund.get(l.id) or {}).items():
+                    if d[feld] in (None, "", "unbekannt"):
+                        d[feld] = wert
+                        d["abgeleitet"][feld] = f"laut {quelle_name}"
                 d["strecke_von"] = None
                 if l.verlauf:
                     # Strecken getrennt, damit die Startseite klein bleibt; [lat, lon]
