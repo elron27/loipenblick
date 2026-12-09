@@ -54,7 +54,7 @@ def test_u50_talprofil_kopf_zeigt_zustand_mit_farbe_und_form(seite):
         if k["s"] == "geschlossen":
             r, g, b = [int(k["fill"][i:i + 2], 16) for i in (1, 3, 5)]
             assert b >= r  # kuehler Eis-Ton, kein Rot
-        assert bool(k["strich"]) == (k["s"] == "unbekannt")
+        assert not k["strich"]  # unbekannt ist nirgends gestrichelt (Stefan 09.12.)
     assert all(len(f) == 1 for f in farbe.values())
     assert len({next(iter(f)) for f in farbe.values()}) == len(farbe)  # je Zustand eine eigene Farbe
 
