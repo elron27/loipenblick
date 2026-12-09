@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyh1ol8nzkmzwqcklf75z4mj",
+  "title": "Trage Chiemgau-Freigabe ein",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "working",
+  "needs": "",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyH1oL8NZkMZWqckLf75Z4mJ",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/106",
+    "state": "open"
+  },
+  "updated": "2026-12-09T05:49:28.980Z"
+}
