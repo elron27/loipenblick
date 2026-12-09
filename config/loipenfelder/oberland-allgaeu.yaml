@@ -31,3 +31,19 @@ quellen:
     '25749': {schwierigkeit: schwer, hinweis: 'Beschreibung: "knackiger Anstieg ... setzt Langlauferfahrung voraus"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
     '25741': {schwierigkeit: mittel, rundkurs: true, technik: beides, hinweis: 'Beschreibung: "Trainingsloipe fuer ambitionierte Laeufer ... Rundkurs ... Diagonal und Skating"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
     '25738': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "relativ flach ... Rundkurs ... Genussläufer"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+  hoernerdoerfer:
+    # Loipenplan der Hoernerdoerfer (https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf): Rundkurs ja, wo der Plan "Runde" nennt
+    fischen-berger-loipe: {rundkurs: true, hinweis: 'Loipenplan: Bergerrunde 2,6 km, Runde (Laenge weicht um 0,1 km ab)', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    fischen-eybach-loipe: {rundkurs: true, schwierigkeit: leicht, hinweis: 'Loipenplan: Eybachrunde 1,4 km, Runde, beschrieben als leicht', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    bolsterlang-goldbach-loipe: {rundkurs: true, schwierigkeit: leicht, hinweis: 'Loipenplan: Goldbachrunde 1,1 km, leicht, Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    fischen-langenwanger-loipe: {rundkurs: true, schwierigkeit: leicht, hinweis: 'Loipenplan: Langenwangerrunde 2,3 km, beschrieben als leicht und flach, Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    obermaiselstein-langenwanger-loipe: {rundkurs: true, schwierigkeit: leicht, hinweis: 'Loipenplan: Langenwangerrunde 2,3 km, beschrieben als leicht und flach, Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    fischen-oberdorf-maderhalm-loipe: {rundkurs: true, schwierigkeit: mittel, hinweis: 'Loipenplan: Oberdorferrunde 6,1 km, "teils anspruchsvoll", Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    obermaiselstein-oberdorf-maderhalm-loipe: {rundkurs: true, schwierigkeit: mittel, hinweis: 'Loipenplan: Oberdorferrunde 6,1 km, "teils anspruchsvoll", Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
+    ofterschwang-sonnenalp-loipe: {schwierigkeit: leicht, technik: beides, hinweis: 'allgaeu.de: leicht, klassisch und Skating; Parkplatz Tiefenberg kostenlos (Koordinate fehlt)', url: 'https://www.allgaeu.de/en/sonnenalp-trail-cross-country-skiing-in-ofterschwang-1', geprueft_am: '2026-12-09'}
+gebiete:
+  # Flutlicht: der Loipenplan nennt als einzige beleuchtete Loipe die Nachtlanglaufloipe (Di bis Do 18 bis 20 Uhr); alle anderen Loipen sind unbeleuchtet.
+  hoernerdoerfer: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan nennt nur eine beleuchtete Loipe'}
+  balderschwang: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan der Hoernerdoerfer nennt nur eine beleuchtete Loipe (in Fischen)'}
+  # Oberstdorf: die Gebietsseiten nennen als einzige beleuchtete Loipe die Nachtloipe am Nordic Zentrum
+  oberstdorf: {nachtloipe: false, url: 'https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/nordic-zentrum-stadium.html', geprueft_am: '2026-12-09', hinweis: 'nur die Nachtloipe am Nordic Zentrum ist beleuchtet (oberstdorf.de, bergfex: 1 beleuchtete Loipe, 2 km)'}
