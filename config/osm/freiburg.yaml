@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   charmey:
     haltestellen:
@@ -8,38 +8,70 @@ gebiete:
       art: Bus
       lat: 46.6182
       lon: 7.167447
-      url: null
+      url: https://www.openstreetmap.org/node/8694296985
       fuss_min: 2
       herkunft: osm
     - name: Charmey Village
       art: Bus
       lat: 46.618535
       lon: 7.165563
-      url: null
+      url: https://www.openstreetmap.org/node/983851448
       fuss_min: 3
       herkunft: osm
     - name: Charmey (Gruyère), Le Chêne
       art: Bus
       lat: 46.614559
       lon: 7.169065
-      url: null
+      url: https://www.openstreetmap.org/node/983849971
       fuss_min: 7
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/120747856
       name: null
       lat: 46.61828
       lon: 7.168303
-      url: null
+      url: https://www.openstreetmap.org/way/120747856
       fuss_min: 3
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/293690606
       name: null
       lat: 46.619231
       lon: 7.165068
-      url: null
+      url: https://www.openstreetmap.org/way/293690606
       fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 46.62035
+      lon: 7.162983
+      url: null
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/768374276
+      name: null
+      lat: 46.620954
+      lon: 7.162926
+      url: https://www.openstreetmap.org/way/768374276
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/7556444957
+      name: null
+      lat: 46.613188
+      lon: 7.168316
+      url: https://www.openstreetmap.org/node/7556444957
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/808076632
+      name: null
+      lat: 46.6125
+      lon: 7.167341
+      url: https://www.openstreetmap.org/way/808076632
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -49,23 +81,55 @@ gebiete:
       art: Bus
       lat: 46.610795
       lon: 7.275684
-      url: null
+      url: https://www.openstreetmap.org/node/946743299
       fuss_min: 1
       herkunft: osm
     - name: Jaun, Bergbahnen
       art: Bus
       lat: 46.610226
       lon: 7.287459
-      url: null
+      url: https://www.openstreetmap.org/node/983974612
       fuss_min: 13
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1275547857
       name: null
       lat: 46.61074
       lon: 7.275591
-      url: null
+      url: https://www.openstreetmap.org/way/1275547857
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1275547856
+      name: null
+      lat: 46.611155
+      lon: 7.276696
+      url: https://www.openstreetmap.org/way/1275547856
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1387826230
+      name: null
+      lat: 46.610312
+      lon: 7.276908
+      url: https://www.openstreetmap.org/node/1387826230
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1544783250
+      name: null
+      lat: 46.610412
+      lon: 7.281131
+      url: https://www.openstreetmap.org/way/1544783250
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1387826222
+      name: null
+      lat: 46.608174
+      lon: 7.280872
+      url: https://www.openstreetmap.org/node/1387826222
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -75,38 +139,86 @@ gebiete:
       art: Bus
       lat: 46.52546
       lon: 6.897885
-      url: null
+      url: https://www.openstreetmap.org/node/461616818
       fuss_min: 14
       herkunft: osm
     - name: Châtel-St-Denis Gare
       art: Bus
-      lat: 46.527934
-      lon: 6.8958
-      url: null
+      lat: 46.527843
+      lon: 6.895742
+      url: https://www.openstreetmap.org/node/7036296565
       fuss_min: 15
       herkunft: osm
     - name: Châtel-Saint-Denis
       art: Bahn
       lat: 46.527751
       lon: 6.895749
-      url: null
+      url: https://www.openstreetmap.org/node/313818273
       fuss_min: 16
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/310299766
       name: PSS supérieur
       lat: 46.528877
       lon: 6.902967
-      url: null
+      url: https://www.openstreetmap.org/way/310299766
       fuss_min: 7
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/310299767
       name: PSS inférieur
       lat: 46.528073
       lon: 6.903492
-      url: null
+      url: https://www.openstreetmap.org/way/310299767
       fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/427713147
+      name: null
+      lat: 46.527766
+      lon: 6.9019
+      url: https://www.openstreetmap.org/way/427713147
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/310299527
+      name: Pérallaz
+      lat: 46.527342
+      lon: 6.903314
+      url: https://www.openstreetmap.org/way/310299527
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/960733621
+      name: null
+      lat: 46.528514
+      lon: 6.900483
+      url: https://www.openstreetmap.org/way/960733621
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1479621568
+      name: null
+      lat: 46.529177
+      lon: 6.90083
+      url: https://www.openstreetmap.org/way/1479621568
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/38863221
+      name: Place d'Armes
+      lat: 46.52704
+      lon: 6.900091
+      url: https://www.openstreetmap.org/way/38863221
+      fuss_min: 10
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/310299526
+      name: Pérallaz
+      lat: 46.526915
+      lon: 6.90258
+      url: https://www.openstreetmap.org/way/310299526
+      fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
@@ -114,7 +226,7 @@ gebiete:
       lat: 46.463506
       lon: 6.896068
       url: https://laboitasemelles.ch/
-      osm: null
+      osm: https://www.openstreetmap.org/node/6041840898
       auto_min: 13
       verleih_bestaetigt: false
       herkunft: osm
@@ -124,46 +236,118 @@ gebiete:
       art: Bus
       lat: 46.641254
       lon: 7.062275
-      url: null
+      url: https://www.openstreetmap.org/node/983848303
       fuss_min: 1
       herkunft: osm
     - name: Riaz Poste
       art: Bus
       lat: 46.640245
       lon: 7.062789
-      url: null
+      url: https://www.openstreetmap.org/node/8685054863
       fuss_min: 3
       herkunft: osm
     - name: Riaz Hôpital
       art: Bus
       lat: 46.64154
       lon: 7.059419
-      url: null
+      url: https://www.openstreetmap.org/node/983851533
       fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1553286529
       name: null
       lat: 46.641784
       lon: 7.061308
-      url: null
+      url: https://www.openstreetmap.org/way/1553286529
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1555174677
       name: null
       lat: 46.640219
       lon: 7.062167
-      url: null
+      url: https://www.openstreetmap.org/way/1555174677
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1556612039
       name: null
       lat: 46.642596
       lon: 7.062897
-      url: null
+      url: https://www.openstreetmap.org/way/1556612039
       fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/128032717
+      name: null
+      lat: 46.641973
+      lon: 7.060025
+      url: https://www.openstreetmap.org/way/128032717
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/128032719
+      name: null
+      lat: 46.640825
+      lon: 7.061262
+      url: https://www.openstreetmap.org/way/128032719
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1553286541
+      name: null
+      lat: 46.642757
+      lon: 7.060541
+      url: https://www.openstreetmap.org/way/1553286541
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/128032720
+      name: null
+      lat: 46.641864
+      lon: 7.058955
+      url: https://www.openstreetmap.org/way/128032720
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/321773803
+      name: null
+      lat: 46.644175
+      lon: 7.061499
+      url: https://www.openstreetmap.org/way/321773803
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1556407496
+      name: null
+      lat: 46.637971
+      lon: 7.061348
+      url: https://www.openstreetmap.org/way/1556407496
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1557423951
+      name: null
+      lat: 46.644751
+      lon: 7.066073
+      url: https://www.openstreetmap.org/way/1557423951
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1557423986
+      name: null
+      lat: 46.644277
+      lon: 7.065673
+      url: https://www.openstreetmap.org/way/1557423986
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1557423999
+      name: null
+      lat: 46.643761
+      lon: 7.065231
+      url: https://www.openstreetmap.org/way/1557423999
+      fuss_min: 6
       gebuehr_text: null
       herkunft: osm
     verleih: []

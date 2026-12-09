@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-29'
+stand: '2026-12-09'
 gebiete:
   kornberg:
     haltestellen:
@@ -48,6 +48,62 @@ gebiete:
       lon: 12.034669
       url: https://www.openstreetmap.org/way/89061897
       fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1414235579
+      name: null
+      lat: 50.193764
+      lon: 12.087731
+      url: https://www.openstreetmap.org/way/1414235579
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1414235614
+      name: null
+      lat: 50.193086
+      lon: 12.086049
+      url: https://www.openstreetmap.org/way/1414235614
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/89061899
+      name: null
+      lat: 50.182423
+      lon: 12.03424
+      url: https://www.openstreetmap.org/way/89061899
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/783235821
+      name: null
+      lat: 50.180063
+      lon: 12.0335
+      url: https://www.openstreetmap.org/way/783235821
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/89061900
+      name: null
+      lat: 50.181324
+      lon: 12.033425
+      url: https://www.openstreetmap.org/way/89061900
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/732088609
+      name: null
+      lat: 50.18273
+      lon: 12.022395
+      url: https://www.openstreetmap.org/way/732088609
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/352157676
+      name: null
+      lat: 50.200499
+      lon: 12.046574
+      url: https://www.openstreetmap.org/way/352157676
+      fuss_min: 9
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -99,6 +155,78 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: way/154154749
+      name: null
+      lat: 50.011451
+      lon: 11.989534
+      url: https://www.openstreetmap.org/way/154154749
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/657123973
+      name: null
+      lat: 50.012395
+      lon: 11.951303
+      url: https://www.openstreetmap.org/way/657123973
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1011489448
+      name: null
+      lat: 49.97832
+      lon: 11.991834
+      url: https://www.openstreetmap.org/way/1011489448
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/147469326
+      name: null
+      lat: 50.00992
+      lon: 12.060478
+      url: https://www.openstreetmap.org/way/147469326
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/154145720
+      name: null
+      lat: 50.013242
+      lon: 11.991279
+      url: https://www.openstreetmap.org/way/154145720
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/58710483
+      name: Parkplatz Hohenbrand
+      lat: 49.989586
+      lon: 11.958067
+      url: https://www.openstreetmap.org/way/58710483
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 49.994134
+      lon: 12.015664
+      url: null
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 50.011945
+      lon: 11.992283
+      url: null
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/147440185
+      name: Lebenshilfeschule
+      lat: 50.006843
+      lon: 12.059304
+      url: https://www.openstreetmap.org/way/147440185
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
     verleih: []
   ochsenkopf:
     haltestellen:
@@ -146,6 +274,78 @@ gebiete:
       lon: 11.771016
       url: https://www.openstreetmap.org/way/101221752
       fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/245278877
+      name: Wanderparkplatz Täfelein
+      lat: 50.029649
+      lon: 11.773294
+      url: https://www.openstreetmap.org/way/245278877
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/275982138
+      name: null
+      lat: 50.02092
+      lon: 11.854247
+      url: https://www.openstreetmap.org/way/275982138
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1286026293
+      name: null
+      lat: 50.01112
+      lon: 11.839411
+      url: https://www.openstreetmap.org/way/1286026293
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 50.00559
+      lon: 11.829631
+      url: null
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/25639033
+      name: null
+      lat: 49.964107
+      lon: 11.844111
+      url: https://www.openstreetmap.org/way/25639033
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/163097075
+      name: Wanderparkplatz Ochsenkopfstraße
+      lat: 50.042759
+      lon: 11.796735
+      url: https://www.openstreetmap.org/way/163097075
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/163906108
+      name: null
+      lat: 50.009557
+      lon: 11.840474
+      url: https://www.openstreetmap.org/way/163906108
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1191663764
+      name: Wagenthal
+      lat: 49.992682
+      lon: 11.799071
+      url: https://www.openstreetmap.org/way/1191663764
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/618020999
+      name: null
+      lat: 50.025982
+      lon: 11.851866
+      url: https://www.openstreetmap.org/node/618020999
+      fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
@@ -197,6 +397,78 @@ gebiete:
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/703971578
+      name: null
+      lat: 49.923619
+      lon: 12.133731
+      url: https://www.openstreetmap.org/way/703971578
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/703955877
+      name: null
+      lat: 49.93678
+      lon: 12.116151
+      url: https://www.openstreetmap.org/way/703955877
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/809429413
+      name: null
+      lat: 49.882668
+      lon: 12.103097
+      url: https://www.openstreetmap.org/way/809429413
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/703955874
+      name: null
+      lat: 49.937855
+      lon: 12.117053
+      url: https://www.openstreetmap.org/way/703955874
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/808785664
+      name: null
+      lat: 49.881075
+      lon: 12.102886
+      url: https://www.openstreetmap.org/way/808785664
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/240866817
+      name: null
+      lat: 49.883798
+      lon: 12.103164
+      url: https://www.openstreetmap.org/way/240866817
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/809455288
+      name: null
+      lat: 49.883393
+      lon: 12.104277
+      url: https://www.openstreetmap.org/way/809455288
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/6852182091
+      name: null
+      lat: 49.939023
+      lon: 12.11809
+      url: https://www.openstreetmap.org/node/6852182091
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/707330385
+      name: null
+      lat: 49.92599
+      lon: 12.142788
+      url: https://www.openstreetmap.org/way/707330385
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
     verleih: []
   waldstein:
     haltestellen:
@@ -244,6 +516,78 @@ gebiete:
       lon: 11.829089
       url: https://www.openstreetmap.org/way/1188505414
       fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/312653399
+      name: null
+      lat: 50.108818
+      lon: 11.874435
+      url: https://www.openstreetmap.org/node/312653399
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1736093899
+      name: null
+      lat: 50.096482
+      lon: 11.788109
+      url: https://www.openstreetmap.org/node/1736093899
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/568578559
+      name: null
+      lat: 50.0975
+      lon: 11.818016
+      url: https://www.openstreetmap.org/way/568578559
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/680873724
+      name: Wanderparkplatz „Hinteres Buchhaus“
+      lat: 50.140235
+      lon: 11.928164
+      url: https://www.openstreetmap.org/way/680873724
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 50.09557
+      lon: 11.789874
+      url: null
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/129150020
+      name: null
+      lat: 50.13123
+      lon: 11.853933
+      url: https://www.openstreetmap.org/way/129150020
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1190052823
+      name: null
+      lat: 50.133254
+      lon: 11.864399
+      url: https://www.openstreetmap.org/way/1190052823
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/28427438
+      name: null
+      lat: 50.108106
+      lon: 11.879645
+      url: https://www.openstreetmap.org/way/28427438
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/37143022
+      name: Wanderparkplatz Saalequelle
+      lat: 50.121228
+      lon: 11.83224
+      url: https://www.openstreetmap.org/way/37143022
+      fuss_min: 7
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
