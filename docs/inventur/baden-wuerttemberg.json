@@ -9,6 +9,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 3.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.97859,
+8.17296
+],
 "hoehe_m": 970
 },
 {
@@ -21,6 +29,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "forbach-herrenwies",
 "abstand_km": 14.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.68068,
+8.44266
+],
 "hoehe_m": 910
 },
 {
@@ -33,6 +49,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "baiersbronn-seebach",
 "abstand_km": 2.2,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": false,
+"start": [
+48.64035,
+8.22709
+],
 "hoehe_m": 800
 },
 {
@@ -45,6 +69,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "grabenstetten",
 "abstand_km": 33.4,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.72576,
+9.08666
+],
 "hoehe_m": 480
 },
 {
@@ -57,6 +89,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 31.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.68325,
+9.856
+],
 "hoehe_m": 650
 },
 {
@@ -69,6 +109,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "blaubeuren-seissen",
 "abstand_km": 10.1,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.43773,
+9.90617
+],
 "hoehe_m": 600
 },
 {
@@ -81,18 +129,34 @@
 "abgedeckt": false,
 "naechstes_gebiet": "muensingen",
 "abstand_km": 9.4,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.3593,
+9.37999
+],
 "hoehe_m": 710
 },
 {
 "kreis": "Zollernalbkreis",
 "ort": "Hermannsdorf",
-"lat": 48.263,
-"lon": 9.0747,
+"lat": 48.2631,
+"lon": 9.0746,
 "wege": 112,
 "laenge_km": 62.9,
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 29.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.28658,
+9.0249
+],
 "hoehe_m": 910
 },
 {
@@ -105,6 +169,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 38.6,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.23092,
+8.94568
+],
 "hoehe_m": 910
 },
 {
@@ -117,6 +189,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "muensingen",
 "abstand_km": 1.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.37385,
+9.55406
+],
 "hoehe_m": 790
 },
 {
@@ -129,6 +209,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "isny",
 "abstand_km": 6.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.75787,
+10.06865
+],
 "hoehe_m": 700
 },
 {
@@ -141,6 +229,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 52.8,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.03705,
+9.42644
+],
 "hoehe_m": 540
 },
 {
@@ -153,6 +249,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bad-peterstal-griesbach",
 "abstand_km": 4.7,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.40826,
+8.19807
+],
 "hoehe_m": 640
 },
 {
@@ -165,6 +269,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 14.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.37522,
+9.18339
+],
 "hoehe_m": 770
 },
 {
@@ -177,6 +289,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 56.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+48.09747,
+8.77537
+],
 "hoehe_m": 900
 },
 {
@@ -189,6 +309,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 1.8,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.48169,
+9.32937
+],
 "hoehe_m": 790
 },
 {
@@ -201,6 +329,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 19.2,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.84634,
+10.33118
+],
 "hoehe_m": 610
 },
 {
@@ -213,6 +349,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "degersheim",
 "abstand_km": 52.6,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.84867,
+9.18542
+],
 "hoehe_m": 670
 },
 {
@@ -225,6 +369,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "isny",
 "abstand_km": 8.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.76107,
+10.10558
+],
 "hoehe_m": 750
 },
 {
@@ -237,6 +389,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-waldzell",
 "abstand_km": 79.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.48086,
+8.77915
+],
 "hoehe_m": 440
 },
 {
@@ -247,8 +407,16 @@
 "wege": 4,
 "laenge_km": 6.2,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 20.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 9.9,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.84173,
+9.89234
+],
 "hoehe_m": 670
 },
 {
@@ -261,6 +429,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 12.2,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.34824,
+9.2914
+],
 "hoehe_m": 780
 },
 {
@@ -273,6 +449,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 27.1,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.83025,
+10.16139
+],
 "hoehe_m": 640
 },
 {
@@ -285,6 +469,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 5.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.40739,
+9.28363
+],
 "hoehe_m": 710
 },
 {
@@ -295,8 +487,16 @@
 "wege": 70,
 "laenge_km": 23.8,
 "abgedeckt": false,
-"naechstes_gebiet": "mehrstetten",
-"abstand_km": 42.9,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 35.0,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.98044,
+9.60917
+],
 "hoehe_m": 690
 },
 {
@@ -309,6 +509,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 56.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.02485,
+8.94639
+],
 "hoehe_m": 790
 },
 {
@@ -321,6 +529,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 31.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.1413,
+8.31618
+],
 "hoehe_m": 930
 },
 {
@@ -333,6 +549,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 10.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.79481,
+10.40386
+],
 "hoehe_m": 610
 },
 {
@@ -345,6 +569,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "grabenstetten",
 "abstand_km": 1.1,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.5224,
+9.45975
+],
 "hoehe_m": 730
 },
 {
@@ -357,6 +589,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 23.6,
+"technik": "beides",
+"schwierigkeit": "schwer",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.71036,
+7.9173
+],
 "hoehe_m": 1090
 },
 {
@@ -369,6 +609,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "forbach-herrenwies",
 "abstand_km": 28.7,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.79453,
+8.60233
+],
 "hoehe_m": 710
 },
 {
@@ -381,6 +629,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 48.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.09795,
+8.94906
+],
 "hoehe_m": 890
 },
 {
@@ -393,6 +649,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 35.4,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.8846,
+9.63154
+],
 "hoehe_m": 510
 },
 {
@@ -405,6 +669,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "bad-peterstal-griesbach",
 "abstand_km": 27.9,
+"technik": "skating",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.2053,
+8.35337
+],
 "hoehe_m": 810
 },
 {
@@ -417,6 +689,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 17.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.88363,
+8.33432
+],
 "hoehe_m": 830
 },
 {
@@ -429,6 +709,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 44.3,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.0911,
+8.61551
+],
 "hoehe_m": 720
 },
 {
@@ -441,6 +729,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 41.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.18786,
+8.98776
+],
 "hoehe_m": 950
 },
 {
@@ -453,6 +749,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kniebis-freudenstadt",
 "abstand_km": 26.3,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.28452,
+8.48627
+],
 "hoehe_m": 660
 },
 {
@@ -465,6 +769,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kniebis-freudenstadt",
 "abstand_km": 20.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.3011,
+8.41865
+],
 "hoehe_m": 670
 },
 {
@@ -477,6 +789,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 21.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.35309,
+9.12391
+],
 "hoehe_m": 790
 },
 {
@@ -489,6 +809,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 52.9,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.05324,
+9.47358
+],
 "hoehe_m": 530
 },
 {
@@ -501,6 +829,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 51.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.04332,
+9.57744
+],
 "hoehe_m": 480
 },
 {
@@ -513,6 +849,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 37.5,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.04401,
+8.56402
+],
 "hoehe_m": 720
 },
 {
@@ -525,6 +869,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "heroldstatt",
 "abstand_km": 22.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.58883,
+10.0616
+],
 "hoehe_m": 640
 },
 {
@@ -537,6 +889,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 7.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.38607,
+9.32667
+],
 "hoehe_m": 800
 },
 {
@@ -549,6 +909,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "roemerstein",
 "abstand_km": 3.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.5219,
+9.6201
+],
 "hoehe_m": 810
 },
 {
@@ -561,6 +929,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 14.4,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.77107,
+8.0156
+],
 "hoehe_m": 1010
 },
 {
@@ -573,6 +949,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 24.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.74775,
+9.85856
+],
 "hoehe_m": 680
 },
 {
@@ -585,6 +969,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "muensingen",
 "abstand_km": 26.7,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.20015,
+9.33219
+],
 "hoehe_m": 770
 },
 {
@@ -597,6 +989,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 6.4,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.58128,
+9.72505
+],
 "hoehe_m": 770
 },
 {
@@ -609,6 +1009,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "blaubeuren-seissen",
 "abstand_km": 2.3,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.41055,
+9.7515
+],
 "hoehe_m": 710
 },
 {
@@ -621,6 +1029,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "forbach-herrenwies",
 "abstand_km": 29.5,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.74866,
+8.65927
+],
 "hoehe_m": 670
 },
 {
@@ -633,6 +1049,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 0.8,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.70843,
+10.46483
+],
 "hoehe_m": 560
 },
 {
@@ -645,6 +1069,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 54.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.9246,
+8.784
+],
 "hoehe_m": 840
 },
 {
@@ -657,6 +1089,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "isny",
 "abstand_km": 2.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.69527,
+10.03453
+],
 "hoehe_m": 700
 },
 {
@@ -669,6 +1109,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 18.2,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.32602,
+9.23712
+],
 "hoehe_m": 740
 },
 {
@@ -681,6 +1129,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "mehrstetten",
 "abstand_km": 5.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.33568,
+9.55623
+],
 "hoehe_m": 740
 },
 {
@@ -693,6 +1149,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "muensingen",
 "abstand_km": 6.5,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.34593,
+9.48457
+],
 "hoehe_m": 650
 },
 {
@@ -705,6 +1169,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-waldzell",
 "abstand_km": 74.7,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.39997,
+8.9892
+],
 "hoehe_m": 390
 },
 {
@@ -714,9 +1186,17 @@
 "lon": 10.0809,
 "wege": 45,
 "laenge_km": 27.6,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 16.5,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 4.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.84295,
+10.08067
+],
 "hoehe_m": 710
 },
 {
@@ -729,6 +1209,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 48.0,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.06166,
+9.05715
+],
 "hoehe_m": 760
 },
 {
@@ -741,6 +1229,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 25.1,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.68571,
+7.99781
+],
 "hoehe_m": 960
 },
 {
@@ -753,6 +1249,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 17.7,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.66693,
+10.23006
+],
 "hoehe_m": 570
 },
 {
@@ -765,6 +1269,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 1.8,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.57102,
+9.60922
+],
 "hoehe_m": 750
 },
 {
@@ -777,6 +1289,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 41.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.11092,
+9.11048
+],
 "hoehe_m": 800
 },
 {
@@ -789,6 +1309,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 50.2,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.06588,
+8.98199
+],
 "hoehe_m": 830
 },
 {
@@ -801,6 +1329,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 17.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.7092,
+10.23002
+],
 "hoehe_m": 610
 },
 {
@@ -813,6 +1349,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "bad-peterstal-griesbach",
 "abstand_km": 24.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.23518,
+8.29335
+],
 "hoehe_m": 790
 },
 {
@@ -825,6 +1369,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 54.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.14428,
+10.14347
+],
 "hoehe_m": 530
 },
 {
@@ -837,6 +1389,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 13.3,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.01679,
+8.04344
+],
 "hoehe_m": 740
 },
 {
@@ -849,6 +1409,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kniebis-freudenstadt",
 "abstand_km": 50.5,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.17471,
+8.80461
+],
 "hoehe_m": 970
 },
 {
@@ -859,8 +1427,16 @@
 "wege": 6,
 "laenge_km": 13.5,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 49.6,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 45.8,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.81941,
+9.4065
+],
 "hoehe_m": 800
 },
 {
@@ -873,6 +1449,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 45.3,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.87826,
+8.70946
+],
 "hoehe_m": 810
 },
 {
@@ -885,6 +1469,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 20.4,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.73454,
+8.15977
+],
 "hoehe_m": 960
 },
 {
@@ -897,6 +1489,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 22.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.95828,
+8.37997
+],
 "hoehe_m": 830
 },
 {
@@ -909,6 +1509,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 21.6,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.72766,
+9.83101
+],
 "hoehe_m": 600
 },
 {
@@ -921,6 +1529,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 23.8,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.72465,
+9.87566
+],
 "hoehe_m": 560
 },
 {
@@ -933,6 +1549,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 47.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.00523,
+10.04057
+],
 "hoehe_m": 480
 },
 {
@@ -945,6 +1569,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 40.7,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.82322,
+8.6275
+],
 "hoehe_m": 830
 },
 {
@@ -957,6 +1589,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 53.3,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.08187,
+8.91168
+],
 "hoehe_m": 890
 },
 {
@@ -969,6 +1609,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 59.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.99425,
+8.93389
+],
 "hoehe_m": 0
 },
 {
@@ -981,6 +1629,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "forbach-herrenwies",
 "abstand_km": 16.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.66637,
+8.5281
+],
 "hoehe_m": 780
 },
 {
@@ -993,6 +1649,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 59.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.01203,
+8.89201
+],
 "hoehe_m": 750
 },
 {
@@ -1005,6 +1669,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 32.7,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.17173,
+9.24188
+],
 "hoehe_m": 820
 },
 {
@@ -1017,6 +1689,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 20.4,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.7464,
+8.24435
+],
 "hoehe_m": 910
 },
 {
@@ -1029,6 +1709,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 26.9,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.63041,
+10.12323
+],
 "hoehe_m": 560
 },
 {
@@ -1041,6 +1729,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 20.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.76668,
+10.22702
+],
 "hoehe_m": 550
 },
 {
@@ -1053,6 +1749,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 43.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.20311,
+8.88798
+],
 "hoehe_m": 950
 },
 {
@@ -1065,6 +1769,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 22.6,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.85613,
+10.22569
+],
 "hoehe_m": 610
 },
 {
@@ -1075,8 +1787,16 @@
 "wege": 3,
 "laenge_km": 6.9,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 14.1,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 9.6,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.77852,
+9.91381
+],
 "hoehe_m": 680
 },
 {
@@ -1089,6 +1809,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "isny",
 "abstand_km": 17.6,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.68008,
+9.79472
+],
 "hoehe_m": 590
 },
 {
@@ -1098,9 +1826,17 @@
 "lon": 10.0238,
 "wege": 9,
 "laenge_km": 13.9,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 9.5,
+"abgedeckt": true,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 5.6,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.77408,
+10.02872
+],
 "hoehe_m": 700
 },
 {
@@ -1111,8 +1847,16 @@
 "wege": 10,
 "laenge_km": 14.1,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 23.5,
+"naechstes_gebiet": "leutkirch",
+"abstand_km": 20.7,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.75987,
+9.72379
+],
 "hoehe_m": 680
 },
 {
@@ -1125,6 +1869,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "st-johann-alb",
 "abstand_km": 35.3,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.22537,
+9.0071
+],
 "hoehe_m": 850
 },
 {
@@ -1137,6 +1889,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 17.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.77411,
+8.24322
+],
 "hoehe_m": 960
 },
 {
@@ -1149,6 +1909,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 19.2,
+"technik": "beides",
+"schwierigkeit": "schwer",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.72857,
+8.06508
+],
 "hoehe_m": 950
 },
 {
@@ -1161,6 +1929,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "wiesensteig",
 "abstand_km": 46.5,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.99824,
+9.62315
+],
 "hoehe_m": 490
 },
 {
@@ -1173,6 +1949,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "baiersbronn-seebach",
 "abstand_km": 6.1,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.52444,
+8.25907
+],
 "hoehe_m": 620
 },
 {
@@ -1185,6 +1969,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "forbach-herrenwies",
 "abstand_km": 22.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.7012,
+8.59364
+],
 "hoehe_m": 760
 },
 {
@@ -1197,6 +1989,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "degersheim",
 "abstand_km": 55.5,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.85808,
+8.99876
+],
 "hoehe_m": 520
 },
 {
@@ -1209,6 +2009,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "degersheim",
 "abstand_km": 55.3,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.85034,
+8.96573
+],
 "hoehe_m": 480
 },
 {
@@ -1221,6 +2029,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 17.4,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.76759,
+8.21213
+],
 "hoehe_m": 930
 },
 {
@@ -1233,6 +2049,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 19.4,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.06575,
+8.01723
+],
 "hoehe_m": 1200
 },
 {
@@ -1245,6 +2069,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 57.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.9829,
+8.86497
+],
 "hoehe_m": 800
 },
 {
@@ -1257,6 +2089,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "hochschwarzwald",
 "abstand_km": 35.9,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.88892,
+8.57719
+],
 "hoehe_m": 910
 }
 ]
