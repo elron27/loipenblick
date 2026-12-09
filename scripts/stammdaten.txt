@@ -34,3 +34,5 @@
 tourinfra
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
 osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
+# Lauf 16 (10.12.2026, D28): OSM-Wege den Loipen zuordnen fuer Schweiz, Liechtenstein, Suedtirol, Cortina
+osm-loipen --auszug switzerland --auszug liechtenstein --auszug italien-nordost --region drei-zinnen --region eggental --region eisacktal-wipptal --region groeden-seiser-alm --region pustertal --region vinschgau-meran --region cortina-comelico --region basel-jura --region berner-oberland --region freiburg --region davos-klosters --region engadin --region graubuenden --region jura-drei-seen-land --region ostschweiz --region tessin --region waadtlaender-alpen --region goms --region wallis --region zentralschweiz --region zuercher-oberland --region liechtenstein
