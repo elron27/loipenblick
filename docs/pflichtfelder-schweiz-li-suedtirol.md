@@ -17,6 +17,8 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 | Flutlicht | Schweiz Tourismus: Hat der Ort keine Zeile „Nacht Langlauf“, ist keine Loipe beleuchtet; steht sie da und sind die Loipen mit „Nacht“ im Namen zusammen so lang wie die Zeile, sind alle anderen nicht beleuchtet | 357 → 169 |
 | Schwierigkeit, Rundkurs | Nur echte Ort-Loipennetze von Schweiz Tourismus (Kennzeichen `loipennetz` im Seitenbestand, 40 Einträge, davon 1 in Liechtenstein) zeigen „Netz aus mehreren Loipen“ und zählen im Prüfskript nicht als unbekannt. Das Kennzeichen setzt nur `loipen/generator/daten.py` für Name „Loipennetz …“ und Quelle Schweiz Tourismus; andere Regionen und Einzelloipen zählen weiter | 467 → 427 / 498 → 458 |
 
+Stand 09.12.2026 abends (Seite aus Schnappschüssen, 749 Loipen): Parkplatz 25, Parkplatz-Gebühr 257, Länge 117, Klassisch 1, Schwierigkeit 427, Technik 38, Rundkurs 458, Flutlicht 149 unbekannt.
+
 ## Offen mit Begründung
 
 - **Schweiz Tourismus, 300 Einzelloipen**: keine Schwierigkeit, keine Koordinate, kein Verlauf in der Quelle. Nächster Schritt: Zuordnung zu OSM-Routen (Name im Ort) für Verlauf, Rundkurs, Schwierigkeit (`piste:difficulty`), danach SchweizMobil-Routennummern; was nicht zuordenbar ist, bekommt einen ehrlichen Hinweis.
