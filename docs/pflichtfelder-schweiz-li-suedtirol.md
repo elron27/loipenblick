@@ -13,10 +13,9 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 
 | Feld | Maßnahme | Wirkung |
 | --- | --- | --- |
-| Parkplatz | Loipen ohne eigenen Start (Loipennetze von Schweiz Tourismus, Dolomiti NordicSki ohne Treffer) bekommen die OSM-Parkplätze an der Ortsmitte, mit Hinweis „Ortsmitte“ statt Entfernung | 547 → 206 |
+| Parkplatz | Loipen ohne Parkplatz am Start (Schweiz Tourismus, Dolomiti NordicSki ohne Treffer) bekommen die OSM-Parkplätze des Gebiets, gekennzeichnet „im Gebiet“ (gemeinsame Regel aus main, Tirol West); der OSM-Lauf 14 hat die Parkplätze (bis 12) für alle 22 Regionen neu gesammelt | 547 → 206 |
 | Flutlicht | Schweiz Tourismus: Hat der Ort keine Zeile „Nacht Langlauf“, ist keine Loipe beleuchtet; steht sie da und sind die Loipen mit „Nacht“ im Namen zusammen so lang wie die Zeile, sind alle anderen nicht beleuchtet | 357 → 169 |
 | Schwierigkeit, Rundkurs | Nur echte Ort-Loipennetze von Schweiz Tourismus (Kennzeichen `loipennetz` im Seitenbestand, 40 Einträge, davon 1 in Liechtenstein) zeigen „Netz aus mehreren Loipen“ und zählen im Prüfskript nicht als unbekannt. Das Kennzeichen setzt nur `loipen/generator/daten.py` für Name „Loipennetz …“ und Quelle Schweiz Tourismus; andere Regionen und Einzelloipen zählen weiter | 467 → 427 / 498 → 458 |
-| Parkplätze (bis 12) | OSM-Lauf für alle 22 Regionen (Workflow Stammdaten, Lauf 13) | wird ausgewertet |
 
 ## Offen mit Begründung
 
