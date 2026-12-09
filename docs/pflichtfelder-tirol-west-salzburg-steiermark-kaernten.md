@@ -29,3 +29,9 @@ Nach diesem Stand: Parkplatz 8, Parkplatz-Gebühr 85, Länge 21, Schwierigkeit 2
 - **Parkplatz-Gebühr (85):** OSM nennt `fee` nur bei einem Teil der Parkplätze; Handrecherche je Gebiet offen.
 - **Loipennetze Nassfeld/Gailtal, Weissensee (6):** ein Eintrag je Ort für ein ganzes Netz, daher keine einzelne Länge/Technik.
 - **Rundkurs ohne Strecke (Tirol West, 74):** tirol.at sperrt die GPX per robots.txt, OSM kennt die Loipe nicht.
+
+## Hinweise für andere Threads
+
+- Der Workflow Schnappschuss ruft **alle** nicht auskommentierten Zeilen aus `scripts/schnappschuss.txt` erneut ab und überschreibt bestehende Fixtures (hier: `loipenportal`, `recherche-2026-12-02`). Erledigte Zeilen deshalb auskommentieren.
+- Der Workflow Stammdaten endet nur grün, wenn mindestens ein Auftrag aktiv ist; als leerer Lauf steht `tourinfra` am Ende von `scripts/stammdaten.txt`.
+- `osmium` (pyosmium) steht in `requirements-dev.txt` für den Test von `loipen/osmloipen.py`.
