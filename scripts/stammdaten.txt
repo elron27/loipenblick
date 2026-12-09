@@ -13,4 +13,6 @@
 # (Lauf 9 am 02.12.2026 erfolgreich, config/osm gespeichert; Auftrag entfernt, damit kein Neustart läuft)
 # Lauf 8: tourinfra gespeichert (Ammergau 27 Loipen); osm scheiterte am Geofabrik-Abruf. Lauf 9 (02.12.2026): nur osm noch einmal.
 # Lauf 10 (02.12.2026): leerer Lauf ohne neue Eintraege, nur damit der Workflow nach Entfernen der Auftraege gruen endet
-tourinfra
+# Lauf 11 (09.12.2026, D28): alle tirol.at-Detailseiten (Laenge, Schwierigkeit, Technik, Rundkurs, Beleuchtung)
+# Lauf 11 erfolgreich (tirolat, 606 Loipen gespeichert). Lauf 12 (09.12.2026, D28): Parkplaetze (bis 12) fuer Tirol Nord/Ost
+osm --region achensee-karwendel --region alpbachtal-wildschoenau --region ausserfern --region innsbruck-umgebung --region kaiserwinkl --region kitzbueheler-alpen --region kufsteinerland --region osttirol --region seefeld-mieming --region wilder-kaiser --region zillertal

@@ -24,6 +24,7 @@ PARKPLATZ_MAX_MIN = 10
 VERLEIH_AUTO_MAX_MIN = 15
 VERLEIH_FUSS_MIN = 10
 HOECHSTENS = 3
+PARKPLATZ_HOECHSTENS = 12  # D28: Parkplaetze dienen der Zuordnung je Loipe, nicht der Anzeige je Gebiet
 START_ABSTAND_KM = 0.1
 PARKPLATZ_GLEICH_KM = 0.05  # Loipenstarts naeher beieinander gelten als ein Start
 
@@ -200,7 +201,7 @@ def gebiet_ergebnis(k: dict[str, list[dict]], zeiten: dict[str, list[list]]) -> 
             eintrag["fuss_min"] = f
         verleih.append(eintrag)
     verleih.sort(key=lambda v: (not v["verleih_bestaetigt"], v["auto_min"]))
-    return {"haltestellen": haltestellen[:HOECHSTENS], "parkplaetze": parken[:HOECHSTENS],
+    return {"haltestellen": haltestellen[:HOECHSTENS], "parkplaetze": parken[:PARKPLATZ_HOECHSTENS],
             "verleih": verleih[:HOECHSTENS]}
 
 

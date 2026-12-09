@@ -343,3 +343,17 @@ def test_u31_loipengebuehr_steht_dabei_wenn_bekannt(site):
     for slug in ("faistenau", "hintersee"):
         assert g[slug]["loipengebuehr"]["eur"] == 11.0
         assert g[slug]["loipengebuehr"]["url"].startswith("https://www.langlaufdorf.at")
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_d28_jede_loipe_traegt_abgeleitet_und_dublettenangaben_nennen_ihre_quelle(session, site):
+    loipen = alle_loipen(site)
+    assert loipen and all(isinstance(l["abgeleitet"], dict) for l in loipen)
+    for l in loipen:
+        for feld in ("schwierigkeit", "technik", "rundkurs", "nachtloipe"):
+            hinweis = l["abgeleitet"].get(feld)
+            if hinweis:
+                assert hinweis.startswith(("laut ", "aus dem Streckenverlauf")) and l[feld] not in (None, "unbekannt")
+        # abgeleitete Tageswerte sind nie ein Quellwert: gespurt_geschaetzt_km laeuft getrennt von gespurt_km
+        if l.get("gespurt_geschaetzt_km") is not None:
+            assert l["gespurt_km"] is None and "geschätzt" in l["abgeleitet"]["gespurt_km"]

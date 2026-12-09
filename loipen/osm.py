@@ -59,6 +59,7 @@ STRECKE_GEBIET_KM = 8.0
 LAENGE_FAKTOR = 2.0
 NAME_MIN = 0.5  # Jaccard der Namenswoerter
 PARK_NAH_KM = 0.5
+PARK_AUSZUG_KM = 1.0  # Parkplaetze aus dem OSM-Auszug (D28)
 PARK_MAX = 2
 MAX_PUNKTE = 400  # je Strecke, wie bei tourinfra
 # Woerter, die allein nichts unterscheiden ("Rundloipe" gibt es in jedem Ort)
@@ -395,11 +396,14 @@ def strecke_fuer(loipe: dict, gebiet: dict, osm_loipen: list[dict]) -> dict | No
 
 
 def parkplaetze_bei(punkt: tuple[float, float], osm_parkplaetze: list[dict]) -> list[dict]:
+    """Oeffentliche Parkplaetze am Loipenstart, der naechste zuerst. Aus Overpass hoechstens 500 m entfernt; die aus dem
+    OSM-Auszug (config/osm, fuss_min gesetzt, D22) sind schon auf 10 Minuten Fussweg gefiltert und gelten bis 1 km.
+    Die Quelle "OpenStreetMap" steht am Eintrag, ohne Namen heisst er "Parkplatz" (D28)."""
     nah = sorted(((km(punkt, (p["lat"], p["lon"])), p) for p in osm_parkplaetze), key=lambda x: x[0])
-    return [{"name": p["name"] or "Parkplatz", "lat": p["lat"], "lon": p["lon"], "gebuehr_text": p["gebuehr_text"],
-             "entfernung_m": int(round(a * 1000, -1)), "quelle": QUELLE,
-             "url": f"https://www.openstreetmap.org/{p['id']}"}
-            for a, p in nah if a <= PARK_NAH_KM][:PARK_MAX]
+    return [{"name": p.get("name") or "Parkplatz", "lat": p["lat"], "lon": p["lon"],
+             "gebuehr_text": p.get("gebuehr_text"), "entfernung_m": int(round(a * 1000, -1)), "quelle": QUELLE,
+             "url": f"https://www.openstreetmap.org/{p['id']}" if p.get("id") else None}
+            for a, p in nah if a <= (PARK_AUSZUG_KM if p.get("fuss_min") is not None else PARK_NAH_KM)][:PARK_MAX]
 
 
 def linien_fuer_seite(linien: list[list[list[float]]]) -> list[list[list[float]]]:
