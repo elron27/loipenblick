@@ -1,0 +1,33 @@
+# Pflichtfelder von Hand, Region Oberland und Allgäu (Format und Regeln: loipen/loipenfelder.py, PR #114).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Beleg ist jeweils die Beschreibung der Loipe im
+# Loipenportal (Schnappschuss tests/fixtures/loipenportal/2026-12-02/allgaeu.html); "hinweis" sagt, wie sicher die Angabe ist.
+# Gepflegt vom Thread "Fuelle Loipendaten: Oberland und Allgaeu"; offene Luecken: docs/pflichtfelder-oberland-allgaeu.md.
+quellen:
+  loipenportal:
+    # --- Immenstadt (Loipenflyer der Stadt, Beschreibung im Loipenportal) ---
+    '25944':   # Hinterhaselbachloipe: "Am Wendepunkt geht es den gleichen Weg zurueck"
+      rundkurs: false
+      parken: [{name: Parkplatz Knottenried}]
+      url: https://www.loipenportal.de/allgaeu
+      geprueft_am: '2026-12-09'
+    '25945': {schwierigkeit: leicht, technik: beides, hinweis: 'Name und Beschreibung: "leichte Runde ... Skate- und Klassikspur"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25949': {schwierigkeit: schwer, hinweis: 'Name "Talrunde schwer"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Loipenparkplatz Diepolz}]}
+    '25947': {schwierigkeit: schwer, hinweis: 'Name "Talrunde schwer"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Loipenparkplatz Diepolz}]}
+    '25951': {schwierigkeit: leicht, technik: beides, hinweis: 'Beschreibung: "Flache Trainingsrunde ... klassisch und Skating"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Loipenparkplatz Diepolz}]}
+    '25943': {schwierigkeit: leicht, technik: beides, hinweis: 'Beschreibung: "leichte Traumrunde ... klassische Loipe sowie Skatingspur"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Parkplatz Knottenried}]}
+    '25953': {schwierigkeit: schwer, hinweis: 'Beschreibung: "schwierige Skate- und Klassikloipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25952': {schwierigkeit: schwer, hinweis: 'Beschreibung: "fuer sportliche Laeufer die Herausforderung" (sinngemaess)', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Loipenparkplatz Diepolz}]}
+    # --- Blaichach / Gunzesried ---
+    '26262': {schwierigkeit: mittel, hinweis: 'Beschreibung: "mittelschwere Loipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '26261': {schwierigkeit: schwer, rundkurs: true, hinweis: 'Beschreibung: "Anspruchsvolle Loipe ... Rundkurs"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Parkplatz Gunzesried-Säge (kostenpflichtig)}]}
+    '26260': {schwierigkeit: leicht, hinweis: 'Beschreibung: "Leichte Uebungsloipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '26698': {schwierigkeit: leicht, hinweis: 'Beschreibung: "Leichte Uebungsloipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    # --- Oberstaufen ---
+    '25743': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "Rundkurs ... recht einfach"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Parkplatz Hündlebahn}]}
+    '25742': {nachtloipe: true, schwierigkeit: leicht, technik: beides, hinweis: 'Beschreibung: "fuer Einsteiger ... Abendstunden taeglich beleuchtet ... Diagonal- sowie Skating-Spuren"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25744': {schwierigkeit: leicht, hinweis: 'Beschreibung: "ohne nennenswerte Steigungen, ideal fuer Einsteiger"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25740': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "durchwegs flach ... Einsteiger ... Moosgebiet umrundet"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25746': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "malerischer Rundkurs ... ohne groessere Steigungen"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25749': {schwierigkeit: schwer, hinweis: 'Beschreibung: "knackiger Anstieg ... setzt Langlauferfahrung voraus"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25741': {schwierigkeit: mittel, rundkurs: true, technik: beides, hinweis: 'Beschreibung: "Trainingsloipe fuer ambitionierte Laeufer ... Rundkurs ... Diagonal und Skating"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25738': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "relativ flach ... Rundkurs ... Genussläufer"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
