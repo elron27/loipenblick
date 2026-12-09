@@ -1,2 +1,2 @@
 # Aendern startet den Workflow OSM-Abgleich (.github/workflows/osm.yml). Lauf BW 09.12.2026: nur die Baden-Wuerttemberg-Quellen
-quellen: hochschwarzwald loipenportal-nordschwarzwald freudenstadt-loipen alb-sphaere
+# (erledigt 09.12.) quellen: hochschwarzwald loipenportal-nordschwarzwald freudenstadt-loipen alb-sphaere
