@@ -31,3 +31,7 @@ tests/fixtures/regionalentwicklung-oberland/2026-12-09/robots.txt https://www.re
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/schneebericht.html https://www.regionalentwicklung-oberland.de/schneebericht/
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/impressum.html https://www.regionalentwicklung-oberland.de/impressum/
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/datenschutz.html https://www.regionalentwicklung-oberland.de/datenschutz/
+
+# Runde 37 (09.12.2026): REO-Cloud-Widget (datahub.tourismus-kompetenz.de) hinter dem Oberland-Schneebericht; Frage: JSON-Endpunkt, Loipen je POI, robots
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/datahub-robots.txt https://datahub.tourismus-kompetenz.de/robots.txt
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/widget-app.js https://datahub.tourismus-kompetenz.de/widgets/snow-report/js/app.js
