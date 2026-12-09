@@ -1742,3 +1742,41 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200   210726 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
 200   242217 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
 200    79103 tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+# Lauf 2026-12-09 05:50 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://data.bayerncloud.digital/robots.txt
+ROBOTS-VERBOT https://data.bayerncloud.digital/docs/api/contents/specification
+200 https://bayerncloud.digital/robots.txt
+200    49124 tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+200    83413 tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+200    84413 tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+404 https://mapsaas.intermaps.com/robots.txt
+200    80916 tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+ROBOTS-VERBOT https://data.bayerncloud.digital/
+404 https://www.loipenportal.de/robots.txt
+404      322 tests/fixtures/loipenportal/2026-12-02/robots.txt https://www.loipenportal.de/robots.txt
+200    14559 tests/fixtures/loipenportal/2026-12-02/start.html https://www.loipenportal.de/
+200   215211 tests/fixtures/loipenportal/2026-12-02/tegernsee-schliersee.html https://www.loipenportal.de/tegernsee-schliersee
+200   414290 tests/fixtures/loipenportal/2026-12-02/allgaeu.html https://www.loipenportal.de/allgaeu
+200     7135 tests/fixtures/loipenportal/2026-12-02/impressum.html https://www.loipenportal.de/?p=impressum
+404 https://www.frankenjura.com/robots.txt
+200        0 tests/fixtures/recherche-2026-12-02/frankenjura/loipen.html https://www.frankenjura.com/loipen
+200        0 tests/fixtures/recherche-2026-12-02/frankenjura/schneebericht.html https://www.frankenjura.com/schneebericht
+200 https://www.rhoen.de/robots.txt
+200   235781 tests/fixtures/recherche-2026-12-02/rhoen/loipen.html https://www.rhoen.de/aktiv/wintersport/langlauf
+404 https://www.frankenwald-tourismus.de/robots.txt
+404    35722 tests/fixtures/recherche-2026-12-02/frankenwald/loipen.html https://www.frankenwald-tourismus.de/winter/langlaufen
+200 https://www.oberpfaelzerwald.de/robots.txt
+404    54718 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/loipen.html https://www.oberpfaelzerwald.de/winter/langlaufen
+200 https://www.samerberg.de/robots.txt
+404    68465 tests/fixtures/recherche-2026-12-02/samerberg/loipen.html https://www.samerberg.de/winter/langlaufen
+200 https://www.rhoen.info/robots.txt
+200   148236 tests/fixtures/recherche-2026-12-02/rhoen/wintersportbericht.html https://www.rhoen.info/wintersportbericht-rhoen
+200    54666 tests/fixtures/recherche-2026-12-02/frankenwald/winter.html https://www.frankenwald-tourismus.de/draussen/winter
+200   210900 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
+200   242391 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
+200    79127 tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+200 https://www.regionalentwicklung-oberland.de/robots.txt
+200      315 tests/fixtures/regionalentwicklung-oberland/2026-12-09/robots.txt https://www.regionalentwicklung-oberland.de/robots.txt
+200   229714 tests/fixtures/regionalentwicklung-oberland/2026-12-09/schneebericht.html https://www.regionalentwicklung-oberland.de/schneebericht/
+200   222473 tests/fixtures/regionalentwicklung-oberland/2026-12-09/impressum.html https://www.regionalentwicklung-oberland.de/impressum/
+200   267316 tests/fixtures/regionalentwicklung-oberland/2026-12-09/datenschutz.html https://www.regionalentwicklung-oberland.de/datenschutz/
