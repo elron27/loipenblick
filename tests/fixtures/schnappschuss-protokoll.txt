@@ -1887,3 +1887,5 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200  2517495 tests/fixtures/hochschwarzwald/2026-12-09/touren/fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131.html https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131
 # Lauf 2026-12-09 10:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 
+# Lauf 2026-12-09 16:04 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+
