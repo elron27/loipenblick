@@ -242,12 +242,13 @@ def test_d15_aehnlicher_name_und_start_unter_300_m_ist_eine_loipe():
 
 @pytest.mark.req("D15", ak=1)
 def test_d15_echte_dublette_steht_einmal_in_den_daten(session, site):
-    """Die Hauswies-Runde melden Bayrischzell und Fischbachau; die Seite zeigt sie einmal."""
+    """Die Hauswies-Runde melden Bayrischzell und Fischbachau; die Seite zeigt sie einmal (auch die REO-Cloud fuehrt sie, P52)."""
     namen = [l["name"] for l in alle_loipen(site)]
     hauswies = [l for l in alle_loipen(site) if l["name"].startswith("Hauswies-Runde")]
     assert len(hauswies) == 1
     l = hauswies[0]
-    assert sorted(a["quelle"] for a in l["auch_bei"]) == ["Fischbachau Tourismus", "Tirol Werbung (tirol.at)"]
+    assert sorted(a["quelle"] for a in l["auch_bei"]) == [
+        "Fischbachau Tourismus", "Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach)", "Tirol Werbung (tirol.at)"]
     index = lies(site, "daten.json")
     # tirol.at fuehrt Bayrischzell und die Kitzbueheler Gebiete mit: gut 50 Dubletten, jede einmal gezeigt
     assert index["dubletten"] >= 50 and index["kennzahlen"]["loipen"] == len(namen)

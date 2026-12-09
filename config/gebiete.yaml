@@ -5212,3 +5212,51 @@ gebiete:
   lon: 12.1271
   tourist_url: https://www.openstreetmap.org/#map=14/50.2749/12.1271
 # OSM-GEBIETE-ENDE
+- slug: holzkirchen
+  name: Holzkirchen
+  hoehe_m: 690
+  region: osm-miesbacher-land
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.8768
+  lon: 11.6963
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+- slug: otterfing
+  name: Otterfing
+  hoehe_m: 640
+  region: osm-miesbacher-land
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.865
+  lon: 11.687
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+- slug: valley
+  name: Valley
+  hoehe_m: 620
+  region: osm-miesbacher-land
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.83
+  lon: 11.76
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+- slug: waakirchen
+  name: Waakirchen
+  hoehe_m: 700
+  region: tegernseer-tal
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.78
+  lon: 11.72
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+- slug: warngau
+  name: Warngau
+  hoehe_m: 680
+  region: osm-miesbacher-land
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.8
+  lon: 11.79
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+- slug: weyarn
+  name: Weyarn
+  hoehe_m: 620
+  region: osm-miesbacher-land
+  # Ortsmitte (gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.865
+  lon: 11.79
+  tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/

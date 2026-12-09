@@ -27,6 +27,7 @@ from loipen.adapters.tirolat import TirolAtAdapter
 from loipen.adapters.tourinfra import TourinfraAdapter
 from loipen.adapters.tvb_tabelle import TvbTabelleAdapter
 from loipen.adapters.oetztal import OetztalAdapter
+from loipen.adapters.reo_cloud import ReoCloudAdapter
 from loipen.adapters.paznaun import PaznaunAdapter
 from loipen.adapters.pitztal import PitztalAdapter
 from loipen.adapters.serfaus import SerfausAdapter
@@ -63,6 +64,8 @@ ADAPTERS: dict[str, Adapter] = {
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
     "alb_sphaere": SphaereAlbAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
+    # P52: REO-Cloud Landkreis Miesbach (GraphQL per POST), nur Test
+    "reo_cloud": ReoCloudAdapter(),
     # P48: Loipenportal (SIS/DSV), nur Test
     "loipenportal": LoipenportalAdapter(),
 }

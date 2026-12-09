@@ -1,0 +1,1 @@
+{"query": "{getActivityCategoryListing(first:100){totalCount edges{node{id name}}}}"}

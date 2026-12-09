@@ -39,8 +39,12 @@ def schluessel_ersetzen(inhalt: bytes) -> bytes:
     return inhalt
 
 
-def holen(url: str) -> tuple[int, bytes]:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "de"})
+def holen(url: str, body: bytes | None = None) -> tuple[int, bytes]:
+    headers = {"User-Agent": UA, "Accept-Language": "de"}
+    if body is not None:
+        # Nur lesende JSON-Abfragen (GraphQL), wie sie das oeffentliche Widget der Quelle selbst stellt.
+        headers.update({"Content-Type": "application/json", "Accept": "application/json"})
+    req = urllib.request.Request(url, data=body, headers=headers)
     # Overpass-Abfragen (OpenStreetMap, P40) rechnen laenger als eine Seite laedt
     timeout = 180 if "/api/interpreter" in url else 40
     try:
@@ -61,7 +65,10 @@ def main() -> int:
         roh = roh.strip()
         if not roh or roh.startswith("#"):
             continue
-        ziel, url = roh.split(None, 1)
+        teile = roh.split(None, 2)
+        ziel, url = teile[0], teile[1]
+        # Optionales drittes Feld: Pfad einer JSON-Datei, wird als POST-Body gesendet.
+        body = (ROOT / teile[2]).read_bytes() if len(teile) > 2 else None
         host = "{0.scheme}://{0.netloc}".format(urlsplit(url))
 
         def warte():
@@ -98,7 +105,7 @@ def main() -> int:
                 zeilen.append(f"UEBERSPRUNGEN {url}")
             continue
         warte()
-        status, inhalt = holen(url)
+        status, inhalt = holen(url, body)
         if status == 0:
             zeilen.append(f"{inhalt.decode()} {url}")
             print(zeilen[-1], flush=True)

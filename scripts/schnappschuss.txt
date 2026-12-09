@@ -208,3 +208,30 @@
 # tests/fixtures/steiermark/gpx-2026-12-09/95630078.gpx https://www.steiermark.com/download/asset?id=8003539
 # tests/fixtures/steiermark/gpx-2026-12-09/95764991.gpx https://www.steiermark.com/download/asset?id=8023893
 # tests/fixtures/steiermark/gpx-2026-12-09/96239513.gpx https://www.steiermark.com/download/asset?id=8045072
+
+# Runde 36 (09.12.2026): Regionalentwicklung Oberland (Schneebericht Oberland); Frage: Loipenstatus je Loipe, Datenstruktur, Nutzungsbedingungen
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/robots.txt https://www.regionalentwicklung-oberland.de/robots.txt
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/schneebericht.html https://www.regionalentwicklung-oberland.de/schneebericht/
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/impressum.html https://www.regionalentwicklung-oberland.de/impressum/
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/datenschutz.html https://www.regionalentwicklung-oberland.de/datenschutz/
+
+# Runde 37 (09.12.2026): REO-Cloud-Widget (datahub.tourismus-kompetenz.de) hinter dem Oberland-Schneebericht; Frage: JSON-Endpunkt, Loipen je POI, robots
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/datahub-robots.txt https://datahub.tourismus-kompetenz.de/robots.txt
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/widget-app.js https://datahub.tourismus-kompetenz.de/widgets/snow-report/js/app.js
+
+# Runde 38 (09.12.2026): REO-Cloud-GraphQL per POST (GET liefert 403), nur lesende Abfragen wie im oeffentlichen Widget; Frage: Loipen mit Status, Laengen, Regionen
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-0.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-0.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-1.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-1.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-2.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-2.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-3.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-3.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-regionen.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-regionen.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-kategorien.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-kategorien.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-pois.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-pois.json
+
+# Runde 39 (09.12.2026): REO-Cloud, Rest der Aktivitaeten (605 insgesamt, 400 bereits) und Filter Langlaufen
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-4.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-4.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-5.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-5.json
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-6.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-6.json
+
+# Runde 40 (09.12.2026): REO-Cloud, genau die Abfrage des Adapters (Kategorie Langlaufen)
+# (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-langlaufen.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-langlaufen.json
