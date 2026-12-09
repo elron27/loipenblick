@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 02.12.2026.
+Stand: 08.12.2026.
 
 > **Zum Abhaken zwischendurch:** [Aufgabenseite](https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia) mit allen Stefan-Aufgaben bis zum Livegang, nach Dauer sortiert, mit Abhängigkeiten, Filter 5/10/30 Min und gespeichertem Häkchen. Diese Datei bleibt die Quelle; wer hier eine Stefan-Aufgabe ergänzt oder abhakt, pflegt auch die Aufgabenseite nach (Datenbank-Sammlung `aufgaben`, Vorlage im Projektordner `aufgaben/`). Hakt Stefan dort ab, übernimmt der Koordinator das hierher.
 
@@ -26,6 +26,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Host `www.loipenportal.de` in der Cloud-Umgebung „loipenblick“ ergänzen** (P48): Einstellung der Umgebung; neue Loipenportal-Schnappschüsse brauchen den Host. Kein neuer `.env`-Name. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
 - [ ] **Elf noch nie angefragte Quellen**: anfragen oder bis zur Antwort `nur_test`? Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) 2.3. [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
 - [ ] **Kufsteinerland nach dem 11.12.**: Impressum untersagt Speichern in Datenbanken; trotzdem zeigen oder nicht? [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh).
+- [x] **Chiemgau: Spendenlink und „nur nicht kommerziell“** (09.12., Stefan): Der freiwillige Spendenlink gilt als nicht kommerziell und bleibt; der Abruf der Quelle `chiemgau` auf der Testseite wird nicht pausiert. Werbung und Affiliate bleiben ausgeschlossen. Beleg [chiemgau-2026-12-08.md](erlaubnisse/chiemgau-2026-12-08.md). [Thread „Trage Chiemgau-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyH1oL8NZkMZWqckLf75Z4mJ).
 - [ ] **seefeld-tourinfra**: Rückfrage an region@seefeld.com, ob auch der Loipenmanager freigegeben ist? [Thread „Trage Seefeld-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyJLdpNrdH1b2cBQuE8Z5g9k).
 - [ ] **Lungau/Kärnten-Rest** (nur bergfex) und **Zugspitz Arena** (nur Intermaps, Bezahldienst): anbinden oder lassen? [Thread „Binde Lungau, Kärnten und Steiermark an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy4EoS7GHrsmvb4CLaMnijZB), [Thread „Recherchiere neue Loipen-Regionen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5nPYo64evvvjqEwMdNseSp).
 - [ ] **OSM-Lage-Gebiete ansehen (nur Testseite):** 43 Loipennetze in Rhön, Frankenwald, Franken, Spessart, Oberpfalz, Miesbacher Land, Rosenheimer Land, Voralpenland, zusammen 573 km, Status immer „unbekannt“ (Lage aus OpenStreetMap, nicht jede Spur wird gespurt). Behalten, kürzen oder löschen? Löschen = Block `OSM-LAGE` in `config/gebiete.yaml`/`sources.yaml` entfernen (Claude macht es auf Zuruf). [Thread „Finde alle Loipen in Bayern“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyAD3XLANeNC7h1wvBJcCnma), [bestandsaufnahme-bayern-2026-12-02.md](bestandsaufnahme-bayern-2026-12-02.md).
@@ -141,7 +142,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 | Stelle | Stand | Nächster Schritt / Frist | Wer | Thread |
 |---|---|---|---|---|
-| Chiemgau GmbH (Tremel) | 20.11. vorerst keine Freigabe, will tourinfra/green-solutions klären; unsere Antwort 21.11. | Quelle bleibt `nur_test`. Kommt bis Mitte Dezember nichts: green-solutions fragen | warten, dann `beide` | [Thread „Beantworte Chiemgau-Rückfrage zur Datennutzung“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGySuUGYfjmyYSCihFqGJTdNk) |
+| Chiemgau GmbH (Tremel) | 08.12. Nutzung erlaubt, nur nicht kommerziell; Datenexport mit Greensolutions abstimmen statt bisheriger Abfrage (Beleg B31) | Quelle bleibt `nur_test`. Mail an Lampl am 09.12. von Stefan gesendet; Antwort einpflegen | warten | [Thread „Trage Chiemgau-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyH1oL8NZkMZWqckLf75Z4mJ) |
 | Tegernseer Tal, Bayrischzell, Fischbachau, Aschau (Sachrang), Tannheimer Tal, Faistenau, Berchtesgaden, Lungau | angefragt 19.11., keine Antwort | **11.12.**, dann mit Quellenhinweis zeigen; Tirol Werbung und Kaiserwinkl haben schon geantwortet | `beide` | [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA) |
 | Kufsteinerland | angefragt 19.11., keine Antwort; Impressum verbietet Datenbank-Speicherung | nach **11.12.** entscheiden, ob gezeigt wird | `Stefan` | [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh) |
 | Kaiserwinkl | erlaubt 24.11. mit Vorbehalt | Verband meldet sich wegen eines Widgets; dann neu entscheiden | warten | [Thread „Trage Kaiserwinkl-Freigabe ein“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy8uFwnaDGyHUiG3xjRBYMn8) |
@@ -201,6 +202,8 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 09.12. Mail an Greensolutions (Lampl) wegen Chiemgau-Datenexport von Stefan gesendet; Spendenlink bleibt, Abruf läuft weiter – PR #106
+- [x] 08.12. Chiemgau GmbH erlaubt Loipendaten nur nicht kommerziell, Beleg `docs/erlaubnisse/chiemgau-2026-12-08.md`, B31 AK 7, Quelle bleibt `nur_test`, Mailentwurf an Greensolutions (Lampl) vorbereitet – PR #106
 - [x] 02.12. Loipenportal (SIS) als `nur_test`-Quelle angebunden (P48, Schliersee + Allgäu: Immenstadt, Sonthofen, Blaichach, Oberstaufen), ReqSeq-Anforderung SR-e05530 angelegt – PR #82
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
