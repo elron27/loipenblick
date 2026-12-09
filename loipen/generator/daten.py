@@ -13,7 +13,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, osm, osmauszug, plausibel
+from loipen import ableitung, loipenfelder, osm, osmauszug, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -293,6 +293,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     unplausibel: list[int] = []
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
+    handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
                          key=lambda r: (LAND_REIHENFOLGE.get(r.land, 9), r.bundesland or "", r.name)):
@@ -341,6 +342,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None
                 if d["laenge_km"] is None and l.id in laenge:
                     d["laenge_km"], d["laenge_von"] = laenge[l.id]
+                # D28: ein Ort-Loipennetz von Schweiz Tourismus ist keine einzelne Loipe: Schwierigkeit und Rundkurs entfallen
+                d["loipennetz"] = l.name.startswith("Loipennetz ") and "Schweiz Tourismus" in (l.quelle.name or "")
                 d["abgeleitet"] = {}
                 for feld, (wert, quelle_name) in (grund.get(l.id) or {}).items():
                     if d[feld] in (None, "", "unbekannt"):
@@ -368,6 +371,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []), pos)
+                loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
