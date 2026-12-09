@@ -244,3 +244,20 @@ def test_d21_merkmale_aus_den_haken_der_liste(ergebnisse):
     alle = [l for e in ergebnisse.values() for l in e.loipen]
     assert all(set(l.stammdaten.get("merkmale", [])) <= {"einkehr", "familientauglich"} for l in alle)
     assert any("merkmale" not in l.stammdaten for l in alle)
+
+
+def test_statusseite_variante_mit_zustand_statt_loipenzustand():
+    """Live-Seite von Tegernsee am 09.12.2026: 'Zustand', 'Gesamtlänge', 'Schwierigkeit' (Felder und
+    Werte so von der Seite abgelesen; der echte Schnappschuss kommt mit der nächsten Live-Prüfung)."""
+    html = (
+        "<h1>Sportplatzrunde 3,5 km</h1><ul>"
+        '<li class="textBlock__infos__element">Zustand: <strong>nicht befahrbar</strong></li>'
+        '<li class="textBlock__infos__element">Gesamtlänge: <strong>3,5 km</strong></li>'
+        '<li class="textBlock__infos__element">Schwierigkeit: <strong>blau</strong></li>'
+        '<li class="textBlock__infos__element">Nachtloipe: <strong>Nein</strong></li></ul>'
+    )
+    seite = lese_statusseite(html)
+    assert seite is not None
+    assert seite["infos"]["Loipenzustand"] == "nicht befahrbar"
+    assert seite["infos"]["Loipenlänge gesamt"] == "3,5 km"
+    assert seite["infos"]["Schwierigkeitsgrad"] == "blau"
