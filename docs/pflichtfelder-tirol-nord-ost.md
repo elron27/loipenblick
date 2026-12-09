@@ -19,8 +19,20 @@ Gespurt, Klassisch und Skating sind Tageswerte: Meldet die Quelle keinen Status,
 
 ## Stand
 
-Ausgangslage aus den Schnappschüssen (ohne Stammdaten): Parkplatz 613 von 613 unbekannt, Länge 332, Schwierigkeit 551, Technik 515, Rundkurs 556, Flutlicht 548.
-Nach den tirol.at-Stammdaten und der Dublettenübernahme (Seite aus Schnappschüssen, 09.12.): Parkplatz 373, Parkplatz-Gebühr 467, Länge 67, Schwierigkeit 104, Technik 75, Rundkurs 234, Flutlicht 102.
+Messung an der Seite aus den Schnappschüssen (613 Loipen), unbekannte Pflichtfelder:
+
+| Feld | Ausgang | 09.12. nach tirol.at-Stammdaten | 09.12. nach OSM-Parkplätzen und osm-loipen |
+| --- | ---: | ---: | ---: |
+| Parkplatz | 613 | 373 | 2 |
+| Parkplatz: Gebühr oder kostenlos | 613 | 467 | 207 |
+| Länge | 332 | 67 | 52 |
+| Schwierigkeit | 551 | 104 | 75 |
+| Technik | 515 | 75 | 51 |
+| Rundkurs | 556 | 234 | 204 |
+| Flutlicht | 548 | 102 | 89 |
+| Gespurt, Klassisch, Skating | – | 0 | 0 (nur bei bekanntem Status verlangt, 1 Loipe ohne Status) |
+
+Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbühel, Sellraintal, Zell/Gerlos, Seefeld/Scharnitz, Obertilliach. Das sind meist Loipen aus Ortsquellen (Intermaps, TVB-Listen) ohne eigene Stammdaten; sie werden von Hand in `config/loipenfelder/tirol-nord-ost.yaml` ergänzt.
 
 ## Lücken mit Begründung
 
