@@ -18,3 +18,6 @@
 # (erledigt) osm --region achensee-karwendel --region alpbachtal-wildschoenau --region ausserfern --region innsbruck-umgebung --region kaiserwinkl --region kitzbueheler-alpen --region kufsteinerland --region osttirol --region seefeld-mieming --region wilder-kaiser --region zillertal
 # Lauf 13 (09.12.2026, D28) erfolgreich: osm-loipen (Tirol West, Salzburg, Steiermark, Kaernten): 53 von 314 Loipen zugeordnet
 # (erledigt) osm-loipen --auszug austria --region oetztal-pitztal --region oberland-arlberg --region fuschlseeregion --region gasteinertal --region lungau --region nassfeld-gailtal --region weissensee --region ausseerland --region gesaeuse --region hochsteiermark --region lipizzanerheimat --region murtal --region oststeiermark --region murau --region schladming-dachstein
+
+# Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet (liest keine neuen Detailseiten)
+tourinfra
