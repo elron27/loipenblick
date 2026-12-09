@@ -242,8 +242,8 @@ function nahesterOrt() { return S.ort; }
 /* ---------- Talprofil ---------- */
 /* Talprofil-Beschriftung (U33): je Name eine Position, die keinen anderen Namen und keinen Nadelkopf
    ueberdeckt. Eingabe [{name, x, kopf}] (kopf = Mitte des Nadelkopfs), Ausgabe [{x, y, hoch, box}]. */
-/* Nadelkopf sitzt direkt auf dem Bergruecken, ohne Stiel und ohne Verbindungslinie */
-var KOPF_ABSTAND = 12;
+/* Stecknadel (Stefan 09.12.: wichtiges Designelement): Kopf 44 px ueber dem Grat, senkrechter Stiel darunter; keine Verbindungslinien */
+var KOPF_ABSTAND = 44;
 var ZEICHEN_PX = 7.4, ZEILE_PX = 17;
 /* Textbreite echt messen (Schrift des Geraets), sonst schaetzen: geschaetzte Breiten passten nicht zu
    jeder Schrift, auf manchen Systemen ragte ein Name dann in eine Nachbarnadel (U33). */
@@ -260,7 +260,7 @@ function textBreite(t) {
   return t.length * ZEICHEN_PX + 8;
 }
 function beschriftung(punkte) {
-  var boxen = [], koepfe = punkte.map(function (p) { return {l: p.x - 11, r: p.x + 11, o: p.kopf - 11, u: p.kopf + 11}; });
+  var boxen = [], koepfe = punkte.map(function (p) { return {l: p.x - 11, r: p.x + 11, o: p.kopf - 11, u: p.kopf + KOPF_ABSTAND}; });
   function frei(b, eigen) {
     return boxen.every(function (a) { return b.r <= a.l || b.l >= a.r || b.u <= a.o || b.o >= a.u; }) &&
       koepfe.every(function (k, j) { return j === eigen || b.r <= k.l || b.l >= k.r || b.u <= k.o || b.o >= k.u; });
@@ -348,7 +348,7 @@ function talprofil(gebiete, schnee) {
     var y = py[i], X = px[i], b = lage[i];
     var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
-    s += '<a href="#/gebiet/' + esc(g.slug) + '">' +
+    s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
       '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
       '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
