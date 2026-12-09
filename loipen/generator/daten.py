@@ -123,7 +123,8 @@ def _netz(rohtext: str | None) -> dict | None:
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
 
 
-def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict]) -> list[dict]:
+def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
+            mitte: tuple[float, float] | None = None) -> list[dict]:
     """P39: Parkplaetze an dieser Loipe, der naechste zuerst. Von Hand recherchierte (config/gebiete.yaml) gehen vor;
     nur wenn keiner in der Naehe liegt, kommen oeffentliche Parkplaetze aus OpenStreetMap am Loipenstart dazu."""
     start = None
@@ -142,7 +143,12 @@ def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[
                 "entfernung_m": int(round(abstand * 1000, -1)) if abstand is not None else None, "quelle": "hand"}))
     if hand:
         return [p for _, p in sorted(hand, key=lambda x: x[0])]
-    return osm.parkplaetze_bei(start, osm_parkplaetze) if start else []
+    if start:
+        return osm.parkplaetze_bei(start, osm_parkplaetze)
+    if mitte:
+        # D28: Loipe ohne eigenen Start (Loipennetz eines Ortes): Parkplaetze an der Ortsmitte, mit Hinweis statt Entfernung
+        return [{**p, "entfernung_m": None, "lage": "Ortsmitte"} for p in osm.parkplaetze_bei(mitte, osm_parkplaetze)]
+    return []
 
 
 WEBCAMS_JE_GEBIET = 4
@@ -361,7 +367,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         if d["lat"] is None:
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
-                d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []))
+                d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []), pos)
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
