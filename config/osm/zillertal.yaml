@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   zillertal-fuegen:
     haltestellen:
@@ -8,46 +8,126 @@ gebiete:
       art: Bus
       lat: 47.269597
       lon: 11.775287
-      url: null
+      url: https://www.openstreetmap.org/node/248211581
       fuss_min: 2
       herkunft: osm
     - name: Ried i. Z., Zum Grian Bam
       art: Bus
       lat: 47.302654
       lon: 11.87275
-      url: null
+      url: https://www.openstreetmap.org/node/9441066831
       fuss_min: 2
       herkunft: osm
     - name: Zum Grian Bam
       art: Bus
       lat: 47.302655
       lon: 11.872625
-      url: null
+      url: https://www.openstreetmap.org/node/11071846461
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/262891688
       name: null
       lat: 47.270868
       lon: 11.775926
-      url: null
+      url: https://www.openstreetmap.org/way/262891688
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/158631063
       name: null
       lat: 47.302852
       lon: 11.87301
-      url: null
+      url: https://www.openstreetmap.org/way/158631063
       fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/159364654
+      name: null
+      lat: 47.321723
+      lon: 11.861955
+      url: https://www.openstreetmap.org/way/159364654
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1167399903
+      name: null
+      lat: 47.301323
+      lon: 11.86921
+      url: https://www.openstreetmap.org/way/1167399903
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/130443460
+      name: null
+      lat: 47.322426
+      lon: 11.863201
+      url: https://www.openstreetmap.org/way/130443460
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/228655499
+      name: null
+      lat: 47.269413
+      lon: 11.776397
+      url: https://www.openstreetmap.org/way/228655499
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1165582345
+      name: null
+      lat: 47.300407
+      lon: 11.86897
+      url: https://www.openstreetmap.org/way/1165582345
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1166062889
+      name: null
+      lat: 47.30121
+      lon: 11.868364
+      url: https://www.openstreetmap.org/way/1166062889
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/435913633
+      name: null
+      lat: 47.32312
+      lon: 11.863147
+      url: https://www.openstreetmap.org/way/435913633
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/9247049162
+      name: null
+      lat: 47.29217
+      lon: 11.874898
+      url: https://www.openstreetmap.org/node/9247049162
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/7807753060
+      name: null
+      lat: 47.291536
+      lon: 11.875035
+      url: https://www.openstreetmap.org/node/7807753060
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/8328827190
+      name: null
+      lat: 47.29397
+      lon: 11.884832
+      url: https://www.openstreetmap.org/node/8328827190
+      fuss_min: 8
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Schischule und Schiverleih Kostenzer
       lat: 47.340537
       lon: 11.844372
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/9587776699
+      osm: https://www.openstreetmap.org/node/9587776699
       auto_min: 7
       verleih_bestaetigt: true
       herkunft: osm
@@ -55,7 +135,7 @@ gebiete:
       lat: 47.301638
       lon: 11.871334
       url: https://www.skisporthartl.at/
-      osm: null
+      osm: https://www.openstreetmap.org/node/2960926215
       auto_min: 1
       verleih_bestaetigt: false
       herkunft: osm
@@ -66,46 +146,118 @@ gebiete:
       art: Bus
       lat: 47.15892
       lon: 11.847835
-      url: null
+      url: https://www.openstreetmap.org/node/2380688777
       fuss_min: 2
       herkunft: osm
     - name: Naturparkhaus
       art: Bus
       lat: 47.100408
       lon: 11.809802
-      url: null
+      url: https://www.openstreetmap.org/node/3672585137
       fuss_min: 2
       herkunft: osm
     - name: Ginzling, Naturparkhaus
       art: Bus
       lat: 47.100514
       lon: 11.809873
-      url: null
+      url: https://www.openstreetmap.org/node/11063225810
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/9187839529
       name: null
       lat: 47.170291
       lon: 11.86554
-      url: null
+      url: https://www.openstreetmap.org/node/9187839529
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/139071257
       name: null
       lat: 47.175277
       lon: 11.862362
-      url: null
+      url: https://www.openstreetmap.org/way/139071257
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/258788295
       name: null
       lat: 47.158765
       lon: 11.846137
-      url: null
+      url: https://www.openstreetmap.org/way/258788295
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/128949221
+      name: null
+      lat: 47.20455
+      lon: 11.868168
+      url: https://www.openstreetmap.org/way/128949221
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/684846922
+      name: null
+      lat: 47.100762
+      lon: 11.809601
+      url: https://www.openstreetmap.org/way/684846922
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/684846927
+      name: null
+      lat: 47.100353
+      lon: 11.810093
+      url: https://www.openstreetmap.org/way/684846927
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/321001739
+      name: null
+      lat: 47.169699
+      lon: 11.865124
+      url: https://www.openstreetmap.org/way/321001739
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/992927263
+      name: null
+      lat: 47.177446
+      lon: 11.86689
+      url: https://www.openstreetmap.org/way/992927263
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1322068392
+      name: null
+      lat: 47.100598
+      lon: 11.80891
+      url: https://www.openstreetmap.org/way/1322068392
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/140658832
+      name: null
+      lat: 47.16452
+      lon: 11.855175
+      url: https://www.openstreetmap.org/way/140658832
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/684846924
+      name: null
+      lat: 47.101295
+      lon: 11.810371
+      url: https://www.openstreetmap.org/way/684846924
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1536813711
+      name: null
+      lat: 47.205718
+      lon: 11.870321
+      url: https://www.openstreetmap.org/node/1536813711
+      fuss_min: 5
       gebuehr_text: null
       herkunft: osm
     verleih:
@@ -113,7 +265,7 @@ gebiete:
       lat: 47.161814
       lon: 11.858691
       url: https://www.skischulemayrhofen.com/
-      osm: null
+      osm: https://www.openstreetmap.org/node/12846799942
       auto_min: 3
       verleih_bestaetigt: true
       herkunft: osm
@@ -122,7 +274,7 @@ gebiete:
       lat: 47.153707
       lon: 11.725288
       url: https://www.bernhard-sport-mode.at/
-      osm: null
+      osm: https://www.openstreetmap.org/way/1370690698
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
@@ -140,21 +292,21 @@ gebiete:
       art: Bus
       lat: 47.135032
       lon: 11.703791
-      url: null
+      url: https://www.openstreetmap.org/node/281872023
       fuss_min: 2
       herkunft: osm
     - name: Juns, Klausboden
       art: Bus
       lat: 47.143055
       lon: 11.718281
-      url: null
+      url: https://www.openstreetmap.org/node/27337837
       fuss_min: 3
       herkunft: osm
     - name: Vorderlanersbach, Forelle
       art: Bus
       lat: 47.162433
       lon: 11.742693
-      url: null
+      url: https://www.openstreetmap.org/node/821693656
       fuss_min: 3
       herkunft: osm
     parkplaetze:
@@ -166,12 +318,60 @@ gebiete:
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/578567454
       name: null
       lat: 47.161325
       lon: 11.743889
-      url: null
+      url: https://www.openstreetmap.org/way/578567454
       fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/722275299
+      name: null
+      lat: 47.162352
+      lon: 11.744664
+      url: https://www.openstreetmap.org/way/722275299
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/722275300
+      name: null
+      lat: 47.161817
+      lon: 11.745279
+      url: https://www.openstreetmap.org/way/722275300
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/725271955
+      name: null
+      lat: 47.135403
+      lon: 11.704305
+      url: https://www.openstreetmap.org/way/725271955
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1150483212
+      name: null
+      lat: 47.109568
+      lon: 11.675815
+      url: https://www.openstreetmap.org/way/1150483212
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/104410653
+      name: Hintertux parking
+      lat: 47.107893
+      lon: 11.675446
+      url: https://www.openstreetmap.org/way/104410653
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/94728463
+      name: null
+      lat: 47.141144
+      lon: 11.715797
+      url: https://www.openstreetmap.org/way/94728463
+      fuss_min: 7
       gebuehr_text: null
       herkunft: osm
     verleih:
@@ -179,7 +379,7 @@ gebiete:
       lat: 47.153707
       lon: 11.725288
       url: https://www.bernhard-sport-mode.at/
-      osm: null
+      osm: https://www.openstreetmap.org/way/1370690698
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -195,7 +395,7 @@ gebiete:
       lat: 47.161814
       lon: 11.858691
       url: https://www.skischulemayrhofen.com/
-      osm: null
+      osm: https://www.openstreetmap.org/node/12846799942
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
@@ -205,54 +405,134 @@ gebiete:
       art: Bahn
       lat: 47.263462
       lon: 11.897108
-      url: null
+      url: https://www.openstreetmap.org/node/3383825859
       fuss_min: 1
       herkunft: osm
     - name: Zell am Ziller Stöcklerhof
       art: Bus
       lat: 47.233845
       lon: 11.890021
-      url: null
+      url: https://www.openstreetmap.org/node/1577035736
       fuss_min: 2
       herkunft: osm
     - name: Aschau i. Z. Zentrum
       art: Bus
       lat: 47.26195
       lon: 11.896131
-      url: null
+      url: https://www.openstreetmap.org/node/3387395619
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/122010298
       name: null
       lat: 47.223763
       lon: 12.057834
-      url: null
+      url: https://www.openstreetmap.org/way/122010298
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1211182065
       name: null
       lat: 47.231284
       lon: 11.879495
-      url: null
+      url: https://www.openstreetmap.org/way/1211182065
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/228528317
+      name: null
+      lat: 47.229488
+      lon: 12.049118
+      url: https://www.openstreetmap.org/way/228528317
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/228528318
+      name: null
+      lat: 47.22951
+      lon: 12.04987
+      url: https://www.openstreetmap.org/way/228528318
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/132453290
+      name: null
+      lat: 47.233477
+      lon: 11.87725
+      url: https://www.openstreetmap.org/way/132453290
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1211182067
+      name: null
+      lat: 47.23192
+      lon: 11.87913
+      url: https://www.openstreetmap.org/way/1211182067
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/709593410
+      name: Freizeitpark
+      lat: 47.230192
+      lon: 11.87811
+      url: https://www.openstreetmap.org/way/709593410
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1040058672
+      name: null
+      lat: 47.264135
+      lon: 11.896002
+      url: https://www.openstreetmap.org/way/1040058672
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1408425387
+      name: null
+      lat: 47.234312
+      lon: 11.892661
+      url: https://www.openstreetmap.org/way/1408425387
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/79261233
+      name: Hofer
+      lat: 47.22256
+      lon: 11.879321
+      url: https://www.openstreetmap.org/way/79261233
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/703923447
+      name: null
+      lat: 47.223139
+      lon: 11.879624
+      url: https://www.openstreetmap.org/way/703923447
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1040058669
+      name: null
+      lat: 47.264718
+      lon: 11.895717
+      url: https://www.openstreetmap.org/way/1040058669
+      fuss_min: 5
+      gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Snowsports Mayrhofen
       lat: 47.161814
       lon: 11.858691
       url: https://www.skischulemayrhofen.com/
-      osm: null
+      osm: https://www.openstreetmap.org/node/12846799942
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
     - name: Schischule und Schiverleih Kostenzer
       lat: 47.340537
       lon: 11.844372
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/9587776699
+      osm: https://www.openstreetmap.org/node/9587776699
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
@@ -260,7 +540,7 @@ gebiete:
       lat: 47.301638
       lon: 11.871334
       url: https://www.skisporthartl.at/
-      osm: null
+      osm: https://www.openstreetmap.org/node/2960926215
       auto_min: 7
       verleih_bestaetigt: false
       herkunft: osm

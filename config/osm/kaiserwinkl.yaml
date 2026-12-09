@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   koessen:
     haltestellen:
@@ -8,54 +8,126 @@ gebiete:
       art: Bus
       lat: 47.660063
       lon: 12.404567
-      url: null
+      url: https://www.openstreetmap.org/node/3996081246
       fuss_min: 1
       herkunft: osm
     - name: Kössen Landbrücke Kreisverkehr (Steig D)
       art: Bus
       lat: 47.660624
       lon: 12.40371
-      url: null
+      url: https://www.openstreetmap.org/node/9068710292
       fuss_min: 1
       herkunft: osm
     - name: Kössen Landbrücke Kreisverkehr (Steig A)
       art: Bus
       lat: 47.660192
       lon: 12.40456
-      url: null
+      url: https://www.openstreetmap.org/node/9730254079
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/415692937
       name: null
       lat: 47.655789
       lon: 12.313903
-      url: null
+      url: https://www.openstreetmap.org/node/415692937
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/575345949
       name: Mooslenz
       lat: 47.659151
       lon: 12.383612
-      url: null
+      url: https://www.openstreetmap.org/way/575345949
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/582371215
       name: null
       lat: 47.656361
       lon: 12.313933
-      url: null
+      url: https://www.openstreetmap.org/way/582371215
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1085087031
+      name: null
+      lat: 47.669706
+      lon: 12.396772
+      url: https://www.openstreetmap.org/way/1085087031
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/745386709
+      name: null
+      lat: 47.661614
+      lon: 12.404416
+      url: https://www.openstreetmap.org/way/745386709
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/745386713
+      name: null
+      lat: 47.661733
+      lon: 12.403708
+      url: https://www.openstreetmap.org/way/745386713
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/305481520
+      name: null
+      lat: 47.653807
+      lon: 12.316858
+      url: https://www.openstreetmap.org/way/305481520
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/197214093
+      name: Mehrzweckhalle
+      lat: 47.653694
+      lon: 12.31807
+      url: https://www.openstreetmap.org/way/197214093
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1169306426
+      name: null
+      lat: 47.65583
+      lon: 12.318036
+      url: https://www.openstreetmap.org/way/1169306426
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/11919698555
+      name: null
+      lat: 47.654975
+      lon: 12.310681
+      url: https://www.openstreetmap.org/node/11919698555
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/151468451
+      name: null
+      lat: 47.654892
+      lon: 12.318864
+      url: https://www.openstreetmap.org/way/151468451
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/127020580
+      name: Raiffeisenplatz
+      lat: 47.669354
+      lon: 12.404532
+      url: https://www.openstreetmap.org/way/127020580
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Nordic Center
       lat: 47.669543
       lon: 12.397149
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8887771299
+      osm: https://www.openstreetmap.org/node/8887771299
       auto_min: 1
       verleih_bestaetigt: true
       herkunft: osm
@@ -64,15 +136,15 @@ gebiete:
       lat: 47.676798
       lon: 12.468493
       url: https://www.hausberg-skischule.de
-      osm: null
+      osm: https://www.openstreetmap.org/node/10309010641
       auto_min: 4
       verleih_bestaetigt: true
       herkunft: osm
     - name: Brandauer Skiverleih
       lat: 47.638116
       lon: 12.289461
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/611221271
+      osm: https://www.openstreetmap.org/node/611221271
       auto_min: 5
       verleih_bestaetigt: true
       herkunft: osm
@@ -82,62 +154,134 @@ gebiete:
       art: Bus
       lat: 47.631922
       lon: 12.391336
-      url: null
+      url: https://www.openstreetmap.org/node/1338519902
       fuss_min: 1
       herkunft: osm
     - name: Bichlach
       art: Bus
       lat: 47.652165
       lon: 12.37103
-      url: null
+      url: https://www.openstreetmap.org/node/2052957435
       fuss_min: 6
       herkunft: osm
     - name: Walchsee Dorfplatz
       art: Bus
       lat: 47.651247
       lon: 12.317644
-      url: null
+      url: https://www.openstreetmap.org/node/334056891
       fuss_min: 8
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/415692937
       name: null
       lat: 47.655789
       lon: 12.313903
-      url: null
+      url: https://www.openstreetmap.org/node/415692937
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/582371215
       name: null
       lat: 47.656361
       lon: 12.313933
-      url: null
+      url: https://www.openstreetmap.org/way/582371215
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/758112667
       name: null
       lat: 47.631547
       lon: 12.391279
-      url: null
+      url: https://www.openstreetmap.org/way/758112667
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/454500455
+      name: Gemeinde Schwendt
+      lat: 47.63201
+      lon: 12.391917
+      url: https://www.openstreetmap.org/way/454500455
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/757783830
+      name: null
+      lat: 47.630896
+      lon: 12.392334
+      url: https://www.openstreetmap.org/way/757783830
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/458628779
+      name: null
+      lat: 47.651088
+      lon: 12.37574
+      url: https://www.openstreetmap.org/way/458628779
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/305481520
+      name: null
+      lat: 47.653807
+      lon: 12.316858
+      url: https://www.openstreetmap.org/way/305481520
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/366304573
+      name: null
+      lat: 47.653406
+      lon: 12.415824
+      url: https://www.openstreetmap.org/way/366304573
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/454186678
+      name: null
+      lat: 47.62981
+      lon: 12.391666
+      url: https://www.openstreetmap.org/way/454186678
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/455173554
+      name: Winterparkplatz Unterberghornbahn
+      lat: 47.653171
+      lon: 12.4174
+      url: https://www.openstreetmap.org/way/455173554
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1169306426
+      name: null
+      lat: 47.65583
+      lon: 12.318036
+      url: https://www.openstreetmap.org/way/1169306426
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/11919698555
+      name: null
+      lat: 47.654975
+      lon: 12.310681
+      url: https://www.openstreetmap.org/node/11919698555
+      fuss_min: 6
+      gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Brandauer Skiverleih
       lat: 47.638116
       lon: 12.289461
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/611221271
+      osm: https://www.openstreetmap.org/node/611221271
       auto_min: 5
       verleih_bestaetigt: true
       herkunft: osm
     - name: Nordic Center
       lat: 47.669543
       lon: 12.397149
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8887771299
+      osm: https://www.openstreetmap.org/node/8887771299
       auto_min: 6
       verleih_bestaetigt: true
       herkunft: osm
@@ -145,7 +289,7 @@ gebiete:
       lat: 47.676798
       lon: 12.468493
       url: https://www.hausberg-skischule.de
-      osm: null
+      osm: https://www.openstreetmap.org/node/10309010641
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
@@ -155,46 +299,118 @@ gebiete:
       art: Bus
       lat: 47.651247
       lon: 12.317644
-      url: null
+      url: https://www.openstreetmap.org/node/334056891
       fuss_min: 8
       herkunft: osm
     - name: Walchsee Johannesstraße
       art: Bus
       lat: 47.650942
       lon: 12.321483
-      url: null
+      url: https://www.openstreetmap.org/node/1578706459
       fuss_min: 11
       herkunft: osm
     - name: Walchsee Kaufhaus Erharter
       art: Bus
       lat: 47.649066
       lon: 12.311281
-      url: null
+      url: https://www.openstreetmap.org/node/334056804
       fuss_min: 13
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/415692937
       name: null
       lat: 47.655789
       lon: 12.313903
-      url: null
+      url: https://www.openstreetmap.org/node/415692937
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/582371215
       name: null
       lat: 47.656361
       lon: 12.313933
-      url: null
+      url: https://www.openstreetmap.org/way/582371215
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/305481520
+      name: null
+      lat: 47.653807
+      lon: 12.316858
+      url: https://www.openstreetmap.org/way/305481520
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/197214093
+      name: Mehrzweckhalle
+      lat: 47.653694
+      lon: 12.31807
+      url: https://www.openstreetmap.org/way/197214093
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1169306426
+      name: null
+      lat: 47.65583
+      lon: 12.318036
+      url: https://www.openstreetmap.org/way/1169306426
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/11919698555
+      name: null
+      lat: 47.654975
+      lon: 12.310681
+      url: https://www.openstreetmap.org/node/11919698555
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/151468451
+      name: null
+      lat: 47.654892
+      lon: 12.318864
+      url: https://www.openstreetmap.org/way/151468451
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/151464983
+      name: null
+      lat: 47.6519
+      lon: 12.319828
+      url: https://www.openstreetmap.org/way/151464983
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/151456601
+      name: null
+      lat: 47.650062
+      lon: 12.318371
+      url: https://www.openstreetmap.org/way/151456601
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/151458298
+      name: null
+      lat: 47.650497
+      lon: 12.319431
+      url: https://www.openstreetmap.org/way/151458298
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/151469640
+      name: null
+      lat: 47.652699
+      lon: 12.319152
+      url: https://www.openstreetmap.org/way/151469640
+      fuss_min: 10
+      gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Brandauer Skiverleih
       lat: 47.638116
       lon: 12.289461
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/611221271
+      osm: https://www.openstreetmap.org/node/611221271
       auto_min: 5
       verleih_bestaetigt: true
       herkunft: osm
@@ -202,7 +418,7 @@ gebiete:
       lat: 47.686285
       lon: 12.259714
       url: https://www.skischule-sachrang.de/
-      osm: null
+      osm: https://www.openstreetmap.org/way/472351298
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
