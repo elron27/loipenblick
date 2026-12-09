@@ -19,6 +19,8 @@ GRUPPEN = {
                        "schlierseer-land", "osm-miesbacher-land", "osm-rosenheimer-land"],
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
+    "nordbayern": ["bayerischer-wald", "fichtelgebirge", "fraenkische-schweiz", "osm-franken", "osm-frankenwald",
+                   "osm-oberpfalz", "osm-rhoen", "osm-spessart"],
     "baden-wuerttemberg": ["hochschwarzwald", "nordschwarzwald", "schwaebische-alb", "wuerttembergisches-allgaeu"],
     "tirol-west-salzburg-steiermark-kaernten": [
         "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",

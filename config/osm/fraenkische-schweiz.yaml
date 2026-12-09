@@ -1,0 +1,159 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-09'
+gebiete:
+  graefenberg:
+    haltestellen:
+    - name: Am Schönfeld
+      art: Bus
+      lat: 49.650062
+      lon: 11.264837
+      url: https://www.openstreetmap.org/node/12570981347
+      fuss_min: 2
+      herkunft: osm
+    - name: Abzweigung Gräfenbergerhüll
+      art: Bus
+      lat: 49.656475
+      lon: 11.252696
+      url: https://www.openstreetmap.org/node/288841544
+      fuss_min: 14
+      herkunft: osm
+    - name: Pringy-Platz
+      art: Bus
+      lat: 49.644772
+      lon: 11.25525
+      url: https://www.openstreetmap.org/node/2698038521
+      fuss_min: 14
+      herkunft: osm
+    parkplaetze:
+    - id: way/44878201
+      name: null
+      lat: 49.64923
+      lon: 11.26168
+      url: https://www.openstreetmap.org/way/44878201
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/44878200
+      name: null
+      lat: 49.648722
+      lon: 11.263003
+      url: https://www.openstreetmap.org/way/44878200
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/1788973526
+      name: null
+      lat: 49.652344
+      lon: 11.257835
+      url: https://www.openstreetmap.org/node/1788973526
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  pegnitz:
+    haltestellen:
+    - name: Evangelische Kirche
+      art: Bus
+      lat: 49.756648
+      lon: 11.538831
+      url: https://www.openstreetmap.org/node/332641024
+      fuss_min: 8
+      herkunft: osm
+    - name: Marienkirche
+      art: Bus
+      lat: 49.755433
+      lon: 11.536296
+      url: https://www.openstreetmap.org/node/893543032
+      fuss_min: 9
+      herkunft: osm
+    - name: Markt
+      art: Bus
+      lat: 49.756566
+      lon: 11.542895
+      url: https://www.openstreetmap.org/node/1605053470
+      fuss_min: 10
+      herkunft: osm
+    parkplaetze:
+    - id: node/344477760
+      name: null
+      lat: 49.759308
+      lon: 11.535013
+      url: https://www.openstreetmap.org/node/344477760
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/531242356
+      name: null
+      lat: 49.763396
+      lon: 11.509628
+      url: https://www.openstreetmap.org/node/531242356
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/30163337
+      name: null
+      lat: 49.755895
+      lon: 11.529401
+      url: https://www.openstreetmap.org/way/30163337
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/729269590
+      name: null
+      lat: 49.755431
+      lon: 11.538747
+      url: https://www.openstreetmap.org/way/729269590
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  pottenstein:
+    haltestellen:
+    - name: Abzw. Weidenloh
+      art: Bus
+      lat: 49.750599
+      lon: 11.404361
+      url: https://www.openstreetmap.org/node/8811528571
+      fuss_min: 5
+      herkunft: osm
+    - name: Kirchenbirkig Am Haag
+      art: Bus
+      lat: 49.745655
+      lon: 11.404348
+      url: https://www.openstreetmap.org/node/9855625686
+      fuss_min: 12
+      herkunft: osm
+    - name: Abzw. Pottenstein
+      art: Bus
+      lat: 49.761519
+      lon: 11.402886
+      url: https://www.openstreetmap.org/node/8935799146
+      fuss_min: 15
+      herkunft: osm
+    parkplaetze:
+    - id: way/655675701
+      name: null
+      lat: 49.751902
+      lon: 11.405597
+      url: https://www.openstreetmap.org/way/655675701
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/151502950
+      name: null
+      lat: 49.751245
+      lon: 11.404989
+      url: https://www.openstreetmap.org/way/151502950
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/813480132
+      name: null
+      lat: 49.749256
+      lon: 11.404306
+      url: https://www.openstreetmap.org/way/813480132
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []

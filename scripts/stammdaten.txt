@@ -21,3 +21,5 @@
 
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet (liest keine neuen Detailseiten)
 tourinfra
+# Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
+osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
