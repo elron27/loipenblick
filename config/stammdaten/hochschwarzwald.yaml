@@ -1,0 +1,1318 @@
+# D28: Stammdaten der Hochschwarzwald-Loipen aus den Detailseiten, erzeugt von scripts/hochschwarzwald_details.py.
+# Quelle: hochschwarzwald.de (Hochschwarzwald Tourismus, nur_test). Nur Fakten. Von Hand nicht aendern:
+# Handangaben gehoeren nach config/stammdaten/hand.yaml (sie gehen vor, D21 AK 3).
+herkunft: quelle
+quellen:
+  hochschwarzwald:
+    adlerwald-loipe-fcd873ff30:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.89977
+      lon: 8.11036
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 647
+      url: https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
+      geprueft_am: '2026-12-09'
+    aeulemer-kreuz-spur-20bac44712:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82722
+      lon: 8.08681
+      url: https://www.hochschwarzwald.de/touren/aeulemer-kreuz-spur-20bac44712
+      geprueft_am: '2026-12-09'
+    biathlonanlage-nordic-arena-notschrei-17-375-km-6708521448:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.87552
+      lon: 7.91216
+      parkplaetze:
+      - name: Parkplatz Notschrei
+        ort: Todtnau
+        entfernung_m: 331
+      url: https://www.hochschwarzwald.de/touren/biathlonanlage-nordic-arena-notschrei-17-375-km-6708521448
+      geprueft_am: '2026-12-09'
+    birkendorf-bergwiesen-loipe-fb8236ec70:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.75419
+      lon: 8.30406
+      url: https://www.hochschwarzwald.de/touren/birkendorf-bergwiesen-loipe-fb8236ec70
+      geprueft_am: '2026-12-09'
+    birkendorf-buehlloipe-64853d64dd:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.75419
+      lon: 8.30406
+      url: https://www.hochschwarzwald.de/touren/birkendorf-buehlloipe-64853d64dd
+      geprueft_am: '2026-12-09'
+    brenden-bildhaus-bergloipe-24-km-9900a00649:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.73488
+      lon: 8.22378
+      url: https://www.hochschwarzwald.de/touren/brenden-bildhaus-bergloipe-24-km-9900a00649
+      geprueft_am: '2026-12-09'
+    doerfle-runde-cbb2139124:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.8608
+      lon: 8.10774
+      url: https://www.hochschwarzwald.de/touren/doerfle-runde-cbb2139124
+      geprueft_am: '2026-12-09'
+    dorfloipe-geroldshofstetten-4d2704bde4:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.76995
+      lon: 8.25737
+      url: https://www.hochschwarzwald.de/touren/dorfloipe-geroldshofstetten-4d2704bde4
+      geprueft_am: '2026-12-09'
+    dorfloipe-in-st.-peter-e81a17db00:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.01443
+      lon: 8.0438
+      url: https://www.hochschwarzwald.de/touren/dorfloipe-in-st.-peter-e81a17db00
+      geprueft_am: '2026-12-09'
+    dresselbach-spur-f0c48d956d:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82968
+      lon: 8.2102
+      url: https://www.hochschwarzwald.de/touren/dresselbach-spur-f0c48d956d
+      geprueft_am: '2026-12-09'
+    farnbergloipe-c2fd6d152a:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.10508
+      lon: 8.17417
+      parkplaetze:
+      - name: Parkplatz Weißenbacher Höhe
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 491
+      url: https://www.hochschwarzwald.de/touren/farnbergloipe-c2fd6d152a
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-1-schonach-weissenbach-4a7b90330b:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.1413
+      lon: 8.19448
+      parkplaetze:
+      - name: Parkplatz Jahnstraße
+        ort: Schonach im Schwarzwald
+        entfernung_m: 113
+      - name: Parkplatz am Haus des Gastes
+        ort: Schonach im Schwarzwald
+        entfernung_m: 292
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-1-schonach-weissenbach-4a7b90330b
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Parkplatz am Kurhaus
+        ort: Hinterzarten
+        entfernung_m: 48
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-11-rinken-notschrei-8d02016658:
+      rundkurs: false
+      nachtloipe: false
+      lat: 47.88692
+      lon: 8.02948
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-11-rinken-notschrei-8d02016658
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-12-notschrei-wiedener-eck-3679e9b161:
+      rundkurs: false
+      nachtloipe: false
+      lat: 47.86688
+      lon: 7.99968
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-12-notschrei-wiedener-eck-3679e9b161
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-2-weissenbach-martinskapelle-9eed3a6ee0:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.11382
+      lon: 8.19439
+      parkplaetze:
+      - name: Parkplatz Weißenbacher Höhe
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 1800
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-2-weissenbach-martinskapelle-9eed3a6ee0
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-3-martinskapelle-brend-2b4959bf0d:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.09616
+      lon: 8.15562
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-3-martinskapelle-brend-2b4959bf0d
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-4-brend-neueck-79d5625ddd:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.079
+      lon: 8.15774
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-4-brend-neueck-79d5625ddd
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-5-neueck-neukirch-7c5e84c4ad:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.03822
+      lon: 8.17529
+      parkplaetze:
+      - name: Parkplatz am Sportplatz Neukirch
+        ort: Furtwangen im Schwarzwald
+        entfernung_m: 276
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-5-neueck-neukirch-7c5e84c4ad
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-6-neukirch-kalte-herberge-2fe580c1ce:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.02421
+      lon: 8.17754
+      parkplaetze:
+      - name: Parkplatz am Sportplatz Neukirch
+        ort: Furtwangen im Schwarzwald
+        entfernung_m: 276
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-6-neukirch-kalte-herberge-2fe580c1ce
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-7-kalte-herberge-schweizerhof-3b6e983435:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.99989
+      lon: 8.19639
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-7-kalte-herberge-schweizerhof-3b6e983435
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-8-schweizerhof-thurner-87348cc201:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.98388
+      lon: 8.15721
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-8-schweizerhof-thurner-87348cc201
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-etappe-9-thurner-hinterzarten-99b734957b:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.97009
+      lon: 8.12256
+      parkplaetze:
+      - name: Parkplätze an der Freiburger Straße
+        ort: Hinterzarten
+        entfernung_m: 34
+      - name: Parkplatz am Kurhaus
+        ort: Hinterzarten
+        entfernung_m: 48
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-9-thurner-hinterzarten-99b734957b
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-hinterzartenschluchsee-teilstueck-ab-aeulemer-kreuz-75e7b35be3:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-hinterzartenschluchsee-teilstueck-ab-aeulemer-kreuz-75e7b35be3
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-hinterzartenschluchsee-teilstueck-bis-aeulemer-kreuz-b2ce8cbc72:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-hinterzartenschluchsee-teilstueck-bis-aeulemer-kreuz-b2ce8cbc72
+      geprueft_am: '2026-12-09'
+    fernskiwanderweg-schonach-belchen-6d9f93d0ac:
+      rundkurs: false
+      nachtloipe: false
+      lat: 48.1413
+      lon: 8.19448
+      url: https://www.hochschwarzwald.de/touren/fernskiwanderweg-schonach-belchen-6d9f93d0ac
+      geprueft_am: '2026-12-09'
+    fischbach-spur-29b779a73a:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.82197
+      lon: 8.17825
+      parkplaetze:
+      - name: Parkplatz am Bahnhof Schluchsee
+        ort: Schluchsee
+        entfernung_m: 563
+      url: https://www.hochschwarzwald.de/touren/fischbach-spur-29b779a73a
+      geprueft_am: '2026-12-09'
+    flutlichtstrecke-583197e0d6:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 48.09616
+      lon: 8.15562
+      url: https://www.hochschwarzwald.de/touren/flutlichtstrecke-583197e0d6
+      geprueft_am: '2026-12-09'
+    fuersatz-loipe-23328ae491:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.88692
+      lon: 8.02948
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/fuersatz-loipe-23328ae491
+      geprueft_am: '2026-12-09'
+    fuersatzspur-a05e5281f7:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.90909
+      lon: 8.13816
+      url: https://www.hochschwarzwald.de/touren/fuersatzspur-a05e5281f7
+      geprueft_am: '2026-12-09'
+    gipfelrundloipe-2f8634489d:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.85861
+      lon: 8.03678
+      url: https://www.hochschwarzwald.de/touren/gipfelrundloipe-2f8634489d
+      geprueft_am: '2026-12-09'
+    grafenhausen-balzhauser-loipe-a8fd3b727d:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.81252
+      lon: 8.23216
+      url: https://www.hochschwarzwald.de/touren/grafenhausen-balzhauser-loipe-a8fd3b727d
+      geprueft_am: '2026-12-09'
+    grafenhausen-bohlisch-loipe-5a84c194f4:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.78572
+      lon: 8.24532
+      url: https://www.hochschwarzwald.de/touren/grafenhausen-bohlisch-loipe-5a84c194f4
+      geprueft_am: '2026-12-09'
+    grafenhausen-buggenrieder-schleife-0c683fcc03:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.74623
+      lon: 8.24974
+      url: https://www.hochschwarzwald.de/touren/grafenhausen-buggenrieder-schleife-0c683fcc03
+      geprueft_am: '2026-12-09'
+    grafenhausen-signau-loipe-f97cd94cc5:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.78552
+      lon: 8.24575
+      url: https://www.hochschwarzwald.de/touren/grafenhausen-signau-loipe-f97cd94cc5
+      geprueft_am: '2026-12-09'
+    habsberg-spur-5a2c762090:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.79453
+      lon: 8.1339
+      url: https://www.hochschwarzwald.de/touren/habsberg-spur-5a2c762090
+      geprueft_am: '2026-12-09'
+    haldenspur-48832307b3:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.88654
+      lon: 7.89518
+      url: https://www.hochschwarzwald.de/touren/haldenspur-48832307b3
+      geprueft_am: '2026-12-09'
+    hardtloipe-81dc74646a:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.89024
+      lon: 8.2958
+      parkplaetze:
+      - name: Parkplatz Bahnhof Rötenbach
+        ort: Friedenweiler
+        entfernung_m: 498
+      url: https://www.hochschwarzwald.de/touren/hardtloipe-81dc74646a
+      geprueft_am: '2026-12-09'
+    hellewand-spur-58a4bc096d:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.96288
+      lon: 8.23334
+      url: https://www.hochschwarzwald.de/touren/hellewand-spur-58a4bc096d
+      geprueft_am: '2026-12-09'
+    herzogenhorn-loipe-229e674c5b:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.835
+      lon: 8.01944
+      url: https://www.hochschwarzwald.de/touren/herzogenhorn-loipe-229e674c5b
+      geprueft_am: '2026-12-09'
+    hirschenberg-loipe-c3bb972594:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.96472
+      lon: 8.29496
+      url: https://www.hochschwarzwald.de/touren/hirschenberg-loipe-c3bb972594
+      geprueft_am: '2026-12-09'
+    hirschenspur-5f6b3479fa:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.01115
+      lon: 8.10349
+      parkplaetze:
+      - name: Parkplatz Sportplatz
+        ort: Sankt Märgen
+        entfernung_m: 43
+      url: https://www.hochschwarzwald.de/touren/hirschenspur-5f6b3479fa
+      geprueft_am: '2026-12-09'
+    hochberg-spur-f1c0cecae0:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.96965
+      lon: 8.21983
+      url: https://www.hochschwarzwald.de/touren/hochberg-spur-f1c0cecae0
+      geprueft_am: '2026-12-09'
+    hochebene-spur-i-bd810fbc74:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.95305
+      lon: 8.23676
+      url: https://www.hochschwarzwald.de/touren/hochebene-spur-i-bd810fbc74
+      geprueft_am: '2026-12-09'
+    hochebene-spur-ii-2620579982:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 47.95305
+      lon: 8.23676
+      url: https://www.hochschwarzwald.de/touren/hochebene-spur-ii-2620579982
+      geprueft_am: '2026-12-09'
+    hochfirstspur-2be536b6f5:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.8928
+      lon: 8.1766
+      url: https://www.hochschwarzwald.de/touren/hochfirstspur-2be536b6f5
+      geprueft_am: '2026-12-09'
+    hochmoorloipe-0edda19c98:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.9044
+      lon: 8.11019
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 220
+      url: https://www.hochschwarzwald.de/touren/hochmoorloipe-0edda19c98
+      geprueft_am: '2026-12-09'
+    hochwaldloipe-2-5785de63f0:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.03743
+      lon: 8.06316
+      url: https://www.hochschwarzwald.de/touren/hochwaldloipe-2-5785de63f0
+      geprueft_am: '2026-12-09'
+    hoechst-spur-b7b0ced908:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.94903
+      lon: 8.30189
+      url: https://www.hochschwarzwald.de/touren/hoechst-spur-b7b0ced908
+      geprueft_am: '2026-12-09'
+    hoechstberg-loipe-07f7961de8:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.94956
+      lon: 8.25513
+      parkplaetze:
+      - name: Wanderparkplatz Platzberg
+        ort: Titisee-Neustadt | Schwärzenbach
+        entfernung_m: 1600
+      url: https://www.hochschwarzwald.de/touren/hoechstberg-loipe-07f7961de8
+      geprueft_am: '2026-12-09'
+    hoefe-spur-7ac50f4bbf:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.97653
+      lon: 8.22511
+      url: https://www.hochschwarzwald.de/touren/hoefe-spur-7ac50f4bbf
+      geprueft_am: '2026-12-09'
+    hoelltalloipe-ee7a28b36b:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.10244
+      lon: 8.20307
+      parkplaetze:
+      - name: Parkplatz B500 Parkstreifen
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 280
+      - name: Parkplatz Uhrmacher-Ketterer-Halle
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 358
+      url: https://www.hochschwarzwald.de/touren/hoelltalloipe-ee7a28b36b
+      geprueft_am: '2026-12-09'
+    hohschachen-loipe-295b58fb4e:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.93707
+      lon: 8.07817
+      url: https://www.hochschwarzwald.de/touren/hohschachen-loipe-295b58fb4e
+      geprueft_am: '2026-12-09'
+    holzhofrunde-4d2d2021e0:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 47.97326
+      lon: 8.12731
+      url: https://www.hochschwarzwald.de/touren/holzhofrunde-4d2d2021e0
+      geprueft_am: '2026-12-09'
+    hornloipe-uebungsloipe-b4dc9ef574:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.85912
+      lon: 7.93916
+      url: https://www.hochschwarzwald.de/touren/hornloipe-uebungsloipe-b4dc9ef574
+      geprueft_am: '2026-12-09'
+    jostalspur-61669a4c84:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.92593
+      lon: 8.18713
+      url: https://www.hochschwarzwald.de/touren/jostalspur-61669a4c84
+      geprueft_am: '2026-12-09'
+    kapfenbergloipe-7dc50bce8b:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.01115
+      lon: 8.10349
+      parkplaetze:
+      - name: Parkplatz Sportplatz
+        ort: Sankt Märgen
+        entfernung_m: 43
+      url: https://www.hochschwarzwald.de/touren/kapfenbergloipe-7dc50bce8b
+      geprueft_am: '2026-12-09'
+    kleine-hoefe-spur-66082f2df0:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.97653
+      lon: 8.22511
+      url: https://www.hochschwarzwald.de/touren/kleine-hoefe-spur-66082f2df0
+      geprueft_am: '2026-12-09'
+    koepfle-loipe-c0bd587fd8:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.86008
+      lon: 8.03664
+      url: https://www.hochschwarzwald.de/touren/koepfle-loipe-c0bd587fd8
+      geprueft_am: '2026-12-09'
+    kohlwald-loipe-f62eb133ff:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.75301
+      lon: 8.10341
+      url: https://www.hochschwarzwald.de/touren/kohlwald-loipe-f62eb133ff
+      geprueft_am: '2026-12-09'
+    kurze-panoramarunde-255b2be599:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.86688
+      lon: 7.91745
+      url: https://www.hochschwarzwald.de/touren/kurze-panoramarunde-255b2be599
+      geprueft_am: '2026-12-09'
+    lange-panoramarunde-b499451758:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.86688
+      lon: 7.91745
+      url: https://www.hochschwarzwald.de/touren/lange-panoramarunde-b499451758
+      geprueft_am: '2026-12-09'
+    langenordnachspur-1344aefc02:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.97727
+      lon: 8.17185
+      url: https://www.hochschwarzwald.de/touren/langenordnachspur-1344aefc02
+      geprueft_am: '2026-12-09'
+    loipe-zugang-martinskapelle-8d6cd0937a:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.10508
+      lon: 8.17417
+      parkplaetze:
+      - name: Parkplatz Weißenbacher Höhe
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 491
+      url: https://www.hochschwarzwald.de/touren/loipe-zugang-martinskapelle-8d6cd0937a
+      geprueft_am: '2026-12-09'
+    loipenzugang-stuebenwasenspur-anspruchsvoll-1ac85ca3f2:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.85912
+      lon: 7.93916
+      url: https://www.hochschwarzwald.de/touren/loipenzugang-stuebenwasenspur-anspruchsvoll-1ac85ca3f2
+      geprueft_am: '2026-12-09'
+    moesleloipe-i-cfb0959cb6:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.83284
+      lon: 8.06588
+      url: https://www.hochschwarzwald.de/touren/moesleloipe-i-cfb0959cb6
+      geprueft_am: '2026-12-09'
+    moesleloipe-ii-fcae8956df:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 47.83284
+      lon: 8.06588
+      url: https://www.hochschwarzwald.de/touren/moesleloipe-ii-fcae8956df
+      geprueft_am: '2026-12-09'
+    mooswaldspur-7e203a9168:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.89923
+      lon: 8.14511
+      url: https://www.hochschwarzwald.de/touren/mooswaldspur-7e203a9168
+      geprueft_am: '2026-12-09'
+    muehlinger-trainingsspur-f03a680226:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.88052
+      lon: 8.18185
+      url: https://www.hochschwarzwald.de/touren/muehlinger-trainingsspur-f03a680226
+      geprueft_am: '2026-12-09'
+    nachtloipe-skisprungstadion-kirche-st.-martin-50f85cda55:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.82496
+      lon: 8.06818
+      url: https://www.hochschwarzwald.de/touren/nachtloipe-skisprungstadion-kirche-st.-martin-50f85cda55
+      geprueft_am: '2026-12-09'
+    neukircher-loipe-b2b5c42243:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.02414
+      lon: 8.17101
+      parkplaetze:
+      - name: Parkplatz am Sportplatz Neukirch
+        ort: Furtwangen im Schwarzwald
+        entfernung_m: 421
+      url: https://www.hochschwarzwald.de/touren/neukircher-loipe-b2b5c42243
+      geprueft_am: '2026-12-09'
+    notschreiloipe-schauinslandspur-62-171-km-e54861dd40:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.87552
+      lon: 7.91216
+      parkplaetze:
+      - name: Parkplatz Notschrei
+        ort: Todtnau
+        entfernung_m: 331
+      url: https://www.hochschwarzwald.de/touren/notschreiloipe-schauinslandspur-62-171-km-e54861dd40
+      geprueft_am: '2026-12-09'
+    oberzartener-loipe-e45dd6ecf4:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      - name: Parkplätze an der Freiburger Straße
+        ort: Hinterzarten
+        entfernung_m: 34
+      url: https://www.hochschwarzwald.de/touren/oberzartener-loipe-e45dd6ecf4
+      geprueft_am: '2026-12-09'
+    panorama-spur-schwaerzenbach-405e818319:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.95305
+      lon: 8.23676
+      url: https://www.hochschwarzwald.de/touren/panorama-spur-schwaerzenbach-405e818319
+      geprueft_am: '2026-12-09'
+    panoramaloipe-martinskapelle-50cd0bd614:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.09616
+      lon: 8.15562
+      url: https://www.hochschwarzwald.de/touren/panoramaloipe-martinskapelle-50cd0bd614
+      geprueft_am: '2026-12-09'
+    panoramawald-spur-bac33490f1:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.95305
+      lon: 8.23676
+      url: https://www.hochschwarzwald.de/touren/panoramawald-spur-bac33490f1
+      geprueft_am: '2026-12-09'
+    pflumbergspur-00d1dd1ef1:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.85771
+      lon: 8.20581
+      url: https://www.hochschwarzwald.de/touren/pflumbergspur-00d1dd1ef1
+      geprueft_am: '2026-12-09'
+    rehbachloipe-d435028c84:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.8132
+      lon: 8.06987
+      url: https://www.hochschwarzwald.de/touren/rehbachloipe-d435028c84
+      geprueft_am: '2026-12-09'
+    reichenbach-spur-f510bc937c:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.95305
+      lon: 8.23676
+      url: https://www.hochschwarzwald.de/touren/reichenbach-spur-f510bc937c
+      geprueft_am: '2026-12-09'
+    rinkenraimartihofweg-loipe-f3844d048b:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.88692
+      lon: 8.02948
+      url: https://www.hochschwarzwald.de/touren/rinkenraimartihofweg-loipe-f3844d048b
+      geprueft_am: '2026-12-09'
+    rosseckstrecke-06c00077d0:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.07957
+      lon: 8.15967
+      url: https://www.hochschwarzwald.de/touren/rosseckstrecke-06c00077d0
+      geprueft_am: '2026-12-09'
+    rosswasen-spur-006bd70b6a:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82442
+      lon: 8.18568
+      url: https://www.hochschwarzwald.de/touren/rosswasen-spur-006bd70b6a
+      geprueft_am: '2026-12-09'
+    rothaus-loipenzentrum-schoenwald-683d7db52b:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 48.10508
+      lon: 8.17417
+      parkplaetze:
+      - name: Parkplatz Weißenbacher Höhe
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 491
+      url: https://www.hochschwarzwald.de/touren/rothaus-loipenzentrum-schoenwald-683d7db52b
+      geprueft_am: '2026-12-09'
+    rotkreuzspur-49aec8bee9:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.8928
+      lon: 8.1766
+      url: https://www.hochschwarzwald.de/touren/rotkreuzspur-49aec8bee9
+      geprueft_am: '2026-12-09'
+    rundloipe-im-landschaftsgarten-schoenwald-ebe1ac20f2:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 48.10244
+      lon: 8.20307
+      parkplaetze:
+      - name: Parkplatz B500 Parkstreifen
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 280
+      - name: Parkplatz Uhrmacher-Ketterer-Halle
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 358
+      - name: Parkplatz Evangelische Kirche
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 203
+      - name: Parkplatz Rathaus Schönwald
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 299
+      url: https://www.hochschwarzwald.de/touren/rundloipe-im-landschaftsgarten-schoenwald-ebe1ac20f2
+      geprueft_am: '2026-12-09'
+    rundloipe-waldau-1847f519de:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.97727
+      lon: 8.17185
+      url: https://www.hochschwarzwald.de/touren/rundloipe-waldau-1847f519de
+      geprueft_am: '2026-12-09'
+    rundspur-fischbach-e593413c65:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.84483
+      lon: 8.15836
+      url: https://www.hochschwarzwald.de/touren/rundspur-fischbach-e593413c65
+      geprueft_am: '2026-12-09'
+    rundspur-schluchsee-03ebb1b703:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82197
+      lon: 8.17825
+      parkplaetze:
+      - name: Parkplatz am Bahnhof Schluchsee
+        ort: Schluchsee
+        entfernung_m: 563
+      url: https://www.hochschwarzwald.de/touren/rundspur-schluchsee-03ebb1b703
+      geprueft_am: '2026-12-09'
+    schaibenloipe-escheck-7c599a3e53:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.08895
+      lon: 8.19759
+      url: https://www.hochschwarzwald.de/touren/schaibenloipe-escheck-7c599a3e53
+      geprueft_am: '2026-12-09'
+    schluchsee-spur-9298bc2f01:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82442
+      lon: 8.18565
+      url: https://www.hochschwarzwald.de/touren/schluchsee-spur-9298bc2f01
+      geprueft_am: '2026-12-09'
+    schoenenbacher-spur-7be74fc4d7:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.76804
+      lon: 8.2118
+      url: https://www.hochschwarzwald.de/touren/schoenenbacher-spur-7be74fc4d7
+      geprueft_am: '2026-12-09'
+    schonach-langenwaldloipe-bc7a4d1b64:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.1413
+      lon: 8.19448
+      url: https://www.hochschwarzwald.de/touren/schonach-langenwaldloipe-bc7a4d1b64
+      geprueft_am: '2026-12-09'
+    schonach-loipenhausrunde-4e58e7c091:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.13213
+      lon: 8.1943
+      url: https://www.hochschwarzwald.de/touren/schonach-loipenhausrunde-4e58e7c091
+      geprueft_am: '2026-12-09'
+    schonach-moosloipe-9a5bea3474:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.13213
+      lon: 8.1943
+      url: https://www.hochschwarzwald.de/touren/schonach-moosloipe-9a5bea3474
+      geprueft_am: '2026-12-09'
+    schonach-panoramaloipe-7b66533ac8:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.13213
+      lon: 8.1943
+      url: https://www.hochschwarzwald.de/touren/schonach-panoramaloipe-7b66533ac8
+      geprueft_am: '2026-12-09'
+    schonach-schaenzleloipe-094d94802e:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.12617
+      lon: 8.14233
+      url: https://www.hochschwarzwald.de/touren/schonach-schaenzleloipe-094d94802e
+      geprueft_am: '2026-12-09'
+    schonach-vogte-loipe-1d183b3256:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.12714
+      lon: 8.17439
+      url: https://www.hochschwarzwald.de/touren/schonach-vogte-loipe-1d183b3256
+      geprueft_am: '2026-12-09'
+    schonach-weltcuploipe-80e902d000:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.13213
+      lon: 8.1943
+      url: https://www.hochschwarzwald.de/touren/schonach-weltcuploipe-80e902d000
+      geprueft_am: '2026-12-09'
+    schwarzenbachloipe-verbindungsloipe-zum-fernskiwanderweg-schonach-belchen-61769ad4c8:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 48.11763
+      lon: 8.21241
+      url: https://www.hochschwarzwald.de/touren/schwarzenbachloipe-verbindungsloipe-zum-fernskiwanderweg-schonach-belchen-61769ad4c8
+      geprueft_am: '2026-12-09'
+    seestraessle-a35516d370:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.85858
+      lon: 8.05264
+      url: https://www.hochschwarzwald.de/touren/seestraessle-a35516d370
+      geprueft_am: '2026-12-09'
+    skiwanderweg-51e73213d4:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.82968
+      lon: 8.2102
+      url: https://www.hochschwarzwald.de/touren/skiwanderweg-51e73213d4
+      geprueft_am: '2026-12-09'
+    sonnenloipe-10-km-6ac6cf0300:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.88333
+      lon: 8.33417
+      parkplaetze:
+      - name: Parkplatz Bahnhof Löffingen
+        ort: Löffingen
+        entfernung_m: 591
+      url: https://www.hochschwarzwald.de/touren/sonnenloipe-10-km-6ac6cf0300
+      geprueft_am: '2026-12-09'
+    sonnenloipe-5-km-e3ecc3f76a:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.88323
+      lon: 8.33476
+      parkplaetze:
+      - name: Parkplatz Bahnhof Löffingen
+        ort: Löffingen
+        entfernung_m: 548
+      url: https://www.hochschwarzwald.de/touren/sonnenloipe-5-km-e3ecc3f76a
+      geprueft_am: '2026-12-09'
+    sonnenloipe-titisee-neustadt-83f7a087f9:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.92918
+      lon: 8.18398
+      url: https://www.hochschwarzwald.de/touren/sonnenloipe-titisee-neustadt-83f7a087f9
+      geprueft_am: '2026-12-09'
+    st.-georgen-brigachloipe-6c4bac2483:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.11879
+      lon: 8.32649
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-brigachloipe-6c4bac2483
+      geprueft_am: '2026-12-09'
+    st.-georgen-falkenandresenhoehe-klassisch-b309122e2f:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-falkenandresenhoehe-klassisch-b309122e2f
+      geprueft_am: '2026-12-09'
+    st.-georgen-hochwaldloipe-687741e7e7:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-hochwaldloipe-687741e7e7
+      geprueft_am: '2026-12-09'
+    st.-georgen-peterzeller-loipe-klassisch-und-skating-3dca6cd25c:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.14325
+      lon: 8.36182
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-peterzeller-loipe-klassisch-und-skating-3dca6cd25c
+      geprueft_am: '2026-12-09'
+    st.-georgen-skatingloipe-seebauernhoehe-a2cc2e7d8e:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 48.1419
+      lon: 8.32829
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-skatingloipe-seebauernhoehe-a2cc2e7d8e
+      geprueft_am: '2026-12-09'
+    st.-georgen-skatingrunde-hochwald-4a6fa5855d:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-skatingrunde-hochwald-4a6fa5855d
+      geprueft_am: '2026-12-09'
+    st.-georgen-stadionrunde-30aa7314f1:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-stadionrunde-30aa7314f1
+      geprueft_am: '2026-12-09'
+    st.-georgen-staudenloipe-0d3073c21c:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-staudenloipe-0d3073c21c
+      geprueft_am: '2026-12-09'
+    st.-georgen-verbindung-wagschachen-brigach-loipe-54e1d0aa50:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.12833
+      lon: 8.32278
+      parkplaetze:
+      - name: Parkplatz am Stadion
+        ort: St. Georgen im Schwarzwald
+        entfernung_m: 119
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-verbindung-wagschachen-brigach-loipe-54e1d0aa50
+      geprueft_am: '2026-12-09'
+    st.-georgen-verbindungsloipe-hochwald-seebauernhoehe-8dad419bb6:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.141
+      lon: 8.3138
+      url: https://www.hochschwarzwald.de/touren/st.-georgen-verbindungsloipe-hochwald-seebauernhoehe-8dad419bb6
+      geprueft_am: '2026-12-09'
+    st.georgen-langlauflehrparcours-seebauernhoehe-f73444bfc2:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.1419
+      lon: 8.32829
+      url: https://www.hochschwarzwald.de/touren/st.georgen-langlauflehrparcours-seebauernhoehe-f73444bfc2
+      geprueft_am: '2026-12-09'
+    stuebenwasenspur-58-202-km-267284a025:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.87552
+      lon: 7.91216
+      parkplaetze:
+      - name: Parkplatz Notschrei
+        ort: Todtnau
+        entfernung_m: 331
+      url: https://www.hochschwarzwald.de/touren/stuebenwasenspur-58-202-km-267284a025
+      geprueft_am: '2026-12-09'
+    tabor-spur-e29692a52d:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.90387
+      lon: 8.36149
+      url: https://www.hochschwarzwald.de/touren/tabor-spur-e29692a52d
+      geprueft_am: '2026-12-09'
+    thurnerspur-klassikloipe-156-km-abkuerzung-8-km-10-km-und-12-km-6c16aebbe2:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: true
+      lat: 47.97326
+      lon: 8.12731
+      url: https://www.hochschwarzwald.de/touren/thurnerspur-klassikloipe-156-km-abkuerzung-8-km-10-km-und-12-km-6c16aebbe2
+      geprueft_am: '2026-12-09'
+    thurnerspur-nachtloipe-nur-fuer-mitglieder-77f71c2fc8:
+      rundkurs: true
+      technik: beides
+      nachtloipe: true
+      lat: 47.97326
+      lon: 8.12731
+      url: https://www.hochschwarzwald.de/touren/thurnerspur-nachtloipe-nur-fuer-mitglieder-77f71c2fc8
+      geprueft_am: '2026-12-09'
+    thurnerspur-skatingloipe-152-km-abkuerzung-6-km-8-km-12-km-fed24f1ec8:
+      rundkurs: true
+      technik: skating
+      nachtloipe: false
+      lat: 47.97326
+      lon: 8.12731
+      url: https://www.hochschwarzwald.de/touren/thurnerspur-skatingloipe-152-km-abkuerzung-6-km-8-km-12-km-fed24f1ec8
+      geprueft_am: '2026-12-09'
+    todtnauberg-kapellenrunde-edd3b408ef:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.85912
+      lon: 7.93916
+      url: https://www.hochschwarzwald.de/touren/todtnauberg-kapellenrunde-edd3b408ef
+      geprueft_am: '2026-12-09'
+    todtnauberg-stuebenbachloipe-b69c38c314:
+      rundkurs: false
+      technik: beides
+      nachtloipe: false
+      lat: 47.85912
+      lon: 7.93916
+      url: https://www.hochschwarzwald.de/touren/todtnauberg-stuebenbachloipe-b69c38c314
+      geprueft_am: '2026-12-09'
+    trainingsloipe-in-langenordnach-8da591bd5d:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.9546
+      lon: 8.19732
+      parkplaetze:
+      - name: Wanderparkplatz Platzberg
+        ort: Titisee-Neustadt | Schwärzenbach
+        entfernung_m: 2700
+      url: https://www.hochschwarzwald.de/touren/trainingsloipe-in-langenordnach-8da591bd5d
+      geprueft_am: '2026-12-09'
+    trimmstrecke-20734665ce:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.09872
+      lon: 8.15585
+      url: https://www.hochschwarzwald.de/touren/trimmstrecke-20734665ce
+      geprueft_am: '2026-12-09'
+    uebungsloipe-st.-maergen-klassisch-skating-70bbe84457:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.01115
+      lon: 8.10349
+      parkplaetze:
+      - name: Parkplatz Sportplatz
+        ort: Sankt Märgen
+        entfernung_m: 43
+      url: https://www.hochschwarzwald.de/touren/uebungsloipe-st.-maergen-klassisch-skating-70bbe84457
+      geprueft_am: '2026-12-09'
+    uehlingen-bildstoeckle-loipe-402f03fea7:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.72081
+      lon: 8.3244
+      url: https://www.hochschwarzwald.de/touren/uehlingen-bildstoeckle-loipe-402f03fea7
+      geprueft_am: '2026-12-09'
+    uehlingen-buehlloipe-c031e482dc:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.72081
+      lon: 8.32423
+      url: https://www.hochschwarzwald.de/touren/uehlingen-buehlloipe-c031e482dc
+      geprueft_am: '2026-12-09'
+    urseespur-b99d6b0a6e:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.8689
+      lon: 8.18906
+      parkplaetze:
+      - name: Parkplatz am Kurpark
+        ort: Lenzkirch
+        entfernung_m: 1100
+      url: https://www.hochschwarzwald.de/touren/urseespur-b99d6b0a6e
+      geprueft_am: '2026-12-09'
+    verbindung-hoefe-spur-und-panorama-hochbergspur-0e4c7cd53f:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.97653
+      lon: 8.22511
+      url: https://www.hochschwarzwald.de/touren/verbindung-hoefe-spur-und-panorama-hochbergspur-0e4c7cd53f
+      geprueft_am: '2026-12-09'
+    verbindung-hoefe-spur-zum-kirchen-parkplatz-b141c3bd1f:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.98656
+      lon: 8.24643
+      url: https://www.hochschwarzwald.de/touren/verbindung-hoefe-spur-zum-kirchen-parkplatz-b141c3bd1f
+      geprueft_am: '2026-12-09'
+    verbindungsloipe-birkendorf-uehlingen-904aa5dade:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.74579
+      lon: 8.32122
+      url: https://www.hochschwarzwald.de/touren/verbindungsloipe-birkendorf-uehlingen-904aa5dade
+      geprueft_am: '2026-12-09'
+    verbindungsloipe-geroldshofstetten-mettenberg-buggenried-7ed138588f:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.76995
+      lon: 8.25737
+      url: https://www.hochschwarzwald.de/touren/verbindungsloipe-geroldshofstetten-mettenberg-buggenried-7ed138588f
+      geprueft_am: '2026-12-09'
+    verbindungsloipe-rothaus-balzhausen-7e017a207c:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.79329
+      lon: 8.24646
+      url: https://www.hochschwarzwald.de/touren/verbindungsloipe-rothaus-balzhausen-7e017a207c
+      geprueft_am: '2026-12-09'
+    verbindungsloipe-rothaus-birkendorf-93f8ecf1f2:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.79329
+      lon: 8.24646
+      url: https://www.hochschwarzwald.de/touren/verbindungsloipe-rothaus-birkendorf-93f8ecf1f2
+      geprueft_am: '2026-12-09'
+    verbindungsloipe-rothaus-bohlisch-loipe-5d39738808:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.79329
+      lon: 8.24646
+      url: https://www.hochschwarzwald.de/touren/verbindungsloipe-rothaus-bohlisch-loipe-5d39738808
+      geprueft_am: '2026-12-09'
+    weissenbachloipe-e4b36cf576:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 48.10508
+      lon: 8.17417
+      parkplaetze:
+      - name: Parkplatz Weißenbacher Höhe
+        ort: Schönwald im Schwarzwald
+        entfernung_m: 491
+      url: https://www.hochschwarzwald.de/touren/weissenbachloipe-e4b36cf576
+      geprueft_am: '2026-12-09'
+    windeck-loipe-a065752f30:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/windeck-loipe-a065752f30
+      geprueft_am: '2026-12-09'
+    wirbstein-loipe-20c0a3b31a:
+      rundkurs: true
+      technik: klassisch
+      nachtloipe: false
+      lat: 47.92909
+      lon: 8.09618
+      url: https://www.hochschwarzwald.de/touren/wirbstein-loipe-20c0a3b31a
+      geprueft_am: '2026-12-09'
+    zartenbachloipe-9262aca349:
+      rundkurs: true
+      technik: beides
+      nachtloipe: false
+      lat: 47.90584
+      lon: 8.10482
+      parkplaetze:
+      - name: Wanderparkplatz - Bahnhof Hinterzarten
+        ort: Hinterzarten
+        entfernung_m: 213
+      url: https://www.hochschwarzwald.de/touren/zartenbachloipe-9262aca349
+      geprueft_am: '2026-12-09'
+    zubringerloipe-st.-maergen-thurnerspur-b48224bb67:
+      rundkurs: false
+      technik: klassisch
+      nachtloipe: false
+      lat: 48.01115
+      lon: 8.10349
+      parkplaetze:
+      - name: Parkplatz Sportplatz
+        ort: Sankt Märgen
+        entfernung_m: 43
+      url: https://www.hochschwarzwald.de/touren/zubringerloipe-st.-maergen-thurnerspur-b48224bb67
+      geprueft_am: '2026-12-09'

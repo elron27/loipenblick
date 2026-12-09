@@ -10,6 +10,7 @@ Token der Seite. Diese Schnittstelle wird ohne Zustimmung des Betreibers nicht a
 "unbekannt" (Stammdaten, wie berchtesgaden.de).
 """
 
+import html as htmllib
 import re
 from urllib.parse import urljoin
 
@@ -59,3 +60,46 @@ class HochschwarzwaldListeAdapter:
         if len(ergebnis.loipen) < config.get("mindestens", 100):
             ergebnis.warnungen.append(f"Nur {len(ergebnis.loipen)} Loipen gefunden, Seitenaufbau geaendert?")
         return ergebnis
+
+
+HERO = re.compile(r'<span class="font-bold uppercase"[^>]*>Loipe</span><span[^>]*>\s*•\s*([^<]+?)\s*</span>')
+FELD = re.compile(r'<p class="ml-3 leading-snug"[^>]*>(.*?)</p>', re.S)
+KARTE = re.compile(r"daddr=(-?\d+(?:\.\d+)?)%2C(-?\d+(?:\.\d+)?)")
+PARKPLATZ = re.compile(r"<!--\[-->([\d.,]+ ?(?:k?m))<!--\]-->.{0,400}?<p class=\"uppercase\">Parkplatz</p>.{0,400}?"
+                       r"tb-w-line-teaser__title[^>]*><!--\[--><!---->(.*?)<!--\]-->.{0,300}?<p class=\"text-gray-700 font-bold\">(.*?)</p>",
+                       re.S)
+
+
+def _klar(t: str) -> str:
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+
+
+def parse_detail(seite: str) -> dict:
+    """D28: Pflichtfelder aus einer Detailseite (toubiz-Tourenportal). Fehlt eine Angabe, fehlt der Schluessel.
+
+    Rundkurs: "Rundtour" = ja, "Streckentour"/"Etappe"/"Etappentour" = nein. Technik aus dem Feld "Skating, Klassisch".
+    Flutlicht: nur ja, wenn die Seite ein Feld "Flutlicht" zeigt; Seiten ohne dieses Feld nennen kein Flutlicht
+    (nachtloipe False, die Seite zeigt "keine Angabe der Quelle zu Flutlicht" nicht, sondern "nein").
+    """
+    d: dict = {}
+    m = HERO.search(seite)
+    if m:
+        d["rundkurs"] = m.group(1).strip().lower() == "rundtour"
+    felder = [_klar(f) for f in FELD.findall(seite)]
+    technik = next((f for f in felder if f in ("Skating, Klassisch", "Klassisch, Skating", "Klassisch", "Skating")), None)
+    if technik:
+        d["technik"] = {"Klassisch": "klassisch", "Skating": "skating"}.get(technik, "beides")
+    if felder:
+        d["nachtloipe"] = any(f.startswith("Flutlicht") for f in felder)
+    k = KARTE.search(seite)
+    if k:
+        d["lat"], d["lon"] = round(float(k.group(1)), 5), round(float(k.group(2)), 5)
+    park = []
+    for dist, name, ort in PARKPLATZ.findall(seite):
+        m_ = re.match(r"([\d.,]+)\s*(k?m)", dist.strip())
+        wert = float(m_.group(1).replace(",", ".")) if m_ else None
+        meter = round(wert * (1000 if m_ and m_.group(2) == "km" else 1)) if wert is not None else None
+        park.append({"name": _klar(name), "ort": _klar(ort), "entfernung_m": meter})
+    if park:
+        d["parkplaetze"] = park
+    return d

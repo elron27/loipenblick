@@ -167,8 +167,9 @@ quellen:
 
   # Chiemgau: eine JSON-Abfrage liefert Ruhpolding, Reit im Winkl, Inzell, Achental, Bergen, Siegsdorf, Chieming.
   # Chiemgau GmbH (Frau Tremel) am 20.11.2026: keine Freigabe, bis intern und mit dem Systemanbieter
-  # (green-solutions, tourinfra) geklaert ist; Bitte, die Loipenmanager-Daten vorerst nicht zu uebernehmen.
-  # Darum nur_test, bis eine Zustimmung vorliegt (docs/kontaktliste.md).
+  # (green-solutions, tourinfra) geklaert ist. Am 08.12.2026 Zustimmung mit Auflage: Nutzung nur nicht
+  # kommerziell, Datenexport ueber Greensolutions abstimmen statt ueber die bisherige Abfrage.
+  # Darum weiter nur_test, bis Greensolutions den Abrufweg bestaetigt (Beleg: docs/erlaubnisse/chiemgau-2026-12-08.md).
   - key: chiemgau
     adapter: tourinfra
     name: Chiemgau Tourismus (tourinfra Loipenmanager)
@@ -176,7 +177,8 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: nur_test,
-              hinweis: "Chiemgau GmbH 20.11.2026: Freigabe ausstehend, Daten vorerst nicht uebernehmen"}
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
+              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; bis zur Klaerung nur_test"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
       default_gebiet: chieming
@@ -1451,6 +1453,25 @@ quellen:
         Gräfenberg: graefenberg
         Pegnitz: pegnitz
         Pottenstein: pottenstein
+
+  # Passauer Land (09.12.2026, Runde 36): tourinfra-Kuerzel passauer-land liefert 52 Loipen, davon 50 schon ueber
+  # bayerischer-wald. Nur die zwei fehlenden (Buechlberg, Geiersberg) per nur_tids, damit keine Dubletten entstehen.
+  # Erlaubnis noch nicht angefragt (Entwurf erlaubnis-mails-p46.md), darum nur_test (E-24, CLAUDE.md Regel 20).
+  - key: passauer-land
+    adapter: tourinfra
+    name: Passauer Land (tourinfra Loipenmanager)
+    base_url: https://module.tourinfra.com/passauer-land
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Erlaubnis-Mail noch nicht verschickt"}
+    config:
+      json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
+      default_gebiet: buechlberg
+      nur_tids: ["101425", "46377"]
+      gebiet_map:
+        Büchlberg: buechlberg
+        Geiersberg: geiersberg
 
   # Oberland (P45, 30.11.2026): drei Quellen, Recherche docs/recherche-oberland-2026-11-30.md.
   # Alle nur_test, bis die Betreiber zugestimmt haben (E-24); Erlaubnis-Anfragen stehen in docs/kontaktliste.md.

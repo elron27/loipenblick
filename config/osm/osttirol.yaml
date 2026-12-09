@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   defereggental:
     haltestellen:
@@ -8,47 +8,119 @@ gebiete:
       art: Bus
       lat: 46.915228
       lon: 12.330677
-      url: null
+      url: https://www.openstreetmap.org/node/442457560
       fuss_min: 1
       herkunft: osm
     - name: Prägraten a. G. Ströden
       art: Bus
       lat: 47.016228
       lon: 12.320522
-      url: null
+      url: https://www.openstreetmap.org/node/456199156
       fuss_min: 1
       herkunft: osm
     - name: Staller Sattel Infohaus, Mast 2
       art: Bus
       lat: 46.897425
       lon: 12.218363
-      url: null
+      url: https://www.openstreetmap.org/node/2734913360
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/39026257
       name: null
       lat: 46.898111
       lon: 12.219545
-      url: null
+      url: https://www.openstreetmap.org/way/39026257
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/77412201
       name: Ströden
       lat: 47.016695
       lon: 12.319563
-      url: null
+      url: https://www.openstreetmap.org/way/77412201
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/130398705
       name: Hinterbichl
       lat: 47.018162
       lon: 12.339886
-      url: null
+      url: https://www.openstreetmap.org/way/130398705
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/131590731
+      name: Ströden
+      lat: 47.015702
+      lon: 12.322229
+      url: https://www.openstreetmap.org/way/131590731
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/653483301
+      name: null
+      lat: 46.916425
+      lon: 12.334842
+      url: https://www.openstreetmap.org/way/653483301
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/78025112
+      name: null
+      lat: 47.017412
+      lon: 12.373218
+      url: https://www.openstreetmap.org/way/78025112
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/131299077
+      name: Hotel Parkplatz
+      lat: 46.916867
+      lon: 12.335592
+      url: https://www.openstreetmap.org/way/131299077
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1418255321
+      name: Parkplatz Sägewerk
+      lat: 47.014385
+      lon: 12.368384
+      url: https://www.openstreetmap.org/way/1418255321
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/129164543
+      name: null
+      lat: 47.016271
+      lon: 12.374922
+      url: https://www.openstreetmap.org/way/129164543
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/584672495
+      name: null
+      lat: 47.017877
+      lon: 12.343843
+      url: https://www.openstreetmap.org/way/584672495
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/650786149
+      name: null
+      lat: 46.918038
+      lon: 12.336234
+      url: https://www.openstreetmap.org/way/650786149
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1552943358
+      name: null
+      lat: 46.917027
+      lon: 12.32955
+      url: https://www.openstreetmap.org/way/1552943358
+      fuss_min: 5
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   kals:
@@ -57,46 +129,118 @@ gebiete:
       art: Bus
       lat: 47.025268
       lon: 12.634025
-      url: null
+      url: https://www.openstreetmap.org/node/4018699549
       fuss_min: 1
       herkunft: osm
     - name: Hopfgarten i. D. Zwenewaldbrücke
       art: Bus
       lat: 46.91889
       lon: 12.510806
-      url: null
+      url: https://www.openstreetmap.org/node/462572721
       fuss_min: 3
       herkunft: osm
     - name: Kals a. G. Unterburg
       art: Bus
       lat: 47.007785
       lon: 12.643946
-      url: null
+      url: https://www.openstreetmap.org/node/1398698326
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/222517443
       name: null
       lat: 47.006253
       lon: 12.644517
-      url: null
+      url: https://www.openstreetmap.org/way/222517443
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/233534283
       name: Parkplatz Zwenewald
       lat: 46.918451
       lon: 12.508279
-      url: null
+      url: https://www.openstreetmap.org/way/233534283
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/237040877
+      name: null
+      lat: 47.006443
+      lon: 12.639486
+      url: https://www.openstreetmap.org/way/237040877
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/879321809
+      name: Dorfertal
+      lat: 47.022693
+      lon: 12.637711
+      url: https://www.openstreetmap.org/way/879321809
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     - id: null
       name: null
-      lat: 47.006443
-      lon: 12.639486
+      lat: 47.022155
+      lon: 12.638
       url: null
       fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1567582033
+      name: Parkplatz Spöttling
+      lat: 47.025447
+      lon: 12.633783
+      url: https://www.openstreetmap.org/way/1567582033
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/228275591
+      name: null
+      lat: 47.007138
+      lon: 12.639086
+      url: https://www.openstreetmap.org/way/228275591
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1427514987
+      name: null
+      lat: 47.008571
+      lon: 12.637452
+      url: https://www.openstreetmap.org/way/1427514987
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/235353245
+      name: null
+      lat: 47.009289
+      lon: 12.638053
+      url: https://www.openstreetmap.org/way/235353245
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/584700583
+      name: null
+      lat: 46.984393
+      lon: 12.639858
+      url: https://www.openstreetmap.org/way/584700583
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1427514985
+      name: null
+      lat: 47.004919
+      lon: 12.645692
+      url: https://www.openstreetmap.org/way/1427514985
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1398698142
+      name: null
+      lat: 46.98145
+      lon: 12.6404
+      url: https://www.openstreetmap.org/node/1398698142
+      fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
@@ -106,38 +250,70 @@ gebiete:
       art: Bus
       lat: 46.795339
       lon: 12.888271
-      url: null
+      url: https://www.openstreetmap.org/node/4018832923
       fuss_min: 1
       herkunft: osm
     - name: Dölsach
       art: Bahn
       lat: 46.814747
       lon: 12.833542
-      url: null
+      url: https://www.openstreetmap.org/node/1639419646
       fuss_min: 13
       herkunft: osm
     - name: Dölsach Bahnhof (Vorplatz)
       art: Bus
       lat: 46.815189
       lon: 12.833344
-      url: null
+      url: https://www.openstreetmap.org/node/14365949011
       fuss_min: 13
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/150184077
       name: null
       lat: 46.812439
       lon: 12.831175
-      url: null
+      url: https://www.openstreetmap.org/way/150184077
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1474740315
+      name: null
+      lat: 46.812455
+      lon: 12.833151
+      url: https://www.openstreetmap.org/way/1474740315
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
     - id: null
       name: null
-      lat: 46.812455
-      lon: 12.833151
+      lat: 46.812571
+      lon: 12.832397
       url: null
       fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1431950602
+      name: null
+      lat: 46.809647
+      lon: 12.84003
+      url: https://www.openstreetmap.org/way/1431950602
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/6952882442
+      name: null
+      lat: 46.797287
+      lon: 12.892587
+      url: https://www.openstreetmap.org/node/6952882442
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/597999695
+      name: null
+      lat: 46.809072
+      lon: 12.840082
+      url: https://www.openstreetmap.org/way/597999695
+      fuss_min: 7
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -147,15 +323,15 @@ gebiete:
       art: Bus
       lat: 47.119042
       lon: 12.497418
-      url: null
+      url: https://www.openstreetmap.org/node/9961646459
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/4698732
       name: Matreier Tauernhaus
       lat: 47.11826
       lon: 12.498338
-      url: null
+      url: https://www.openstreetmap.org/way/4698732
       fuss_min: 5
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
@@ -166,37 +342,37 @@ gebiete:
       art: Bus
       lat: 46.719662
       lon: 12.525975
-      url: null
+      url: https://www.openstreetmap.org/node/904388769
       fuss_min: 1
       herkunft: osm
     - name: Obertilliach Biathlonzentrum
       art: Bus
       lat: 46.710516
       lon: 12.593151
-      url: null
+      url: https://www.openstreetmap.org/node/5607366378
       fuss_min: 3
       herkunft: osm
     - name: Obertilliach Bergen
       art: Bus
       lat: 46.703938
       lon: 12.64192
-      url: null
+      url: https://www.openstreetmap.org/node/5607366365
       fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/126255619
       name: null
       lat: 46.719764
       lon: 12.525989
-      url: null
+      url: https://www.openstreetmap.org/way/126255619
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1479148117
       name: null
       lat: 46.709971
       lon: 12.592218
-      url: null
+      url: https://www.openstreetmap.org/way/1479148117
       fuss_min: 3
       gebuehr_text: null
       herkunft: osm
@@ -204,8 +380,8 @@ gebiete:
     - name: Sport Sunny 2000
       lat: 46.750646
       lon: 12.433088
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/1366358571
+      osm: https://www.openstreetmap.org/node/1366358571
       auto_min: 11
       verleih_bestaetigt: true
       herkunft: osm
@@ -215,46 +391,126 @@ gebiete:
       art: Bus
       lat: 46.749335
       lon: 12.487973
-      url: null
+      url: https://www.openstreetmap.org/node/369549620
       fuss_min: 1
       herkunft: osm
     - name: Heinfels
       art: Bahn
       lat: 46.745898
       lon: 12.444446
-      url: null
+      url: https://www.openstreetmap.org/node/7076563358
       fuss_min: 2
       herkunft: osm
     - name: Tassenbach
       art: Bahn
       lat: 46.746822
       lon: 12.465724
-      url: null
+      url: https://www.openstreetmap.org/node/294651227
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/975282121
       name: null
       lat: 46.745702
       lon: 12.443728
-      url: null
+      url: https://www.openstreetmap.org/way/975282121
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: node/1531068774
       name: null
       lat: 46.746903
       lon: 12.467061
-      url: null
+      url: https://www.openstreetmap.org/node/1531068774
       fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/123623831
+      name: null
+      lat: 46.748203
+      lon: 12.435117
+      url: https://www.openstreetmap.org/way/123623831
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/123623820
+      name: Einkaufszentrum Heinfels
+      lat: 46.74894
+      lon: 12.435386
+      url: https://www.openstreetmap.org/way/123623820
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/427446053
+      name: null
+      lat: 46.746591
+      lon: 12.443296
+      url: https://www.openstreetmap.org/way/427446053
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1428331439
+      name: Tassenbach Bahnhof
+      lat: 46.747281
+      lon: 12.46622
+      url: https://www.openstreetmap.org/way/1428331439
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/123623809
+      name: null
+      lat: 46.749507
+      lon: 12.435595
+      url: https://www.openstreetmap.org/way/123623809
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/126552330
+      name: null
+      lat: 46.80787
+      lon: 12.372108
+      url: https://www.openstreetmap.org/way/126552330
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/295793115
+      name: null
+      lat: 46.806094
+      lon: 12.375433
+      url: https://www.openstreetmap.org/way/295793115
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/122216519
+      name: null
+      lat: 46.750546
+      lon: 12.433225
+      url: https://www.openstreetmap.org/way/122216519
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/153214455
+      name: null
+      lat: 46.746099
+      lon: 12.41946
+      url: https://www.openstreetmap.org/way/153214455
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/300571733
+      name: null
+      lat: 46.807971
+      lon: 12.370116
+      url: https://www.openstreetmap.org/way/300571733
+      fuss_min: 6
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Sport Sunny 2000
       lat: 46.750646
       lon: 12.433088
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/1366358571
+      osm: https://www.openstreetmap.org/node/1366358571
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm

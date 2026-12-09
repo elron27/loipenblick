@@ -141,7 +141,7 @@ def test_u32_karte_laedt_strecken_nur_fuer_die_gewaehlte_region(seite):
     seite.open("#/karte")  # ohne Wahl: nur Regionen mit Streckenverlauf (U36), nicht alle
     seite.wait_for_selector("#map .mk, #map .mkc")
     seite.wait_for_timeout(500)
-    assert 0 < len(strecken_abrufe(seite)) < 12  # P46: zwoelf Regionen mit Strecken, nicht alle auf einmal
+    assert 0 < len(strecken_abrufe(seite)) < 40  # nur Regionen mit Strecken (U36), nicht alle Regionen; mit D28 sind es deutlich mehr als die zwoelf aus P46
 
 
 # ---------- U32 AK 1: 750 Loipen ----------

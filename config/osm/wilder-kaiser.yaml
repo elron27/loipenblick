@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   ellmau:
     haltestellen:
@@ -8,54 +8,126 @@ gebiete:
       art: Bus
       lat: 47.5222
       lon: 12.296735
-      url: null
+      url: https://www.openstreetmap.org/node/5243159715
       fuss_min: 1
       herkunft: osm
     - name: Ellmau Hartkaiserbahn Talstation
       art: Bus
       lat: 47.50792
       lon: 12.293509
-      url: null
+      url: https://www.openstreetmap.org/node/5840094689
       fuss_min: 7
       herkunft: osm
     - name: Ellmau Steinerner Tisch
       art: Bus
       lat: 47.518572
       lon: 12.291011
-      url: null
+      url: https://www.openstreetmap.org/node/36761735
       fuss_min: 9
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/116297101
       name: Kaiserbad P1
       lat: 47.52307
       lon: 12.297176
-      url: null
+      url: https://www.openstreetmap.org/way/116297101
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/141289336
       name: Kaiserbad P2
       lat: 47.522359
       lon: 12.294426
-      url: null
+      url: https://www.openstreetmap.org/way/141289336
       fuss_min: 4
       gebuehr_text: null
+      herkunft: osm
+    - id: way/149703771
+      name: null
+      lat: 47.513082
+      lon: 12.293206
+      url: https://www.openstreetmap.org/way/149703771
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/396221979
+      name: null
+      lat: 47.510221
+      lon: 12.292929
+      url: https://www.openstreetmap.org/way/396221979
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/745074621
+      name: P7 - Parkplatz Bergdoktor-Praxis inkl. WC
+      lat: 47.51243
+      lon: 12.29733
+      url: https://www.openstreetmap.org/way/745074621
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/893734412
+      name: null
+      lat: 47.51113
+      lon: 12.291968
+      url: https://www.openstreetmap.org/way/893734412
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1415817398
+      name: null
+      lat: 47.513662
+      lon: 12.300034
+      url: https://www.openstreetmap.org/way/1415817398
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/183138371
+      name: null
+      lat: 47.513198
+      lon: 12.301635
+      url: https://www.openstreetmap.org/way/183138371
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/183138505
+      name: null
+      lat: 47.512637
+      lon: 12.301817
+      url: https://www.openstreetmap.org/way/183138505
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/149142155
+      name: null
+      lat: 47.514094
+      lon: 12.30199
+      url: https://www.openstreetmap.org/way/149142155
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/609602051
+      name: null
+      lat: 47.512714
+      lon: 12.303107
+      url: https://www.openstreetmap.org/way/609602051
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Schischule Schwaiger
       lat: 47.51301
       lon: 12.326465
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8879521475
+      osm: https://www.openstreetmap.org/node/8879521475
       auto_min: 6
       verleih_bestaetigt: true
       herkunft: osm
     - name: Skiverleih Sport Mayr
       lat: 47.50482
       lon: 12.193848
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8507356254
+      osm: https://www.openstreetmap.org/node/8507356254
       auto_min: 11
       verleih_bestaetigt: true
       herkunft: osm
@@ -63,7 +135,7 @@ gebiete:
       lat: 47.496181
       lon: 12.395299
       url: https://www.stailerai.at
-      osm: null
+      osm: https://www.openstreetmap.org/node/10612818862
       auto_min: 15
       verleih_bestaetigt: true
       herkunft: osm
@@ -73,21 +145,21 @@ gebiete:
       art: Bus
       lat: 47.520564
       lon: 12.347003
-      url: null
+      url: https://www.openstreetmap.org/node/5840089979
       fuss_min: 1
       herkunft: osm
     - name: Oberndorf i. T. Gh Reinache
       art: Bus
       lat: 47.503834
       lon: 12.35967
-      url: null
+      url: https://www.openstreetmap.org/node/3995963968
       fuss_min: 2
       herkunft: osm
     - name: Thurnbichlkreizung
       art: Bus
       lat: 47.515769
       lon: 12.324062
-      url: null
+      url: https://www.openstreetmap.org/node/5421007334
       fuss_min: 2
       herkunft: osm
     parkplaetze:
@@ -99,20 +171,44 @@ gebiete:
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/1086497814
       name: null
       lat: 47.514449
       lon: 12.327577
-      url: null
+      url: https://www.openstreetmap.org/way/1086497814
       fuss_min: 6
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/260359659
+      name: null
+      lat: 47.513855
+      lon: 12.329908
+      url: https://www.openstreetmap.org/way/260359659
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/987458539
+      name: null
+      lat: 47.513966
+      lon: 12.325727
+      url: https://www.openstreetmap.org/way/987458539
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.515365
+      lon: 12.329791
+      url: null
+      fuss_min: 8
+      gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Schischule Schwaiger
       lat: 47.51301
       lon: 12.326465
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8879521475
+      osm: https://www.openstreetmap.org/node/8879521475
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -121,15 +217,15 @@ gebiete:
       lat: 47.496181
       lon: 12.395299
       url: https://www.stailerai.at
-      osm: null
+      osm: https://www.openstreetmap.org/node/10612818862
       auto_min: 7
       verleih_bestaetigt: true
       herkunft: osm
     - name: Skiverleih Sport Mayr
       lat: 47.50482
       lon: 12.193848
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8507356254
+      osm: https://www.openstreetmap.org/node/8507356254
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
@@ -139,46 +235,126 @@ gebiete:
       art: Bus
       lat: 47.501261
       lon: 12.189078
-      url: null
+      url: https://www.openstreetmap.org/node/11697466913
       fuss_min: 1
       herkunft: osm
     - name: Söll Kreisverkehr
       art: Bus
       lat: 47.502236
       lon: 12.193554
-      url: null
+      url: https://www.openstreetmap.org/node/1402676648
       fuss_min: 2
       herkunft: osm
     - name: Söll Ahornsee
       art: Bus
       lat: 47.502499
       lon: 12.197965
-      url: null
+      url: https://www.openstreetmap.org/node/5856526743
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/45257242
       name: null
       lat: 47.502721
       lon: 12.197366
-      url: null
+      url: https://www.openstreetmap.org/way/45257242
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/439422804
       name: null
       lat: 47.502665
       lon: 12.198196
-      url: null
+      url: https://www.openstreetmap.org/way/439422804
       fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/45250550
+      name: null
+      lat: 47.502759
+      lon: 12.193686
+      url: https://www.openstreetmap.org/way/45250550
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/45261253
+      name: null
+      lat: 47.502117
+      lon: 12.189798
+      url: https://www.openstreetmap.org/way/45261253
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/47896338
+      name: P2 - Bergdoktor Parkplatz
+      lat: 47.500952
+      lon: 12.196271
+      url: https://www.openstreetmap.org/way/47896338
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1258707011
+      name: null
+      lat: 47.506389
+      lon: 12.195456
+      url: https://www.openstreetmap.org/way/1258707011
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1574328253
+      name: null
+      lat: 47.503186
+      lon: 12.190449
+      url: https://www.openstreetmap.org/way/1574328253
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/240973181
+      name: Ost
+      lat: 47.504611
+      lon: 12.196465
+      url: https://www.openstreetmap.org/way/240973181
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1533384265
+      name: null
+      lat: 47.504239
+      lon: 12.191112
+      url: https://www.openstreetmap.org/way/1533384265
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/157489819
+      name: null
+      lat: 47.504613
+      lon: 12.19307
+      url: https://www.openstreetmap.org/way/157489819
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/155838189
+      name: null
+      lat: 47.50772
+      lon: 12.190024
+      url: https://www.openstreetmap.org/way/155838189
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/45257240
+      name: Gondelbahn Hexenwasser
+      lat: 47.49623
+      lon: 12.198181
+      url: https://www.openstreetmap.org/way/45257240
+      fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Skiverleih Sport Mayr
       lat: 47.50482
       lon: 12.193848
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8507356254
+      osm: https://www.openstreetmap.org/node/8507356254
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -186,16 +362,16 @@ gebiete:
     - name: Skischule Kurz
       lat: 47.446538
       lon: 12.161894
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8632068012
+      osm: https://www.openstreetmap.org/node/8632068012
       auto_min: 11
       verleih_bestaetigt: true
       herkunft: osm
     - name: Schischule Schwaiger
       lat: 47.51301
       lon: 12.326465
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8879521475
+      osm: https://www.openstreetmap.org/node/8879521475
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
