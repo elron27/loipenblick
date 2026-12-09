@@ -21,9 +21,12 @@ GRUPPEN = {
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
     "nordbayern": ["bayerischer-wald", "fichtelgebirge", "fraenkische-schweiz", "osm-franken", "osm-frankenwald",
                    "osm-oberpfalz", "osm-rhoen", "osm-spessart"],
+    "baden-wuerttemberg": ["hochschwarzwald", "nordschwarzwald", "schwaebische-alb", "wuerttembergisches-allgaeu"],
     "tirol-west-salzburg-steiermark-kaernten": [
         "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",
         "ausseerland", "gesaeuse", "hochsteiermark", "lipizzanerheimat", "murtal", "oststeiermark", "murau", "schladming-dachstein"],
+    "oberland-allgaeu": ["oberallgaeu", "ostallgaeu", "kleinwalsertal", "alpenwelt-karwendel", "ammergauer-alpen",
+                         "zwei-seen-land"],
 }
 
 

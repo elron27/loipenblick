@@ -26,7 +26,7 @@ from loipen.models import Loipe, Quelle
 FELDER = ("hoehenmeter", "hoechster_punkt_m", "tiefster_punkt_m", "dauer_min", "kondition", "technik_note",
           "merkmale", "webcams")
 # D28: Grundangaben der Loipe. Sie fuellen nur Luecken; eine Handangabe (hand.yaml) ueberschreibt auch Werte der Quelle.
-SKALARE = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe")
+SKALARE = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe", "lat", "lon")
 LEER = (None, "", "unbekannt")
 RANG = {"hand": 4, "quelle": 3, "osm": 2, "berechnet": 1}
 
