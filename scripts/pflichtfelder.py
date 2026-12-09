@@ -23,6 +23,8 @@ GRUPPEN = {
     "tirol-west-salzburg-steiermark-kaernten": [
         "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",
         "ausseerland", "gesaeuse", "hochsteiermark", "lipizzanerheimat", "murtal", "oststeiermark", "murau", "schladming-dachstein"],
+    "oberland-allgaeu": ["oberallgaeu", "ostallgaeu", "kleinwalsertal", "alpenwelt-karwendel", "ammergauer-alpen",
+                         "zwei-seen-land"],
 }
 
 
