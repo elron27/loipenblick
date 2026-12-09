@@ -20,6 +20,9 @@ FELDER = [
 ]
 
 
+LIVE = ("gespurt", "klassisch", "skating")
+
+
 def _bekannt(w) -> bool:
     return w not in (None, "", "unbekannt")
 
@@ -37,11 +40,16 @@ def unbekannte(l: dict) -> list[str]:
     park, gebuehr = parkplatz_ok(l.get("parken"))
     ok = {
         "parkplatz": park, "parkgebuehr": gebuehr, "laenge": l.get("laenge_km") is not None,
-        "gespurt": l.get("gespurt_km") is not None, "klassisch": _bekannt(l.get("status_klassisch")),
+        "gespurt": l.get("gespurt_km") is not None or l.get("gespurt_geschaetzt_km") is not None, "klassisch": _bekannt(l.get("status_klassisch")),
         "skating": _bekannt(l.get("status_skating")), "schwierigkeit": _bekannt(l.get("schwierigkeit")),
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
+    if l.get("status") in (None, "unbekannt"):
+        # Tageswerte ohne bekannten Status (Quelle meldet keinen Zustand oder ist veraltet): kein Pflichtfeld,
+        # die Seite zeigt "keine Angabe der Quelle". Sie werden getrennt gezaehlt (ohne_status).
+        for k in LIVE:
+            ok[k] = True
     return [k for k, _ in FELDER if not ok[k]]
 
 
@@ -49,7 +57,7 @@ def pruefe(site: Path, regionen: list[str] | None = None) -> dict:
     """{"loipen": n, "fehlt": {feld: n}, "liste": [(region, gebiet, loipe-id, name, [felder])], "je_region": {...}}"""
     site = Path(site)
     index = json.loads((site / "daten.json").read_text(encoding="utf-8"))
-    fehlt, je_region, liste, n = defaultdict(int), {}, [], 0
+    fehlt, je_region, liste, n, ohne_status = defaultdict(int), {}, [], 0, 0
     for r in index["regionen"]:
         if regionen and r["slug"] not in regionen:
             continue
@@ -58,6 +66,7 @@ def pruefe(site: Path, regionen: list[str] | None = None) -> dict:
         for g in daten["gebiete"]:
             for l in g["loipen"]:
                 rn += 1
+                ohne_status += l.get("status") in (None, "unbekannt")
                 u = unbekannte(l)
                 for k in u:
                     rf[k] += 1
@@ -67,13 +76,15 @@ def pruefe(site: Path, regionen: list[str] | None = None) -> dict:
         n += rn
         je_region[r["slug"]] = {"loipen": rn, "fehlt": dict(rf)}
     unbekannt_regionen = sorted(set(regionen or []) - {r["slug"] for r in index["regionen"]})
-    return {"loipen": n, "fehlt": dict(fehlt), "liste": liste, "je_region": je_region, "unbekannt": unbekannt_regionen}
+    return {"loipen": n, "fehlt": dict(fehlt), "liste": liste, "je_region": je_region, "unbekannt": unbekannt_regionen,
+            "ohne_status": ohne_status}
 
 
 def als_text(e: dict, mit_liste: bool = False) -> str:
     z = [f"{e['loipen']} Loipen geprüft; unbekannte Pflichtfelder je Feld:"]
     for k, bez in FELDER:
         z.append(f"  {bez}: {e['fehlt'].get(k, 0)}")
+    z.append(f"Loipen ohne bekannten Status (Gespurt/Klassisch/Skating nicht verlangt): {e['ohne_status']}")
     z.append(f"Summe Loipen mit mindestens einem unbekannten Feld: {len({(a, c) for a, _, c, _, _ in e['liste']})}")
     for s in e["unbekannt"]:
         z.append(f"WARNUNG: Region {s} nicht in daten.json")

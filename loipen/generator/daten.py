@@ -13,7 +13,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import osm, osmauszug, plausibel
+from loipen import ableitung, osm, osmauszug, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -292,8 +292,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if not osm_region.get("parkplaetze"):
             # D22: ohne Overpass-Stand die Parkplaetze aus dem OSM-Auszug (config/osm/)
             osm_region = {**osm_region, "parkplaetze": [p for g in region.gebiete
-                                                        for p in (osm_auszug.get(g.slug) or {}).get("parkplaetze") or []
-                                                        if p.get("id")]}
+                                                        for p in (osm_auszug.get(g.slug) or {}).get("parkplaetze") or []]}
         for g in sorted(region.gebiete, key=lambda x: x.name):
             if g.slug in gebiete_aus:
                 continue
@@ -352,6 +351,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []))
+                ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]

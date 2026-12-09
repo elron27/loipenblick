@@ -1,0 +1,99 @@
+"""Abgeleitete Pflichtfelder (D28): Werte, die sich aus anderen Angaben der Seite berechnen lassen.
+
+Nichts wird erfunden: jede Ableitung nennt ihre Grundlage in d["abgeleitet"] (Feld -> Text), und die Seite zeigt
+den Hinweis neben dem Wert. Was sich nicht ableiten laesst, bleibt None.
+
+- Rundkurs aus dem Streckenverlauf (GPX/OSM): Start und Ziel dicht beieinander und die Strecke fuehrt nicht auf
+  demselben Weg zurueck. Sonst "nein" (kein Rundkurs: Strecke offen oder hin und zurueck).
+- Laenge aus dem Streckenverlauf, wenn keine Quelle eine Laenge nennt.
+- Klassisch/Skating je Technik aus dem Status der Loipe, wenn die Quelle nur einen Gesamtstatus meldet; die
+  nicht angebotene Technik heisst "nicht_angeboten".
+- Gespurt: geschlossen = 0 km; als geoeffnet gemeldet und Laenge bekannt = ganze Laenge (gespurt_geschaetzt_km,
+  zaehlt nicht in den Summen der Seite).
+"""
+
+from loipen.osm import km
+
+GESCHLOSSEN_NAH_KM = 0.25     # Start und Ziel hoechstens so weit auseinander: geschlossene Runde
+RETRACE_KM = 0.03             # ein Punkt liegt "auf dem Rueckweg", wenn ein Punkt der anderen Haelfte so nah ist
+RETRACE_ANTEIL = 0.6          # ab diesem Anteil ist es "hin und zurueck" und kein Rundkurs
+MIN_LAENGE_KM = 0.3
+BEFAHRBAR = ("offen", "eingeschraenkt")
+
+
+def linien(punkte) -> list[list[tuple[float, float]]]:
+    """[[lat, lon], ...] oder Liste solcher Linien -> Liste von Linien."""
+    if not punkte:
+        return []
+    if isinstance(punkte[0][0], (list, tuple)):
+        return [[(p[0], p[1]) for p in l] for l in punkte if len(l) >= 2]
+    return [[(p[0], p[1]) for p in punkte]] if len(punkte) >= 2 else []
+
+
+def laenge_km(ls: list[list[tuple[float, float]]]) -> float:
+    return sum(km(p, q) for l in ls for p, q in zip(l, l[1:]))
+
+
+def _zurueck_anteil(l: list[tuple[float, float]]) -> float:
+    """Anteil der Punkte der zweiten Haelfte, die dicht an einem Punkt der ersten Haelfte liegen."""
+    n = len(l)
+    if n < 4:
+        return 0.0
+    erste, zweite = l[: n // 2], l[n // 2:]
+    # Linie verdichten, damit weit auseinanderliegende Stuetzpunkte keinen Rundkurs als Rueckweg verraten
+    def dicht(pts):
+        aus = []
+        for p, q in zip(pts, pts[1:]):
+            teile = max(1, int(km(p, q) / (RETRACE_KM / 2)))
+            aus += [(p[0] + (q[0] - p[0]) * i / teile, p[1] + (q[1] - p[1]) * i / teile) for i in range(teile)]
+        return aus + pts[-1:]
+    a, b = dicht(erste), dicht(zweite)
+    if not a or not b:
+        return 0.0
+    nah = sum(1 for p in b if min(km(p, q) for q in a) <= RETRACE_KM)
+    return nah / len(b)
+
+
+def rundkurs_aus_verlauf(punkte) -> bool | None:
+    ls = linien(punkte)
+    if len(ls) != 1 or laenge_km(ls) < MIN_LAENGE_KM:
+        return None  # mehrteilige oder winzige Strecken: nicht entscheiden
+    l = ls[0]
+    if km(l[0], l[-1]) > GESCHLOSSEN_NAH_KM:
+        return False
+    return _zurueck_anteil(l) < RETRACE_ANTEIL
+
+
+def ableiten(d: dict, punkte) -> dict:
+    """Ergaenzt d (eine Loipe der Seite) um abgeleitete Pflichtfelder und gibt d["abgeleitet"] zurueck."""
+    von: dict[str, str] = {}
+    ls = linien(punkte)
+    if d.get("rundkurs") is None and ls:
+        r = rundkurs_aus_verlauf(punkte)
+        if r is not None:
+            d["rundkurs"] = r
+            von["rundkurs"] = "aus dem Streckenverlauf berechnet"
+    if d.get("laenge_km") is None and ls:
+        d["laenge_km"] = round(laenge_km(ls), 1)
+        von["laenge_km"] = "aus dem Streckenverlauf berechnet"
+    status, technik = d.get("status"), d.get("technik")
+    if status in BEFAHRBAR and technik in ("klassisch", "skating", "beides"):
+        for feld, stil in (("status_klassisch", "klassisch"), ("status_skating", "skating")):
+            if d.get(feld) is None:
+                angeboten = technik in (stil, "beides")
+                d[feld] = status if angeboten else "nicht_angeboten"
+                von[feld] = "aus Gesamtstatus und Technik abgeleitet"
+    if status == "geschlossen":
+        for feld in ("status_klassisch", "status_skating"):
+            if d.get(feld) is None:
+                d[feld] = "geschlossen"
+                von[feld] = "aus Gesamtstatus abgeleitet"
+        if d.get("gespurt_km") is None:
+            d["gespurt_km"] = 0.0
+            von["gespurt_km"] = "Loipe geschlossen"
+    elif status == "offen" and d.get("gespurt_km") is None and d.get("laenge_km") is not None:
+        # eigener Schluessel: die Summen "gespurte km" der Seite zaehlen nur, was die Quelle meldet
+        d["gespurt_geschaetzt_km"] = d["laenge_km"]
+        von["gespurt_km"] = "geschätzt: als geöffnet gemeldet, ganze Länge"
+    d["abgeleitet"] = von
+    return von
