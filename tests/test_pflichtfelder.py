@@ -119,3 +119,13 @@ def test_d28_osm_auszug_parkplatz_bis_1_km_auch_ohne_osm_kennung():
     assert [x["name"] for x in p] == ["Parkplatz"] and p[0]["url"] is None and p[0]["entfernung_m"] == 560
     # Overpass-Parkplaetze (ohne fuss_min) bleiben bei 500 m
     assert osm.parkplaetze_bei((47.0, 11.0), [{**auszug[0], "fuss_min": None, "id": "node/1"}]) == []
+
+
+@pytest.mark.req("D28", ak=[3])
+def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
+    l = SimpleNamespace(lat=None, lon=None, laenge_km=None, schwierigkeit="unbekannt", technik="unbekannt", rundkurs=None,
+                        nachtloipe=None, herkunft=None)
+    uebernimm_stammdaten(l, {"lat": 47.9, "lon": 8.1}, "quelle", "http://x", "2026-12-09")
+    assert (l.lat, l.lon) == (47.9, 8.1)
+    uebernimm_stammdaten(l, {"lat": 1.0, "lon": 2.0}, "quelle", "http://x", "2026-12-09")
+    assert (l.lat, l.lon) == (47.9, 8.1)

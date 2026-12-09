@@ -149,7 +149,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
         "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
-        "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal",  # P46, P47  # Handloipen 30.11.
+        "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal", "passauer-land",  # P46, P47, 09.12.  # Handloipen 30.11.
         "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere", "hochschwarzwald",  # P49-P51
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",

@@ -15,11 +15,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from loipen.pflichtfelder import als_text, pruefe  # noqa: E402
 
 GRUPPEN = {
+    "oberbayern-ost": ["tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land", "bayerisches-inntal",
+                       "schlierseer-land", "osm-miesbacher-land", "osm-rosenheimer-land"],
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
+    "baden-wuerttemberg": ["hochschwarzwald", "nordschwarzwald", "schwaebische-alb", "wuerttembergisches-allgaeu"],
     "tirol-west-salzburg-steiermark-kaernten": [
         "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",
         "ausseerland", "gesaeuse", "hochsteiermark", "lipizzanerheimat", "murtal", "oststeiermark", "murau", "schladming-dachstein"],
+    "oberland-allgaeu": ["oberallgaeu", "ostallgaeu", "kleinwalsertal", "alpenwelt-karwendel", "ammergauer-alpen",
+                         "zwei-seen-land"],
 }
 
 

@@ -113,6 +113,8 @@ class TourinfraAdapter:
         daten = json.loads(fetcher.get(url))
         eintraege = daten.values() if isinstance(daten, dict) else daten
         gebiet_map = config.get("gebiet_map", {})
+        # nur_tids: nur diese Loipen uebernehmen (z. B. Passauer Land, dessen uebrige Loipen schon im Bayerischen Wald stehen)
+        nur_tids = {str(t) for t in config.get("nur_tids") or []}
 
         for e in eintraege:
             if not isinstance(e, dict):
@@ -120,6 +122,8 @@ class TourinfraAdapter:
                 continue
             if "tid" not in e and "anzk" in e:
                 continue  # Summenzeile des Loipenmanagers (km und Anzahl je Status), keine Loipe
+            if nur_tids and str(e.get("tid")) not in nur_tids:
+                continue
             name = _name(e.get("tourname") or "")
             if not name or not e.get("tid"):
                 ergebnis.warnungen.append("Eintrag ohne Name oder ID uebersprungen")

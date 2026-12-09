@@ -10183,6 +10183,408 @@ quellen:
         url: https://www.webcams.travel/webcam/1697039423
       url: https://module.tourinfra.com/goms/details.php?id=679969
       geprueft_am: '2026-11-24'
+  passauer-land:
+    '101425':
+      dauer_min: 90
+      hoehenmeter: 112
+      tiefster_punkt_m: 421
+      hoechster_punkt_m: 483
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=101425
+      geprueft_am: '2026-12-09'
+    '124989':
+      hoehenmeter: 105
+      tiefster_punkt_m: 729
+      hoechster_punkt_m: 826
+      merkmale:
+      - einkehr
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=124989
+      geprueft_am: '2026-12-09'
+    '148432':
+      hoehenmeter: 306
+      tiefster_punkt_m: 884
+      hoechster_punkt_m: 1039
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148432
+      geprueft_am: '2026-12-09'
+    '148434':
+      dauer_min: 5
+      hoehenmeter: 62
+      tiefster_punkt_m: 959
+      hoechster_punkt_m: 1020
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148434
+      geprueft_am: '2026-12-09'
+    '148444':
+      dauer_min: 58
+      hoehenmeter: 235
+      tiefster_punkt_m: 816
+      hoechster_punkt_m: 941
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148444
+      geprueft_am: '2026-12-09'
+    '148446':
+      dauer_min: 44
+      hoehenmeter: 199
+      tiefster_punkt_m: 848
+      hoechster_punkt_m: 913
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148446
+      geprueft_am: '2026-12-09'
+    '148452':
+      dauer_min: 14
+      hoehenmeter: 60
+      tiefster_punkt_m: 816
+      hoechster_punkt_m: 858
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148452
+      geprueft_am: '2026-12-09'
+    '148453':
+      hoehenmeter: 297
+      tiefster_punkt_m: 810
+      hoechster_punkt_m: 979
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148453
+      geprueft_am: '2026-12-09'
+    '148454':
+      hoehenmeter: 43
+      tiefster_punkt_m: 798
+      hoechster_punkt_m: 820
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148454
+      geprueft_am: '2026-12-09'
+    '148458':
+      dauer_min: 29
+      hoehenmeter: 210
+      tiefster_punkt_m: 817
+      hoechster_punkt_m: 991
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148458
+      geprueft_am: '2026-12-09'
+    '148459':
+      dauer_min: 40
+      hoehenmeter: 151
+      tiefster_punkt_m: 885
+      hoechster_punkt_m: 963
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148459
+      geprueft_am: '2026-12-09'
+    '148460':
+      hoehenmeter: 194
+      tiefster_punkt_m: 789
+      hoechster_punkt_m: 923
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148460
+      geprueft_am: '2026-12-09'
+    '148461':
+      hoehenmeter: 146
+      tiefster_punkt_m: 774
+      hoechster_punkt_m: 982
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148461
+      geprueft_am: '2026-12-09'
+    '148462':
+      hoehenmeter: 165
+      tiefster_punkt_m: 665
+      hoechster_punkt_m: 777
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148462
+      geprueft_am: '2026-12-09'
+    '148464':
+      hoehenmeter: 51
+      tiefster_punkt_m: 731
+      hoechster_punkt_m: 769
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148464
+      geprueft_am: '2026-12-09'
+    '148465':
+      hoehenmeter: 142
+      tiefster_punkt_m: 623
+      hoechster_punkt_m: 713
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148465
+      geprueft_am: '2026-12-09'
+    '148466':
+      hoehenmeter: 114
+      tiefster_punkt_m: 610
+      hoechster_punkt_m: 663
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148466
+      geprueft_am: '2026-12-09'
+    '148467':
+      hoehenmeter: 69
+      tiefster_punkt_m: 627
+      hoechster_punkt_m: 672
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148467
+      geprueft_am: '2026-12-09'
+    '148484':
+      dauer_min: 30
+      hoehenmeter: 197
+      tiefster_punkt_m: 974
+      hoechster_punkt_m: 1075
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148484
+      geprueft_am: '2026-12-09'
+    '148485':
+      dauer_min: 60
+      hoehenmeter: 247
+      tiefster_punkt_m: 974
+      hoechster_punkt_m: 1143
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148485
+      geprueft_am: '2026-12-09'
+    '148486':
+      dauer_min: 80
+      hoehenmeter: 201
+      tiefster_punkt_m: 590
+      hoechster_punkt_m: 687
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148486
+      geprueft_am: '2026-12-09'
+    '148487':
+      hoehenmeter: 51
+      tiefster_punkt_m: 974
+      hoechster_punkt_m: 1026
+      url: https://module.tourinfra.com/passauer-land/details.php?id=148487
+      geprueft_am: '2026-12-09'
+    '154618':
+      dauer_min: 45
+      hoehenmeter: 68
+      tiefster_punkt_m: 899
+      hoechster_punkt_m: 951
+      merkmale:
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=154618
+      geprueft_am: '2026-12-09'
+    '154619':
+      dauer_min: 45
+      hoehenmeter: 54
+      tiefster_punkt_m: 928
+      hoechster_punkt_m: 1034
+      merkmale:
+      - einkehr
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=154619
+      geprueft_am: '2026-12-09'
+    '27776':
+      dauer_min: 60
+      hoehenmeter: 114
+      tiefster_punkt_m: 682
+      hoechster_punkt_m: 768
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27776
+      geprueft_am: '2026-12-09'
+    '27816':
+      dauer_min: 60
+      hoehenmeter: 232
+      tiefster_punkt_m: 682
+      hoechster_punkt_m: 811
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27816
+      geprueft_am: '2026-12-09'
+    '27846':
+      dauer_min: 15
+      hoehenmeter: 110
+      tiefster_punkt_m: 790
+      hoechster_punkt_m: 895
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27846
+      geprueft_am: '2026-12-09'
+    '27864':
+      dauer_min: 45
+      hoehenmeter: 67
+      tiefster_punkt_m: 816
+      hoechster_punkt_m: 862
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27864
+      geprueft_am: '2026-12-09'
+    '27900':
+      dauer_min: 120
+      hoehenmeter: 207
+      tiefster_punkt_m: 814
+      hoechster_punkt_m: 949
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27900
+      geprueft_am: '2026-12-09'
+    '27912':
+      dauer_min: 30
+      hoehenmeter: 189
+      tiefster_punkt_m: 947
+      hoechster_punkt_m: 1109
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=27912
+      geprueft_am: '2026-12-09'
+    '34720':
+      hoehenmeter: 116
+      tiefster_punkt_m: 801
+      hoechster_punkt_m: 854
+      merkmale:
+      - einkehr
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=34720
+      geprueft_am: '2026-12-09'
+    '34733':
+      hoehenmeter: 52
+      tiefster_punkt_m: 798
+      hoechster_punkt_m: 835
+      merkmale:
+      - einkehr
+      - familientauglich
+      - nachtloipe
+      url: https://module.tourinfra.com/passauer-land/details.php?id=34733
+      geprueft_am: '2026-12-09'
+    '34782':
+      dauer_min: 32
+      hoehenmeter: 24
+      tiefster_punkt_m: 802
+      hoechster_punkt_m: 828
+      merkmale:
+      - einkehr
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=34782
+      geprueft_am: '2026-12-09'
+    '34785':
+      dauer_min: 98
+      hoehenmeter: 158
+      tiefster_punkt_m: 770
+      hoechster_punkt_m: 859
+      merkmale:
+      - einkehr
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=34785
+      geprueft_am: '2026-12-09'
+    '40124':
+      dauer_min: 120
+      hoehenmeter: 103
+      tiefster_punkt_m: 864
+      hoechster_punkt_m: 1010
+      merkmale:
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=40124
+      geprueft_am: '2026-12-09'
+    '40129':
+      dauer_min: 38
+      hoehenmeter: 47
+      tiefster_punkt_m: 1032
+      hoechster_punkt_m: 1098
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=40129
+      geprueft_am: '2026-12-09'
+    '40130':
+      dauer_min: 35
+      hoehenmeter: 81
+      tiefster_punkt_m: 1045
+      hoechster_punkt_m: 1125
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=40130
+      geprueft_am: '2026-12-09'
+    '40131':
+      dauer_min: 45
+      hoehenmeter: 4
+      tiefster_punkt_m: 882
+      hoechster_punkt_m: 994
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=40131
+      geprueft_am: '2026-12-09'
+    '451143':
+      hoehenmeter: 213
+      tiefster_punkt_m: 705
+      hoechster_punkt_m: 842
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=451143
+      geprueft_am: '2026-12-09'
+    '46352':
+      hoehenmeter: 57
+      tiefster_punkt_m: 794
+      hoechster_punkt_m: 819
+      merkmale:
+      - einkehr
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46352
+      geprueft_am: '2026-12-09'
+    '46377':
+      hoehenmeter: 0
+      tiefster_punkt_m: 810
+      hoechster_punkt_m: 835
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46377
+      geprueft_am: '2026-12-09'
+    '46546':
+      hoehenmeter: 128
+      tiefster_punkt_m: 510
+      hoechster_punkt_m: 636
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46546
+      geprueft_am: '2026-12-09'
+    '46618':
+      hoehenmeter: 55
+      tiefster_punkt_m: 623
+      hoechster_punkt_m: 841
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46618
+      geprueft_am: '2026-12-09'
+    '46624':
+      hoehenmeter: 64
+      tiefster_punkt_m: 700
+      hoechster_punkt_m: 766
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46624
+      geprueft_am: '2026-12-09'
+    '46625':
+      hoehenmeter: 28
+      tiefster_punkt_m: 794
+      hoechster_punkt_m: 823
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46625
+      geprueft_am: '2026-12-09'
+    '46631':
+      dauer_min: 60
+      hoehenmeter: 129
+      tiefster_punkt_m: 992
+      hoechster_punkt_m: 1087
+      merkmale:
+      - einkehr
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46631
+      geprueft_am: '2026-12-09'
+    '46633':
+      dauer_min: 60
+      hoehenmeter: 166
+      tiefster_punkt_m: 994
+      hoechster_punkt_m: 1082
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46633
+      geprueft_am: '2026-12-09'
+    '610146':
+      dauer_min: 30
+      hoehenmeter: 77
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 706
+      merkmale:
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=610146
+      geprueft_am: '2026-12-09'
+    '610147':
+      dauer_min: 10
+      hoehenmeter: 15
+      tiefster_punkt_m: 616
+      hoechster_punkt_m: 620
+      merkmale:
+      - kostenlos
+      - familientauglich
+      url: https://module.tourinfra.com/passauer-land/details.php?id=610147
+      geprueft_am: '2026-12-09'
+    '610148':
+      dauer_min: 10
+      hoehenmeter: 32
+      tiefster_punkt_m: 804
+      hoechster_punkt_m: 826
+      url: https://module.tourinfra.com/passauer-land/details.php?id=610148
+      geprueft_am: '2026-12-09'
+    '616193':
+      dauer_min: 22
+      hoehenmeter: 72
+      tiefster_punkt_m: 764
+      hoechster_punkt_m: 855
+      merkmale:
+      - kostenlos
+      url: https://module.tourinfra.com/passauer-land/details.php?id=616193
+      geprueft_am: '2026-12-09'
   ramsau:
     '147361':
       dauer_min: 40
