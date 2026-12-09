@@ -44,17 +44,24 @@ def _stammdaten(loipe: Loipe, d: LoipenDaten) -> None:
     """Uebernimmt, was die Quelle liefert. Ein leerer Wert ueberschreibt nie einen bekannten."""
     loipe.name = d.name
     loipe.source_url = d.source_url
+    von_quelle: set[str] = set()
     for feld in ("laenge_km", "lat", "lon", "nachtloipe", "rundkurs", "hund_erlaubt", "kunstschnee",
                  "loipengebiet", "einstiege"):
         wert = getattr(d, feld)
         if wert is not None:
             setattr(loipe, feld, wert)
+            von_quelle.add(feld)
     if d.stammdaten:
         uebernimm_stammdaten(loipe, d.stammdaten, herkunft="quelle", url=d.source_url)
     if d.technik != Technik.UNBEKANNT:
         loipe.technik = d.technik.value
+        von_quelle.add("technik")
     if d.schwierigkeit != Schwierigkeit.UNBEKANNT:
         loipe.schwierigkeit = d.schwierigkeit.value
+        von_quelle.add("schwierigkeit")
+    # D40: was die Quelle selbst nennt, ist nicht mehr "von Hand" oder "aus OSM" (Herkunft der Kernfelder loeschen)
+    if loipe.herkunft and von_quelle & set(loipe.herkunft):
+        loipe.herkunft = {k: v for k, v in loipe.herkunft.items() if k not in von_quelle}
     if d.verlauf:
         # GeoJSON LineString, Koordinaten als [lon, lat]
         loipe.verlauf = {"type": "LineString", "coordinates": [[lon, lat] for lat, lon in d.verlauf]}

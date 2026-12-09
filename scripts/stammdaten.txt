@@ -14,3 +14,5 @@
 # Lauf 8: tourinfra gespeichert (Ammergau 27 Loipen); osm scheiterte am Geofabrik-Abruf. Lauf 9 (02.12.2026): nur osm noch einmal.
 # Lauf 10 (02.12.2026): leerer Lauf ohne neue Eintraege, nur damit der Workflow nach Entfernen der Auftraege gruen endet
 tourinfra
+# Lauf 12 (09.12.2026, D28): OSM-Loipen (Technik, Schwierigkeit, Flutlicht, Laenge, Rundkurs) fuer Tirol West, Salzburg, Steiermark, Kaernten
+osm-loipen --auszug austria --region oetztal-pitztal --region oberland-arlberg --region fuschlseeregion --region gasteinertal --region lungau --region nassfeld-gailtal --region weissensee --region ausseerland --region gesaeuse --region hochsteiermark --region lipizzanerheimat --region murtal --region oststeiermark --region murau --region schladming-dachstein
