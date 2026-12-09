@@ -51,6 +51,16 @@ quellen:
       hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal
       url: https://web.destination.one/en/tour/valepper-almen-trails
       geprueft_am: '2026-12-09'
+    '3024':   # Hoamatsau-Loipe: leicht, 2 km, Rundweg ab Kurvenlift Spitzingsee
+      schwierigkeit: leicht
+      rundkurs: true
+      url: https://pages.destination.one/de/open-data-vorlage/streaming/detail/Tour/t_100289497/hoamatsau-loipe
+      geprueft_am: '2026-12-09'
+    '3025':   # Kirchbichl-Loipe: mittel, 3,65 km, Rundweg ab Kalkgraben-Parkplatz Schliersee
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://web.destination.one/tour/kirchbichl-loipe
+      geprueft_am: '2026-12-09'
   berchtesgaden:
     # Netze aus mehreren Schleifen (Loops) ab einem Start; Schwierigkeit "mittel" = Tourendetails der Seite
     touren/langlaufloipen-taubensee-ramsau:
