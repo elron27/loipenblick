@@ -1,0 +1,15 @@
+{
+  "id": "cmsg-01dkfdfaarxdxnkynmjp3vgyhv6kfi8c4qqwrmquhleuf6",
+  "title": "Entferne Striche in allen Talprofilen",
+  "role": "agent",
+  "started_by": "Stefan",
+  "state": "blocked",
+  "needs": "Soll PR 107 (Talprofil: Stecknadel-Stiele bleiben, Verbindungslinien weg) gemergt werden?",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyHv6Kfi8C4QQwrMQuHLEUF6",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/107",
+    "state": "open"
+  },
+  "updated": "2026-12-09T05:49:32.164Z"
+}
