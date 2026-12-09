@@ -30,3 +30,26 @@ Beobachtungen:
 - Strecken (Länge, Rundkurs, Technik) kommen aus OSM/Waymarked Trails erst zur Laufzeit auf dem NAS; im Cloud-Lauf ohne Netz sind
   sie leer. Die Zahlen oben sind deshalb eine Obergrenze für Länge/Rundkurs.
 - Die Cloud-Umgebung erreicht tourinfra, Overpass und Waymarked Trails nicht; Stammdaten holt der Workflow `stammdaten.yml`.
+
+## Stand nach PR 110 und den Stammdaten-Läufen (09.12.2026 abends)
+
+Gruppe `nordbayern` im Prüfskript, 361 Loipen:
+
+| Feld | vorher | jetzt | womit gefüllt |
+| --- | ---: | ---: | --- |
+| Parkplatz | 281 | 26 | OSM-Parkplätze (bis 12 je Gebiet) den Loipenstarts zugeordnet |
+| Rundkurs | 24 | 0 | aus dem OSM-Verlauf der Netze berechnet (loipen/ableitung.py) |
+| Technik | 24 | 10 | OSM-Tag piste:grooming (Netze), OSM-Wege zugeordnet |
+| Flutlicht | 24 | 16 | OSM-Tag lit |
+| Schwierigkeit | 74 | 54 | OSM-Tag piste:difficulty bzw. zugeordnete OSM-Wege |
+| Parkplatz-Gebühr | 307 | 152 | OSM-Tag fee |
+| Länge, Gespurt | 0 | 0 | schon vorhanden |
+
+Offen: Parkplatz-Gebühr 152, Schwierigkeit 54, Skating 25, Flutlicht 16, Technik 10, Klassisch 6, Parkplatz 26. Das ist
+Handarbeit je Gebiet (Ortsseiten, Flyer). Beleg erster Stichproben: Flyer „ferienregion-langlaufen-winter.pdf“ (Stand 2022,
+nationalpark-ferienland-bayerischer-wald.de) nennt Parkplatz kostenlos bei Hohenzollernloipe (Zwiesel) und Langlaufzentrum Zwiesel,
+Parkgebühr 1,50 bis 6 € in Finsterau/Mauth; Nachtloipen in Zwiesel, Frauenau, Hohenau, Klingenbrunn. Diese Angaben sind noch nicht
+in `config/loipenfelder/` übernommen, weil Flyer von 2022 vor dem Eintragen gegen die aktuelle Ortsseite geprüft werden.
+
+Lauf des Inventur-Workflows und der Stammdaten-Aufträge: Geofabrik war vom Runner aus mehrfach nicht erreichbar (404, Verbindungsfehler),
+ein erneuter Lauf mit `workflow_dispatch` ging durch.
