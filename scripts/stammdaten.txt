@@ -23,3 +23,5 @@
 # Lauf 14 (09.12.2026, D28): osm-loipen fuer Tirol Nord/Ost; Lauf 12 (osm Parkplaetze) erfolgreich: Parkplatz 373 -> 2
 osm-loipen --auszug austria --region achensee-karwendel --region alpbachtal-wildschoenau --region ausserfern --region innsbruck-umgebung --region kaiserwinkl --region kitzbueheler-alpen --region kufsteinerland --region osttirol --region seefeld-mieming --region wilder-kaiser --region zillertal
 tourinfra
+# Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
+osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
