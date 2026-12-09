@@ -1885,3 +1885,5 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200  1603952 tests/fixtures/hochschwarzwald/2026-12-09/touren/dresselbach-spur-f0c48d956d.html https://www.hochschwarzwald.de/touren/dresselbach-spur-f0c48d956d
 200  1861787 tests/fixtures/hochschwarzwald/2026-12-09/touren/farnbergloipe-c2fd6d152a.html https://www.hochschwarzwald.de/touren/farnbergloipe-c2fd6d152a
 200  2517495 tests/fixtures/hochschwarzwald/2026-12-09/touren/fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131.html https://www.hochschwarzwald.de/touren/fernskiwanderweg-etappe-10-hinterzarten-rinken-720acc8131
+# Lauf 2026-12-09 10:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+
