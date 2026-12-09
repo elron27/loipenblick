@@ -17,15 +17,16 @@ Gespurt, Klassisch und Skating sind Live-Status; sie kommen aus dem Abruf der Qu
 | --- | ---: | --- |
 | 09.12.2026 morgens | 97 | Ausgangslage, Seite aus den Schnappschüssen (Netz fehlt in der Cloud) |
 | 09.12.2026 | 83 | Technik Tegernseer Tal und Bayrischzell, Berchtesgaden, Teile Fischbachau/Schliersee |
-| 09.12.2026 später | 68 | Chiemgau (Inzell, Reit im Winkl, Achental), Sachrang, Kiefersfelden, Schliersee |
+| 09.12.2026 später | 68 (eigenes Skript) | Chiemgau (Inzell, Reit im Winkl, Achental), Sachrang, Kiefersfelden, Schliersee |
 
-Messung: `python scripts/seite_aus_fixtures.py --ausgabe /tmp/site`, danach das gemeinsame Prüfskript `scripts/pflichtfelder.py`.
+Messung: `python scripts/seite_aus_fixtures.py --ausgabe /tmp/site`, danach `python scripts/pflichtfelder.py --seite /tmp/site --gruppe oberbayern-ost --liste` (gemeinsames Skript, D28).
 Die Fixture-Seite hat weniger Streckenverläufe und OSM-Parkplätze als die Live-Seite; Rundkurs und Parkplatz sind dort besser.
 
 ## Offene Lücken
 
 Siehe die Liste, die das Prüfskript mit `--liste` ausgibt. Größte Blöcke: Parkplätze Chiemgau (Reit im Winkl, Ruhpolding),
 Oberaudorf/Kiefersfelden, Schliersee, OSM-Netze, Schwierigkeit Inzell und Reit im Winkl.
+| 09.12.2026 17 Uhr | 41 | mit D28 (Rundkurs aus Verlauf, OSM-Parkplätze) und Fischbachau; Messung mit dem gemeinsamen Skript, das zusätzlich Parkgebühr verlangt (24 Loipen ohne) |
 
 ## Stichprobe des unabhängigen Testers (09.12.2026)
 

@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from loipen.pflichtfelder import als_text, pruefe  # noqa: E402
 
 GRUPPEN = {
+    "oberbayern-ost": ["tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land", "bayerisches-inntal",
+                       "schlierseer-land", "osm-miesbacher-land", "osm-rosenheimer-land"],
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
     "nordbayern": ["bayerischer-wald", "fichtelgebirge", "fraenkische-schweiz", "osm-franken", "osm-frankenwald",
