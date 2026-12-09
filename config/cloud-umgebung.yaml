@@ -72,3 +72,6 @@ hosts:
   - www.biosphaere-alb.com
   # P48 (2.12.2026): Hochschwarzwald
   - www.hochschwarzwald.de
+  # P52 (9.12.2026): REO-Cloud Landkreis Miesbach; datahub ist die GraphQL-Schnittstelle des Widgets
+  - www.regionalentwicklung-oberland.de
+  - datahub.tourismus-kompetenz.de
