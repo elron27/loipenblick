@@ -166,8 +166,9 @@ quellen:
 
   # Chiemgau: eine JSON-Abfrage liefert Ruhpolding, Reit im Winkl, Inzell, Achental, Bergen, Siegsdorf, Chieming.
   # Chiemgau GmbH (Frau Tremel) am 20.11.2026: keine Freigabe, bis intern und mit dem Systemanbieter
-  # (green-solutions, tourinfra) geklaert ist; Bitte, die Loipenmanager-Daten vorerst nicht zu uebernehmen.
-  # Darum nur_test, bis eine Zustimmung vorliegt (docs/kontaktliste.md).
+  # (green-solutions, tourinfra) geklaert ist. Am 08.12.2026 Zustimmung mit Auflage: Nutzung nur nicht
+  # kommerziell, Datenexport ueber Greensolutions abstimmen statt ueber die bisherige Abfrage.
+  # Darum weiter nur_test, bis Greensolutions den Abrufweg bestaetigt (Beleg: docs/erlaubnisse/chiemgau-2026-12-08.md).
   - key: chiemgau
     adapter: tourinfra
     name: Chiemgau Tourismus (tourinfra Loipenmanager)
@@ -175,7 +176,8 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: nur_test,
-              hinweis: "Chiemgau GmbH 20.11.2026: Freigabe ausstehend, Daten vorerst nicht uebernehmen"}
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
+              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; bis zur Klaerung nur_test"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
       default_gebiet: chieming
