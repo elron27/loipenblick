@@ -23,8 +23,8 @@
 <meta property="og:image" content="https://www.frankenwald-tourismus.de/fileadmin/_processed_/6/a/csm_Am-Nurner-Brocken_32b269fa42.jpg" />
 <meta name="twitter:card" content="summary" />
 
-<link rel="stylesheet" href="/typo3temp/assets/compressed/merged-7192c1d2c5187496a2640a1c4c70f0f9-a03ed896b51dea1734d803475fd734fa.css?1764922843" media="all">
-<link rel="stylesheet" href="/typo3temp/assets/compressed/merged-47e1bb974773e18e9196af872faff159-a036035369f72569d7071ea2f14d382e.css?1784018633" media="all">
+<link rel="stylesheet" href="/typo3temp/assets/compressed/merged-7192c1d2c5187496a2640a1c4c70f0f9-a03ed896b51dea1734d803475fd734fa.css.gzip?1764922843" media="all">
+<link rel="stylesheet" href="/typo3temp/assets/compressed/merged-47e1bb974773e18e9196af872faff159-a036035369f72569d7071ea2f14d382e.css.gzip?1784018633" media="all">
 
 
 
@@ -606,8 +606,8 @@
         </div>
     </div>
 </footer>
-<script src="/typo3temp/assets/compressed/merged-bd66fd200555a3c3dd6aec21cf9090f9-931db8e088efa18c2ab9d27db0a00c9e.js?1787172099"></script>
-<script src="/typo3temp/assets/compressed/merged-d1dec06dd410fbd31f4a7429c070b6ea-4d75de3b3e9aeb33596130bac00e3ab8.js?1782814438"></script>
+<script src="/typo3temp/assets/compressed/merged-bd66fd200555a3c3dd6aec21cf9090f9-931db8e088efa18c2ab9d27db0a00c9e.js.gzip?1787172099"></script>
+<script src="/typo3temp/assets/compressed/merged-d1dec06dd410fbd31f4a7429c070b6ea-4d75de3b3e9aeb33596130bac00e3ab8.js.gzip?1782814438"></script>
 
 
 </body>
