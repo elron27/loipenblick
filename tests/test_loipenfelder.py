@@ -55,13 +55,17 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
     for schluessel, h in index.items():
         if schluessel[0] == "parkplaetze":
             continue  # Nachschlageliste aus gebiete.yaml
-        assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
-        assert h.get("geprueft_am"), schluessel
+        regeln = h.get("parkgebuehr") or []
+        for r in regeln:   # jede Parkgebuehr-Regel hat Beleg, Datum und Text
+            assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
+        if set(h) != {"parkgebuehr"}:
+            assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
+            assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "url", "geprueft_am", "hinweis"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
