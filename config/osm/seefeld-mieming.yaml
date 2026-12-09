@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   leutasch:
     haltestellen:
@@ -8,39 +8,119 @@ gebiete:
       art: Bus
       lat: 47.356633
       lon: 11.123337
-      url: null
+      url: https://www.openstreetmap.org/node/2449923092
       fuss_min: 1
       herkunft: osm
     - name: Leutasch Weidach Alpenbad (Brücke)
       art: Bus
       lat: 47.372865
       lon: 11.151129
-      url: null
+      url: https://www.openstreetmap.org/node/286654914
       fuss_min: 2
       herkunft: osm
     - name: Leutasch Weidach Alpenbad (Parkplatz)
       art: Bus
       lat: 47.371912
       lon: 11.152318
-      url: null
+      url: https://www.openstreetmap.org/node/6226746262
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/719661059
       name: null
       lat: 47.372857
       lon: 11.1528
-      url: null
+      url: https://www.openstreetmap.org/way/719661059
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: node/1427293481
       name: null
       lat: 47.382265
       lon: 11.172268
-      url: null
+      url: https://www.openstreetmap.org/node/1427293481
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/26936966
+      name: Weidach Sportplatz
+      lat: 47.373138
+      lon: 11.15107
+      url: https://www.openstreetmap.org/way/26936966
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/665631702
+      name: Parkplatz Puitbach-Ahrn
+      lat: 47.386181
+      lon: 11.174157
+      url: https://www.openstreetmap.org/way/665631702
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/719961912
+      name: Fußballplatz Scharnitz
+      lat: 47.383265
+      lon: 11.243325
+      url: https://www.openstreetmap.org/way/719961912
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1075874111
+      name: Parkplatz Hoher Sattel
+      lat: 47.381642
+      lon: 11.172243
+      url: https://www.openstreetmap.org/way/1075874111
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/26937078
+      name: Parkplatz Alpenbad
+      lat: 47.371814
+      lon: 11.152727
+      url: https://www.openstreetmap.org/way/26937078
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/137053382
+      name: null
+      lat: 47.370817
+      lon: 11.156834
+      url: https://www.openstreetmap.org/way/137053382
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1086405968
+      name: null
+      lat: 47.419089
+      lon: 11.216056
+      url: https://www.openstreetmap.org/way/1086405968
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/200399116
+      name: null
+      lat: 47.422039
+      lon: 11.228288
+      url: https://www.openstreetmap.org/way/200399116
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/754029193
+      name: Parkplatz Weidachbrücke
+      lat: 47.373148
+      lon: 11.162298
+      url: https://www.openstreetmap.org/way/754029193
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/14130487597
+      name: null
+      lat: 47.369671
+      lon: 11.144789
+      url: https://www.openstreetmap.org/node/14130487597
+      fuss_min: 10
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   mieming:
@@ -49,38 +129,118 @@ gebiete:
       art: Bus
       lat: 47.299818
       lon: 10.92115
-      url: null
+      url: https://www.openstreetmap.org/node/1605860783
       fuss_min: 1
       herkunft: osm
     - name: Mieming Gh Post
       art: Bus
       lat: 47.304425
       lon: 10.985216
-      url: null
+      url: https://www.openstreetmap.org/node/2053452104
       fuss_min: 1
       herkunft: osm
     - name: Obsteig Holzleiten
       art: Bus
       lat: 47.308587
       lon: 10.884733
-      url: null
+      url: https://www.openstreetmap.org/node/2053470774
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/370530609
       name: null
       lat: 47.314543
       lon: 11.000756
-      url: null
+      url: https://www.openstreetmap.org/way/370530609
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/706195515
       name: null
       lat: 47.300183
       lon: 10.921628
-      url: null
+      url: https://www.openstreetmap.org/way/706195515
       fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1191519550
+      name: null
+      lat: 47.306813
+      lon: 10.965483
+      url: https://www.openstreetmap.org/way/1191519550
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1208302397
+      name: P&R Parkplatz
+      lat: 47.312427
+      lon: 11.002631
+      url: https://www.openstreetmap.org/way/1208302397
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1343858111
+      name: null
+      lat: 47.313971
+      lon: 11.034386
+      url: https://www.openstreetmap.org/way/1343858111
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/197403382
+      name: null
+      lat: 47.309329
+      lon: 10.885858
+      url: https://www.openstreetmap.org/way/197403382
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/232588737
+      name: null
+      lat: 47.305071
+      lon: 10.966555
+      url: https://www.openstreetmap.org/way/232588737
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/361624588
+      name: null
+      lat: 47.317771
+      lon: 11.007285
+      url: https://www.openstreetmap.org/way/361624588
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/983612536
+      name: null
+      lat: 47.318229
+      lon: 11.008214
+      url: https://www.openstreetmap.org/way/983612536
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/48375859
+      name: null
+      lat: 47.297686
+      lon: 10.921743
+      url: https://www.openstreetmap.org/way/48375859
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1004735598
+      name: null
+      lat: 47.309592
+      lon: 10.963436
+      url: https://www.openstreetmap.org/way/1004735598
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1212059525
+      name: null
+      lat: 47.304575
+      lon: 10.967037
+      url: https://www.openstreetmap.org/way/1212059525
+      fuss_min: 5
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
@@ -90,38 +250,118 @@ gebiete:
       art: Bus
       lat: 47.346866
       lon: 11.128988
-      url: null
+      url: https://www.openstreetmap.org/node/2064006923
       fuss_min: 1
       herkunft: osm
     - name: Leutasch Obern
       art: Bus
       lat: 47.356885
       lon: 11.123364
-      url: null
+      url: https://www.openstreetmap.org/node/11091482725
       fuss_min: 1
       herkunft: osm
     - name: Mösern Lifte Seewaldalm
       art: Bus
       lat: 47.313473
       lon: 11.161322
-      url: null
+      url: https://www.openstreetmap.org/node/10184389593
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/71232359
       name: Parkplatz Moos Rödlach
       lat: 47.346587
       lon: 11.12824
-      url: null
+      url: https://www.openstreetmap.org/way/71232359
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/719961912
       name: Fußballplatz Scharnitz
       lat: 47.383265
       lon: 11.243325
-      url: null
+      url: https://www.openstreetmap.org/way/719961912
       fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/602204740
+      name: null
+      lat: 47.337154
+      lon: 11.178905
+      url: https://www.openstreetmap.org/node/602204740
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/758550556
+      name: null
+      lat: 47.327171
+      lon: 11.179964
+      url: https://www.openstreetmap.org/way/758550556
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/479748377
+      name: null
+      lat: 47.33867
+      lon: 11.125667
+      url: https://www.openstreetmap.org/node/479748377
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/799153488
+      name: null
+      lat: 47.31423
+      lon: 11.149451
+      url: https://www.openstreetmap.org/way/799153488
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1308462871
+      name: null
+      lat: 47.313851
+      lon: 11.149893
+      url: https://www.openstreetmap.org/way/1308462871
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/10186443428
+      name: null
+      lat: 47.339343
+      lon: 11.126302
+      url: https://www.openstreetmap.org/node/10186443428
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/758550557
+      name: null
+      lat: 47.326903
+      lon: 11.177161
+      url: https://www.openstreetmap.org/way/758550557
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1001553082
+      name: null
+      lat: 47.31342
+      lon: 11.150295
+      url: https://www.openstreetmap.org/way/1001553082
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1318241407
+      name: null
+      lat: 47.311298
+      lon: 11.151411
+      url: https://www.openstreetmap.org/way/1318241407
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1308462872
+      name: null
+      lat: 47.312845
+      lon: 11.150835
+      url: https://www.openstreetmap.org/way/1308462872
+      fuss_min: 6
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []

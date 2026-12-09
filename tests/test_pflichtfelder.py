@@ -142,3 +142,13 @@ def test_d28_nur_gekennzeichnete_loipennetze_brauchen_keine_schwierigkeit_und_ke
     assert unbekannte({**basis, "loipennetz": True}) == []
     # gleicher Name ohne Kennzeichen (andere Region, Einzelloipe): bleibt unbekannt
     assert unbekannte({**basis, "name": "Loipennetz X"}) == ["schwierigkeit", "rundkurs"]
+
+
+@pytest.mark.req("D28", ak=[3])
+def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
+    l = SimpleNamespace(lat=None, lon=None, laenge_km=None, schwierigkeit="unbekannt", technik="unbekannt", rundkurs=None,
+                        nachtloipe=None, herkunft=None)
+    uebernimm_stammdaten(l, {"lat": 47.9, "lon": 8.1}, "quelle", "http://x", "2026-12-09")
+    assert (l.lat, l.lon) == (47.9, 8.1)
+    uebernimm_stammdaten(l, {"lat": 1.0, "lon": 2.0}, "quelle", "http://x", "2026-12-09")
+    assert (l.lat, l.lon) == (47.9, 8.1)
