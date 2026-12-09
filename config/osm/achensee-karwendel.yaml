@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   achensee:
     haltestellen:
@@ -8,46 +8,126 @@ gebiete:
       art: Bahn
       lat: 47.423028
       lon: 11.747827
-      url: null
+      url: https://www.openstreetmap.org/node/1986033890
       fuss_min: 1
       herkunft: osm
     - name: Huber-Hochland
       art: Bus
       lat: 47.419946
       lon: 11.755449
-      url: null
+      url: https://www.openstreetmap.org/node/3622204738
       fuss_min: 1
       herkunft: osm
     - name: Eben, Huber-Hochland
       art: Bus
       lat: 47.419926
       lon: 11.755411
-      url: null
+      url: https://www.openstreetmap.org/node/11218108480
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/100299299
       name: Raiffeisenbank
       lat: 47.423339
       lon: 11.748252
-      url: null
+      url: https://www.openstreetmap.org/way/100299299
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/127822851
       name: null
       lat: 47.423601
       lon: 11.747112
+      url: https://www.openstreetmap.org/way/127822851
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/127953743
+      name: null
+      lat: 47.424233
+      lon: 11.734741
+      url: https://www.openstreetmap.org/way/127953743
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: Atoll Achensee
+      lat: 47.431162
+      lon: 11.736854
       url: null
       fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1028769269
+      name: null
+      lat: 47.423294
+      lon: 11.74965
+      url: https://www.openstreetmap.org/way/1028769269
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/127953666
+      name: null
+      lat: 47.424928
+      lon: 11.73469
+      url: https://www.openstreetmap.org/way/127953666
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/127953712
+      name: null
+      lat: 47.425398
+      lon: 11.733116
+      url: https://www.openstreetmap.org/way/127953712
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/148615122
+      name: null
+      lat: 47.43978
+      lon: 11.68562
+      url: https://www.openstreetmap.org/way/148615122
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.423911
+      lon: 11.75067
+      url: null
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/695738156
+      name: Atoll Achensee
+      lat: 47.430246
+      lon: 11.737904
+      url: https://www.openstreetmap.org/way/695738156
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1236955450
+      name: null
+      lat: 47.422413
+      lon: 11.752366
+      url: https://www.openstreetmap.org/way/1236955450
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/127971810
+      name: null
+      lat: 47.439275
+      lon: 11.688181
+      url: https://www.openstreetmap.org/way/127971810
+      fuss_min: 6
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Busslehner Sports
       lat: 47.511731
       lon: 11.69743
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/5310902030
+      osm: https://www.openstreetmap.org/node/5310902030
       auto_min: 13
       verleih_bestaetigt: false
       herkunft: osm
@@ -57,38 +137,54 @@ gebiete:
       art: Bus
       lat: 47.466998
       lon: 11.485293
-      url: null
+      url: https://www.openstreetmap.org/node/458235296
       fuss_min: 1
       herkunft: osm
     - name: Einstieg Johannestal
       art: Bus
       lat: 47.463256
       lon: 11.501482
-      url: null
+      url: https://www.openstreetmap.org/node/458235298
       fuss_min: 17
       herkunft: osm
     - name: Hinterriß, Gh. Post
       art: Bus
       lat: 47.472687
       lon: 11.466799
-      url: null
+      url: https://www.openstreetmap.org/node/458235294
       fuss_min: 20
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/135789626
       name: null
       lat: 47.467202
       lon: 11.485231
-      url: null
+      url: https://www.openstreetmap.org/way/135789626
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/135789631
       name: null
       lat: 47.466938
       lon: 11.486086
-      url: null
+      url: https://www.openstreetmap.org/way/135789631
       fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/135704175
+      name: null
+      lat: 47.468536
+      lon: 11.477029
+      url: https://www.openstreetmap.org/way/135704175
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/804910268
+      name: null
+      lat: 47.464966
+      lon: 11.495057
+      url: https://www.openstreetmap.org/way/804910268
+      fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
@@ -98,39 +194,55 @@ gebiete:
       art: Bus
       lat: 47.306398
       lon: 11.682339
-      url: null
+      url: https://www.openstreetmap.org/node/3593395955
       fuss_min: 4
       herkunft: osm
     - name: Weerberg Auersäge
       art: Bus
       lat: 47.305184
       lon: 11.703541
-      url: null
+      url: https://www.openstreetmap.org/node/2367297829
       fuss_min: 5
       herkunft: osm
     - name: Pillberg, Hotel Frieden
       art: Bus
       lat: 47.318874
       lon: 11.720325
-      url: null
+      url: https://www.openstreetmap.org/node/290116415
       fuss_min: 7
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/1417436166
       name: null
       lat: 47.301821
       lon: 11.704243
-      url: null
+      url: https://www.openstreetmap.org/node/1417436166
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/175801655
       name: Parkplatz Grafenast
       lat: 47.32253
       lon: 11.721164
-      url: null
+      url: https://www.openstreetmap.org/way/175801655
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1737793389
+      name: null
+      lat: 47.346769
+      lon: 11.65522
+      url: https://www.openstreetmap.org/node/1737793389
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/292223494
+      name: null
+      lat: 47.308584
+      lon: 11.685164
+      url: https://www.openstreetmap.org/way/292223494
+      fuss_min: 9
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   steinberg-rofan:
@@ -139,54 +251,126 @@ gebiete:
       art: Bus
       lat: 47.510024
       lon: 11.70317
-      url: null
+      url: https://www.openstreetmap.org/node/331209411
       fuss_min: 1
       herkunft: osm
     - name: Abzw.Christlumlifte
       art: Bus
       lat: 47.510044
       lon: 11.703228
-      url: null
+      url: https://www.openstreetmap.org/node/1133841867
       fuss_min: 1
       herkunft: osm
     - name: Achenkirch, Sport Bußlehner
       art: Bus
       lat: 47.5103
       lon: 11.704197
-      url: null
+      url: https://www.openstreetmap.org/node/36759183
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/507816849
       name: null
       lat: 47.509991
       lon: 11.702902
-      url: null
+      url: https://www.openstreetmap.org/way/507816849
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/552891024
       name: null
       lat: 47.518275
       lon: 11.786169
-      url: null
+      url: https://www.openstreetmap.org/way/552891024
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/982017223
       name: null
       lat: 47.514655
       lon: 11.696045
-      url: null
+      url: https://www.openstreetmap.org/way/982017223
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/30070240
+      name: null
+      lat: 47.514066
+      lon: 11.697333
+      url: https://www.openstreetmap.org/way/30070240
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/833138736
+      name: null
+      lat: 47.540078
+      lon: 11.755402
+      url: https://www.openstreetmap.org/way/833138736
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1193411961
+      name: null
+      lat: 47.526906
+      lon: 11.702928
+      url: https://www.openstreetmap.org/way/1193411961
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/124911244
+      name: Parkplatz Talstation Christlum
+      lat: 47.512671
+      lon: 11.697623
+      url: https://www.openstreetmap.org/way/124911244
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/125538098
+      name: null
+      lat: 47.513832
+      lon: 11.69647
+      url: https://www.openstreetmap.org/way/125538098
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/127731848
+      name: null
+      lat: 47.520412
+      lon: 11.788678
+      url: https://www.openstreetmap.org/way/127731848
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/124991148
+      name: null
+      lat: 47.525468
+      lon: 11.706874
+      url: https://www.openstreetmap.org/way/124991148
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/127731827
+      name: null
+      lat: 47.521073
+      lon: 11.787817
+      url: https://www.openstreetmap.org/way/127731827
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/125016737
+      name: null
+      lat: 47.509284
+      lon: 11.708437
+      url: https://www.openstreetmap.org/way/125016737
+      fuss_min: 8
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Busslehner Sports
       lat: 47.511731
       lon: 11.69743
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/5310902030
+      osm: https://www.openstreetmap.org/node/5310902030
       auto_min: 2
       verleih_bestaetigt: false
       herkunft: osm

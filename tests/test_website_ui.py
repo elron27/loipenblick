@@ -402,9 +402,9 @@ def test_talprofil_nadelhoehe_folgt_der_ortshoehe(seite):
     """Hoeherer Ort steht weiter oben (kleineres y): Bayrischzell 800 m ueber Kreuth 780 m
     (die Liste zeigt nur die 10 naechsten Orte; Achensee faellt seit P48 heraus)."""
     seite.open("#/?demo=1")
-    seite.wait_for_selector("svg .s-l", state="attached")
+    seite.wait_for_selector("svg circle.kopf", state="attached")
     y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('svg a')].map(a =>
-        [a.querySelector('text').textContent, +a.querySelector('line').getAttribute('y1')]))""")
+        [a.querySelector('text').textContent, +a.querySelector('circle').getAttribute('cy')]))""")
     assert y["Bayrischzell"] < y["Kreuth"]
     assert y["Kreuth"] < y["Bad Wiessee"]  # 780 m gegen 730 m
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Verbindungsloipe V3</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.55394" lon="13.95627"><ele>839</ele></trkpt>
+<trkpt lat="47.55352" lon="13.95653"><ele>837</ele></trkpt>
+<trkpt lat="47.55301" lon="13.95666"><ele>835</ele></trkpt>
+<trkpt lat="47.55289" lon="13.957"><ele>834</ele></trkpt>
+<trkpt lat="47.55291" lon="13.95761"><ele>834</ele></trkpt>
+<trkpt lat="47.55283" lon="13.95841"><ele>834</ele></trkpt>
+<trkpt lat="47.55267" lon="13.95882"><ele>832</ele></trkpt>
+<trkpt lat="47.55257" lon="13.95906"><ele>832</ele></trkpt>
+<trkpt lat="47.55213" lon="13.95897"><ele>830</ele></trkpt>
+<trkpt lat="47.55187" lon="13.95897"><ele>830</ele></trkpt>
+<trkpt lat="47.55167" lon="13.95847"><ele>830</ele></trkpt>
+<trkpt lat="47.55136" lon="13.95759"><ele>829</ele></trkpt>
+<trkpt lat="47.55108" lon="13.95659"><ele>829</ele></trkpt>
+<trkpt lat="47.55066" lon="13.95514"><ele>827</ele></trkpt>
+<trkpt lat="47.55044" lon="13.95378"><ele>825</ele></trkpt>
+<trkpt lat="47.55038" lon="13.95322"><ele>824</ele></trkpt>
+<trkpt lat="47.55028" lon="13.95231"><ele>822</ele></trkpt>
+<trkpt lat="47.55026" lon="13.95168"><ele>822</ele></trkpt>
+<trkpt lat="47.55022" lon="13.95142"><ele>822</ele></trkpt>
+<trkpt lat="47.54991" lon="13.95124"><ele>822</ele></trkpt>
+<trkpt lat="47.54943" lon="13.95122"><ele>819</ele></trkpt>
+<trkpt lat="47.5493" lon="13.95133"><ele>820</ele></trkpt>
+<trkpt lat="47.54901" lon="13.95133"><ele>819</ele></trkpt>
+<trkpt lat="47.5488" lon="13.95117"><ele>819</ele></trkpt>
+<trkpt lat="47.54851" lon="13.95102"><ele>821</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		

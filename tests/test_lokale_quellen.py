@@ -213,8 +213,9 @@ def test_u36_index_nennt_regionen_mit_strecken(site):
     index = json.loads((site / "daten.json").read_text(encoding="utf-8"))
     mit = {r["slug"]: r["strecken_anzahl"] for r in index["regionen"] if r["strecken_anzahl"]}
     # Chiemgau, Tannheimer Tal und die tourinfra-Regionen von E-20
-    assert set(mit) == {"chiemgau", "ausserfern", "seefeld-mieming", "engadin", "davos-klosters", "goms",
+    assert set(mit) >= {"chiemgau", "ausserfern", "seefeld-mieming", "engadin", "davos-klosters", "goms",
                         "gasteinertal", "schladming-dachstein", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen", "fraenkische-schweiz"}  # P44, P45, P46
+    assert "ausseerland" in mit and "murau" in mit  # D28: steiermark.com-GPX
     assert mit["ausserfern"] >= 20
 
 
@@ -259,7 +260,20 @@ def test_p44_neue_quellen_nur_test_und_gebiete_vollstaendig():
     g = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     regionen = {r["slug"]: r for r in g["regionen"]}
     neu = [x for x in g["gebiete"] if x["region"] in ("bayerischer-wald", "fichtelgebirge")]
-    assert len(neu) == 16
+    assert len(neu) == 18  # 16 + Buechlberg und Geiersberg (Passauer Land, 09.12.)
     for x in neu:
         assert 48.5 < x["lat"] < 50.3 and 11.5 < x["lon"] < 13.9
         assert regionen[x["region"]]["land"] == "DE"
+
+
+# ---------- Passauer Land (tourinfra, 09.12.2026) ----------
+# Schnappschuss Runde 36: 52 Loipen, 50 davon schon im Bayerischen Wald; nur Buechlberg und Geiersberg werden uebernommen.
+
+@pytest.mark.req("P44", ak=1)
+def test_p44_passauer_land_nur_die_fehlenden_loipen():
+    r = lauf("passauer-land", TourinfraAdapter())
+    assert sorted(d.source_key for d in r.loipen) == ["101425", "46377"]
+    assert {d.gebiet_slug for d in r.loipen} == {"buechlberg", "geiersberg"}
+    assert not [w for w in r.warnungen if "gebiet_map" in w]
+    bw = {d.source_key for d in lauf("bayerischer-wald", TourinfraAdapter()).loipen}
+    assert not bw & {d.source_key for d in r.loipen}

@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   berwang:
     haltestellen:
@@ -8,54 +8,134 @@ gebiete:
       art: Bahn
       lat: 47.427764
       lon: 10.776815
-      url: null
+      url: https://www.openstreetmap.org/node/8386257269
       fuss_min: 1
       herkunft: osm
     - name: Almkopfbahn Bahnhof
       art: Bus
       lat: 47.427405
       lon: 10.777303
-      url: null
+      url: https://www.openstreetmap.org/node/3672148662
       fuss_min: 1
       herkunft: osm
     - name: Berwang, Thanellerkarbahn
       art: Bus
       lat: 47.408286
       lon: 10.738414
-      url: null
+      url: https://www.openstreetmap.org/node/5680414359
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1361729216
       name: null
       lat: 47.407854
       lon: 10.746955
-      url: null
+      url: https://www.openstreetmap.org/way/1361729216
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/30087140
       name: Thanellerkarlift
       lat: 47.409404
       lon: 10.73833
-      url: null
+      url: https://www.openstreetmap.org/way/30087140
       fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/30087291
+      name: Almkopfbahn Parkplatz
+      lat: 47.427356
+      lon: 10.776553
+      url: https://www.openstreetmap.org/way/30087291
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/101160855
+      name: null
+      lat: 47.427859
+      lon: 10.775859
+      url: https://www.openstreetmap.org/way/101160855
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/343482456
+      name: null
+      lat: 47.426885
+      lon: 10.777557
+      url: https://www.openstreetmap.org/way/343482456
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/160096818
+      name: null
+      lat: 47.4877
+      lon: 10.8441
+      url: https://www.openstreetmap.org/way/160096818
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/154075729
+      name: null
+      lat: 47.450236
+      lon: 10.755524
+      url: https://www.openstreetmap.org/way/154075729
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1117413517
+      name: null
+      lat: 47.409251
+      lon: 10.746547
+      url: https://www.openstreetmap.org/way/1117413517
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1568175138
+      name: null
+      lat: 47.442363
+      lon: 10.748613
+      url: https://www.openstreetmap.org/way/1568175138
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/130639519
+      name: null
+      lat: 47.407045
+      lon: 10.749295
+      url: https://www.openstreetmap.org/way/130639519
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: Parkplatz Tierpark
+      lat: 47.419467
+      lon: 10.796765
+      url: null
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/125744253
+      name: null
+      lat: 47.419404
+      lon: 10.787957
+      url: https://www.openstreetmap.org/way/125744253
+      fuss_min: 6
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Sport 2000
       lat: 47.40104
       lon: 10.883777
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/3995135994
+      osm: https://www.openstreetmap.org/node/3995135994
       auto_min: 8
       verleih_bestaetigt: true
       herkunft: osm
     - name: Skiverleih
       lat: 47.401874
       lon: 10.880453
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/4001361837
+      osm: https://www.openstreetmap.org/node/4001361837
       auto_min: 8
       verleih_bestaetigt: true
       herkunft: osm
@@ -63,7 +143,7 @@ gebiete:
       lat: 47.401647
       lon: 10.879816
       url: http://www.sport2000rent.at/de/rent/o210
-      osm: null
+      osm: https://www.openstreetmap.org/way/121901113
       auto_min: 8
       verleih_bestaetigt: true
       herkunft: osm
@@ -73,38 +153,118 @@ gebiete:
       art: Bus
       lat: 47.543759
       lon: 10.420717
-      url: null
+      url: https://www.openstreetmap.org/node/1561202787
       fuss_min: 2
       herkunft: osm
     - name: Jungholz, Jagdhof (AT)
       art: Bus
       lat: 47.57483
       lon: 10.444649
-      url: null
+      url: https://www.openstreetmap.org/node/331569770
       fuss_min: 5
       herkunft: osm
     - name: Jungholz, Habsbichl (A)
       art: Bus
       lat: 47.57713
       lon: 10.433888
-      url: null
+      url: https://www.openstreetmap.org/node/331306608
       fuss_min: 6
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/49219242
       name: null
       lat: 47.572547
       lon: 10.459367
-      url: null
+      url: https://www.openstreetmap.org/way/49219242
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/234856324
       name: null
       lat: 47.575347
       lon: 10.440438
-      url: null
+      url: https://www.openstreetmap.org/way/234856324
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/540515560
+      name: null
+      lat: 47.575796
+      lon: 10.440869
+      url: https://www.openstreetmap.org/way/540515560
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/540051579
+      name: null
+      lat: 47.572741
+      lon: 10.46136
+      url: https://www.openstreetmap.org/way/540051579
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/234856592
+      name: null
+      lat: 47.574897
+      lon: 10.441134
+      url: https://www.openstreetmap.org/way/234856592
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/147833927
+      name: Dorfparkplatz Unterjoch
+      lat: 47.546145
+      lon: 10.425278
+      url: https://www.openstreetmap.org/way/147833927
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/8974564095
+      name: null
+      lat: 47.544401
+      lon: 10.4298
+      url: https://www.openstreetmap.org/node/8974564095
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/144683592
+      name: Obergschwend
+      lat: 47.539661
+      lon: 10.414925
+      url: https://www.openstreetmap.org/way/144683592
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/405620731
+      name: null
+      lat: 47.537925
+      lon: 10.412995
+      url: https://www.openstreetmap.org/way/405620731
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/122705373
+      name: null
+      lat: 47.572802
+      lon: 10.448277
+      url: https://www.openstreetmap.org/way/122705373
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/128964189
+      name: Spieserlifte
+      lat: 47.535769
+      lon: 10.413755
+      url: https://www.openstreetmap.org/way/128964189
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/521656235
+      name: null
+      lat: 47.572747
+      lon: 10.450241
+      url: https://www.openstreetmap.org/way/521656235
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -114,32 +274,40 @@ gebiete:
       art: Bus
       lat: 47.28372
       lon: 10.605926
-      url: null
+      url: https://www.openstreetmap.org/node/1082966618
       fuss_min: 2
       herkunft: osm
     - name: Pfafflar Ort
       art: Bus
       lat: 47.282935
       lon: 10.62135
-      url: null
+      url: https://www.openstreetmap.org/node/1632091124
       fuss_min: 19
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: node/12151695570
       name: null
       lat: 47.368782
       lon: 10.686775
-      url: null
+      url: https://www.openstreetmap.org/node/12151695570
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/549370451
       name: null
       lat: 47.283339
       lon: 10.606536
-      url: null
+      url: https://www.openstreetmap.org/way/549370451
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/12559262326
+      name: null
+      lat: 47.370032
+      lon: 10.690081
+      url: https://www.openstreetmap.org/node/12559262326
+      fuss_min: 4
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   lechtal:
@@ -148,39 +316,119 @@ gebiete:
       art: Bus
       lat: 47.287625
       lon: 10.430562
-      url: null
+      url: https://www.openstreetmap.org/node/777225249
       fuss_min: 1
       herkunft: osm
     - name: Elbigenalp, Grünauerbrücke
       art: Bus
       lat: 47.281417
       lon: 10.420722
-      url: null
+      url: https://www.openstreetmap.org/node/777225692
       fuss_min: 1
       herkunft: osm
     - name: Gh Schwarzer Adler
       art: Bus
       lat: 47.247472
       lon: 10.305226
-      url: null
+      url: https://www.openstreetmap.org/node/1195347078
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/103259863
       name: null
       lat: 47.247242
       lon: 10.305124
-      url: null
+      url: https://www.openstreetmap.org/way/103259863
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/368166675
       name: null
       lat: 47.287061
       lon: 10.429708
-      url: null
+      url: https://www.openstreetmap.org/way/368166675
       fuss_min: 1
       gebuehr_text: null
+      herkunft: osm
+    - id: way/629971002
+      name: null
+      lat: 47.259494
+      lon: 10.372479
+      url: https://www.openstreetmap.org/way/629971002
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/722959270
+      name: null
+      lat: 47.270905
+      lon: 10.403601
+      url: https://www.openstreetmap.org/way/722959270
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1033786719
+      name: null
+      lat: 47.27172
+      lon: 10.403803
+      url: https://www.openstreetmap.org/way/1033786719
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1203296463
+      name: null
+      lat: 47.290686
+      lon: 10.438639
+      url: https://www.openstreetmap.org/way/1203296463
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/40090019
+      name: null
+      lat: 47.268318
+      lon: 10.537594
+      url: https://www.openstreetmap.org/way/40090019
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/103215262
+      name: null
+      lat: 47.243955
+      lon: 10.295554
+      url: https://www.openstreetmap.org/way/103215262
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/320854037
+      name: null
+      lat: 47.268404
+      lon: 10.536694
+      url: https://www.openstreetmap.org/way/320854037
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/440965950
+      name: null
+      lat: 47.27157
+      lon: 10.403063
+      url: https://www.openstreetmap.org/way/440965950
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/918775698
+      name: null
+      lat: 47.27178
+      lon: 10.410282
+      url: https://www.openstreetmap.org/way/918775698
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.259051
+      lon: 10.343956
+      url: null
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
   reutte:
@@ -189,47 +437,119 @@ gebiete:
       art: Bus
       lat: 47.470949
       lon: 10.681256
-      url: null
+      url: https://www.openstreetmap.org/node/1085338753
       fuss_min: 1
       herkunft: osm
     - name: Raintal
       art: Bus
       lat: 47.529748
       lon: 10.67439
-      url: null
+      url: https://www.openstreetmap.org/node/1724162788
       fuss_min: 1
       herkunft: osm
     - name: Gemeindeamt
       art: Bus
       lat: 47.5407
       lon: 10.680269
-      url: null
+      url: https://www.openstreetmap.org/node/933006963
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/29712439
       name: null
       lat: 47.472092
       lon: 10.718787
-      url: null
+      url: https://www.openstreetmap.org/way/29712439
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/33562333
       name: null
       lat: 47.517273
       lon: 10.689131
-      url: null
+      url: https://www.openstreetmap.org/way/33562333
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/93572458
       name: Schollenwiesenlift
       lat: 47.470405
       lon: 10.680859
-      url: null
+      url: https://www.openstreetmap.org/way/93572458
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/177184684
+      name: null
+      lat: 47.542605
+      lon: 10.637297
+      url: https://www.openstreetmap.org/way/177184684
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1203296450
+      name: null
+      lat: 47.541103
+      lon: 10.679924
+      url: https://www.openstreetmap.org/way/1203296450
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/144732940
+      name: null
+      lat: 47.471003
+      lon: 10.682332
+      url: https://www.openstreetmap.org/way/144732940
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1110940963
+      name: null
+      lat: 47.486016
+      lon: 10.689738
+      url: https://www.openstreetmap.org/way/1110940963
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/9988320035
+      name: null
+      lat: 47.471595
+      lon: 10.685111
+      url: https://www.openstreetmap.org/node/9988320035
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/93617251
+      name: P6
+      lat: 47.477792
+      lon: 10.683576
+      url: https://www.openstreetmap.org/way/93617251
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/763309198
+      name: null
+      lat: 47.514747
+      lon: 10.687825
+      url: https://www.openstreetmap.org/way/763309198
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/168913021
+      name: Besucherparkplatz
+      lat: 47.47306
+      lon: 10.715056
+      url: https://www.openstreetmap.org/way/168913021
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/763309200
+      name: null
+      lat: 47.513737
+      lon: 10.688098
+      url: https://www.openstreetmap.org/way/763309200
+      fuss_min: 6
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   tannheimer-tal:
@@ -238,38 +558,118 @@ gebiete:
       art: Bus
       lat: 47.498542
       lon: 10.554012
-      url: null
+      url: https://www.openstreetmap.org/node/420804786
       fuss_min: 2
       herkunft: osm
     - name: Neu Kienzen
       art: Bus
       lat: 47.499971
       lon: 10.506865
-      url: null
+      url: https://www.openstreetmap.org/node/454588478
       fuss_min: 2
       herkunft: osm
     - name: Lumberg/Campingplatz
       art: Bus
       lat: 47.509969
       lon: 10.556076
-      url: null
+      url: https://www.openstreetmap.org/node/1760612669
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/28388237
       name: null
       lat: 47.501293
       lon: 10.517003
-      url: null
+      url: https://www.openstreetmap.org/way/28388237
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/124974416
       name: null
       lat: 47.505874
       lon: 10.473794
-      url: null
+      url: https://www.openstreetmap.org/way/124974416
       fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/331991949
+      name: null
+      lat: 47.508037
+      lon: 10.475704
+      url: https://www.openstreetmap.org/way/331991949
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/97408919
+      name: null
+      lat: 47.498108
+      lon: 10.553813
+      url: https://www.openstreetmap.org/way/97408919
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/205408684
+      name: Talstation Krinnenalplift
+      lat: 47.486169
+      lon: 10.601742
+      url: https://www.openstreetmap.org/way/205408684
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/240323480
+      name: null
+      lat: 47.499174
+      lon: 10.521771
+      url: https://www.openstreetmap.org/way/240323480
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1190697381
+      name: null
+      lat: 47.498542
+      lon: 10.554255
+      url: https://www.openstreetmap.org/way/1190697381
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/26296949
+      name: P1
+      lat: 47.498648
+      lon: 10.522465
+      url: https://www.openstreetmap.org/way/26296949
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/30242714
+      name: Parkplatz West
+      lat: 47.498958
+      lon: 10.508804
+      url: https://www.openstreetmap.org/way/30242714
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1309734553
+      name: null
+      lat: 47.490454
+      lon: 10.522951
+      url: https://www.openstreetmap.org/way/1309734553
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/26296948
+      name: P1
+      lat: 47.498332
+      lon: 10.521826
+      url: https://www.openstreetmap.org/way/26296948
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/141859586
+      name: null
+      lat: 47.495349
+      lon: 10.555856
+      url: https://www.openstreetmap.org/way/141859586
+      fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
@@ -279,46 +679,126 @@ gebiete:
       art: Bus
       lat: 47.402028
       lon: 10.888916
-      url: null
+      url: https://www.openstreetmap.org/node/29923897
       fuss_min: 2
       herkunft: osm
     - name: Biberwier Camping Biberhof
       art: Bus
       lat: 47.383397
       lon: 10.902397
-      url: null
+      url: https://www.openstreetmap.org/node/286547634
       fuss_min: 2
       herkunft: osm
     - name: Camping Hofherr
       art: Bus
       lat: 47.402012
       lon: 10.888998
-      url: null
+      url: https://www.openstreetmap.org/node/2091502199
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/156174306
       name: null
       lat: 47.406351
       lon: 10.903558
-      url: null
+      url: https://www.openstreetmap.org/way/156174306
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/426431973
       name: null
       lat: 47.381139
       lon: 10.894348
-      url: null
+      url: https://www.openstreetmap.org/way/426431973
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/123448317
+      name: null
+      lat: 47.402178
+      lon: 10.888998
+      url: https://www.openstreetmap.org/way/123448317
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: Fischerhütte
+      lat: 47.402903
+      lon: 10.889467
+      url: null
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/374851932
+      name: null
+      lat: 47.380941
+      lon: 10.893038
+      url: https://www.openstreetmap.org/way/374851932
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/432748556
+      name: null
+      lat: 47.419716
+      lon: 10.928201
+      url: https://www.openstreetmap.org/way/432748556
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/521458783
+      name: null
+      lat: 47.406739
+      lon: 10.904624
+      url: https://www.openstreetmap.org/way/521458783
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/627352036
+      name: null
+      lat: 47.401276
+      lon: 10.919188
+      url: https://www.openstreetmap.org/way/627352036
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1093536871
+      name: null
+      lat: 47.398497
+      lon: 10.888778
+      url: https://www.openstreetmap.org/way/1093536871
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1093536862
+      name: null
+      lat: 47.398149
+      lon: 10.887364
+      url: https://www.openstreetmap.org/way/1093536862
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1117596791
+      name: null
+      lat: 47.38246
+      lon: 10.902117
+      url: https://www.openstreetmap.org/way/1117596791
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/521239777
+      name: null
+      lat: 47.397898
+      lon: 10.886806
+      url: https://www.openstreetmap.org/way/521239777
+      fuss_min: 4
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Leitner Sport
       lat: 47.401208
       lon: 10.919256
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/5076899380
+      osm: https://www.openstreetmap.org/node/5076899380
       auto_min: 1
       verleih_bestaetigt: true
       herkunft: osm
@@ -326,8 +806,8 @@ gebiete:
     - name: Sport 2000
       lat: 47.40104
       lon: 10.883777
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/3995135994
+      osm: https://www.openstreetmap.org/node/3995135994
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -335,8 +815,8 @@ gebiete:
     - name: Skiverleih
       lat: 47.401874
       lon: 10.880453
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/4001361837
+      osm: https://www.openstreetmap.org/node/4001361837
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -346,21 +826,21 @@ gebiete:
       art: Bus
       lat: 47.371028
       lon: 10.540714
-      url: null
+      url: https://www.openstreetmap.org/node/296293864
       fuss_min: 1
       herkunft: osm
     - name: Gemeindeamt
       art: Bus
       lat: 47.371089
       lon: 10.540771
-      url: null
+      url: https://www.openstreetmap.org/node/8108974583
       fuss_min: 1
       herkunft: osm
     - name: Gh Kreuz
       art: Bus
       lat: 47.369348
       lon: 10.539801
-      url: null
+      url: https://www.openstreetmap.org/node/1201390601
       fuss_min: 3
       herkunft: osm
     parkplaetze:
@@ -372,21 +852,93 @@ gebiete:
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/842728988
       name: null
       lat: 47.3352
       lon: 10.535916
-      url: null
+      url: https://www.openstreetmap.org/way/842728988
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1102754288
       name: null
       lat: 47.379517
       lon: 10.559471
-      url: null
+      url: https://www.openstreetmap.org/way/1102754288
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/421681505
+      name: null
+      lat: 47.367648
+      lon: 10.543672
+      url: https://www.openstreetmap.org/way/421681505
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/421681506
+      name: Frauenschuh Parkplatz
+      lat: 47.367021
+      lon: 10.541657
+      url: https://www.openstreetmap.org/way/421681506
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/421681507
+      name: Frauenschuh Parkplatz
+      lat: 47.36821
+      lon: 10.539422
+      url: https://www.openstreetmap.org/way/421681507
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1207020906
+      name: null
+      lat: 47.339169
+      lon: 10.542164
+      url: https://www.openstreetmap.org/way/1207020906
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/74942639
+      name: Parkplatz Gufelbrücke
+      lat: 47.357807
+      lon: 10.449464
+      url: https://www.openstreetmap.org/way/74942639
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1098649920
+      name: null
+      lat: 47.34065
+      lon: 10.541838
+      url: https://www.openstreetmap.org/way/1098649920
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1320819744
+      name: null
+      lat: 47.385439
+      lon: 10.560776
+      url: https://www.openstreetmap.org/way/1320819744
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1483353668
+      name: null
+      lat: 47.336483
+      lon: 10.53977
+      url: https://www.openstreetmap.org/way/1483353668
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1460333547
+      name: null
+      lat: 47.384123
+      lon: 10.560927
+      url: https://www.openstreetmap.org/way/1460333547
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
   warth:
@@ -395,38 +947,94 @@ gebiete:
       art: Bus
       lat: 47.268319
       lon: 10.127598
-      url: null
+      url: https://www.openstreetmap.org/node/3003087999
       fuss_min: 2
       herkunft: osm
     - name: Warth Jägeralpe
       art: Bus
       lat: 47.267404
       lon: 10.14952
-      url: null
+      url: https://www.openstreetmap.org/node/9280497942
       fuss_min: 4
       herkunft: osm
     - name: Hochkrumbach Gasthaus Adler
       art: Bus
       lat: 47.270619
       lon: 10.13411
-      url: null
+      url: https://www.openstreetmap.org/node/1209958126
       fuss_min: 8
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/41056022
       name: Parkplatz Saloberjet
       lat: 47.268211
       lon: 10.128332
-      url: null
+      url: https://www.openstreetmap.org/way/41056022
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/460395340
       name: Jägeralpe
       lat: 47.267385
       lon: 10.149138
-      url: null
+      url: https://www.openstreetmap.org/way/460395340
       fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/41055337
+      name: Parkplatz Jägeralp-Express
+      lat: 47.26813
+      lon: 10.147415
+      url: https://www.openstreetmap.org/way/41055337
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/41779029
+      name: Parkplatz Kälbelesee
+      lat: 47.266928
+      lon: 10.12375
+      url: https://www.openstreetmap.org/way/41779029
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/41779038
+      name: Parkplatz Saloberjet II
+      lat: 47.267817
+      lon: 10.126076
+      url: https://www.openstreetmap.org/way/41779038
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/41779014
+      name: Parkplatz Hochkrumbach
+      lat: 47.270249
+      lon: 10.132946
+      url: https://www.openstreetmap.org/way/41779014
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/10186417947
+      name: null
+      lat: 47.266945
+      lon: 10.12052
+      url: https://www.openstreetmap.org/node/10186417947
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/460768634
+      name: Parkplatz Hotel Adler
+      lat: 47.270523
+      lon: 10.13467
+      url: https://www.openstreetmap.org/way/460768634
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/460768635
+      name: null
+      lat: 47.270188
+      lon: 10.13565
+      url: https://www.openstreetmap.org/way/460768635
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -436,29 +1044,29 @@ gebiete:
       art: Bus
       lat: 47.415281
       lon: 10.582911
-      url: null
+      url: https://www.openstreetmap.org/node/66555871
       fuss_min: 4
       herkunft: osm
     - name: Oberdorf
       art: Bus
       lat: 47.415273
       lon: 10.582961
-      url: null
+      url: https://www.openstreetmap.org/node/2079581188
       fuss_min: 4
       herkunft: osm
     - name: Weißenbach, Doktorhaus
       art: Bus
       lat: 47.442247
       lon: 10.645703
-      url: null
+      url: https://www.openstreetmap.org/node/319754651
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/426199804
       name: Cafe Zur Alten Mühle
       lat: 47.41323
       lon: 10.582742
-      url: null
+      url: https://www.openstreetmap.org/way/426199804
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
@@ -468,6 +1076,62 @@ gebiete:
       lon: 10.636563
       url: null
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.447167
+      lon: 10.636581
+      url: null
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/11184300103
+      name: null
+      lat: 47.439225
+      lon: 10.646453
+      url: https://www.openstreetmap.org/node/11184300103
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/104520275
+      name: null
+      lat: 47.441229
+      lon: 10.642002
+      url: https://www.openstreetmap.org/way/104520275
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/851331824
+      name: null
+      lat: 47.441915
+      lon: 10.640575
+      url: https://www.openstreetmap.org/way/851331824
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/3718148969
+      name: null
+      lat: 47.408107
+      lon: 10.580929
+      url: https://www.openstreetmap.org/node/3718148969
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/6013607597
+      name: null
+      lat: 47.418743
+      lon: 10.586373
+      url: https://www.openstreetmap.org/node/6013607597
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/104523450
+      name: null
+      lat: 47.443974
+      lon: 10.642467
+      url: https://www.openstreetmap.org/way/104523450
+      fuss_min: 9
       gebuehr_text: null
       herkunft: osm
     verleih: []

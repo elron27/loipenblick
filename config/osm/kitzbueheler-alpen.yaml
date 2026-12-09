@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   brixental:
     haltestellen:
@@ -8,46 +8,70 @@ gebiete:
       art: Bus
       lat: 47.431223
       lon: 12.213323
-      url: null
+      url: https://www.openstreetmap.org/node/3284867506
       fuss_min: 3
       herkunft: osm
     - name: Westendorf in Tirol Gondelbahn
       art: Bus
       lat: 47.427651
       lon: 12.213557
-      url: null
+      url: https://www.openstreetmap.org/node/27149231
       fuss_min: 4
       herkunft: osm
     - name: Westendorf in Tirol Sennerei
       art: Bus
       lat: 47.432909
       lon: 12.214091
-      url: null
+      url: https://www.openstreetmap.org/node/1786246884
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/156984721
       name: null
       lat: 47.431983
       lon: 12.218438
-      url: null
+      url: https://www.openstreetmap.org/way/156984721
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: node/1786246893
       name: null
       lat: 47.432834
       lon: 12.216371
-      url: null
+      url: https://www.openstreetmap.org/node/1786246893
       fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/156888891
+      name: null
+      lat: 47.4319
+      lon: 12.213518
+      url: https://www.openstreetmap.org/way/156888891
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/331331764
+      name: null
+      lat: 47.431777
+      lon: 12.21545
+      url: https://www.openstreetmap.org/way/331331764
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1695101655
+      name: Parken Altersheim Westendorf
+      lat: 47.431113
+      lon: 12.211633
+      url: https://www.openstreetmap.org/node/1695101655
+      fuss_min: 6
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Snowsports
       lat: 47.4323
       lon: 12.21847
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/way/157403861
+      osm: https://www.openstreetmap.org/way/157403861
       auto_min: 1
       verleih_bestaetigt: true
       herkunft: osm
@@ -64,8 +88,8 @@ gebiete:
     - name: Skischule Kurz
       lat: 47.446538
       lon: 12.161894
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8632068012
+      osm: https://www.openstreetmap.org/node/8632068012
       auto_min: 8
       verleih_bestaetigt: true
       herkunft: osm
@@ -75,39 +99,47 @@ gebiete:
       art: Bus
       lat: 47.508903
       lon: 12.047548
-      url: null
+      url: https://www.openstreetmap.org/node/686895634
       fuss_min: 2
       herkunft: osm
     - name: Angerberg Unholzen
       art: Bus
       lat: 47.5082
       lon: 12.050972
-      url: null
+      url: https://www.openstreetmap.org/node/686895655
       fuss_min: 2
       herkunft: osm
     - name: Angerberg Sportzentrum
       art: Bus
       lat: 47.508851
       lon: 12.047657
-      url: null
+      url: https://www.openstreetmap.org/node/5817861659
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/112626292
       name: null
       lat: 47.519089
       lon: 12.033847
-      url: null
+      url: https://www.openstreetmap.org/way/112626292
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/315782048
       name: Schneerosental
       lat: 47.518158
       lon: 12.03558
-      url: null
+      url: https://www.openstreetmap.org/way/315782048
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/53376781
+      name: Sportzentrum
+      lat: 47.508699
+      lon: 12.048926
+      url: https://www.openstreetmap.org/way/53376781
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
   jochberg:
@@ -116,46 +148,62 @@ gebiete:
       art: Bus
       lat: 47.299967
       lon: 12.416502
-      url: null
+      url: https://www.openstreetmap.org/node/3024147082
       fuss_min: 4
       herkunft: osm
     - name: Pass Thurn Panoramabahn Mittelstation
       art: Bus
       lat: 47.300518
       lon: 12.409771
-      url: null
+      url: https://www.openstreetmap.org/node/21648369
       fuss_min: 10
       herkunft: osm
     - name: Pass Thurn Passhöhe
       art: Bus
       lat: 47.308414
       lon: 12.408606
-      url: null
+      url: https://www.openstreetmap.org/node/3024147091
       fuss_min: 17
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/94248850
       name: null
       lat: 47.300067
       lon: 12.415631
-      url: null
+      url: https://www.openstreetmap.org/way/94248850
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/158756839
       name: null
       lat: 47.300389
       lon: 12.411345
-      url: null
+      url: https://www.openstreetmap.org/way/158756839
       fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/322772624
+      name: null
+      lat: 47.29827
+      lon: 12.420206
+      url: https://www.openstreetmap.org/way/322772624
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/236658381
+      name: null
+      lat: 47.299737
+      lon: 12.409502
+      url: https://www.openstreetmap.org/way/236658381
+      fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Schiladl - Gwandladl
       lat: 47.378126
       lon: 12.418754
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8856125685
+      osm: https://www.openstreetmap.org/node/8856125685
       auto_min: 11
       verleih_bestaetigt: true
       herkunft: osm
@@ -165,62 +213,110 @@ gebiete:
       art: Bus
       lat: 47.472928
       lon: 12.3444
-      url: null
+      url: https://www.openstreetmap.org/node/2589251390
       fuss_min: 2
       herkunft: osm
     - name: Kitzbühel Hahnenkamm
       art: Bahn
       lat: 47.443327
       lon: 12.389989
-      url: null
+      url: https://www.openstreetmap.org/node/36634213
       fuss_min: 5
       herkunft: osm
     - name: Hahnenkamm Bahnhof
       art: Bus
       lat: 47.443816
       lon: 12.389874
-      url: null
+      url: https://www.openstreetmap.org/node/620546322
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1030021499
       name: null
       lat: 47.476794
       lon: 12.345128
-      url: null
+      url: https://www.openstreetmap.org/way/1030021499
       fuss_min: 4
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1073487604
       name: null
       lat: 47.47556
       lon: 12.340927
-      url: null
+      url: https://www.openstreetmap.org/way/1073487604
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1524460933
+      name: null
+      lat: 47.445106
+      lon: 12.389507
+      url: https://www.openstreetmap.org/way/1524460933
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/253106681
+      name: null
+      lat: 47.458266
+      lon: 12.363422
+      url: https://www.openstreetmap.org/way/253106681
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/251668791
+      name: Kurzparkzone
+      lat: 47.445078
+      lon: 12.39293
+      url: https://www.openstreetmap.org/way/251668791
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1510739726
+      name: null
+      lat: 47.446131
+      lon: 12.389943
+      url: https://www.openstreetmap.org/way/1510739726
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/397804878
+      name: null
+      lat: 47.499361
+      lon: 12.386324
+      url: https://www.openstreetmap.org/way/397804878
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1059742998
+      name: Kirchplatz
+      lat: 47.447375
+      lon: 12.389227
+      url: https://www.openstreetmap.org/way/1059742998
+      fuss_min: 10
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Stailerai
       lat: 47.496181
       lon: 12.395299
       url: https://www.stailerai.at
-      osm: null
+      osm: https://www.openstreetmap.org/node/10612818862
       auto_min: 4
       verleih_bestaetigt: true
       herkunft: osm
     - name: Schischule Schwaiger
       lat: 47.51301
       lon: 12.326465
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8879521475
+      osm: https://www.openstreetmap.org/node/8879521475
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
     - name: Schiladl - Gwandladl
       lat: 47.378126
       lon: 12.418754
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8856125685
+      osm: https://www.openstreetmap.org/node/8856125685
       auto_min: 14
       verleih_bestaetigt: true
       herkunft: osm
@@ -230,38 +326,118 @@ gebiete:
       art: Bus
       lat: 47.469673
       lon: 12.618354
-      url: null
+      url: https://www.openstreetmap.org/node/34026297
       fuss_min: 1
       herkunft: osm
     - name: Waidring Strub Ort
       art: Bus
       lat: 47.582962
       lon: 12.627226
-      url: null
+      url: https://www.openstreetmap.org/node/3996449371
       fuss_min: 1
       herkunft: osm
     - name: Hochfilzen Bergbahnen
       art: Bus
       lat: 47.478312
       lon: 12.612827
-      url: null
+      url: https://www.openstreetmap.org/node/4771819752
       fuss_min: 1
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/452980427
       name: null
       lat: 47.582878
       lon: 12.627365
-      url: null
+      url: https://www.openstreetmap.org/way/452980427
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/728816740
       name: null
       lat: 47.584724
       lon: 12.574802
-      url: null
+      url: https://www.openstreetmap.org/way/728816740
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1155373454
+      name: null
+      lat: 47.486483
+      lon: 12.524203
+      url: https://www.openstreetmap.org/way/1155373454
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1297677875
+      name: null
+      lat: 47.471049
+      lon: 12.621523
+      url: https://www.openstreetmap.org/way/1297677875
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1297677884
+      name: null
+      lat: 47.470669
+      lon: 12.622011
+      url: https://www.openstreetmap.org/way/1297677884
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1427061246
+      name: null
+      lat: 47.485896
+      lon: 12.524533
+      url: https://www.openstreetmap.org/way/1427061246
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/234531984
+      name: null
+      lat: 47.528029
+      lon: 12.573939
+      url: https://www.openstreetmap.org/way/234531984
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/323576689
+      name: Soportplatz
+      lat: 47.500038
+      lon: 12.561397
+      url: https://www.openstreetmap.org/way/323576689
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/471130283
+      name: Weissach loipe
+      lat: 47.482377
+      lon: 12.523754
+      url: https://www.openstreetmap.org/way/471130283
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/220703514
+      name: null
+      lat: 47.528418
+      lon: 12.573139
+      url: https://www.openstreetmap.org/way/220703514
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/100816362
+      name: null
+      lat: 47.529151
+      lon: 12.574327
+      url: https://www.openstreetmap.org/way/100816362
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/234531960
+      name: null
+      lat: 47.528696
+      lon: 12.574367
+      url: https://www.openstreetmap.org/way/234531960
+      fuss_min: 4
       gebuehr_text: null
       herkunft: osm
     verleih:
@@ -269,7 +445,7 @@ gebiete:
       lat: 47.467708
       lon: 12.550834
       url: https://www.koglersport.at/
-      osm: null
+      osm: https://www.openstreetmap.org/node/8904332262
       auto_min: 3
       verleih_bestaetigt: true
       herkunft: osm
@@ -280,21 +456,21 @@ gebiete:
       art: Bus
       lat: 47.558579
       lon: 12.419035
-      url: null
+      url: https://www.openstreetmap.org/node/3051148158
       fuss_min: 1
       herkunft: osm
     - name: Kirchdorf i. T. Vorderjager (B)
       art: Bus
       lat: 47.559356
       lon: 12.419069
-      url: null
+      url: https://www.openstreetmap.org/node/3051148159
       fuss_min: 1
       herkunft: osm
     - name: Kirchdorf i. T. Vorderjager (A)
       art: Bus
       lat: 47.559584
       lon: 12.418539
-      url: null
+      url: https://www.openstreetmap.org/node/3051148160
       fuss_min: 1
       herkunft: osm
     parkplaetze:
@@ -306,12 +482,92 @@ gebiete:
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/397804878
       name: null
       lat: 47.499361
       lon: 12.386324
-      url: null
+      url: https://www.openstreetmap.org/way/397804878
       fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/101809909
+      name: null
+      lat: 47.518374
+      lon: 12.448594
+      url: https://www.openstreetmap.org/way/101809909
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.499337
+      lon: 12.387095
+      url: null
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1085098134
+      name: null
+      lat: 47.575588
+      lon: 12.473957
+      url: https://www.openstreetmap.org/way/1085098134
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1085239910
+      name: null
+      lat: 47.558746
+      lon: 12.419468
+      url: https://www.openstreetmap.org/way/1085239910
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/446090531
+      name: Neuwirt
+      lat: 47.560905
+      lon: 12.451068
+      url: https://www.openstreetmap.org/way/446090531
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1085239908
+      name: null
+      lat: 47.558206
+      lon: 12.420443
+      url: https://www.openstreetmap.org/way/1085239908
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1330445114
+      name: null
+      lat: 47.580459
+      lon: 12.501361
+      url: https://www.openstreetmap.org/way/1330445114
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/250088602
+      name: null
+      lat: 47.52454
+      lon: 12.422412
+      url: https://www.openstreetmap.org/way/250088602
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/474221159
+      name: null
+      lat: 47.575893
+      lon: 12.477993
+      url: https://www.openstreetmap.org/way/474221159
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/3074629456
+      name: null
+      lat: 47.560716
+      lon: 12.415071
+      url: https://www.openstreetmap.org/node/3074629456
+      fuss_min: 5
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
@@ -319,15 +575,15 @@ gebiete:
       lat: 47.496181
       lon: 12.395299
       url: https://www.stailerai.at
-      osm: null
+      osm: https://www.openstreetmap.org/node/10612818862
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
     - name: Schischule Schwaiger
       lat: 47.51301
       lon: 12.326465
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8879521475
+      osm: https://www.openstreetmap.org/node/8879521475
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
@@ -335,7 +591,7 @@ gebiete:
       lat: 47.467708
       lon: 12.550834
       url: https://www.koglersport.at/
-      osm: null
+      osm: https://www.openstreetmap.org/node/8904332262
       auto_min: 14
       verleih_bestaetigt: true
       herkunft: osm

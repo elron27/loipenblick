@@ -1,7 +1,8 @@
 /* Loipenblick: statische Seite, liest nur die JSON-Dateien (B7). Kein Server, keine Datenbank. */
 (function () {
 "use strict";
-var WORT = {offen: "Offen", eingeschraenkt: "Eingeschränkt", geschlossen: "Geschlossen", unbekannt: "Unbekannt"};
+var WORT = {offen: "Offen", eingeschraenkt: "Eingeschränkt", geschlossen: "Geschlossen", unbekannt: "Unbekannt", nicht_angeboten: "Nicht angeboten"};
+function abg(l, f) { var t = l.abgeleitet && l.abgeleitet[f]; return t ? '<span class="fine">' + esc(t) + "</span>" : ""; }
 var SYM = {
   offen: '<path d="M20 6 9 17l-5-5"/>',
   eingeschraenkt: '<path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
@@ -242,6 +243,8 @@ function nahesterOrt() { return S.ort; }
 /* ---------- Talprofil ---------- */
 /* Talprofil-Beschriftung (U33): je Name eine Position, die keinen anderen Namen und keinen Nadelkopf
    ueberdeckt. Eingabe [{name, x, kopf}] (kopf = Mitte des Nadelkopfs), Ausgabe [{x, y, hoch, box}]. */
+/* Stecknadel (Stefan 09.12.: wichtiges Designelement): Kopf 44 px ueber dem Grat, senkrechter Stiel darunter; keine Verbindungslinien */
+var KOPF_ABSTAND = 44;
 var ZEICHEN_PX = 7.4, ZEILE_PX = 17;
 /* Textbreite echt messen (Schrift des Geraets), sonst schaetzen: geschaetzte Breiten passten nicht zu
    jeder Schrift, auf manchen Systemen ragte ein Name dann in eine Nachbarnadel (U33). */
@@ -258,28 +261,55 @@ function textBreite(t) {
   return t.length * ZEICHEN_PX + 8;
 }
 function beschriftung(punkte) {
-  var boxen = [], koepfe = punkte.map(function (p) { return {l: p.x - 11, r: p.x + 11, o: p.kopf - 11, u: p.kopf + 11}; });
+  var boxen = [], koepfe = punkte.map(function (p) { return {l: p.x - 11, r: p.x + 11, o: p.kopf - 11, u: p.kopf + KOPF_ABSTAND}; });
   function frei(b, eigen) {
     return boxen.every(function (a) { return b.r <= a.l || b.l >= a.r || b.u <= a.o || b.o >= a.u; }) &&
       koepfe.every(function (k, j) { return j === eigen || b.r <= k.l || b.l >= k.r || b.u <= k.o || b.o >= k.u; });
   }
   /* Nadeln mit tiefem Kopf zuerst: sie haben unten am wenigsten Platz */
   var reihe = punkte.map(function (p, i) { return i; }).sort(function (a, b) { return punkte[b].kopf - punkte[a].kopf || punkte[a].x - punkte[b].x; });
+  /* Ein langer Name darf auf zwei Zeilen umbrechen, damit er schmal genug bleibt, um ohne Linie zu seiner Nadel zu gehoeren */
+  function varianten(name) {
+    var v = [[name]], m = name.length / 2, best = -1;
+    for (var k = 0; k < name.length; k++) if ((name[k] === " " || (name[k] === "-" && k < name.length - 1)) && (best < 0 || Math.abs(k - m) < Math.abs(best - m))) best = k;
+    if (best > 0) v.push(name[best] === "-" ? [name.slice(0, best + 1), name.slice(best + 1)] : [name.slice(0, best), name.slice(best + 1)]);
+    var kurz = name.replace(/\s*\(.*$/, "");  /* Klammerzusatz weglassen, der volle Name steht im Tooltip */
+    if (kurz && kurz !== name) { v.push([kurz]); var w2 = varianten(kurz); if (w2.length > 1) v.push(w2[1]); }
+    var ersteswort = kurz.split(/[\s,-]+/)[0];  /* letzte Stufe: nur das erste Wort */
+    if (ersteswort && ersteswort !== kurz) v.push([ersteswort]);
+    return v;
+  }
   var aus = [];
   reihe.forEach(function (i) {
-    var p = punkte[i], w = textBreite(p.name), y0 = p.kopf - 18, wahl = null;
-    var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
-    /* Erst genau ueber der eigenen Nadel so hoch wie noetig, erst danach seitlich ausweichen: eine seitlich
-       verschobene Beschriftung braucht eine Verbindungslinie, und die sah in der Talsicht wie ein Streifen aus. */
-    [0, -1, 1].forEach(function (seite) {
-      for (var y = y0; y >= 14 && !wahl; y -= 6) {
-        var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
-        var b = {l: xx - w / 2, r: xx + w / 2, o: y - ZEILE_PX + 4, u: y + 4};
-        if (frei(b, i)) wahl = {x: xx, y: y, box: b};
-      }
+    var p = punkte[i], wahl = null;
+    /* Keine Linien im Talprofil (Stefan 08.12.): der Name steht ueber der eigenen Nadel so hoch wie noetig;
+       er rutscht nie zur Seite und wird bei Bedarf gekuerzt, damit er ohne Verbindungslinie eindeutig zu ihr gehoert. */
+    /* Ohne Linie gehoert ein Name nur dann zu seiner Nadel, wenn deren Kopf in seiner Breite liegt, nichts anderes
+       dazwischen steht und der Abstand klein ist (Tester 08.12.: Namen weit ueber Nachbarnadeln wirkten falsch). */
+    function eigene(bx) {
+      var k0 = koepfe[i], mx = (k0.l + k0.r) / 2;
+      if (mx < bx.l || mx > bx.r || k0.o - bx.u > 40) return false;
+      /* kein fremder Kopf in der Breite des Namens zwischen Name und eigenem Kopf, und keiner direkt darueber
+         (sonst liest sich der Name als Beschriftung des darueberliegenden Kopfs) */
+      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l - 6 || x > bx.r + 6 || k.u < bx.o - 34 || k.o > k0.o; });
+    }
+    varianten(p.name).forEach(function (zeilen) {
+      if (wahl) return;
+      var w = Math.max.apply(null, zeilen.map(textBreite)), h = zeilen.length * ZEILE_PX, y0 = p.kopf - 18;
+      var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
+      [0].forEach(function (seite) {
+        for (var y = y0; y - h + ZEILE_PX >= 10 && !wahl; y -= 6) {
+          var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
+          var bx = {l: xx - w / 2, r: xx + w / 2, o: y - h + 4, u: y + 4};
+          if (Math.abs(xx - p.x) <= 20 && frei(bx, i) && eigene(bx)) wahl = {x: xx, y: y, box: bx, zeilen: zeilen};
+        }
+      });
     });
-    if (!wahl) { var b = {l: x - w / 2, r: x + w / 2, o: 14 - ZEILE_PX + 4, u: 18}; wahl = {x: x, y: 14, box: b}; }
-    wahl.hoch = wahl.y < y0 - 1 || Math.abs(wahl.x - p.x) > 1;
+    if (!wahl) {  // Notloesung: einzeilig ganz oben
+      var w1 = textBreite(p.name), x1 = Math.max(w1 / 2 + 2, Math.min(900 - w1 / 2 - 2, p.x));
+      wahl = {x: x1, y: 14, box: {l: x1 - w1 / 2, r: x1 + w1 / 2, o: 14 - ZEILE_PX + 4, u: 18}, zeilen: [p.name]};
+    }
+    wahl.hoch = true;
     boxen.push(wahl.box); aus[i] = wahl;
   });
   return aus;
@@ -313,21 +343,16 @@ function talprofil(gebiete, schnee) {
   s += '<path class="s-ridge" d="' + q + 'L900 340Z"/><path class="s-rim" d="' + rim + '"/>';
   /* Namen so tief wie moeglich direkt ueber der Nadel. Kollision wird zweidimensional geprueft (Breite
      und Hoehe des Textes, Nadelkoepfe), weil die Nadeln je nach Ortshoehe verschieden hoch stehen. Wer
-     ausweichen muss, rueckt nach oben und Verbindungslinie nur, wenn er einer anderen Nadel naeher stuende (U33, Issue #94). */
-  var lage = beschriftung(sorted.map(function (g, i) { return {name: g.name, x: px[i], kopf: py[i] - 44}; }));
+     ausweichen muss, rueckt nach oben und nie eine Linie (U33, Stefan 08.12.). */
+  var lage = beschriftung(sorted.map(function (g, i) { return {name: g.name, x: px[i], kopf: py[i] - KOPF_ABSTAND}; }));
   sorted.forEach(function (g, i) {
     var y = py[i], X = px[i], b = lage[i];
     var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
-    /* Linie nur, wenn der Name sonst zu einer anderen Nadel zu gehoeren schiene (Issue #94: sonst sind es
-       kleine Striche ohne erkennbaren Sinn) */
-    var naechste = 0, dmin = Infinity;
-    sorted.forEach(function (h, k) { var d = Math.hypot(px[k] - b.x, py[k] - 44 - (b.y - 4)); if (d < dmin) { dmin = d; naechste = k; } });
-    s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - 40) + '" stroke-width="1.5"/>' +
-      (naechste !== i ? '<line class="s-l s-f" x1="' + X + '" y1="' + (y - 55) + '" x2="' + b.x + '" y2="' + (b.y + 4) + '" stroke-width="1"/>' : "") +
-      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - 44) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
+    s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
+      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
-      '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + esc(g.name) + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
+      '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
   return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
 }
@@ -529,6 +554,11 @@ function streckeHerkunft(l) {
 /* U49: Zusatzangaben einer Loipe (D21): Hoehe, Dauer, Merkmale als Text-Etiketten, Einstiege, Herkunft */
 var MERKMAL = {einkehr: "Einkehr", familientauglich: "familientauglich", hoehenloipe: "Höhenloipe", bergbahn: "mit Bergbahn erreichbar",
   schneesicher: "schneesicher", hundeloipe: "Hunde erlaubt", kunstschnee: "Kunstschnee", nachtloipe: "Nachtloipe", kostenlos: "kostenlos"};
+/* D28: Herkunft einer Angabe, die nicht aus der Loipenquelle stammt (Hand, OSM, berechnet) */
+function kernVon(l, feld) {
+  var v = l.kern_von && l.kern_von[feld];
+  return v && (v.hinweis || HERKUNFT[v.herkunft]) ? '<span class="fine">' + esc(v.hinweis || HERKUNFT[v.herkunft]) + "</span>" : "";
+}
 var HERKUNFT = {quelle: "laut Quelle", hand: "von Hand recherchiert", osm: "laut OpenStreetMap", berechnet: "aus dem Höhenmodell berechnet"};
 function dauerText(min) { return min >= 60 ? Math.floor(min / 60) + " h " + (min % 60 ? (min % 60) + " min" : "") : min + " min"; }
 function herkunftText(d, felder) {
@@ -610,6 +640,7 @@ function anreiseHtml(l) {
     var teile = ["Gebühr: " + (x.gebuehr_text || (x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt"))];
     if (x.entfernung_m != null) teile.push(x.entfernung_m < 50 ? "am Loipenstart" : (x.entfernung_m < 1000 ? Math.round(x.entfernung_m) + " m" : zahl(x.entfernung_m / 1000) + " km") + " vom Loipenstart");
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
+    if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));
     if (x.quelle === "OpenStreetMap") teile.push("laut OpenStreetMap, nicht von der Loipenquelle bestätigt");
     return '<li class="glass"><span><b>' + esc(x.name) + '</b><br><span class="fine">' + esc(teile.join(" · ")) + '</span></span><a class="btn" href="' + esc(navLink(x.lat, x.lon)) + '" rel="noopener">Navigation</a></li>';
   }).join("");
@@ -643,7 +674,7 @@ function zeichneLoipe(l) {
     view.innerHTML = '<p><a href="#/gebiet/' + esc(g.slug) + '">← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber unplausibel.</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb geschlossen, bis die Quelle es belegt.</p>" : "") +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
-      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km == null ? "unbekannt" : zahl(l.gespurt_km) + " km") + '</b></div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b></div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b></div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit) + '</b></div><div class="glass"><small>Technik</small><b>' + esc(l.technik) + '</b></div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? "unbekannt" : l.rundkurs ? "ja" : "nein") + '</b></div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "unbekannt" : l.nachtloipe ? "ja" : "nein") + "</b></div></div>" +
+      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? "≈ " + zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? "keine Angabe" : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? "keine Angabe" : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>Hinweis des Betreibers:</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
       lmPlatz("l:" + l.id) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
