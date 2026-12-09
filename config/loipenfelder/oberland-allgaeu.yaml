@@ -41,6 +41,10 @@ quellen:
     fischen-oberdorf-maderhalm-loipe: {rundkurs: true, schwierigkeit: mittel, hinweis: 'Loipenplan: Oberdorferrunde 6,1 km, "teils anspruchsvoll", Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
     obermaiselstein-oberdorf-maderhalm-loipe: {rundkurs: true, schwierigkeit: mittel, hinweis: 'Loipenplan: Oberdorferrunde 6,1 km, "teils anspruchsvoll", Runde', url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09'}
     ofterschwang-sonnenalp-loipe: {schwierigkeit: leicht, technik: beides, hinweis: 'allgaeu.de: leicht, klassisch und Skating; Parkplatz Tiefenberg kostenlos (Koordinate fehlt)', url: 'https://www.allgaeu.de/en/sonnenalp-trail-cross-country-skiing-in-ofterschwang-1', geprueft_am: '2026-12-09'}
+  kleinwalsertal:
+    # kleinwalsertal.com, Uebersicht der Loipen: Schwarzwasserloipe 5 Rundkurse, nur klassisch
+    kwt-7647: {laenge_km: 6.8, rundkurs: true, hinweis: 'kleinwalsertal.com: Egg-Runde 6,8 km, Rundkurs der Schwarzwasserloipe', url: 'https://www.kleinwalsertal.com/en/discover-kleinwalsertal/ski-resorts-kleinwalsertal/cross-country-trails-kleinwalsertal', geprueft_am: '2026-12-09'}
+    kwt-7646: {laenge_km: 3.8, rundkurs: true, hinweis: 'kleinwalsertal.com: Küren-Runde 3,8 km, Rundkurs der Schwarzwasserloipe', url: 'https://www.kleinwalsertal.com/en/discover-kleinwalsertal/ski-resorts-kleinwalsertal/cross-country-trails-kleinwalsertal', geprueft_am: '2026-12-09'}
 gebiete:
   # Flutlicht: der Loipenplan nennt als einzige beleuchtete Loipe die Nachtlanglaufloipe (Di bis Do 18 bis 20 Uhr); alle anderen Loipen sind unbeleuchtet.
   hoernerdoerfer: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan nennt nur eine beleuchtete Loipe'}
