@@ -25,3 +25,9 @@ tests/fixtures/recherche-2026-12-02/frankenwald/winter.html https://www.frankenw
 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
 tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+
+# Runde 36 (09.12.2026): Regionalentwicklung Oberland (Schneebericht Oberland); Frage: Loipenstatus je Loipe, Datenstruktur, Nutzungsbedingungen
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/robots.txt https://www.regionalentwicklung-oberland.de/robots.txt
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/schneebericht.html https://www.regionalentwicklung-oberland.de/schneebericht/
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/impressum.html https://www.regionalentwicklung-oberland.de/impressum/
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/datenschutz.html https://www.regionalentwicklung-oberland.de/datenschutz/
