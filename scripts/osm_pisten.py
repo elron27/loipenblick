@@ -65,8 +65,8 @@ def main() -> int:
                     antwort = json.loads(roh)
                 except ValueError:
                     import re
-                    meldung = " ".join(re.findall(r"<p>(.*?)</p>|<strong[^>]*>(.*?)</strong>", roh, re.S)[0] if re.findall(r"<p>(.*?)</p>|<strong[^>]*>(.*?)</strong>", roh, re.S) else [roh[-300:]])
-                    raise RuntimeError(f"keine JSON-Antwort: {meldung[:300]}") from None
+                    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", roh))
+                    raise RuntimeError(f"keine JSON-Antwort: {text[-500:]}") from None
                 break
             except Exception as e:  # naechsten Spiegel versuchen
                 print(f"{name}: {vorlage.split('/api/')[0]}: {e}", file=sys.stderr)
