@@ -10,11 +10,10 @@ var SYM = {
   unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
 };
 /* U50: geschlossen und unbekannt muessen auf Karte und Talprofil unterscheidbar sein, nicht zweimal grau.
-   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit gestricheltem Rand und Fragezeichen. */
+   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
 var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#d9837c", unbekannt: "#eef3f6"};
 /* Linienfarben der Strecken: auf hellen und abgedunkelten Kacheln mindestens 3:1 */
 var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#b4534c", unbekannt: "#6b7f8e"};
-var STRICH = {unbekannt: "3 9"};
 /* Zeichen im Marker und im Nadelkopf (ohne <circle>, damit nur der Kopf selbst ein Kreis ist) */
 var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="M12 6v7M12 18h.01"/>',
   geschlossen: '<path d="M17 7 7 17M7 7l10 10"/>', unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
@@ -350,7 +349,7 @@ function talprofil(gebiete, schnee) {
     var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
     s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
-      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + (best === "unbekannt" ? ' stroke-dasharray="3.5 2.5"' : "") + "/>" +
+      '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + "/>" +
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
       '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
@@ -536,7 +535,7 @@ function miniKarteZeichnen(l) {
   var el = document.getElementById("minimap"); if (!el) return;
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
   var m = grundkarte(el, {scrollWheelZoom: false}), gruppe = [];
-  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: LINIE[l.status], weight: 6, opacity: .95, dashArray: STRICH[l.status]}).addTo(m));
+  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: LINIE[l.status], weight: 6, opacity: .95}).addTo(m));
   var start = pts.length ? (Array.isArray(pts[0][0]) ? pts[0][0] : pts[0]) : [l.lat, l.lon];
   gruppe.push(L.marker(start, {icon: punktIcon(l.status, null, l.name + ", Start")}).addTo(m));
   (l.parken || []).forEach(function (p) {
@@ -674,7 +673,7 @@ function zeichneLoipe(l) {
     view.innerHTML = '<p><a href="#/gebiet/' + esc(g.slug) + '">← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber unplausibel.</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb geschlossen, bis die Quelle es belegt.</p>" : "") +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
-      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? "≈ " + zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? "keine Angabe" : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? "keine Angabe" : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
+      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? "≈ " + zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>Hinweis des Betreibers:</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
       lmPlatz("l:" + l.id) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
@@ -776,7 +775,7 @@ function seiteKarte(q) {
       var st = S.strecken[slug] || {};
       Object.keys(st).forEach(function (id) {
         var l = ids[id]; if (!l || st[id].length < 2) return;
-        var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1, dashArray: STRICH[l.status]}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
+        var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
         linien.push({pl: pl, l: l});
         if (KARTE_FILTER[l.status] !== false) pl.addTo(m);
       });

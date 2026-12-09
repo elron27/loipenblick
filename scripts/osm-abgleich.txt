@@ -1,1 +1,2 @@
-# Aendern startet den Workflow OSM-Abgleich (.github/workflows/osm.yml). Lauf 2: 20.11.2026, Overpass-Server nach Ausfall nicht wieder fragen
+# Aendern startet den Workflow OSM-Abgleich (.github/workflows/osm.yml). Lauf BW 09.12.2026: nur die Baden-Wuerttemberg-Quellen
+# (erledigt 09.12.) quellen: hochschwarzwald loipenportal-nordschwarzwald freudenstadt-loipen alb-sphaere

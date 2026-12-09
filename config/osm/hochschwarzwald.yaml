@@ -1,0 +1,152 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-09'
+gebiete:
+  hochschwarzwald:
+    haltestellen:
+    - name: Kalte Herberge
+      art: Bus
+      lat: 47.999924
+      lon: 8.196315
+      url: https://www.openstreetmap.org/node/1974919337
+      fuss_min: 0
+      herkunft: osm
+    - name: Langenordnach Rathaus
+      art: Bus
+      lat: 47.954717
+      lon: 8.197388
+      url: https://www.openstreetmap.org/node/221044824
+      fuss_min: 1
+      herkunft: osm
+    - name: Inselklause
+      art: Bus
+      lat: 48.117428
+      lon: 8.212283
+      url: https://www.openstreetmap.org/node/254088086
+      fuss_min: 1
+      herkunft: osm
+    parkplaetze:
+    - id: null
+      name: null
+      lat: 48.038238
+      lon: 8.175238
+      url: null
+      fuss_min: 0
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1794998584
+      name: null
+      lat: 47.857658
+      lon: 8.205809
+      url: https://www.openstreetmap.org/node/1794998584
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/12285697197
+      name: null
+      lat: 47.734837
+      lon: 8.22371
+      url: https://www.openstreetmap.org/node/12285697197
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/29982119
+      name: Wanderparkplatz Hüsli
+      lat: 47.793335
+      lon: 8.246477
+      url: https://www.openstreetmap.org/way/29982119
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/41952734
+      name: Wanderparkplatz Rinken
+      lat: 47.887379
+      lon: 8.030167
+      url: https://www.openstreetmap.org/way/41952734
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/61399888
+      name: null
+      lat: 47.949701
+      lon: 8.255
+      url: https://www.openstreetmap.org/way/61399888
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/99835619
+      name: Skilift Haldenköpfle
+      lat: 47.886536
+      lon: 7.894438
+      url: https://www.openstreetmap.org/way/99835619
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/120360243
+      name: Parkplatz Sportplatz
+      lat: 47.824843
+      lon: 8.185832
+      url: https://www.openstreetmap.org/way/120360243
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/122767234
+      name: null
+      lat: 48.079141
+      lon: 8.158269
+      url: https://www.openstreetmap.org/way/122767234
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/130564238
+      name: null
+      lat: 47.754197
+      lon: 8.303955
+      url: https://www.openstreetmap.org/way/130564238
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/141525991
+      name: null
+      lat: 47.970398
+      lon: 8.122575
+      url: https://www.openstreetmap.org/way/141525991
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/178767711
+      name: Parkplatz Äule 1
+      lat: 47.827212
+      lon: 8.086508
+      url: https://www.openstreetmap.org/way/178767711
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Intersport Ski-Hirt Service Center am Notschrei
+      lat: 47.875703
+      lon: 7.911918
+      url: https://www.ski-hirt.de/
+      osm: https://www.openstreetmap.org/node/2170331895
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 1
+    - name: Ski Mark
+      lat: 48.008658
+      lon: 8.095891
+      url: http://www.ski-nordicwalking.de/
+      osm: https://www.openstreetmap.org/way/163975722
+      auto_min: 2
+      verleih_bestaetigt: false
+      herkunft: osm
+      fuss_min: 9
+    - name: Ski Mark
+      lat: 48.008646
+      lon: 8.095864
+      url: http://www.ski-nordicwalking.de/
+      osm: null
+      auto_min: 2
+      verleih_bestaetigt: false
+      herkunft: osm
+      fuss_min: 9

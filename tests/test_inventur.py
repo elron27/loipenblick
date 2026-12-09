@@ -48,3 +48,16 @@ def test_kreis_zuordnung_und_luecke_gegen_gebiet():
     k = je_kreis(ergebnis)[0]
     assert k["kreis"] == "Landkreis X" and k["netze"] == 2 and k["km"] > k["km_abgedeckt"] > 0
     assert "Landkreis X" in als_markdown("Bayern", ergebnis)
+
+
+def test_d28_netz_attribute_aus_tags_und_verlauf():
+    from loipen.inventur import netz_attribute
+    runde = zeile({"type": "Feature", "properties": {"piste:type": "nordic", "piste:grooming": "classic", "piste:difficulty": "easy", "lit": "yes"},
+                   "geometry": {"type": "LineString", "coordinates": [[11.7, 47.7], [11.72, 47.7], [11.72, 47.71], [11.7, 47.71], [11.7, 47.7005]]}})
+    skate = weg(47.70, 11.70, laenge_grad=0.01, **{"piste:grooming": "skating", "piste:difficulty": "advanced"})
+    a = netz_attribute(lies_wege("\n".join([runde, skate])))
+    assert a["technik"] == "beides" and a["schwierigkeit"] == "leicht" and a["nachtloipe"] is True and a["rundkurs"] is True
+    leer = netz_attribute(lies_wege(weg(47.7, 11.7)))
+    assert leer["technik"] is None and leer["schwierigkeit"] is None and leer["nachtloipe"] is None and leer["rundkurs"] is False
+    getaggt = netz_attribute(lies_wege(weg(47.7, 11.7, lit="no")))
+    assert getaggt["nachtloipe"] is False

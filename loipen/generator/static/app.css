@@ -95,6 +95,8 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .lg{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:980px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lp{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere;gap:4px 12px;padding:14px 16px;align-items:center;color:inherit;text-decoration:none}
+/* U32: bei hunderten Zeilen kosten Unschärfe und Einblend-Animation je Zeile die Startzeit, daher flach */
+.lg .lp{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
 .lp:hover{border-color:var(--cy)}.lp .n{font-weight:700}.lp .d{color:var(--mute);font-size:14px;grid-column:1/-1}
 .leer{padding:22px;color:var(--mute)}
 /* Karte */
@@ -103,6 +105,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .mapw #map{position:absolute;inset:0;z-index:0}
 .mapw .sel{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;padding:14px 16px;background:var(--solid);z-index:1000}
 .mapw .sel{scroll-margin-bottom:96px}
+.mapw .sel{animation:none}/* #99: Einblend-Animation liess die Schliessen-Flaeche kurz auf 43,99 px schrumpfen */
 .mapw .sel[hidden]{display:none}
 .mapw .sel .zu{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:14px;color:var(--ink);cursor:pointer}
 .mapw .sel .zu:hover{background:var(--line)}
@@ -112,11 +115,11 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .minimap{height:340px;max-width:760px;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin:6px 0;z-index:0}
 .leaflet-container{font:inherit;background:var(--bg2)}
 .leaflet-container a{color:var(--link,#0a6ea8)}
-/* U50: Marker sichtbar 28 px (Buendel 38 px) in einer 44-px-Tippflaeche; geschlossen rot mit Kreuz, unbekannt hell gestrichelt */
+/* U50: Marker sichtbar 28 px (Buendel 38 px) in einer 44-px-Tippflaeche; geschlossen rot mit Kreuz, unbekannt hell/grau mit durchgezogenem Rand */
 .mkw{display:grid;place-items:center;cursor:pointer}
 .mk,.mkc{display:grid;place-items:center;border-radius:50%;border:2px solid #0b2231;box-sizing:border-box;cursor:pointer;color:#04141f;font-weight:800;font-size:13px}
 .mk{width:28px;height:28px}.mkc{width:38px;height:38px}
-.mk[data-s="unbekannt"],.mkc[data-s="unbekannt"]{border:2px dashed #3d4b57;color:#3d4b57}
+.mk[data-s="unbekannt"],.mkc[data-s="unbekannt"]{border:2px solid #3d4b57;color:#3d4b57}
 .mk svg{display:block}
 .legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:8px 14px;list-style:none;font-size:13px;color:var(--ink)}
 .legende li{display:inline-flex;align-items:center;gap:6px}

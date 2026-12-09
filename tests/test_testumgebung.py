@@ -86,13 +86,14 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
     #   (achensee ist abgelehnt, B30) dolomiti-nordicski, opendatahub, engadin, davos-klosters, goms, gastein, ramsau, seefeld-tourinfra, myswitzerland
     assert session.scalar(select(func.count()).select_from(Loipe)) == 253 + 75 + 26 + 9 + 7 + 4 + 69 + 701 + 71 + 5 + 6 + 21 + 49 + 22 + 23 + 118 + 190 \
         + 27 + 15 + 2 \
+        + 75 \
         + 58 \
         + 108 + 36 + 39 + 15 + 42 + 42 + 340 + 15 + 6 + 89 \
         + 7 + 6 + 10 \
         + 6 + 14 + 11 + 11 + 10 + 20 \
         + 40 + 7 + 7 \
         + 59 + 21 \
-        + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 43 + 6 + 26 \
+        + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 42 + 6 + 26 \
         + 12 + 39 + 42 + 140 + 2  # Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Schwäbische Alb, Hochschwarzwald
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
 

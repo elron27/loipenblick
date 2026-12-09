@@ -1,15 +1,15 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   gibswil:
     haltestellen: []
     parkplaetze:
-    - id: null
+    - id: node/1588933017
       name: null
       lat: 47.304989
       lon: 8.895177
-      url: null
+      url: https://www.openstreetmap.org/node/1588933017
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm

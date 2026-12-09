@@ -1,0 +1,1 @@
+{"query": "{getActivityListing(first:100,after:0,filter:\"{\\\"$and\\\":[{\\\"category__id\\\":\\\"47802\\\"}]}\",defaultLanguage:\"de\"){totalCount edges{node{id status length title difficulty generalCondition nightTrackAvailable lengthClassicPrepared lengthSkatingPrepared imxLastChange regions{... on object_ActivityRegion{id name}}}}}}"}

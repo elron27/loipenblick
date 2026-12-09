@@ -60,7 +60,8 @@ def test_p48_geschlossen_mit_stand_schneehoehe_und_spurlaenge():
     assert all(d.quelle_aktualisiert_at is not None for d in e.loipen)
     ellmau = next(d for d in e.loipen if d.name == "Ellmaurunde")
     assert ellmau.laenge_km == 5.1 and ellmau.technik == Technik.BEIDES
-    assert ellmau.quelle_aktualisiert_at.date().isoformat() == "2026-12-07"
+    # Stand wechselt mit jedem neuen Schnappschuss (07.12. -> 08.12., Lauf vom 09.12.): nur der Zeitraum zaehlt
+    assert "2026-12-07" <= ellmau.quelle_aktualisiert_at.date().isoformat() <= "2026-12-31"
 
 
 @pytest.mark.req("P48", ak=3)

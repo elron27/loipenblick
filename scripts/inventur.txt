@@ -1,3 +1,5 @@
 # Aenderung startet den Workflow Inventur (.github/workflows/inventur.yml). Lauf 1: 02.12.2026
 # Lauf 2: 02.12.2026, GWDG-Spiegel ergaenzt
 # Lauf 3: 02.12.2026, Hoehe der Netzmitte (Copernicus GLO-30)
+# Lauf 4: 09.12.2026, D28: Technik, Schwierigkeit, Beleuchtung, Rundkurs, Start je Netz
+# Lauf 5: 09.12.2026, requirements.txt im Workflow (loipen.ableitung braucht sqlalchemy)

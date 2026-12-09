@@ -399,14 +399,14 @@ def test_u15_jede_gebietsseite_zeigt_mindestens_3_tage_vorhersage(seite):
 
 
 def test_talprofil_nadelhoehe_folgt_der_ortshoehe(seite):
-    """Hoeherer Ort steht weiter oben (kleineres y): Bayrischzell 800 m ueber Kreuth 780 m
-    (die Liste zeigt nur die 10 naechsten Orte; Achensee faellt seit P48 heraus)."""
+    """Hoeherer Ort steht weiter oben (kleineres y): Kreuth 780 m ueber Bad Wiessee 730 m ueber Valley 620 m
+    (die Liste zeigt nur die 10 naechsten Orte; Achensee faellt seit P48, Bayrischzell seit P52 heraus)."""
     seite.open("#/?demo=1")
     seite.wait_for_selector("svg circle.kopf", state="attached")
     y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('svg a')].map(a =>
         [a.querySelector('text').textContent, +a.querySelector('circle').getAttribute('cy')]))""")
-    assert y["Bayrischzell"] < y["Kreuth"]
     assert y["Kreuth"] < y["Bad Wiessee"]  # 780 m gegen 730 m
+    assert y["Bad Wiessee"] < y["Valley"]  # 730 m gegen 620 m
 
 
 def test_vorhersage_zeigt_wettersymbole_mit_text(seite):

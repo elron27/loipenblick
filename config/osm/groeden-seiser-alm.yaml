@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   alta-badia:
     haltestellen:
@@ -8,39 +8,119 @@ gebiete:
       art: Bus
       lat: 46.553292
       lon: 11.96804
-      url: null
+      url: https://www.openstreetmap.org/node/916334119
       fuss_min: 2
       herkunft: osm
     - name: Corvara, Pré Surega
       art: Bus
       lat: 46.551116
       lon: 11.86624
-      url: null
+      url: https://www.openstreetmap.org/node/3958788998
       fuss_min: 4
       herkunft: osm
     - name: Corvara, Boé
       art: Bus
       lat: 46.548272
       lon: 11.872008
-      url: null
+      url: https://www.openstreetmap.org/node/441150165
       fuss_min: 6
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/890153615
       name: null
       lat: 46.553984
       lon: 11.967096
-      url: null
+      url: https://www.openstreetmap.org/way/890153615
       fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/70123339
+      name: null
+      lat: 46.553373
+      lon: 11.968448
+      url: https://www.openstreetmap.org/way/70123339
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/225956638
+      name: null
+      lat: 46.550553
+      lon: 11.871031
+      url: https://www.openstreetmap.org/way/225956638
+      fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     - id: null
       name: null
-      lat: 46.553373
-      lon: 11.968448
+      lat: 46.55146
+      lon: 11.871392
       url: null
       fuss_min: 2
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/42161379
+      name: null
+      lat: 46.549934
+      lon: 11.87102
+      url: https://www.openstreetmap.org/way/42161379
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1283018620
+      name: null
+      lat: 46.549547
+      lon: 11.869886
+      url: https://www.openstreetmap.org/way/1283018620
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/42211547
+      name: null
+      lat: 46.553303
+      lon: 11.871326
+      url: https://www.openstreetmap.org/way/42211547
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/42161380
+      name: null
+      lat: 46.549003
+      lon: 11.871828
+      url: https://www.openstreetmap.org/way/42161380
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/42161381
+      name: null
+      lat: 46.548953
+      lon: 11.870941
+      url: https://www.openstreetmap.org/way/42161381
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/42211549
+      name: null
+      lat: 46.553771
+      lon: 11.871107
+      url: https://www.openstreetmap.org/way/42211549
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 46.551645
+      lon: 11.874414
+      url: null
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/42212646
+      name: null
+      lat: 46.548431
+      lon: 11.873717
+      url: https://www.openstreetmap.org/way/42212646
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
   groeden:
@@ -49,39 +129,87 @@ gebiete:
       art: Bus
       lat: 46.550385
       lon: 11.715136
-      url: null
+      url: https://www.openstreetmap.org/node/7592890821
       fuss_min: 2
       herkunft: osm
     - name: Val - Langental - Vallunga
       art: Bus
       lat: 46.55877
       lon: 11.767105
-      url: null
+      url: https://www.openstreetmap.org/node/4336965691
       fuss_min: 8
       herkunft: osm
     - name: Col
       art: Bus
       lat: 46.559916
       lon: 11.762459
-      url: null
+      url: https://www.openstreetmap.org/node/143440972
       fuss_min: 11
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/255994108
       name: Val - Langental - Vallunga
       lat: 46.564113
       lon: 11.772915
-      url: null
+      url: https://www.openstreetmap.org/way/255994108
       fuss_min: 3
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/255994109
       name: null
       lat: 46.564104
       lon: 11.771587
-      url: null
+      url: https://www.openstreetmap.org/way/255994109
       fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/192327236
+      name: P1
+      lat: 46.55149
+      lon: 11.716496
+      url: https://www.openstreetmap.org/way/192327236
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/255159930
+      name: null
+      lat: 46.551206
+      lon: 11.714008
+      url: https://www.openstreetmap.org/way/255159930
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 46.551275
+      lon: 11.718472
+      url: null
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/239217317
+      name: Frates
+      lat: 46.557873
+      lon: 11.767153
+      url: https://www.openstreetmap.org/way/239217317
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/689454234
+      name: null
+      lat: 46.553015
+      lon: 11.720331
+      url: https://www.openstreetmap.org/way/689454234
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/700818365
+      name: null
+      lat: 46.558439
+      lon: 11.768798
+      url: https://www.openstreetmap.org/way/700818365
+      fuss_min: 9
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   seiser-alm:
@@ -90,39 +218,119 @@ gebiete:
       art: Bus
       lat: 46.540509
       lon: 11.645656
-      url: null
+      url: https://www.openstreetmap.org/node/497249817
       fuss_min: 1
       herkunft: osm
     - name: Compatsch
       art: Bus
       lat: 46.540121
       lon: 11.617958
-      url: null
+      url: https://www.openstreetmap.org/node/497249813
       fuss_min: 3
       herkunft: osm
     - name: Saltria
       art: Bus
       lat: 46.531511
       lon: 11.669467
-      url: null
+      url: https://www.openstreetmap.org/node/4268226227
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1190191801
       name: null
       lat: 46.542951
       lon: 11.61766
-      url: null
+      url: https://www.openstreetmap.org/way/1190191801
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/371682239
       name: null
       lat: 46.5408
       lon: 11.616107
-      url: null
+      url: https://www.openstreetmap.org/way/371682239
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: node/3709220666
+      name: null
+      lat: 46.563407
+      lon: 11.562788
+      url: https://www.openstreetmap.org/node/3709220666
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/96095936
+      name: P2
+      lat: 46.539858
+      lon: 11.617191
+      url: https://www.openstreetmap.org/way/96095936
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/427624142
+      name: null
+      lat: 46.539739
+      lon: 11.618475
+      url: https://www.openstreetmap.org/way/427624142
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/3709214265
+      name: null
+      lat: 46.564459
+      lon: 11.560785
+      url: https://www.openstreetmap.org/node/3709214265
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1502226986
+      name: null
+      lat: 46.531983
+      lon: 11.670073
+      url: https://www.openstreetmap.org/way/1502226986
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/3709214266
+      name: null
+      lat: 46.565025
+      lon: 11.560078
+      url: https://www.openstreetmap.org/node/3709214266
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/102154308
+      name: null
+      lat: 46.567052
+      lon: 11.559996
+      url: https://www.openstreetmap.org/way/102154308
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/537528162
+      name: null
+      lat: 46.562871
+      lon: 11.557377
+      url: https://www.openstreetmap.org/way/537528162
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1124748413
+      name: null
+      lat: 46.52886
+      lon: 11.668118
+      url: https://www.openstreetmap.org/way/1124748413
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1253345279
+      name: null
+      lat: 46.566349
+      lon: 11.562384
+      url: https://www.openstreetmap.org/way/1253345279
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
   villnoess:
@@ -131,37 +339,37 @@ gebiete:
       art: Bus
       lat: 46.660052
       lon: 11.752043
-      url: null
+      url: https://www.openstreetmap.org/node/265674570
       fuss_min: 1
       herkunft: osm
     - name: Zanser Alm - Malga Zannes
       art: Bus
       lat: 46.63578
       lon: 11.765667
-      url: null
+      url: https://www.openstreetmap.org/node/2401834770
       fuss_min: 1
       herkunft: osm
     - name: Sportzone - Zona Sportiva
       art: Bus
       lat: 46.732897
       lon: 11.782298
-      url: null
+      url: https://www.openstreetmap.org/node/5218201639
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/817843951
       name: null
       lat: 46.660231
       lon: 11.752042
-      url: null
+      url: https://www.openstreetmap.org/way/817843951
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/888365230
       name: null
       lat: 46.635725
       lon: 11.765514
-      url: null
+      url: https://www.openstreetmap.org/way/888365230
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
@@ -172,5 +380,45 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/13961868401
+      name: null
+      lat: 46.634886
+      lon: 11.764243
+      url: https://www.openstreetmap.org/node/13961868401
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/9961603679
+      name: null
+      lat: 46.660612
+      lon: 11.749093
+      url: https://www.openstreetmap.org/node/9961603679
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/997867657
+      name: null
+      lat: 46.660663
+      lon: 11.746835
+      url: https://www.openstreetmap.org/way/997867657
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/997867658
+      name: null
+      lat: 46.660588
+      lon: 11.746172
+      url: https://www.openstreetmap.org/way/997867658
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1190470813
+      name: null
+      lat: 46.63626
+      lon: 11.75824
+      url: https://www.openstreetmap.org/way/1190470813
+      fuss_min: 8
+      gebuehr_text: null
       herkunft: osm
     verleih: []

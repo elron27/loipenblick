@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   la-chaux-de-fonds:
     haltestellen:
@@ -8,46 +8,126 @@ gebiete:
       art: Bus
       lat: 47.102667
       lon: 6.829502
-      url: null
+      url: https://www.openstreetmap.org/node/375994897
       fuss_min: 1
       herkunft: osm
     - name: Théâtre
       art: Bus
       lat: 47.102027
       lon: 6.828811
-      url: null
+      url: https://www.openstreetmap.org/node/7286510635
       fuss_min: 1
       herkunft: osm
     - name: Conservatoire
       art: Bus
       lat: 47.102096
       lon: 6.827868
-      url: null
+      url: https://www.openstreetmap.org/node/434098594
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1375084864
       name: null
       lat: 47.102566
       lon: 6.829361
-      url: null
+      url: https://www.openstreetmap.org/way/1375084864
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1375084865
       name: null
       lat: 47.102101
       lon: 6.829041
-      url: null
+      url: https://www.openstreetmap.org/way/1375084865
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375084871
+      name: null
+      lat: 47.102635
+      lon: 6.830501
+      url: https://www.openstreetmap.org/way/1375084871
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375084950
+      name: null
+      lat: 47.103074
+      lon: 6.828555
+      url: https://www.openstreetmap.org/way/1375084950
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1379293234
+      name: null
+      lat: 47.102138
+      lon: 6.829793
+      url: https://www.openstreetmap.org/way/1379293234
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/6003479586
+      name: null
+      lat: 47.101403
+      lon: 6.830733
+      url: https://www.openstreetmap.org/node/6003479586
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1370706728
+      name: null
+      lat: 47.103402
+      lon: 6.827616
+      url: https://www.openstreetmap.org/way/1370706728
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1374967140
+      name: null
+      lat: 47.103809
+      lon: 6.827917
+      url: https://www.openstreetmap.org/way/1374967140
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375084843
+      name: null
+      lat: 47.101116
+      lon: 6.828207
+      url: https://www.openstreetmap.org/way/1375084843
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375085015
+      name: null
+      lat: 47.103156
+      lon: 6.826928
+      url: https://www.openstreetmap.org/way/1375085015
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375950837
+      name: null
+      lat: 47.101797
+      lon: 6.826612
+      url: https://www.openstreetmap.org/way/1375950837
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1375950839
+      name: null
+      lat: 47.102474
+      lon: 6.826578
+      url: https://www.openstreetmap.org/way/1375950839
+      fuss_min: 3
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Skiverleih
       lat: 47.072975
       lon: 6.8699
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/3948350659
+      osm: https://www.openstreetmap.org/node/3948350659
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
@@ -57,38 +137,78 @@ gebiete:
       art: Bus
       lat: 47.210595
       lon: 7.005515
-      url: null
+      url: https://www.openstreetmap.org/node/983858568
       fuss_min: 3
       herkunft: osm
     - name: Les Breuleux
       art: Bahn
       lat: 47.210667
       lon: 7.005562
-      url: null
+      url: https://www.openstreetmap.org/node/3081154401
       fuss_min: 4
       herkunft: osm
     - name: Les Breuleux Est
       art: Bus
       lat: 47.209143
       lon: 7.011425
-      url: null
+      url: https://www.openstreetmap.org/node/11635252286
       fuss_min: 6
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/237949656
       name: null
       lat: 47.210671
       lon: 7.00728
-      url: null
+      url: https://www.openstreetmap.org/way/237949656
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1125068520
       name: null
       lat: 47.210466
       lon: 7.00527
-      url: null
+      url: https://www.openstreetmap.org/way/1125068520
       fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/672473989
+      name: null
+      lat: 47.208799
+      lon: 7.006099
+      url: https://www.openstreetmap.org/way/672473989
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/216482138
+      name: null
+      lat: 47.209328
+      lon: 7.003147
+      url: https://www.openstreetmap.org/way/216482138
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/306493643
+      name: null
+      lat: 47.20954
+      lon: 7.00243
+      url: https://www.openstreetmap.org/way/306493643
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/672473988
+      name: null
+      lat: 47.208006
+      lon: 7.005166
+      url: https://www.openstreetmap.org/way/672473988
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1552459999
+      name: null
+      lat: 47.215043
+      lon: 7.003971
+      url: https://www.openstreetmap.org/way/1552459999
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []
@@ -98,47 +218,119 @@ gebiete:
       art: Bus
       lat: 47.255102
       lon: 6.998962
-      url: null
+      url: https://www.openstreetmap.org/node/11634643756
       fuss_min: 2
       herkunft: osm
     - name: Route de France
       art: Bus
       lat: 47.256165
       lon: 6.995214
-      url: null
+      url: https://www.openstreetmap.org/node/2825962865
       fuss_min: 4
       herkunft: osm
     - name: Saignelégier
       art: Bahn
       lat: 47.254557
       lon: 6.994184
-      url: null
+      url: https://www.openstreetmap.org/node/745346356
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/107121600
       name: null
       lat: 47.254118
       lon: 6.997648
-      url: null
+      url: https://www.openstreetmap.org/way/107121600
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/107121603
       name: null
       lat: 47.254176
       lon: 6.998405
-      url: null
+      url: https://www.openstreetmap.org/way/107121603
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/277904975
       name: null
       lat: 47.255981
       lon: 6.997775
-      url: null
+      url: https://www.openstreetmap.org/way/277904975
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/832736702
+      name: null
+      lat: 47.255762
+      lon: 6.996885
+      url: https://www.openstreetmap.org/way/832736702
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/230111930
+      name: null
+      lat: 47.253397
+      lon: 6.997597
+      url: https://www.openstreetmap.org/way/230111930
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1073407372
+      name: null
+      lat: 47.254898
+      lon: 6.994842
+      url: https://www.openstreetmap.org/way/1073407372
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/278175919
+      name: null
+      lat: 47.257297
+      lon: 6.996561
+      url: https://www.openstreetmap.org/way/278175919
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/124348982
+      name: null
+      lat: 47.254983
+      lon: 6.994041
+      url: https://www.openstreetmap.org/way/124348982
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230111929
+      name: null
+      lat: 47.251126
+      lon: 7.000162
+      url: https://www.openstreetmap.org/way/230111929
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/2828444144
+      name: null
+      lat: 47.258588
+      lon: 6.992987
+      url: https://www.openstreetmap.org/node/2828444144
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/85276759
+      name: null
+      lat: 47.251067
+      lon: 7.001632
+      url: https://www.openstreetmap.org/way/85276759
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230111924
+      name: null
+      lat: 47.252161
+      lon: 7.003845
+      url: https://www.openstreetmap.org/way/230111924
+      fuss_min: 8
+      gebuehr_text: null
       herkunft: osm
     verleih: []
   saignelegier:
@@ -147,46 +339,118 @@ gebiete:
       art: Bus
       lat: 47.255102
       lon: 6.998962
-      url: null
+      url: https://www.openstreetmap.org/node/11634643756
       fuss_min: 2
       herkunft: osm
     - name: Route de France
       art: Bus
       lat: 47.256165
       lon: 6.995214
-      url: null
+      url: https://www.openstreetmap.org/node/2825962865
       fuss_min: 4
       herkunft: osm
     - name: Saignelégier
       art: Bahn
       lat: 47.254557
       lon: 6.994184
-      url: null
+      url: https://www.openstreetmap.org/node/745346356
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/107121600
       name: null
       lat: 47.254118
       lon: 6.997648
-      url: null
+      url: https://www.openstreetmap.org/way/107121600
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/107121603
       name: null
       lat: 47.254176
       lon: 6.998405
-      url: null
+      url: https://www.openstreetmap.org/way/107121603
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/277904975
       name: null
       lat: 47.255981
       lon: 6.997775
-      url: null
+      url: https://www.openstreetmap.org/way/277904975
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/832736702
+      name: null
+      lat: 47.255762
+      lon: 6.996885
+      url: https://www.openstreetmap.org/way/832736702
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/230111930
+      name: null
+      lat: 47.253397
+      lon: 6.997597
+      url: https://www.openstreetmap.org/way/230111930
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1073407372
+      name: null
+      lat: 47.254898
+      lon: 6.994842
+      url: https://www.openstreetmap.org/way/1073407372
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/278175919
+      name: null
+      lat: 47.257297
+      lon: 6.996561
+      url: https://www.openstreetmap.org/way/278175919
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/124348982
+      name: null
+      lat: 47.254983
+      lon: 6.994041
+      url: https://www.openstreetmap.org/way/124348982
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230111929
+      name: null
+      lat: 47.251126
+      lon: 7.000162
+      url: https://www.openstreetmap.org/way/230111929
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/2828444144
+      name: null
+      lat: 47.258588
+      lon: 6.992987
+      url: https://www.openstreetmap.org/node/2828444144
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/85276759
+      name: null
+      lat: 47.251067
+      lon: 7.001632
+      url: https://www.openstreetmap.org/way/85276759
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230111924
+      name: null
+      lat: 47.252161
+      lon: 7.003845
+      url: https://www.openstreetmap.org/way/230111924
+      fuss_min: 8
+      gebuehr_text: null
       herkunft: osm
     verleih: []
