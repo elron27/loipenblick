@@ -43,3 +43,20 @@ def test_gebietsvorgabe_und_parken_ohne_koordinate_nimmt_loipenstart_als_geschae
     ohne = loipe()  # ohne Loipenstart kein Parkplatz ohne Koordinate
     loipenfelder.ergaenze(ohne, "q", "k", None, hand, gebiet_slug="g")
     assert ohne["parken"] == []
+
+
+@pytest.mark.req("D27", ak=[1])
+def test_alle_handdateien_sind_gueltig_und_belegt():
+    from pathlib import Path
+
+    erlaubt = {"schwierigkeit": {"leicht", "mittel", "schwer"}, "technik": {"klassisch", "skating", "beides"}}
+    index = loipenfelder.lade(Path(__file__).resolve().parent.parent / "config")
+    assert index
+    for schluessel, h in index.items():
+        assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
+        assert h.get("geprueft_am"), schluessel
+        for feld, werte in erlaubt.items():
+            assert h.get(feld) in (None, *werte), (schluessel, feld)
+        for feld in ("rundkurs", "nachtloipe"):
+            assert h.get(feld) in (None, True, False), (schluessel, feld)
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel

@@ -103,6 +103,90 @@ quellen:
       hinweis: Netz aus acht Schleifen (Loops) (leicht bis schwer); Stadionrunde beleuchtet Di bis Do 17 bis 20 Uhr
       url: https://www.berchtesgaden.de/touren/langlaufzentrum-aschauerweiher-bischofswiesen
       geprueft_am: '2026-12-09'
+  chiemgau:
+    # Inzell: Seiten von chiemsee-chiemgau.info und inzell.de nennen "schwer"
+    '41452':
+      schwierigkeit: schwer
+      hinweis: Seite nennt schwer, Beschreibung mittelschwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-oberlandloipe
+      geprueft_am: '2026-12-09'
+    '85668':
+      schwierigkeit: schwer
+      hinweis: Seite nennt schwer, Beschreibung mittelschwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-unterlandloipe
+      geprueft_am: '2026-12-09'
+    '85841':
+      schwierigkeit: schwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-ausserlandloipe
+      geprueft_am: '2026-12-09'
+    '86355':
+      schwierigkeit: schwer
+      url: https://www.inzell.de/inzell-runde
+      geprueft_am: '2026-12-09'
+    # Reit im Winkl, Achental, Schleching: chiemsee-chiemgau.info (Startort = Parkplatz am Startort, Koordinate = Loipenstart)
+    '73244':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: 'Seite: Connection, Strecke von A nach B; Start am Parkplatz Seegatterl'
+      parken: [{name: Parkplatz Seegatterl}]
+      url: https://www.chiemsee-chiemgau.info/en/cross-country-trail-seegatterl-winklmoos-alm
+      geprueft_am: '2026-12-09'
+    '34609':
+      schwierigkeit: schwer
+      url: https://www.chiemsee-chiemgau.info/en/no-4-cross-country-trail-aktiv
+      geprueft_am: '2026-12-09'
+    '88875':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: Strecke von Grassau ueber Marquartstein nach Schleching
+      url: https://www.chiemsee-chiemgau.info/achentalloipe
+      geprueft_am: '2026-12-09'
+    '101427':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: Verbindungsloipe
+      url: https://www.chiemsee-chiemgau.info/verbindungsloipe-niedernfels-lanzing
+      geprueft_am: '2026-12-09'
+    '118339':
+      rundkurs: false
+      hinweis: Verbindung zwischen Uebungsloipe und Dammloipe
+      url: https://www.chiemsee-chiemgau.info/verbindung-uebungsloipedammloipe
+      geprueft_am: '2026-12-09'
+    '45988':
+      parken: [{name: Parkplatz Winklmoosalm}]
+      hinweis: 'Startort laut Seite: Winklmoosalm'
+      url: https://www.chiemsee-chiemgau.info/en/no-7-cross-country-trail-grenzland
+      geprueft_am: '2026-12-09'
+    '71121':
+      parken: [{name: Parkplatz Winklmoosalm}]
+      hinweis: 'Startort laut Seite: Winklmoos-Alm'
+      url: https://www.chiemsee-chiemgau.info/en/no-14-cross-country-trail-moarlack
+      geprueft_am: '2026-12-09'
+    '69487':
+      parken: [{name: Parkplatz Hemmersuppenalm}]
+      hinweis: 'Startort laut Seite: Hemmersuppenalm'
+      url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-hemmersuppenalm-skating-10-km
+      geprueft_am: '2026-12-09'
+    '279226':
+      parken: [{name: Parkplatz Hemmersuppenalm}]
+      hinweis: 'Startort laut Seite: Hemmersuppenalm'
+      url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-kurz-hemmersuppenalm-skating-5-km
+      geprueft_am: '2026-12-09'
+    '69492':
+      parken: [{name: Parkplatz Hemmersuppenalm}]
+      hinweis: 'Startort laut Seite: Hemmersuppenalm'
+      url: https://www.chiemsee-chiemgau.info/en/nr8a-panorama-loipe-kurz-hemmersuppenalm-klassisch-5km
+      geprueft_am: '2026-12-09'
+    '279217':
+      parken: [{name: Parkplatz Hemmersuppenalm}]
+      hinweis: 'Startort laut Seite: Hemmersuppenalm'
+      url: https://www.chiemsee-chiemgau.info/en/nr-8-panorama-loipe-hemmersuppenalm-klassisch-10-km
+      geprueft_am: '2026-12-09'
+    '73851':
+      parken: [{name: Parkplatz Seegatterl}]
+      hinweis: 'Startort laut Seite: Seegatterl'
+      url: https://www.chiemsee-chiemgau.info/en/nr-6a-weitsee-loipe-klassisch-skating-5-km
+      geprueft_am: '2026-12-09'
 gebiete:
   bayrischzell:
     technik: beides
