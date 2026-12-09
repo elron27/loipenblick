@@ -20,6 +20,10 @@
 # (erledigt) osm-loipen --auszug austria --region oetztal-pitztal --region oberland-arlberg --region fuschlseeregion --region gasteinertal --region lungau --region nassfeld-gailtal --region weissensee --region ausseerland --region gesaeuse --region hochsteiermark --region lipizzanerheimat --region murtal --region oststeiermark --region murau --region schladming-dachstein
 
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet (liest keine neuen Detailseiten)
+# Lauf 14 (09.12.2026, D28) erfolgreich: osm (Schweiz, Liechtenstein, Suedtirol, 22 Regionen)
+# (erledigt) osm --region drei-zinnen --region eggental --region eisacktal-wipptal --region groeden-seiser-alm --region pustertal --region vinschgau-meran --region cortina-comelico --region basel-jura --region berner-oberland --region freiburg --region davos-klosters --region engadin --region graubuenden --region jura-drei-seen-land --region ostschweiz --region tessin --region waadtlaender-alpen --region goms --region wallis --region zentralschweiz --region zuercher-oberland --region liechtenstein
+
+# Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
 tourinfra
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
 osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
