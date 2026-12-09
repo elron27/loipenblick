@@ -205,6 +205,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
+- [x] 09.12. Live-Pruefung: HTTP 403 einer Quelle (kleinwalsertal.com sperrt den Runner) ist nur noch eine Warnung im Bericht, der Lauf bleibt grün; Test in `test_testumgebung.py` – PR (dieser)
 - [x] 30.11. Allgäu-Restgebiete geprüft (Liste von loipen-allgaeu.de, 46 Seiten per Schnappschuss) und Kempten sowie Leutkirch als Ortsseiten `nur_test` angebunden – dieser PR
 - [x] 05.12. Langläufer-Meldungen Anzeige nach Design B (eingeklappt, von Stefan gewählt): Zeitleiste, Formular „Ich war heute da“, beanstanden, auf Loipen- und Gebietsseite; 6 Browser-Tests – PR #101
 - [x] 05.12. Stefan wählte Design B für die Langläufer-Meldungen, Wunsch: eingeklappt
