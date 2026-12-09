@@ -83,6 +83,7 @@ quellen:
       url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
       geprueft_am: '2026-12-09'
     laiming:
+      schwierigkeit: leicht
       nachtloipe: false
       hinweis: Seite nennt keine Beleuchtung
       url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
@@ -92,14 +93,14 @@ quellen:
       technik: beides
       schwierigkeit: schwer
       rundkurs: true
-      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal
+      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal; Technik nur als Loipe fuer Skater und Klassische beschrieben
       url: https://web.destination.one/en/tour/valepper-almen-trails
       geprueft_am: '2026-12-09'
     '1333':
       technik: beides
       schwierigkeit: schwer
       rundkurs: true
-      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal
+      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal; Technik nur als Loipe fuer Skater und Klassische beschrieben
       url: https://web.destination.one/en/tour/valepper-almen-trails
       geprueft_am: '2026-12-09'
     '3024':   # Hoamatsau-Loipe: leicht, 2 km, Rundweg ab Kurvenlift Spitzingsee
