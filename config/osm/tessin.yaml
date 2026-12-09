@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   bosco-gurin:
     haltestellen:
@@ -8,24 +8,40 @@ gebiete:
       art: Bus
       lat: 46.316158
       lon: 8.493158
-      url: null
+      url: https://www.openstreetmap.org/node/691047799
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/364700656
       name: null
       lat: 46.316208
       lon: 8.492906
-      url: null
+      url: https://www.openstreetmap.org/way/364700656
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/301148415
       name: null
       lat: 46.315751
       lon: 8.494499
-      url: null
+      url: https://www.openstreetmap.org/way/301148415
       fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/361290297
+      name: null
+      lat: 46.315165
+      lon: 8.489372
+      url: https://www.openstreetmap.org/way/361290297
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/12122572868
+      name: null
+      lat: 46.318845
+      lon: 8.494907
+      url: https://www.openstreetmap.org/node/12122572868
+      fuss_min: 6
+      gebuehr_text: null
       herkunft: osm
     verleih: []

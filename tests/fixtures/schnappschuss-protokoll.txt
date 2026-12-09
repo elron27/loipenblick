@@ -1787,6 +1787,7 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 200   304717 tests/fixtures/recherche-2026-12-09/tourinfra/fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
 # Lauf 2026-12-09 11:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 
+# Lauf 2026-12-09 13:03 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 # Lauf 2026-12-09 13:10 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 
 # Lauf 2026-12-09 16:14 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
@@ -1794,4 +1795,5 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 # Lauf 2026-12-09 16:09 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 
 # Lauf 2026-12-09 18:37 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+# Lauf 2026-12-09 18:42 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 
