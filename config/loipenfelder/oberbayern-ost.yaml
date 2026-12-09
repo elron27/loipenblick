@@ -59,11 +59,26 @@ quellen:
       url: https://www.aschau.de/langlauf
       geprueft_am: '2026-12-09'
   fischbachau:
+    a-point-hundham:   # Fischbachau - Elbach - Hundham: 17,5 km, schwer, Skater und Klassische, "und wieder zurueck"
+      technik: beides
+      rundkurs: false
+      hinweis: Route fuehrt von Fischbachau nach Hundham und wieder zurueck (Seite nennt kein Rundkurs)
+      url: https://pages.destination.one/de/open-data-vorlage/default/detail/Tour/t_100289451/fischbachau---elbach---hundham
+      geprueft_am: '2026-12-09'
+    a-kleine-schreiern-runde:
+      technik: klassisch
+      url: https://www.fischbachau.de/a-kleine-schreiern-runde
+      geprueft_am: '2026-12-09'
+    a-lippmuehlenrunde:
+      technik: beides
+      url: https://www.fischbachau.de/a-lippmuehlenrunde-1
+      geprueft_am: '2026-12-09'
     a-hundham-kleine-uebungsrunde:
       parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
       url: https://www.fischbachau.de/langlaufen
       geprueft_am: '2026-12-09'
     a-kleine-runde-hundham:
+      technik: beides
       parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
       url: https://www.fischbachau.de/langlaufen
       geprueft_am: '2026-12-09'
