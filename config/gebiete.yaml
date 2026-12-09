@@ -4602,6 +4602,22 @@ gebiete:
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
+- slug: buechlberg
+  name: Büchlberg (Passauer Land)
+  # Hoehe geschaetzt (Ortslage Draxing), Lage vom Loipenstart laut tourinfra
+  hoehe_m: 450
+  region: bayerischer-wald
+  lat: 48.661
+  lon: 13.514
+  tourist_url: https://www.passauer-land.de
+- slug: geiersberg
+  name: Geiersberg (Passauer Land)
+  # Hoehe geschaetzt (Skigebiet Geiersberg), Lage vom Loipenstart laut tourinfra
+  hoehe_m: 800
+  region: bayerischer-wald
+  lat: 48.678
+  lon: 13.668
+  tourist_url: https://www.passauer-land.de
 - slug: graefenberg
   name: Gräfenberg
   hoehe_m: 400

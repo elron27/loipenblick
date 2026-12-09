@@ -1453,6 +1453,25 @@ quellen:
         Pegnitz: pegnitz
         Pottenstein: pottenstein
 
+  # Passauer Land (09.12.2026, Runde 36): tourinfra-Kuerzel passauer-land liefert 52 Loipen, davon 50 schon ueber
+  # bayerischer-wald. Nur die zwei fehlenden (Buechlberg, Geiersberg) per nur_tids, damit keine Dubletten entstehen.
+  # Erlaubnis noch nicht angefragt (Entwurf erlaubnis-mails-p46.md), darum nur_test (E-24, CLAUDE.md Regel 20).
+  - key: passauer-land
+    adapter: tourinfra
+    name: Passauer Land (tourinfra Loipenmanager)
+    base_url: https://module.tourinfra.com/passauer-land
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Erlaubnis-Mail noch nicht verschickt"}
+    config:
+      json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
+      default_gebiet: buechlberg
+      nur_tids: ["101425", "46377"]
+      gebiet_map:
+        Büchlberg: buechlberg
+        Geiersberg: geiersberg
+
   # Oberland (P45, 30.11.2026): drei Quellen, Recherche docs/recherche-oberland-2026-11-30.md.
   # Alle nur_test, bis die Betreiber zugestimmt haben (E-24); Erlaubnis-Anfragen stehen in docs/kontaktliste.md.
   - key: ammergauer-alpen
