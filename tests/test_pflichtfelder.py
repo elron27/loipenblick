@@ -152,3 +152,17 @@ def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
     assert (l.lat, l.lon) == (47.9, 8.1)
     uebernimm_stammdaten(l, {"lat": 1.0, "lon": 2.0}, "quelle", "http://x", "2026-12-09")
     assert (l.lat, l.lon) == (47.9, 8.1)
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_d28_rundkurs_zuletzt_aus_dem_namen():
+    for name, erwartet in (("Rundloipe Zöblen", True), ("17 Loipe Rundkurs Lechaschauer Feld", True), ("Abendrunde", True),
+                           ("2 Verbindungsloipe Vils - Musau", False), ("Loipe Reith", None)):
+        d = loipe(name=name, status="unbekannt")
+        ableiten(d, None)
+        assert d["rundkurs"] is erwartet, name
+        assert ("rundkurs" in d["abgeleitet"]) == (erwartet is not None)
+    # Verlauf und Quelle gehen vor
+    d = loipe(name="Rundloipe X", rundkurs=False, status="unbekannt")
+    ableiten(d, None)
+    assert d["rundkurs"] is False and d["abgeleitet"] == {}
