@@ -59,6 +59,7 @@ jobs:
             case "$auftrag" in
               tourinfra) python scripts/tourinfra_details.py $argumente ;;
               osm) python scripts/osm_auszug.py --seite .stamm/site $argumente ;;
+              osm-loipen) pip install -q osmium && python scripts/osm_loipen.py $argumente ;;
               hoehe) python scripts/hoehe_dem.py --seite .stamm/site $argumente ;;
               tirolat) python scripts/tirolat_details.py $argumente ;;
               *) echo "unbekannter Auftrag $auftrag"; false ;;

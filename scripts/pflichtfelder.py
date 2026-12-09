@@ -18,6 +18,9 @@ from loipen.pflichtfelder import als_text, pruefe  # noqa: E402
 GRUPPEN = {
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
+    "tirol-west-salzburg-steiermark-kaernten": [
+        "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",
+        "ausseerland", "gesaeuse", "hochsteiermark", "lipizzanerheimat", "murtal", "oststeiermark", "murau", "schladming-dachstein"],
 }
 # Gruppen, die sich aus daten.json ergeben (neue Regionen kommen von selbst dazu): Land, optional Bundesland
 NACH_LAND = {"schweiz-li-suedtirol": [("CH", None), ("LI", None), ("IT", "Südtirol"), ("IT", "Venetien")]}

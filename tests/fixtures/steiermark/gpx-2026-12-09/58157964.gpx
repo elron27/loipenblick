@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Verbindungsloipe V8</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.56801" lon="13.89283"><ele>813</ele></trkpt>
+<trkpt lat="47.56752" lon="13.89306"><ele>811</ele></trkpt>
+<trkpt lat="47.56752" lon="13.89354"><ele>810</ele></trkpt>
+<trkpt lat="47.56729" lon="13.89379"><ele>809</ele></trkpt>
+<trkpt lat="47.56703" lon="13.89383"><ele>808</ele></trkpt>
+<trkpt lat="47.56684" lon="13.89377"><ele>808</ele></trkpt>
+<trkpt lat="47.56662" lon="13.89375"><ele>808</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		
