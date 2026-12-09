@@ -62,3 +62,24 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
         assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel
+
+
+@pytest.mark.req("D27", ak=[1])
+def test_handdateien_haben_keine_doppelten_schluessel():
+    """Ein doppelter Schluessel in YAML ueberschreibt still den ersten Eintrag."""
+    from collections import Counter
+    from pathlib import Path
+
+    import yaml
+
+    class Streng(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node, deep=False):
+        doppelt = [k for k, n in Counter(loader.construct_object(k) for k, _ in node.value).items() if n > 1]
+        assert not doppelt, doppelt
+        return yaml.SafeLoader.construct_mapping(loader, node, deep)
+
+    Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
+    for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
+        yaml.load(datei.read_text(encoding="utf-8"), Streng)
