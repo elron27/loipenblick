@@ -60,7 +60,11 @@ def main() -> int:
         q = abfrage(*[float(x) for x in bbox])
         for vorlage in OVERPASS_URLS:
             try:
-                antwort = json.loads(fetcher.get(vorlage.format(abfrage=quote(q))))
+                roh = fetcher.get(vorlage.format(abfrage=quote(q)))
+                try:
+                    antwort = json.loads(roh)
+                except ValueError:
+                    raise RuntimeError(f"keine JSON-Antwort: {roh[:300]!r}") from None
                 break
             except Exception as e:  # naechsten Spiegel versuchen
                 print(f"{name}: {vorlage.split('/api/')[0]}: {e}", file=sys.stderr)
