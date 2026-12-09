@@ -17,6 +17,7 @@ from loipen.pflichtfelder import als_text, pruefe  # noqa: E402
 GRUPPEN = {
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
+    "baden-wuerttemberg": ["hochschwarzwald", "nordschwarzwald", "schwaebische-alb", "wuerttembergisches-allgaeu"],
 }
 
 
