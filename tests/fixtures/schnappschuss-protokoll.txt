@@ -1752,3 +1752,5 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200    44341 tests/fixtures/recherche-2026-12-09/tourinfra/fraenkische-schweiz.json https://module.tourinfra.com/fraenkische-schweiz/inc/ajax.php?ajaxtype=getLoipenmanager
 200  1603510 tests/fixtures/recherche-2026-12-09/tourinfra/bayerischer-wald.json https://module.tourinfra.com/bayerischer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
 200   304717 tests/fixtures/recherche-2026-12-09/tourinfra/fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-12-09 11:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+

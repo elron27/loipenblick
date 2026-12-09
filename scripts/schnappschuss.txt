@@ -1,9 +1,210 @@
-# Runde 36 (09.12.2026): Dezember-Nachpruefung tourinfra-Kunden mit leerer Tabelle am 02.12. (es schneit) und Saisonwoerter in angebundenen tourinfra-Quellen
-tests/fixtures/recherche-2026-12-09/tourinfra/traunstein.json https://module.tourinfra.com/traunstein/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/waging.json https://module.tourinfra.com/waging/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/spessart.json https://module.tourinfra.com/spessart/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/murnau.json https://module.tourinfra.com/murnau/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/passauer-land.json https://module.tourinfra.com/passauer-land/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/fraenkische-schweiz.json https://module.tourinfra.com/fraenkische-schweiz/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/bayerischer-wald.json https://module.tourinfra.com/bayerischer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
-tests/fixtures/recherche-2026-12-09/tourinfra/fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
+# Runde 33 (02.12.2026): BayernCloud Tourismus (Bayern Tourismus Marketing), API-Spezifikation und Widget-Konfiguration; Frage: gibt es Loipen mit Status?
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/api-spezifikation.html https://data.bayerncloud.digital/docs/api/contents/specification
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/daten-nutzen-api.html https://bayerncloud.digital/daten-nutzen/api
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/api-beispiele.html https://bayerncloud.digital/docs/api-examples
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/wintersportwidget.html https://bayerncloud.digital/daten-nutzen/widgets/wintersportwidget/
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/intermaps-bayern-urls.html https://mapsaas.intermaps.com/bayern/urls
+# (erledigt) tests/fixtures/recherche-2026-12-02/bayerncloud/data-start.html https://data.bayerncloud.digital/
+# (erledigt) tests/fixtures/loipenportal/2026-12-02/robots.txt https://www.loipenportal.de/robots.txt
+# (erledigt) tests/fixtures/loipenportal/2026-12-02/start.html https://www.loipenportal.de/
+# (erledigt) tests/fixtures/loipenportal/2026-12-02/tegernsee-schliersee.html https://www.loipenportal.de/tegernsee-schliersee
+# (erledigt) tests/fixtures/loipenportal/2026-12-02/allgaeu.html https://www.loipenportal.de/allgaeu
+# (erledigt) tests/fixtures/loipenportal/2026-12-02/impressum.html https://www.loipenportal.de/?p=impressum
+
+# Runde 34 (02.12.2026): Fränkische Schweiz (frankenjura.com), Rhön, Frankenwald, Oberpfälzer Wald, Samerberg; Frage: gibt es eine maschinenlesbare Loipenliste mit Status?
+# (erledigt) tests/fixtures/recherche-2026-12-02/frankenjura/loipen.html https://www.frankenjura.com/loipen
+# (erledigt) tests/fixtures/recherche-2026-12-02/frankenjura/schneebericht.html https://www.frankenjura.com/schneebericht
+# (erledigt) tests/fixtures/recherche-2026-12-02/rhoen/loipen.html https://www.rhoen.de/aktiv/wintersport/langlauf
+# (erledigt) tests/fixtures/recherche-2026-12-02/frankenwald/loipen.html https://www.frankenwald-tourismus.de/winter/langlaufen
+# (erledigt) tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/loipen.html https://www.oberpfaelzerwald.de/winter/langlaufen
+# (erledigt) tests/fixtures/recherche-2026-12-02/samerberg/loipen.html https://www.samerberg.de/winter/langlaufen
+
+# Runde 35 (02.12.2026): echte Winterseiten aus Runde 34 (Rhoen-Wintersportbericht, Frankenwald, Oberpfaelzer Wald, Samerberg-Schneebericht)
+# (erledigt) tests/fixtures/recherche-2026-12-02/rhoen/wintersportbericht.html https://www.rhoen.info/wintersportbericht-rhoen
+# (erledigt) tests/fixtures/recherche-2026-12-02/frankenwald/winter.html https://www.frankenwald-tourismus.de/draussen/winter
+# (erledigt) tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
+# (erledigt) tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
+# (erledigt) tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+
+# Runde 36 (09.12.2026, D28): steiermark.com-Detailseiten der Langlauftouren (Parken, Rundkurs, Technik, Hoehe, GPX-Link), Thread Tirol West/Salzburg/Steiermark/Kaernten [erledigt, Zeilen auskommentiert, damit kein erneuter Abruf alte Fixtures ueberschreibt]
+# tests/fixtures/steiermark/details-2026-12-09/10591119.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Pyhrnloipe_tour_10591119
+# tests/fixtures/steiermark/details-2026-12-09/1120.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Prebersee_tour_1120
+# tests/fixtures/steiermark/details-2026-12-09/1135.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Freiberg-Loipe-in-Tauplitz_tour_1135
+# tests/fixtures/steiermark/details-2026-12-09/1187.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Tettermoor-Skatingloipe_tour_1187
+# tests/fixtures/steiermark/details-2026-12-09/1212.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kampelekogel-Runde_tour_1212
+# tests/fixtures/steiermark/details-2026-12-09/1220.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Lachtal_tour_1220
+# tests/fixtures/steiermark/details-2026-12-09/1255.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kunstschnee-Loipe-M4-Langlaufen-im-Ausseerland-bei-wenig-Schnee_tour_1255
+# tests/fixtures/steiermark/details-2026-12-09/1430468.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panoramaloipe-Langlaufzentrum-Hochwechsel/Rabl-Kreuz-Waldbach-Moenichwald_tour_1430468
+# tests/fixtures/steiermark/details-2026-12-09/1430526.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sommeralm-Loipe-Sommeralm_tour_1430526
+# tests/fixtures/steiermark/details-2026-12-09/1430537.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hochmoor-Loipe-Teichalm_tour_1430537
+# tests/fixtures/steiermark/details-2026-12-09/1430692.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hebalm-Runde_tour_1430692
+# tests/fixtures/steiermark/details-2026-12-09/1430746.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulm-Loipe-M1_tour_1430746
+# tests/fixtures/steiermark/details-2026-12-09/1430756.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Almenrunde-Skatingloipe_tour_1430756
+# tests/fixtures/steiermark/details-2026-12-09/1430758.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Krungl-Loipe-M2_tour_1430758
+# tests/fixtures/steiermark/details-2026-12-09/1430761.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Neuhofen-Loipe-M3_tour_1430761
+# tests/fixtures/steiermark/details-2026-12-09/1430774.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Bad-Aussee-Sonnenloipe-2_tour_1430774
+# tests/fixtures/steiermark/details-2026-12-09/1430781.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Planneralm_tour_1430781
+# tests/fixtures/steiermark/details-2026-12-09/1430806.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
+# tests/fixtures/steiermark/details-2026-12-09/1430820.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Langlaufzentrum-Hall-Nationalparkloipen-Zirnitz-Muehlau-Steinfeld_tour_1430820
+# tests/fixtures/steiermark/details-2026-12-09/1430848.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Dachstein-Gletscher-Hallstaetter-Loipe_tour_1430848
+# tests/fixtures/steiermark/details-2026-12-09/1430900.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Pichlmoos-Loipe-K2-Einsteiger-Loipe-im-Ausseerland-mit-Oedensee-Anbindung_tour_1430900
+# tests/fixtures/steiermark/details-2026-12-09/1580290.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-beim-Golfplatz_tour_1580290
+# tests/fixtures/steiermark/details-2026-12-09/1580296.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Murtalloipe_tour_1580296
+# tests/fixtures/steiermark/details-2026-12-09/1580658.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sonnenloipe-auf-der-Poellauer-Hoehe_tour_1580658
+# tests/fixtures/steiermark/details-2026-12-09/18047722.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Rittisberg-1500_tour_18047722
+# tests/fixtures/steiermark/details-2026-12-09/23598424.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Dachstein-Gletscher-Ramsauer-Loipe_tour_23598424
+# tests/fixtures/steiermark/details-2026-12-09/24215137.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Winkl-Runde-Schleife-Lend-Weyern_tour_24215137
+# tests/fixtures/steiermark/details-2026-12-09/324160.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Hinterwald_tour_324160
+# tests/fixtures/steiermark/details-2026-12-09/324242.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Oedensee-Loipe-K1-Flache-Loipe-rund-um-den-Oedensee-im-Ausseerland_tour_324242
+# tests/fixtures/steiermark/details-2026-12-09/324338.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindung-Krungl-V6_tour_324338
+# tests/fixtures/steiermark/details-2026-12-09/324438.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-M7_tour_324438
+# tests/fixtures/steiermark/details-2026-12-09/324497.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Ardninger-Moorloipe_tour_324497
+# tests/fixtures/steiermark/details-2026-12-09/324524.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Steirerloipe-Vorberg_tour_324524
+# tests/fixtures/steiermark/details-2026-12-09/324532.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Laerchwald-Loipe-auf-der-Tauplitzalm_tour_324532
+# tests/fixtures/steiermark/details-2026-12-09/324614.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Talloipe-Lassnitz_tour_324614
+# tests/fixtures/steiermark/details-2026-12-09/324649.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Obersdorf-Loipe-M5-Langlaufen-durch-das-Naturschutzgebiet-Laasen_tour_324649
+# tests/fixtures/steiermark/details-2026-12-09/324661.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sturzhahn-Loipe-auf-der-Tauplitzalm_tour_324661
+# tests/fixtures/steiermark/details-2026-12-09/324742.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Thermen-Loipe-M6_tour_324742
+# tests/fixtures/steiermark/details-2026-12-09/324979.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Bad-Aussee-Sonnenloipe-1_tour_324979
+# tests/fixtures/steiermark/details-2026-12-09/324985.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Schilanglauf-Hohentauern_tour_324985
+# tests/fixtures/steiermark/details-2026-12-09/325053.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blaa-Alm-Rettenbach-Loipe_tour_325053
+# tests/fixtures/steiermark/details-2026-12-09/35482033.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weirerteich-Loipe_tour_35482033
+# tests/fixtures/steiermark/details-2026-12-09/36479364.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sauschneiderboden-Loipe_tour_36479364
+# tests/fixtures/steiermark/details-2026-12-09/37828651.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Stoderzinken_tour_37828651
+# tests/fixtures/steiermark/details-2026-12-09/39483731.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Mitterberg-Skatingloipe_tour_39483731
+# tests/fixtures/steiermark/details-2026-12-09/41237190.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Uebungsloipe-Reschenboden_tour_41237190
+# tests/fixtures/steiermark/details-2026-12-09/54674281.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blaa-Alm-Runde_tour_54674281
+# tests/fixtures/steiermark/details-2026-12-09/55778472.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Stadion-Loipe_tour_55778472
+# tests/fixtures/steiermark/details-2026-12-09/56681307.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kluglift-Runde_tour_56681307
+# tests/fixtures/steiermark/details-2026-12-09/56779812.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Seerunde-und-Grenzloipe_tour_56779812
+# tests/fixtures/steiermark/details-2026-12-09/58157944.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V1_tour_58157944
+# tests/fixtures/steiermark/details-2026-12-09/58157951.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V2_tour_58157951
+# tests/fixtures/steiermark/details-2026-12-09/58157957.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V4_tour_58157957
+# tests/fixtures/steiermark/details-2026-12-09/58157964.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V8_tour_58157964
+# tests/fixtures/steiermark/details-2026-12-09/58157966.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V7_tour_58157966
+# tests/fixtures/steiermark/details-2026-12-09/58157967.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V9_tour_58157967
+# tests/fixtures/steiermark/details-2026-12-09/58157968.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V5_tour_58157968
+# tests/fixtures/steiermark/details-2026-12-09/59833194.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hausloipe-Hinterwildalpen_tour_59833194
+# tests/fixtures/steiermark/details-2026-12-09/59833195.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panoramaloipe-Hinterwildalpen_tour_59833195
+# tests/fixtures/steiermark/details-2026-12-09/59833197.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sunnseitenloipe-Hinterwildalpen_tour_59833197
+# tests/fixtures/steiermark/details-2026-12-09/60493647.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Schwarzsee-Hochmoor-Loipe_tour_60493647
+# tests/fixtures/steiermark/details-2026-12-09/60493648.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weitental-Loipe_tour_60493648
+# tests/fixtures/steiermark/details-2026-12-09/61397693.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V3_tour_61397693
+# tests/fixtures/steiermark/details-2026-12-09/7187609.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Nachtloipe_tour_7187609
+# tests/fixtures/steiermark/details-2026-12-09/7514664.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Spechtensee-Loipe_tour_7514664
+# tests/fixtures/steiermark/details-2026-12-09/853546.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Doerferloipe-Haus-Aich_tour_853546
+# tests/fixtures/steiermark/details-2026-12-09/853575.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kreischberg-Hoehenloipe_tour_853575
+# tests/fixtures/steiermark/details-2026-12-09/853601.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Ranten-Seebach_tour_853601
+# tests/fixtures/steiermark/details-2026-12-09/853701.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-VII-Joglland-Loipe-St.Jakob-im-Walde_tour_853701
+# tests/fixtures/steiermark/details-2026-12-09/853706.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Sport-Loipe-V-Joglland-Loipe-St.Jakob-im-Walde_tour_853706
+# tests/fixtures/steiermark/details-2026-12-09/853712.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Haus-Loipe-Jogllandloipe-St.Jakob-im-Walde_tour_853712
+# tests/fixtures/steiermark/details-2026-12-09/853716.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Flutlicht-Loipe-Joglland-Loipe-St.Jakob-im-Walde_tour_853716
+# tests/fixtures/steiermark/details-2026-12-09/853718.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blochplatz-Loipe-Joglland-Loipe-St.Jakob-im-Walde_tour_853718
+# tests/fixtures/steiermark/details-2026-12-09/853916.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Panorama-Loipe_tour_853916
+# tests/fixtures/steiermark/details-2026-12-09/853945.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Goessler-Loipe_tour_853945
+# tests/fixtures/steiermark/details-2026-12-09/854031.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Loipe-Vorderwald_tour_854031
+# tests/fixtures/steiermark/details-2026-12-09/854096.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Knoppenmoos-Loipe-K3_tour_854096
+# tests/fixtures/steiermark/details-2026-12-09/854112.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Langlaufloipe-Loser-Skiarena-zur-Blaa-Alm_tour_854112
+# tests/fixtures/steiermark/details-2026-12-09/854454.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Muehlen-Hoerfeldloipe_tour_854454
+# tests/fixtures/steiermark/details-2026-12-09/95571810.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Weltcuploipe_tour_95571810
+# tests/fixtures/steiermark/details-2026-12-09/95571811.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Stadionloipe_tour_95571811
+# tests/fixtures/steiermark/details-2026-12-09/95571812.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Standardloipe-Ost_tour_95571812
+# tests/fixtures/steiermark/details-2026-12-09/95571813.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulmloipe_tour_95571813
+# tests/fixtures/steiermark/details-2026-12-09/95571814.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Halserloipe_tour_95571814
+# tests/fixtures/steiermark/details-2026-12-09/95571815.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Vorbergloipe_tour_95571815
+# tests/fixtures/steiermark/details-2026-12-09/95571816.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Kulmberg-Waldloipe_tour_95571816
+# tests/fixtures/steiermark/details-2026-12-09/95630078.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Standardloipe-West_tour_95630078
+# tests/fixtures/steiermark/details-2026-12-09/95764991.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Herold-Loipe_tour_95764991
+# tests/fixtures/steiermark/details-2026-12-09/96239513.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Rollerstrecke-Biathlon-Stadion_tour_96239513
+# Runde 36 wiederholt (09.12.2026): Push war von Stammdaten-Lauf ueberholt worden
+
+# Runde 37 (09.12.2026, D28): GPX-Dateien der steiermark.com-Langlauftouren (Strecke, Laenge, Rundkurs, Start) [erledigt, Zeilen auskommentiert, damit kein erneuter Abruf alte Fixtures ueberschreibt]
+# tests/fixtures/steiermark/gpx-2026-12-09/10591119.gpx https://www.steiermark.com/download/asset?id=5554913
+# tests/fixtures/steiermark/gpx-2026-12-09/1120.gpx https://www.steiermark.com/download/asset?id=5554838
+# tests/fixtures/steiermark/gpx-2026-12-09/1135.gpx https://www.steiermark.com/download/asset?id=5555051
+# tests/fixtures/steiermark/gpx-2026-12-09/1187.gpx https://www.steiermark.com/download/asset?id=5464388
+# tests/fixtures/steiermark/gpx-2026-12-09/1212.gpx https://www.steiermark.com/download/asset?id=6036822
+# tests/fixtures/steiermark/gpx-2026-12-09/1220.gpx https://www.steiermark.com/download/asset?id=5554847
+# tests/fixtures/steiermark/gpx-2026-12-09/1255.gpx https://www.steiermark.com/download/asset?id=6972344
+# tests/fixtures/steiermark/gpx-2026-12-09/1430468.gpx https://www.steiermark.com/download/asset?id=5704495
+# tests/fixtures/steiermark/gpx-2026-12-09/1430526.gpx https://www.steiermark.com/download/asset?id=5555000
+# tests/fixtures/steiermark/gpx-2026-12-09/1430537.gpx https://www.steiermark.com/download/asset?id=5555003
+# tests/fixtures/steiermark/gpx-2026-12-09/1430692.gpx https://www.steiermark.com/download/asset?id=6036800
+# tests/fixtures/steiermark/gpx-2026-12-09/1430746.gpx https://www.steiermark.com/download/asset?id=5555033
+# tests/fixtures/steiermark/gpx-2026-12-09/1430756.gpx https://www.steiermark.com/download/asset?id=5421565
+# tests/fixtures/steiermark/gpx-2026-12-09/1430758.gpx https://www.steiermark.com/download/asset?id=5555036
+# tests/fixtures/steiermark/gpx-2026-12-09/1430761.gpx https://www.steiermark.com/download/asset?id=5555048
+# tests/fixtures/steiermark/gpx-2026-12-09/1430774.gpx https://www.steiermark.com/download/asset?id=5555015
+# tests/fixtures/steiermark/gpx-2026-12-09/1430781.gpx https://www.steiermark.com/download/asset?id=5837273
+# tests/fixtures/steiermark/gpx-2026-12-09/1430806.gpx https://www.steiermark.com/download/asset?id=5554901
+# tests/fixtures/steiermark/gpx-2026-12-09/1430820.gpx https://www.steiermark.com/download/asset?id=5554904
+# tests/fixtures/steiermark/gpx-2026-12-09/1430848.gpx https://www.steiermark.com/download/asset?id=7121888
+# tests/fixtures/steiermark/gpx-2026-12-09/1430900.gpx https://www.steiermark.com/download/asset?id=6972342
+# tests/fixtures/steiermark/gpx-2026-12-09/1580290.gpx https://www.steiermark.com/download/asset?id=5554868
+# tests/fixtures/steiermark/gpx-2026-12-09/1580296.gpx https://www.steiermark.com/download/asset?id=5554871
+# tests/fixtures/steiermark/gpx-2026-12-09/1580658.gpx https://www.steiermark.com/download/asset?id=5554877
+# tests/fixtures/steiermark/gpx-2026-12-09/18047722.gpx https://www.steiermark.com/download/asset?id=5665432
+# tests/fixtures/steiermark/gpx-2026-12-09/23598424.gpx https://www.steiermark.com/download/asset?id=5421581
+# tests/fixtures/steiermark/gpx-2026-12-09/24215137.gpx https://www.steiermark.com/download/asset?id=5917508
+# tests/fixtures/steiermark/gpx-2026-12-09/324160.gpx https://www.steiermark.com/download/asset?id=5665429
+# tests/fixtures/steiermark/gpx-2026-12-09/324242.gpx https://www.steiermark.com/download/asset?id=6972340
+# tests/fixtures/steiermark/gpx-2026-12-09/324338.gpx https://www.steiermark.com/download/asset?id=5555042
+# tests/fixtures/steiermark/gpx-2026-12-09/324438.gpx https://www.steiermark.com/download/asset?id=5554783
+# tests/fixtures/steiermark/gpx-2026-12-09/324497.gpx https://www.steiermark.com/download/asset?id=5554907
+# tests/fixtures/steiermark/gpx-2026-12-09/324524.gpx https://www.steiermark.com/download/asset?id=5464418
+# tests/fixtures/steiermark/gpx-2026-12-09/324532.gpx https://www.steiermark.com/download/asset?id=5555024
+# tests/fixtures/steiermark/gpx-2026-12-09/324614.gpx https://www.steiermark.com/download/asset?id=5554880
+# tests/fixtures/steiermark/gpx-2026-12-09/324649.gpx https://www.steiermark.com/download/asset?id=6972338
+# tests/fixtures/steiermark/gpx-2026-12-09/324661.gpx https://www.steiermark.com/download/asset?id=5555027
+# tests/fixtures/steiermark/gpx-2026-12-09/324742.gpx https://www.steiermark.com/download/asset?id=5555030
+# tests/fixtures/steiermark/gpx-2026-12-09/324979.gpx https://www.steiermark.com/download/asset?id=5555018
+# tests/fixtures/steiermark/gpx-2026-12-09/324985.gpx https://www.steiermark.com/download/asset?id=5554795
+# tests/fixtures/steiermark/gpx-2026-12-09/325053.gpx https://www.steiermark.com/download/asset?id=5555045
+# tests/fixtures/steiermark/gpx-2026-12-09/35482033.gpx https://www.steiermark.com/download/asset?id=5554853
+# tests/fixtures/steiermark/gpx-2026-12-09/36479364.gpx https://www.steiermark.com/download/asset?id=5554856
+# tests/fixtures/steiermark/gpx-2026-12-09/37828651.gpx https://www.steiermark.com/download/asset?id=5917504
+# tests/fixtures/steiermark/gpx-2026-12-09/39483731.gpx https://www.steiermark.com/download/asset?id=7485039
+# tests/fixtures/steiermark/gpx-2026-12-09/41237190.gpx https://www.steiermark.com/download/asset?id=5464385
+# tests/fixtures/steiermark/gpx-2026-12-09/54674281.gpx https://www.steiermark.com/download/asset?id=5951832
+# tests/fixtures/steiermark/gpx-2026-12-09/55778472.gpx https://www.steiermark.com/download/asset?id=5998848
+# tests/fixtures/steiermark/gpx-2026-12-09/56681307.gpx https://www.steiermark.com/download/asset?id=6053018
+# tests/fixtures/steiermark/gpx-2026-12-09/56779812.gpx https://www.steiermark.com/download/asset?id=6072840
+# tests/fixtures/steiermark/gpx-2026-12-09/58157944.gpx https://www.steiermark.com/download/asset?id=6114561
+# tests/fixtures/steiermark/gpx-2026-12-09/58157951.gpx https://www.steiermark.com/download/asset?id=6114564
+# tests/fixtures/steiermark/gpx-2026-12-09/58157957.gpx https://www.steiermark.com/download/asset?id=6114567
+# tests/fixtures/steiermark/gpx-2026-12-09/58157964.gpx https://www.steiermark.com/download/asset?id=6114570
+# tests/fixtures/steiermark/gpx-2026-12-09/58157966.gpx https://www.steiermark.com/download/asset?id=6114576
+# tests/fixtures/steiermark/gpx-2026-12-09/58157967.gpx https://www.steiermark.com/download/asset?id=6114579
+# tests/fixtures/steiermark/gpx-2026-12-09/58157968.gpx https://www.steiermark.com/download/asset?id=6114582
+# tests/fixtures/steiermark/gpx-2026-12-09/59833194.gpx https://www.steiermark.com/download/asset?id=6209201
+# tests/fixtures/steiermark/gpx-2026-12-09/59833195.gpx https://www.steiermark.com/download/asset?id=6209208
+# tests/fixtures/steiermark/gpx-2026-12-09/59833197.gpx https://www.steiermark.com/download/asset?id=6209214
+# tests/fixtures/steiermark/gpx-2026-12-09/60493647.gpx https://www.steiermark.com/download/asset?id=6247559
+# tests/fixtures/steiermark/gpx-2026-12-09/60493648.gpx https://www.steiermark.com/download/asset?id=6247563
+# tests/fixtures/steiermark/gpx-2026-12-09/61397693.gpx https://www.steiermark.com/download/asset?id=6283605
+# tests/fixtures/steiermark/gpx-2026-12-09/7187609.gpx https://www.steiermark.com/download/asset?id=7037238
+# tests/fixtures/steiermark/gpx-2026-12-09/7514664.gpx https://www.steiermark.com/download/asset?id=5464424
+# tests/fixtures/steiermark/gpx-2026-12-09/853546.gpx https://www.steiermark.com/download/asset?id=8003530
+# tests/fixtures/steiermark/gpx-2026-12-09/853575.gpx https://www.steiermark.com/download/asset?id=8045097
+# tests/fixtures/steiermark/gpx-2026-12-09/853601.gpx https://www.steiermark.com/download/asset?id=8045099
+# tests/fixtures/steiermark/gpx-2026-12-09/853701.gpx https://www.steiermark.com/download/asset?id=5704497
+# tests/fixtures/steiermark/gpx-2026-12-09/853706.gpx https://www.steiermark.com/download/asset?id=5704505
+# tests/fixtures/steiermark/gpx-2026-12-09/853712.gpx https://www.steiermark.com/download/asset?id=5704491
+# tests/fixtures/steiermark/gpx-2026-12-09/853716.gpx https://www.steiermark.com/download/asset?id=5704501
+# tests/fixtures/steiermark/gpx-2026-12-09/853718.gpx https://www.steiermark.com/download/asset?id=5704499
+# tests/fixtures/steiermark/gpx-2026-12-09/853916.gpx https://www.steiermark.com/download/asset?id=5555039
+# tests/fixtures/steiermark/gpx-2026-12-09/853945.gpx https://www.steiermark.com/download/asset?id=5555021
+# tests/fixtures/steiermark/gpx-2026-12-09/854031.gpx https://www.steiermark.com/download/asset?id=5665447
+# tests/fixtures/steiermark/gpx-2026-12-09/854096.gpx https://www.steiermark.com/download/asset?id=5554792
+# tests/fixtures/steiermark/gpx-2026-12-09/854112.gpx https://www.steiermark.com/download/asset?id=5555012
+# tests/fixtures/steiermark/gpx-2026-12-09/854454.gpx https://www.steiermark.com/download/asset?id=5554886
+# tests/fixtures/steiermark/gpx-2026-12-09/95571810.gpx https://www.steiermark.com/download/asset?id=8003523
+# tests/fixtures/steiermark/gpx-2026-12-09/95571811.gpx https://www.steiermark.com/download/asset?id=8003533
+# tests/fixtures/steiermark/gpx-2026-12-09/95571812.gpx https://www.steiermark.com/download/asset?id=8003542
+# tests/fixtures/steiermark/gpx-2026-12-09/95571813.gpx https://www.steiermark.com/download/asset?id=8003545
+# tests/fixtures/steiermark/gpx-2026-12-09/95571814.gpx https://www.steiermark.com/download/asset?id=8003549
+# tests/fixtures/steiermark/gpx-2026-12-09/95571815.gpx https://www.steiermark.com/download/asset?id=8003553
+# tests/fixtures/steiermark/gpx-2026-12-09/95571816.gpx https://www.steiermark.com/download/asset?id=8003556
+# tests/fixtures/steiermark/gpx-2026-12-09/95630078.gpx https://www.steiermark.com/download/asset?id=8003539
+# tests/fixtures/steiermark/gpx-2026-12-09/95764991.gpx https://www.steiermark.com/download/asset?id=8023893
+# tests/fixtures/steiermark/gpx-2026-12-09/96239513.gpx https://www.steiermark.com/download/asset?id=8045072

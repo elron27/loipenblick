@@ -213,8 +213,9 @@ def test_u36_index_nennt_regionen_mit_strecken(site):
     index = json.loads((site / "daten.json").read_text(encoding="utf-8"))
     mit = {r["slug"]: r["strecken_anzahl"] for r in index["regionen"] if r["strecken_anzahl"]}
     # Chiemgau, Tannheimer Tal und die tourinfra-Regionen von E-20
-    assert set(mit) == {"chiemgau", "ausserfern", "seefeld-mieming", "engadin", "davos-klosters", "goms",
+    assert set(mit) >= {"chiemgau", "ausserfern", "seefeld-mieming", "engadin", "davos-klosters", "goms",
                         "gasteinertal", "schladming-dachstein", "bayerischer-wald", "fichtelgebirge", "ammergauer-alpen", "fraenkische-schweiz"}  # P44, P45, P46
+    assert "ausseerland" in mit and "murau" in mit  # D28: steiermark.com-GPX
     assert mit["ausserfern"] >= 20
 
 
