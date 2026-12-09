@@ -9,11 +9,10 @@ var SYM = {
   unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
 };
 /* U50: geschlossen und unbekannt muessen auf Karte und Talprofil unterscheidbar sein, nicht zweimal grau.
-   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit gestricheltem Rand und Fragezeichen. */
+   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
 var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#d9837c", unbekannt: "#eef3f6"};
 /* Linienfarben der Strecken: auf hellen und abgedunkelten Kacheln mindestens 3:1 */
 var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#b4534c", unbekannt: "#6b7f8e"};
-var STRICH = {unbekannt: "3 9"};
 /* Zeichen im Marker und im Nadelkopf (ohne <circle>, damit nur der Kopf selbst ein Kreis ist) */
 var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="M12 6v7M12 18h.01"/>',
   geschlossen: '<path d="M17 7 7 17M7 7l10 10"/>', unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
@@ -511,7 +510,7 @@ function miniKarteZeichnen(l) {
   var el = document.getElementById("minimap"); if (!el) return;
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
   var m = grundkarte(el, {scrollWheelZoom: false}), gruppe = [];
-  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: LINIE[l.status], weight: 6, opacity: .95, dashArray: STRICH[l.status]}).addTo(m));
+  if (pts.length > 1) gruppe.push(L.polyline(pts, {color: LINIE[l.status], weight: 6, opacity: .95}).addTo(m));
   var start = pts.length ? (Array.isArray(pts[0][0]) ? pts[0][0] : pts[0]) : [l.lat, l.lon];
   gruppe.push(L.marker(start, {icon: punktIcon(l.status, null, l.name + ", Start")}).addTo(m));
   (l.parken || []).forEach(function (p) {
@@ -745,7 +744,7 @@ function seiteKarte(q) {
       var st = S.strecken[slug] || {};
       Object.keys(st).forEach(function (id) {
         var l = ids[id]; if (!l || st[id].length < 2) return;
-        var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1, dashArray: STRICH[l.status]}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
+        var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
         linien.push({pl: pl, l: l});
         if (KARTE_FILTER[l.status] !== false) pl.addTo(m);
       });

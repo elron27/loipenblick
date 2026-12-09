@@ -202,6 +202,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 ## 5. Erledigt
 - [x] 02.12. Loipenportal (SIS) als `nur_test`-Quelle angebunden (P48, Schliersee + Allgäu: Immenstadt, Sonthofen, Blaichach, Oberstaufen), ReqSeq-Anforderung SR-e05530 angelegt – PR #82
+- [x] 09.12. Karte: unbekannter Status ohne Strichelung (Marker, Bündel, Strecken durchgezogen, Legende), Vorher/Nachher in `karte-ungestrichelt/` – PR folgt
 
 Neueste oben. Vor dem 19.11. nur die großen Schritte.
 
