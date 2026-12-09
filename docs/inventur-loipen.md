@@ -6,7 +6,7 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 
 4990 Wege, 104 Landkreise/kreisfreie Städte im Auszug.
 
-170 Loipennetze, 2826 km in OpenStreetMap; davon 2409 km (85 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 417 km.
+170 Loipennetze, 2826 km in OpenStreetMap; davon 2413 km (85 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 413 km.
 
 | Landkreis | Netze | km in OSM | km abgedeckt | km Lücke | größte Lücken (Ort, km) |
 |---|---:|---:|---:|---:|---|
@@ -23,10 +23,10 @@ Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © 
 | Rosenheim | 2 | 5 | 0 | 5 | Rosenheim 3; Westerndorf 2 |
 | Landkreis Amberg-Sulzbach | 4 | 30 | 26 | 4 | Haselmühl 4 |
 | Landkreis Donau-Ries | 2 | 12 | 9 | 4 | Kaisheim 4 |
-| Landkreis Miesbach | 17 | 260 | 256 | 3 | Weyarn 3 |
-| Landkreis Rosenheim | 10 | 64 | 62 | 2 | Bruckmühl 1; Vagen 1 |
+| Landkreis Rosenheim | 10 | 64 | 62 | 1 | Bruckmühl 1 |
 | Landkreis Bayreuth | 4 | 70 | 70 | 0 |  |
 | Landkreis Wunsiedel im Fichtelgebirge | 4 | 84 | 84 | 0 |  |
+| Landkreis Miesbach | 17 | 260 | 260 | 0 |  |
 | Landkreis Rhön-Grabfeld | 2 | 66 | 66 | 0 |  |
 | Landkreis Neustadt an der Waldnaab | 1 | 40 | 40 | 0 |  |
 | Landkreis Freyung-Grafenau | 5 | 237 | 237 | 0 |  |
