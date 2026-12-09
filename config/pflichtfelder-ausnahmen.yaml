@@ -1,7 +1,0 @@
-# D28: Pflichtfelder, bei denen die Seite ehrlich "keine Angabe in der Quelle" zeigt statt "unbekannt".
-# Jeder Eintrag braucht eine Begruendung (was wurde geprueft, wo). Nur eintragen, wenn wirklich nichts zu finden ist.
-# feld: parken | laenge | gespurt | klassisch | skating | schwierigkeit | technik | rundkurs | flutlicht
-ausnahmen: []
-#  - gebiet: beispiel-slug
-#    feld: flutlicht
-#    grund: "Quelle X nennt keine Beleuchtung; Ortsseite Y (geprueft 09.12.2026) ebenfalls nicht"

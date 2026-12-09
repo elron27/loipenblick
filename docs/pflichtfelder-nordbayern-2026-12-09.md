@@ -4,8 +4,9 @@ Ziel (Stefan, 09.12.2026): Auf der Seite steht bei keiner Loipe mehr „unbekann
 Klassisch, Skating, Schwierigkeit, Technik, Rundkurs, Flutlicht. Region dieses Threads: Bayerischer Wald, Fichtelgebirge,
 Fränkische Schweiz und die OSM-Netze Frankenalb/Mittelfranken, Frankenwald/Obermain, Oberpfalz, Rhön, Spessart.
 
-Prüfung: `python scripts/pflichtfelder.py --seite <Seite> --region <slug> ...` (gemeinsam für alle Regions-Threads, Exit 1 solange
-etwas fehlt, `--liste` nennt jede Loipe). Ehrliche Ausnahmen mit Begründung: `config/pflichtfelder-ausnahmen.yaml`.
+Prüfung: `python scripts/pflichtfelder.py --seite <Seite> --region <slug> ...` (gemeinsames Skript aller Regions-Threads, gebaut im
+Thread Tirol Nord/Ost; Exit 1 solange etwas fehlt, `--liste` nennt jede Loipe). Die Zahlen unten stammen von einer ersten Fassung
+ohne Parkplatz-Gebührenprüfung und ohne die Regel, dass Gespurt/Klassisch/Skating ohne Quellstatus nicht zählen.
 Seite erzeugen ohne Netz: Attrappe starten und `scripts/live_pruefung.py --erlaube-umleitung --ohne-osm` (siehe testumgebung.md).
 
 ## Ausgangslage (Zahl der Loipen ohne Angabe)
