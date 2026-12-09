@@ -15,6 +15,9 @@
 # Lauf 10 (02.12.2026): leerer Lauf ohne neue Eintraege, nur damit der Workflow nach Entfernen der Auftraege gruen endet
 # Lauf 11 (09.12.2026, D28): alle tirol.at-Detailseiten (Laenge, Schwierigkeit, Technik, Rundkurs, Beleuchtung)
 # Lauf 11 erfolgreich (tirolat, 606 Loipen gespeichert). Lauf 12 (09.12.2026, D28): Parkplaetze (bis 12) fuer Tirol Nord/Ost
-# (Thread Tirol Nord/Ost, laeuft auf dessen Branch) osm --region achensee-karwendel --region alpbachtal-wildschoenau --region ausserfern --region innsbruck-umgebung --region kaiserwinkl --region kitzbueheler-alpen --region kufsteinerland --region osttirol --region seefeld-mieming --region wilder-kaiser --region zillertal
-# Lauf 13 (09.12.2026, D28, Nordbayern): Parkplaetze (bis 12) fuer Bayerischer Wald, Fichtelgebirge, Fraenkische Schweiz
-osm --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
+# (erledigt) osm --region achensee-karwendel --region alpbachtal-wildschoenau --region ausserfern --region innsbruck-umgebung --region kaiserwinkl --region kitzbueheler-alpen --region kufsteinerland --region osttirol --region seefeld-mieming --region wilder-kaiser --region zillertal
+# Lauf 13 (09.12.2026, D28) erfolgreich: osm-loipen (Tirol West, Salzburg, Steiermark, Kaernten): 53 von 314 Loipen zugeordnet
+# (erledigt) osm-loipen --auszug austria --region oetztal-pitztal --region oberland-arlberg --region fuschlseeregion --region gasteinertal --region lungau --region nassfeld-gailtal --region weissensee --region ausseerland --region gesaeuse --region hochsteiermark --region lipizzanerheimat --region murtal --region oststeiermark --region murau --region schladming-dachstein
+
+# Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet (liest keine neuen Detailseiten)
+tourinfra

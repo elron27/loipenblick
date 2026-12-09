@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Verbindung Krungl (V6)</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.53669" lon="13.94026"><ele>798</ele></trkpt>
+<trkpt lat="47.53704" lon="13.94176"><ele>815</ele></trkpt>
+<trkpt lat="47.53756" lon="13.94251"><ele>817</ele></trkpt>
+<trkpt lat="47.53802" lon="13.94461"><ele>822</ele></trkpt>
+<trkpt lat="47.53847" lon="13.94581"><ele>828</ele></trkpt>
+<trkpt lat="47.53908" lon="13.94953"><ele>832</ele></trkpt>
+<trkpt lat="47.53866" lon="13.95122"><ele>826</ele></trkpt>
+<trkpt lat="47.53841" lon="13.95178"><ele>823</ele></trkpt>
+<trkpt lat="47.53795" lon="13.95553"><ele>799</ele></trkpt>
+<trkpt lat="47.53914" lon="13.95952"><ele>802</ele></trkpt>
+<trkpt lat="47.53946" lon="13.96098"><ele>802</ele></trkpt>
+<trkpt lat="47.53956" lon="13.96246"><ele>803</ele></trkpt>
+<trkpt lat="47.5398" lon="13.96379"><ele>804</ele></trkpt>
+<trkpt lat="47.54005" lon="13.965"><ele>804</ele></trkpt>
+<trkpt lat="47.54035" lon="13.96564"><ele>805</ele></trkpt>
+<trkpt lat="47.54093" lon="13.96626"><ele>806</ele></trkpt>
+<trkpt lat="47.54158" lon="13.96656"><ele>806</ele></trkpt>
+<trkpt lat="47.54211" lon="13.9671"><ele>807</ele></trkpt>
+<trkpt lat="47.54238" lon="13.96772"><ele>807</ele></trkpt>
+<trkpt lat="47.5426" lon="13.96873"><ele>808</ele></trkpt>
+<trkpt lat="47.54273" lon="13.96978"><ele>809</ele></trkpt>
+<trkpt lat="47.54412" lon="13.97255"><ele>828</ele></trkpt>
+<trkpt lat="47.54435" lon="13.97291"><ele>830</ele></trkpt>
+<trkpt lat="47.54457" lon="13.97315"><ele>832</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		

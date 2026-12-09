@@ -13,7 +13,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, osm, osmauszug, plausibel
+from loipen import ableitung, loipenfelder, osm, osmauszug, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -120,10 +120,12 @@ def _netz(rohtext: str | None) -> dict | None:
     return {"offen": roh["offen"], "alle": roh["alle"]}
 
 
+KERN_FELDER = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe", "lat", "lon")
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
 
 
-def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict]) -> list[dict]:
+def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
+            gebiet_osm: list[dict] | None = None) -> list[dict]:
     """P39: Parkplaetze an dieser Loipe, der naechste zuerst. Von Hand recherchierte (config/gebiete.yaml) gehen vor;
     nur wenn keiner in der Naehe liegt, kommen oeffentliche Parkplaetze aus OpenStreetMap am Loipenstart dazu."""
     start = None
@@ -142,7 +144,15 @@ def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[
                 "entfernung_m": int(round(abstand * 1000, -1)) if abstand is not None else None, "quelle": "hand"}))
     if hand:
         return [p for _, p in sorted(hand, key=lambda x: x[0])]
-    return osm.parkplaetze_bei(start, osm_parkplaetze) if start else []
+    bei = osm.parkplaetze_bei(start, osm_parkplaetze) if start else []
+    if bei or not gebiet_osm:
+        return bei
+    # D28: ohne Parkplatz am Loipenstart die OSM-Parkplaetze des Gebiets (config/osm, Fussweg zu den Loipenstarts),
+    # ehrlich als "im Gebiet" gekennzeichnet
+    return [{"name": p.get("name") or "Parkplatz im Gebiet", "lat": p["lat"], "lon": p["lon"],
+             "gebuehr_text": p.get("gebuehr_text"), "entfernung_m": None, "fuss_min": p.get("fuss_min"),
+             "im_gebiet": True, "quelle": osm.QUELLE, "url": None}
+            for p in sorted(gebiet_osm, key=lambda x: (x.get("fuss_min") is None, x.get("fuss_min") or 0))][:osm.PARK_MAX]
 
 
 WEBCAMS_JE_GEBIET = 4
@@ -287,6 +297,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     unplausibel: list[int] = []
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
+    handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
                          key=lambda r: (LAND_REIHENFOLGE.get(r.land, 9), r.bundesland or "", r.name)):
@@ -312,6 +323,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     continue
                 d = _loipe(l, zustaende.get(l.id, []), l.quelle, jetzt, stale_days)
                 d["auch_bei"] = auch_bei.get(l.id, [])
+                # D28: Herkunft von Angaben, die nicht aus der Loipenquelle stammen (Hand, OSM, berechnet)
+                d["kern_von"] = {k: v for k, v in (l.herkunft or {}).items() if k in KERN_FELDER} or None
                 # B30 AK 5: nur in der Testversion sichtbar, mit Grund
                 d["nur_test"] = test_gebiete.get(g.slug) or test_loipen.get((g.slug, l.name))
                 b = bericht.get(l.gebiet_id)
@@ -361,7 +374,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         if d["lat"] is None:
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
-                d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []))
+                d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
+                                      (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
+                loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
