@@ -1,0 +1,1 @@
+{"query": "{getPoiListing(first:100,defaultLanguage:\"de\"){totalCount edges{node{id status title city snowHeightMin snowHeightMax depthOfSnowValley depthOfSnowMountain modificationDate}}}}"}

@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   goms-muenster:
     haltestellen:
@@ -8,38 +8,126 @@ gebiete:
       art: Bahn
       lat: 46.462759
       lon: 8.233958
-      url: null
+      url: https://www.openstreetmap.org/node/518462372
       fuss_min: 2
       herkunft: osm
     - name: Blitzingen
       art: Bahn
       lat: 46.444688
       lon: 8.204977
-      url: null
+      url: https://www.openstreetmap.org/node/3249865032
       fuss_min: 3
       herkunft: osm
     - name: Biel
       art: Bahn
       lat: 46.455142
       lon: 8.219734
-      url: null
+      url: https://www.openstreetmap.org/node/243457494
       fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/43153187
       name: null
       lat: 46.443904
       lon: 8.206197
-      url: null
+      url: https://www.openstreetmap.org/way/43153187
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/60170973
+      name: null
+      lat: 46.477878
+      lon: 8.257762
+      url: https://www.openstreetmap.org/way/60170973
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/136916827
+      name: Sand
+      lat: 46.461909
+      lon: 8.234794
+      url: https://www.openstreetmap.org/way/136916827
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1343443001
+      name: null
+      lat: 46.469313
+      lon: 8.246929
+      url: https://www.openstreetmap.org/way/1343443001
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/297613154
+      name: null
+      lat: 46.469018
+      lon: 8.245154
+      url: https://www.openstreetmap.org/way/297613154
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/297101492
+      name: null
+      lat: 46.467621
+      lon: 8.246268
+      url: https://www.openstreetmap.org/way/297101492
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1509557184
+      name: null
+      lat: 46.470005
+      lon: 8.243152
+      url: https://www.openstreetmap.org/node/1509557184
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/297101499
+      name: P+Rail Reckingen
+      lat: 46.468476
+      lon: 8.243934
+      url: https://www.openstreetmap.org/way/297101499
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/297613127
+      name: null
+      lat: 46.485187
+      lon: 8.26337
+      url: https://www.openstreetmap.org/way/297613127
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/297613137
+      name: null
+      lat: 46.467374
+      lon: 8.251424
+      url: https://www.openstreetmap.org/way/297613137
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/314177929
+      name: null
+      lat: 46.469006
+      lon: 8.243829
+      url: https://www.openstreetmap.org/way/314177929
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1263491374
+      name: null
+      lat: 46.463349
+      lon: 8.232814
+      url: https://www.openstreetmap.org/way/1263491374
+      fuss_min: 5
+      gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Skiverleih
       lat: 46.398316
       lon: 8.144969
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8635351513
+      osm: https://www.openstreetmap.org/node/8635351513
       auto_min: 15
       verleih_bestaetigt: true
       herkunft: osm
@@ -49,38 +137,118 @@ gebiete:
       art: Bus
       lat: 46.534315
       lon: 8.348249
-      url: null
+      url: https://www.openstreetmap.org/node/3310596664
       fuss_min: 1
       herkunft: osm
     - name: Oberwald, Schulhaus
       art: Bus
       lat: 46.533626
       lon: 8.350902
-      url: null
+      url: https://www.openstreetmap.org/node/10760734137
       fuss_min: 1
       herkunft: osm
     - name: Obergesteln
       art: Bahn
       lat: 46.513388
       lon: 8.326208
-      url: null
+      url: https://www.openstreetmap.org/node/3158063995
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/749713316
       name: null
       lat: 46.512876
       lon: 8.326491
-      url: null
+      url: https://www.openstreetmap.org/way/749713316
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1024619877
+      name: null
+      lat: 46.50337
+      lon: 8.318347
+      url: https://www.openstreetmap.org/way/1024619877
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1257251287
+      name: null
+      lat: 46.505493
+      lon: 8.308295
+      url: https://www.openstreetmap.org/way/1257251287
+      fuss_min: 2
       gebuehr_text: null
       herkunft: osm
     - id: null
       name: null
-      lat: 46.50337
-      lon: 8.318347
+      lat: 46.514402
+      lon: 8.329736
       url: null
-      fuss_min: 1
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/847207079
+      name: null
+      lat: 46.514589
+      lon: 8.330407
+      url: https://www.openstreetmap.org/way/847207079
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1578367769
+      name: null
+      lat: 46.532705
+      lon: 8.344952
+      url: https://www.openstreetmap.org/way/1578367769
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/245449073
+      name: null
+      lat: 46.532202
+      lon: 8.356259
+      url: https://www.openstreetmap.org/way/245449073
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/294668933
+      name: null
+      lat: 46.506482
+      lon: 8.30281
+      url: https://www.openstreetmap.org/way/294668933
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/249667899
+      name: null
+      lat: 46.496154
+      lon: 8.281053
+      url: https://www.openstreetmap.org/way/249667899
+      fuss_min: 8
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1540764309
+      name: null
+      lat: 46.505337
+      lon: 8.320658
+      url: https://www.openstreetmap.org/way/1540764309
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/301094703
+      name: null
+      lat: 46.495039
+      lon: 8.287194
+      url: https://www.openstreetmap.org/way/301094703
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1024619876
+      name: null
+      lat: 46.505845
+      lon: 8.320417
+      url: https://www.openstreetmap.org/way/1024619876
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []

@@ -45,6 +45,10 @@ def unbekannte(l: dict) -> list[str]:
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
+    if l.get("loipennetz"):
+        # Ort-Loipennetz (Schweiz Tourismus, D28): mehrere Loipen in einer Zeile, ohne einheitliche Schwierigkeit/Rundkurs;
+        # die Seite zeigt "Netz aus mehreren Loipen". Nur dieses Kennzeichen zaehlt, keine Namensraterei im Skript.
+        ok["schwierigkeit"] = ok["rundkurs"] = True
     if l.get("status") in (None, "unbekannt"):
         # Tageswerte ohne bekannten Status (Quelle meldet keinen Zustand oder ist veraltet): kein Pflichtfeld,
         # die Seite zeigt "keine Angabe der Quelle". Sie werden getrennt gezaehlt (ohne_status).

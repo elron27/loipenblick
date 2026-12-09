@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   wasserfallen:
     haltestellen:
@@ -8,29 +8,29 @@ gebiete:
       art: Bus
       lat: 47.397466
       lon: 7.691704
-      url: null
+      url: https://www.openstreetmap.org/node/7157103950
       fuss_min: 11
       herkunft: osm
     - name: Reigoldswil Gemeindezentrum
       art: Bus
       lat: 47.398972
       lon: 7.691189
-      url: null
+      url: https://www.openstreetmap.org/node/2087629939
       fuss_min: 14
       herkunft: osm
     - name: Bündten
       art: Bus
       lat: 47.396523
       lon: 7.687636
-      url: null
+      url: https://www.openstreetmap.org/node/13678976155
       fuss_min: 14
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/198626102
       name: null
       lat: 47.39409
       lon: 7.69351
-      url: null
+      url: https://www.openstreetmap.org/way/198626102
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm

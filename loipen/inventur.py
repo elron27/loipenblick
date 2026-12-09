@@ -51,7 +51,8 @@ def lies_wege(text: str) -> list[dict]:
         laenge = sum(km(a, b) for a, b in zip(punkte, punkte[1:]))
         wege.append({"id": f.get("id") or tags.get("@id"), "name": tags.get("name") or tags.get("piste:name") or "",
                      "laenge_km": laenge, "punkte": punkte,
-                     "stil": tags.get("piste:grooming") or "", "difficulty": tags.get("piste:difficulty") or ""})
+                     "stil": tags.get("piste:grooming") or "", "difficulty": tags.get("piste:difficulty") or "",
+                     "lit": tags.get("lit") or tags.get("piste:lit") or ""})
     return wege
 
 
@@ -157,6 +158,35 @@ def orts_name(mitte: tuple[float, float], orte: list[dict]) -> str:
     return nah[0][2]
 
 
+SCHWER = {"novice": "leicht", "easy": "leicht", "intermediate": "mittel", "advanced": "schwer", "expert": "schwer"}
+
+
+def netz_attribute(netz: list[dict]) -> dict:
+    """Pflichtfelder (D28) eines Loipennetzes aus den OSM-Tags und dem Verlauf seiner Wege.
+
+    technik: klassisch/skating/beides aus piste:grooming (classic, skating, classic+skating), sonst nichts.
+    schwierigkeit: die Stufe mit den meisten Kilometern (piste:difficulty), sonst nichts.
+    nachtloipe: True, wenn ein Weg lit=yes traegt; False, wenn das Netz getaggt ist, aber nirgends beleuchtet.
+    rundkurs: True, wenn ein Weg ab 1 km Start und Ziel dicht beieinander hat (loipen.ableitung); sonst False.
+    start: erster Punkt des laengsten Weges.
+    """
+    from loipen.ableitung import rundkurs_aus_verlauf
+
+    stile = {x.strip() for w in netz for x in w["stil"].replace(";", "+").split("+") if x.strip()}
+    klassisch, skating = "classic" in stile, "skating" in stile
+    technik = "beides" if klassisch and skating else "klassisch" if klassisch else "skating" if skating else None
+    je_stufe: dict[str, float] = defaultdict(float)
+    for w in netz:
+        if w["difficulty"] in SCHWER:
+            je_stufe[SCHWER[w["difficulty"]]] += w["laenge_km"]
+    schwierigkeit = max(je_stufe, key=je_stufe.get) if je_stufe else None
+    nacht = True if any(w["lit"] == "yes" for w in netz) else False if any(w["lit"] for w in netz) else None
+    laengster = max(netz, key=lambda w: w["laenge_km"])
+    rund = any(w["laenge_km"] >= 1.0 and rundkurs_aus_verlauf(w["punkte"]) for w in netz)
+    return {"technik": technik, "schwierigkeit": schwierigkeit, "nachtloipe": nacht, "rundkurs": rund,
+            "start": [round(laengster["punkte"][0][0], 5), round(laengster["punkte"][0][1], 5)]}
+
+
 def bewerten(wege: list[dict], orte: list[dict], kreise: list[dict], gebiete: list[dict]) -> list[dict]:
     """Je Loipennetz: Mitte, Landkreis, Ort, Laenge, abgedeckt (naechstes unserer Gebiete)."""
     mitten = [(g["slug"], (g["lat"], g["lon"])) for g in gebiete if g.get("lat") is not None]
@@ -169,6 +199,7 @@ def bewerten(wege: list[dict], orte: list[dict], kreise: list[dict], gebiete: li
             "lat": round(mitte[0], 4), "lon": round(mitte[1], 4), "wege": len(netz),
             "laenge_km": round(sum(w["laenge_km"] for w in netz), 1),
             "abgedeckt": nah[0] <= ABDECKUNG_KM, "naechstes_gebiet": nah[1], "abstand_km": round(nah[0], 1),
+            **netz_attribute(netz),
         })
     return ergebnis
 

@@ -22,6 +22,7 @@ class HandloipenAdapter:
             d.technik = Technik(e.get("technik", "unbekannt"))
             d.schwierigkeit = Schwierigkeit(e.get("schwierigkeit", "unbekannt"))
             d.rundkurs = e.get("rundkurs")
+            d.nachtloipe = e.get("nachtloipe")
             d.hinweis = e.get("hinweis")
             d.startpunkt = e.get("startpunkt")
             d.lat, d.lon = e.get("lat"), e.get("lon")

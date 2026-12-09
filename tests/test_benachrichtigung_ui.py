@@ -19,7 +19,7 @@ from loipen import generator
 from loipen.benachrichtigung import PushKonfig
 from loipen.generator import abo as abo_vorlage
 from loipen.mailabo import AboKonfig
-from loipen.models import Gebiet, Loipe
+from loipen.models import Gebiet, Loipe, Quelle
 from tests.helpers import lade_alle_fixtures
 from tests.test_abo_ui import browser, foto, neue_seite  # noqa: F401  (Fixture und Hilfen teilen)
 
@@ -43,7 +43,7 @@ def webspace(engine, tmp_path_factory):
         trans = conn.begin()
         s = Session(bind=conn, join_transaction_mode="create_savepoint")
         lade_alle_fixtures(s, JETZT, mit_wetter=False)
-        lps = s.scalars(select(Loipe).join(Gebiet).where(Gebiet.slug == "kreuth").order_by(Loipe.id)).all()[:2]
+        lps = s.scalars(select(Loipe).join(Gebiet).join(Quelle, Quelle.id == Loipe.quelle_id).where(Gebiet.slug == "kreuth", Quelle.key == "tegernsee").order_by(Loipe.id)).all()[:2]
         ids = {"loipen": [(l.id, l.name) for l in lps]}
         generator.erzeuge(s, site, JETZT, rechtliches={"name": "Erika Muster", "anschrift": "Weg 1|83700 Ort",
                                                       "email": "kontakt@example.org"},

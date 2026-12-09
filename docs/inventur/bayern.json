@@ -9,6 +9,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sachrang",
 "abstand_km": 1.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.69263,
+12.26815
+],
 "hoehe_m": 730
 },
 {
@@ -21,6 +29,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "ochsenkopf",
 "abstand_km": 2.0,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.97063,
+11.83912
+],
 "hoehe_m": 770
 },
 {
@@ -31,8 +47,16 @@
 "wege": 64,
 "laenge_km": 17.2,
 "abgedeckt": false,
-"naechstes_gebiet": "jungholz",
-"abstand_km": 9.9,
+"naechstes_gebiet": "sonthofen",
+"abstand_km": 9.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.50455,
+10.372
+],
 "hoehe_m": 850
 },
 {
@@ -45,6 +69,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "waldstein",
 "abstand_km": 0.7,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+50.08823,
+11.80365
+],
 "hoehe_m": 760
 },
 {
@@ -57,6 +89,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "kornberg",
 "abstand_km": 0.5,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.20218,
+12.04377
+],
 "hoehe_m": 700
 },
 {
@@ -69,6 +109,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "fuessen",
 "abstand_km": 2.4,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.60336,
+10.62685
+],
 "hoehe_m": 790
 },
 {
@@ -81,6 +129,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "kreuth",
 "abstand_km": 2.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.67728,
+11.75838
+],
 "hoehe_m": 1160
 },
 {
@@ -93,6 +149,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-roth",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+50.49688,
+10.08631
+],
 "hoehe_m": 810
 },
 {
@@ -103,8 +167,16 @@
 "wege": 58,
 "laenge_km": 26.7,
 "abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 18.1,
+"naechstes_gebiet": "oberstaufen",
+"abstand_km": 12.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.55676,
+9.83384
+],
 "hoehe_m": 790
 },
 {
@@ -117,6 +189,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-altglashutte",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": true,
+"rundkurs": false,
+"start": [
+49.75683,
+12.39397
+],
 "hoehe_m": 860
 },
 {
@@ -129,6 +209,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wallgau",
 "abstand_km": 1.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.50452,
+11.24515
+],
 "hoehe_m": 870
 },
 {
@@ -141,6 +229,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "gmund",
 "abstand_km": 4.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.7272,
+11.70712
+],
 "hoehe_m": 770
 },
 {
@@ -153,6 +249,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "mauth-finsterau",
 "abstand_km": 3.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+48.84386,
+13.56714
+],
 "hoehe_m": 1060
 },
 {
@@ -165,6 +269,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "mittenwald",
 "abstand_km": 3.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.42566,
+11.25566
+],
 "hoehe_m": 930
 },
 {
@@ -177,6 +289,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "zwiesel-eisenstein",
 "abstand_km": 11.9,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.99742,
+13.22724
+],
 "hoehe_m": 790
 },
 {
@@ -189,6 +309,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "nationalpark-grafenau",
 "abstand_km": 4.9,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.92873,
+13.42665
+],
 "hoehe_m": 770
 },
 {
@@ -201,6 +329,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bodenmais",
 "abstand_km": 5.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.16381,
+12.98996
+],
 "hoehe_m": 1070
 },
 {
@@ -213,6 +349,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "nationalpark-grafenau",
 "abstand_km": 3.1,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.87272,
+13.45652
+],
 "hoehe_m": 740
 },
 {
@@ -225,6 +369,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-hogen",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.46547,
+11.60102
+],
 "hoehe_m": 520
 },
 {
@@ -237,6 +389,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "oberstdorf",
 "abstand_km": 1.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.43175,
+10.28374
+],
 "hoehe_m": 840
 },
 {
@@ -249,6 +409,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "reit-im-winkl",
 "abstand_km": 9.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.64812,
+12.59338
+],
 "hoehe_m": 1140
 },
 {
@@ -261,6 +429,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "hohenbogen-furth",
 "abstand_km": 3.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.36495,
+12.75796
+],
 "hoehe_m": 700
 },
 {
@@ -273,6 +449,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "isny",
 "abstand_km": 2.2,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.67314,
+10.02809
+],
 "hoehe_m": 740
 },
 {
@@ -285,6 +469,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "zwiesel-eisenstein",
 "abstand_km": 8.7,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.1008,
+13.33449
+],
 "hoehe_m": 1160
 },
 {
@@ -297,6 +489,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-nordhalben",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.38632,
+11.51111
+],
 "hoehe_m": 630
 },
 {
@@ -309,6 +509,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sankt-englmar",
 "abstand_km": 2.7,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.99682,
+12.85986
+],
 "hoehe_m": 1010
 },
 {
@@ -321,6 +529,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "isny",
 "abstand_km": 8.9,
+"technik": "beides",
+"schwierigkeit": "schwer",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.76107,
+10.10558
+],
 "hoehe_m": 750
 },
 {
@@ -333,6 +549,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 25.3,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.75286,
+10.80172
+],
 "hoehe_m": 520
 },
 {
@@ -345,6 +569,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-kleintettau",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+50.45919,
+11.34433
+],
 "hoehe_m": 730
 },
 {
@@ -357,6 +589,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "bodenmais",
 "abstand_km": 8.9,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.15879,
+13.15912
+],
 "hoehe_m": 1100
 },
 {
@@ -369,6 +609,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "lamer-winkel",
 "abstand_km": 10.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+49.24005,
+13.055
+],
 "hoehe_m": 1000
 },
 {
@@ -381,6 +629,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-traunfeld",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.41601,
+11.52354
+],
 "hoehe_m": 560
 },
 {
@@ -393,6 +649,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "zwiesel-eisenstein",
 "abstand_km": 3.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.07562,
+13.2586
+],
 "hoehe_m": 710
 },
 {
@@ -405,6 +669,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-egenried",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.77117,
+11.24122
+],
 "hoehe_m": 660
 },
 {
@@ -417,6 +689,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "kleinwalsertal",
 "abstand_km": 5.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.39014,
+10.17749
+],
 "hoehe_m": 1150
 },
 {
@@ -429,6 +709,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kochel-walchensee",
 "abstand_km": 12.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.73717,
+11.57674
+],
 "hoehe_m": 1200
 },
 {
@@ -441,6 +729,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-niederpframmern",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.01525,
+11.82239
+],
 "hoehe_m": 620
 },
 {
@@ -453,6 +749,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-oberhochstatt",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.9919,
+11.09076
+],
 "hoehe_m": 550
 },
 {
@@ -465,6 +769,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-bondorf",
 "abstand_km": 5.3,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.60843,
+11.34236
+],
 "hoehe_m": 520
 },
 {
@@ -477,19 +789,35 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-samerberg",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.76081,
+12.1973
+],
 "hoehe_m": 630
 },
 {
 "kreis": "Landkreis Traunstein",
 "ort": "Seehaus",
-"lat": 47.7066,
+"lat": 47.7065,
 "lon": 12.5994,
-"wege": 423,
-"laenge_km": 150.9,
+"wege": 420,
+"laenge_km": 150.8,
 "abgedeckt": true,
 "naechstes_gebiet": "ruhpolding",
 "abstand_km": 6.9,
-"hoehe_m": 1320
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.77569,
+12.74639
+],
+"hoehe_m": 1340
 },
 {
 "kreis": "Landkreis Regen",
@@ -501,6 +829,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "rusel-deggendorf",
 "abstand_km": 4.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.90046,
+13.0545
+],
 "hoehe_m": 860
 },
 {
@@ -513,6 +849,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-hohenkirchen-siegertsbrunn",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.01382,
+11.73135
+],
 "hoehe_m": 590
 },
 {
@@ -525,6 +869,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bayrischzell",
 "abstand_km": 3.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.68715,
+11.9604
+],
 "hoehe_m": 1050
 },
 {
@@ -537,6 +889,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "unterammergau-saulgrub",
 "abstand_km": 1.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.59962,
+11.07948
+],
 "hoehe_m": 870
 },
 {
@@ -549,6 +909,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "oberammergau-ettal",
 "abstand_km": 6.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.55582,
+11.14487
+],
 "hoehe_m": 660
 },
 {
@@ -561,6 +929,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "balderschwang",
 "abstand_km": 1.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.45709,
+10.12798
+],
 "hoehe_m": 1260
 },
 {
@@ -573,6 +949,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-spitzingsee",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.65334,
+11.88263
+],
 "hoehe_m": 1040
 },
 {
@@ -585,6 +969,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "nationalpark-grafenau",
 "abstand_km": 5.9,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.92719,
+13.48279
+],
 "hoehe_m": 1080
 },
 {
@@ -594,9 +986,17 @@
 "lon": 10.1535,
 "wege": 127,
 "laenge_km": 43.1,
-"abgedeckt": false,
-"naechstes_gebiet": "isny",
-"abstand_km": 12.9,
+"abgedeckt": true,
+"naechstes_gebiet": "immenstadt",
+"abstand_km": 6.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.59278,
+10.13003
+],
 "hoehe_m": 940
 },
 {
@@ -609,6 +1009,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-oberwildflecken",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.36164,
+9.97761
+],
 "hoehe_m": 900
 },
 {
@@ -621,6 +1029,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-holzkirchen",
 "abstand_km": 16.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.83008,
+11.47905
+],
 "hoehe_m": 620
 },
 {
@@ -633,6 +1049,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-schwarzenbach-am-wald",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.27645,
+11.63949
+],
 "hoehe_m": 720
 },
 {
@@ -645,6 +1069,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-lauterbach",
 "abstand_km": 10.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.6172,
+10.79945
+],
 "hoehe_m": 810
 },
 {
@@ -655,8 +1087,16 @@
 "wege": 15,
 "laenge_km": 12.2,
 "abgedeckt": true,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 4.1,
+"naechstes_gebiet": "schliersee",
+"abstand_km": 3.2,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.75578,
+11.82603
+],
 "hoehe_m": 750
 },
 {
@@ -669,6 +1109,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "jungholz",
 "abstand_km": 3.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.54619,
+10.42591
+],
 "hoehe_m": 1150
 },
 {
@@ -681,6 +1129,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "zwiesel-eisenstein",
 "abstand_km": 2.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.07124,
+13.18888
+],
 "hoehe_m": 770
 },
 {
@@ -693,6 +1149,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-bondorf",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.58601,
+11.38089
+],
 "hoehe_m": 520
 },
 {
@@ -705,6 +1169,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "fischbachau",
 "abstand_km": 3.6,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.75791,
+11.92802
+],
 "hoehe_m": 770
 },
 {
@@ -717,6 +1189,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-riegelstein",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.6434,
+11.43404
+],
 "hoehe_m": 560
 },
 {
@@ -729,6 +1209,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "pfronten",
 "abstand_km": 3.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.55233,
+10.61598
+],
 "hoehe_m": 850
 },
 {
@@ -741,6 +1229,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "schleching",
 "abstand_km": 0.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.72115,
+12.40791
+],
 "hoehe_m": 570
 },
 {
@@ -753,6 +1249,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-oberdiessen",
 "abstand_km": 21.9,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.83958,
+10.5751
+],
 "hoehe_m": 840
 },
 {
@@ -765,6 +1269,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-glonn",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.969,
+11.84038
+],
 "hoehe_m": 650
 },
 {
@@ -777,6 +1289,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "koesseine-luisenburg",
 "abstand_km": 2.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.98501,
+11.98909
+],
 "hoehe_m": 830
 },
 {
@@ -789,6 +1309,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-reichenbach",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.44009,
+11.43594
+],
 "hoehe_m": 730
 },
 {
@@ -801,6 +1329,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "balderschwang",
 "abstand_km": 6.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.50795,
+10.19573
+],
 "hoehe_m": 1000
 },
 {
@@ -813,6 +1349,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-spitzingsee",
 "abstand_km": 3.7,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.64872,
+11.83784
+],
 "hoehe_m": 990
 },
 {
@@ -825,6 +1369,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-holzkirchen",
 "abstand_km": 9.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.86642,
+11.58223
+],
 "hoehe_m": 680
 },
 {
@@ -837,6 +1389,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 9.6,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.77646,
+10.4229
+],
 "hoehe_m": 600
 },
 {
@@ -849,6 +1409,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-holzkirchen",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.89637,
+11.70191
+],
 "hoehe_m": 720
 },
 {
@@ -861,6 +1429,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-fassmannsreuth",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.27086,
+12.11736
+],
 "hoehe_m": 600
 },
 {
@@ -873,6 +1449,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-winzer",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.22788,
+10.4198
+],
 "hoehe_m": 570
 },
 {
@@ -885,6 +1469,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-oberdiessen",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.95902,
+10.81471
+],
 "hoehe_m": 710
 },
 {
@@ -897,6 +1489,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-holzkirchen",
 "abstand_km": 10.4,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.79082,
+11.60076
+],
 "hoehe_m": 710
 },
 {
@@ -909,6 +1509,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "nationalpark-grafenau",
 "abstand_km": 1.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.87594,
+13.42206
+],
 "hoehe_m": 660
 },
 {
@@ -921,6 +1529,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-waldzell",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.94082,
+9.62936
+],
 "hoehe_m": 320
 },
 {
@@ -933,6 +1549,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "graefenberg",
 "abstand_km": 1.8,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.66162,
+11.29038
+],
 "hoehe_m": 520
 },
 {
@@ -945,6 +1569,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-brux",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+50.34049,
+11.06092
+],
 "hoehe_m": 480
 },
 {
@@ -957,6 +1589,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kempten",
 "abstand_km": 8.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.68731,
+10.24166
+],
 "hoehe_m": 920
 },
 {
@@ -969,6 +1609,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bodenmais",
 "abstand_km": 5.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.02596,
+13.15391
+],
 "hoehe_m": 600
 },
 {
@@ -981,6 +1629,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-hegendorf",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.53628,
+11.54577
+],
 "hoehe_m": 510
 },
 {
@@ -993,6 +1649,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "oberaudorf",
 "abstand_km": 2.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.62622,
+12.14748
+],
 "hoehe_m": 610
 },
 {
@@ -1005,6 +1669,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "lamer-winkel",
 "abstand_km": 8.1,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.21576,
+13.06922
+],
 "hoehe_m": 670
 },
 {
@@ -1015,8 +1687,16 @@
 "wege": 7,
 "laenge_km": 5.5,
 "abgedeckt": true,
-"naechstes_gebiet": "balderschwang",
-"abstand_km": 7.8,
+"naechstes_gebiet": "oberstaufen",
+"abstand_km": 6.8,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.48921,
+9.98854
+],
 "hoehe_m": 1270
 },
 {
@@ -1029,6 +1709,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-amerdingen",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.70098,
+10.48825
+],
 "hoehe_m": 570
 },
 {
@@ -1041,6 +1729,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-flintsbach-am-inn",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.72428,
+12.10098
+],
 "hoehe_m": 490
 },
 {
@@ -1053,6 +1749,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wertach",
 "abstand_km": 5.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.5964,
+10.33188
+],
 "hoehe_m": 850
 },
 {
@@ -1065,6 +1769,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "ramsau",
 "abstand_km": 0.5,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.63605,
+12.85616
+],
 "hoehe_m": 920
 },
 {
@@ -1077,6 +1789,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "pfronten",
 "abstand_km": 1.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.59188,
+10.54487
+],
 "hoehe_m": 900
 },
 {
@@ -1089,6 +1809,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-ohlangen",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.0805,
+11.18248
+],
 "hoehe_m": 600
 },
 {
@@ -1101,6 +1829,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "steinwald",
 "abstand_km": 1.9,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.90878,
+12.0457
+],
 "hoehe_m": 840
 },
 {
@@ -1113,6 +1849,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sankt-englmar",
 "abstand_km": 6.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.9571,
+12.86883
+],
 "hoehe_m": 910
 },
 {
@@ -1125,6 +1869,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "schleching",
 "abstand_km": 6.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.78065,
+12.36134
+],
 "hoehe_m": 830
 },
 {
@@ -1137,6 +1889,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "oberaudorf",
 "abstand_km": 1.2,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.65256,
+12.17152
+],
 "hoehe_m": 490
 },
 {
@@ -1149,6 +1909,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "ochsenkopf",
 "abstand_km": 3.6,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.01371,
+11.75416
+],
 "hoehe_m": 700
 },
 {
@@ -1161,6 +1929,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-peiting",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.76754,
+10.94147
+],
 "hoehe_m": 730
 },
 {
@@ -1173,6 +1949,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "pottenstein",
 "abstand_km": 5.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.75634,
+11.34156
+],
 "hoehe_m": 470
 },
 {
@@ -1185,6 +1969,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-baierbrunn",
 "abstand_km": 0.0,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.02106,
+11.47027
+],
 "hoehe_m": 640
 },
 {
@@ -1197,6 +1989,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sankt-englmar",
 "abstand_km": 7.2,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.01406,
+12.93393
+],
 "hoehe_m": 770
 },
 {
@@ -1209,6 +2009,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "koesseine-luisenburg",
 "abstand_km": 0.6,
+"technik": null,
+"schwierigkeit": "schwer",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.01248,
+11.9892
+],
 "hoehe_m": 690
 },
 {
@@ -1218,9 +2026,17 @@
 "lon": 9.9815,
 "wege": 78,
 "laenge_km": 63.8,
-"abgedeckt": false,
-"naechstes_gebiet": "balderschwang",
-"abstand_km": 13.9,
+"abgedeckt": true,
+"naechstes_gebiet": "oberstaufen",
+"abstand_km": 3.3,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.5791,
+9.97003
+],
 "hoehe_m": 930
 },
 {
@@ -1233,6 +2049,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "lamer-winkel",
 "abstand_km": 4.0,
+"technik": "klassisch",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.16189,
+12.93683
+],
 "hoehe_m": 620
 },
 {
@@ -1245,6 +2069,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-atzing",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.84599,
+12.31413
+],
 "hoehe_m": 590
 },
 {
@@ -1257,6 +2089,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "steinwald",
 "abstand_km": 4.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.87989,
+12.03753
+],
 "hoehe_m": 710
 },
 {
@@ -1269,6 +2109,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "gmund",
 "abstand_km": 4.4,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.78929,
+11.74949
+],
 "hoehe_m": 770
 },
 {
@@ -1281,6 +2129,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "dreisessel-neureichenau",
 "abstand_km": 6.2,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+48.67449,
+13.76781
+],
 "hoehe_m": 820
 },
 {
@@ -1293,6 +2149,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-leinburg",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.44694,
+11.29523
+],
 "hoehe_m": 390
 },
 {
@@ -1305,6 +2169,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-obermuhlhausen",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.98204,
+10.99246
+],
 "hoehe_m": 660
 },
 {
@@ -1317,6 +2189,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-schoffelding",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+48.07286,
+10.98176
+],
 "hoehe_m": 630
 },
 {
@@ -1329,6 +2209,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "steinwald",
 "abstand_km": 1.9,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.93006,
+12.08338
+],
 "hoehe_m": 780
 },
 {
@@ -1341,6 +2229,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "steinwald",
 "abstand_km": 4.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.93366,
+12.11395
+],
 "hoehe_m": 740
 },
 {
@@ -1351,8 +2247,16 @@
 "wege": 1,
 "laenge_km": 5.0,
 "abgedeckt": true,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 0.0,
+"naechstes_gebiet": "schliersee",
+"abstand_km": 5.5,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.78822,
+11.84665
+],
 "hoehe_m": 720
 },
 {
@@ -1365,6 +2269,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "oberammergau-ettal",
 "abstand_km": 11.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": false,
+"start": [
+47.48355,
+11.09247
+],
 "hoehe_m": 730
 },
 {
@@ -1377,6 +2289,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "schoenau-am-koenigssee",
 "abstand_km": 0.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.6099,
+12.96224
+],
 "hoehe_m": 620
 },
 {
@@ -1389,6 +2309,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kempten",
 "abstand_km": 18.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.87504,
+10.40824
+],
 "hoehe_m": 710
 },
 {
@@ -1401,6 +2329,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-habichsthal",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+50.08328,
+9.4124
+],
 "hoehe_m": 400
 },
 {
@@ -1413,6 +2349,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "kleinwalsertal",
 "abstand_km": 7.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.40728,
+10.16865
+],
 "hoehe_m": 1100
 },
 {
@@ -1425,6 +2369,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "ochsenkopf",
 "abstand_km": 6.6,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+50.06134,
+11.73902
+],
 "hoehe_m": 670
 },
 {
@@ -1437,6 +2389,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-samerberg",
 "abstand_km": 7.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.77765,
+12.31844
+],
 "hoehe_m": 610
 },
 {
@@ -1447,8 +2407,16 @@
 "wege": 2,
 "laenge_km": 1.0,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 10.8,
+"naechstes_gebiet": "osm-glonn",
+"abstand_km": 12.3,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.87672,
+11.90845
+],
 "hoehe_m": 510
 },
 {
@@ -1459,8 +2427,16 @@
 "wege": 1,
 "laenge_km": 0.9,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 9.8,
+"naechstes_gebiet": "osm-glonn",
+"abstand_km": 11.9,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.87144,
+11.87504
+],
 "hoehe_m": 530
 },
 {
@@ -1471,8 +2447,16 @@
 "wege": 1,
 "laenge_km": 2.4,
 "abgedeckt": true,
-"naechstes_gebiet": "osm-spitzingsee",
-"abstand_km": 5.7,
+"naechstes_gebiet": "schliersee",
+"abstand_km": 3.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.70294,
+11.86677
+],
 "hoehe_m": 820
 },
 {
@@ -1483,8 +2467,16 @@
 "wege": 4,
 "laenge_km": 3.3,
 "abgedeckt": false,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 8.6,
+"naechstes_gebiet": "osm-holzkirchen",
+"abstand_km": 9.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.85331,
+11.80355
+],
 "hoehe_m": 680
 },
 {
@@ -1497,6 +2489,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-elbersreuth",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+50.23103,
+11.56181
+],
 "hoehe_m": 580
 },
 {
@@ -1509,6 +2509,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "unterwoessen",
 "abstand_km": 2.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.70721,
+12.46557
+],
 "hoehe_m": 650
 },
 {
@@ -1521,6 +2529,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "gmund",
 "abstand_km": 1.7,
+"technik": "beides",
+"schwierigkeit": "schwer",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.7419,
+11.74332
+],
 "hoehe_m": 780
 },
 {
@@ -1533,6 +2549,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bad-wiessee",
 "abstand_km": 0.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.70707,
+11.72084
+],
 "hoehe_m": 750
 },
 {
@@ -1545,6 +2569,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "rottach-egern",
 "abstand_km": 2.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.68052,
+11.80044
+],
 "hoehe_m": 740
 },
 {
@@ -1557,6 +2589,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-spitzingsee",
 "abstand_km": 4.7,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.69767,
+11.89395
+],
 "hoehe_m": 780
 },
 {
@@ -1569,6 +2609,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-peiting",
 "abstand_km": 13.0,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.81818,
+10.77558
+],
 "hoehe_m": 810
 },
 {
@@ -1579,8 +2627,16 @@
 "wege": 5,
 "laenge_km": 10.4,
 "abgedeckt": true,
-"naechstes_gebiet": "osm-parsberg",
-"abstand_km": 3.9,
+"naechstes_gebiet": "gmund",
+"abstand_km": 7.3,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.78941,
+11.81449
+],
 "hoehe_m": 710
 },
 {
@@ -1593,6 +2649,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-samerberg",
 "abstand_km": 11.9,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.83067,
+12.08262
+],
 "hoehe_m": 460
 },
 {
@@ -1605,6 +2669,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-samerberg",
 "abstand_km": 12.7,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.86413,
+12.13432
+],
 "hoehe_m": 450
 },
 {
@@ -1617,6 +2689,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "leutkirch",
 "abstand_km": 6.7,
+"technik": "klassisch",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.84281,
+10.10119
+],
 "hoehe_m": 690
 },
 {
@@ -1629,6 +2709,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sankt-englmar",
 "abstand_km": 1.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+48.99485,
+12.81898
+],
 "hoehe_m": 790
 },
 {
@@ -1641,6 +2729,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "sankt-englmar",
 "abstand_km": 4.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+49.01456,
+12.78298
+],
 "hoehe_m": 860
 },
 {
@@ -1653,6 +2749,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "unterwoessen",
 "abstand_km": 1.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.72712,
+12.42959
+],
 "hoehe_m": 560
 },
 {
@@ -1665,6 +2769,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "marquartstein-grassau",
 "abstand_km": 1.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.76846,
+12.44568
+],
 "hoehe_m": 550
 },
 {
@@ -1677,6 +2789,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "vorderer-bayerischer-wald",
 "abstand_km": 4.9,
+"technik": "klassisch",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+49.03669,
+12.53436
+],
 "hoehe_m": 630
 },
 {
@@ -1689,6 +2809,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "siegsdorf",
 "abstand_km": 10.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.90228,
+12.71233
+],
 "hoehe_m": 590
 },
 {
@@ -1701,6 +2829,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wertach",
 "abstand_km": 3.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.62913,
+10.45646
+],
 "hoehe_m": 910
 },
 {
@@ -1713,6 +2849,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "chieming",
 "abstand_km": 6.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.88361,
+12.60567
+],
 "hoehe_m": 590
 },
 {
@@ -1725,6 +2869,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-baierbrunn",
 "abstand_km": 11.4,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.9204,
+11.40917
+],
 "hoehe_m": 660
 },
 {
@@ -1737,6 +2889,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-sauerlach",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.00666,
+11.59519
+],
 "hoehe_m": 640
 },
 {
@@ -1749,6 +2909,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "siegsdorf",
 "abstand_km": 2.8,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.8475,
+12.6715
+],
 "hoehe_m": 690
 },
 {
@@ -1761,6 +2929,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "marktschellenberg",
 "abstand_km": 0.4,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.67354,
+13.06744
+],
 "hoehe_m": 660
 },
 {
@@ -1773,6 +2949,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "chieming",
 "abstand_km": 9.2,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.91303,
+12.63398
+],
 "hoehe_m": 590
 },
 {
@@ -1785,6 +2969,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "rusel-deggendorf",
 "abstand_km": 4.1,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+48.87777,
+13.08731
+],
 "hoehe_m": 820
 },
 {
@@ -1797,6 +2989,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-riedelhof",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.41382,
+11.63499
+],
 "hoehe_m": 520
 },
 {
@@ -1809,6 +3009,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-richt",
 "abstand_km": 10.4,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.40541,
+11.87374
+],
 "hoehe_m": 430
 },
 {
@@ -1821,6 +3029,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-richt",
 "abstand_km": 0.0,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+49.37893,
+11.74103
+],
 "hoehe_m": 460
 },
 {
@@ -1831,8 +3047,16 @@
 "wege": 1,
 "laenge_km": 2.9,
 "abgedeckt": false,
-"naechstes_gebiet": "kempten",
-"abstand_km": 11.7,
+"naechstes_gebiet": "immenstadt",
+"abstand_km": 11.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.6585,
+10.19817
+],
 "hoehe_m": 950
 },
 {
@@ -1845,6 +3069,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "isny",
 "abstand_km": 9.3,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.63803,
+10.13249
+],
 "hoehe_m": 810
 },
 {
@@ -1857,6 +3089,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "siegsdorf",
 "abstand_km": 4.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.80486,
+12.69359
+],
 "hoehe_m": 660
 },
 {
@@ -1869,6 +3109,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "siegsdorf",
 "abstand_km": 2.2,
+"technik": null,
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": false,
+"start": [
+47.80169,
+12.6459
+],
 "hoehe_m": 620
 },
 {
@@ -1881,6 +3129,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-lauterbach",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.69428,
+10.87929
+],
 "hoehe_m": 840
 },
 {
@@ -1893,6 +3149,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-lauterbach",
 "abstand_km": 3.5,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.69679,
+10.92817
+],
 "hoehe_m": 870
 },
 {
@@ -1905,6 +3169,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kochel-walchensee",
 "abstand_km": 12.8,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+47.75163,
+11.46202
+],
 "hoehe_m": 660
 },
 {
@@ -1917,6 +3189,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "kochel-walchensee",
 "abstand_km": 7.1,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+47.70945,
+11.42544
+],
 "hoehe_m": 650
 },
 {
@@ -1929,6 +3209,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-riedenberg",
 "abstand_km": 4.2,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+50.34141,
+9.94112
+],
 "hoehe_m": 760
 },
 {
@@ -1941,6 +3229,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-riedenberg",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": false,
+"rundkurs": false,
+"start": [
+50.31188,
+9.8867
+],
 "hoehe_m": 680
 },
 {
@@ -1953,6 +3249,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kochel-walchensee",
 "abstand_km": 10.9,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.63917,
+11.23977
+],
 "hoehe_m": 670
 },
 {
@@ -1965,6 +3269,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "osm-letzau",
 "abstand_km": 0.0,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": true,
+"rundkurs": true,
+"start": [
+49.66528,
+12.2482
+],
 "hoehe_m": 610
 },
 {
@@ -1977,6 +3289,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "wertach",
 "abstand_km": 3.8,
+"technik": "beides",
+"schwierigkeit": "mittel",
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+47.63064,
+10.38142
+],
 "hoehe_m": 900
 },
 {
@@ -1986,9 +3306,17 @@
 "lon": 9.994,
 "wege": 22,
 "laenge_km": 7.4,
-"abgedeckt": false,
-"naechstes_gebiet": "balderschwang",
-"abstand_km": 10.9,
+"abgedeckt": true,
+"naechstes_gebiet": "oberstaufen",
+"abstand_km": 2.6,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": null,
+"rundkurs": false,
+"start": [
+47.53351,
+9.98805
+],
 "hoehe_m": 640
 },
 {
@@ -2001,6 +3329,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-oberdiessen",
 "abstand_km": 12.3,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.87702,
+10.7038
+],
 "hoehe_m": 720
 },
 {
@@ -2013,6 +3349,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "osm-oberdiessen",
 "abstand_km": 16.4,
+"technik": "beides",
+"schwierigkeit": "leicht",
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.83006,
+10.71922
+],
 "hoehe_m": 760
 },
 {
@@ -2025,6 +3369,14 @@
 "abgedeckt": true,
 "naechstes_gebiet": "bodenmais",
 "abstand_km": 6.5,
+"technik": "beides",
+"schwierigkeit": null,
+"nachtloipe": null,
+"rundkurs": true,
+"start": [
+49.02042,
+13.12402
+],
 "hoehe_m": 760
 },
 {
@@ -2037,6 +3389,14 @@
 "abgedeckt": false,
 "naechstes_gebiet": "kochel-walchensee",
 "abstand_km": 11.6,
+"technik": null,
+"schwierigkeit": null,
+"nachtloipe": false,
+"rundkurs": true,
+"start": [
+47.75812,
+11.39938
+],
 "hoehe_m": 620
 }
 ]

@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   lavaze:
     haltestellen:
@@ -8,29 +8,29 @@ gebiete:
       art: Bus
       lat: 46.352254
       lon: 11.484393
-      url: null
+      url: https://www.openstreetmap.org/node/3338308595
       fuss_min: 1
       herkunft: osm
     - name: Schmieder Alm
       art: Bus
       lat: 46.375388
       lon: 11.395535
-      url: null
+      url: https://www.openstreetmap.org/node/12912903952
       fuss_min: 1
       herkunft: osm
     - name: Passo Lavazè - Lavazèjoch
       art: Bus
       lat: 46.354428
       lon: 11.492105
-      url: null
+      url: https://www.openstreetmap.org/node/10224309475
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/1488881523
       name: null
       lat: 46.351826
       lon: 11.484413
-      url: null
+      url: https://www.openstreetmap.org/way/1488881523
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
@@ -42,12 +42,68 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: way/107041381
+      name: null
+      lat: 46.354782
+      lon: 11.491813
+      url: https://www.openstreetmap.org/way/107041381
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/326389267
+      name: null
+      lat: 46.354848
+      lon: 11.493356
+      url: https://www.openstreetmap.org/way/326389267
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/347601320
+      name: null
+      lat: 46.347008
+      lon: 11.453635
+      url: https://www.openstreetmap.org/node/347601320
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/201114705
+      name: null
+      lat: 46.352327
+      lon: 11.486174
+      url: https://www.openstreetmap.org/way/201114705
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/73697166
+      name: Parkplatz Jochgrimm
+      lat: 46.34721
+      lon: 11.452631
+      url: https://www.openstreetmap.org/way/73697166
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/326115938
+      name: null
+      lat: 46.357152
+      lon: 11.494899
+      url: https://www.openstreetmap.org/way/326115938
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/14090431429
+      name: null
+      lat: 46.346955
+      lon: 11.451283
+      url: https://www.openstreetmap.org/node/14090431429
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
     verleih:
     - name: Noleggio rent bike & ski
       lat: 46.354306
       lon: 11.492236
       url: https://www.rentandgo.it/deu/skiverleih-skimiete/varena-passo-lavaze-jochgrimm/vuerich-shop-lavaze
-      osm: null
+      osm: https://www.openstreetmap.org/node/2131111217
       auto_min: 1
       verleih_bestaetigt: true
       herkunft: osm
@@ -56,7 +112,7 @@ gebiete:
       lat: 46.346634
       lon: 11.452985
       url: https://www.fiemme.ski/
-      osm: null
+      osm: https://www.openstreetmap.org/node/11476648880
       auto_min: 1
       verleih_bestaetigt: true
       herkunft: osm
@@ -67,38 +123,118 @@ gebiete:
       art: Bus
       lat: 46.410171
       lon: 11.436215
-      url: null
+      url: https://www.openstreetmap.org/node/12476549717
       fuss_min: 1
       herkunft: osm
     - name: Deutschnofen, Bar Luise - Nova Ponente, Bar Luise
       art: Bus
       lat: 46.410467
       lon: 11.4347
-      url: null
+      url: https://www.openstreetmap.org/node/2663645317
       fuss_min: 2
       herkunft: osm
     - name: Pfösl
       art: Bus
       lat: 46.408202
       lon: 11.443716
-      url: null
+      url: https://www.openstreetmap.org/node/1794530845
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/179240451
       name: null
       lat: 46.410685
       lon: 11.435633
-      url: null
+      url: https://www.openstreetmap.org/way/179240451
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/504792770
       name: null
       lat: 46.412517
       lon: 11.435393
-      url: null
+      url: https://www.openstreetmap.org/way/504792770
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1530165126
+      name: null
+      lat: 46.38972
+      lon: 11.437066
+      url: https://www.openstreetmap.org/way/1530165126
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/550220245
+      name: null
+      lat: 46.4278
+      lon: 11.40298
+      url: https://www.openstreetmap.org/way/550220245
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/637451607
+      name: null
+      lat: 46.413696
+      lon: 11.432917
+      url: https://www.openstreetmap.org/way/637451607
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/638748917
+      name: null
+      lat: 46.410414
+      lon: 11.434628
+      url: https://www.openstreetmap.org/way/638748917
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/663510052
+      name: null
+      lat: 46.409593
+      lon: 11.437472
+      url: https://www.openstreetmap.org/way/663510052
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/727981174
+      name: null
+      lat: 46.409059
+      lon: 11.436297
+      url: https://www.openstreetmap.org/way/727981174
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/886043531
+      name: null
+      lat: 46.432332
+      lon: 11.590765
+      url: https://www.openstreetmap.org/node/886043531
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/638732100
+      name: null
+      lat: 46.410473
+      lon: 11.43304
+      url: https://www.openstreetmap.org/way/638732100
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/727981177
+      name: null
+      lat: 46.408761
+      lon: 11.435197
+      url: https://www.openstreetmap.org/way/727981177
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1301318366
+      name: null
+      lat: 46.408658
+      lon: 11.437656
+      url: https://www.openstreetmap.org/way/1301318366
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []

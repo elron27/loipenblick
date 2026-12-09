@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   davos:
     haltestellen:
@@ -8,46 +8,118 @@ gebiete:
       art: Bus
       lat: 46.8324
       lon: 9.853547
-      url: null
+      url: https://www.openstreetmap.org/node/430452757
       fuss_min: 1
       herkunft: osm
     - name: Stilli
       art: Bus
       lat: 46.810911
       lon: 9.853221
-      url: null
+      url: https://www.openstreetmap.org/node/431341277
       fuss_min: 1
       herkunft: osm
     - name: Gadenstatt
       art: Bus
       lat: 46.769801
       lon: 9.800612
-      url: null
+      url: https://www.openstreetmap.org/node/435105748
       fuss_min: 2
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/125360488
       name: null
       lat: 46.832479
       lon: 9.853431
-      url: null
+      url: https://www.openstreetmap.org/way/125360488
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/218842376
       name: Parkplatz Färich
       lat: 46.810834
       lon: 9.854069
-      url: null
+      url: https://www.openstreetmap.org/way/218842376
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1033525994
       name: Langlaufzentrum Dario Cologna
       lat: 46.798593
       lon: 9.83464
-      url: null
+      url: https://www.openstreetmap.org/way/1033525994
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/13030443043
+      name: null
+      lat: 46.811181
+      lon: 9.851031
+      url: https://www.openstreetmap.org/node/13030443043
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1190024889
+      name: null
+      lat: 46.810992
+      lon: 9.856619
+      url: https://www.openstreetmap.org/way/1190024889
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/116881151
+      name: Kongress
+      lat: 46.799913
+      lon: 9.831798
+      url: https://www.openstreetmap.org/way/116881151
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1447719218
+      name: null
+      lat: 46.766455
+      lon: 9.798182
+      url: https://www.openstreetmap.org/way/1447719218
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1461942967
+      name: null
+      lat: 46.766648
+      lon: 9.79918
+      url: https://www.openstreetmap.org/way/1461942967
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/39751076
+      name: Horlauben
+      lat: 46.801206
+      lon: 9.832578
+      url: https://www.openstreetmap.org/way/39751076
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/493054152
+      name: null
+      lat: 46.80765
+      lon: 9.841953
+      url: https://www.openstreetmap.org/way/493054152
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1334832175
+      name: null
+      lat: 46.809442
+      lon: 9.862631
+      url: https://www.openstreetmap.org/way/1334832175
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/37090165
+      name: Parsennbahn-Parkplatz
+      lat: 46.807468
+      lon: 9.840514
+      url: https://www.openstreetmap.org/way/37090165
+      fuss_min: 7
       gebuehr_text: null
       herkunft: osm
     verleih:
@@ -55,7 +127,7 @@ gebiete:
       lat: 46.792105
       lon: 9.821329
       url: https://www.swissrent.com/
-      osm: null
+      osm: https://www.openstreetmap.org/node/5324597814
       auto_min: 3
       verleih_bestaetigt: false
       herkunft: osm
@@ -65,38 +137,118 @@ gebiete:
       art: Bus
       lat: 46.863079
       lon: 9.902482
-      url: null
+      url: https://www.openstreetmap.org/node/7256271320
       fuss_min: 1
       herkunft: osm
     - name: Klosters, Aeuja Alte Post
       art: Bus
       lat: 46.861295
       lon: 9.900908
-      url: null
+      url: https://www.openstreetmap.org/node/888560766
       fuss_min: 3
       herkunft: osm
     - name: Klosters, Sportzentrum
       art: Bus
       lat: 46.864738
       lon: 9.886607
-      url: null
+      url: https://www.openstreetmap.org/node/281558403
       fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/367062572
       name: null
       lat: 46.862467
       lon: 9.90237
-      url: null
+      url: https://www.openstreetmap.org/way/367062572
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/1453519501
       name: null
       lat: 46.863006
       lon: 9.902707
-      url: null
+      url: https://www.openstreetmap.org/way/1453519501
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/30577877
+      name: Alte Eisbahn
+      lat: 46.866444
+      lon: 9.883615
+      url: https://www.openstreetmap.org/way/30577877
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/367105668
+      name: null
+      lat: 46.864959
+      lon: 9.886547
+      url: https://www.openstreetmap.org/way/367105668
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/107127263
+      name: null
+      lat: 46.864888
+      lon: 9.885607
+      url: https://www.openstreetmap.org/way/107127263
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1068570432
+      name: Rössliplatz
+      lat: 46.866786
+      lon: 9.882463
+      url: https://www.openstreetmap.org/way/1068570432
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1450837762
+      name: null
+      lat: 46.867768
+      lon: 9.883019
+      url: https://www.openstreetmap.org/way/1450837762
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/367062571
+      name: null
+      lat: 46.862564
+      lon: 9.90746
+      url: https://www.openstreetmap.org/way/367062571
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/435603181
+      name: Kaiser
+      lat: 46.868519
+      lon: 9.883174
+      url: https://www.openstreetmap.org/way/435603181
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1451041507
+      name: null
+      lat: 46.868348
+      lon: 9.882107
+      url: https://www.openstreetmap.org/way/1451041507
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/107127153
+      name: null
+      lat: 46.868366
+      lon: 9.880724
+      url: https://www.openstreetmap.org/way/107127153
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1455963225
+      name: null
+      lat: 46.868628
+      lon: 9.883894
+      url: https://www.openstreetmap.org/way/1455963225
+      fuss_min: 6
+      gebuehr_text: null
       herkunft: osm
     verleih: []

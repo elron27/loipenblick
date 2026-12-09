@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   cortina:
     haltestellen:
@@ -8,21 +8,21 @@ gebiete:
       art: Bus
       lat: 46.557785
       lon: 12.133837
-      url: null
+      url: https://www.openstreetmap.org/node/8537705824
       fuss_min: 13
       herkunft: osm
     - name: Eliporto Codivilla
       art: Bus
       lat: 46.556099
       lon: 12.133359
-      url: null
+      url: https://www.openstreetmap.org/node/12507236572
       fuss_min: 17
       herkunft: osm
     - name: Ospedale Codivilla
       art: Bus
       lat: 46.554296
       lon: 12.132088
-      url: null
+      url: https://www.openstreetmap.org/node/12507236570
       fuss_min: 20
       herkunft: osm
     parkplaetze: []
@@ -33,38 +33,78 @@ gebiete:
       art: Bus
       lat: 46.605509
       lon: 12.479929
-      url: null
+      url: https://www.openstreetmap.org/node/8809008012
       fuss_min: 3
       herkunft: osm
     - name: Padola Bivio Valgrande
       art: Bus
       lat: 46.607185
       lon: 12.48031
-      url: null
+      url: https://www.openstreetmap.org/node/14312291481
       fuss_min: 5
       herkunft: osm
     - name: Padola Piazza
       art: Bus
       lat: 46.601804
       lon: 12.478676
-      url: null
+      url: https://www.openstreetmap.org/node/8809008014
       fuss_min: 6
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/208791382
       name: null
       lat: 46.604523
       lon: 12.477655
-      url: null
+      url: https://www.openstreetmap.org/way/208791382
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/230463893
       name: null
       lat: 46.606486
       lon: 12.479352
-      url: null
+      url: https://www.openstreetmap.org/way/230463893
       fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230458860
+      name: Via Rodolfo Martini
+      lat: 46.603465
+      lon: 12.478492
+      url: https://www.openstreetmap.org/way/230458860
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/2389576482
+      name: null
+      lat: 46.601762
+      lon: 12.478838
+      url: https://www.openstreetmap.org/node/2389576482
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/208791381
+      name: null
+      lat: 46.601847
+      lon: 12.479487
+      url: https://www.openstreetmap.org/way/208791381
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1054906572
+      name: null
+      lat: 46.601408
+      lon: 12.480463
+      url: https://www.openstreetmap.org/way/1054906572
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/208791380
+      name: null
+      lat: 46.59938
+      lon: 12.479902
+      url: https://www.openstreetmap.org/way/208791380
+      fuss_min: 10
       gebuehr_text: null
       herkunft: osm
     verleih: []

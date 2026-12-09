@@ -49,10 +49,11 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "bayerischer-wald": 253, "fichtelgebirge": 75,  # P44
            "ammergauer-alpen": 27, "alpenwelt-karwendel": 15, "zwei-seen-land": 2,  # P45
            "oberaudorf": 6, "kiefersfelden-tourismus": 2,  # Handloipen 30.11.
-           "fraenkische-schweiz": 7, "osm-lage-bayern": 43, "passauer-land": 2,  # P46, P47, 09.12.
+           "fraenkische-schweiz": 7, "osm-lage-bayern": 42, "passauer-land": 2,  # P46, P47, 09.12.
            "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P49
            "alb-sphaere": 42,  # P50
            "hochschwarzwald": 140,  # P51
+           "regionalentwicklung-oberland": 75,  # P52
            "loipenportal": 58,  # P48
            "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
            "alpbachtal": 7, "wildschoenau": 6, "wilderkaiser": 10,

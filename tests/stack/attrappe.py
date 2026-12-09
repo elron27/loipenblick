@@ -122,6 +122,21 @@ class Attrappe(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(daten)
 
+    def do_POST(self):  # noqa: N802
+        """GraphQL der REO-Cloud (P52): eine feste Antwort aus den Fixtures, wie bei den GET-Quellen."""
+        t = urlsplit(self.path)
+        laenge = int(self.headers.get("Content-Length") or 0)
+        koerper = json.loads(self.rfile.read(laenge) or b"{}")
+        with ZUSTAND.lock:
+            ZUSTAND.protokoll.append({"pfad": self.path, "user_agent": self.headers.get("User-Agent"), "methode": "POST"})
+            ausfall = "regionalentwicklung-oberland" in ZUSTAND.ausfall
+        if not t.path.lstrip("/").startswith("datahub.tourismus-kompetenz.de/"):
+            return self._sende(404, f"Attrappe kennt {t.path} nicht", "text/plain")
+        if ausfall:
+            return self._sende(503, "Attrappe: Ausfall simuliert", "text/plain")
+        fetcher = FixtureFetcher("regionalentwicklung-oberland", "https://www.regionalentwicklung-oberland.de/schneebericht/")
+        return self._sende(200, fetcher.post_json("https://" + t.path.lstrip("/"), koerper), "application/json")
+
     def do_GET(self):  # noqa: N802
         t = urlsplit(self.path)
         if t.path == "/_gesund":
