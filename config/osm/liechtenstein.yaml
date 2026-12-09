@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   malbun-steg:
     haltestellen:
@@ -8,38 +8,110 @@ gebiete:
       art: Bus
       lat: 47.105401
       lon: 9.604974
-      url: null
+      url: https://www.openstreetmap.org/node/1548056248
       fuss_min: 3
       herkunft: osm
     - name: Malbun Jöraboda
       art: Bus
       lat: 47.103219
       lon: 9.607679
-      url: null
+      url: https://www.openstreetmap.org/node/346146152
       fuss_min: 4
       herkunft: osm
     - name: Jöraboda
       art: Bus
       lat: 47.103206
       lon: 9.607856
-      url: null
+      url: https://www.openstreetmap.org/way/1408717415
       fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/126115752
       name: null
       lat: 47.104814
       lon: 9.605907
-      url: null
+      url: https://www.openstreetmap.org/way/126115752
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/126115747
       name: P 2
       lat: 47.104401
       lon: 9.606576
-      url: null
+      url: https://www.openstreetmap.org/way/126115747
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/428303999
+      name: P 1
+      lat: 47.104141
+      lon: 9.607436
+      url: https://www.openstreetmap.org/way/428303999
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/611818574
+      name: null
+      lat: 47.103239
+      lon: 9.607033
+      url: https://www.openstreetmap.org/way/611818574
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/569761694
+      name: null
+      lat: 47.103042
+      lon: 9.607891
+      url: https://www.openstreetmap.org/way/569761694
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/265655930
+      name: null
+      lat: 47.106813
+      lon: 9.602128
+      url: https://www.openstreetmap.org/way/265655930
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/265655929
+      name: null
+      lat: 47.107436
+      lon: 9.601512
+      url: https://www.openstreetmap.org/way/265655929
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1346412998
+      name: null
+      lat: 47.10129
+      lon: 9.609606
+      url: https://www.openstreetmap.org/way/1346412998
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/569761698
+      name: null
+      lat: 47.107967
+      lon: 9.60025
+      url: https://www.openstreetmap.org/way/569761698
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1531750480
+      name: null
+      lat: 47.101326
+      lon: 9.610432
+      url: https://www.openstreetmap.org/way/1531750480
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/263495159
+      name: Parkplatz 3
+      lat: 47.109285
+      lon: 9.598938
+      url: https://www.openstreetmap.org/way/263495159
+      fuss_min: 10
+      gebuehr_text: null
       herkunft: osm
     verleih: []

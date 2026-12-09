@@ -160,6 +160,18 @@ class MySwitzerlandAdapter:
                 netz = [z for z in lese_netz(seite) if z["gesamt_km"]]
                 if netz:
                     loipen[f"Loipennetz {ort.get('name') or ort_daten(seite)['name']}"] = {"zeilen": netz}
+            # Nachtloipe: Der Ort fuehrt "Nacht Langlauf (km offen / total) 0/2.0 km", sonst meldet die Quelle keine
+            nacht = re.search(r"Nacht(?: Langlauf)?\s*(?:Langlauf)?\s*\([^)]*\)\s*[\d.]+\s*/\s*([\d.]+)\s*km", _text(abschnitt_langlauf(seite) or ""))
+            ort_ohne_nacht = nacht is None
+            # Ort mit Nacht-Zeile: sind die Loipen mit "Nacht" im Namen zusammen so lang wie die Nacht-Zeile, ist jede
+            # andere Loipe des Ortes nicht beleuchtet; sonst bleibt es offen
+            je_loipe: dict[str, float] = {}  # Klassisch und Skating derselben Loipe stehen als zwei Zeilen
+            for n, e in loipen.items():
+                if re.search(r"nacht|beleuchtet", n, re.I):
+                    basis = re.sub(r"\s+(klassisch|classic|skating)$", "", n, flags=re.I)
+                    je_loipe[basis] = max(je_loipe.get(basis, 0), max((z["gesamt_km"] or 0) for z in e["zeilen"]))
+            nacht_namen = list(je_loipe.values())
+            nacht_erklaert = bool(nacht) and bool(nacht_namen) and abs(sum(nacht_namen) - float(nacht.group(1))) <= 0.6
             schnee = re.search(r"Schneehöhe im Ort <span>[^<]*</span></th>\s*<td>\s*(\d+) cm", seite)
             id_ort = re.search(r"-(\d+)/?$", ort["pfad"].rstrip("/"))
             for name, eintrag in loipen.items():
@@ -194,7 +206,7 @@ class MySwitzerlandAdapter:
                 d.quelle_aktualisiert_at = zeit
                 d.status_rohtext = "Schweiz Tourismus: " + ", ".join(roh)
                 d.schneehoehe_cm = int(schnee.group(1)) if schnee else None
-                d.nachtloipe = True if re.search(r"nacht|beleuchtet", name, re.I) else None
+                d.nachtloipe = True if re.search(r"nacht|beleuchtet", name, re.I) else (False if ort_ohne_nacht or nacht_erklaert else None)
                 d.rohtext = json.dumps({"zeilen": eintrag["zeilen"], "stand": zeit.isoformat() if zeit else None},
                                        ensure_ascii=False)
                 alt = gesehen.get((ort["gebiet"], name))

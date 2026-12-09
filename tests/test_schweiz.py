@@ -204,3 +204,17 @@ def test_tourinfra_summenzeile_ist_keine_loipe():
     erg = TourinfraAdapter().run("https://module.tourinfra.com/x", {"json_path": "/j", "default_gebiet": "davos"},
                                  type("F", (), {"get": lambda self, url: '[{"kms": 1, "anzk": 2, "status": []}]'})())
     assert erg.loipen == [] and erg.warnungen == []
+
+
+# ---------- D28: Pflichtfelder Schweiz, Liechtenstein, Suedtirol ----------
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_flutlicht_aus_der_nacht_zeile_des_ortes():
+    erg, _ = lauf("myswitzerland")
+    # Val Muestair meldet keine Nacht-Zeile: keine Nachtloipe im Ort
+    muestair = [d for d in erg.loipen if d.gebiet_slug == "val-muestair"]
+    assert muestair and all(d.nachtloipe is False for d in muestair)
+    # Adelboden: "Boden (Nachtloipe)" 2.0 km = Nacht-Zeile 2.0 km, die uebrigen Loipen des Ortes sind nicht beleuchtet
+    boden = {d.name: d.nachtloipe for d in erg.loipen if d.gebiet_slug == "adelboden"}
+    assert boden and any(v is True for v in boden.values())
+    assert all(v is False for k, v in boden.items() if "nacht" not in k.lower())
