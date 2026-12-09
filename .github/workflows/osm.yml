@@ -42,14 +42,18 @@ jobs:
         run: |
           python -m tests.stack.attrappe --port 18081 &
           sleep 3
+          # Optional: Zeile "quellen: a b c" in scripts/osm-abgleich.txt begrenzt den Lauf auf diese Quellen (Standard: alle)
+          QUELLEN=$(sed -n 's/^quellen: *//p' scripts/osm-abgleich.txt | head -1)
+          ARGS=""; for q in $QUELLEN; do ARGS="$ARGS --quelle $q"; done
           LOIPEN_UMLEITUNG=http://localhost:18081 LOIPEN_REQUEST_DELAY_S=0 \
-            python scripts/live_pruefung.py --ausgabe .osm --ohne-wetter --erlaube-umleitung --osm-direkt || true
+            python scripts/live_pruefung.py --ausgabe .osm --ohne-wetter --erlaube-umleitung --osm-direkt $ARGS || true
           test -f .osm/bestandsaufnahme.md
       - name: Ergebnis auf den Branch legen
         run: |
           mkdir -p tests/fixtures/osm
           cp .osm/osm/*.json tests/fixtures/osm/ 2>/dev/null || true
-          python scripts/bestandsaufnahme.py --seite .osm/site --ausgabe docs/bestandsaufnahme-strecken-parken.md \
+          # bei begrenztem Lauf (Zeile "quellen:") bleibt die Bestandsaufnahme aller Regionen unveraendert
+          grep -q '^quellen:' scripts/osm-abgleich.txt || python scripts/bestandsaufnahme.py --seite .osm/site --ausgabe docs/bestandsaufnahme-strecken-parken.md \
             --hinweis "Loipen aus den Schnappschüssen in tests/fixtures (Stand der Quellen bis 19.11.2026), OpenStreetMap vom $(date -u +%d.%m.%Y)." > /dev/null
           cat .osm/bericht.md >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
