@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 from loipen import generator
 from loipen.generator import abo as abo_vorlage
 from loipen.mailabo import AboKonfig
-from loipen.models import Gebiet, Loipe
+from loipen.models import Gebiet, Loipe, Quelle
 from tests.helpers import lade_alle_fixtures
 from tests.test_abo_ui import browser, neue_seite  # noqa: F401  (Fixture und Helfer)
 from tests.test_abo_ui import foto as _foto
@@ -53,7 +53,7 @@ def webspace(engine, tmp_path_factory):
         trans = conn.begin()
         s = Session(bind=conn, join_transaction_mode="create_savepoint")
         lade_alle_fixtures(s, JETZT, mit_wetter=False)
-        loipen = list(s.scalars(select(Loipe).join(Gebiet).where(Gebiet.slug == "kreuth").order_by(Loipe.id)))
+        loipen = list(s.scalars(select(Loipe).join(Gebiet).join(Quelle, Quelle.id == Loipe.quelle_id).where(Gebiet.slug == "kreuth", Quelle.key == "tegernsee").order_by(Loipe.id)))
         ids = {"loipe": loipen[0].id, "name": loipen[0].name, "loipe2": loipen[1].id, "name2": loipen[1].name}
         generator.erzeuge(s, site, JETZT, rechtliches={"name": "Erika Muster", "anschrift": "Weg 1|83700 Ort",
                                                       "email": "kontakt@example.org"},

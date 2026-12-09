@@ -19,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from loipen import generator
 from loipen.generator import zaehler as zaehler_vorlage
-from loipen.models import Gebiet, Loipe
+from loipen.models import Gebiet, Loipe, Quelle
 from tests.helpers import lade_alle_fixtures
 
 playwright = pytest.importorskip("playwright.sync_api")
@@ -43,7 +43,7 @@ def webspace(engine, tmp_path_factory):
         trans = conn.begin()
         s = Session(bind=conn, join_transaction_mode="create_savepoint")
         lade_alle_fixtures(s, JETZT, mit_wetter=False)
-        loipe = s.scalar(select(Loipe).join(Gebiet).where(Gebiet.slug == "kreuth").order_by(Loipe.id))
+        loipe = s.scalar(select(Loipe).join(Gebiet).join(Quelle, Quelle.id == Loipe.quelle_id).where(Gebiet.slug == "kreuth", Quelle.key == "tegernsee").order_by(Loipe.id))
         ids = {"loipe": loipe.id, "gebiet": "kreuth"}
         generator.erzeuge(s, site, JETZT, rechtliches={"name": "Erika Muster", "anschrift": "Weg 1|83700 Ort",
                                                       "email": "kontakt@example.org"},
