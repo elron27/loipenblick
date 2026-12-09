@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Kreischberg-Höhenloipe</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.07607" lon="14.05123"><ele>1765</ele></trkpt>
+<trkpt lat="47.07673" lon="14.04996"><ele>1760</ele></trkpt>
+<trkpt lat="47.07639" lon="14.049"><ele>1763</ele></trkpt>
+<trkpt lat="47.07658" lon="14.0481"><ele>1759</ele></trkpt>
+<trkpt lat="47.07648" lon="14.04758"><ele>1759</ele></trkpt>
+<trkpt lat="47.07589" lon="14.04729"><ele>1769</ele></trkpt>
+<trkpt lat="47.07422" lon="14.0441"><ele>1796</ele></trkpt>
+<trkpt lat="47.07435" lon="14.04329"><ele>1797</ele></trkpt>
+<trkpt lat="47.07452" lon="14.04301"><ele>1797</ele></trkpt>
+<trkpt lat="47.07474" lon="14.04282"><ele>1796</ele></trkpt>
+<trkpt lat="47.07524" lon="14.04264"><ele>1793</ele></trkpt>
+<trkpt lat="47.07544" lon="14.04262"><ele>1792</ele></trkpt>
+<trkpt lat="47.07577" lon="14.0426"><ele>1790</ele></trkpt>
+<trkpt lat="47.0758" lon="14.04281"><ele>1788</ele></trkpt>
+<trkpt lat="47.07522" lon="14.0433"><ele>1786</ele></trkpt>
+<trkpt lat="47.07585" lon="14.04425"><ele>1780</ele></trkpt>
+<trkpt lat="47.07631" lon="14.04545"><ele>1770</ele></trkpt>
+<trkpt lat="47.07651" lon="14.04651"><ele>1764</ele></trkpt>
+<trkpt lat="47.07677" lon="14.04672"><ele>1759</ele></trkpt>
+<trkpt lat="47.07762" lon="14.0465"><ele>1747</ele></trkpt>
+<trkpt lat="47.0778" lon="14.04677"><ele>1742</ele></trkpt>
+<trkpt lat="47.07712" lon="14.04818"><ele>1753</ele></trkpt>
+<trkpt lat="47.07707" lon="14.04893"><ele>1754</ele></trkpt>
+<trkpt lat="47.07743" lon="14.04983"><ele>1750</ele></trkpt>
+<trkpt lat="47.07753" lon="14.05031"><ele>1749</ele></trkpt>
+<trkpt lat="47.07666" lon="14.05074"><ele>1761</ele></trkpt>
+<trkpt lat="47.07623" lon="14.0516"><ele>1765</ele></trkpt>
+<trkpt lat="47.07605" lon="14.05123"><ele>1766</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		

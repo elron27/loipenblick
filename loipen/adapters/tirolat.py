@@ -137,6 +137,10 @@ def _text(fragment: str) -> str:
     return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def _ort(text: str) -> str:
+    return re.sub(r"[^a-z0-9äöüß]+", "", text.lower())
+
+
 def parse_detail(seite: str) -> dict:
     """Felder einer Detailseite. Fehlt ein Feld, fehlt der Schluessel."""
     d: dict = {}
@@ -337,7 +341,8 @@ class TirolAtAdapter:
         if f.get("startpunkt"):
             d.startpunkt = f["startpunkt"]
             if f.get("endpunkt"):
-                d.rundkurs = f["endpunkt"] == f["startpunkt"] or None
+                # D28: gleiche Orte = Rundkurs, verschiedene = kein Rundkurs (Schreibweise ohne Leer- und Satzzeichen)
+                d.rundkurs = _ort(f["endpunkt"]) == _ort(f["startpunkt"])
         if "lat" in f:
             d.lat, d.lon = f["lat"], f["lon"]
         if f.get("url"):

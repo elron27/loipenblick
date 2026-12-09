@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Verbindungsloipe V5</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.55522" lon="13.92065"><ele>789</ele></trkpt>
+<trkpt lat="47.55448" lon="13.92101"><ele>790</ele></trkpt>
+<trkpt lat="47.55393" lon="13.9213"><ele>789</ele></trkpt>
+<trkpt lat="47.55336" lon="13.92101"><ele>788</ele></trkpt>
+<trkpt lat="47.55238" lon="13.92052"><ele>786</ele></trkpt>
+<trkpt lat="47.55192" lon="13.92062"><ele>785</ele></trkpt>
+<trkpt lat="47.55175" lon="13.92133"><ele>785</ele></trkpt>
+<trkpt lat="47.5514" lon="13.92227"><ele>787</ele></trkpt>
+<trkpt lat="47.55098" lon="13.92247"><ele>787</ele></trkpt>
+<trkpt lat="47.55" lon="13.92253"><ele>787</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		

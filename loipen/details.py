@@ -25,6 +25,9 @@ from loipen.models import Loipe, Quelle
 
 FELDER = ("hoehenmeter", "hoechster_punkt_m", "tiefster_punkt_m", "dauer_min", "kondition", "technik_note",
           "merkmale", "webcams")
+# D28: Grundangaben der Loipe. Sie fuellen nur Luecken; eine Handangabe (hand.yaml) ueberschreibt auch Werte der Quelle.
+SKALARE = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe")
+LEER = (None, "", "unbekannt")
 RANG = {"hand": 4, "quelle": 3, "osm": 2, "berechnet": 1}
 
 # D21 AK 2: feste Liste der Merkmale. Schluessel = gespeicherter Wert, Wert = Anzeigetext.
@@ -107,6 +110,20 @@ def uebernimm_stammdaten(loipe: Loipe, werte: dict, herkunft: str, url: str | No
     stand = str(geprueft_am or date.today().isoformat())
     bisher = dict(loipe.herkunft or {})
     gesetzt = []
+    for feld in SKALARE:
+        wert = werte.get(feld)
+        if wert in LEER:
+            continue
+        alt = bisher.get(feld)
+        if alt and RANG.get(alt.get("herkunft"), 0) > RANG[herkunft]:
+            continue
+        if getattr(loipe, feld) not in LEER and herkunft != "hand":
+            continue  # die Quelle der Loipe nennt den Wert selbst: Stammdaten fuellen nur Luecken
+        setattr(loipe, feld, wert)
+        bisher[feld] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
+        if (werte.get("hinweise") or {}).get(feld):   # D28: eigener Satz zur Kennzeichnung ("Quelle nennt keine Beleuchtung")
+            bisher[feld]["hinweis"] = werte["hinweise"][feld]
+        gesetzt.append(feld)
     for feld in FELDER:
         wert = werte.get(feld)
         if wert is None or wert == []:
@@ -121,6 +138,12 @@ def uebernimm_stammdaten(loipe: Loipe, werte: dict, herkunft: str, url: str | No
         setattr(loipe, feld, wert)
         bisher[feld] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
         gesetzt.append(feld)
+    verlauf = werte.get("verlauf")
+    if verlauf and len(verlauf) >= 2 and not loipe.verlauf:
+        # D28: Streckenverlauf der Quelle (GPX), nur wenn die Loipe noch keinen hat; GeoJSON [lon, lat]
+        loipe.verlauf = {"type": "LineString", "coordinates": [[p[1], p[0]] for p in verlauf]}
+        bisher["verlauf"] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
+        gesetzt.append("verlauf")
     if gesetzt:
         loipe.herkunft = bisher  # neues Objekt, damit SQLAlchemy die JSON-Aenderung sieht
     return gesetzt

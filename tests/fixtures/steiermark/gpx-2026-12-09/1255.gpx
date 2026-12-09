@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Kunstschnee Loipe (M4) – Langlaufen im Ausseerland bei wenig Schnee</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.54578" lon="13.92605"><ele>783</ele></trkpt>
+<trkpt lat="47.54557" lon="13.92616"><ele>783</ele></trkpt>
+<trkpt lat="47.54536" lon="13.92621"><ele>782</ele></trkpt>
+<trkpt lat="47.54508" lon="13.92626"><ele>782</ele></trkpt>
+<trkpt lat="47.54469" lon="13.9263"><ele>781</ele></trkpt>
+<trkpt lat="47.54437" lon="13.92626"><ele>781</ele></trkpt>
+<trkpt lat="47.54427" lon="13.92611"><ele>781</ele></trkpt>
+<trkpt lat="47.54415" lon="13.92576"><ele>780</ele></trkpt>
+<trkpt lat="47.54414" lon="13.92536"><ele>780</ele></trkpt>
+<trkpt lat="47.54426" lon="13.92505"><ele>780</ele></trkpt>
+<trkpt lat="47.54458" lon="13.92483"><ele>780</ele></trkpt>
+<trkpt lat="47.54474" lon="13.92472"><ele>780</ele></trkpt>
+<trkpt lat="47.5449" lon="13.92466"><ele>780</ele></trkpt>
+<trkpt lat="47.54501" lon="13.92462"><ele>780</ele></trkpt>
+<trkpt lat="47.54516" lon="13.92462"><ele>781</ele></trkpt>
+<trkpt lat="47.54545" lon="13.92459"><ele>781</ele></trkpt>
+<trkpt lat="47.54567" lon="13.92471"><ele>782</ele></trkpt>
+<trkpt lat="47.54582" lon="13.92501"><ele>783</ele></trkpt>
+<trkpt lat="47.54589" lon="13.92546"><ele>783</ele></trkpt>
+<trkpt lat="47.54583" lon="13.92586"><ele>783</ele></trkpt>
+<trkpt lat="47.54577" lon="13.92608"><ele>783</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		
