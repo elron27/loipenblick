@@ -83,6 +83,13 @@ class Aufzeichner:
         self._speichere(url, inhalt)
         return inhalt
 
+    def post_json(self, url: str, body: dict) -> str:
+        """JSON-Abfrage (REO-Cloud, P52): die Antwort liegt unter der Adresse, plus Kurzzeichen der Abfrage."""
+        text = self.fetcher.post_json(url, body)
+        kurz = hashlib.sha1(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()[:10]
+        self._speichere(f"{url}?post={kurz}", text.encode("utf-8"))
+        return text
+
 
 class Sammler(logging.Handler):
     def __init__(self):
