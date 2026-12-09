@@ -207,6 +207,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 09.12. Rote Tests auf main repariert: U32-Startseite brauchte mit inzwischen 2596 Loipen unter 4-facher CPU-Drosselung 3,3 s (Grenze 3,0 s, kein Flackern); Ursache Unschärfe und Einblend-Animation je Listenzeile, jetzt flach (ca. 0,9 s). Issue-99-Tippfläche 43,99 px: Einblend-Animation der Kartenauswahl entfernt. Grenzwerte unverändert.
 - [x] 09.12. Dezember-Nachprüfung Bayern (Runde 36): Passauer Land mit Büchlberg und Geiersberg als `nur_test`-Quelle angebunden (2 Loipen, übrige 50 schon über Bayerischer Wald); Traunstein, Waging, Spessart, Murnau weiter leer; alle angebundenen Bayern-Loipen am Morgen noch „geschlossen“ – PR #112
 - [x] 09.12. Mail an Greensolutions (Lampl) wegen Chiemgau-Datenexport von Stefan gesendet; Spendenlink bleibt, Abruf läuft weiter – PR #106
 - [x] 08.12. Chiemgau GmbH erlaubt Loipendaten nur nicht kommerziell, Beleg `docs/erlaubnisse/chiemgau-2026-12-08.md`, B31 AK 7, Quelle bleibt `nur_test`, Mailentwurf an Greensolutions (Lampl) vorbereitet – PR #106
