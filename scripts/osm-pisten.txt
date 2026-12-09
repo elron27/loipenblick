@@ -2,4 +2,4 @@
 allgaeu-west 47.20 9.80 47.60 10.30
 allgaeu-ost 47.20 10.30 47.70 10.80
 oberland 47.40 10.80 47.95 11.90
-# Lauf 2: 09.12.2026, Antworten der Spiegel protokollieren
+# Lauf 3: 09.12.2026, nur Wege, Fehlertext der Spiegel
