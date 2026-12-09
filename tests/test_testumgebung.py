@@ -113,3 +113,14 @@ def test_live_aufzeichnung_kuerzt_zu_lange_dateinamen(tmp_path):
     assert datei == a._datei(url) and datei != a._datei(url + ",1")
     a._speichere(url, b"x")
     assert datei.read_bytes() == b"x"
+
+
+def test_live_pruefung_403_der_quelle_ist_nur_warnung():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+    assert live_pruefung.ist_sperre("HttpFehler: https://www.kleinwalsertal.com/x: HTTP 403")
+    assert not live_pruefung.ist_sperre("HttpFehler: https://example.org/x: HTTP 500")
+    assert not live_pruefung.ist_sperre(None)
