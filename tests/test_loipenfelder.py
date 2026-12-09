@@ -53,6 +53,8 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
     index = loipenfelder.lade(Path(__file__).resolve().parent.parent / "config")
     assert index
     for schluessel, h in index.items():
+        if schluessel[0] == "parkplaetze":
+            continue  # Nachschlageliste aus gebiete.yaml
         assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
         assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():

@@ -5,6 +5,10 @@
 quellen:
   bayrischzell:
     # Kloo-Ascher-Runde, Hauswies-Runde, Streinalm-Runde, Stocker-Runde: tirol.at nennt "skating / klassisch"
+    a-verbindungsloipe-mariandlalm-loipennetz-bayrischzell:   # Ursprungrunde
+      parken: [{name: Bäckeralm Parkplatz (Start Ursprungrunde)}]
+      url: https://www.bayrischzell.de/langlaufen
+      geprueft_am: '2026-12-09'
     a-kloo-ascher-runde:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kloo-ascher-runde
@@ -27,13 +31,48 @@ quellen:
       hinweis: laut Streckenbeschreibung derselbe Weg hin und zurueck
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bayrischzell-stocker-runde
       geprueft_am: '2026-12-09'
+  sachrang:
+    # aschau.de/langlauf: Rundkurs Sachrang (klassisch und Skating), beleuchtete Loipe (Di bis Fr 17:30 bis 21 Uhr),
+    # Prientalloipe (klassisch, Hainbach bis Innerwald, ca. 4 km je Richtung)
+    nachtloipe:
+      technik: beides
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    priental-loipe:
+      technik: klassisch
+      rundkurs: false
+      hinweis: Hainbach bis Innerwald, Hin- und Rueckweg (aschau.de nennt ca. 4 km je Richtung)
+      parken: [{name: Parkplatz Hainbach (Start Prientalloipe)}, {name: Parkplatz Innerwald}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    bergerfeld:
+      technik: beides
+      hinweis: Teil des Rundkurses im Gemeindeteil Sachrang (klassisch und Skating) laut aschau.de, Zuordnung nach Lage
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    langlaufrundkurs-lengauer-feld:
+      technik: beides
+      hinweis: Teil des Rundkurses im Gemeindeteil Sachrang (klassisch und Skating) laut aschau.de, Zuordnung nach Lage
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
   fischbachau:
+    a-hundham-kleine-uebungsrunde:
+      parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
+      url: https://www.fischbachau.de/langlaufen
+      geprueft_am: '2026-12-09'
+    a-kleine-runde-hundham:
+      parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
+      url: https://www.fischbachau.de/langlaufen
+      geprueft_am: '2026-12-09'
     a-schreyern-runde:   # Grosse Schreiern Runde: klassisch, mittel, Start am Parkplatz Leonhardi-Kapelle Hundham
       technik: klassisch
       schwierigkeit: mittel
       rundkurs: true
       parken:
-        - {name: Parkplatz Leonhardi-Kapelle Hundham}
+        - {name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}
       url: https://web.destination.one/en/tour/grosse-schreiern-runde
       geprueft_am: '2026-12-09'
   loipenportal:
@@ -138,7 +177,7 @@ quellen:
       schwierigkeit: schwer
       rundkurs: false
       hinweis: 'Seite: Connection, Strecke von A nach B; Start am Parkplatz Seegatterl'
-      parken: [{name: Parkplatz Seegatterl}]
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)'}]
       url: https://www.chiemsee-chiemgau.info/en/cross-country-trail-seegatterl-winklmoos-alm
       geprueft_am: '2026-12-09'
     '34609':
@@ -163,37 +202,29 @@ quellen:
       url: https://www.chiemsee-chiemgau.info/verbindung-uebungsloipedammloipe
       geprueft_am: '2026-12-09'
     '45988':
-      parken: [{name: Parkplatz Winklmoosalm}]
-      hinweis: 'Startort laut Seite: Winklmoosalm'
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)', lat: 47.65819, lon: 12.54028, geschaetzt: true}]
+      hinweis: 'Startort laut Seite: Winklmoosalm; Parkplatz laut Gebietsangabe am Talort Seegatterl, Koordinate = Loipenstart'
       url: https://www.chiemsee-chiemgau.info/en/no-7-cross-country-trail-grenzland
       geprueft_am: '2026-12-09'
     '71121':
-      parken: [{name: Parkplatz Winklmoosalm}]
-      hinweis: 'Startort laut Seite: Winklmoos-Alm'
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)', lat: 47.65819, lon: 12.54028, geschaetzt: true}]
+      hinweis: 'Startort laut Seite: Winklmoos-Alm; Parkplatz laut Gebietsangabe am Talort Seegatterl, Koordinate = Loipenstart'
       url: https://www.chiemsee-chiemgau.info/en/no-14-cross-country-trail-moarlack
       geprueft_am: '2026-12-09'
     '69487':
-      parken: [{name: Parkplatz Hemmersuppenalm}]
-      hinweis: 'Startort laut Seite: Hemmersuppenalm'
       url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-hemmersuppenalm-skating-10-km
       geprueft_am: '2026-12-09'
     '279226':
-      parken: [{name: Parkplatz Hemmersuppenalm}]
-      hinweis: 'Startort laut Seite: Hemmersuppenalm'
       url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-kurz-hemmersuppenalm-skating-5-km
       geprueft_am: '2026-12-09'
     '69492':
-      parken: [{name: Parkplatz Hemmersuppenalm}]
-      hinweis: 'Startort laut Seite: Hemmersuppenalm'
       url: https://www.chiemsee-chiemgau.info/en/nr8a-panorama-loipe-kurz-hemmersuppenalm-klassisch-5km
       geprueft_am: '2026-12-09'
     '279217':
-      parken: [{name: Parkplatz Hemmersuppenalm}]
-      hinweis: 'Startort laut Seite: Hemmersuppenalm'
       url: https://www.chiemsee-chiemgau.info/en/nr-8-panorama-loipe-hemmersuppenalm-klassisch-10-km
       geprueft_am: '2026-12-09'
     '73851':
-      parken: [{name: Parkplatz Seegatterl}]
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)'}]
       hinweis: 'Startort laut Seite: Seegatterl'
       url: https://www.chiemsee-chiemgau.info/en/nr-6a-weitsee-loipe-klassisch-skating-5-km
       geprueft_am: '2026-12-09'

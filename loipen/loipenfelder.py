@@ -46,10 +46,25 @@ def _lies(dateien: tuple) -> dict:
 
 
 def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
+    """Handangaben: {(quelle_key, source_key): werte}, {("gebiete", slug): werte} und
+    {("parkplaetze", name): eintrag} (benannte Parkplaetze ohne Koordinate aus config/gebiete.yaml, nur zum Nachschlagen)."""
+    index: dict[tuple[str, str], dict] = {}
     verz = Path(config_dir) / "loipenfelder"
-    if not verz.is_dir():
-        return {}
-    return _lies(tuple((str(p), p.stat().st_mtime) for p in sorted(verz.glob("*.yaml"))))
+    if verz.is_dir():
+        index.update(_lies(tuple((str(p), p.stat().st_mtime) for p in sorted(verz.glob("*.yaml")))))
+    gebiete = Path(config_dir) / "gebiete.yaml"
+    if gebiete.exists() and index:
+        index.update(_namen_ohne_koordinate(str(gebiete), gebiete.stat().st_mtime))
+    return index
+
+
+@lru_cache(maxsize=2)
+def _namen_ohne_koordinate(pfad: str, _stand: float) -> dict:
+    inhalt = yaml.safe_load(Path(pfad).read_text(encoding="utf-8")) or {}
+    gebiete = inhalt.get("gebiete", inhalt)
+    gebiete = list(gebiete.values()) if isinstance(gebiete, dict) else gebiete
+    return {("parkplaetze", p["name"]): p for g in gebiete if isinstance(g, dict)
+            for p in g.get("parkplaetze_ohne_koordinate") or [] if isinstance(p, dict) and p.get("name")}
 
 
 def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, hand: dict,
@@ -71,11 +86,13 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             start = (d.get("lat"), d.get("lon"))
             d["parken"] = []
             for p in h["parken"]:
-                eintrag = {"quelle": "hand", "geschaetzt": False, "gebuehr_eur_tag": None, "gebuehr_text": None,
-                           "url": h.get("url"), "entfernung_m": None, **p}
+                bekannt = hand.get(("parkplaetze", p.get("name"))) or {}  # Gebuehr und Beleg aus gebiete.yaml
+                eintrag = {"quelle": "hand", "geschaetzt": False, "gebuehr_eur_tag": None,
+                           "gebuehr_text": bekannt.get("gebuehr_text"), "url": bekannt.get("url") or h.get("url"),
+                           "entfernung_m": None, **p}
                 if eintrag.get("lat") is None and start[0] is not None:
                     # Koordinate fehlt: Loipenstart als Naeherung, als geschaetzt gekennzeichnet
-                    eintrag.update(lat=start[0], lon=start[1], geschaetzt=True, entfernung_m=0)
+                    eintrag.update(lat=start[0], lon=start[1], geschaetzt=True)
                 if eintrag.get("lat") is not None:
                     d["parken"].append(eintrag)
             if d["parken"]:
