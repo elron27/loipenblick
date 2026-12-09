@@ -19,10 +19,10 @@
 # Lauf 13 (09.12.2026, D28) erfolgreich: osm-loipen (Tirol West, Salzburg, Steiermark, Kaernten): 53 von 314 Loipen zugeordnet
 # (erledigt) osm-loipen --auszug austria --region oetztal-pitztal --region oberland-arlberg --region fuschlseeregion --region gasteinertal --region lungau --region nassfeld-gailtal --region weissensee --region ausseerland --region gesaeuse --region hochsteiermark --region lipizzanerheimat --region murtal --region oststeiermark --region murau --region schladming-dachstein
 
-# Lauf 14 (09.12.2026, D28): Baden-Wuerttemberg. osm-loipen: Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs, Start aus OSM;
+# Lauf 14 (09.12.2026, D28) erfolgreich: Baden-Wuerttemberg. osm-loipen: Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs, Start aus OSM;
 # osm (nur Hochschwarzwald, Startpunkte aus den Detailseiten bekannt): Parkplaetze am Start. Die anderen BW-Regionen folgen, sobald osm-loipen ihre Starts liefert.
-osm-loipen --auszug baden-wuerttemberg --region hochschwarzwald --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
-osm --region hochschwarzwald
+# (erledigt) osm-loipen --auszug baden-wuerttemberg --region hochschwarzwald --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
+# (erledigt) osm --region hochschwarzwald
 
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet (liest keine neuen Detailseiten)
 tourinfra
