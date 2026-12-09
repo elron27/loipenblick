@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+		<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.1" creator="Fugawi 4,5,14,1696 http://www.fugawi.com/" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+			<trk>
+				<name>Blochplatz-Loipe Joglland-Loipe, St. Jakob im Walde</name>
+				<desc></desc>
+				<trkseg>
+					<trkpt lat="47.47932" lon="15.75079"><ele>1142</ele></trkpt>
+<trkpt lat="47.4795" lon="15.75096"><ele>1143</ele></trkpt>
+<trkpt lat="47.47963" lon="15.75112"><ele>1146</ele></trkpt>
+<trkpt lat="47.47974" lon="15.75112"><ele>1146</ele></trkpt>
+<trkpt lat="47.47999" lon="15.75099"><ele>1147</ele></trkpt>
+<trkpt lat="47.48013" lon="15.7508"><ele>1148</ele></trkpt>
+<trkpt lat="47.48025" lon="15.75077"><ele>1148</ele></trkpt>
+<trkpt lat="47.48034" lon="15.7509"><ele>1149</ele></trkpt>
+<trkpt lat="47.48025" lon="15.75118"><ele>1149</ele></trkpt>
+<trkpt lat="47.48006" lon="15.75138"><ele>1150</ele></trkpt>
+<trkpt lat="47.47982" lon="15.75165"><ele>1149</ele></trkpt>
+<trkpt lat="47.47977" lon="15.75194"><ele>1151</ele></trkpt>
+<trkpt lat="47.47981" lon="15.75218"><ele>1152</ele></trkpt>
+<trkpt lat="47.47983" lon="15.75253"><ele>1154</ele></trkpt>
+<trkpt lat="47.47966" lon="15.75267"><ele>1154</ele></trkpt>
+<trkpt lat="47.47943" lon="15.75267"><ele>1155</ele></trkpt>
+<trkpt lat="47.4791" lon="15.75266"><ele>1156</ele></trkpt>
+<trkpt lat="47.47876" lon="15.75258"><ele>1157</ele></trkpt>
+<trkpt lat="47.47844" lon="15.7525"><ele>1158</ele></trkpt>
+<trkpt lat="47.47812" lon="15.75238"><ele>1159</ele></trkpt>
+<trkpt lat="47.47773" lon="15.75221"><ele>1160</ele></trkpt>
+<trkpt lat="47.47749" lon="15.75219"><ele>1161</ele></trkpt>
+<trkpt lat="47.47732" lon="15.75236"><ele>1162</ele></trkpt>
+<trkpt lat="47.47737" lon="15.75268"><ele>1166</ele></trkpt>
+<trkpt lat="47.47752" lon="15.75285"><ele>1167</ele></trkpt>
+<trkpt lat="47.47773" lon="15.75306"><ele>1167</ele></trkpt>
+<trkpt lat="47.47793" lon="15.75324"><ele>1167</ele></trkpt>
+<trkpt lat="47.47818" lon="15.75349"><ele>1167</ele></trkpt>
+<trkpt lat="47.47848" lon="15.75381"><ele>1166</ele></trkpt>
+<trkpt lat="47.47863" lon="15.75404"><ele>1166</ele></trkpt>
+<trkpt lat="47.47866" lon="15.75437"><ele>1166</ele></trkpt>
+<trkpt lat="47.47867" lon="15.75476"><ele>1166</ele></trkpt>
+<trkpt lat="47.47861" lon="15.75546"><ele>1163</ele></trkpt>
+<trkpt lat="47.47858" lon="15.75615"><ele>1160</ele></trkpt>
+<trkpt lat="47.47855" lon="15.75695"><ele>1157</ele></trkpt>
+<trkpt lat="47.47855" lon="15.75774"><ele>1153</ele></trkpt>
+<trkpt lat="47.47862" lon="15.75797"><ele>1151</ele></trkpt>
+<trkpt lat="47.47894" lon="15.75749"><ele>1151</ele></trkpt>
+<trkpt lat="47.47922" lon="15.75712"><ele>1149</ele></trkpt>
+<trkpt lat="47.47959" lon="15.75673"><ele>1146</ele></trkpt>
+<trkpt lat="47.47998" lon="15.75641"><ele>1143</ele></trkpt>
+<trkpt lat="47.48032" lon="15.75601"><ele>1140</ele></trkpt>
+<trkpt lat="47.48072" lon="15.75536"><ele>1138</ele></trkpt>
+<trkpt lat="47.48105" lon="15.75464"><ele>1139</ele></trkpt>
+<trkpt lat="47.48141" lon="15.754"><ele>1139</ele></trkpt>
+<trkpt lat="47.4816" lon="15.75349"><ele>1141</ele></trkpt>
+<trkpt lat="47.4816" lon="15.75317"><ele>1143</ele></trkpt>
+<trkpt lat="47.48138" lon="15.75293"><ele>1148</ele></trkpt>
+<trkpt lat="47.48112" lon="15.75273"><ele>1151</ele></trkpt>
+<trkpt lat="47.4809" lon="15.75247"><ele>1154</ele></trkpt>
+<trkpt lat="47.48066" lon="15.75222"><ele>1156</ele></trkpt>
+<trkpt lat="47.48065" lon="15.75197"><ele>1156</ele></trkpt>
+<trkpt lat="47.4807" lon="15.75168"><ele>1154</ele></trkpt>
+<trkpt lat="47.4807" lon="15.75127"><ele>1151</ele></trkpt>
+<trkpt lat="47.48074" lon="15.7509"><ele>1148</ele></trkpt>
+<trkpt lat="47.48072" lon="15.75055"><ele>1144</ele></trkpt>
+<trkpt lat="47.48066" lon="15.75029"><ele>1144</ele></trkpt>
+<trkpt lat="47.48051" lon="15.75009"><ele>1144</ele></trkpt>
+<trkpt lat="47.48035" lon="15.74993"><ele>1144</ele></trkpt>
+<trkpt lat="47.48025" lon="15.74989"><ele>1144</ele></trkpt>
+<trkpt lat="47.48017" lon="15.75012"><ele>1145</ele></trkpt>
+<trkpt lat="47.4801" lon="15.75049"><ele>1146</ele></trkpt>
+<trkpt lat="47.47997" lon="15.75069"><ele>1146</ele></trkpt>
+<trkpt lat="47.47978" lon="15.7508"><ele>1145</ele></trkpt>
+<trkpt lat="47.47932" lon="15.75079"><ele>1142</ele></trkpt>
+
+				</trkseg>
+		  </trk>
+		</gpx>
+		
