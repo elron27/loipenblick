@@ -1,0 +1,45 @@
+"""Pflichtfelder je Loipe: Handangaben fuellen Luecken."""
+
+import pytest
+
+from loipen import loipenfelder
+
+
+def loipe(**kw):
+    return {"schwierigkeit": "unbekannt", "technik": "unbekannt", "rundkurs": None, "nachtloipe": None,
+            "laenge_km": None, "parken": [], **kw}
+
+
+@pytest.mark.req("D27", ak=[1])
+def test_hand_fuellt_nur_luecken_und_vermerkt_herkunft():
+    hand = {("q", "k"): {"technik": "beides", "schwierigkeit": "leicht", "nachtloipe": False, "url": "http://x",
+                         "geprueft_am": "2026-12-09"}}
+    d = loipe(schwierigkeit="schwer")  # Quelle gibt "schwer": bleibt
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert (d["schwierigkeit"], d["technik"], d["nachtloipe"]) == ("schwer", "beides", False)
+    assert set(d["felder_von"]) == {"technik", "nachtloipe"}
+    assert d["felder_von"]["technik"] == {"art": "hand", "url": "http://x", "geprueft_am": "2026-12-09"}
+
+
+@pytest.mark.req("D27", ak=[1])
+def test_hand_parken_wird_uebernommen():
+    hand = {("q", "k"): {"parken": [{"name": "P1", "lat": 47.7, "lon": 11.7}]}}
+    d = loipe()
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert d["parken"][0]["name"] == "P1" and d["parken"][0]["quelle"] == "hand"
+    assert d["felder_von"]["parken"]["art"] == "hand"
+
+
+@pytest.mark.req("D27", ak=[1])
+def test_gebietsvorgabe_und_parken_ohne_koordinate_nimmt_loipenstart_als_geschaetzt():
+    hand = {("gebiete", "g"): {"technik": "beides", "nachtloipe": False, "hinweis": "keine beleuchtete Loipe genannt",
+                               "parken": [{"name": "Parkplatz X"}]}}
+    d = loipe(lat=47.7, lon=11.7)
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert (d["technik"], d["nachtloipe"]) == ("beides", False)
+    assert d["felder_von"]["nachtloipe"]["hinweis"] == "keine beleuchtete Loipe genannt"
+    p = d["parken"][0]
+    assert (p["name"], p["lat"], p["geschaetzt"]) == ("Parkplatz X", 47.7, True)
+    ohne = loipe()  # ohne Loipenstart kein Parkplatz ohne Koordinate
+    loipenfelder.ergaenze(ohne, "q", "k", None, hand, gebiet_slug="g")
+    assert ohne["parken"] == []
