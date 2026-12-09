@@ -13,7 +13,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import osm, osmauszug, plausibel
+from loipen import loipenfelder, osm, osmauszug, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -281,6 +281,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     unplausibel: list[int] = []
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
+    handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
                          key=lambda r: (LAND_REIHENFOLGE.get(r.land, 9), r.bundesland or "", r.name)):
@@ -352,6 +353,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []))
+                loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]
