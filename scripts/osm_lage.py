@@ -89,9 +89,20 @@ def main() -> int:
         url = f"https://www.openstreetmap.org/#map=14/{n['lat']}/{n['lon']}"
         gebiete.append(f"- slug: {s}\n  name: {n['ort']} (Loipennetz aus OpenStreetMap)\n  region: {rs}\n"
                        f"  hoehe_m: {n['hoehe_m']}\n  lat: {n['lat']}\n  lon: {n['lon']}\n  tourist_url: {url}\n")
+        # D28: Pflichtfelder aus den OSM-Tags und dem Verlauf (loipen/inventur.py netz_attribute), nur was belegt ist
+        extra = f"technik: {n.get('technik') or 'unbekannt'}, "
+        if n.get("schwierigkeit"):
+            extra += f"schwierigkeit: {n['schwierigkeit']}, "
+        if n.get("nachtloipe") is not None:
+            extra += f"nachtloipe: {str(n['nachtloipe']).lower()}, "
+        if n.get("rundkurs") is not None:
+            extra += f"rundkurs: {str(n['rundkurs']).lower()}, "
+        if n.get("start"):
+            extra += f"lat: {n['start'][0]}, lon: {n['start'][1]}, "
         loipen.append(f"        - {{key: {s}, gebiet: {s}, name: \"Loipennetz {n['ort']}\", laenge_km: {n['laenge_km']}, "
-                      f"technik: unbekannt, url: \"{url}\", startpunkt: \"{n['kreis']}\", "
-                      f"hinweis: \"Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt\"}}")
+                      f"{extra}url: \"{url}\", startpunkt: \"{n['kreis']}\", "
+                      f"hinweis: \"Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. "
+                      f"Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet\"}}")
     for rs, (name, _) in REGIONEN.items():
         if any(g.split("region: ")[1].split("\n")[0] == rs for g in gebiete):
             regionen.append(f"- slug: {rs}\n  name: {name}\n  land: DE\n  bundesland: Bayern\n")

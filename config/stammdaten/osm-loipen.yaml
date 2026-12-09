@@ -2,6 +2,127 @@
 # Nur Fakten, ODbL 1.0, © OpenStreetMap-Mitwirkende. Nicht von Hand aendern (Handangaben: config/stammdaten/hand.yaml).
 herkunft: osm
 quellen:
+  bayerischer-wald:
+    '150485':
+      laenge_km: 0.4
+      lat: 49.33461
+      lon: 12.77511
+      url: https://www.openstreetmap.org/relation/16767098
+      geprueft_am: '2026-12-09'
+    '278521':
+      laenge_km: 13.9
+      technik: skating
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 49.07446
+      lon: 13.15629
+      url: https://www.openstreetmap.org/relation/17021503
+      geprueft_am: '2026-12-09'
+    '278525':
+      laenge_km: 15.6
+      technik: skating
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 49.07446
+      lon: 13.15629
+      url: https://www.openstreetmap.org/relation/17021501
+      geprueft_am: '2026-12-09'
+    '87657':
+      laenge_km: 14.2
+      technik: klassisch
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 49.07446
+      lon: 13.15629
+      url: https://www.openstreetmap.org/relation/17021502
+      geprueft_am: '2026-12-09'
+    '87660':
+      laenge_km: 16.2
+      technik: klassisch
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 49.07446
+      lon: 13.15629
+      url: https://www.openstreetmap.org/relation/378708
+      geprueft_am: '2026-12-09'
+    '88252':
+      laenge_km: 7.5
+      technik: klassisch
+      schwierigkeit: schwer
+      lat: 48.93363
+      lon: 13.46113
+      url: https://www.openstreetmap.org/relation/11090709
+      geprueft_am: '2026-12-09'
+    '97620':
+      laenge_km: 12.8
+      technik: klassisch
+      schwierigkeit: schwer
+      lat: 48.94305
+      lon: 13.57571
+      url: https://www.openstreetmap.org/relation/11091013
+      geprueft_am: '2026-12-09'
+    '97723':
+      laenge_km: 18.3
+      technik: klassisch
+      schwierigkeit: schwer
+      lat: 48.88702
+      lon: 13.57812
+      url: https://www.openstreetmap.org/relation/11091010
+      geprueft_am: '2026-12-09'
+    '97728':
+      laenge_km: 9.7
+      technik: klassisch
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 48.94976
+      lon: 13.57697
+      url: https://www.openstreetmap.org/relation/2064984
+      geprueft_am: '2026-12-09'
+  fichtelgebirge:
+    '113900':
+      laenge_km: 0.9
+      technik: beides
+      lat: 50.11393
+      lon: 11.85021
+      url: https://www.openstreetmap.org/relation/2021659
+      geprueft_am: '2026-12-09'
+    '151010':
+      laenge_km: 7.6
+      technik: beides
+      lat: 50.19123
+      lon: 12.08684
+      url: https://www.openstreetmap.org/relation/12211100
+      geprueft_am: '2026-12-09'
+    '60778':
+      laenge_km: 3.5
+      technik: beides
+      schwierigkeit: leicht
+      lat: 50.02551
+      lon: 11.81358
+      url: https://www.openstreetmap.org/relation/1388605
+      geprueft_am: '2026-12-09'
+    '60781':
+      laenge_km: 15.4
+      technik: beides
+      lat: 50.00522
+      lon: 11.77046
+      url: https://www.openstreetmap.org/relation/1994271
+      geprueft_am: '2026-12-09'
+    '61343':
+      laenge_km: 0.9
+      technik: beides
+      lat: 50.11393
+      lon: 11.85021
+      url: https://www.openstreetmap.org/relation/2021659
+      geprueft_am: '2026-12-09'
+    '61348':
+      laenge_km: 1.9
+      technik: beides
+      schwierigkeit: mittel
+      lat: 49.98026
+      lon: 11.99194
+      url: https://www.openstreetmap.org/relation/1388952
+      geprueft_am: '2026-12-09'
   langlaufdorf:
     loipe-hintersee:
       laenge_km: 12.4
