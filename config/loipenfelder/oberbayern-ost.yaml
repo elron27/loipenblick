@@ -75,6 +75,18 @@ quellen:
         - {name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}
       url: https://web.destination.one/en/tour/grosse-schreiern-runde
       geprueft_am: '2026-12-09'
+  kiefersfelden-tourismus:
+    muehlau-doerfl:   # kleine Runde leicht, grosse Runde anspruchsvoll
+      schwierigkeit: mittel
+      nachtloipe: false
+      hinweis: Seite nennt kleine Runde leicht und grosse Runde anspruchsvoll (Mittelwert); keine Beleuchtung genannt
+      url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
+      geprueft_am: '2026-12-09'
+    laiming:
+      nachtloipe: false
+      hinweis: Seite nennt keine Beleuchtung
+      url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
+      geprueft_am: '2026-12-09'
   loipenportal:
     '1332':   # Valepper-Almen-Loipe: 6,5 km, schwer, skating und klassisch, Rundkurs ab Roßkopfweg
       technik: beides
