@@ -15,11 +15,12 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 | --- | --- | --- |
 | Parkplatz | Loipen ohne eigenen Start (Loipennetze von Schweiz Tourismus, Dolomiti NordicSki ohne Treffer) bekommen die OSM-Parkplätze an der Ortsmitte, mit Hinweis „Ortsmitte“ statt Entfernung | 547 → 206 |
 | Flutlicht | Schweiz Tourismus: Hat der Ort keine Zeile „Nacht Langlauf“, ist keine Loipe beleuchtet; steht sie da und sind die Loipen mit „Nacht“ im Namen zusammen so lang wie die Zeile, sind alle anderen nicht beleuchtet | 357 → 169 |
+| Schwierigkeit, Rundkurs | Nur echte Ort-Loipennetze von Schweiz Tourismus (Kennzeichen `loipennetz` im Seitenbestand, 40 Einträge, davon 1 in Liechtenstein) zeigen „Netz aus mehreren Loipen“ und zählen im Prüfskript nicht als unbekannt. Das Kennzeichen setzt nur `loipen/generator/daten.py` für Name „Loipennetz …“ und Quelle Schweiz Tourismus; andere Regionen und Einzelloipen zählen weiter | 467 → 427 / 498 → 458 |
 | Parkplätze (bis 12) | OSM-Lauf für alle 22 Regionen (Workflow Stammdaten, Lauf 13) | wird ausgewertet |
 
 ## Offen mit Begründung
 
-- **Schweiz Tourismus (340 Einträge)**: Die Quelle meldet je Ort ein Loipennetz oder Summenzeilen (Klassisch/Skating), keine Schwierigkeit, keine Koordinate, keinen Verlauf. Schwierigkeit und Rundkurs gibt es für ein Netz aus mehreren Loipen nicht. Vorschlag: bei Netzen ehrlich „Netz aus mehreren Loipen“ anzeigen und das Prüfskript dafür nicht „unbekannt“ zählen; das ändert Anzeige und Prüfregel, die auch andere Threads nutzen, und wartet auf Abstimmung.
+- **Schweiz Tourismus, 300 Einzelloipen**: keine Schwierigkeit, keine Koordinate, kein Verlauf in der Quelle. Nächster Schritt: Zuordnung zu OSM-Routen (Name im Ort) für Verlauf, Rundkurs, Schwierigkeit (`piste:difficulty`), danach SchweizMobil-Routennummern; was nicht zuordenbar ist, bekommt einen ehrlichen Hinweis.
 - **Open Data Hub Südtirol (108)**: liefert keine Länge und keine Schwierigkeit; Länge aus dem Verlauf (OSM), Schwierigkeit nur von Dolomiti NordicSki oder Hand.
 - **Parkplatz-Gebühr**: OSM nennt sie nur teilweise (`fee=*`), sonst Handrecherche je Gebiet.
 - Quellen Engadin, Davos und MySwitzerland verbieten öffentliche Nutzung ohne Zustimmung und bleiben `nur_test` (Erlaubnis-Regel).

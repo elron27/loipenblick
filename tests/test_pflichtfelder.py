@@ -133,3 +133,12 @@ def test_d28_gruppe_nach_land_ergibt_sich_aus_daten_json(tmp_path):
                 {"slug": "trentino", "land": "IT", "bundesland": "Trentino"}, {"slug": "tegernsee", "land": "DE"}]
     (tmp_path / "daten.json").write_text(json.dumps({"regionen": regionen}), encoding="utf-8")
     assert m.regionen_nach_land(tmp_path, "schweiz-li-suedtirol") == ["engadin", "liechtenstein", "pustertal"]
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_nur_gekennzeichnete_loipennetze_brauchen_keine_schwierigkeit_und_keinen_rundkurs():
+    basis = loipe(status="unbekannt", laenge_km=1.0, technik="beides", nachtloipe=False,
+                  parken=[{"name": "P", "lat": 1.0, "lon": 1.0, "gebuehr_eur_tag": 0.0}])
+    assert unbekannte({**basis, "loipennetz": True}) == []
+    # gleicher Name ohne Kennzeichen (andere Region, Einzelloipe): bleibt unbekannt
+    assert unbekannte({**basis, "name": "Loipennetz X"}) == ["schwierigkeit", "rundkurs"]

@@ -341,6 +341,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None
                 if d["laenge_km"] is None and l.id in laenge:
                     d["laenge_km"], d["laenge_von"] = laenge[l.id]
+                # D28: ein Ort-Loipennetz von Schweiz Tourismus ist keine einzelne Loipe: Schwierigkeit und Rundkurs entfallen
+                d["loipennetz"] = l.name.startswith("Loipennetz ") and "Schweiz Tourismus" in (l.quelle.name or "")
                 d["abgeleitet"] = {}
                 for feld, (wert, quelle_name) in (grund.get(l.id) or {}).items():
                     if d[feld] in (None, "", "unbekannt"):
