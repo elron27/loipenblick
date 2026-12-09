@@ -60,6 +60,7 @@ jobs:
               tourinfra) python scripts/tourinfra_details.py $argumente ;;
               osm) python scripts/osm_auszug.py --seite .stamm/site $argumente ;;
               hoehe) python scripts/hoehe_dem.py --seite .stamm/site $argumente ;;
+              tirolat) python scripts/tirolat_details.py $argumente ;;
               *) echo "unbekannter Auftrag $auftrag"; false ;;
             esac || { echo "FEHLER im Auftrag $auftrag"; touch .stammdaten-fehler; }
             echo "::endgroup::"
