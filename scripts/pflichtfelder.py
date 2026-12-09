@@ -18,6 +18,9 @@ GRUPPEN = {
     "tirol-nord-ost": ["achensee-karwendel", "alpbachtal-wildschoenau", "ausserfern", "innsbruck-umgebung", "kaiserwinkl",
                        "kitzbueheler-alpen", "kufsteinerland", "osttirol", "seefeld-mieming", "wilder-kaiser", "zillertal"],
     "baden-wuerttemberg": ["hochschwarzwald", "nordschwarzwald", "schwaebische-alb", "wuerttembergisches-allgaeu"],
+    "tirol-west-salzburg-steiermark-kaernten": [
+        "oetztal-pitztal", "oberland-arlberg", "fuschlseeregion", "gasteinertal", "lungau", "nassfeld-gailtal", "weissensee",
+        "ausseerland", "gesaeuse", "hochsteiermark", "lipizzanerheimat", "murtal", "oststeiermark", "murau", "schladming-dachstein"],
 }
 
 

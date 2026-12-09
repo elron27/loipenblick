@@ -121,6 +121,8 @@ def uebernimm_stammdaten(loipe: Loipe, werte: dict, herkunft: str, url: str | No
             continue  # die Quelle der Loipe nennt den Wert selbst: Stammdaten fuellen nur Luecken
         setattr(loipe, feld, wert)
         bisher[feld] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
+        if (werte.get("hinweise") or {}).get(feld):   # D28: eigener Satz zur Kennzeichnung ("Quelle nennt keine Beleuchtung")
+            bisher[feld]["hinweis"] = werte["hinweise"][feld]
         gesetzt.append(feld)
     for feld in FELDER:
         wert = werte.get(feld)
@@ -136,6 +138,12 @@ def uebernimm_stammdaten(loipe: Loipe, werte: dict, herkunft: str, url: str | No
         setattr(loipe, feld, wert)
         bisher[feld] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
         gesetzt.append(feld)
+    verlauf = werte.get("verlauf")
+    if verlauf and len(verlauf) >= 2 and not loipe.verlauf:
+        # D28: Streckenverlauf der Quelle (GPX), nur wenn die Loipe noch keinen hat; GeoJSON [lon, lat]
+        loipe.verlauf = {"type": "LineString", "coordinates": [[p[1], p[0]] for p in verlauf]}
+        bisher["verlauf"] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
+        gesetzt.append("verlauf")
     if gesetzt:
         loipe.herkunft = bisher  # neues Objekt, damit SQLAlchemy die JSON-Aenderung sieht
     return gesetzt

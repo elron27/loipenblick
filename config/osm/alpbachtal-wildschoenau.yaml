@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-09'
 gebiete:
   alpbachtal:
     haltestellen:
@@ -8,54 +8,126 @@ gebiete:
       art: Bus
       lat: 47.490236
       lon: 11.89385
-      url: null
+      url: https://www.openstreetmap.org/node/5922312247
       fuss_min: 1
       herkunft: osm
     - name: Münster Reha-Zentrum
       art: Bus
       lat: 47.419754
       lon: 11.837473
-      url: null
+      url: https://www.openstreetmap.org/node/7547137981
       fuss_min: 1
       herkunft: osm
     - name: Kramsach Moosen
       art: Bus
       lat: 47.465172
       lon: 11.906319
-      url: null
+      url: https://www.openstreetmap.org/node/487144657
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/984834616
       name: null
       lat: 47.39589
       lon: 11.821355
-      url: null
+      url: https://www.openstreetmap.org/way/984834616
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/1003277044
       name: null
       lat: 47.419998
       lon: 11.837564
-      url: null
+      url: https://www.openstreetmap.org/way/1003277044
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/1271673087
       name: null
       lat: 47.490112
       lon: 11.893558
-      url: null
+      url: https://www.openstreetmap.org/way/1271673087
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/157829219
+      name: null
+      lat: 47.46253
+      lon: 11.90759
+      url: https://www.openstreetmap.org/way/157829219
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/390069002
+      name: null
+      lat: 47.490261
+      lon: 11.89483
+      url: https://www.openstreetmap.org/way/390069002
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/428413743
+      name: Reha Zentrum Münster
+      lat: 47.419376
+      lon: 11.837392
+      url: https://www.openstreetmap.org/way/428413743
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/984834613
+      name: null
+      lat: 47.395659
+      lon: 11.822627
+      url: https://www.openstreetmap.org/way/984834613
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/984834617
+      name: null
+      lat: 47.396067
+      lon: 11.820667
+      url: https://www.openstreetmap.org/way/984834617
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1205219424
+      name: null
+      lat: 47.375698
+      lon: 11.961054
+      url: https://www.openstreetmap.org/way/1205219424
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/85209226
+      name: null
+      lat: 47.37535
+      lon: 11.960621
+      url: https://www.openstreetmap.org/way/85209226
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/38068279
+      name: null
+      lat: 47.416443
+      lon: 11.878511
+      url: https://www.openstreetmap.org/way/38068279
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/51571942
+      name: null
+      lat: 47.415817
+      lon: 11.877695
+      url: https://www.openstreetmap.org/way/51571942
+      fuss_min: 4
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Schischule und Schiverleih Kostenzer
       lat: 47.340537
       lon: 11.844372
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/9587776699
+      osm: https://www.openstreetmap.org/node/9587776699
       auto_min: 11
       verleih_bestaetigt: true
       herkunft: osm
@@ -63,7 +135,7 @@ gebiete:
       lat: 47.396166
       lon: 11.925456
       url: https://www.sportshop-alpbachtal.at/
-      osm: null
+      osm: https://www.openstreetmap.org/way/84832448
       auto_min: 6
       verleih_bestaetigt: false
       herkunft: osm
@@ -81,62 +153,134 @@ gebiete:
       art: Bus
       lat: 47.393186
       lon: 12.134655
-      url: null
+      url: https://www.openstreetmap.org/node/3673744743
       fuss_min: 2
       herkunft: osm
     - name: Mühltal Haflingerhof
       art: Bus
       lat: 47.423339
       lon: 12.030798
-      url: null
+      url: https://www.openstreetmap.org/node/2591602698
       fuss_min: 3
       herkunft: osm
     - name: Oberau Kellerwirt
       art: Bus
       lat: 47.444323
       lon: 12.048715
-      url: null
+      url: https://www.openstreetmap.org/node/13972564472
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/132654718
       name: null
       lat: 47.448128
       lon: 12.066389
-      url: null
+      url: https://www.openstreetmap.org/way/132654718
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/132749790
       name: null
       lat: 47.443322
       lon: 12.049654
-      url: null
+      url: https://www.openstreetmap.org/way/132749790
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: null
+    - id: way/814813808
       name: Parken Hofstattlift
       lat: 47.392851
       lon: 12.134364
-      url: null
+      url: https://www.openstreetmap.org/way/814813808
       fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1180189568
+      name: null
+      lat: 47.443845
+      lon: 12.050355
+      url: https://www.openstreetmap.org/way/1180189568
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/132733802
+      name: null
+      lat: 47.448041
+      lon: 12.063831
+      url: https://www.openstreetmap.org/way/132733802
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/325147308
+      name: null
+      lat: 47.371146
+      lon: 12.129858
+      url: https://www.openstreetmap.org/way/325147308
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/814813810
+      name: Parken Hofstattlift
+      lat: 47.392699
+      lon: 12.135111
+      url: https://www.openstreetmap.org/way/814813810
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/132654719
+      name: null
+      lat: 47.447992
+      lon: 12.067479
+      url: https://www.openstreetmap.org/way/132654719
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/815153681
+      name: null
+      lat: 47.390871
+      lon: 12.134896
+      url: https://www.openstreetmap.org/way/815153681
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1088259766
+      name: Parken Hotel Haflingerhof
+      lat: 47.423261
+      lon: 12.030223
+      url: https://www.openstreetmap.org/way/1088259766
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1186070584
+      name: null
+      lat: 47.441928
+      lon: 12.047797
+      url: https://www.openstreetmap.org/way/1186070584
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/133390137
+      name: null
+      lat: 47.425639
+      lon: 12.038467
+      url: https://www.openstreetmap.org/way/133390137
+      fuss_min: 5
       gebuehr_text: null
       herkunft: osm
     verleih:
     - name: Skischule Kurz
       lat: 47.446538
       lon: 12.161894
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/8632068012
+      osm: https://www.openstreetmap.org/node/8632068012
       auto_min: 5
       verleih_bestaetigt: true
       herkunft: osm
     - name: Snowsports
       lat: 47.4323
       lon: 12.21847
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/way/157403861
+      osm: https://www.openstreetmap.org/way/157403861
       auto_min: 13
       verleih_bestaetigt: true
       herkunft: osm
