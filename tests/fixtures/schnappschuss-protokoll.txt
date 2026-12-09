@@ -1742,3 +1742,5 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200   210726 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
 200   242217 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
 200    79103 tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+# Lauf 2026-12-09 11:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+
