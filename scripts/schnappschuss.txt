@@ -116,3 +116,4 @@ tests/fixtures/steiermark/details-2026-12-09/95571816.html https://www.steiermar
 tests/fixtures/steiermark/details-2026-12-09/95630078.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Standardloipe-West_tour_95630078
 tests/fixtures/steiermark/details-2026-12-09/95764991.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Herold-Loipe_tour_95764991
 tests/fixtures/steiermark/details-2026-12-09/96239513.html https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Rollerstrecke-Biathlon-Stadion_tour_96239513
+# Runde 36 wiederholt (09.12.2026): Push war von Stammdaten-Lauf ueberholt worden
