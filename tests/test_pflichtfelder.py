@@ -121,6 +121,29 @@ def test_d28_osm_auszug_parkplatz_bis_1_km_auch_ohne_osm_kennung():
     assert osm.parkplaetze_bei((47.0, 11.0), [{**auszug[0], "fuss_min": None, "id": "node/1"}]) == []
 
 
+@pytest.mark.req("D28", ak=[1])
+def test_d28_gruppe_nach_land_ergibt_sich_aus_daten_json(tmp_path):
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("pflichtfelder_skript", Path(__file__).parent.parent / "scripts/pflichtfelder.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    regionen = [{"slug": "engadin", "land": "CH"}, {"slug": "liechtenstein", "land": "LI"},
+                {"slug": "pustertal", "land": "IT", "bundesland": "Südtirol"},
+                {"slug": "trentino", "land": "IT", "bundesland": "Trentino"}, {"slug": "tegernsee", "land": "DE"}]
+    (tmp_path / "daten.json").write_text(json.dumps({"regionen": regionen}), encoding="utf-8")
+    assert m.regionen_nach_land(tmp_path, "schweiz-li-suedtirol") == ["engadin", "liechtenstein", "pustertal"]
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_nur_gekennzeichnete_loipennetze_brauchen_keine_schwierigkeit_und_keinen_rundkurs():
+    basis = loipe(status="unbekannt", laenge_km=1.0, technik="beides", nachtloipe=False,
+                  parken=[{"name": "P", "lat": 1.0, "lon": 1.0, "gebuehr_eur_tag": 0.0}])
+    assert unbekannte({**basis, "loipennetz": True}) == []
+    # gleicher Name ohne Kennzeichen (andere Region, Einzelloipe): bleibt unbekannt
+    assert unbekannte({**basis, "name": "Loipennetz X"}) == ["schwierigkeit", "rundkurs"]
+
+
 @pytest.mark.req("D28", ak=[3])
 def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
     l = SimpleNamespace(lat=None, lon=None, laenge_km=None, schwierigkeit="unbekannt", technik="unbekannt", rundkurs=None,
