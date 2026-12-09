@@ -93,7 +93,7 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
         + 40 + 7 + 7 \
         + 59 + 21 \
         + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 43 + 6 + 26 \
-        + 12 + 39 + 42 + 140  # P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Schwäbische Alb, Hochschwarzwald
+        + 12 + 39 + 42 + 140 + 2  # Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Schwäbische Alb, Hochschwarzwald
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
 
 
@@ -113,3 +113,14 @@ def test_live_aufzeichnung_kuerzt_zu_lange_dateinamen(tmp_path):
     assert datei == a._datei(url) and datei != a._datei(url + ",1")
     a._speichere(url, b"x")
     assert datei.read_bytes() == b"x"
+
+
+def test_live_pruefung_403_der_quelle_ist_nur_warnung():
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+    assert live_pruefung.ist_sperre("HttpFehler: https://www.kleinwalsertal.com/x: HTTP 403")
+    assert not live_pruefung.ist_sperre("HttpFehler: https://example.org/x: HTTP 500")
+    assert not live_pruefung.ist_sperre(None)

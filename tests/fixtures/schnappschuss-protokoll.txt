@@ -1742,3 +1742,20 @@ NICHT ERREICHBAR https://www.rhoen.de: FEHLER <urlopen error timed out>
 200   210726 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/winter.html https://www.oberpfaelzerwald.de/winter
 200   242217 tests/fixtures/recherche-2026-12-02/oberpfaelzer-wald/wintererlebnisse.html https://www.oberpfaelzerwald.de/winter/wintererlebnisse
 200    79103 tests/fixtures/recherche-2026-12-02/samerberg/schneebericht.html https://www.samerberg.de/aktiv-sein/wintersport-schneebericht
+# Lauf 2026-12-09 05:56 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://module.tourinfra.com/robots.txt
+200      282 tests/fixtures/recherche-2026-12-09/tourinfra/traunstein.json https://module.tourinfra.com/traunstein/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-09/tourinfra/waging.json https://module.tourinfra.com/waging/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-09/tourinfra/spessart.json https://module.tourinfra.com/spessart/inc/ajax.php?ajaxtype=getLoipenmanager
+200      282 tests/fixtures/recherche-2026-12-09/tourinfra/murnau.json https://module.tourinfra.com/murnau/inc/ajax.php?ajaxtype=getLoipenmanager
+200   226630 tests/fixtures/recherche-2026-12-09/tourinfra/passauer-land.json https://module.tourinfra.com/passauer-land/inc/ajax.php?ajaxtype=getLoipenmanager
+200    44341 tests/fixtures/recherche-2026-12-09/tourinfra/fraenkische-schweiz.json https://module.tourinfra.com/fraenkische-schweiz/inc/ajax.php?ajaxtype=getLoipenmanager
+200  1603510 tests/fixtures/recherche-2026-12-09/tourinfra/bayerischer-wald.json https://module.tourinfra.com/bayerischer-wald/inc/ajax.php?ajaxtype=getLoipenmanager
+200   304717 tests/fixtures/recherche-2026-12-09/tourinfra/fichtelgebirge.json https://module.tourinfra.com/fichtelgebirge/inc/ajax.php?ajaxtype=getLoipenmanager
+# Lauf 2026-12-09 11:35 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+
+# Lauf 2026-12-09 13:10 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+
+# Lauf 2026-12-09 16:07 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+# Lauf 2026-12-09 16:09 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+

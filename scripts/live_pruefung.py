@@ -93,6 +93,11 @@ class Sammler(logging.Handler):
         self.meldungen.append(record.getMessage())
 
 
+def ist_sperre(fehler: str | None) -> bool:
+    """HTTP 403 der Quelle gegen den Runner ist nur eine Warnung (09.12.2026), kein Fehler der Pruefung."""
+    return bool(fehler) and fehler.rstrip().endswith("HTTP 403")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ausgabe", type=Path, default=Path(".live"))
@@ -120,6 +125,7 @@ def main() -> int:
     zeilen = [f"# Live-Prüfung {date.today():%d.%m.%Y}", "",
               "| Quelle | Loipen | Status | Fehler / Warnungen |", "| --- | ---: | --- | --- |"]
     probleme: list[str] = []
+    warnungen403: list[str] = []
     with session_scope() as session:
         lade_und_abgleichen(session, Path(settings.config_dir))
         quellen = session.scalars(select(Quelle).where(Quelle.enabled).order_by(Quelle.key)).all()
@@ -129,7 +135,10 @@ def main() -> int:
             lauf = rufe_quelle_ab(session, q, fetcher)
             text = lauf.fehler or "; ".join(lauf.warnungen)[:300] or ""
             zeilen.append(f"| {q.key} | {lauf.gefunden} | {lauf.status} | {text} |")
-            if lauf.fehler or lauf.gefunden == 0:
+            if ist_sperre(lauf.fehler):
+                # Quelle sperrt den Runner (z. B. kleinwalsertal.com, 09.12.2026): nur Warnung, Lauf bleibt gruen
+                warnungen403.append(f"Quelle {q.key}: HTTP 403 (Quelle sperrt den Abruf von diesem Runner)")
+            elif lauf.fehler or lauf.gefunden == 0:
                 probleme.append(f"Quelle {q.key}: {lauf.fehler or '0 Loipen'}")
         if not args.ohne_wetter:
             wetter = aktualisiere_wetter(session, fetcher)
@@ -175,6 +184,8 @@ def main() -> int:
                f"({g.strecke_osm} aus OpenStreetMap), {g.parken} mit Parkplatz ({g.parken_osm} aus OpenStreetMap); "
                "Tabelle in bestandsaufnahme.md."]
     zeilen += ["", f"{fetcher.anzahl} Antworten aufgezeichnet (Artefakt `live-aufnahme`), Seite im Artefakt `live-seite`."]
+    if warnungen403:
+        zeilen += ["", "**Warnungen (kein Fehler):**"] + [f"- {w}" for w in warnungen403]
     zeilen += ["", "**Ergebnis:** " + ("alles in Ordnung" if not probleme else "Probleme:")] + [f"- {p}" for p in probleme]
 
     bericht = "\n".join(zeilen) + "\n"
