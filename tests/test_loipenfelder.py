@@ -83,3 +83,14 @@ def test_handdateien_haben_keine_doppelten_schluessel():
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
+
+
+def test_d28_parkgebuehr_je_gebiet_fuellt_nur_fehlende_gebuehren():
+    d = {"parken": [{"name": "A", "gebuehr_eur_tag": None, "gebuehr_text": None},
+                    {"name": "B", "gebuehr_eur_tag": None, "gebuehr_text": None},
+                    {"name": "C", "gebuehr_eur_tag": None, "gebuehr_text": "kostenpflichtig laut OpenStreetMap"}]}
+    hand = {("gebiete", "g"): {"parkgebuehr": [{"gilt_fuer": ["A", "C"], "text": "kostenlos", "url": "https://x", "geprueft_am": "2026-12-10"}]}}
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert d["parken"][0]["gebuehr_text"] == "kostenlos" and d["parken"][0]["gebuehr_von"]["url"] == "https://x"
+    assert d["parken"][1]["gebuehr_text"] is None                      # nicht genannt
+    assert d["parken"][2]["gebuehr_text"].startswith("kostenpflichtig")  # vorhandene Angabe bleibt
