@@ -44,3 +44,8 @@ tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-3.json
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-regionen.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-regionen.json
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-kategorien.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-kategorien.json
 tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-pois.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-pois.json
+
+# Runde 39 (09.12.2026): REO-Cloud, Rest der Aktivitaeten (605 insgesamt, 400 bereits) und Filter Langlaufen
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-4.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-4.json
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-5.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-5.json
+tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-activities-6.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-activities-6.json
