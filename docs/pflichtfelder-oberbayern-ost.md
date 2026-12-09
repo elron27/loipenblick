@@ -17,6 +17,7 @@ Gespurt, Klassisch und Skating sind Live-Status; sie kommen aus dem Abruf der Qu
 | --- | ---: | --- |
 | 09.12.2026 morgens | 97 | Ausgangslage, Seite aus den Schnappschüssen (Netz fehlt in der Cloud) |
 | 09.12.2026 | 83 | Technik Tegernseer Tal und Bayrischzell, Berchtesgaden, Teile Fischbachau/Schliersee |
+| 09.12.2026 später | 68 | Chiemgau (Inzell, Reit im Winkl, Achental), Sachrang, Kiefersfelden, Schliersee |
 
 Messung: `python scripts/seite_aus_fixtures.py --ausgabe /tmp/site`, danach das gemeinsame Prüfskript `scripts/pflichtfelder.py`.
 Die Fixture-Seite hat weniger Streckenverläufe und OSM-Parkplätze als die Live-Seite; Rundkurs und Parkplatz sind dort besser.
@@ -25,3 +26,16 @@ Die Fixture-Seite hat weniger Streckenverläufe und OSM-Parkplätze als die Live
 
 Siehe die Liste, die das Prüfskript mit `--liste` ausgibt. Größte Blöcke: Parkplätze Chiemgau (Reit im Winkl, Ruhpolding),
 Oberaudorf/Kiefersfelden, Schliersee, OSM-Netze, Schwierigkeit Inzell und Reit im Winkl.
+
+## Stichprobe des unabhängigen Testers (09.12.2026)
+
+Ein getrennter Agent hat 11 Einträge gegen ihre Belegseiten geprüft: von rund 38 Werten stimmen etwa 30 direkt, keiner ist falsch.
+Schwächer belegt, aber im Hinweis des Eintrags so benannt: Flutlicht „nein“ (Seite nennt keine Beleuchtung), Rundkurs bei Netzen aus
+Schleifen, Schwierigkeit „mittel“ als Mittelwert, Technik Valepper-Almen. Korrigiert: Laiming Schwierigkeit „leicht“ ergänzt.
+
+## Bekannte Grenzen
+
+- Oberaudorf: die Seite des Tourismusbüros nennt nur Name und Länge; Schwierigkeit, Parkplatz, Rundkurs, Flutlicht bleiben offen.
+- Koordinaten: ein Parkplatz ohne eigene Koordinate bekommt den Loipenstart als Näherung (Kennzeichen „geschätzt“). Loipen ohne
+  Startkoordinate (Oberaudorf, Schliersee Loipenportal, OSM-Netze) zeigen deshalb keinen Parkplatz.
+- Hemmersuppenalm (Nr. 8, 8a, 12, 12a): Parkplatz Fellhornweg/Blindau mit Shuttle, Koordinate fehlt, deshalb nicht eingetragen.
