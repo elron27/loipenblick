@@ -1,0 +1,3 @@
+# Aendern startet den Workflow OSM-Pisten (.github/workflows/osm-pisten.yml): name sued west nord ost
+allgaeu-west 47.20 9.80 47.60 10.30
+# Lauf 4: 09.12.2026, ganzen Fehlertext ausgeben
