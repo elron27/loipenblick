@@ -1,6 +1,6 @@
 # Plan: Datenlücken effizient schließen (10.12.2026)
 
-Vollständiger Plan mit Tabellen: [Plan-Doc](https://claude.ai/artifact/RvDLDRmAgnPxzLvyAVWCWc). Status: **wartet auf Stefans Freigabe**, nichts davon ist umgesetzt.
+Vollständiger Plan mit Tabellen: [Plan-Doc](https://claude.ai/artifact/RvDLDRmAgnPxzLvyAVWCWc). Status: **freigegeben von Stefan am 10.12.2026 (ganzer Plan)**, Umsetzung siehe Projektplan.
 
 ## Messung (echte Live-Seite vom 09.12.2026 abends, 2.350 Loipen)
 
