@@ -1,0 +1,10 @@
+# Handangaben Pflichtfelder, Gebiet laichingen (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
+  url: https://www.biosphaere-alb.com/?p=914
+  geprueft_am: '2026-12-02'
+  hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
+quellen:
+  alb-sphaere:
+    alb-laichingen-flutlicht-loipe: {parken: [{name: Parkplatz Skilift Laichingen, lat: 48.4796124, lon: 9.658072}], hinweis: 'Sphäre-Online Loipenbericht: Flutlicht-Loipe 4 km Skating "am Skilift" (Skilift Laichingen, Feldstetter Straße); Parkplatz am Lift nicht einzeln belegt, Koordinate Nominatim (Skilift Hagsbuch)', url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-10'}

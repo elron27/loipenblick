@@ -1,0 +1,10 @@
+# Handangaben Pflichtfelder, Gebiet roemerstein (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
+  url: https://www.biosphaere-alb.com/?p=914
+  geprueft_am: '2026-12-02'
+  hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
+quellen:
+  alb-sphaere:
+    alb-roemerstein-aglishardt-loipen: {parken: [{name: Albstadion Böhringen, lat: 48.4875241, lon: 9.5021969}], hinweis: 'roemerstein.de: Aglishardter Loipe 8 km, Einstiegspunkt Albstadion Böhringen; Parkplatz am Stadion nicht einzeln belegt', url: 'https://www.roemerstein.de/de/Freizeit-Tourismus/Wintersport', geprueft_am: '2026-12-10'}

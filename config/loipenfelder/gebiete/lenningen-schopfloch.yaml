@@ -1,0 +1,7 @@
+# Handangaben Pflichtfelder, Gebiet lenningen-schopfloch (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
+  url: https://www.biosphaere-alb.com/?p=914
+  geprueft_am: '2026-12-02'
+  hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)

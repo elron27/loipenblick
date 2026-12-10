@@ -1,0 +1,7 @@
+# Handangaben Pflichtfelder, Gebiet hochschwarzwald (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  # Detailseiten der 140 Loipen (toubiz): Parkplatz-Teaser nennen Name und Entfernung, nie eine Gebühr; 2 Seiten ohne Technik-Feld
+  keine_angabe: [{felder: [parkgebuehr, technik], url: 'https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30', geprueft_am: '2026-12-09', hinweis: 'Detailseiten der Loipen auf hochschwarzwald.de'}]
+  url: https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
+  geprueft_am: '2026-12-09'
+  hinweis: Detailseiten der Loipen auf hochschwarzwald.de

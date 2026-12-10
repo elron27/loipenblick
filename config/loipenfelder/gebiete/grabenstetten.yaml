@@ -1,0 +1,11 @@
+# Handangaben Pflichtfelder, Gebiet grabenstetten (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
+  url: https://www.biosphaere-alb.com/?p=914
+  geprueft_am: '2026-12-02'
+  hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
+quellen:
+  alb-sphaere:
+    # Handrecherche 10.12.2026. Koordinaten aus OpenStreetMap-Nominatim zu den genannten Orten (Halle, Stadion, Lift); die Quellen selbst nennen keine Koordinate.
+    alb-grabenstetten-klassik-loipe-grabenstetten: {parken: [{name: 'Parkplatz Falkensteinhalle', lat: 48.5219885, lon: 9.4606966}], hinweis: 'Gemeinde Grabenstetten, Loipenflyer Stand Dezember 2002 (alt): Start hinter dem Rathaus an der Falkensteinhalle, dort Parkplatz', url: 'https://www.Grabenstetten.de/fileadmin/Dateien/Dateien/FreizeitTouren_Loipen.pdf', geprueft_am: '2026-12-10'}

@@ -1,0 +1,6 @@
+# Handangaben Pflichtfelder, Gebiet forbach-herrenwies (aus baden-wuerttemberg.yaml aufgeteilt, 10.12.2026).
+gebiet:
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald, Eintrag „Keine Informationen“'}]
+  url: https://www.loipenportal.de/nordschwarzwald
+  geprueft_am: '2026-12-09'
+  hinweis: Loipenportal Nordschwarzwald, Eintrag „Keine Informationen“
