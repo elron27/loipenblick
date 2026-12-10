@@ -18,6 +18,7 @@ const M_LOGIN_VERSUCHE = 5;        // falsche Passwoerter je Anschluss und Stund
 const M_LOGIN_VERSUCHE_ALLE = 30;  // falsche Passwoerter insgesamt je Stunde
 const M_MAX_EINTRAEGE = 20000;
 const M_FELDER = ['schwierigkeit', 'technik', 'rundkurs', 'nachtloipe', 'laenge_km'];
+const M_ZUSATZ = ['gpx_url', 'notiz'];   // nur von der Loipenseite der Testversion (Entwicklermodus)
 const M_WERTE = [
     'schwierigkeit' => ['leicht', 'mittel', 'schwer'],
     'technik' => ['klassisch', 'skating', 'beides'],
@@ -158,6 +159,17 @@ function m_offen(): array
     return $o;
 }
 
+/** Alle Loipen und Gebiete (ziele.php): {"loipen": {id: [quelle_key, source_key, name, gebiet, region]}, "gebiete": {slug: region}}. */
+function m_ziele(): array
+{
+    static $z = null;
+    if ($z === null) {
+        $datei = __DIR__ . '/ziele.php';
+        $z = is_file($datei) ? require $datei : ['loipen' => [], 'gebiete' => []];
+    }
+    return $z;
+}
+
 function m_eintraege(): array
 {
     return m_lies(m_datenordner() . '/eintraege.php') ?? [];
@@ -176,6 +188,7 @@ function m_antwort(int $code, array $daten): never
 /** Prueft eine Eingabe der Seite und macht daraus einen Eintrag; Fehler als Text. Gleiche Regeln wie loipen/mithilfe.py. */
 function m_eintrag_aus(array $e, array $karte): array
 {
+    $ziele = m_ziele();
     $art = (string) ($e['art'] ?? '');
     $feld = (string) ($e['feld'] ?? '');
     $wert = $e['wert'] ?? null;
@@ -215,6 +228,24 @@ function m_eintrag_aus(array $e, array $karte): array
         $eintrag['schluessel'] = 'p|' . $karte['slug'] . '|' . mb_strtolower($name);
         return [$eintrag, null];
     }
+    if ($art === 'loipe' && in_array($feld, M_ZUSATZ, true)) {
+        $text = trim((string) $wert);
+        if ($feld === 'gpx_url' && !preg_match('#^https?://[^\s<>"\']{4,480}$#i', $text)) {
+            return [null, 'GPX-Link muss eine https-Adresse sein'];
+        }
+        if ($feld === 'notiz' && (mb_strlen($text) < 3 || mb_strlen($text) > 500)) {
+            return [null, 'Notiz: 3 bis 500 Zeichen'];
+        }
+        $lid = (int) ($e['loipe_id'] ?? 0);
+        $z = $ziele['loipen'][$lid] ?? null;
+        if ($z === null || $z[3] !== $karte['slug']) {
+            return [null, 'Loipe unbekannt'];
+        }
+        $eintrag['wert'] = $text;
+        $eintrag += ['loipe_id' => $lid, 'loipe_name' => $z[2], 'quelle_key' => $z[0], 'source_key' => $z[1]];
+        $eintrag['schluessel'] = 'l|' . $lid . '|' . $feld . ($feld === 'notiz' ? '|' . substr(sha1(mb_strtolower($text)), 0, 8) : '');
+        return [$eintrag, null];
+    }
     if (!in_array($art, ['loipe', 'gebiet'], true) || !in_array($feld, M_FELDER, true)) {
         return [null, 'Unbekannte Eingabe'];
     }
@@ -233,16 +264,11 @@ function m_eintrag_aus(array $e, array $karte): array
     $eintrag['wert'] = $wert;
     if ($art === 'loipe') {
         $lid = (int) ($e['loipe_id'] ?? 0);
-        $l = null;
-        foreach ($karte['loipen'] as $x) {
-            if ($x['id'] === $lid) {
-                $l = $x;
-            }
+        $z = $ziele['loipen'][$lid] ?? null;
+        if ($z === null || $z[3] !== $karte['slug']) {
+            return [null, 'Loipe unbekannt'];
         }
-        if ($l === null || empty($l['qk']) || empty($l['sk'])) {
-            return [null, 'Loipe nicht (mehr) in der Liste der offenen Felder'];
-        }
-        $eintrag += ['loipe_id' => $lid, 'loipe_name' => $l['name'], 'quelle_key' => $l['qk'], 'source_key' => $l['sk']];
+        $eintrag += ['loipe_id' => $lid, 'loipe_name' => $z[2], 'quelle_key' => $z[0], 'source_key' => $z[1]];
         $eintrag['schluessel'] = 'l|' . $lid . '|' . $feld;
     } else {
         $eintrag['schluessel'] = 'g|' . $karte['slug'] . '|' . $feld;

@@ -531,6 +531,15 @@ function miniKarte(l) {
   var grund = pts.length ? streckeHerkunft(l) : '<p class="fine" id="ohne-strecke">Nur Startpunkt, kein Streckenverlauf' + (l.strecke_hinweis ? ": " + esc(l.strecke_hinweis) : ".") + "</p>";
   return '<div id="minimap" class="minimap" role="region" aria-label="Karte der Loipe"></div>' + grund;
 }
+function mithilfeLoipe(l) {
+  var tok = ""; try { tok = localStorage.getItem("mithilfe_token") || ""; } catch (e) {}
+  if (!S.idx.mithilfe || !tok) return;
+  var box = document.createElement("div"); box.id = "mithilfe-loipe";
+  view.appendChild(box);
+  var fertig = function () { if (window.MithilfeLoipe) window.MithilfeLoipe(box, l); };
+  if (window.MithilfeLoipe) { fertig(); return; }
+  var sc = document.createElement("script"); sc.src = "mithilfe/loipe.js"; sc.onload = fertig; document.head.appendChild(sc);
+}
 function miniKarteZeichnen(l) {
   var el = document.getElementById("minimap"); if (!el) return;
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
@@ -695,6 +704,7 @@ function zeichneLoipe(l) {
       (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("l:" + l.id, "diese Loipe") + pushBlock([l], g) + meldeFormular(l) : "");
     miniKarteZeichnen(l);
     lmLaden();
+    mithilfeLoipe(l);  /* E-47: Entwicklermodus, nur Testseite und nur mit Anmeldung auf mithilfe/ */
     if (LB.saisonLoipe) LB.saisonLoipe(l, document.getElementById("saison"));  /* U19 */
   })();
 }
