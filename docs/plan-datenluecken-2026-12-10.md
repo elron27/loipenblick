@@ -37,3 +37,18 @@ Seit 10.12. setzt `loipenfelder.belege_luecken` jedes leere Feld außer Parkplat
 5. Nach Livegang: Nutzer-Meldungen, wöchentliche Nachprüfung.
 
 Schwellwerte für die Testphase (Anteil echter Werte): Parkplatz 95 %, Länge und Technik 90 %, Schwierigkeit, Flutlicht und Parkgebühr 75 %, Rundkurs 70 % bei Einzelloipen.
+
+## Ergebnis Stufe 1 und 2 (10.12.2026, Thread „Baue Werkzeuge für Datenqualität“)
+
+Stufe 1 (PR #152): `scripts/datenqualitaet.py` misst echte Werte je Feld, Region und Quelle; täglicher Bericht auf dem Branch [`datenqualitaet`](https://github.com/elron27/loipenblick/tree/datenqualitaet). Handangaben je Gebiet in `config/loipenfelder/gebiete/<gebiet>.yaml`.
+
+Stufe 2, Vorher-nachher auf der Fixture-Seite (2.624 Loipen, fehlende echte Werte):
+
+| Hebel | Vorher | Nachher | Wirkung |
+| --- | ---: | ---: | --- |
+| Netz-Kennzeichen nur für „Loipennetz …“ (jetzt jede Quelle, z. B. Nassfeld) | – | – | rund 25 Felder; die übrigen 273 Schweizer Zeilen sind Einzelloipen je Technik, keine Netze (Stefans Wahl: nur echte Netze) |
+| tirol.at-Polylinie als Verlauf (566 Verläufe, `config/stammdaten/tirolat-verlauf.json`) | 3.469 | 3.367 | Rundkurs −95, Länge −7 |
+| OSM: alle Regionen, auch unbenannte Wege in der Nähe des Starts (162 Loipen, Hinweis „laut OpenStreetMap, Wege in der Nähe“) | 3.367 | 3.261 | Schwierigkeit −58, Technik −22, Flutlicht −22; unter 15 % der Ziel-Lücken, nicht weiter getunt |
+| Textmuster über die Host-Schnappschüsse (155 Seiten, 19 Hosts) | – | – | unter 1 % der Lücken (29 Namenstreffer), nicht umgesetzt; Kaunertal hat eine strukturierte Loipenliste (Kandidat für einen eigenen Parser) |
+
+Summe Stufe 2: 3.469 → 3.261 (−6 %). Der Rest sind vor allem Parkgebühr, Rundkurs und Flutlicht ohne Quelle: Stufe 3 (Gebietsregeln nach `arbeitsliste.csv`).

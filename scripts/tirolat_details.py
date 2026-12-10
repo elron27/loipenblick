@@ -78,12 +78,21 @@ def main() -> int:
             loipen[d.source_key] = dict(sorted(e.items()))
     if args.max:
         loipen = dict(list(loipen.items())[: args.max])
+    elif ZIEL.exists():
+        # Loipen, deren Detailseite diesmal fehlte (Lauf 19: 38 von 606), behalten ihre Angaben vom letzten Lauf
+        alt = ((lade_yaml(ZIEL).get("quellen") or {}).get("tirol") or {})
+        behalten = {k: v for k, v in alt.items() if k not in loipen}
+        log.info("%d Loipen vom letzten Lauf behalten", len(behalten))
+        loipen.update(behalten)
     ZIEL.parent.mkdir(parents=True, exist_ok=True)
     ZIEL.write_text(KOPF + yaml.safe_dump({"herkunft": "quelle", "quellen": {"tirol": dict(sorted(loipen.items()))}},
                                            allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")
     verlaeufe = {d.source_key: [list(p) for p in d.verlauf] for d in ergebnis.loipen if d.verlauf}
     if args.max:
         verlaeufe = {k: v for k, v in verlaeufe.items() if k in loipen}
+    elif ZIEL_VERLAUF.exists():
+        for k, v in json.loads(ZIEL_VERLAUF.read_text(encoding="utf-8")).get("verlaeufe", {}).items():
+            verlaeufe.setdefault(k, v)   # Detailseite diesmal nicht gelesen: Verlauf vom letzten Lauf
     ZIEL_VERLAUF.write_text(json.dumps({
         "hinweis": "Streckenverlauf der tirol.at-Loipen (Polylinie der Detailseite, [lat, lon]), erzeugt von "
                    "scripts/tirolat_details.py. Quelle: tirol.at (Tirol Werbung, Freigabe 23.11.2026). Nicht von Hand aendern.",

@@ -129,6 +129,20 @@ quellen:
       technik: beides
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/eb2-hoehenloipe-aschinger-alm
+    addressbase_20459:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 624
+      kondition: 2
+      laenge_km: 1.6
+      merkmale:
+      - nachtloipe
+      - einkehr
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: beides
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/vt1-see-loipe
     addressbase_20460:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 507
@@ -183,6 +197,30 @@ quellen:
       technik: beides
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/eb1-dorf-loipe
+    addressbase_20466:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 859
+      kondition: 2
+      laenge_km: 2.1
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: beides
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht3-gruber-loipe
+    addressbase_20467:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 909
+      kondition: 3
+      laenge_km: 3.0
+      merkmale:
+      - nachtloipe
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: beides
+      technik_note: 5
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht4-sonnseit-loipe
     addressbase_20468:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 503
@@ -210,6 +248,19 @@ quellen:
       technik: beides
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc5-schwoich-runde
+    addressbase_20470:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 539
+      kondition: 3
+      laenge_km: 4.1
+      merkmale:
+      - nachtloipe
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: klassisch
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/la1-niederbreitenbach
     addressbase_20471:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 519
@@ -597,6 +648,17 @@ quellen:
       technik: beides
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwaigsloipe
+    addressbase_20645:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 710
+      kondition: 5
+      laenge_km: 20.9
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: beides
+      technik_note: 5
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserwinklloipe-start-walchsee-nr-1
     addressbase_20646:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 615
@@ -798,6 +860,17 @@ quellen:
       technik: klassisch
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-niederau-penningdoerfl
+    addressbase_20793:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 936
+      kondition: 2
+      laenge_km: 3.8
+      nachtloipe: false
+      rundkurs: false
+      schwierigkeit: mittel
+      technik: klassisch
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberau-niederau
     addressbase_20795:
       geprueft_am: '2026-12-10'
       kondition: 2
@@ -808,6 +881,17 @@ quellen:
       technik: beides
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberau-roggenboden
+    addressbase_20796:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 820
+      kondition: 2
+      laenge_km: 1.8
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: klassisch
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-muehltal
     addressbase_20797:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 870
@@ -832,6 +916,19 @@ quellen:
       technik: beides
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-schoenanger
+    addressbase_20807:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 841
+      kondition: 3
+      laenge_km: 0.5
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: klassisch
+      technik_note: 4
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-going-ellmau
     addressbase_20810:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 708
@@ -1763,6 +1860,15 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/laustalloipe-l4
+    addressbase_21832:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1501
+      laenge_km: 1.2
+      nachtloipe: false
+      rundkurs: false
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/pahlloipe-l9
     addressbase_21833:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1398
@@ -2232,6 +2338,22 @@ quellen:
       technik: beides
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-winkel-runde-kaunertal
+    addressbase_22636:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1000
+      laenge_km: 2.5
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-pflanzgarten
+    addressbase_22638:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 964
+      laenge_km: 1.8
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wiesenfleck
     addressbase_22639:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1552
@@ -2261,6 +2383,19 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-tschey
+    addressbase_22669:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 803
+      kondition: 5
+      laenge_km: 7.7
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: klassisch
+      technik_note: 4
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/aschauerloipe
     addressbase_22690:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1294
@@ -2528,6 +2663,29 @@ quellen:
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/3-rundkurs-musau
+    addressbase_23470:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 883
+      laenge_km: 2.4
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/greitloipe
+    addressbase_23476:
+      geprueft_am: '2026-12-09'
+      laenge_km: 1.0
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/klosterloipe
+    addressbase_23478:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 878
+      laenge_km: 1.1
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rossbachloipe
     addressbase_23504:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 550
@@ -2536,6 +2694,17 @@ quellen:
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-strass-schlitters
+    addressbase_23506:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 700
+      kondition: 5
+      laenge_km: 27.0
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: beides
+      technik_note: 5
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserwinklloipe-schwendt
     addressbase_23508:
       geprueft_am: '2026-12-10'
       kondition: 6
@@ -2554,6 +2723,19 @@ quellen:
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-aschau-zell
+    addressbase_23525:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 868
+      kondition: 1
+      laenge_km: 1.0
+      merkmale:
+      - nachtloipe
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: klassisch
+      technik_note: 2
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht2-dorf-loipe
     addressbase_23526:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 612
@@ -2582,6 +2764,19 @@ quellen:
       technik: beides
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc1-stoeffl-runde
+    addressbase_23528:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 859
+      kondition: 1
+      laenge_km: 0.3
+      merkmale:
+      - nachtloipe
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: klassisch
+      technik_note: 1
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht1-uebungs-loipe
     addressbase_23529:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 506
@@ -3617,6 +3812,15 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kartitsch-tannwiesenrunde
+    addressbase_25045:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1555
+      laenge_km: 11.8
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-kartitscher-sattel-runde
     addressbase_25077:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 900
@@ -3738,6 +3942,22 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/untertilliach-runde
+    addressbase_25559:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 729
+      laenge_km: 3.2
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/mils-bei-imst-loipe
+    addressbase_25560:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 743
+      laenge_km: 3.2
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenwies-loipe
     addressbase_25561:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 869
@@ -3748,6 +3968,14 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-gerhardhof-nr-3
+    addressbase_25562:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 723
+      laenge_km: 3.6
+      nachtloipe: false
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/imsterau-loipe
     addressbase_25640:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 983
@@ -4030,6 +4258,33 @@ quellen:
       technik: beides
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-falbeson-leicht-5
+    addressbase_26658:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1022
+      kondition: 3
+      laenge_km: 1.2
+      merkmale:
+      - nachtloipe
+      - einkehr
+      nachtloipe: true
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: beides
+      technik_note: 3
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-milders-4
+    addressbase_26662:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1212
+      kondition: 3
+      laenge_km: 27.4
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: false
+      schwierigkeit: leicht
+      technik: beides
+      technik_note: 3
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/talloipe-neustift-doadleralm-und-zurueck-1
     addressbase_26667:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 916
@@ -4588,6 +4843,19 @@ quellen:
       technik: klassisch
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kapfingloipe-brandenberg
+    addressbase_27309:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1190
+      kondition: 3
+      laenge_km: 10.6
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: klassisch
+      technik_note: 5
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/greitergrabenloipe-inneralpbach
     addressbase_27310:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 917
@@ -4688,6 +4956,19 @@ quellen:
       technik: beides
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwendterloipe
+    addressbase_27635:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 839
+      kondition: 3
+      laenge_km: 2.2
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: klassisch
+      technik_note: 3
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wolfseggloipe
     addressbase_27639:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1495
@@ -4710,6 +4991,19 @@ quellen:
       technik: beides
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-blattlloipe-aschauerloipe
+    addressbase_27674:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 829
+      kondition: 2
+      laenge_km: 0.5
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: klassisch
+      technik_note: 4
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-blattlloipe-schwendterloipe
     addressbase_27710:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1491
@@ -5124,6 +5418,15 @@ quellen:
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/matinesloipe-l2
+    addressbase_51200:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1432
+      laenge_km: 2.1
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/grosse-wolfseeloipe-l7
     addressbase_51237:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1024
@@ -5650,6 +5953,15 @@ quellen:
       geprueft_am: '2026-12-10'
       nachtloipe: false
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/pitz-nordics-2025-30-km
+    addressbase_73046:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1752
+      laenge_km: 6.0
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l8-loipe-vorderes-vermunt
     addressbase_75340:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1754
@@ -5878,6 +6190,54 @@ quellen:
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-vals
+    addressbase_80444:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1122
+      kondition: 2
+      laenge_km: 1.3
+      nachtloipe: false
+      schwierigkeit: leicht
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/beschneite-loipe-haldensee-grosse-runde
+    addressbase_80462:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1090
+      kondition: 2
+      laenge_km: 3.9
+      nachtloipe: false
+      schwierigkeit: leicht
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/fischteichrunde-zoeblen
+    addressbase_80541:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 955
+      kondition: 2
+      laenge_km: 1.4
+      nachtloipe: false
+      schwierigkeit: leicht
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kurze-langlaufrunde-in-jungholz-unterer-abschnitt
+    addressbase_80546:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1023
+      kondition: 3
+      laenge_km: 0.7
+      nachtloipe: false
+      schwierigkeit: mittel
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufloipe-jungholz-oberer-abschnitt-schwimmbad
+    addressbase_80596:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1131
+      kondition: 3
+      laenge_km: 3.2
+      nachtloipe: false
+      schwierigkeit: mittel
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-jungholz-langenschwand
+    addressbase_80601:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1077
+      kondition: 3
+      laenge_km: 7.1
+      nachtloipe: false
+      schwierigkeit: mittel
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-schattwald
     addressbase_80771:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 916
@@ -5888,6 +6248,19 @@ quellen:
       technik: beides
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/forchach-lechauenrunde
+    addressbase_94765:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1297
+      kondition: 5
+      laenge_km: 4.8
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: schwer
+      technik: beides
+      technik_note: 5
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c2-wildmoos-copy
     addressbase_94961:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1190
@@ -5900,6 +6273,17 @@ quellen:
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a1-seekirchl-loipe-barrierefrei
+    addressbase_94967:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1120
+      laenge_km: 1.7
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: leicht
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a10-weidach-barrierefrei
     addressbase_94970:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1168
@@ -6033,6 +6417,13 @@ quellen:
       nachtloipe: false
       rundkurs: true
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/start-zielbereich-inkl-strafrunde-der-ibu-rennstrecken
+    addressbase_99666:
+      geprueft_am: '2026-12-09'
+      hoechster_punkt_m: 1203
+      laenge_km: 1.0
+      nachtloipe: false
+      rundkurs: true
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/1-km-ibu-rennstrecke-copy
     addressbase_99771:
       geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1203
