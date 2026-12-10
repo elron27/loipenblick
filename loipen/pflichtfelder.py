@@ -45,6 +45,10 @@ def unbekannte(l: dict) -> list[str]:
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
+    for k in l.get("ohne_angabe") or {}:
+        # D28: Quelle nennt die Angabe nicht und wir haben geprueft (config/loipenfelder, "ohne_angabe", mit Beleg und Datum)
+        if k in ok:
+            ok[k] = True
     if l.get("loipennetz"):
         # Ort-Loipennetz (Schweiz Tourismus, D28): mehrere Loipen in einer Zeile, ohne einheitliche Schwierigkeit/Rundkurs;
         # die Seite zeigt "Netz aus mehreren Loipen". Nur dieses Kennzeichen zaehlt, keine Namensraterei im Skript.

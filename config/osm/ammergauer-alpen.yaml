@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-12-02'
+stand: '2026-12-10'
 gebiete:
   bad-kohlgrub:
     haltestellen:
@@ -49,6 +49,78 @@ gebiete:
       url: https://www.openstreetmap.org/way/779581985
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/50677181
+      name: null
+      lat: 47.694411
+      lon: 11.003257
+      url: https://www.openstreetmap.org/way/50677181
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/50677185
+      name: null
+      lat: 47.693245
+      lon: 11.000348
+      url: https://www.openstreetmap.org/way/50677185
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/804125895
+      name: null
+      lat: 47.670197
+      lon: 11.04779
+      url: https://www.openstreetmap.org/way/804125895
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/814487400
+      name: null
+      lat: 47.673619
+      lon: 11.049486
+      url: https://www.openstreetmap.org/way/814487400
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1459659106
+      name: null
+      lat: 47.695204
+      lon: 11.003563
+      url: https://www.openstreetmap.org/way/1459659106
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1081019250
+      name: null
+      lat: 47.695073
+      lon: 11.000028
+      url: https://www.openstreetmap.org/node/1081019250
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/25158256
+      name: null
+      lat: 47.695018
+      lon: 11.002659
+      url: https://www.openstreetmap.org/way/25158256
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/50837937
+      name: null
+      lat: 47.669265
+      lon: 11.052123
+      url: https://www.openstreetmap.org/way/50837937
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/279699910
+      name: null
+      lat: 47.694707
+      lon: 11.007734
+      url: https://www.openstreetmap.org/way/279699910
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
   oberammergau-ettal:
@@ -99,6 +171,78 @@ gebiete:
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/845071811
+      name: null
+      lat: 47.569389
+      lon: 11.074016
+      url: https://www.openstreetmap.org/way/845071811
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/931762086
+      name: null
+      lat: 47.593237
+      lon: 11.064148
+      url: https://www.openstreetmap.org/way/931762086
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1098552200
+      name: Park & Ride Süd
+      lat: 47.589205
+      lon: 11.072056
+      url: https://www.openstreetmap.org/way/1098552200
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1530438006
+      name: null
+      lat: 47.594414
+      lon: 11.065397
+      url: https://www.openstreetmap.org/way/1530438006
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/28732474
+      name: null
+      lat: 47.598762
+      lon: 11.084351
+      url: https://www.openstreetmap.org/way/28732474
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/51268446
+      name: null
+      lat: 47.595205
+      lon: 11.064213
+      url: https://www.openstreetmap.org/way/51268446
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/8371837222
+      name: null
+      lat: 47.595086
+      lon: 11.066984
+      url: https://www.openstreetmap.org/node/8371837222
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/51265513
+      name: null
+      lat: 47.591757
+      lon: 11.064058
+      url: https://www.openstreetmap.org/way/51265513
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1651724263
+      name: null
+      lat: 47.596091
+      lon: 11.063196
+      url: https://www.openstreetmap.org/node/1651724263
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
     verleih: []
   unterammergau-saulgrub:
     haltestellen:
@@ -147,5 +291,77 @@ gebiete:
       url: https://www.openstreetmap.org/way/24610778
       fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/27468773
+      name: null
+      lat: 47.667238
+      lon: 11.025812
+      url: https://www.openstreetmap.org/way/27468773
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/38963817
+      name: Parkplatz Linderhof
+      lat: 47.569605
+      lon: 10.953523
+      url: https://www.openstreetmap.org/way/38963817
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/473567045
+      name: null
+      lat: 47.666119
+      lon: 11.025426
+      url: https://www.openstreetmap.org/way/473567045
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/779553967
+      name: null
+      lat: 47.650707
+      lon: 11.014192
+      url: https://www.openstreetmap.org/way/779553967
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1076137178
+      name: null
+      lat: 47.56921
+      lon: 10.953869
+      url: https://www.openstreetmap.org/way/1076137178
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1192022445
+      name: null
+      lat: 47.65041
+      lon: 11.012794
+      url: https://www.openstreetmap.org/way/1192022445
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.650432
+      lon: 11.013658
+      url: null
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/50894503
+      name: null
+      lat: 47.609974
+      lon: 11.02413
+      url: https://www.openstreetmap.org/way/50894503
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/779553968
+      name: null
+      lat: 47.650768
+      lon: 11.015045
+      url: https://www.openstreetmap.org/way/779553968
+      fuss_min: 7
+      gebuehr_text: null
       herkunft: osm
     verleih: []

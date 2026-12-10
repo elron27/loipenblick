@@ -61,7 +61,7 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis", "ohne_angabe"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
