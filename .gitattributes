@@ -1,0 +1,2 @@
+# Das Schnappschuss-Protokoll ist ein reines Anhaengeprotokoll und kollidierte bei fast jedem PR: beide Seiten behalten.
+tests/fixtures/schnappschuss-protokoll.txt merge=union
