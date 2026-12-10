@@ -277,3 +277,16 @@ def test_p44_passauer_land_nur_die_fehlenden_loipen():
     assert not [w for w in r.warnungen if "gebiet_map" in w]
     bw = {d.source_key for d in lauf("bayerischer-wald", TourinfraAdapter()).loipen}
     assert not bw & {d.source_key for d in r.loipen}
+
+
+# ---------- Frankenwald (tourinfra, 10.12.2026) ----------
+# Schnappschuss 10.12.: 50 Eintraege, einer ohne Ort/Name; 49 Loipen in 15 Orten mit Status.
+
+@pytest.mark.req("P44", ak=1)
+def test_p44_frankenwald_alle_orte_zugeordnet():
+    r = lauf("frankenwald-tourismus", TourinfraAdapter())
+    assert len(r.loipen) == 49
+    assert not [w for w in r.warnungen if "gebiet_map" in w]
+    assert len({d.gebiet_slug for d in r.loipen}) == 15
+    nordhalben = [d for d in r.loipen if d.gebiet_slug == "nordhalben"]
+    assert {d.name for d in nordhalben} >= {"Nordhalben: Fichtera-Loipe"} or len(nordhalben) == 2
