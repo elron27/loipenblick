@@ -37,3 +37,7 @@ Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbü
 ## Lücken mit Begründung
 
 Wird mit jedem Lauf fortgeschrieben. Offen: Parkplatz-Gebühren (OSM nennt sie nur teilweise), Rundkurs ohne Streckenverlauf (tirol.at sperrt die GPX per robots.txt), Loipen, deren Detailseite bei tirol.at fehlt (404).
+
+## Stand 10.12.2026 (Prüfskript, 626 Loipen): alle Pflichtfelder 0 unbekannt
+
+Mit der Schicht `keine_angabe` (main) und den Handeinträgen für zwei Loipen am Stubaier Gletscher (Parkplatz mit ungefährer Lage, geschätzt) meldet `scripts/pflichtfelder.py --gruppe tirol-nord-ost` 0. Ein großer Teil davon ist "Quelle nennt keine Angabe, geprüft am <Datum>", nicht echter Wert; echte Werte aus Gemeinde-/Skiclub-Seiten ersetzen sie, sobald die Umgebung diese Hosts erreicht (nächster Lauf). Rundkurs steht zuletzt aus dem Namen ("laut Name der Loipe"). Unabhängige Stichprobe durch einen Tester-Agenten steht noch aus.
