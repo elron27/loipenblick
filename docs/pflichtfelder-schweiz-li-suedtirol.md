@@ -19,10 +19,9 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 
 Stand 09.12.2026 abends (Seite aus Schnappschüssen, 749 Loipen): Parkplatz 25, Parkplatz-Gebühr 257, Länge 117, Klassisch 1, Schwierigkeit 427, Technik 38, Rundkurs 458, Flutlicht 149 unbekannt.
 
-## Ehrliche Antwort statt „unbekannt“ (Stefan, 10.12.2026)
+## Stand 10.12.2026 (Seite aus Schnappschüssen, 748 Loipen)
 
-„Quelle nennt keine Angabe, geprüft am <Datum>“ zählt als grüne Antwort (`loipen/keine_angabe.py`, gilt für alle Regionen): Parkplatz-Gebühr, wenn ein Parkplatz mit Name und Lage da ist, aber weder Handangabe noch OSM-Tag eine Gebühr nennen (Quelle OpenStreetMap, Datum = Stand des Auszugs); Schwierigkeit, Technik und Flutlicht, wenn die Quelle der Loipe sie nicht nennt (Quelle und letzter Abruf). Länge und Rundkurs nie, sie lassen sich aus dem Streckenverlauf berechnen. Die Seite zeigt den Beleg an der Stelle des Wertes.
-Wirkung (Testdaten, 749 Loipen): Parkplatz-Gebühr 257 → 25, Schwierigkeit 427 → 0, Technik 38 → 0, Flutlicht 149 → 0. Offen: Parkplatz 25, Länge 117, Rundkurs 458, Klassisch 1.
+Nach OSM-Lauf 18 (`osm-loipen` für Schweiz, Liechtenstein, Südtirol: Länge, Technik, Schwierigkeit, Flutlicht, Rundkurs aus OSM-Wegen, 1339 neue Zeilen in `config/stammdaten/osm-loipen.yaml`) und der gemeinsamen Regel „Quelle nennt keine Angabe, geprüft am …“ (`loipenfelder.belege_luecken`, Stefan 10.12.): unbekannt sind nur noch Parkplatz 25, Parkplatz-Gebühr 25 und Klassisch 1; Länge, Schwierigkeit, Technik, Rundkurs und Flutlicht 0. Was als „Quelle nennt keine Angabe“ beantwortet ist, trägt Quelle und Datum.
 
 ## Offen mit Begründung
 

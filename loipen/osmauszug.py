@@ -227,7 +227,7 @@ def lade(config_dir: Path) -> dict[str, dict]:
     for pfad in sorted(ordner.glob("*.yaml")):
         inhalt = yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}
         for slug, werte in (inhalt.get("gebiete") or {}).items():
-            ergebnis[slug] = {**(werte or {}), "stand": str(inhalt.get("stand") or "") or None}
+            ergebnis[slug] = werte or {}
     return ergebnis
 
 

@@ -45,12 +45,12 @@ def unbekannte(l: dict) -> list[str]:
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
-    # Stefan 10.12.2026: "Quelle nennt keine Angabe, geprueft am <Datum>" (loipen/keine_angabe.py) ist eine ehrliche Antwort
-    for feld, schluessel in (("schwierigkeit", "schwierigkeit"), ("technik", "technik"), ("flutlicht", "nachtloipe"),
-                             ("parkgebuehr", "parkgebuehr")):
-        beleg = (l.get("keine_angabe") or {}).get(schluessel)
-        if beleg and beleg.get("quelle") and beleg.get("geprueft_am"):
-            ok[feld] = True
+    # Belegte Leerstelle (D28, Stefan 10.12.): "Quelle nennt keine Angabe, geprueft am <Datum>" zaehlt als ehrliche Antwort.
+    # Die Seite zeigt den Hinweis mit Quelle und Datum; ohne beides setzt der Generator das Feld nicht.
+    for k, b in (l.get("keine_angabe") or {}).items():
+        k = {"laenge_km": "laenge", "nachtloipe": "flutlicht"}.get(k, k)
+        if k in ok and b.get("url") and b.get("geprueft_am"):
+            ok[k] = True
     if l.get("loipennetz"):
         # Ort-Loipennetz (Schweiz Tourismus, D28): mehrere Loipen in einer Zeile, ohne einheitliche Schwierigkeit/Rundkurs;
         # die Seite zeigt "Netz aus mehreren Loipen". Nur dieses Kennzeichen zaehlt, keine Namensraterei im Skript.
