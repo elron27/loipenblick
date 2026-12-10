@@ -194,9 +194,17 @@ def baue_vorschau(session, settings) -> None:
     """B35: zweiter Seitenbau aus derselben Datenbank, ohne erneuten Abruf. Ein Fehler hier darf die
     Testseite nie verhindern."""
     try:
+        ziel = _Vorschauziel(settings)
+        zaehler = (zaehler_vorlage.dateien(session, settings.zaehler_passwort, oeffentlich=True,
+                                           seite=settings.vorschau_url or "", datenordner=settings.zaehler_datenordner,
+                                           config_dir=Path(settings.config_dir))
+                   if getattr(settings, "zaehler_passwort", None) else None)
         generator.erzeuge(session, settings.vorschau_site_dir, config_dir=settings.config_dir,
                           stale_days=settings.stale_days, rechtliches=rechtliches(settings),
-                          version=settings.version, vorschau=True)
+                          version=settings.version, vorschau=True, oeffentlich=ziel.oeffentlich,
+                          vorschau_band=bool(getattr(settings, "vorschau_hinweis", False)),
+                          push=PushKonfig.aus_settings(settings).fuer_seite(), zaehler_dateien=zaehler,
+                          basis_url=settings.vorschau_url)
         log.info("Vorschau erzeugt in %s", settings.vorschau_site_dir)
     except Exception:
         log.exception("Vorschau nicht erzeugt")
@@ -204,14 +212,14 @@ def baue_vorschau(session, settings) -> None:
 
 class _Vorschauziel:
     """Die Einstellungen der Vorschau: eigenes Upload-Ziel und eigene Adresse, sonst wie die Testseite.
-    Kein Heartbeat (gehoert zur Testseite) und keine Meldung an Suchmaschinen (oeffentlich bleibt aus)."""
+    Kein Heartbeat (gehoert zur Testseite). Suchmaschinen und IndexNow nur mit LOIPEN_VORSCHAU_SUCHMASCHINEN."""
 
     def __init__(self, basis):
         self._basis = basis
         self.upload_url = basis.vorschau_upload_url
         self.upload_passwort = basis.vorschau_upload_passwort
         self.oeffentliche_url = basis.vorschau_url
-        self.oeffentlich = False
+        self.oeffentlich = bool(getattr(basis, "vorschau_suchmaschinen", False))
         self.heartbeat_url = None
 
     def __getattr__(self, name):

@@ -1,6 +1,6 @@
-# Kleine öffentliche Vorschau (B35)
+# Live-Seite mit vermindertem Datensatz (B35)
 
-> Stand 10.12.2026. Zweck: Quellbetreiber sollen in einer Erlaubnis-Mail auf eine echte Seite schauen können, bevor die ganze Seite live geht. Die Vorschau ist **nicht** der Livegang: Suchmaschinen bleiben ausgesperrt, bis Stefan den Livegang freigibt.
+> Stand 10.12.2026. Zweck: Quellbetreiber sollen in einer Erlaubnis-Mail auf eine echte Seite schauen können. Stefan am 10.12.: Die Seite soll aussehen wie die Live-Seite, nur mit vermindertem Datensatz. Im Code und in der `.env` heißt sie weiter „Vorschau“. Suchmaschinen bleiben gesperrt, bis Stefan `LOIPEN_VORSCHAU_SUCHMASCHINEN=true` setzt.
 
 Nicht verwechseln: Der Container `vorschau` in `docker-compose.yml` ist die alte Heimnetz-Ansicht der Testseite (Port 8080). Die kleine öffentliche Vorschau liegt im Heimnetz auf Port 8081 (Container `vorschau-klein`).
 
@@ -13,10 +13,11 @@ Nicht verwechseln: Der Container `vorschau` in `docker-compose.yml` ist die alte
 | Quellen `nur_test` (z. B. Chiemgau) | ja | nein | nein |
 | Quellen `abgelehnt` | nein | nein | nein |
 | Gebiete unter `nur_test` (Achensee) | ja | nein | nein |
-| Suchmaschinen | gesperrt | **gesperrt** | erlaubt |
-| Hinweis oben | „Testversion“ | **„Vorschau, nicht immer aktuell“** | keiner |
-| Abo, Meldungen, Zähler, Mitmach-Seite, Push | je nach `.env` | **aus** | je nach `.env` |
-| Spendenlink | je nach `.env` | **aus** | je nach `.env` |
+| Suchmaschinen | gesperrt | **gesperrt**, mit `LOIPEN_VORSCHAU_SUCHMASCHINEN=true` erlaubt | erlaubt |
+| Hinweis oben | „Testversion“ | keiner, mit `LOIPEN_VORSCHAU_HINWEIS=true` „Vorschau, nicht immer aktuell“ | keiner |
+| Zähler, Push, Spendenlink | je nach `.env` | je nach `.env` | je nach `.env` |
+| Abo und Meldungen | je nach `.env` | **aus** (der NAS gleicht sie nur mit einer Seite ab) | je nach `.env` |
+| Mitmach-Seite | je nach `.env` | aus | aus |
 
 Quellen mit Zustimmung am 10.12.2026 (Belege in [erlaubnisse/](erlaubnisse/)):
 
@@ -27,7 +28,7 @@ Quellen mit Zustimmung am 10.12.2026 (Belege in [erlaubnisse/](erlaubnisse/)):
 
 **Nicht dabei:** Chiemgau (nur nicht kommerziell erlaubt, Abrufweg über Greensolutions noch offen, bleibt `nur_test`).
 
-Die Bedingung „Quellangabe und Link“ ist erfüllt: Jede Loipe nennt ihre Quelle mit Link, die Seite „Hinweise und Betreiber“ listet nur diese Quellen mit Link und erklärt die Vorschau. Mit den Fixtures vom November sind es 835 Loipen in 95 Gebieten (Tirol, Südtirol, dazu Bayrischzell, das tirol.at mitführt). Kommt eine neue Freigabe dazu (`erlaubnis: liegt_vor` mit Beleg), erscheint die Quelle beim nächsten Lauf von selbst in der Vorschau; der Test `test_b35_echte_fixtures_…` erinnert dann daran, diese Liste nachzuführen.
+Die Bedingung „Quellangabe und Link“ ist erfüllt: Jede Loipe nennt ihre Quelle mit Link, die Seite „Hinweise und Betreiber“ listet nur diese Quellen mit Link und erklärt, dass nur Gebiete mit Zustimmung gezeigt werden. Mit den Fixtures vom November sind es 835 Loipen in 95 Gebieten (Tirol, Südtirol, dazu Bayrischzell, das tirol.at mitführt). Kommt eine neue Freigabe dazu (`erlaubnis: liegt_vor` mit Beleg), erscheint die Quelle beim nächsten Lauf von selbst in der Vorschau; der Test `test_b35_echte_fixtures_…` erinnert dann daran, diese Liste nachzuführen.
 
 ## Wie es technisch läuft
 
@@ -35,7 +36,7 @@ Die Bedingung „Quellangabe und Link“ ist erfüllt: Jede Loipe nennt ihre Que
 2. Mit `LOIPEN_VORSCHAU=true` oder `LOIPEN_VORSCHAU_UPLOAD_URL` baut er im selben Lauf aus derselben Datenbank eine zweite Seite in `site-vorschau/` (neben der `docker-compose.yml`). Es gibt keinen zweiten Abruf bei den Quellen.
 3. Steht `LOIPEN_VORSCHAU_UPLOAD_URL` in der `.env`, lädt er sie auf dieses eigene Ziel hoch. Vorher prüft er: Impressum (Name, Anschrift, E-Mail), Datenschutz (`LOIPEN_HOSTER` oder eigener Text) und eine `https://`-Adresse in `LOIPEN_VORSCHAU_URL`. Fehlt etwas, lädt er nichts hoch und schickt einen Push mit dem fehlenden Teil.
 
-Neue `.env`-Namen (nur Namen, Werte nie ins Repo oder in den Chat): `LOIPEN_VORSCHAU`, `LOIPEN_VORSCHAU_UPLOAD_URL`, `LOIPEN_VORSCHAU_UPLOAD_PASSWORT`, `LOIPEN_VORSCHAU_URL`.
+Neue `.env`-Namen (nur Namen, Werte nie ins Repo oder in den Chat): `LOIPEN_VORSCHAU`, `LOIPEN_VORSCHAU_UPLOAD_URL`, `LOIPEN_VORSCHAU_UPLOAD_PASSWORT`, `LOIPEN_VORSCHAU_URL`, `LOIPEN_VORSCHAU_SUCHMASCHINEN`, `LOIPEN_VORSCHAU_HINWEIS`.
 
 ## Was Stefan vor dem Hochladen tun muss
 
@@ -53,8 +54,8 @@ Der Thread führt Schritt für Schritt, je Nachricht ein Schritt. Reihenfolge:
 | 8 | `.env`: `LOIPEN_VORSCHAU_UPLOAD_URL`, `LOIPEN_VORSCHAU_UPLOAD_PASSWORT`, `LOIPEN_VORSCHAU_URL=https://loipen-blick.de`, Container neu erstellen | offen, **erst nach Stefans ausdrücklichem OK** zum Hochladen |
 | 9 | Nach dem ersten Upload: `https://loipen-blick.de` am Handy und PC prüfen (Hinweis oben, Impressum, Datenschutz, Quellen-Links), `https://loipen-blick.de/robots.txt` zeigt `Disallow: /` | offen |
 
-Spendenlink und „nicht kommerziell“: am 09.12. entschieden (Spendenlink bleibt, gilt als nicht kommerziell). Die Vorschau zeigt trotzdem keinen Spendenlink, damit sie für die Betreiber so schlicht wie möglich ist. Soll er rein, genügt eine Zeile im Code.
+Spendenlink und „nicht kommerziell“: am 09.12. entschieden (Spendenlink bleibt, gilt als nicht kommerziell). Er erscheint, sobald `LOIPEN_SPENDEN_URL` in der `.env` steht, wie auf der Live-Seite.
 
 ## Später: Übergang zum Livegang
 
-Am Livegang-Tag lädt die Testseite mit `LOIPEN_OEFFENTLICH=true` auf die Hauptadresse (Checkliste Schritt 16). Dann die vier `LOIPEN_VORSCHAU_*`-Zeilen aus der `.env` nehmen, sonst überschreiben sich beide Seiten im selben Web-Ordner.
+Zwei Wege, beide nur auf Stefans Wort: Entweder bleibt diese Seite die Hauptseite und bekommt `LOIPEN_VORSCHAU_SUCHMASCHINEN=true`; dann wächst sie mit jeder neuen Freigabe von selbst. Oder am Livegang-Tag lädt die Testseite mit `LOIPEN_OEFFENTLICH=true` auf die Hauptadresse (Checkliste Schritt 16); dann die `LOIPEN_VORSCHAU*`-Zeilen aus der `.env` nehmen, sonst überschreiben sich beide Seiten im selben Web-Ordner.

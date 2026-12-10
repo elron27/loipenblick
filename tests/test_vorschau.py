@@ -1,4 +1,5 @@
-"""Kleine oeffentliche Vorschau (B35, Stefan 10.12.2026): nur Quellen mit belegter Zustimmung, immer noindex."""
+"""Live-Seite mit vermindertem Datensatz (B35, Stefan 10.12.2026): nur Quellen mit belegter Zustimmung,
+sonst wie die oeffentliche Seite; Suchmaschinen vorerst gesperrt."""
 
 import json
 from datetime import timedelta
@@ -92,7 +93,7 @@ def test_b35_echte_fixtures_nur_freigegebene_quellen_mit_link(session, vorschau_
     for l in loipen:
         assert l["quelle"]["url"].startswith(("https://", "http://")), l["name"]
     hinweise = (vorschau_site / "hinweise.html").read_text(encoding="utf-8")
-    assert 'id="vorschau"' in hinweise and "nicht immer aktuell" in hinweise
+    assert 'id="vorschau"' in hinweise and "nur Gebiete" in hinweise
     for name, url in erlaubt.items():
         assert name in hinweise and f'href="{url}"' in hinweise
     nicht_erlaubt = [q.name for q in session.scalars(select(Quelle))
@@ -101,29 +102,50 @@ def test_b35_echte_fixtures_nur_freigegebene_quellen_mit_link(session, vorschau_
 
 
 @pytest.mark.req("B35", ak=[3, 4])
-def test_b35_vorschau_hinweis_und_fuer_suchmaschinen_gesperrt(vorschau_site):
+def test_b35_wie_live_ohne_band_und_fuer_suchmaschinen_gesperrt(vorschau_site):
     start = (vorschau_site / "index.html").read_text(encoding="utf-8")
-    assert 'id="vorschauband"' in start and "Vorschau, nicht immer aktuell" in start and 'id="testband"' not in start
+    assert 'id="vorschauband"' not in start and 'id="testband"' not in start
     assert '<meta name="robots" content="noindex, nofollow">' in start and 'rel="canonical"' not in start
     for seite in ("impressum.html", "hinweise.html", "datenschutz.html"):
         html = (vorschau_site / seite).read_text(encoding="utf-8")
-        assert 'id="vorschauband"' in html and 'content="noindex, nofollow"' in html
-    gebietsseite = next(vorschau_site.glob("*/index.html"))
-    assert 'id="vorschauband"' in gebietsseite.read_text(encoding="utf-8")
+        assert 'class="testband"' not in html and 'content="noindex, nofollow"' in html
     assert (vorschau_site / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nDisallow: /\n"
     assert 'X-Robots-Tag "noindex, nofollow"' in (vorschau_site / ".htaccess").read_text(encoding="utf-8")
     assert not (vorschau_site / "sitemap.xml").exists()
     assert not list(vorschau_site.glob("[0-9a-f]" * 32 + ".txt")), "kein IndexNow-Schluessel"
 
 
+@pytest.mark.req("B35", ak=3)
+def test_b35_band_auf_wunsch(session, tmp_path):
+    lade_alle_fixtures(session, JETZT_FIXTURES)
+    generator.erzeuge(session, tmp_path, JETZT_FIXTURES, rechtliches=RECHT, vorschau=True, vorschau_band=True)
+    for seite in ("index.html", "impressum.html"):
+        html = (tmp_path / seite).read_text(encoding="utf-8")
+        assert 'id="vorschauband"' in html and "Vorschau, nicht immer aktuell" in html
+    assert 'id="vorschauband"' in next(tmp_path.glob("*/index.html")).read_text(encoding="utf-8")
+
+
+@pytest.mark.req("B35", ak=4)
+def test_b35_suchmaschinen_erst_auf_stefans_wort(session, tmp_path):
+    lade_alle_fixtures(session, JETZT_FIXTURES)
+    generator.erzeuge(session, tmp_path, JETZT_FIXTURES, rechtliches=RECHT, vorschau=True, oeffentlich=True,
+                      basis_url="https://loipen-blick.de")
+    assert "Allow: /" in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+    assert (tmp_path / "sitemap.xml").exists()
+    start = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "noindex" not in start and 'rel="canonical" href="https://loipen-blick.de/"' in start
+    index, loipen = _loipen(tmp_path)
+    assert {q["key"] for q in index["quellen"]} <= {"tirol", "seefeld", "kaiserwinkl", "opendatahub"}
+
+
 @pytest.mark.req("B35", ak=6)
-def test_b35_vorschau_ohne_abo_zaehler_mithilfe_push_spende(vorschau_site):
+def test_b35_wie_live_mit_zaehler_push_spende_ohne_abo_und_mithilfe(vorschau_site):
     index, _ = _loipen(vorschau_site)
-    assert index["abo"] is False and index["meldungen"] is False and index["zaehler"] is False
-    assert index["push"] is None and "spenden" not in index
-    for ordner in ("abo", "zaehler", "mithilfe"):
+    assert index["abo"] is False and index["meldungen"] is False
+    assert index["zaehler"] is True and index["push"] and index["spenden"]["anbieter"] == "PayPal"
+    assert (vorschau_site / "zaehler").exists()
+    for ordner in ("abo", "mithilfe"):
         assert not (vorschau_site / ordner).exists(), ordner
-    assert "paypal" not in (vorschau_site / "hinweise.html").read_text(encoding="utf-8")
 
 
 class Einstellungen:
@@ -144,6 +166,15 @@ class Einstellungen:
     vorschau_upload_url = "ftps://vorschau@host.example/html"
     vorschau_upload_passwort = "pw"
     vorschau_url = "https://loipen-blick.de"
+    vorschau_suchmaschinen = False
+    vorschau_hinweis = False
+    zaehler_passwort = None
+    zaehler_datenordner = ""
+    push_praefix = None
+    push_server = "https://ntfy.sh"
+    push_token = None
+    push_max_tag = 150
+    timezone = "Europe/Berlin"
 
 
 @pytest.mark.req("B35", ak=5)
@@ -159,6 +190,9 @@ def test_b35_upload_nur_mit_impressum_datenschutz_und_https(tmp_path, monkeypatc
     assert ziel.upload_url == "ftps://vorschau@host.example/html" and ziel.upload_passwort == "pw"
     assert ziel.oeffentliche_url == "https://loipen-blick.de" and ziel.oeffentlich is False
     assert ziel.heartbeat_url is None and ziel.upload_wartezeiten_s == "0"
+    s.vorschau_suchmaschinen = True
+    assert worker._Vorschauziel(s).oeffentlich is True
+    s.vorschau_suchmaschinen = False
 
     for feld, wert, text in (("vorschau_url", "http://loipen-blick.de", "https-Adresse"),
                              ("hoster", None, "Datenschutz"), ("impressum_anschrift", None, "Impressum Anschrift")):

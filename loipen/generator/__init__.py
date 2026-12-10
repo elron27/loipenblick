@@ -124,6 +124,7 @@ def erzeuge(
     basis_url: str | None = None,
     mithilfe: dict | None = None,
     vorschau: bool = False,
+    vorschau_band: bool = False,
 ) -> list[Path]:
     """Schreibt die Seite. rechtliches: name, anschrift (Zeilen mit "|" getrennt), email, hoster,
     log_tage, datenschutz_html, spenden_url. kacheln: url, attribution, fremd (B23).
@@ -133,15 +134,16 @@ def erzeuge(
     zaehler_dateien: Ordner zaehler/ fuer den Besucherzaehler (B13, E-42), siehe generator/zaehler.py.
     basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17).
     mithilfe: passwort und datenordner der versteckten Mitmach-Seite (E-47), nur auf der Testseite, siehe generator/mithilfe.py.
-    vorschau: kleine oeffentliche Vorschau (B35): nur Quellen mit erlaubnis liegt_vor, Hinweis "Vorschau, nicht immer
-    aktuell", fuer Suchmaschinen gesperrt, ohne Abo, Meldungen, Zaehler, Mitmach-Seite, Push und Spendenlink."""
+    vorschau: Live-Seite mit vermindertem Datensatz (B35): nur Quellen mit erlaubnis liegt_vor, sonst wie die
+    oeffentliche Seite. oeffentlich steuert hier nur die Suchmaschinen (Stefan 10.12.: vorerst gesperrt).
+    vorschau_band: Hinweis "Vorschau, nicht immer aktuell" oben (Standard aus). Ohne Abo und Meldungen, weil der
+    NAS sie nur mit einer Seite abgleicht, und ohne Mitmach-Seite (nur Testseite)."""
     site = Path(site_dir)
     if vorschau:
-        oeffentlich = False  # Suchmaschinen gesperrt, bis Stefan den Livegang freigibt (B35 AK 4)
-        abo_dateien = zaehler_dateien = mithilfe = push = None
-        rechtliches = {**(rechtliches or {}), "spenden_url": None}
-        basis_url = None  # keine Sitemap und kein Canonical, solange die Vorschau gesperrt ist
-    band = VORSCHAUBAND if vorschau else TESTBAND
+        abo_dateien = mithilfe = None
+        if not oeffentlich:
+            basis_url = None  # keine Sitemap und kein Canonical, solange Suchmaschinen gesperrt sind
+    band = (VORSCHAUBAND if vorschau_band else "") if vorschau else TESTBAND
     jetzt = jetzt or datetime.now(ZoneInfo("Europe/Berlin"))
     daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich,
                  vorschau=vorschau)
