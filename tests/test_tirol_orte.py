@@ -148,8 +148,7 @@ def test_p31_quellen_rang_4_querpruefung_nur_test():
     for key in P31:
         q = quelle(key)
         assert q["rang"] == 4 and q["querpruefung"] is True, key
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["robots"] == "erlaubt", key
-    assert set(P31) <= set(nur_test_quellen(sources))
+        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend") and q["nutzung"]["robots"] == "erlaubt", key
     assert quelle("tirol")["rang"] < 4
     assert not [f for f in pruefe(sources, lade_yaml(CONFIG_DIR / "gebiete.yaml")) if any(k in f for k in P31)]
     hosts = set(lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"])

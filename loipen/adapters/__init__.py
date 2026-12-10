@@ -10,6 +10,7 @@ from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
+from loipen.adapters.muensingen import MuensingenAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
@@ -62,7 +63,7 @@ ADAPTERS: dict[str, Adapter] = {
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
-    "alb_sphaere": SphaereAlbAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
+    "alb_sphaere": SphaereAlbAdapter(), "muensingen": MuensingenAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
     # P52: REO-Cloud Landkreis Miesbach (GraphQL per POST), nur Test
     "reo_cloud": ReoCloudAdapter(),

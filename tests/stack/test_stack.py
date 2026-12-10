@@ -51,8 +51,9 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "oberaudorf": 6, "kiefersfelden-tourismus": 2,  # Handloipen 30.11.
            "fraenkische-schweiz": 7, "osm-lage-bayern": 42, "passauer-land": 2, "frankenwald-tourismus": 49,  # P46, P47, 09.12.
            "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P49
-           "alb-sphaere": 42,  # P50
+           # alb-sphaere (P50) abgelehnt am 10.12.2026 (B30), nie abgerufen
            "hochschwarzwald": 140,  # P51
+           "muensingen": 22,  # P53
            "regionalentwicklung-oberland": 75,  # P52
            "loipenportal": 58,  # P48
            "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,

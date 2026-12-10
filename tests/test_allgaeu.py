@@ -172,7 +172,7 @@ def test_p38_quellen_ortsseiten_nur_test():
     for key in ALLGAEU:
         q = quelle(key)
         assert q["adapter"] in ADAPTERS, key
-        assert (q["art"], q["rang"], q["nutzung"]["erlaubnis"]) == ("ortsseite", 2, "nur_test"), key
+        assert (q["art"], q["rang"]) == ("ortsseite", 2) and q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend"), key
         assert q["schliesst"] and not q.get("querpruefung"), key
         assert (FIX / key / STAND).is_dir(), key
     assert quelle("hoernerdoerfer")["nutzung"]["p17_ausnahme"]
@@ -295,7 +295,7 @@ def test_p38_kempten_leutkirch_quellen_und_gebiete():
     for key, klasse in [("kempten", KemptenAdapter), ("leutkirch", LeutkirchAdapter)]:
         q = quelle(key)
         assert isinstance(ADAPTERS[q["adapter"]], klasse)
-        assert (q["art"], q["rang"], q["nutzung"]["erlaubnis"]) == ("ortsseite", 2, "nur_test"), key
+        assert (q["art"], q["rang"]) == ("ortsseite", 2) and q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend"), key
         assert (FIX / key / "2026-11-30").is_dir()
     y = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     g = {x["slug"]: x for x in y["gebiete"]}

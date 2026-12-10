@@ -48,8 +48,19 @@ def test_b30_worker_ruft_achensee_nicht_ab(session):
     lade_und_abgleichen(session)
     aktiv = {q.key for q in session.scalars(select(Quelle).where(Quelle.enabled))}
     assert "achensee" not in aktiv and "tirol" in aktiv
-    assert abgelehnte_quellen(SOURCES) == ["achensee"]
+    assert abgelehnte_quellen(SOURCES) == ["achensee", "alb-sphaere"]
     assert "achensee" not in nur_test_quellen(SOURCES)
+
+
+@pytest.mark.req("B30", ak=1)
+def test_b30_sphaere_alb_abgelehnt_und_ohne_abruf(session):
+    """Sphaere-Online (Felix Fuchs) hat am 10.12.2026 abgelehnt: Quelle aus, nirgends sichtbar, kein Link auf sie."""
+    q = next(q for q in SOURCES["quellen"] if q["key"] == "alb-sphaere")
+    assert q["nutzung"]["erlaubnis"] == "abgelehnt" and q["enabled"] is False
+    assert "alb-sphaere" not in nur_test_quellen(SOURCES)
+    lade_und_abgleichen(session)
+    assert "alb-sphaere" not in {x.key for x in session.scalars(select(Quelle).where(Quelle.enabled))}
+    assert not [g["slug"] for g in GEBIETE["gebiete"] if "biosphaere-alb.com" in (g.get("tourist_url") or "")]
 
 
 @pytest.mark.req("B30", ak=1)
@@ -276,4 +287,5 @@ def test_b30_kontaktliste_und_checkliste_nennen_die_absage():
     checkliste = (docs / "livegang-checkliste-stefan.md").read_text(encoding="utf-8")
     assert "abgelehnt am 20.11.2026" in kontakt
     assert "abgelehnt" in checkliste and "Achensee" in checkliste
+    assert "abgelehnt am 10.12.2026" in kontakt and "Sphäre" in kontakt
 

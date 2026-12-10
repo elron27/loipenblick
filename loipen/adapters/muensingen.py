@@ -1,0 +1,108 @@
+"""Adapter fuer Muensingen und Umgebung (Schwaebische Alb): Loipenliste und Status von muensingen.com (toubiz-Tourenportal).
+
+Befund der Schnappschuesse vom 10.12.2026 (tests/fixtures/muensingen/2026-12-10/): /aktivitaeten/winter/langlaufloipen-1
+liefert 2 Seiten (?page=n) mit zusammen 22 Loipen als HTML (a.tb-teaser wie beim Hochschwarzwald: Link /tour/<name>-<id>,
+Name "Ort: Loipe", Schwierigkeit, Laenge). Den Zustand zeigt nur die Detailseite: im eingebetteten JSON steht je Loipe
+`"status":"open"|"closed"|"none"` (auf der Seite als Schild "Aktuell gesperrt"/"Offen"), ausserdem Lage, Laenge in Metern und
+der hoechste Punkt. Einen Zeitstempel fuer den Zustand gibt es nicht, `quelle_aktualisiert_at` bleibt leer.
+Die Seite hat je Loipe eine eigene Detailseite, also 22 Abrufe je Lauf (mit Pause im Fetcher); robots.txt sperrt nur /neos/.
+"""
+
+import html as htmllib
+import re
+from urllib.parse import urljoin
+
+from parsel import Selector
+
+from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
+from loipen.adapters.normalisierung import normiere_schwierigkeit
+from loipen.fetcher import HttpFehler
+from loipen.models import Status, Technik
+
+STATUS = {"open": Status.OFFEN, "closed": Status.GESCHLOSSEN, "none": Status.UNBEKANNT}
+STATUS_FELD = re.compile(r'"status":"(\w+)"')
+LAGE = re.compile(r'"(?:longitude|latitude)":(-?[\d.]+),"(?:longitude|latitude)":(-?[\d.]+)')
+LAGE_LON_ZUERST = re.compile(r'"longitude":(-?[\d.]+),"latitude":(-?[\d.]+)')
+DISTANZ = re.compile(r'"trackInformation":\{"distance":(\d+)')
+HOECHSTER = re.compile(r'"highestPoint":(\d+)')
+
+
+def _text(sel) -> str:
+    return re.sub(r"\s+", " ", " ".join(sel.xpath(".//text()").getall())).strip()
+
+
+def parse_detail(seite: str) -> dict:
+    """Status (open/closed/none), Lage, Laenge in m und hoechster Punkt aus einer Detailseite; Fehlendes fehlt im Ergebnis."""
+    d: dict = {}
+    treffer = STATUS_FELD.findall(seite)
+    if treffer:
+        d["status"] = treffer[0]
+        d["status_anzahl"] = len(treffer)
+    m = LAGE_LON_ZUERST.search(seite)
+    if m:
+        d["lon"], d["lat"] = float(m.group(1)), float(m.group(2))
+    m = DISTANZ.search(seite)
+    if m:
+        d["laenge_m"] = int(m.group(1))
+    m = HOECHSTER.search(seite)
+    if m:
+        d["hoechster_punkt_m"] = int(m.group(1))
+    return d
+
+
+class MuensingenAdapter:
+    def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
+        ergebnis = AdapterErgebnis()
+        basis = base_url.rstrip("/") + config["pfad"]
+        orte = config["gebiet_map"]  # Namenspraefix vor dem Doppelpunkt -> Gebiets-Slug
+        gesehen: set[str] = set()
+        for n in range(1, int(config.get("seiten", 2)) + 1):
+            url = basis if n == 1 else f"{basis}?page={n}"
+            try:
+                sel = Selector(fetcher.get(url))
+            except HttpFehler as e:
+                ergebnis.warnungen.append(f"Seite {n} nicht gelesen: {e}")
+                ergebnis.vollstaendig = False
+                continue
+            for a in sel.css("a.tb-teaser"):
+                href = a.attrib.get("href", "")
+                name = _text(a.css(".tb-teaser__title"))
+                if not name or href in gesehen:
+                    continue
+                gesehen.add(href)
+                ort = name.split(":", 1)[0].strip()
+                gebiet = orte.get(ort)
+                if gebiet is None:
+                    ergebnis.warnungen.append(f"Ort '{ort}' ({name}) ohne Gebiet in der Konfiguration, uebersprungen")
+                    continue
+                schluessel = href.rstrip("/").rsplit("/", 1)[-1]
+                d = LoipenDaten(source_key=f"muensingen-{schluessel}", name=name, source_url=urljoin(basis, href), gebiet_slug=gebiet)
+                d.schwierigkeit, _ = normiere_schwierigkeit(_text(a.css(".tb-teaser__difficulty-wrapper")))
+                facetten = [_text(f) for f in a.css(".tb-teaser-facet__label")]
+                km = next((re.match(r"(\d+(?:[.,]\d+)?)\s*km", f) for f in facetten if f.endswith("km")), None)
+                d.laenge_km = float(km.group(1).replace(",", ".")) if km else None
+                d.technik = Technik.UNBEKANNT
+                d.rohtext = " | ".join(facetten)
+                try:
+                    det = parse_detail(fetcher.get(d.source_url))
+                except HttpFehler as e:
+                    ergebnis.warnungen.append(f"Detailseite {name} nicht gelesen: {e}")
+                    ergebnis.vollstaendig = False
+                    ergebnis.loipen.append(d)
+                    continue
+                roh = det.get("status")
+                if roh is None or det.get("status_anzahl", 1) != 1:
+                    ergebnis.warnungen.append(f"Status bei {name} nicht eindeutig gefunden (Seitenaufbau geaendert?)")
+                else:
+                    d.status = STATUS.get(roh, Status.UNBEKANNT)
+                    d.status_rohtext = roh
+                    if roh not in STATUS:
+                        d.unbekannte_begriffe.append(("status", roh))
+                if "lat" in det:
+                    d.lat, d.lon = det["lat"], det["lon"]
+                if "hoechster_punkt_m" in det:
+                    d.stammdaten["hoechster_punkt_m"] = det["hoechster_punkt_m"]
+                ergebnis.loipen.append(d)
+        if len(ergebnis.loipen) < config.get("mindestens", 15):
+            ergebnis.warnungen.append(f"Nur {len(ergebnis.loipen)} Loipen gefunden, Seitenaufbau geaendert?")
+        return ergebnis

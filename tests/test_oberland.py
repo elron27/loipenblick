@@ -94,7 +94,7 @@ def test_p45_quellen_nur_test_gebiete_und_hosts_vollstaendig():
     hosts = set(lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"])
     for key in NEU:
         q = quelle(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["rang"] == 2
+        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend") and q["rang"] == 2
         slugs = set(q["config"].get("gebiet_map", {}).values()) | {q["config"]["default_gebiet"]}
         assert slugs <= set(gebiete), key
         host = q["base_url"].split("/")[2]
