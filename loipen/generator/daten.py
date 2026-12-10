@@ -226,7 +226,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
               if gezeigt(l)]
     verdeckt = finde_dubletten([
         Eintrag(l.id, l.name, l.quelle.key, int((l.quelle.config or {}).get("rang", 10)), l.gebiet.slug, l.gebiet.name,
-                l.lat, l.lon, l.gebiet.region.slug if l.gebiet.region else "")
+                l.lat, l.lon, l.gebiet.region.slug if l.gebiet.region else "",
+                ((l.herkunft or {}).get("lat") or {}).get("herkunft") == "osm")
         for l in aktive])
     auch_bei: dict[int, list[dict]] = {}
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
