@@ -1,31 +1,113 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-10'
 gebiete:
   balderschwang:
     haltestellen:
-    - name: Ifenblick
+    - name: Lässer
       art: Bus
-      lat: 47.464204
-      lon: 10.093563
-      url: null
-      fuss_min: 8
+      lat: 47.462528
+      lon: 10.118922
+      url: https://www.openstreetmap.org/node/282834989
+      fuss_min: 4
       herkunft: osm
-    - name: Balderschwang, Lift Gschwend 1
+    - name: Schwabenhof
       art: Bus
-      lat: 47.465417
-      lon: 10.098478
-      url: null
-      fuss_min: 12
+      lat: 47.457672
+      lon: 10.129749
+      url: https://www.openstreetmap.org/node/10187830131
+      fuss_min: 7
       herkunft: osm
     - name: Balderschwang, Kirche
       art: Bus
-      lat: 47.465759
-      lon: 10.105348
-      url: null
-      fuss_min: 19
+      lat: 47.465858
+      lon: 10.105649
+      url: https://www.openstreetmap.org/node/9416101940
+      fuss_min: 10
       herkunft: osm
-    parkplaetze: []
+    parkplaetze:
+    - id: way/1089923398
+      name: null
+      lat: 47.464575
+      lon: 10.112916
+      url: https://www.openstreetmap.org/way/1089923398
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1089923399
+      name: null
+      lat: 47.464342
+      lon: 10.11367
+      url: https://www.openstreetmap.org/way/1089923399
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1089923396
+      name: null
+      lat: 47.465138
+      lon: 10.110923
+      url: https://www.openstreetmap.org/way/1089923396
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1089923397
+      name: null
+      lat: 47.464905
+      lon: 10.111824
+      url: https://www.openstreetmap.org/way/1089923397
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1089923395
+      name: null
+      lat: 47.465382
+      lon: 10.109926
+      url: https://www.openstreetmap.org/way/1089923395
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/148808622
+      name: null
+      lat: 47.456919
+      lon: 10.130593
+      url: https://www.openstreetmap.org/way/148808622
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  blaichach:
+    haltestellen:
+    - name: Gunzesrieder Säge
+      art: Bus
+      lat: 47.507221
+      lon: 10.193115
+      url: https://www.openstreetmap.org/node/461602041
+      fuss_min: 1
+      herkunft: osm
+    - name: Abzweigung Ostertal
+      art: Bus
+      lat: 47.512845
+      lon: 10.207871
+      url: https://www.openstreetmap.org/node/242565283
+      fuss_min: 15
+      herkunft: osm
+    parkplaetze:
+    - id: way/26155404
+      name: Parkplatz Gunzesried-Säge
+      lat: 47.507574
+      lon: 10.194744
+      url: https://www.openstreetmap.org/way/26155404
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/8959256213
+      name: null
+      lat: 47.510751
+      lon: 10.201434
+      url: https://www.openstreetmap.org/node/8959256213
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
     verleih: []
   hoernerdoerfer:
     haltestellen:
@@ -33,38 +115,118 @@ gebiete:
       art: Bahn
       lat: 47.455958
       lon: 10.271657
-      url: null
+      url: https://www.openstreetmap.org/node/33710860
       fuss_min: 3
       herkunft: osm
     - name: Busbahnhof Fischen
       art: Bus
       lat: 47.456571
       lon: 10.270915
-      url: null
+      url: https://www.openstreetmap.org/node/270411700
       fuss_min: 3
       herkunft: osm
     - name: Flixbus
       art: Bus
       lat: 47.456752
       lon: 10.27075
-      url: null
+      url: https://www.openstreetmap.org/node/4795618411
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/258754177
       name: null
       lat: 47.456789
       lon: 10.271411
-      url: null
+      url: https://www.openstreetmap.org/way/258754177
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/812567034
       name: null
       lat: 47.457824
       lon: 10.27225
-      url: null
+      url: https://www.openstreetmap.org/way/812567034
       fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/861486866
+      name: null
+      lat: 47.458562
+      lon: 10.271595
+      url: https://www.openstreetmap.org/node/861486866
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/4795618412
+      name: null
+      lat: 47.456689
+      lon: 10.270233
+      url: https://www.openstreetmap.org/node/4795618412
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/812567031
+      name: null
+      lat: 47.458763
+      lon: 10.272398
+      url: https://www.openstreetmap.org/way/812567031
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1027363304
+      name: null
+      lat: 47.45616
+      lon: 10.270323
+      url: https://www.openstreetmap.org/way/1027363304
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/250666631
+      name: Pfarrstraße
+      lat: 47.458666
+      lon: 10.273338
+      url: https://www.openstreetmap.org/way/250666631
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/349637786
+      name: null
+      lat: 47.459129
+      lon: 10.272883
+      url: https://www.openstreetmap.org/way/349637786
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/398319898
+      name: Parkplatz am Stinesser
+      lat: 47.45669
+      lon: 10.268791
+      url: https://www.openstreetmap.org/way/398319898
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/399420661
+      name: Parkplatz Mühlenstraße
+      lat: 47.45555
+      lon: 10.269738
+      url: https://www.openstreetmap.org/way/399420661
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/349693451
+      name: null
+      lat: 47.459517
+      lon: 10.268557
+      url: https://www.openstreetmap.org/way/349693451
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1240498796
+      name: null
+      lat: 47.460418
+      lon: 10.275451
+      url: https://www.openstreetmap.org/way/1240498796
+      fuss_min: 7
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
@@ -72,7 +234,7 @@ gebiete:
       lat: 47.41057
       lon: 10.276757
       url: https://www.alpin-skischule-oberstdorf.de/
-      osm: null
+      osm: https://www.openstreetmap.org/way/188160781
       auto_min: 10
       verleih_bestaetigt: true
       herkunft: osm
@@ -88,57 +250,364 @@ gebiete:
       lat: 47.485368
       lon: 10.283707
       url: https://www.skiundboardservice.com/partnerseiten/ski-horn
-      osm: null
+      osm: https://www.openstreetmap.org/node/10784524433
       auto_min: 10
       verleih_bestaetigt: false
       herkunft: osm
-  oberstdorf:
+  immenstadt:
     haltestellen:
-    - name: Therme/Prinzenstraße
+    - name: Diepolz, Parkpl. Moosrunde
       art: Bus
-      lat: 47.404979
-      lon: 10.278021
-      url: null
+      lat: 47.607964
+      lon: 10.182394
+      url: https://www.openstreetmap.org/node/7131907113
+      fuss_min: 1
+      herkunft: osm
+    - name: Abzw. Reute
+      art: Bus
+      lat: 47.604721
+      lon: 10.190703
+      url: https://www.openstreetmap.org/node/2104307212
       fuss_min: 4
       herkunft: osm
-    - name: Oberstdorfer Marktbähnle
+    - name: Knottenried
       art: Bus
-      lat: 47.40682
-      lon: 10.277608
-      url: null
-      fuss_min: 4
-      herkunft: osm
-    - name: Feuerwehrhaus
-      art: Bus
-      lat: 47.40834
-      lon: 10.280721
-      url: null
+      lat: 47.600274
+      lon: 10.186252
+      url: https://www.openstreetmap.org/node/2104307216
       fuss_min: 5
       herkunft: osm
     parkplaetze:
-    - id: null
-      name: Sachsenweg
-      lat: 47.405412
-      lon: 10.279265
-      url: null
+    - id: node/1080811442
+      name: null
+      lat: 47.610034
+      lon: 10.199978
+      url: https://www.openstreetmap.org/node/1080811442
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/230683168
+      name: P4 Knottenried
+      lat: 47.603066
+      lon: 10.188403
+      url: https://www.openstreetmap.org/way/230683168
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
-      name: null
-      lat: 47.407445
-      lon: 10.27743
-      url: null
+    - id: way/621720228
+      name: Parkplatz P3 Bergbauernmuseum
+      lat: 47.607804
+      lon: 10.18236
+      url: https://www.openstreetmap.org/way/621720228
+      fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1760252803
+      name: Moosrunde
+      lat: 47.606457
+      lon: 10.184837
+      url: https://www.openstreetmap.org/node/1760252803
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/132226794
+      name: Parkplatz P2 Bergbauernmuseum
+      lat: 47.609014
+      lon: 10.17982
+      url: https://www.openstreetmap.org/way/132226794
       fuss_min: 5
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  kempten:
+    haltestellen:
+    - name: Parktheater
+      art: Bus
+      lat: 47.724278
+      lon: 10.314912
+      url: https://www.openstreetmap.org/node/838478134
+      fuss_min: 2
+      herkunft: osm
+    - name: Zentrum
+      art: Bus
+      lat: 47.725887
+      lon: 10.313232
+      url: https://www.openstreetmap.org/node/294196783
+      fuss_min: 3
+      herkunft: osm
+    - name: Burgstraße / Freudental
+      art: Bus
+      lat: 47.724033
+      lon: 10.318112
+      url: https://www.openstreetmap.org/node/661427009
+      fuss_min: 4
+      herkunft: osm
+    parkplaetze:
+    - id: way/1297181823
+      name: null
+      lat: 47.724026
+      lon: 10.314502
+      url: https://www.openstreetmap.org/way/1297181823
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/7444336743
+      name: null
+      lat: 47.723541
+      lon: 10.315163
+      url: https://www.openstreetmap.org/node/7444336743
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/3530892193
+      name: null
+      lat: 47.725618
+      lon: 10.316985
+      url: https://www.openstreetmap.org/node/3530892193
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/3530904893
+      name: null
+      lat: 47.726573
+      lon: 10.316835
+      url: https://www.openstreetmap.org/node/3530904893
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/12784484450
+      name: null
+      lat: 47.727233
+      lon: 10.314493
+      url: https://www.openstreetmap.org/node/12784484450
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/14109425422
+      name: null
+      lat: 47.72316
+      lon: 10.316843
+      url: https://www.openstreetmap.org/node/14109425422
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/27342652
+      name: Königsplatz
+      lat: 47.724943
+      lon: 10.312419
+      url: https://www.openstreetmap.org/way/27342652
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/51850436
+      name: null
+      lat: 47.723904
+      lon: 10.318241
+      url: https://www.openstreetmap.org/way/51850436
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/83096747
+      name: null
+      lat: 47.722369
+      lon: 10.314139
+      url: https://www.openstreetmap.org/way/83096747
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1106448881
+      name: null
+      lat: 47.725122
+      lon: 10.318991
+      url: https://www.openstreetmap.org/way/1106448881
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1175256123
+      name: null
+      lat: 47.722809
+      lon: 10.313082
+      url: https://www.openstreetmap.org/way/1175256123
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1552790507
+      name: null
+      lat: 47.725392
+      lon: 10.317758
+      url: https://www.openstreetmap.org/way/1552790507
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  oberstaufen:
+    haltestellen:
+    - name: Weißbach, Weißbachbrücke
+      art: Bus
+      lat: 47.542932
+      lon: 10.015525
+      url: https://www.openstreetmap.org/node/194534757
+      fuss_min: 1
+      herkunft: osm
+    - name: Weißach, Weißbachbrücke
+      art: Bus
+      lat: 47.541992
+      lon: 10.015383
+      url: https://www.openstreetmap.org/node/6578935357
+      fuss_min: 1
+      herkunft: osm
+    - name: Thalkirchdorf Hense, Oberstaufen
+      art: Bus
+      lat: 47.557269
+      lon: 10.088434
+      url: https://www.openstreetmap.org/node/4670670658
+      fuss_min: 3
+      herkunft: osm
+    parkplaetze:
+    - id: node/4656609789
+      name: null
+      lat: 47.555388
+      lon: 10.088314
+      url: https://www.openstreetmap.org/node/4656609789
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/204511799
+      name: Festplatz
+      lat: 47.54244
+      lon: 10.014205
+      url: https://www.openstreetmap.org/way/204511799
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/163100283
+      name: Parkplatz Schwandlift
+      lat: 47.551749
+      lon: 10.081115
+      url: https://www.openstreetmap.org/way/163100283
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/771855835
+      name: null
+      lat: 47.551459
+      lon: 10.082279
+      url: https://www.openstreetmap.org/way/771855835
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1550382605
+      name: null
+      lat: 47.553513
+      lon: 10.089872
+      url: https://www.openstreetmap.org/way/1550382605
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1550382612
+      name: null
+      lat: 47.55313
+      lon: 10.089495
+      url: https://www.openstreetmap.org/way/1550382612
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/144081106
+      name: Loipenparkplatz
+      lat: 47.566095
+      lon: 10.014003
+      url: https://www.openstreetmap.org/way/144081106
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/331131482
+      name: null
+      lat: 47.571006
+      lon: 10.021521
+      url: https://www.openstreetmap.org/way/331131482
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/797904717
+      name: null
+      lat: 47.558676
+      lon: 10.032706
+      url: https://www.openstreetmap.org/way/797904717
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/188074377
+      name: null
+      lat: 47.559202
+      lon: 10.032196
+      url: https://www.openstreetmap.org/way/188074377
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/3773449074
+      name: null
+      lat: 47.545788
+      lon: 10.019399
+      url: https://www.openstreetmap.org/node/3773449074
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/768488593
+      name: null
+      lat: 47.545503
+      lon: 10.020054
+      url: https://www.openstreetmap.org/way/768488593
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  oberstdorf:
+    haltestellen:
+    - name: Oberstdorf Walserbrücke
+      art: Bus
+      lat: 47.411799
+      lon: 10.265543
+      url: https://www.openstreetmap.org/node/252651436
+      fuss_min: 1
+      herkunft: osm
+    - name: Lochwiesen
+      art: Bus
+      lat: 47.428188
+      lon: 10.237651
+      url: https://www.openstreetmap.org/node/270409773
+      fuss_min: 3
+      herkunft: osm
+    - name: Oberstdorf Walserstraße
+      art: Bus
+      lat: 47.411263
+      lon: 10.269336
+      url: https://www.openstreetmap.org/node/7935110206
+      fuss_min: 4
+      herkunft: osm
+    parkplaetze:
+    - id: way/1434670904
+      name: null
+      lat: 47.429293
+      lon: 10.238314
+      url: https://www.openstreetmap.org/way/1434670904
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/806425256
+      name: null
+      lat: 47.41332
+      lon: 10.272582
+      url: https://www.openstreetmap.org/way/806425256
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih:
     - name: Alpin Skischule Oberstdorf
       lat: 47.41057
       lon: 10.276757
       url: https://www.alpin-skischule-oberstdorf.de/
-      osm: null
-      auto_min: 7
+      osm: https://www.openstreetmap.org/way/188160781
+      auto_min: 5
       verleih_bestaetigt: true
       herkunft: osm
     - name: Alpin Skischule Oberstdorf
@@ -146,47 +615,176 @@ gebiete:
       lon: 10.276743
       url: https://www.alpin-skischule-oberstdorf.de/
       osm: null
-      auto_min: 7
+      auto_min: 5
       verleih_bestaetigt: true
+      herkunft: osm
+    - name: Sporthaus Edelweiß
+      lat: 47.343055
+      lon: 10.16667
+      url: http://www.sporthaus-edelweiss.de/
+      osm: https://www.openstreetmap.org/node/3074754088
+      auto_min: 15
+      verleih_bestaetigt: true
+      herkunft: osm
+  sonthofen:
+    haltestellen:
+    - name: Schulzentrum Hindelanger Straße
+      art: Bus
+      lat: 47.512415
+      lon: 10.28828
+      url: https://www.openstreetmap.org/node/443880086
+      fuss_min: 7
+      herkunft: osm
+    - name: Oberallgäuer Platz/Anno 1898
+      art: Bus
+      lat: 47.514413
+      lon: 10.281138
+      url: https://www.openstreetmap.org/node/442534060
+      fuss_min: 9
+      herkunft: osm
+    - name: Spitalplatz
+      art: Bus
+      lat: 47.51263
+      lon: 10.278873
+      url: https://www.openstreetmap.org/node/6490784739
+      fuss_min: 9
+      herkunft: osm
+    parkplaetze:
+    - id: node/2807484375
+      name: null
+      lat: 47.511943
+      lon: 10.281603
+      url: https://www.openstreetmap.org/node/2807484375
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/904087578
+      name: null
+      lat: 47.512411
+      lon: 10.288821
+      url: https://www.openstreetmap.org/way/904087578
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1309951150
+      name: null
+      lat: 47.511466
+      lon: 10.280306
+      url: https://www.openstreetmap.org/way/1309951150
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/23992636
+      name: null
+      lat: 47.512287
+      lon: 10.289674
+      url: https://www.openstreetmap.org/way/23992636
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/242735188
+      name: null
+      lat: 47.508089
+      lon: 10.288549
+      url: https://www.openstreetmap.org/node/242735188
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/6490822821
+      name: null
+      lat: 47.509831
+      lon: 10.281172
+      url: https://www.openstreetmap.org/node/6490822821
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/276100001
+      name: null
+      lat: 47.514253
+      lon: 10.28168
+      url: https://www.openstreetmap.org/way/276100001
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/276100006
+      name: null
+      lat: 47.514535
+      lon: 10.282975
+      url: https://www.openstreetmap.org/way/276100006
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/276126650
+      name: null
+      lat: 47.51448
+      lon: 10.280509
+      url: https://www.openstreetmap.org/way/276126650
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/272685604
+      name: null
+      lat: 47.513136
+      lon: 10.278024
+      url: https://www.openstreetmap.org/way/272685604
+      fuss_min: 10
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/747875450
+      name: null
+      lat: 47.511606
+      lon: 10.291879
+      url: https://www.openstreetmap.org/way/747875450
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Ski und Board Service Horn
+      lat: 47.485368
+      lon: 10.283707
+      url: https://www.skiundboardservice.com/partnerseiten/ski-horn
+      osm: https://www.openstreetmap.org/node/10784524433
+      auto_min: 7
+      verleih_bestaetigt: false
       herkunft: osm
   wertach:
     haltestellen:
-    - name: Rathaus
+    - name: Wertach-Haslach
       art: Bus
-      lat: 47.602713
-      lon: 10.412383
-      url: null
-      fuss_min: 4
+      lat: 47.629011
+      lon: 10.459829
+      url: https://www.openstreetmap.org/node/9415627470
+      fuss_min: 7
       herkunft: osm
-    - name: Wertach, Rathaus
+    - name: Faistenoy
       art: Bus
-      lat: 47.602773
-      lon: 10.412614
-      url: null
-      fuss_min: 4
+      lat: 47.631398
+      lon: 10.448253
+      url: https://www.openstreetmap.org/node/6635587588
+      fuss_min: 17
       herkunft: osm
-    - name: Wertach, Feuerwehrhaus
+    - name: Dohle
       art: Bus
-      lat: 47.602483
-      lon: 10.415323
-      url: null
-      fuss_min: 6
+      lat: 47.628998
+      lon: 10.472246
+      url: https://www.openstreetmap.org/node/9567267989
+      fuss_min: 20
       herkunft: osm
     parkplaetze:
-    - id: null
-      name: null
-      lat: 47.602517
-      lon: 10.411953
-      url: null
-      fuss_min: 3
-      gebuehr_text: null
+    - id: way/128191002
+      name: Wanderparkplatz am Schützenhaus
+      lat: 47.630822
+      lon: 10.457928
+      url: https://www.openstreetmap.org/way/128191002
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/475820864
       name: null
-      lat: 47.60193
-      lon: 10.410061
-      url: null
-      fuss_min: 3
+      lat: 47.629082
+      lon: 10.459919
+      url: https://www.openstreetmap.org/way/475820864
+      fuss_min: 7
       gebuehr_text: null
       herkunft: osm
     verleih: []

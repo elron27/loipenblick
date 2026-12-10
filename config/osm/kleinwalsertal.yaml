@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-10'
 gebiete:
   kleinwalsertal:
     haltestellen:
@@ -8,21 +8,21 @@ gebiete:
       art: Bus
       lat: 47.342675
       lon: 10.16757
-      url: null
+      url: https://www.openstreetmap.org/node/4212373205
       fuss_min: 5
       herkunft: osm
     - name: Hirschegg Schlössleweg
       art: Bus
       lat: 47.339615
       lon: 10.166381
-      url: null
+      url: https://www.openstreetmap.org/node/683214157
       fuss_min: 8
       herkunft: osm
     - name: Hirschegg Adler
       art: Bus
       lat: 47.345061
       lon: 10.167929
-      url: null
+      url: https://www.openstreetmap.org/node/4212372287
       fuss_min: 8
       herkunft: osm
     parkplaetze:
@@ -42,12 +42,92 @@ gebiete:
       fuss_min: 4
       gebuehr_text: null
       herkunft: osm
+    - id: null
+      name: null
+      lat: 47.34204
+      lon: 10.168398
+      url: null
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/683214169
+      name: P3 Walserhaus
+      lat: 47.342111
+      lon: 10.167116
+      url: https://www.openstreetmap.org/node/683214169
+      fuss_min: 5
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/3536451693
+      name: Walserhaus
+      lat: 47.342575
+      lon: 10.167514
+      url: https://www.openstreetmap.org/node/3536451693
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1346029320
+      name: null
+      lat: 47.343017
+      lon: 10.166992
+      url: https://www.openstreetmap.org/way/1346029320
+      fuss_min: 6
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.340416
+      lon: 10.167148
+      url: null
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/139448789
+      name: null
+      lat: 47.339452
+      lon: 10.166385
+      url: https://www.openstreetmap.org/way/139448789
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1346854748
+      name: null
+      lat: 47.344026
+      lon: 10.166403
+      url: https://www.openstreetmap.org/way/1346854748
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1418141437
+      name: null
+      lat: 47.34262
+      lon: 10.165389
+      url: https://www.openstreetmap.org/way/1418141437
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.345103
+      lon: 10.168344
+      url: null
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: null
+      name: null
+      lat: 47.345711
+      lon: 10.167975
+      url: null
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
     verleih:
     - name: Sporthaus Edelweiß
       lat: 47.343055
       lon: 10.16667
       url: http://www.sporthaus-edelweiss.de/
-      osm: null
+      osm: https://www.openstreetmap.org/node/3074754088
       auto_min: 2
       verleih_bestaetigt: true
       herkunft: osm
@@ -55,16 +135,16 @@ gebiete:
     - name: Ifen Sport
       lat: 47.348931
       lon: 10.171264
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/node/5244409249
+      osm: https://www.openstreetmap.org/node/5244409249
       auto_min: 3
       verleih_bestaetigt: false
       herkunft: osm
     - name: Ski Fritz
       lat: 47.347698
       lon: 10.170752
-      url: null
-      osm: null
+      url: https://www.openstreetmap.org/way/149758455
+      osm: https://www.openstreetmap.org/way/149758455
       auto_min: 3
       verleih_bestaetigt: false
       herkunft: osm
