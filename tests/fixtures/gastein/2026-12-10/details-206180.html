@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Böckstein Loipe schwer - Bad Gastein</title>
+    <meta name="description" content="" />
+
+            <link href="/_global/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/_global/css/mdb.min.css" rel="stylesheet">
+        <link href="/_global/css/greensolutionsfonts/style.css" rel="stylesheet">
+    <link href="/gastein/css/style.php" rel="stylesheet">
+        <link rel='stylesheet' href='/_global/css/leaflet/leaflet.css'/>
+    <link rel="stylesheet" href="/_global/css/leaflet/MarkerCluster.css"/>
+    <link rel="stylesheet" href="/_global/css/leaflet/leaflet.label.css"/>
+    <link rel="stylesheet" href="/_global/css/leaflet/easy-button.css"/>
+    <link rel="stylesheet" href="/_global/js/sidebar-v2-master/css/leaflet-sidebar.css"/>
+
+            <meta property="og:title" content="Böckstein Loipe schwer" />
+        <meta property="og:description" content="Loipe Bad Gastein - Böckstein" />
+        <meta property="og:url" content="http://module.tourinfra.com/gastein/details.php?id=206180" />
+        <meta property="og:image" content="https://image.tourinfra.com/fit?stripmeta=true&width=1220&height=610&type=webp&url=https%3A%2F%2Fimg.tourinfra.com%2Ftourinfra%2Ftours%2F206180%2Fimages%2FsP3XGsZFpCkACZthje7UKm9NgfVsSoTTZyOxQwNq.jpeg" />
+
+        <script type="text/javascript" src="/_global/js/jquery-3.3.1.min.js"></script>
+    <link href="https://unpkg.com/maplibre-gl@2.2.1/dist/maplibre-gl.css" rel='stylesheet' />
+
+    <link rel="stylesheet" href="/_global/js/leaflet/Leaflet.Gesture-Handling/leaflet-gesture-handling.min.css" type="text/css">
+    <link rel="stylesheet" href="/_global/css/leaflet/MarkerCluster.Default_POI.css"/>
+    <link rel='stylesheet' href='/_global/css/leaflet/leaflet.fullscreen.css'/>
+    <!--<link rel='stylesheet' href='/_global/css/leaflet/leaflet.elevation-0.0.4.css'/>-->
+    <link rel='stylesheet' href='/_global/css/leaflet/leaflet-elevation.css'/>
+    <link rel="stylesheet" href="/_global/js/leaflet/leaflet-routing-machine-3.2.12/leaflet-routing-machine.css"/>
+    <link rel="stylesheet" href="/_global/js/leaflet/leaflet-control-geocoder-1.6.0/Control.Geocoder.css"/>
+    <link rel="stylesheet" href="/_global/js/shariff-3.0.1/shariff.complete.css"/>
+    <link rel="stylesheet" href="/_global/js/yt-consent/yt-consent.css"/>
+    
+            <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" integrity="sha384-gfdkjb5BdAXd+lj+gudLWI+BXq4IuLW5IT+brZEZsLFm++aCMlF1V92rMkPaX4PP"
+              crossorigin="anonymous">
+        <script type="text/javascript">
+        const docRoot = "/gastein/";
+        const docGlobal = "/_global/";
+        const TrackingMatomo = "36";
+        const google_anal = "";
+        const google_anal_tag = "";
+        const Tracking_Matomo_noDisclaimer = false;
+    </script>
+
+            <link type="text/css" rel="stylesheet" href="/_global/js/gdpr/gdpr-cookie.css"/>
+
+        <script type="application/javascript" src="/_global/js/gdpr/gdpr-cookie.js"></script>
+        <script type="application/javascript" src="/_global/js/gdpr/tracker-loaders.js"></script>
+
+        <div class="gdpr-cookie" style="display:none;">
+            <div class="gdpr-cookie__dialog"><h3 class="gdpr-cookie__header">
+                    Datenschutzeinstellungen
+                </h3>
+                <p class="gdpr-cookie__row gdpr-cookie__summary">
+                    Wir nutzen Cookies auf unserer Website. Einige von ihnen sind essenziell, während andere uns helfen, diese
+                    Website und Ihre Erfahrung zu verbessern.
+                </p>
+                <div class="gdpr-cookie__row">
+                    <button class="gdpr-cookie__button gdpr-cookie__button--allow"><span>Ich akzeptiere</span></button>
+                </div>
+                <div class="gdpr-cookie__row">
+                    <button class="gdpr-cookie__button gdpr-cookie__button--deny">
+                        Keine Cookies zulassen
+                    </button>
+                </div>
+                <div class="gdpr-cookie__row"><span class="gdpr-cookie__details-link">
+                Cookie Details anzeigen
+            </span>
+                    <div class="gdpr-cookie__details"><h4 class="gdpr-cookie__details-header">
+                            Hier finden Sie eine Übersicht über alle verwendeten Cookies
+                        </h4>
+                        <ul class="gdpr-cookie__list">
+                            <li>Google Analytics</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="gdpr-cookie__row gdpr-cookie__links"><a class="gdpr-cookie__link" href="/gastein/datenschutz.php">Datenschutzerklärung</a><span
+                            class="gdpr-cookie__link-separator gdpr-cookie__link"></span><a class="gdpr-cookie__link" href="/gastein/impressum.php">Impressum</a>
+                </div>
+            </div>
+        </div>
+
+
+        </head>
+
+
+
+<body class="mdb-skin-custom" data-spy="scroll" data-target="#scrollspy" data-offset="15">
+<script type="text/javascript">
+    var cat = 'Langlauf';
+    var tid =206180;
+    var geolat = 47.090772301092;
+    var geolong = 13.115508423089;
+    var tourlength =3.5;
+    var neighbortourssearchdist = 5;
+    var neighbortours = true;
+    var tourMarkerWidth = 80;
+    var tourMarkerHeigth = 57;
+    var baseMaps = new Array();
+    var defaultmap = null;
+
+    var poimarker = new Array();
+    var poiinfos = new Array();
+    poiinfos['tourpois'] = new Array();
+    var poicount = new Array();
+    var poidist = new Array();
+
+    var CombinedSurface = {};
+    var showBelag = false;
+    var etappentour = null;
+
+        var haspoidefault = false;
+    var defaultpois = [];
+    
+    var constantpoi = "naturnavi";
+    var constantpoiimg = "";
+    var poiicon = {"Gastro":"<div class=\"typColGastro\"><span class=\"icon-gastro_01\"><\/span><\/div>","Event":"<div class=\"typColEvent\"><span class=\"icon-event_01\"><\/span><\/div>","Hotel":"<div class=\"typColGastgeber\"><span class=\"icon-gastgeber_01\"><\/span><\/div>","POI":"<div class=\"typColPoi\"><span class=\"icon-poi_01\"><\/span><\/div>"};
+
+    var defneighbortours = "neighbor";
+
+    var preloadntours =false;
+    var preloadvarianten =true;
+    var preloadkms =false;
+    
+    var hideprofil =false;
+
+    function getBanner(zoneid, idType, idVal) {
+        var m3_u = (location.protocol == 'https:' ? 'https://services.freizeitalpin.at/revive/www/delivery/ajs.php' : 'http://services.freizeitalpin.at/revive/www/delivery/ajs.php');
+        var m3_r = Math.floor(Math.random() * 99999999999);
+        if (!document.MAX_used) document.MAX_used = ',';
+        document.write("<scr" + "ipt type='text/javascript' src='" + m3_u);
+        document.write("?zoneid=" + zoneid);
+        document.write("&amp;" + idType + "=" + idVal);
+        document.write('&amp;cb=' + m3_r);
+        if (document.MAX_used != ',') document.write("&amp;exclude=" + document.MAX_used);
+        document.write(document.charset ? '&amp;charset=' + document.charset : (document.characterSet ? '&amp;charset=' + document.characterSet : ''));
+        document.write("&amp;loc=" + escape(window.location));
+        if (document.referrer) document.write("&amp;referer=" + escape(document.referrer));
+        if (document.context) document.write("&context=" + escape(document.context));
+        if (document.mmm_fo) document.write("&amp;mmm_fo=1");
+        document.write("'><\/scr" + "ipt>");
+    }
+
+    function initImageMarker() {
+            }
+
+    function drawEinstiege() {
+            }
+
+    function drawUmleitungen() {
+        var i = 0;
+            }
+
+    function drawVarianten() {
+        var i = 0;
+                var polyline = L.polyline([[47.090768648788,13.115508494988],[47.090922045351,13.115701657879],[47.090984134311,13.115766094026],[47.091192314412,13.116130793784],[47.091258055328,13.116232722988],[47.091353014285,13.116350743692],[47.091455277587,13.116490218561],[47.091575801942,13.116645781423],[47.091689021542,13.116769154269],[47.091846067686,13.116908643167],[47.09202502668,13.117042769401],[47.092205811176,13.117150510203],[47.092382942864,13.117230529293],[47.092519899952,13.117279298323],[47.092717117538,13.11733296004],[47.092941725567,13.117423641327],[47.093054942264,13.117547035217],[47.093076855145,13.117793801954],[47.093062246558,13.117933266301],[47.093279548868,13.118009097672],[47.093484067878,13.118030562359],[47.093681281895,13.118094956419],[47.093885799363,13.118137885792],[47.094068403581,13.118234476883],[47.094258311304,13.118331067973],[47.094419001925,13.118427659063],[47.094471956683,13.118641376495],[47.094650906853,13.118823694809],[47.094781467057,13.118855029043],[47.094927548025,13.118994549506],[47.095106496664,13.119176999343],[47.095180449753,13.119295803929],[47.095179536753,13.119429209412],[47.095175884751,13.119627757765],[47.095073628592,13.119928263379],[47.095015196413,13.120201938134],[47.095041673502,13.120304223329],[47.095095540643,13.1203790218],[47.095183188754,13.120454148203],[47.095398656416,13.120631231869],[47.095519171847,13.120867343423],[47.095610471234,13.120937103655],[47.095657946853,13.121098088805],[47.095709074396,13.121350298874],[47.095709074396,13.121538114883],[47.095687162598,13.121833254325],[47.095665250791,13.121924479244],[47.095654294884,13.122042535021],[47.095701770464,13.122208886343],[47.09569903149,13.122299916606],[47.09562142715,13.122267914231],[47.095530127781,13.122133759939],[47.095471696104,13.122037168849],[47.095405960389,13.121865451355],[47.095347528575,13.121666903003],[47.09532926862,13.121489819338],[47.095314660652,13.121318101844],[47.095285444703,13.121151750522],[47.095259880734,13.121044427088],[47.095197796759,13.120931737483],[47.095091888635,13.120819047878],[47.095004240373,13.120743921474],[47.094873680715,13.120669126511],[47.094734903665,13.120658404689],[47.09462077753,13.120674161242],[47.094490216932,13.120706672176],[47.094340482705,13.12071739049],[47.094204443317,13.120711724444],[47.09409579416,13.120647656563],[47.093964319253,13.120561841657],[47.093886712386,13.120545373122],[47.093795410043,13.120529274607],[47.09372967226,13.120566837809],[47.093646586889,13.120636940002],[47.09360184856,13.120733189131],[47.093537023566,13.12086224556],[47.093507806641,13.121033896415],[47.093492285144,13.121141018179],[47.093511458758,13.121296761666],[47.093551632022,13.121398685609],[47.093617370025,13.121511338388],[47.093693151234,13.121613241286],[47.093770758384,13.121720541923],[47.093869364952,13.121838548597],[47.093967971339,13.121945856248],[47.094030056747,13.122047773176],[47.094088490007,13.122192533549],[47.09413231491,13.122385742034],[47.094154227348,13.122562694175],[47.094209008403,13.122723698616],[47.094267441466,13.12282562782],[47.09434322175,13.122944051863],[47.094462826556,13.123042566708],[47.094530389458,13.12310454073],[47.094676471114,13.123222591246],[47.094935765068,13.123404965677],[47.095056281546,13.123490810394],[47.095140277718,13.123539070866],[47.095241620749,13.123534330748],[47.095365788524,13.12353969692],[47.095457088174,13.123486035203],[47.09549725997,13.123480669031],[47.095599515316,13.123459204345],[47.095666163783,13.12345321212],[47.095783026648,13.123469310635],[47.095918149015,13.123522993395],[47.096052358055,13.123512866061],[47.096157351285,13.123471860443],[47.096253214488,13.123378711769],[47.096363685204,13.123265497822],[47.096414812069,13.123093815402],[47.096429419736,13.123040181743],[47.096444027399,13.122975829771],[47.096436723568,13.12287929129],[47.096414812069,13.122782724751],[47.096349077519,13.12264859501],[47.096148221447,13.122514435457],[47.096024055496,13.12244470153],[47.095823198198,13.122369624229],[47.095713639353,13.122299962956],[47.095665615996,13.122143832777],[47.095632748269,13.121988223928],[47.09569117977,13.121773591034],[47.095720943283,13.121602450988],[47.095738655317,13.121419446759],[47.095716743531,13.121269203733],[47.09569903149,13.121151924133],[47.09564005221,13.121006278438],[47.095472609099,13.120765444492],[47.095348441573,13.120567206781],[47.095140277718,13.120395567873],[47.095066689783,13.120324818999],[47.095015561623,13.12028189242],[47.095019213636,13.120147746861],[47.09501976143,13.120003941484],[47.095084949828,13.119857992454],[47.09512877391,13.119729212718],[47.095180449753,13.119510381321],[47.095195057758,13.119333387826],[47.095168945954,13.119230191239],[47.095045325514,13.119091990418],[47.094960781398,13.119042387457],[47.094837160473,13.11890961144],[47.094687427222,13.11884523841],[47.094580970285,13.118784827984],[47.094507929376,13.118741901405],[47.094467756833,13.118554097623],[47.094449496576,13.118441415353],[47.094347786823,13.118394574686],[47.094041012988,13.118212156414],[47.09377806258,13.118094156754],[47.093529719336,13.118051234395],[47.093347113271,13.118019054902],[47.093171810859,13.117943935513],[47.093069550852,13.117943956557],[47.093084159436,13.117740231427],[47.093126159094,13.117558339251],[47.093343461143,13.117606056091],[47.093678542816,13.117662813002],[47.093967058317,13.117770136435],[47.094127749817,13.117807699637],[47.094369699173,13.117954755539],[47.094653645882,13.11813503611],[47.094883723777,13.118258458058],[47.095048977525,13.118340997144],[47.095194144758,13.118473104926],[47.095541996708,13.118685835052],[47.095789417578,13.118859474548],[47.096082486568,13.119188545381],[47.096389248643,13.119521295374],[47.096575496183,13.119762510052],[47.096820173334,13.120079014223],[47.097046589995,13.120379418125],[47.097262050116,13.120690573661],[47.097378909479,13.12086760647],[47.097583412746,13.121082155133],[47.09776235246,13.121291386727],[47.09800337235,13.121505972216],[47.098244391148,13.121720543676],[47.09837950727,13.121892212068],[47.098503667728,13.122106785282],[47.098584006694,13.122246394609],[47.099080644883,13.122933056969],[47.099274186452,13.123072445412],[47.099445817066,13.123227955664],[47.09952615461,13.123345902715],[47.099561758711,13.12346364985],[47.099569062113,13.123672930545],[47.09952615461,13.123903858307],[47.099448555848,13.124107590451],[47.099387389685,13.124493960779],[47.099445817066,13.12471389069],[47.09961379543,13.124971344832],[47.10006660403,13.125142978123],[47.10040255631,13.125405907631],[47.100625306109,13.125507997284],[47.100727551607,13.125572208097],[47.100924738797,13.125577577776],[47.101019680517,13.12565267086],[47.101096364091,13.125776010345],[47.101249730906,13.125985277054],[47.101399445705,13.126248131784],[47.101549160083,13.126398353025],[47.10167331315,13.126430541287],[47.101771905085,13.126409104658],[47.101830329849,13.126317892015],[47.10183763294,13.126140832901],[47.101801117475,13.126012085464],[47.101742692679,13.125936988523],[47.101636797572,13.125861884917],[47.101545508517,13.125792126069],[47.10146517402,13.125733142392],[47.101275291999,13.125631288595],[47.101125576852,13.125545528053],[47.100949387145,13.125470598058],[47.100818842063,13.125330958346],[47.10074946133,13.125170064386],[47.100665474007,13.124928691879],[47.100628957737,13.124746294651],[47.100607047964,13.124526341237],[47.10056322839,13.124236618822],[47.100497498961,13.123903909163],[47.100450027657,13.123737603436],[47.100420814525,13.123624936628],[47.100384298088,13.123517646514],[47.100325871737,13.12333530891],[47.100176153919,13.122965248241],[47.100019132341,13.122750624172],[47.099730649631,13.122546742967],[47.099517938276,13.122470908089],[47.099408387033,13.122417246372],[47.099208455432,13.122273082241],[47.099042301658,13.122085318841],[47.098898057852,13.121779568064],[47.098649738485,13.121441602707],[47.09824804294,13.120915884123],[47.098014327773,13.120610122125],[47.097809826161,13.120304360128],[47.097499420428,13.119692805937],[47.097341843186,13.119428621342],[47.097119627422,13.119285055803],[47.096904166724,13.119177913792],[47.096641230453,13.119145623364],[47.096432523873,13.119118553786],[47.096297950591,13.119113450899],[47.095823198198,13.118727358851],[47.095625992114,13.118577160763],[47.095359397543,13.118287298601],[47.095048977525,13.117981561846],[47.094840812499,13.117734794061],[47.094632646659,13.117568470092],[47.094296657974,13.117311035897],[47.0941825309,13.117179862811],[47.094087576988,13.11711010258],[47.093974362487,13.117040342348],[47.093908624924,13.116916920399],[47.093869364952,13.116699460676],[47.093854756583,13.116463424529],[47.093869364952,13.11629182453],[47.093785366776,13.1159860755],[47.093700455441,13.115849052235],[47.093577196811,13.115589080507],[47.093485893938,13.115481816697],[47.093409199403,13.115363792486],[47.093237549331,13.115304782134],[47.092857725928,13.115369120078],[47.092703421896,13.115409026157],[47.092524465182,13.115446589359],[47.092312638089,13.11545195553],[47.092119071216,13.115478786389],[47.091878024693,13.115468054045],[47.091743805133,13.115406662235],[47.091634237895,13.115358391241],[47.091524670431,13.115288683619],[47.091462582102,13.11527788113],[47.091382232391,13.115261870297],[47.091236141698,13.115245757753],[47.091126573415,13.115288638024],[47.09096587286,13.115412003856]], {color: 'purple',weight: 4,  dashArray: '5, 5',opacity:0.6,TourID: 206173});//.bindTooltip("Variante: Böcksteinloipe mittel");
+        var infowindow = L.popup({minWidth: 200});
+        polyline.bindPopup(infowindow);
+        polyline.on('click', function (e) {
+            var popup = e.target.getPopup();
+            if (!(e.target.options.TourID in infowindowelements)) {
+
+                $.getJSON(docRoot + "inc/ajax.php", {
+                    ajaxtype: 'gettour',
+                    id: e.target.options.TourID
+                }, function (data) {
+                    var tid = data[0];
+                    var infowindowstr = data[1];
+
+                    infowindowelements[tid] = infowindowstr;
+
+                    popup.setContent("<div class='infobox'>" + infowindowstr + "<br style='clear: both;' /></div>");
+                });
+            } else {
+                popup.setContent("<div class='infobox'>" + infowindowelements[e.target.options.TourID] + "<br style='clear: both;' /></div>");
+            }
+        });
+
+        map.on('popupclose', function (e) {
+            setTimeout(function () {
+                preview.eachLayer(function (layer) {
+                    layer.setStyle({opacity: 0});
+                });
+            }, 100);
+        });
+        varianten[i++] = polyline;
+                var polyline = L.polyline([[47.090671862633,13.115540507885],[47.090807911045,13.115502986771],[47.090902870805,13.115604944033],[47.090957655205,13.115717633638],[47.091034353269,13.115900083475],[47.091154878577,13.116141561201],[47.091300969493,13.116372306583],[47.091428798715,13.116495728532],[47.091586758688,13.116677995989],[47.091702717445,13.116828431176],[47.091826893472,13.116941120781],[47.091980286988,13.117059176558],[47.092148288903,13.117171866163],[47.092290724894,13.117236260224],[47.092451421452,13.117295288112],[47.092593856632,13.117354316001],[47.09288237801,13.117450907091],[47.093159941404,13.117547498181],[47.093466720314,13.117644089271],[47.093667586501,13.11770311716],[47.093879408204,13.117783609735],[47.094058360365,13.117848003795],[47.094200791248,13.117880200825],[47.094372438216,13.117976791916],[47.094522172353,13.118041185976],[47.094573300986,13.117960693401],[47.094569648942,13.117826539109],[47.09455138872,13.117687018645],[47.094489303919,13.117520667323],[47.094416262885,13.117407977717],[47.094321309389,13.117316752799],[47.09421905159,13.117214795537],[47.094109489444,13.117112838275],[47.093981666656,13.117026979528],[47.093901320746,13.116925022266],[47.093857495653,13.116705009227],[47.093857495653,13.116463531502],[47.093850191467,13.116281081664],[47.093802714236,13.116103997999],[47.093751584863,13.115975209879],[47.093678542816,13.115782027698],[47.093588153145,13.115605101861],[47.093500502408,13.11547098615],[47.093387286659,13.115336909018],[47.093087811582,13.115304776873],[47.092795639152,13.11537460199],[47.092715291453,13.115396022836],[47.092554595691,13.115417589234],[47.092412160406,13.115428358404],[47.092313551139,13.115439118806],[47.092189376247,13.11546596194],[47.092101723208,13.115492820857],[47.092046939985,13.11562162476],[47.092068853281,13.115712861954],[47.092127288692,13.115841653582],[47.092244159323,13.115884581201],[47.092397551637,13.11593285921],[47.092514421675,13.116034807704],[47.09261303057,13.116265537303],[47.092642247985,13.116517703531],[47.092638595809,13.116716172969],[47.092572856598,13.116834074424],[47.092451421452,13.11693579319],[47.092316290288,13.116951891705],[47.092038722496,13.11687139913],[47.091841502397,13.116705047808],[47.091699065205,13.116586992031],[47.091571236631,13.116442105395],[47.091454364523,13.116318683447],[47.091333839894,13.116216726185],[47.09125714226,13.116039642519],[47.091264446801,13.115841094167],[47.091352101219,13.115792798622],[47.091560279882,13.115717672218],[47.091688108482,13.1156264473],[47.091783066672,13.115497659179],[47.091816849833,13.115363711818],[47.091783979731,13.115186687777],[47.091779414437,13.114998605213],[47.091794023375,13.114794690689],[47.091797675609,13.114596142337],[47.091772109966,13.114424424843],[47.091691760723,13.11438149547],[47.091552975381,13.114419058672],[47.091439755492,13.114537114449],[47.091363058011,13.114714198114],[47.091260794531,13.115009337556],[47.091198705894,13.11521325208],[47.091070876119,13.115358138716],[47.0909065231,13.115476194493],[47.090767735712,13.115513757694]], {color: 'purple',weight: 4,  dashArray: '5, 5',opacity:0.6,TourID: 218103});//.bindTooltip("Variante: Böckstein Flutlichtloipe");
+        var infowindow = L.popup({minWidth: 200});
+        polyline.bindPopup(infowindow);
+        polyline.on('click', function (e) {
+            var popup = e.target.getPopup();
+            if (!(e.target.options.TourID in infowindowelements)) {
+
+                $.getJSON(docRoot + "inc/ajax.php", {
+                    ajaxtype: 'gettour',
+                    id: e.target.options.TourID
+                }, function (data) {
+                    var tid = data[0];
+                    var infowindowstr = data[1];
+
+                    infowindowelements[tid] = infowindowstr;
+
+                    popup.setContent("<div class='infobox'>" + infowindowstr + "<br style='clear: both;' /></div>");
+                });
+            } else {
+                popup.setContent("<div class='infobox'>" + infowindowelements[e.target.options.TourID] + "<br style='clear: both;' /></div>");
+            }
+        });
+
+        map.on('popupclose', function (e) {
+            setTimeout(function () {
+                preview.eachLayer(function (layer) {
+                    layer.setStyle({opacity: 0});
+                });
+            }, 100);
+        });
+        varianten[i++] = polyline;
+                var polyline = L.polyline([[47.096602885472,13.123265648636],[47.096529847336,13.122975875366],[47.096457722079,13.12281489723],[47.096389248643,13.122712976795],[47.096327165984,13.122621762398],[47.096137265639,13.122493000582],[47.095994839936,13.122428624059],[47.095841457984,13.122380354818],[47.09574650703,13.122326729928],[47.095676206695,13.122197787487],[47.095628731092,13.122031436164],[47.095662511814,13.121838569641],[47.095702683456,13.121629353831],[47.095720030291,13.121457255795],[47.095709074396,13.121215778069],[47.095646990945,13.121038694404],[47.095530127781,13.120850878395],[47.095395004429,13.120668428558],[47.095278140713,13.120502077235],[47.095164928743,13.12042158466],[47.095044412511,13.120303528883],[47.095000588359,13.120206937793],[47.095007892387,13.120040586471],[47.095048064522,13.119927896866],[47.095091888635,13.119799108745],[47.095135712712,13.119611292736],[47.095168580746,13.119428842899],[47.095168580746,13.119283956264],[47.095110148671,13.11917663283],[47.095029804464,13.119074675568],[47.094931200044,13.119031746195],[47.094861811639,13.118945887448],[47.094741294721,13.118860028701],[47.094649993844,13.118806366984],[47.094529476446,13.118763437611],[47.094463739569,13.118634649491],[47.094445479311,13.118462931997],[47.094303049083,13.11834487622],[47.094091229064,13.118242918958],[47.093886712386,13.118151694039],[47.093594544339,13.118060469121],[47.093349852366,13.118006807404],[47.093043072783,13.117920948657],[47.093196462795,13.117953145687],[47.093521502077,13.118028272091],[47.093769845359,13.118124863181],[47.093970710402,13.118205355756],[47.094211747454,13.11831267919],[47.094368786158,13.118387805593],[47.094456435466,13.1185380584],[47.094471956683,13.118754024013],[47.094595213242,13.118801000813],[47.094701122354,13.118849296358],[47.094810683283,13.11891905659],[47.094872767709,13.119021013852],[47.094983241288,13.119091984103],[47.095055368543,13.119149801972],[47.095102844657,13.119251759234],[47.095135712712,13.119348350324],[47.095124756696,13.119503969303],[47.095113800678,13.11968641914],[47.095040760499,13.119852770462],[47.095005153376,13.119944949367],[47.094960416188,13.120056684986],[47.094945808118,13.12016400842],[47.095111061673,13.120395576264],[47.095245272746,13.120470299328],[47.095340224594,13.120615185963],[47.095479000067,13.120754706427],[47.09562142715,13.120974719466],[47.095690814565,13.121119606101],[47.095706335422,13.12134504669],[47.095716378327,13.121543533664],[47.095694466531,13.121704518815],[47.095654294884,13.121919165682],[47.095654294884,13.122101615519],[47.095690814565,13.122294797699],[47.095625992114,13.122256985479],[47.095531040776,13.122155066798],[47.095501824945,13.122106734426],[47.095468957117,13.122058505519],[47.095399569413,13.121881474463],[47.095363049532,13.121683001518],[47.095340224594,13.121532801321],[47.09532926862,13.121420111715],[47.095321964636,13.121318154453],[47.095314660652,13.12121083102],[47.095281792708,13.121108873758],[47.095237968751,13.121001550324],[47.095179536753,13.120888860719],[47.095088236627,13.120840565174],[47.095000588359,13.12073324174],[47.094912939946,13.120717143225],[47.094753163823,13.120663874326],[47.094650906853,13.120663860297],[47.09449752103,13.120690677126],[47.094347786823,13.120722854866],[47.094227268742,13.12070137615],[47.094106750387,13.120642344754],[47.093953362997,13.120567242902],[47.09380362726,13.120535056394],[47.093672151633,13.120594056224],[47.093577196811,13.120754964214],[47.093515110874,13.120948083263],[47.093496850291,13.121130452432],[47.093515110874,13.121318215831],[47.093566240474,13.121430847566],[47.093639282675,13.121543496837],[47.09371962898,13.121661522802],[47.093820974715,13.121795324611],[47.093934189542,13.121902648044],[47.094033708828,13.122053151623],[47.094072968679,13.122133812549],[47.094117706613,13.12228383212],[47.094139619057,13.122450113297],[47.094179791847,13.122648579227],[47.094249181141,13.122798786439],[47.094377003287,13.122975822756],[47.094503912114,13.123077839642],[47.094664601994,13.123190529248],[47.094821639363,13.123314252824],[47.094964981209,13.123426435624],[47.095107409666,13.123517628977],[47.095194144758,13.123545115701],[47.095271749721,13.123549889139],[47.095337485601,13.123549797949],[47.095468957117,13.123506829995],[47.095593124362,13.123458613364],[47.095709987387,13.123453138466],[47.095830502113,13.123490680624],[47.095936408768,13.12351771666],[47.096045967156,13.123501484867],[47.09612630983,13.12350689488],[47.096202087468,13.123442739316],[47.096327165984,13.123308416674],[47.096411160152,13.123109917424],[47.096447679314,13.122981152101],[47.096421202924,13.122868978069],[47.096399291419,13.122788485494]], {color: 'purple',weight: 4,  dashArray: '5, 5',opacity:0.6,TourID: 218105});//.bindTooltip("Variante: Böckstein Hundeloipe Ullmannwiese");
+        var infowindow = L.popup({minWidth: 200});
+        polyline.bindPopup(infowindow);
+        polyline.on('click', function (e) {
+            var popup = e.target.getPopup();
+            if (!(e.target.options.TourID in infowindowelements)) {
+
+                $.getJSON(docRoot + "inc/ajax.php", {
+                    ajaxtype: 'gettour',
+                    id: e.target.options.TourID
+                }, function (data) {
+                    var tid = data[0];
+                    var infowindowstr = data[1];
+
+                    infowindowelements[tid] = infowindowstr;
+
+                    popup.setContent("<div class='infobox'>" + infowindowstr + "<br style='clear: both;' /></div>");
+                });
+            } else {
+                popup.setContent("<div class='infobox'>" + infowindowelements[e.target.options.TourID] + "<br style='clear: both;' /></div>");
+            }
+        });
+
+        map.on('popupclose', function (e) {
+            setTimeout(function () {
+                preview.eachLayer(function (layer) {
+                    layer.setStyle({opacity: 0});
+                });
+            }, 100);
+        });
+        varianten[i++] = polyline;
+                if (typeof (preloadvarianten) !== "undefined" && preloadvarianten==true) {
+            $("#varianten").click();
+        }
+    }
+    function hideVarianten() {
+        for(var i=0;i<varianten.length;i++){
+            map.removeLayer(varianten[i]);
+        }
+    }
+    function showVarianten() {
+        for(var i=0;i<varianten.length;i++){
+           varianten[i].addTo(map);
+        }
+    }
+
+    function initKarten() {
+        let constanttag = constantpoi !== '' ? '&tags=' + constantpoi : '';
+        defaultmap = L.maplibreGL({
+                                                style: 'https://vector.tourinfra.com/styles/main/styles/winter-nur-pisten.json',
+				attribution: "Powered by <a href='https://tourinfra.com/' target='_blank'>tourinfra &reg;</a> | Map data by &copy; <a href='http://www.green-solutions.info/' target='_blank'>green-solutions</a>, <a href='http://www.openstreetmap.org/copyright' target='_blank'>OSM &amp; Contributors</a>"
+                                            });
+baseMaps = {
+	"Vektor Sommer" : L.maplibreGL({
+                                                style: 'https://vector.tourinfra.com/styles/main/styles/sommer.json',
+				attribution: "Powered by <a href='https://tourinfra.com/' target='_blank'>tourinfra &reg;</a> | Map data by &copy; <a href='http://www.green-solutions.info/' target='_blank'>green-solutions</a>, <a href='http://www.openstreetmap.org/copyright' target='_blank'>OSM &amp; Contributors</a>"
+                                            }),
+	"Vektor Sommer Schwarz" : L.maplibreGL({
+                                                style: 'https://vector.tourinfra.com/styles/main/styles/sommer-schwarz.json',
+				attribution: "Powered by <a href='https://tourinfra.com/' target='_blank'>tourinfra &reg;</a> | Map data by &copy; <a href='http://www.green-solutions.info/' target='_blank'>green-solutions</a>, <a href='http://www.openstreetmap.org/copyright' target='_blank'>OSM &amp; Contributors</a>"
+                                            }),
+	"Vektor Winter" : defaultmap,
+	"Basemap" : new L.tileLayer('http://{s}.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png', {
+    subdomains : ['maps', 'maps1', 'maps2', 'maps3', 'maps4'],
+    attribution: "&copy; <a href='http://basemap.at'>Basemap.at</a>"
+}),
+	"Basemap Luftbild" : new L.tileLayer('http://{s}.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', {
+    subdomains : ['maps', 'maps1', 'maps2', 'maps3', 'maps4'],
+    attribution: "&copy; <a href='http://basemap.at'>Basemap.at</a>"
+})};
+    }
+
+    function getPunkteAlongTour(tid) {
+        let spinner = '<div class="preloader-wrapper small active" style="display: inline-block">' +
+            '                <div class="spinner-layer spinner-blue-only">' +
+            '                    <div class="circle-clipper left">' +
+            '                        <div class="circle"></div>' +
+            '                    </div>' +
+            '                    <div class="gap-patch">' +
+            '                        <div class="circle"></div>' +
+            '                    </div>' +
+            '                    <div class="circle-clipper right">' +
+            '                        <div class="circle"></div>' +
+            '                    </div>' +
+            '                </div>' +
+            '            </div>';
+        $("#PunkteAlongTour").html('<hr class="mt-4 mb-4"/><h3 class="mb-0" style="float: left;">Knotenpunkte: ' + spinner + '</h3>');
+        $.post("routing/getdata.php", {
+            cat: 'getPunkteAlongTour',
+            id: tid,
+            seq: 50,
+            rad: 51
+        }, function (data) {
+            let obj = $.parseJSON(data);
+            PunkteAlongTour = obj;
+            let html = "<hr class='mt-4 mb-4'/><h3 class=\"mb-0\" style='float: left;'>Knotenpunkte:</h3>";
+            let count = 0;
+            $.each(obj, function (key, value) {
+                let img = docRoot + "_custom/img/fietseknotenpunkte/" + value["nr"] + "_aktiv.svg";
+                html += "<span style='float: left;text-align: center;padding:5px;'><img src='" + img + "' style='height: 30px;'/><br><span class=\"badge badge-light\">" + value["km"] + " km</span></span>";
+                count++;
+            })
+            if (count) {
+                $("#PunkteAlongTour").html(html + "<br style='clear: both;margin-top: 100px;'>");
+            } else {
+                $("#PunkteAlongTour").html('');
+            }
+        });
+    }
+</script>
+
+
+    <header >
+                        <nav class="navbar fixed-top navbar-expand-md navbar-light white double-nav scrolling-navbar" style="
+">
+
+            <div class="float-left">
+            </div>
+
+            <div class="mr-auto">
+                <span class="d-none d-md-inline-block">
+                                        <div class="btn-group btn-group-sm ml-4" role="group" title="Zurück">
+                        <button type="button" class="btn btn-primary" id="backbutton"><i class="fa fa-arrow-left" aria-hidden="true"></i> Zurück</button>
+                    </div>                                 
+                                        <span id="dynamicContentWrapper-mainNavbar2"></span>
+                </span>
+            </div>
+
+            <ul class="nav navbar-nav">
+    <li>
+        <div class="btn-group btn-group-sm" data-toggle="buttons">
+            <button type="button" class="btn btn-primary" id="merkliste" ><i class="fa fa-heart" aria-hidden="true"></i>
+                <span class="hidesmall">Merkzettel (<span id="merkzettelcount">0</span>)</span></button>
+        </div>
+    </li>
+</ul>
+<script>
+    $('#merkliste').on('click', function (e) {
+        location.href = "/gastein/merkliste.php";
+    });
+</script>
+<!--
+<ul class="nav navbar-nav">
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLinkLang" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="icon-globe"></span>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" titleledby="navbarDropdownMenuLinkLang">
+            <a class="dropdown-item" href="/gastein/impressum.php">Deutsch</a>
+            <a class="dropdown-item" href="/gastein/datenschutz.php">Englisch</a>
+        </div>
+    </li>
+</ul>
+-->
+<ul class="nav navbar-nav">
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuContent" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i class="icon-home" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" titleledby="navbarDropdownMenuContent">
+                            <a class="dropdown-item" href="/gastein/index.php">Home</a>
+                <hr />
+                                        <a class="dropdown-item" href="/gastein/suche_tour.php">Suche Tour</a>
+                                                                                                        </div>
+    </li>
+</ul>
+<ul class="nav navbar-nav">
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuInfo" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i class="icon-Info" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" titleledby="navbarDropdownMenuInfo">
+            <a class="dropdown-item" href="/gastein/impressum.php">Impressum</a>
+            <a class="dropdown-item" href="/gastein/datenschutz.php">Datenschutzerklärung</a>
+        </div>
+    </li>
+</ul>
+
+        </nav>
+        <script>
+            $('#backbutton').on('click', function (e) {
+                window.history.back();
+            });
+        </script>
+            </header>
+<main>
+
+    <div class="main-wrapper">
+        <div class="container-fluid" style="margin-top: 70px;">
+
+            <div class="row">
+                <div class="col-md-12">
+
+                    <section>
+
+                        <div class="">
+
+                            <section class="section" style="margin-top: 60px;">
+
+                                <div class="row"  >
+                                    <div class="col-md-12">
+
+    <div class="card card-cascade wider my-4">
+
+        <div class="view view-cascade overlay">
+                        <div class="row row-eq-height three-sections">
+                <div class="gflexcol align-self-stretch tile-outer col-12 col-md-8" style="padding:0;">
+
+                    <div class="gtilehead" style="margin-right: 1px; position: relative;">
+                        <div id="ImageGallery" class="carousel slide" data-ride="carousel">
+                                                        <div class="carousel-inner" role="listbox">
+                                <div class="carousel-item active"><div class="carousel-blur" style="background-image: url('https://image.tourinfra.com/fit?stripmeta=true&width=1220&height=610&type=jpeg&url=https%3A%2F%2Fimg.tourinfra.com%2Ftourinfra%2Ftours%2F206180%2Fimages%2FsP3XGsZFpCkACZthje7UKm9NgfVsSoTTZyOxQwNq.jpeg');"></div><img class="d-block img-fluid carousel-image-no-scale-aside" src="https://image.tourinfra.com/fit?stripmeta=true&width=1220&height=610&type=jpeg&url=https%3A%2F%2Fimg.tourinfra.com%2Ftourinfra%2Ftours%2F206180%2Fimages%2FsP3XGsZFpCkACZthje7UKm9NgfVsSoTTZyOxQwNq.jpeg" style="z-index:3;"/>
+                <div class="carousel-caption d-none d-md-block">
+                    <h5></h5>
+                    <p>&copy; </p>
+                </div>
+            </div>                            </div>
+                            
+                        </div>
+                        
+            <!-- Award-Bilder Overlay -->
+                                </div>
+
+                </div>
+
+                <div class="gflexcol align-self-stretch tile-outer col-0 col-md-4" style="padding:0;">
+
+                    <a class="gtilehead" style="height:100%; margin-bottom:1px;background-position: center;background-size: cover; background-image: url(https://smap.tourinfra.com/v1/map/tour/206180/template/default/style/static-map-winter-no-winter-elemente/width/430/height/480/ratio/1.webp)"
+                        href="#mapanchor" >
+
+                        <div class="padding">
+
+                        </div>
+                    </a>
+
+                                    </div>
+            </div>
+        </div>
+
+        
+
+        <div class="card-body card-body-cascade text-center">
+
+            <h1 class="card-title">
+                 <img src='/_global/img/loipen/v1/zustand_s4.svg' style='width: 1.3em;' alt='Skating: Geschlossen'>                 <strong>Böckstein Loipe schwer   </strong>
+            </h1>
+
+            <h5>
+                                 <img src='/_global/img/pins/langlauf_4_skating.svg' style='width: 1.3em;'>                 <span class="font-weight-bold pb-1">Langlauf</span>
+                <!-- | <i class="fa fa-play-circle-o playbutton" aria-hidden="true"></i>-->
+            </h5>
+
+                            <p class="card-text" style="background: #eee;padding: 15px;">
+                    <strong>Aktuelle Bedingung: </strong> Letzte Änderung: 07.03.2026 / 08:00<br><strong>Präparierung: </strong>Skating	0 / 3.5 km<br><strong>Status: </strong>Skating: Geschlossen                </p>
+
+                            <hr/>
+                <p class="card-text">
+                    <strong>Loipe Bad Gastein - Böckstein</strong>
+                </p>
+
+                <hr/>
+                        <div class="row text-left">
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                <span class="detPadLine" title="">
+                    <span class="badge badgeS4">schwer</span></span>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                    <span class="detPadLine"><i class="icon-dauer"></i> Dauer 01:00 h</span>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                    <span class="detPadLine"><i class="icon-Strecke1"></i> Länge 3,5 km</span>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                    <span class="detPadLine"><i class="icon-hoehenmeter"></i> Höhenmeter 103 hm</span>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                    <span class="detPadLine"><i class="icon-Tiefpunkt1"></i> Tiefpunkt 1086 m</span>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+                    <span class="detPadLine"><i class="icon-Hochpunkt1"></i> Hochpunkt 1130 m</span>
+                </div>
+                <br>
+                
+                
+                <div class="col-6 col-md-3 col-lg-4 detPad">
+    <span class="detPadLine"><i class="icon-anlagenart" title="Anlagen Art"></i> Ausgewiesene Loipe</span>
+</div>
+<div class="col-6 col-md-3 col-lg-4 detPad">
+    <span class="detPadLine"><i class="icon-Loipenart" title="Loipen Art"></i> Skating</span>
+</div>
+            </div>
+            <span class="detPadLine" style="text-align: left;"><i class="icon-location"></i> Hauptstartort: Bad Gastein / <a href="#toTabs" id="ausgangspunkt">B&ouml;ckstein/Hirschau</a></span>
+            
+            <script>
+                $(document).ready(function () {
+                    $("#ausgangspunkt").click(function (e) {
+                        $('.nav-tabs a[href="#tAnfahrt"]').click();
+                    });
+                    $("#3dlink").click(function (e) {
+                        $('.nav-tabs a[href="#FlugContent"]').click();
+                    });
+                });
+            </script>
+
+            <span class='badge badge-light mr-1'>Einkehrmöglichkeit</span><span class='badge badge-light mr-1'>Kostenfrei</span><span class='badge badge-light mr-1'></span>
+                            <hr/>
+                <h6 class="font-weight-bold py-2">Lawinensituation: <a href="http://www.lawine.salzburg.at/" target="_blank">Hier klicken</a></h6>
+
+                                        <hr/>
+            <h6 class="font-weight-bold py-2">Beste Jahreszeit</h6>
+
+            <div class="row">
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarGreen"
+                     title="Geeignet">Jan
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarGreen"
+                     title="Geeignet">Feb
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarGreen"
+                     title="Geeignet">Mär
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarOrange"
+                     title="Witterungsbedingt">Apr
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Mai
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Jun
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Jul
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Aug
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Sept
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarRed"
+                     title="Ungeeignet">Okt
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarOrange"
+                     title="Witterungsbedingt">Nov
+                </div>
+                <div class="col-6 col-md-3 col-lg-1 p-2 brdrwhite white-text calendarGreen"
+                     title="Geeignet">Dez
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+</div>                                </div>
+                                    <div class="row" style="margin-left: 4%; margin-right: 4%;">
+    <div class="col-md-12">
+    <h4>Tourbeschreibung:</h4>
+    <p><span>Die Loipe zwischen Bad
+Gastein und Böckstein ist eine sportliche Herausforderung für fortgeschrittene
+Läufer. Es sind ca. 100 Höhenmeter auf einer 3,5 Kilometer Schleife zu bewältigen.<br>
+<br>
+Parkmöglichkeiten: Kostenlose Parkmöglichkeiten befinden sich direkt an
+den Startpunkten der Loipe in Böckstein und beim Parkplatz Hirschau</span></p>        <div id="PunkteAlongTour">
+
+        </div>
+    </div>
+</div>
+
+                                <hr class="mt-4 mb-4" id="mapanchor"/>
+                                                                        <div class="col-md-12">
+    <div class="d-none d-md-block" id="Kartenelemente">
+        <div class="well well-sm">
+
+            <div class="btn-group">
+                <div class="dropdown">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown">Bilder</button>
+                    <ul class="dropdown-menu" role="menu">
+                                                    <li><a href="javascript:;" class="mapinfo" id="webcam"><span class="icon-uncheck"></span> Webcams</a>
+                            </li>                                                <li><a href="javascript:;" class="mapinfo" id="tourbilder"><span class="icon-uncheck"></span> Tourbilder</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown">Streckeninfos</button>
+                    <ul class="dropdown-menu" role="menu">
+                        <li><a href="javascript:;" class="mapinfo" id="ntours"><span class="icon-uncheck"></span> Touren</a></li>
+                        <li><a href="javascript:;" class="mapinfo" id="kms"><span class="icon-uncheck"></span> Kilometer</a></li>
+                        
+                                                    <li><a href="javascript:;" class="mapinfo" id="varianten"><span class="icon-uncheck"></span> Varianten</a></li>
+                                            </ul>
+                </div>
+
+                                <div class="dropdown" id="overlays">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown">Zusatzinfos</span></button>
+                    <ul class="dropdown-menu" role="menu" id="karteninfo">
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="geocMap" class="mapwithoutinfo"></div>
+        <div id="elevation-div" style=""></div> 
+        <div id="routeCoords" class="hidden"></div>
+
+
+    <div id="ajaxLoader" class="hidden"><img src="/_global/images/gleichbleibend/ajax/ajaxloadersmall.gif" width="16" height="16"/></div>
+    <div id="hashlink" class="hidden"></div>
+    <div id="routeId" class="hidden">206180</div>
+    <div id="overlayinfos" class="hidden"></div>
+
+</div>
+
+
+
+                                                                    <style>
+    .nav-justified .nav-item {
+        width: inherit !important;
+        margin-bottom: -1px;
+    }
+</style>
+
+<a id="toTabs"></a>
+
+<hr class="between-sections mt-4 mb-4">
+<ul class="nav nav-tabs nav-justified navkeepmobile">
+            <li class="nav-item"><a class="nav-link active" href="#tVarianten" data-toggle="tab"><span class="fa fa-list-ol"></span> <span class="d-none d-lg-inline">Varianten</span></a></li>
+                <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tHoehe" role="tab"><span class="icon-hoehenprofil_generieren"></span> <span
+                            class="d-none d-lg-inline">Höhenprofil</span></span></a>
+            </li>
+                    <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tDownloads" role="tab"><i class="fa fa-download"></i> <span class="d-none d-lg-inline">Download</span></a>
+            </li>
+                    <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tAnfahrt" onclick="initAnfahrtsmap();" role="tab"><i class="fa fa-car"></i> <span
+                            class="d-none d-lg-inline">Anfahrt</span></a>
+            </li>
+                    </ul>
+
+<div class="tab-content card">
+
+            <div class="tab-pane in show active" id="tVarianten">
+            <div class="row" style="margin-top:7px; padding-top:7px; border-top:1px dotted #cccccc;">
+
+    <div class="col-sm-2">
+        <a href="/gastein/details.php?id=206173"><img src="https://image.tourinfra.com/crop?stripmeta=true&type=webp&width=600&height=400&url=https://img.tourinfra.com/tourinfra/tours/206173/images/Sz0MlVOptBMb7hKLiNCY1gsSOBO9ZTpptrmJRlcQ.jpeg" border="0" style="width: 100%;" /></a>
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+
+    <div class="col-sm-6">
+        <i class="fas fa-search" onclick="document.location+='#mapanchor';map.fitBounds(varianten[0].getBounds());"></i> 
+        <a href="/gastein/details.php?id=206173"><strong>Böcksteinloipe mittel</strong></a><br />
+        Startort: Bad Gastein<br />
+        Loipe Bad Gastein - Böckstein        
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+    
+    <div class="col-sm-4">
+        <div class="row">    
+
+            <div class="col">
+                <p><i class="icon-Strecke1 pr-1"></i> 5 km</p>
+                <p><i class="icon-dauer pr-1"></i> 00:31 h</p>
+                <p><span class="badge badgeS3">Mittel</span></p>
+            </div>
+        
+            <div class="col">
+                <p><i class="icon-hoehenmeter pr-1"></i> 33 hm</p>
+                <p><i class="icon-Hochpunkt1 pr-1"></i> 1111 m</p>
+                <p><i class="icon-Tiefpunkt1 pr-1"></i> 1087 m</p>
+            </div>
+            
+        </div>
+    </div>
+
+</div>
+<div class="row" style="margin-top:7px; padding-top:7px; border-top:1px dotted #cccccc;">
+
+    <div class="col-sm-2">
+        <a href="/gastein/details.php?id=218103"><img src="https://image.tourinfra.com/crop?stripmeta=true&type=webp&width=600&height=400&url=https://img.tourinfra.com/tourinfra/tours/218103/images/CPgTJOHrMqQrnJQFg2PUSzPeyvgw3sbHrzSitLh8.jpeg" border="0" style="width: 100%;" /></a>
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+
+    <div class="col-sm-6">
+        <i class="fas fa-search" onclick="document.location+='#mapanchor';map.fitBounds(varianten[1].getBounds());"></i> 
+        <a href="/gastein/details.php?id=218103"><strong>Böckstein Flutlichtloipe</strong></a><br />
+        Startort: Bad Gastein<br />
+        Flutlichtloipe Böckstein        
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+    
+    <div class="col-sm-4">
+        <div class="row">    
+
+            <div class="col">
+                <p><i class="icon-Strecke1 pr-1"></i> 2 km</p>
+                <p><i class="icon-dauer pr-1"></i> 00:15 h</p>
+                <p><span class="badge badgeS3">Mittel</span></p>
+            </div>
+        
+            <div class="col">
+                <p><i class="icon-hoehenmeter pr-1"></i> 27 hm</p>
+                <p><i class="icon-Hochpunkt1 pr-1"></i> 1116 m</p>
+                <p><i class="icon-Tiefpunkt1 pr-1"></i> 1100 m</p>
+            </div>
+            
+        </div>
+    </div>
+
+</div>
+<div class="row" style="margin-top:7px; padding-top:7px; border-top:1px dotted #cccccc;">
+
+    <div class="col-sm-2">
+        <a href="/gastein/details.php?id=218105"><img src="https://image.tourinfra.com/crop?stripmeta=true&type=webp&width=600&height=400&url=https://img.tourinfra.com/tourinfra/tours/218105/images/j1pTwH4QDYj1H75G0k1hHpyvcnkAhjLIAnkeWlMR.jpeg" border="0" style="width: 100%;" /></a>
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+
+    <div class="col-sm-6">
+        <i class="fas fa-search" onclick="document.location+='#mapanchor';map.fitBounds(varianten[2].getBounds());"></i> 
+        <a href="/gastein/details.php?id=218105"><strong>Böckstein Hundeloipe Ullmannwiese</strong></a><br />
+        Startort: Bad Gastein<br />
+        Hundelanglaufloipe Ullmannwiese        
+    </div>
+    
+    <div style="height:10px;" class="hidden-lg hidden-md hidden-sm"></div>
+    
+    <div class="col-sm-4">
+        <div class="row">    
+
+            <div class="col">
+                <p><i class="icon-Strecke1 pr-1"></i> 2 km</p>
+                <p><i class="icon-dauer pr-1"></i> 00:15 h</p>
+                <p><span class="badge badgeS2">Leicht</span></p>
+            </div>
+        
+            <div class="col">
+                <p><i class="icon-hoehenmeter pr-1"></i> 18 hm</p>
+                <p><i class="icon-Hochpunkt1 pr-1"></i> 1104 m</p>
+                <p><i class="icon-Tiefpunkt1 pr-1"></i> 1094 m</p>
+            </div>
+            
+        </div>
+    </div>
+
+</div>
+        </div>
+                <div class="tab-pane fade" id="tHoehe" role="tabpanel">
+                <br>
+<img src="https://img.tourinfra.com/tourinfra/tours/206180/profiles/profil_206180.svg" style="max-width:800px;width:100%;" border="0" id="hp"/>            </div>
+                    <div class="tab-pane fade" id="tDownloads" role="tabpanel">
+                <!-- Nav tabs -->
+<div class="row">
+    <div class="col-md-3">
+        <ul class="nav md-pills pills-custom flex-column" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#panelgps" role="tab"><i class="fas fa-download ml-2"></i> GPS-Daten
+
+                </a>
+            </li>
+            
+            
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#panelfold" role="tab"><span class="icon-falt-pdf"></span> Faltplan
+
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#panelsingle" role="tab"><span class="icon-single-pdf"></span> Single PDF
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#panelmulti" role="tab"><span class="icon-multi-pdf"></span> Multi PDF
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="col-md-9">
+        <!-- Tab panels -->
+        <div class="tab-content vertical">
+            <!-- Panel 1 -->
+            <div class="tab-pane fade in show active" id="panelgps" role="tabpanel">
+                <p>Alle Angaben wurden mit größter Sorgfalt erhoben. Die Angaben erfolgen ohne Gewähr und erheben nicht den Anspruch auf Vollständigkeit. Die Verwendung der Daten
+                    hat eigenverantwortlich zu erfolgen. Informieren Sie sich vor Beginn der Tour über die Wetterverhältnisse. Bitte beachten Sie darüber hinaus die Informationen
+                    oder Beschilderung vor Ort und berücksichtigen Sie, dass die Benutzung von Privatstraßen, insbesondere Forststraßen, landwirtschaftlichen Güterwegen und
+                    Wanderwegen rechtlichen Beschränkungen unterliegen kann.</p>
+
+                <p>Die Daten dürfen zum privaten Gebrauch verwendet und weitergegeben werden. Die Daten sind Teil des Tourennetzwerk geo-coaching und durch Urheberrechte von
+                    green-solutions und Partnern urheberrechtlich belegt. Es ist nicht gestattet, die Daten auf kommerziell betriebenen Webseiten oder Tauschplattformen anzubieten
+                    oder daraus kommerzielle Produkte zu entwickeln.</p>
+
+                <input id="showDownload" name="DownloadFreigabe" type="checkbox" value="1" class="form-check-input"/>
+                <label for="showDownload" style="font-weight: bold;font-size: 1.4em;">Hier geht es zu den GPS-Daten. Ich akzeptiere die Bedingungen.</label>
+                <div id="downloads" class="hidden">
+                    <hr/>
+                    <a onclick="getDownload('kml');return false;" href="#"><i class="fa fa-download" aria-hidden="true"></i> KML</a><br/>
+                    <a onclick="getDownload('gpx_active');return false;" href="#"><i class="fa fa-download" aria-hidden="true"></i>
+                        GPX</a><br/>
+
+                    <hr/>
+
+                    <p>Sie müssen Cookies akzeptieren im Browser einstellen um GPS-Daten herunterladen zu können. Andernfalls erscheint die Meldung Download expired. Ebenfalls wird die Verwendung von Chrome oder Edge empfohlen da andere Browser(Safari) den Downlad blockieren können.</p>
+                    <p>Haftungsausschluss: Die Verwendung der Daten hat eigenverantwortlich zu erfolgen.
+                        Vor dem Start der Tour sind die örtlichen Gegebenheiten wie Pistensperrungen, Lawinensituation, Wetter und weitere Faktoren zu beachten.
+                        Den Anweisungen von Personal vor Ort ist unbedingt Folge zu leisten.</p>
+                </div>
+            </div>
+            <script>
+                function getDownload(mode){
+                    var baseurl="/gastein/inc/download.php?routing&t=";
+                    var url=baseurl+mode+"&d="+tid;
+                    window.open(url, '_blank');
+                }
+            </script>
+            <!-- Panel 1 -->
+            <!-- Panel 2 -->
+            <div class="tab-pane fade" id="panelroadbook" role="tabpanel">
+                <p><span style='font-size: 2em;position:relative;top:5px;' class="icon-PDF"></span> <a href="" target="_blank"
+                                                                                                       style="font-weight: bold;font-size: 1.4em;">Download
+                        Roadbook</a></p>
+            </div>
+            <!-- Panel 2 -->
+            <!-- Panel 3 -->
+                       <div class="tab-pane fade" id="panelfold" role="tabpanel">
+                <p>Alle Angaben wurden mit größter Sorgfalt erhoben. Die Angaben erfolgen ohne Gewähr und erheben nicht den Anspruch auf Vollständigkeit.</p>
+
+                <p>Das Falt-PDF eignet sich für kürzere Touren und ist besonders durch die Faltung sehr platzsparend in der Hosentasche oder Trikot unterzubringen.</p>
+
+                <input id="pdfemailchkfold" name="pdfemailchkfold" type="checkbox" value="1" class="form-check-input"/>
+                <label for="pdfemailchkfold" ><input type="text" id="pdfemailtextfold" name="pdfemailtextfold" placeholder="An diese E-Mail verschicken" disabled></label>
+                <br>
+                <a onclick="getPDF('fold');return false;" href="#"  type="button" id="pdfbuttonfold" class="btn btn-primary"><i
+                            class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen</a>
+            </div>
+            <!-- Panel 3 -->
+            <!-- Panel 3 -->
+            <div class="tab-pane fade" id="panelsingle" role="tabpanel">
+                <p>Alle Angaben wurden mit größter Sorgfalt erhoben. Die Angaben erfolgen ohne Gewähr und erheben nicht den Anspruch auf Vollständigkeit.</p>
+
+                <p>Das Single-PDF eignet sich für kürzere Touren und ist im Vergleich zum Falt-PDF in einer klassischem Aufbau gehalten.</p>
+
+                <input id="showExternalLinksSingle" name="showExternalLinksSingle" type="checkbox" value="1" class="form-check-input"/>
+                <label for="showExternalLinksSingle" >externe Inhalte anzeigen</label><br>
+                <input id="showPoisSingle" name="showPoisSingle" type="checkbox" value="1" class="form-check-input" checked/>
+                <label for="showPoisSingle" >Punktdaten anzeigen</label><br>
+                <input id="pdfemailchksingle" name="pdfemailchksingle" type="checkbox" value="1" class="form-check-input"/>
+                <label for="pdfemailchksingle" ><input type="text" id="pdfemailtextsingle" name="pdfemailtextsingle" placeholder="An diese E-Mail verschicken" disabled></label>
+                <br>
+                <a onclick="getPDF('single');return false;" href="#"  type="button" id="pdfbuttonsingle" class="btn btn-primary"><i
+                            class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen</a>
+            </div>
+            <!-- Panel 3 -->
+            <!-- Panel 3 -->
+            <div class="tab-pane fade" id="panelmulti" role="tabpanel">
+                <p>Alle Angaben wurden mit größter Sorgfalt erhoben. Die Angaben erfolgen ohne Gewähr und erheben nicht den Anspruch auf Vollständigkeit.</p>
+
+                <p>Das Multi-PDF eignet sich für längere Touren. Der Aufbau erlaubt eine Abbildung längerer Tourenbeschreibungen und eine görßere Kartendarstellung.</p>
+                                <input id="pdfimages" name="pdfimages" type="checkbox" value="1" class="form-check-input"/>
+                <label for="pdfimages" >Mit Streckenbildern</label><br>
+                                <input id="pdfresolution" name="pdfresolution" type="checkbox" value="1" class="form-check-input"/>
+                <label for="pdfresolution" >Maßstab</label><br>
+                <input id="showExternalLinksMulti" name="showExternalLinksMulti" type="checkbox" value="1" class="form-check-input"/>
+                <label for="showExternalLinksMulti" >externe Inhalte anzeigen</label><br>
+                <input id="showPoisMulti" name="showPoisMulti" type="checkbox" value="1" class="form-check-input" checked/>
+                <label for="showPoisMulti" >Punktdaten anzeigen</label><br>
+                <div style="display: none;" class="btn-group btn-group-toggle" data-toggle="buttons" id="resolutions">
+                </div>
+                <input id="pdfemailchkmulti" name="pdfemailchkmulti" type="checkbox" value="1" class="form-check-input"/>
+                <label for="pdfemailchkmulti" ><input type="text" id="pdfemailtextmulti" name="pdfemailtextmulti" placeholder="An diese E-Mail verschicken" disabled></label>
+                <br>
+                <a onclick="getPDF('multi');return false;" href="#"  type="button" id="pdfbuttonmulti"
+                   class="btn btn-primary"><i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen</a>
+            </div>
+            <!-- Panel 3 -->
+        </div>
+    </div>
+</div>
+<!-- Nav tabs -->
+
+<script>
+
+        $("#pdfresolution").change(function() {
+            if($(this).is(":checked")) {
+                $.getJSON(docRoot + "inc/ajax.php",
+                    {ajaxtype: 'getresolutions', id: 206180},
+                    function (data) {
+                        info="";
+                        var first=true;
+                        for (j = 0; j < data.length; j++) {
+                            var id=data[j]["id"];
+                            var name=data[j]["name"];
+                            var anz=data[j]["anz"];
+
+                            info+='<label class="btn btn-primary';
+                            if(first){
+                                info+= ' active ';
+                            }
+                            info+='"><input type="radio" name="resolution" id="resolution'+id+'" value="'+id+'"';
+
+                            if(first){
+                                info+= ' checked ';
+                                first=false;
+                            }
+
+                            info+='><strong>1:'+name+'</strong><br>'+anz+' Seite';
+                            if(anz>1){
+                                info+= "n";
+                            }
+                            info+='</label>';
+                        }
+                        info+='<br><br>';
+                        $("#resolutions").css('display', 'block');;
+                        $("#resolutions").html(info);
+                });
+            }else{
+                $("#resolutions").hide();
+            }
+        });
+        $("#pdfemailchkmulti").change(function() {
+            if($(this).is(":checked")) {
+                $("#pdfemailtextmulti").prop('disabled', false);
+                $("#pdfbuttonmulti").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und versenden');
+            }else{
+                $("#pdfemailtextmulti").prop('disabled', true);
+                $("#pdfemailtextmulti").val("");
+                $("#pdfbuttonmulti").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen');
+            }
+        });
+
+        $("#pdfemailchksingle").change(function() {
+            if($(this).is(":checked")) {
+                $("#pdfemailtextsingle").prop('disabled', false);
+                $("#pdfbuttonsingle").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und versenden');
+            }else{
+                $("#pdfemailtextsingle").prop('disabled', true);
+                $("#pdfemailtextsingle").val("");
+                $("#pdfbuttonsingle").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen');
+            }
+        });
+
+        $("#pdfemailchkfold").change(function() {
+            if($(this).is(":checked")) {
+                $("#pdfemailtextfold").prop('disabled', false);
+                $("#pdfbuttonfold").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und versenden');
+            }else{
+                $("#pdfemailtextfold").prop('disabled', true);
+                $("#pdfemailtextfold").val("");
+                $("#pdfbuttonfold").html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen');
+            }
+        });
+
+
+    function getPDF(mode){
+        var baseurl="https://print.tourinfra.com/pdf/create/tour/206180/";
+        var suffix="?vid_key=f457c545a9ded88f18ecee47145a72c0_leaflet&type=pdfreactor&map=js";
+        var zusatz="";
+        var mail="";
+
+
+
+         if(mode==="multi"){
+            if($('#pdfimages').is(":checked")){
+                zusatz+="&showImages=true";
+            }
+            if($('#showExternalLinksMulti').is(":checked")){
+                zusatz+="&showExternalLinks=true";
+            }
+            if($('#pdfresolution').is(":checked")){
+                let val=$("input[name='resolution']:checked").val();
+                if(val) {
+                    zusatz += "&resolution=" + val;
+                }
+            }
+        }
+        if(mode==="single"){
+            if($('#showExternalLinksSingle').is(":checked")){
+                zusatz+="&showExternalLinks=true";
+            }
+        }
+
+        // Punktdaten (POIs) auf der Karte, je Reiter abschaltbar (tourinfra#600)
+        if(!$('#showPois'+mode.charAt(0).toUpperCase()+mode.slice(1)).is(":checked")){
+            zusatz+="&hidePois=true";
+        }
+
+        if($('#pdfemailchk'+mode).is(":checked")){
+            var adresse=$.trim($("#pdfemailtext"+mode).val());
+            if(adresse===""){
+                $('#panel' + mode).append("<p class='failure'>Bitte eine E-Mail-Adresse eingeben.</p>");
+                $("#pdfemailtext" + mode).focus();
+                return;
+            }
+            mail="&email="+encodeURIComponent(adresse);
+        }
+
+        var url=baseurl+mode+suffix+zusatz+mail;
+        if(mail==""){
+            window.open(url, '_blank');
+        }else{
+            $.getJSON(url,  function(data) {
+                if(data["status"]=="ok") {
+                    $('#pdfemailchk' + mode).prop("checked", false);
+                    $('#panel' + mode).append("<p class='success'>PDF wurde verschickt.</p>");
+                    $("#pdfemailtext" + mode).prop('disabled', true);
+                    $("#pdfemailtext" + mode).val("");
+                    $("#pdfbutton" + mode).html('<i class="fas fa-download ml-2" aria-hidden="true"></i> PDF generieren und herunterladen');
+                }else{
+                    $('#pdfemailchk' + mode).prop("checked", false);
+                    $('#panel' + mode).append("<p class='failure'>Fehler beim verschicken der PDF.</p>");
+                }
+
+            }).fail(function() {
+                $('#pdfemailchk' + mode).prop("checked", false);
+                $('#panel' + mode).append("<p class='failure'>Fehler beim verschicken der PDF.</p>");
+            });
+        }
+
+    }
+
+</script>            </div>
+                    <div class="tab-pane fade" id="tAnfahrt" role="tabpanel">
+                <div>
+        </div>
+<script>
+    var dirmap = null;
+    var routingicon = null;
+
+    function initAnfahrtsmap() {
+
+        if (dirmap == null) {
+            dirmap = L.map('dirmap', {
+                center: [47.090772301092, 13.115508423089],
+                zoom: 10
+            });
+
+            L.maplibreGL({
+                style: 'https://vector.tourinfra.com/styles/main/styles/sommer.json',
+                attribution: "Powered by <a href='https://tourinfra.com/' target='_blank'>tourinfra &reg;</a> | Map data by &copy; <a href='http://www.green-solutions.info/' target='_blank'>green-solutions</a>, <a href='http://www.openstreetmap.org/copyright' target='_blank'>OSM &amp; Contributors</a>"
+            }).addTo(dirmap);
+/*            L.tileLayer('https://map.tourinfra.com/tiles/gs_sommer_red/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: "Powered by <a href='https://tourinfra.com/' target='_blank'>tourinfra &reg;</a> | Map data by &copy; <a href='http://www.green-solutions.info/' target='_blank'>green-solutions</a>, <a href='http://www.openstreetmap.org/copyright' target='_blank'>OSM &amp; Contributors</a>"
+            }).addTo(dirmap);*/
+
+            routingicon = L.icon({
+                iconUrl: docRoot + '/images/icons/pin.svg',
+                iconAnchor: [14, 27],
+                iconSize: [24, 27]
+            });
+
+            L.marker(47.090772301092, 13.115508423089, {icon: routingicon});
+
+            L.Routing.control({
+                waypoints: [
+                    null,
+                    L.latLng(47.090772301092, 13.115508423089)
+                ],
+                createMarker: function (i, wp) {
+                    return L.marker(wp.latLng, {
+                        draggable: true,
+                        icon: routingicon
+                    });
+                },
+                routeWhileDragging: true,
+                geocoder: L.Control.Geocoder.nominatim(),
+                language: 'de'
+            }).addTo(dirmap);
+            setTimeout(function () {
+                dirmap.invalidateSize(true);
+            }, 500);
+
+
+        }
+
+
+    }
+</script>
+
+<div id="dirmap" style="position:relative;width: 100%; height: 580px;"></div>
+            </div>
+                    
+    
+
+
+</div>
+
+<hr class="between-sections mt-4 mb-4">
+
+
+                                <!--<h2 class="h1-responsive font-weight-bold text-center my-5">Touren in der Nähe</h2>-->
+
+                                                                <ul class="nav nav-tabs nav-justified">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="tab" href="#tntours" role="tab">Touren in der Nähe</a>
+                                    </li>
+                                    <li class="nav-item" id="lstours">
+                                        <a class="nav-link" data-toggle="tab" href="#tstours" role="tab">Ähnliche Touren</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content card">
+                                    <div class="tab-pane fade in show active" id="tntours" role="tabpanel">
+
+                                        <div class="card-group" id="cntours">
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tstours" role="tabpanel">
+                                        <div class="card-group" id="cstours">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                    <hr class="between-sections mt-4 mb-4">
+                                
+                                <div class="panel panel-default" id="poilisttourpois" style="display:none">
+<div class="panel-heading">Highlights entlang der Tour</div>
+<div class="panel-body">
+</div>
+</div>
+
+
+                                
+                                    <h4 class="font-weight-bold text-center my-2">Auftraggeber dieser Tour</h4>
+
+    <div class="row justify-content-md-center">
+        <div class="col col-md-3"><a target="_blank" href="https://"><img style="width: 100%;"
+                                                                                                        src="https://img.tourinfra.com/tourinfra/kunden/307/profile/avatar/uryy30glZtUbDGLq6ZBDp3snhG9rfkE9JDm7ByN3.png"
+                                                                                                        title="Gasteinertal Tourismus GmbH"></a></div>
+    </div>
+
+
+
+                                <!--<h4 class="font-weight-bold text-center my-2">Auftraggeber dieser Tour</h4>
+
+                                <p class="text-center">Max Mustermann 2000</p>-->
+
+                            </section>
+
+
+                        </div>
+
+                    </section>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script>
+    function notifyParentIframeResize() {
+        if (!window.parent) return;
+        if (!window.parent.postMessage) return;
+
+        try {
+            var h;
+            if ($.browser.msie) {
+                h = document.body.scrollHeight;
+            } else {
+                h = $('html').outerHeight(true);
+            }
+            parent.postMessage('frameworkextern.iframeresize?height=' + h, '*');
+        } catch (e) {
+        }
+    }
+    $(document).ready(function () {
+        notifyParentIframeResize();
+    });
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-migrate/1.2.1/jquery-migrate.min.js"></script>
+<script type="text/javascript" src="/_global/js/jquery/jquery-ui-1.8.20.custom.min.js"></script>
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+
+
+<script src="/_global/js/leaflet/leaflet.js"></script>
+<!--<script src="/_global/js/leaflet/google.js"></script>-->
+<script src="/_global/js/leaflet/leaflet.geometryutil.js"></script>
+<script src="/_global/js/leaflet/Marker.Rotate.js"></script>
+<script src="/_global/js/leaflet/Leaflet.label.js"></script>
+<script src="/_global/js/leaflet/easy-button.js"></script>
+<script src="/_global/js/leaflet/leaflet.markercluster-src_poi.js"></script>
+<script src="/_global/js/leaflet/leaflet-routing-machine-3.2.12/leaflet-routing-machine.js"></script>
+<script src="/_global/js/leaflet/leaflet-control-geocoder-1.6.0/Control.Geocoder.js"></script>
+<script src='/_global/js/leaflet/Leaflet.fullscreen.min.js'></script>
+<script src='/_global/js/leaflet/Leaflet.PolylineDecorator-master/dist/leaflet.polylineDecorator.js'></script>
+<script src='/_global/js/leaflet/Leaflet.Gesture-Handling/leaflet-gesture-handling.min.js'></script>
+<script src='/_global/js/yt-consent/yt-consent.js'></script>
+
+<!--<script src='/_global/js/leaflet/leaflet.elevation-0.0.4.src.js'></script>-->
+<!--<script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>-->
+<script src="https://d3js.org/d3.v5.js"></script>
+<script src='/_global/js/leaflet/leaflet-elevation.js'></script>
+
+<script type="text/javascript" src="/_global/js/jquery.places-search.js"></script>
+
+<script type="text/javascript" src="/_global/js/shariff-3.0.1/shariff.min.js"></script>
+
+<script type="text/javascript" src="/_global/js/popper.min.js"></script>
+<script type="text/javascript" src="/_global/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="/_global/js/mdb.min.js"></script>
+<script type="text/javascript" src="/_global/js/equalheights.js"></script>
+<script src="https://unpkg.com/maplibre-gl@2.2.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+
+<script type="text/javascript" src="/_global/js/javascriptDetail.js"></script>
+<script type="text/javascript" src="/_global/js/leaflet/detailkarte.js"></script>
+<script>
+        $(document).ready(function () {
+        initKarten();
+        initDetailseite();
+            });
+</script>
+</body>
+</html>

@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     # Auf dem Webspace liegt nur ein PBKDF2-Wert; das Passwort oeffnet zaehler/auswertung.php.
     zaehler_passwort: str | None = None
     zaehler_datenordner: str = ""  # leer = zaehler/daten im Web-Ordner (gesperrt)
+    # E-47: versteckte Mitmach-Seite <Seite>/mithilfe/ (nur Testseite). Leer = aus. Mindestens 12 Zeichen.
+    mithilfe_passwort: str | None = None
+    mithilfe_datenordner: str = ""  # leer = mithilfe/daten im Web-Ordner (gesperrt)
     smtp_host: str | None = None
     smtp_port: int = 465
     smtp_benutzer: str | None = None

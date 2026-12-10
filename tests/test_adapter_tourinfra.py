@@ -136,3 +136,23 @@ def test_d28_detailseite_liefert_parkplatz_schwierigkeit_und_stil():
     assert "parkplatz" not in mauth            # nur "Ausgangspunkt ist der P+R Parkplatz": keine Gebuehrangabe
     kornberg = parse_details((fx / "fichtelgebirge/2026-12-10/details-151000.html").read_text(encoding="utf-8"))
     assert (kornberg["schwierigkeit"], kornberg["technik"]) == ("mittel", "beides")
+
+
+def test_d28_schwierigkeitsstufen_stimmen_mit_den_detailseiten_ueberein():
+    """tourinfra zaehlt 2 leicht, 3 mittel, 4 schwer (vorher war alles um eine Stufe verschoben und "schwer" fehlte).
+    Echte Schnappschuesse vom 10.12.2026: Das Etikett vor "Dauer" der Detailseite gegen den Wert im Loipenmanager (Gastein)."""
+    import re
+    from pathlib import Path
+
+    from loipen.adapters.tourinfra import SCHWIERIGKEIT
+
+    fx = Path(__file__).parent / "fixtures" / "gastein"
+    manager = json.loads((fx / "2026-11-13" / "loipenmanager.json").read_text(encoding="utf-8"))
+    nach_name = {e["tourname"]: e["schwierigkeit"] for e in manager.values() if isinstance(e, dict) and e.get("tourname")}
+    erwartet = {  # Seite -> (Tourname, Etikett der Seite)
+        "206173": ("Böcksteinloipe mittel", "mittel"), "206180": ("Böckstein Loipe schwer", "schwer"),
+        "218103": ("Böckstein Flutlichtloipe", "mittel"), "218105": ("Böckstein Hundeloipe Ullmannwiese", "leicht")}
+    for seite, (name, etikett) in erwartet.items():
+        html = (fx / "2026-12-10" / f"details-{seite}.html").read_text(encoding="utf-8")
+        assert re.search(rf"{etikett}\s*(?:<[^>]+>\s*)*Dauer", html), (seite, etikett)
+        assert SCHWIERIGKEIT[nach_name[name]] == etikett, (name, nach_name[name], etikett)
