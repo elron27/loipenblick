@@ -236,6 +236,7 @@ def erzeuge(
     if mithilfe_dateien:
         for rel, inhalt in mithilfe_dateien.items():
             schreibe(rel, inhalt)
+        index["mithilfe"] = True  # Entwicklermodus: die Loipenseite laedt mithilfe/loipe.js, wenn der Browser angemeldet ist
     elif (site / "mithilfe").is_dir():
         shutil.rmtree(site / "mithilfe")  # E-47: nie auf der oeffentlichen Seite, nie ohne Passwort
     # B17: eigene Seiten je Gebiet und Loipe, Sitemap, robots.txt, IndexNow-Schluessel
