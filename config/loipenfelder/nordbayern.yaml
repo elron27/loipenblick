@@ -9,3 +9,22 @@ gebiete:
         url: https://www.nationalpark-ferienland-bayerischer-wald.de/wp-content/uploads/2022/03/ferienregion-langlaufen-winter.pdf
         geprueft_am: '2026-12-10'
         hinweis: 'Flyer der Ferienregion (Stand 2022) zur Hohenzollernloipe: "Kostenloser Parkplatz vorhanden."'
+quellen:
+  passauer-land:
+    # Beleg Gemeinde Büchlberg (Seite "Sport", Stand der Seite November 2023): "Einstieg ist in Draxing (Parkmöglichkeit am Einstieg in
+    # Draxing vorhanden)", Start gegenueber der Grossschreinerei Waldbauer. Eine Gebuehr nennt die Seite nicht.
+    '101425':
+      parken: [{name: Parkplatz am Loipeneinstieg Draxing}]
+      url: https://www.buechlberg.de/sport/
+      geprueft_am: '2026-12-10'
+      hinweis: 'Büchlberger Hügelland: Einstieg Draxing, "Parkmöglichkeit am Einstieg in Draxing vorhanden"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+        - {felder: [parkgebuehr], url: 'https://www.buechlberg.de/sport/', geprueft_am: '2026-12-10', hinweis: 'Seite nennt keine Parkgebühr'}
+    # Beleg tourinfra-Detailseite: "Hauptstartort: Geiersberg / Parkplatz am Geiersberg"; Gebuehr steht dort nicht.
+    '46377':
+      parken: [{name: Parkplatz am Geiersberg}]
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46377
+      geprueft_am: '2026-12-10'
+      hinweis: 'Detailseite nennt "Hauptstartort: Geiersberg / Parkplatz am Geiersberg"; Lage = Loipenstart (geschätzt), keine Gebühr genannt'
+      keine_angabe:
+        - {felder: [parkgebuehr], url: 'https://module.tourinfra.com/passauer-land/details.php?id=46377', geprueft_am: '2026-12-10', hinweis: 'Detailseite nennt keine Parkgebühr'}

@@ -107,7 +107,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d.get(feld) in UNBEKANNT and h.get(feld) not in UNBEKANNT:
                 d[feld] = h[feld]
                 von[feld] = {"art": "hand", **beleg}
-        for feld in h.get("keine_angabe") or []:
+        for feld in [f for f in h.get("keine_angabe") or [] if isinstance(f, str)]:
             # Ehrliche Antwort statt "unbekannt": Quelle (url) und Pruefdatum sind Pflicht (Stefan 10.12.2026).
             if h.get("url") and h.get("geprueft_am") and d.get(feld) in UNBEKANNT and feld not in ("parkplatz", "parkgebuehr"):
                 d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
@@ -141,7 +141,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
         d["felder_von"] = {**(d.get("felder_von") or {}), "parken": {"art": "quelle", "url": h0.get("url"),
                                                                     "geprueft_am": h0.get("geprueft_am")}}
     for h in quellen:
-        for e in h.get("keine_angabe") or []:
+        for e in [e for e in h.get("keine_angabe") or [] if isinstance(e, dict)]:
             beleg = {k: e[k] for k in ("url", "geprueft_am", "hinweis") if e.get(k)}
             for feld in e.get("felder") or []:
                 d.setdefault("keine_angabe", {}).setdefault(feld, beleg)
