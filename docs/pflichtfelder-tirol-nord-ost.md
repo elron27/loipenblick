@@ -45,8 +45,7 @@ Seit „Quelle nennt keine Angabe, geprüft am …“ zählt, ist die Prüfung b
 | Feld | belegte Lücke Ausgang 10.12. | nach Handrecherche |
 | --- | ---: | ---: |
 | Parkgebühr | 211 | 211 |
-<<<<<<< HEAD
-| Rundkurs | 212 | 205 |
+| Rundkurs | 212 | 204 |
 | Flutlicht | 94 | 70 |
 | Schwierigkeit | 69 | 54 |
 | Länge | 46 | 34 |
@@ -54,13 +53,3 @@ Seit „Quelle nennt keine Angabe, geprüft am …“ zählt, ist die Prüfung b
 
 Erledigt: Pillerseetal und 17 Intermaps-/TVB-Einträge, die dieselbe Loipe wie ein tirol.at-Eintrag sind (Werte von dort, Hinweis „gleiche Loipe laut tirol.at: …“ mit Beleg-URL; Hall-Wattens, Sellraintal, Zugspitz Arena, Wildschönau, Alpbachtal, Kössen, Defereggental). Pillerseetal: Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/tirol-nord-ost.yaml`; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
 Offen und Grund: Seit der Umstellung auf „Alle Domains“ sind die Tourismusseiten erreichbar (nur innsbruck.info liefert 403). Parkgebühren nennt keine der Seiten, nur die Loipengebühr; Rundkurs ließe sich aus GPX-Verläufen der TVB-Seiten berechnen (noch nicht umgesetzt). Größte Reste: Pillerseetal (47), Wildschönau (43), Hall-Wattens (35), Kitzbühel (35), Sellraintal (34).
-=======
-| Rundkurs | 212 | 212 |
-| Flutlicht | 94 | 87 |
-| Schwierigkeit | 69 | 66 |
-| Länge | 46 | 46 |
-| Technik | 45 | 45 |
-
-Erledigt: Pillerseetal (Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/tirol-nord-ost.yaml`). Dort ist nur L13.1 (Hochfilzen) als beleuchtet genannt; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
-Offen und Grund: Wildschönau, Alpbachtal, Seefeld (seefeld.com) und Osttirol brauchen die Seiten der Tourismusverbände; wildschoenau.com antwortete am 10.12. mit HTTP 500. Hall-Wattens, Zugspitz Arena, Hohe Salve, Mieming, Innsbruck (innsbruck.info) sind in der Cloud-Umgebung nicht freigegeben. Größte Reste: Pillerseetal (47), Wildschönau (43), Hall-Wattens (35), Kitzbühel (35), Sellraintal (34).
->>>>>>> origin/main
