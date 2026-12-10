@@ -1,0 +1,3772 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="de" lang="de"  class=" c124995">
+<head>
+	<title>Onlineanmeldung Training</title>
+	
+	<meta name="description" content="Starten Sie jetzt durch im Nordic Zentrum Oberstdorf Allgäu! Nutzen Sie unsere bequeme Online-Anmeldung für Bundes- oder Landeskader, Stützpunkt oder Vereinstraining.">
+	<meta name="keywords" content="Anmeldung, Buchen, Kalender, Langlaufen, Online-Kalender, Training, Zeiten">
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+	<meta name="robots" content="index, follow">
+	<meta name="google-site-verification" content="D6LORRUWp0V6kmO6lFe2UGRKcDF-b2e86ZSYVdaPrUk">
+	<meta name="tramino-cache" content="10.12.2026 08:23:07,fresh">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+	<link rel="canonical" href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html">
+	<link rel="icon" type="image/png" sizes="16x16" href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1487245/16.png?r=1">
+	<link rel="icon" type="image/png" sizes="32x32" href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1487245/32.png?r=1">
+	<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1487245/180.png?r=1">
+	<link rel="manifest" href="/manifest.json">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2800_2256.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/824_3.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2883_1526.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/3075_180.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2862_286.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2835_61.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/3255_126.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/3030_31.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2066_90.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2887_208.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="https://tramino.s3.amazonaws.com/css/2820_349.css?r=69" type="text/css" media="all"  >
+	<link rel="stylesheet" href="/tramino/css/fullcalendar.css?r=69" type="text/css" media="all"  >
+
+		<!-- Init Consent -->
+		<script>
+		localStorage.setItem("consentPermission","false");
+		window.ConsentChecksum = "4a99fa479cfa6a9212123a06a4cd8508_v1";
+		window.consentCodeBuffer = window.consentCodeBuffer || [];
+
+		window.setConsentCookie = function( cvalue ) {
+			const d = new Date();
+			const cname = "Consent";
+			const exdays = 365;
+
+			d.setTime(d.getTime() + (exdays*24*60*60*1000));
+			let expires = "expires="+ d.toUTCString();
+			document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+			window.dispatchEvent(new CustomEvent("TraminoConsentChange"));
+		}
+
+		window.getConsentCookie = function( ) {
+			let cname = "Consent";
+			let name = cname + "=";
+			let decodedCookie = decodeURIComponent(document.cookie);
+			let ca = decodedCookie.split(';');
+
+			for(let i = 0; i <ca.length; i++) {
+				let c = ca[i];
+				while (c.charAt(0) == ' ') {
+					c = c.substring(1);
+				}
+				if (c.indexOf(name) == 0) {
+					return c.substring(name.length, c.length);
+				}
+			}
+			return "";
+		}
+
+		window.deleteConsentCookie = function( ) {
+			let cname = "Consent";
+			document.cookie = cname + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+			window.dispatchEvent(new CustomEvent("TraminoConsentChange"));
+		}
+
+		window.releaseConsentBuffer = function() {			
+
+			let buffer = window.consentCodeBuffer;
+			const tempContainer = document.createElement('div');
+
+			window.onerror = function (error, url, line, column, stack) {
+
+				let fetch_url = "/api/codes/error/?" + new URLSearchParams({
+					error_message: error,
+					error_url: url,
+				}).toString()
+
+				fetch(fetch_url).then(function(response) {
+				
+				}).catch(function(err) {
+
+				});
+	        };
+
+			for (var i = 0; i < buffer.length; i++) {
+				let code_element = buffer[i];
+
+				if ( code_element.released === true ) {
+					console.log("[releaseConsentBuffer] skip double execution");
+					continue;
+				}
+
+				if ( code_element.type == "javascript" ) {
+	
+					(function() {
+						code_element.callback.call();
+						//eval(code_element.callback);
+					})();
+
+				} else if ( code_element.type == "src" ) {
+					var s = document.createElement('script');
+					s.type = 'text/javascript';
+					s.async = true;
+					s.src = code_element.src;
+					document.body.appendChild(s);
+				}
+				else if ( typeof code_element.content == "string" ) {
+					
+					if ( code_element.content !== undefined  ) {
+						code_element.content = code_element.content.replace(/script_blocker/g, 'script');
+						tempContainer.innerHTML += code_element.content;
+					}
+					
+				}
+
+				code_element.released = true;
+			}
+
+			let code_items = tempContainer.children;	
+			
+
+			for (let child of Array.from(code_items) ) {
+			
+				let error;
+								
+				if ( child.tagName === 'SCRIPT' ) {
+					
+					const newScript = document.createElement('script');
+					if ( child.src ) {
+						// Externe Skripte
+						if (child.type) {
+							newScript.type = child.type; // Type übernehmen
+						}
+						newScript.async = true; // Standardmäßig async laden
+						newScript.src = child.src;
+					} else {
+						// Inline-Skripte
+						try {
+							newScript.textContent = child.textContent;
+						} catch ( err ) {
+		                	// console.log( "Code Error", err )
+		                }
+					}
+					document.body.appendChild(newScript);
+				} else {
+					document.body.appendChild(child);
+				}
+
+
+
+
+			}
+
+			window.onerror = null;
+
+		}
+		window.runInlineScriptsConsent = function(container, html) {
+			const tpl = document.createElement('template');
+			tpl.innerHTML = html;
+
+			const scripts = tpl.content.querySelectorAll('script_blocker');
+
+			container.innerHTML = '';
+			container.appendChild(tpl.content);
+
+			scripts.forEach(oldScript => {
+				const s = document.createElement('script');
+
+				// Attribute kopieren (src, async, type, etc.)
+				for (const { name, value } of Array.from(oldScript.attributes)) {
+				s.setAttribute(name, value);
+				}
+
+				// Inline-Code kopieren
+				if (!oldScript.src) {
+				s.textContent = oldScript.textContent;
+				}
+
+				oldScript.replaceWith(s);
+			});
+		}
+		window.releaseInlineBlocks = function() {
+
+			if ( typeof window.runInlineScriptsConsent === "function" ) {
+				
+				const inlineblocks = document.querySelectorAll(".T330");
+
+				inlineblocks.forEach(block => {
+					const wrapper = block.querySelector(".placeholder");
+					if ( wrapper !== null ) {
+						if ( wrapper.dataset.script ) {
+							window.runInlineScriptsConsent(wrapper, wrapper.dataset.script);
+						}
+					}
+					
+				});
+
+
+			}
+
+		}
+		window.checkConsent = function() {
+
+			let consent_html = document.querySelector(".TraminoConsent");
+
+			if ( window.ConsentChecksum ) {
+				if ( window.getConsentCookie() == window.ConsentChecksum ) {
+						return true
+					}
+			}
+
+			if ( consent_html !== null ) {
+				if ( consent_html.dataset.checksum ) {
+					if ( window.getConsentCookie() == consent_html.dataset.checksum ) {
+						return true
+					}
+				}
+			}
+
+			return false;
+
+		}
+
+
+		window.checkReleaseConsent = function() {
+
+			if ( window.checkConsent() ) {
+				window.releaseConsentBuffer();
+				localStorage.setItem("consentPermission","true");
+				console.log("[checkReleaseConsent] granted - codes released");
+			} else {
+				localStorage.setItem("consentPermission","false");
+				console.log("[checkReleaseConsent] not granted");
+			}
+		
+		}
+
+		</script>
+		
+	
+	<script>var Tramino = {"client":36528,"destination":100,"page":124995,"base":"","request_id":"a13c0839eca3e4e604981e03bab0ae1d","lang":"de"};</script>
+	<script>(function(){var q=[];window.TraminoReady=function(f){return f?q.push(f):q}})()</script>
+	<script  src="https://storage.tramino.net/static/root/js/jquery.min.js?r=69"  ></script>
+	<script  src="https://storage.tramino.net/static/root/js/jquery-ui.min.js?r=69"  ></script>
+	<script  src="/tramino/js/jquery.jquery-cookie.js?r=69"  ></script>
+	<script  src="https://tramino.s3.amazonaws.com/tramino/js/fancybox2/jquery.fancybox.pack.js?test&r=69"  ></script>
+	<script  src="/tramino/js/fullcalendar.min.js?r=69"  ></script>
+	<script  src="/tramino/js/textarea/jquery.textarea.js?r=69"  ></script>
+
+	<script src="/tramino/js/require.min.js" data-main="/tramino/js/requirejs-main.js" async defer></script>
+<script>
+	window.loadJS = function(u, cb) {
+window._loadedScripts = window._loadedScripts || new Set();
+
+if (window._loadedScripts.has(u)) {
+if (typeof cb === "function") {
+cb();
+}
+return;
+}
+
+var r = document.getElementsByTagName("script")[0],
+s = document.createElement("script");
+s.src = u;
+
+// Callback erst ausführen, wenn das Script geladen wurde
+s.onload = function() {
+console.log("loadJS - script loaded");
+window._loadedScripts.add(u);
+if (typeof cb === "function") {
+cb();
+}
+};
+
+// Optional: Fehlerbehandlung
+s.onerror = function() {
+console.error("Fehler beim Laden des Skripts: " + u);
+};
+
+r.parentNode.insertBefore(s, r);
+};
+	
+	window.loadCSS = function(u) {
+	    window._loadedCSS = window._loadedCSS || new Set();
+
+	    if (window._loadedCSS.has(u)) {
+	        return;
+	    }
+
+	    var r = document.getElementsByTagName("link")[0],
+	        l = document.createElement("link");
+	    l.href = u;
+	    l.rel = "stylesheet";
+	    l.type = "text/css";
+	    l.media = "all";
+
+	    r.parentNode.insertBefore(l, r);
+	    window._loadedCSS.add(u);
+	}
+</script>
+
+	
+<script type="text/javascript">
+"use strict";
+	
+TraminoReady(function() {
+	$('#lang > ul > li > a').on('click', function(event) {
+		event.preventDefault();
+	});
+});
+
+</script>
+	
+
+
+
+
+
+<style type="text/css">
+
+	:root {
+		--hover-bg-color: #000000;
+		--hover-color: #000000;
+		
+		
+	}
+
+	
+
+
+	
+
+	
+
+	
+
+
+
+</style>
+
+
+<script type="text/javascript">
+
+	TraminoReady(function() {
+		
+		
+		
+		 
+		
+
+		
+		
+		
+
+		
+
+		$('#nav_icon').on('click', function () {
+			$('.logo').removeClass('fixheight');
+			// Handling das ein zu großes Logo nicht mobile in die Navigation reinragt
+			if ( $('header .header .logo img').height() > $('header .header').height() ) {
+				$('header .header').addClass('oversizedLogo');
+				$('.logo').toggleClass('fixheight');
+			}
+
+			$('header .header').toggleClass('navopen');
+			$(this).toggleClass('clicked');
+		});
+
+	
+
+		$('nav > .ul > ul > li').on('click', function(e) {
+
+			if ( Tramini.hasTouchEvents ) {
+
+				var $clicked_li = $(this);
+
+				// nur ein sub-menu offen
+				$('nav > .ul > ul > li').not($clicked_li).removeClass('firstclick');
+				
+				if ( $clicked_li.find('ul').length > 0 ) {
+					if ( ! $clicked_li.hasClass('firstclick') ) {
+						$clicked_li.addClass('firstclick');
+						e.preventDefault();
+					}
+				}
+			}
+		});
+
+
+		// click auf language button
+		if ( /Android/i.test(navigator.userAgent) ) {
+
+			$('#lang a.aktiv').on('click', function() {
+
+				$('#lang a.aktiv').not(this).removeClass('android');
+				
+				if ( $(this).parent().find('.pulldown').length > 0 ) {
+					if ( ! $(this).hasClass('android') ) {
+						$(this).addClass('android');
+						return false;
+					}
+				}
+			});
+		}
+
+
+		
+		
+		
+
+		$("#cluster_nav").on("click", function (e) {
+			var button = $("#cluster_nav");
+			var offset = button.offset();
+			var top = offset.top + button.outerHeight(true);
+			$("#cluster_nav_content").css({
+				position: 'absolute',
+				top: 47,
+				left: 300,
+			});
+			$("#cluster_nav_content").toggle();
+			$("#cluster_nav").toggleClass("on");
+			/* Widgets der ReservaApp ausblenden */
+			
+			$("#cart-content").removeClass('open');
+		});
+
+		
+
+
+		
+
+		
+		
+
+
+		
+		
+
+	});
+
+	
+
+
+
+	// entnimmt die parameter aus der Anfrage-Quick Search
+	// und öffnet die Anfrage-Detail-Seite
+	function anfrage(uri) {
+
+		var params = $('#menu_search').serialize();
+		var uri = uri + '?' + params;
+
+		location.href=uri;
+	}
+		 
+	
+
+</script>
+
+
+
+
+<style>
+	header {
+		position: -webkit-sticky !important;
+		position: sticky !important;
+		top: 0;
+		left: 0;
+		z-index: 52;
+		box-shadow: 0px 0px 5px rgba(0,0,0,0.4);
+	}
+
+</style>
+
+
+
+
+
+
+
+
+<link rel="preload" as="image" href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/567x319.webp" type="image/webp" media="(max-width: 567px)" />
+	
+	<style>
+		#TraminoAnhang296729 .motiv img { aspect-ratio: 567 / 319;}
+		
+		@media (min-width: 768px) {
+			#TraminoAnhang296729 .motiv img { aspect-ratio: 1024 / 384;}
+		}
+	</style>
+
+	
+
+
+<style type="text/css">
+/* Components/Button */
+.btn {
+	--button-background: var(--bgcolor-button,#333333);
+	--button-color: var(--signal_color_negativ,#FFFFFF);
+
+	display: inline-block;
+	font-size: 1.1rem;
+	padding: 0.56em 1.8em;
+	margin-right: 0.5em;
+	margin-bottom: 0.5em;
+	background-color: var(--button-background);
+	color: var(--button-color) !important;
+	border-width: 0px;
+	text-decoration: none;
+
+	font-weight: bold;
+
+	cursor: pointer;
+	border-radius: 0;
+
+	translate: background-color 250ms;
+}
+
+.btn-small {
+	font-size: 0.96em;
+}
+
+.btn-large {
+	font-size: 1.22em;
+}
+
+.btn:hover {
+	background-color: color-mix(in oklab,var(--button-background) 100%, #FFFFFF 15%);
+}
+
+.btn:active {
+	background-color: color-mix(in oklab,var(--button-background) 100%, #FFFFFF 40%);
+}
+
+.btn-width100 {
+	width: 100%;
+}
+
+.btn-rounded-light {
+	border-radius: 0.3em;
+}
+.btn-rounded-full {
+	border-radius: 1.3em;
+}
+
+.btn-outline {
+background: transparent;
+border: 1px solid var(--button-background);
+color: var(--button-background) !important;
+}
+
+.btn-outline:hover {
+	background-color: var(--button-background);
+	color: var(--button-color) !important;
+}
+
+.btn-outline:active {
+	background-color: color-mix(in oklab,var(--button-background) 100%, #FFFFFF 40%);
+	border-color: color-mix(in oklab,var(--button-background) 100%, #FFFFFF 40%);
+}
+
+</style>
+
+<style type="text/css">
+/* TraminoFooter */
+
+.T2820 {
+	--footer-gap: 1.5rem;
+	margin-bottom: 0px !important;
+}
+
+
+footer .wrapper {
+	padding-top: 10px;
+	background-position: top;
+	z-index: 5;	
+}
+
+footer:not(.S9072) .wrapper { margin: 0; }
+
+footer .wrapper .boxes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--footer-gap);
+	margin-bottom: var(--footer-gap);
+}
+
+
+footer .box {
+	position: relative;
+	width: 100%;
+}
+
+footer .box.empty { padding-bottom: 0;  }
+
+
+
+footer .box > .inner {
+	margin: 1.5rem 0 0 0;
+}
+
+footer .footer_img {
+	float: left;
+	margin: 0px 5px 8px 0px;
+}
+
+footer .box > .inner .headline {
+	text-transform: uppercase;
+	margin-top: 0px;
+	margin-bottom: 7px !important;
+}
+
+footer .box > .inner h4 {
+	margin-top: 10px;
+	margin-bottom: 5px !important;
+}
+
+footer .box > .inner p {
+	margin-bottom: 0.4em;
+}
+
+footer .box > .inner ul {
+	padding-left: 25px;
+}
+
+footer .box > .inner ul.list {
+	padding: 0;
+	margin: 0.5em 0 0 0;
+	list-style-type: none;
+}
+
+footer .box > .inner ul.list li {
+	padding: 0;
+	margin: 0 0 0.2em 0;
+}
+
+footer .box > .inner ul.list li a {
+	display: flex;
+	text-decoration: none;
+}
+footer .box > .inner ul.list li a .icon {
+	width: 1.3em;
+	height: auto;
+	margin-right: 0.6rem;
+}
+
+footer .box > .inner ul.list li a .icon img {
+	width: 100%;
+	height: auto;
+}
+
+
+/* Adresse */
+
+.Mandant_800 footer .adresse .firma { font-weight: bold; }
+
+
+/* Öffnungszeiten */
+.T2820 .oeffnungszeiten { font-size: 0.9rem; }
+.T2820 .oeffnungszeiten .tage { width: 34%; margin-right: 1%; flex-grow: 0; flex-shrink: 0; font-weight: bold;  }
+.T2820 .oeffnungszeiten .tag {
+	display: flex;
+	flex-wrap:wrap;
+	border-bottom: 1px solid var(--footer_border_color,rgba(0,0,0,0.05));
+	padding-bottom: 0.2rem;
+	margin-bottom: 0.2rem;
+}
+.T2820 .oeffnungszeiten .tag:last-child { border-width: 0; padding-bottom: 0; margin-bottom: 0; }
+.T2820 .oeffnungszeiten .rightside { width: 65%; hyphens: auto; }
+.T2820 .oeffnungszeiten .rightside .nachmittag { display: block; }
+
+footer .staticmap {
+	display: inline-block;
+	background-color: #fff;
+	border: 1px solid rgba(0,0,0,0.1);
+	padding: 4px;	
+}
+
+footer .staticmap img {
+	width: 100%;
+	height: auto;
+}
+
+#totop {
+	position: fixed;
+	bottom: 50px;
+	right: 50px;
+	width: 65px;
+	height: 65px;
+	z-index: 2001;
+	display: none;
+	cursor: pointer;
+	background-color: #FFF;
+	background-color: rgba(255,255,255,0.5);
+}
+
+/* AWS */
+.Mandant_420 #totop { background-color: #464e5d; background-color: rgba(70,78,93,0.5); }
+.Mandant_53187 #totop { background-color: #464e5d; background-color: rgba(70,78,93,0.5); }
+.Mandant_42884 #totop { background-color: #464e5d; background-color: rgba(70,78,93,0.5); }
+.Mandant_61884 #totop { background-color: #464e5d; background-color: rgba(70,78,93,0.5); }
+.Mandant_55265 #totop { background-color: #464e5d; background-color: rgba(70,78,93,0.5); }
+
+
+#totop i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	-ms-transform: translate(-50%, -50%);
+	    transform: translate(-50%, -50%);
+	font-size: 50px;
+}
+
+footer .box .social {
+	display: flex;
+	flex-direction: column;
+	margin-top: 1rem;
+}
+
+footer .box .social a {
+	display: flex;
+	font-size:  1.15rem;
+	text-decoration: none;
+	align-items:  center;
+	margin-bottom: 0.2rem;
+}
+
+footer .box .social a i {
+	margin-right: 0.5rem;
+	font-size:  1.3em;
+}
+
+
+/* Fix Mittelberg */
+
+.Mandant_800 footer {
+	padding: 0 1em;
+	margin: 0 auto !important;
+	max-width: 1800px;
+}
+
+
+
+.Mandant_800 footer :is(.copyright,.boxes,.badges) {
+	width: auto;
+	padding: 0;
+	margin-left: 0.5rem;
+	margin-right: 0.5rem;
+}
+
+
+.Mandant_800 .T2820.S9073 .wrapper {
+	border-radius: 1em 1em 0 0; /* sollte einstellbar sein irgendwie */
+}
+
+@media (min-width: 420px) {
+	footer .box {
+		width: auto;
+		width: calc( 50% - var(--footer-gap) );
+	}
+}
+@media (min-width: 567px) {
+
+}
+
+@media (min-width: 768px) {
+
+	footer .box {
+		width: calc( 25% - var(--footer-gap) );
+	}
+
+	.Mandant_800 footer {
+		padding: 0 2em;
+	}
+
+	.Mandant_800 footer :is(.copyright,.boxes,.badges) {
+		width: auto;
+		padding: 0 2em;
+	}
+}
+
+@media (min-width: 1024px) {
+
+}
+
+@media (min-width: 1280px) {
+
+}
+
+
+/* -- Copyright -- */
+
+footer .badges { text-align: right; }
+footer .badges.align-left { text-align: left; }
+footer .badges.align-center { text-align: center; }
+
+footer .badges a {
+	display: inline-block;
+	text-decoration: none;
+	margin: 0px 0px 15px 15px;
+}
+
+footer .badges a img { width: auto; height: 70px; }
+
+footer .copyright {
+	display: flex;
+	flex-wrap:  wrap;
+	justify-content:  space-between;
+	padding-bottom: 15px !important;
+	align-items: baseline;
+	
+}
+
+
+footer .copyright .tc { opacity: 0.4; }
+
+footer .copyright a { text-decoration: none; color: inherit;  }
+footer .copyright .social a {  margin: 0px 15px 15px 0px; display: flex; align-items: center; }
+footer .copyright i { font-size: 20px; line-height: 16px;  padding-right: 5px;}
+
+footer .copyright ul {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 15px;
+}
+
+footer .copyright ul li a { opacity: 0.6; }
+footer .copyright ul li.widerruf a{
+	background-color: var(--signal_color,#333);
+	color: var(--signal_color_negativ,#FFF);
+padding: 0.1rem 0.5rem;
+border-radius: 0.4rem;
+	display: inline-block;
+	opacity: 1;
+}
+
+footer .copyright .social {
+	float: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	margin: 0 10px 0 0;
+}
+
+@media (max-width: 567px) {
+	footer .copyright .social {
+		order: 1;
+		width:  100%;
+		flex-grow: 0;
+		flex-shrink: 0;
+	}
+	footer .copyright .links { order: 2; }
+	footer .copyright .tc { order: 3; }
+}
+
+
+/* -- Weisser Hintergrund -- [disabled] */
+
+#body .T2820.S5702 .wrapper { background-color: #fff; }
+
+
+
+/* -- Hintergrund Hintergrund 5% Schwarz (1) [disabled]  -- */
+
+#body .T2820.S5703 .wrapper { background-color: rgba(0,0,0,0.05); }
+
+
+
+/* -- Hintergrund Dunkler Hintergrund (6) [disabled]  -- */
+
+.S7756 .background {
+	color: #fff !important;
+}
+
+
+
+
+/* -- Hintergrund Grauer Hintergrund [disabled] -- */
+
+footer.S8854, footer .S8854 {
+background: #555;	
+}
+
+footer.S8854 section.box.box4, footer .S8854 section.box.box4 {
+width: 100%;
+}
+
+footer.S8854 section.box.box4 .inner.clearfix.text, footer .S8854 section.box.box4 .inner.clearfix.text {
+	margin-right: 0;
+}
+
+@supports (container-type: inline-size) {
+	footer .search_wrapper {
+		container-type: inline-size;
+		container-name: footer_search;
+		width: 100%;
+	}
+
+	footer .search {
+		display: flex;
+	}
+	footer .search input[type=text] {
+		flex-grow: 1;
+		flex-shrink: 1;
+	}
+
+
+	@container footer_search (max-width: 279px) {
+		footer .search {
+			flex-wrap: wrap;
+			flex-direction: column;
+		}
+		footer .search input[type=text] {
+			min-height: 2rem;
+			width: 100%;
+			margin-bottom: 0.5em;
+		}
+		footer .search button {
+			width: 100%;
+		}
+	}
+}
+
+@supports not (container-type: inline-size) {
+	footer .search {
+		display: flex;
+	}
+	footer .search input[type=text] {
+		flex-grow: 1;
+		flex-shrink: 1;
+		width: 124px;
+	}
+
+	
+	@media (min-width: 768px) and (max-width: 1023px)  {
+
+		footer .search {
+			flex-direction: column;
+		}
+		footer .search input[type=text] {
+			width: 100%;
+		}
+		footer .search button {
+			width: 100%;
+		}
+	}
+	
+
+	
+}
+
+
+/* -- Responsive  -- */
+
+
+@media all and (min-width: 768px) and (max-width:1023px) {
+
+	.T2820 .oeffnungszeiten .tag { margin-bottom: 5px; }
+	.T2820 .oeffnungszeiten .tage { width: 100%; }
+	.T2820 .oeffnungszeiten .rightside { float: left; width: 100%; }
+	.T2820 .oeffnungszeiten .rightside .nachmittag { display: block; }
+
+	#totop {
+		bottom: 45px;
+		right: 45px;
+		width: 60px;
+		height: 60px;
+	}
+
+	#totop i {
+		font-size: 45px;
+	}
+
+}
+
+@media all and (min-width: 568px) and (max-width: 767px) {
+
+	.T2820 .oeffnungszeiten .tag { margin-bottom: 5px; }
+	.T2820 .oeffnungszeiten .tage { width: 100%; font-weight: bold; }
+	.T2820 .oeffnungszeiten .rightside { float: left; width: 100%; }
+	.T2820 .oeffnungszeiten .rightside .nachmittag { display: block; }
+
+	#totop {
+		bottom: 40px;
+		right: 40px;
+		width: 50px;
+		height: 50px;
+	}
+
+	#totop i {
+		font-size: 40px;
+	}
+
+	
+}
+
+@media all and (max-width: 567px) {
+	
+	footer .wrapper {
+	 	padding-top: 15px;
+		background-size: cover !important;	
+	}
+	
+	
+	footer .box > .inner {
+		margin: 0px;
+	}
+	
+
+	#totop {
+		bottom: 30px;
+		right: 30px;
+		width: 40px;
+		height: 40px;
+	}
+
+	#totop i {
+		font-size: 30px;
+	}
+	
+	footer .box iframe { width: 100%; height: auto; }
+	footer .box iframe.noresponsive { width: auto; height: auto; }
+
+
+	footer .copyright .social {
+		padding-top: 0.8rem;
+		padding-bottom: 0.8rem;
+		border-top: 1px solid var(--footer_border_color,rgba(0,0,0,0.05));
+		border-bottom: 1px solid var(--footer_border_color,rgba(0,0,0,0.05));
+		margin-bottom: 0.8rem;
+	}
+	footer .copyright .social a {
+		margin-bottom: 0.5rem;
+	}
+
+}
+
+/* -- CSS (für Browser) #9072: Breite Nur Maximalbreite (1) [optional]  -- */
+
+.T2820.S9072 .wrapper { padding-left: 2rem; padding-right: 2rem; }
+
+
+/* -- CSS (für Browser) #9073: Rundung Abgerundete Ecken oben (1) [optional] -- */
+
+.T2820.S9073 .wrapper { border-radius: 2rem 2rem 0 0; }
+
+
+</style>
+
+
+
+
+
+	
+
+		
+				<style media="screen, print">
+					@font-face {
+						font-family: 'Poppins';
+						src: url('https://storage.tramino.net/static/fonts/poppins-v20-latin/400.woff2') format('woff2'),url('https://storage.tramino.net/static/fonts/poppins-v20-latin/400.woff') format('woff');
+
+						font-weight: 400;
+						font-style: normal;
+					}
+			    </style>
+		    
+		
+				<style media="screen, print">
+					@font-face {
+						font-family: 'Poppins';
+						src: url('https://storage.tramino.net/static/fonts/poppins-v20-latin/600.woff2') format('woff2'),url('https://storage.tramino.net/static/fonts/poppins-v20-latin/600.woff') format('woff');
+
+						font-weight: 600;
+						font-style: normal;
+					}
+			    </style>
+		    
+		
+		
+		
+
+
+
+		
+		
+		
+		
+
+		
+		
+
+		
+
+		<style>
+			html {
+				
+			font-family: 'Poppins',sans-serif !important;
+			font-weight: 400;
+			font-style: normal;
+	    
+				font-size: 87.5%;
+				line-height: 1.3;
+			}
+
+			html .fontsize_xxsmall { font-size: 0.7rem ; }
+			html .fontsize_xsmall { font-size: 0.8rem ; }
+			html .fontsize_small { font-size: 0.9rem ; }
+			html .fontsize_medium { font-size: 1rem; }
+			html .fontsize_large { font-size: 1.1rem ; }
+			html .fontsize_xlarge { font-size: 1.2rem; }
+
+			
+			html .bold, html strong, html b { font-weight: 600; } 
+			html h1, html h2, html h3, html h4, html h5 { font-size: inherit; font-weight: 400; }
+			
+
+			
+			@media (min-width: 567px) {
+				html { font-size: 93.75%; }
+			}
+
+			
+			@media (min-width: 768px) {
+				html { font-size: 100%; }
+			}
+			
+			@media (min-width: 1024px) {
+				html { font-size: 103.125%; }
+			}
+
+			
+			@media (min-width: 1280px) {
+				html { font-size: 106.25%; }
+			}
+			
+
+		</style>
+	
+
+	
+		
+		<style>
+			html .specialfont {
+				
+			font-family: 'Poppins',sans-serif !important;
+			font-weight: 600;
+			font-style: normal;
+	    
+				font-size: 1.571rem;
+				margin: 0.2em 0 0.4em 0;
+				line-height: 1.2;
+			}
+
+			html .specialfont.fontsize_xxsmall { font-size: 1.0997rem; }
+			html .specialfont.fontsize_xsmall { font-size: 1.2568rem; }
+			html .specialfont.fontsize_small { font-size: 1.4139rem; }
+			html .specialfont.fontsize_medium { font-size: 1.571rem; }
+			html .specialfont.fontsize_large { font-size: 1.8852rem; }
+			html .specialfont.fontsize_xlarge { font-size: 2.0423rem; }@media (min-width: 567px) {
+				html .specialfont { font-size: 1.671rem; }
+				html .specialfont.fontsize_xxsmall { font-size: 1.1697rem; }
+				html .specialfont.fontsize_xsmall { font-size: 1.3368rem; }
+				html .specialfont.fontsize_small { font-size: 1.5039rem; }
+				html .specialfont.fontsize_medium { font-size: 1.671rem; }
+				html .specialfont.fontsize_large { font-size: 2.0052rem; }
+				html .specialfont.fontsize_xlarge { font-size: 2.1723rem; }
+			}@media (min-width: 768px) {
+				html .specialfont { font-size: 1.721rem; }
+				html .specialfont.fontsize_xxsmall { font-size: 1.2047rem; }
+				html .specialfont.fontsize_xsmall { font-size: 1.3768rem; }
+				html .specialfont.fontsize_small { font-size: 1.5489rem; }
+				html .specialfont.fontsize_medium { font-size: 1.721rem; }
+				html .specialfont.fontsize_large { font-size: 2.0652rem; }
+				html .specialfont.fontsize_xlarge { font-size: 2.2373rem; }
+			}@media (min-width: 1024px) {
+				html .specialfont { font-size: 1.821rem; }
+				html .specialfont.fontsize_xxsmall { font-size: 1.2747rem; }
+				html .specialfont.fontsize_xsmall { font-size: 1.4568rem; }
+				html .specialfont.fontsize_small { font-size: 1.6389rem; }
+				html .specialfont.fontsize_medium { font-size: 1.821rem; }
+				html .specialfont.fontsize_large { font-size: 2.1852rem; }
+				html .specialfont.fontsize_xlarge { font-size: 2.3673rem; }
+			}@media (min-width: 1280px) {
+				html .specialfont { font-size: 1.921rem; }
+				html .specialfont.fontsize_xxsmall { font-size: 1.3447rem; }
+				html .specialfont.fontsize_xsmall { font-size: 1.5368rem; }
+				html .specialfont.fontsize_small { font-size: 1.7289rem; }
+				html .specialfont.fontsize_medium { font-size: 1.921rem; }
+				html .specialfont.fontsize_large { font-size: 2.3052rem; }
+				html .specialfont.fontsize_xlarge { font-size: 2.4973rem; }
+			}
+
+
+			html h1.specialfont, html h2.specialfont, html h3.specialfont, html h4.specialfont, html h5.specialfont { font-weight: 600; }
+
+
+		</style>
+	
+
+
+
+
+
+	<meta name="referrer" content="origin">
+
+
+<link rel="stylesheet" type="text/css" href="https://storage.tramino.net/static/iconfonts/tramino/v1.41/style.css">
+
+<link rel="stylesheet" href="https://storage.tramino.net/static/tramini/iconfont/css/styles.min.css?c=950980">
+
+
+
+
+<script>
+"use strict";
+
+	window.hasTouchEvents =  (('ontouchstart' in window) || window.DocumentTouch && document instanceof DocumentTouch);
+
+	window.Tramini = {
+		hasTouchEvents: (('ontouchstart' in window) || window.DocumentTouch && document instanceof DocumentTouch),
+		checkTabletView: function() {
+			return $(window).width() < 768;
+		},
+		checkMobileView: function() {
+			return $(window).width() < 567;
+		},
+		checkSmallDesktopView: function() {
+			return $(window).width() < 1023;
+		},
+		checkDesktopView: function() {
+			return $(window).width() > 1023;
+		},
+	};
+	
+
+
+TraminoReady(function() {
+
+	let $body = $('body');
+
+	if ( Tramini.hasTouchEvents ) {
+		$('#body').addClass('touchdevice');
+	}
+
+	if ( $('.fancybox').length > 0 && ! $body.hasClass('norequire') ) {
+		
+		if ( window.require !== undefined ) {
+
+			require(['fancybox'], function(_) {
+
+				$('.fancybox').fancybox({
+					padding: 0,
+				});
+
+				$('a.fancybox').on('click', function(e){ e.preventDefault(); });
+
+			});
+
+		}
+		
+	}
+
+	if ( $('.lazyload').length > 0 && !$body.hasClass('norequire') ) {
+		require(['lazybgset','lazysizes'], function(_) {
+			window.lazySizesConfig.customMedia = {
+				'--mobile': '(max-width: 567px)',
+				'--tabletsmall': '(max-width: 767px)',
+				'--tabletbig': '(max-width: 1023px)',
+				'--desktopsmall': '(max-width: 1279px)'
+			};
+		});
+	}
+
+
+	if ( 'loading' in HTMLImageElement.prototype && 0 ) {
+		
+		$('img[loading="lazy"]').each(function(index, el) {
+			$(this).attr('src',$(this).data('src'));
+		});
+
+		$('source[data-srcset]').each(function(index, el) {
+			$(this).attr('srcset',$(this).data('srcset'));
+		});
+	} else {
+		if ( $('.lazy').length > 0 && !$body.hasClass('norequire') ) {
+			// https://www.andreaverlicchi.eu/lazyload/
+
+			var lazyLoadAmdUrl = "/tramino/js/lazy/lazyload.amd.min.js";
+			var polyfillAmdUrl = "/tramino/js/lazy/intersection-observer.js";
+
+
+			var dependencies = [
+				"IntersectionObserver" in window
+					? null // <- Doesn't require the polyfill
+					: polyfillAmdUrl,
+				lazyLoadAmdUrl
+			];
+			
+			require(dependencies, function(_,LazyLoad) {
+				window.lazyLoadInstance = new LazyLoad({
+					//container: document.getElementById('TraminoRubrik'),
+					elements_selector: ".lazy",
+					// load_delay: 300,
+					//threshold: 800,
+				});
+
+			});
+		}
+	}
+
+	if ( $('.cardslider.slider').length > 0 && !$body.hasClass('norequire')) {
+		
+		let autoplay = false;
+		if( $('.cardslider.slider').hasClass('autoplay') ){
+			autoplay = true;
+		}
+
+		require(['slick'], function(_) {
+
+			$('.cardslider.slider').slick({
+				lazyLoad: 'ondemand',
+				dots: false,
+				arrows: true,
+				infinite: true,
+				slidesToShow: 3,
+				slidesToScroll: 1,
+				// prevArrow: '<a href="#" class="slider-nav slider-nav-prev"><i class="icon-arrow-left"></i></i></a>',
+				// nextArrow: '<a href="#" class="slider-nav slider-nav-next"><i class="icon-arrow-right"></i></a>',
+				variableWidth: true,
+				autoplay: autoplay,
+				autoplaySpeed: 1000,
+			});	
+		});
+	}
+
+	
+	
+	
+	
+
+	
+	
+
+	// impressum anhang
+	$('.T711').addClass('maxwidth text');
+	$('.T711 p').addClass('fontsize_medium');
+	 
+	//Datenschutz Anhang
+	$('.T1979').addClass('maxwidth text');
+
+
+	// Zur Sprungmarke Offset von de Navigation hinzufügen
+	// if ($('header').css('position') == 'sticky') {
+	
+
+
+		// $('a').filter(function() { return this.href.match(/TraminoAnhang/); }).addClass("scrollto");
+
+		$('a').filter(function() { 
+			return this.href.match(/TraminoAnhang/);
+		}).addClass("scrollto");
+		
+		$('a.scrollto').on('click', function(e) {
+
+			let anker = $(this).attr('href');
+			anker = anker.match("#(.*)$");
+			anker = anker[0];
+
+			if ( $(anker).length > 0 ) {
+				e.preventDefault();
+			}
+
+			let offset = 20;
+
+
+			if ( $('header').css("position") == "fixed" || $('header').css("position") == "sticky" ) {
+				offset = $('header').height() + 20;
+			}
+
+
+			let scrollto = $(anker).offset().top - offset;
+			$('html, body').animate({
+				scrollTop: scrollto,
+			}, 1000, 'swing');
+			
+		});
+	
+
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+document.querySelectorAll("#TraminoInhalt table").forEach(function(table) {
+// Wenn Tabelle die Klasse 'no-responsive' hat, überspringen
+if (table.classList.contains("no-responsive")) return;
+
+// Prüfen, ob Tabelle schon in einem Wrapper steckt
+if (!table.parentElement.classList.contains("table-responsive")) {
+let wrapper = document.createElement("div");
+wrapper.classList.add("table-responsive");
+wrapper.style.overflowX = "auto";
+wrapper.style.webkitOverflowScrolling = "touch";
+table.parentNode.insertBefore(wrapper, table);
+wrapper.appendChild(table);
+}
+});
+});
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+<style>
+	body .color { color: #840000; }
+	body .text a:not(.bgcolor,.button) { color: #840000; }
+	
+		body .bgcolor { background-color: #840000; color: #FFFFFF; }
+	
+
+	body .bordercolor { border-color: #840000; }
+	
+		body .textile .button, .S6529 .textile a.button { background-color: #840000; color: #FFFFFF; }
+	
+
+	#cart-button-next {
+		background-color: var(--signal_color,#CC3300);
+		color: var(--signal_color_negativ,#FFFFFF);
+	}
+
+	
+	
+
+	/*
+	header .header input[type="button"] {
+	 	color: #000;
+	 }
+	*/
+
+	/* Trennbaustein Linie */
+	body .T4681 .bordercolor:before { background: #840000; }
+
+	/* Navigation: Farbiger Hover; */
+	body .S6995 .header.show_subnav nav ul li:hover > a  { background-color: #840000; }
+	body .S6995 .header.show_subnav nav ul ul li:hover a  { background-color: #840000; }
+
+	:root {
+		--signal_color: #840000;
+		
+			--signal_color_negativ: #FFFFFF;
+		
+	}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+	body {
+		background-color: #ffffff;
+		color: #000000;
+	}
+
+	header .header { background-color: #ffffff; }
+
+	header .S7114 .header { background-color: rgba(255,255,255,0.8) !important;  }
+
+	
+		
+		footer {
+			--footer_border_color: rgba(0,0,0,0.05);
+		--footer_a_color: #000;
+		}
+		footer .wrapper {
+			background-color: rgba(100,100,100,0.1);
+			border-top: 1px solid rgba(0,0,0,0.05);
+			color: #000;
+		}
+
+		footer .copyright a { color: #000; }
+	
+
+	.T3108 .bg_image .mask {
+		background: -moz-linear-gradient(top, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
+		background: -webkit-linear-gradient(top, rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%);
+		background: linear-gradient(to bottom, rgba(255,255,255,0) 0%,rgba(255,255,255,1) 100%);
+	}
+
+	
+
+	:root {
+		--background_color: #ffffff;
+		--text_color: #000000;
+		--bgcolor-button: #840000; 
+		--default_font: "Poppins";
+		--default_specialfont: "Poppins";
+	}
+</style>
+
+
+
+
+
+
+<meta property="og:title" content="Onlineanmeldung Training">
+<meta property="og:description" content="Starten Sie jetzt durch im Nordic Zentrum Oberstdorf Allgäu! Nutzen Sie unsere bequeme Online-Anmeldung für Bundes- oder Landeskader, Stützpunkt oder Vereinstraining.">
+<meta property="og:site_name" content="Nordic Zentrum Oberstdorf">
+<meta property="og:type" content="Website">
+<meta property="og:url" content="https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html">
+<meta property="og:image" content="">
+
+
+</head>
+<body  id="body" class=" Mandant_36528 Rubrik_124929" >
+
+
+<div id="page">
+
+<div id="TraminoInhalt">
+			
+				<header class="TraminoVorlage T2883  nomargin TraminoVorlage_1" id="TraminoAnhang296727"   >
+					<div class="header show_subnav haslang">
+	
+	<div class="maxwidth clearfix">
+		
+		<div class="logo ">
+			<a href="/" aria-label="Startseite">
+				<img src="https://storage.tramino.net/nordic-zentrum-oberstdorf/1071605/logo3.png?r=1" id="logo1" alt="Logo von Nordic Zentrum Oberstdorf"  width="250"  height="156">
+				
+			</a>
+		</div>
+
+		
+
+		<div id="navwrapper" class="responsive_hidden clearfix">
+			
+
+			
+			<div class="top">
+	
+				
+				
+			
+				<div class="left">
+					
+						<div class="slogan fontsize_large">Nordic Zentrum Oberstdorf / Allgäu — Bewegung erleben. Natur spüren.</div>
+					
+				</div>
+				
+				
+				
+				
+			</div>
+			
+			
+			
+			
+			<nav>
+				
+					
+	<div class="ul"><ul class="nav">
+	<li class="nav_1 nav__erlebnis nav__129755 nav___1 first has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/" class="fontsize_large bold"   ><span>NORDIC EXPERIENCE</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_1_1 nav__nordicpark nav__139300 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordicpark.html"  class="fontsize_small"  ><span>Nordic Park</span><span class="extra"></span></a></li>
+		<li class="nav_1_2 nav__laserbiathlon nav__130075 nav___2"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/laserbiathlon.html"  class="fontsize_small"  ><span>Laserbiathlon</span><span class="extra"></span></a></li>
+		<li class="nav_1_3 nav__fuehrungen nav__129999 nav___3"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/fuehrungen.html"  class="fontsize_small"  ><span>Führungen</span><span class="extra"></span></a></li>
+		<li class="nav_1_4 nav__rollerbahn-freizeitsport nav__137749 nav___4"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/rollerbahn-freizeitsport.html"  class="fontsize_small"  ><span>Rollerbahn Freizeitsport</span><span class="extra"></span></a></li>
+		<li class="nav_1_5 nav__nordic-cafe nav__130002 nav___5"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordic-cafe.html"  class="fontsize_small"  ><span>Nordic Café</span><span class="extra"></span></a></li>
+		<li class="nav_1_6 nav__nordic-zentrum-programm nav__130871 nav___6 last"><a href="https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordic-zentrum-programm.html"  class="fontsize_small"  ><span>Erlebnis Programm</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	<li class="nav_2 nav__nordic-active nav__124929 nav___2 nav_aktiv has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/" class="fontsize_large bold"   ><span>NORDIC ACTIVE</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_2_1 nav__loipen nav__124786 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/loipen/"  class="fontsize_small"  ><span>Langlaufen Oberstdorf</span><span class="extra"></span></a></li>
+		<li class="nav_2_2 nav__rollerbahnleistungssport nav__124791 nav___2"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/rollerbahnleistungssport.html"  class="fontsize_small"  ><span>Rollerbahn Leistungssport</span><span class="extra"></span></a></li>
+		<li class="nav_2_3 nav__onlineanmeldung-training nav__124995 nav___3 nav_aktiv"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html"  class="fontsize_small"  ><span>Anmeldung Training</span><span class="extra"></span></a></li>
+		<li class="nav_2_4 nav__bundesstuetzpunkt nav__125647 nav___4"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/bundesstuetzpunkt.html"  class="fontsize_small"  ><span>Stützpunkt Ski Nordisch</span><span class="extra"></span></a></li>
+		<li class="nav_2_5 nav__fis-regeln nav__124778 nav___5 last"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-active/fis-regeln.html"  class="fontsize_small"  ><span>FIS-Regeln</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	<li class="nav_3 nav__nordic-nature nav__149098 nav___3 has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-nature/" class="fontsize_large bold"   ><span>NORDIC NATURE</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_3_1 nav__verantwortung nav__124813 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/nordic-nature/verantwortung.html"  class="fontsize_small"  ><span>Verantwortung</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	<li class="nav_4 nav__aktuell nav__129969 nav___4 has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/" class="fontsize_large bold"   ><span>NORDIC BLOG</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_4_1 nav__kopie-von-uebersommerung-von-schnee nav__160166 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/kopie-von-uebersommerung-von-schnee.html"  class="fontsize_small"  ><span>Saisonstart auf Schnee</span><span class="extra"></span></a></li>
+		<li class="nav_4_2 nav__feuerwehr-fahrtraining nav__151814 nav___2"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/feuerwehr-fahrtraining.html"  class="fontsize_small"  ><span>Blaulicht im Nordic Zentrum</span><span class="extra"></span></a></li>
+		<li class="nav_4_3 nav__gebirgstaelerlauf nav__149408 nav___3"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/gebirgstaelerlauf.html"  class="fontsize_small"  ><span>Nordic Active - Gebirgstäler Halbmarathon</span><span class="extra"></span></a></li>
+		<li class="nav_4_4 nav__nordic-park-bautagebuch nav__149152 nav___4"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/nordic-park-bautagebuch.html"  class="fontsize_small"  ><span>Nordic Park Bautagebuch</span><span class="extra"></span></a></li>
+		<li class="nav_4_5 nav__kopie-von-nordic-park-bautagebuch nav__149211 nav___5"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/kopie-von-nordic-park-bautagebuch.html"  class="fontsize_small"  ><span>Duathlon Mittelschule</span><span class="extra"></span></a></li>
+		<li class="nav_4_6 nav__geigercupfinale nav__147980 nav___6"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/geigercupfinale.html"  class="fontsize_small"  ><span>Geiger Cup Finale</span><span class="extra"></span></a></li>
+		<li class="nav_4_7 nav__deutschland-pokal nav__147844 nav___7"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/deutschland-pokal.html"  class="fontsize_small"  ><span>7. DSV Deutschland Pokal</span><span class="extra"></span></a></li>
+		<li class="nav_4_8 nav__jugend-trainiert-olympia nav__147648 nav___8"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/jugend-trainiert-olympia.html"  class="fontsize_small"  ><span>Jugend trainiert für Olympia &amp; Paralympics</span><span class="extra"></span></a></li>
+		<li class="nav_4_9 nav__nordic-day-nachbericht nav__147460 nav___9"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/nordic-day-nachbericht.html"  class="fontsize_small"  ><span>Nordic Day 2025</span><span class="extra"></span></a></li>
+		<li class="nav_4_10 nav__schutz-alpensalamnder nav__147290 nav___10"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/schutz-alpensalamnder.html"  class="fontsize_small"  ><span>Schutz der Alpensalamander</span><span class="extra"></span></a></li>
+		<li class="nav_4_11 nav__kopie-von-ausbildungsstaette-nordic-zentrum nav__147237 nav___11"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/kopie-von-ausbildungsstaette-nordic-zentrum.html"  class="fontsize_small"  ><span>Expertenschulung</span><span class="extra"></span></a></li>
+		<li class="nav_4_12 nav__kopie-von-eroeffnung-nordic-zentrum nav__147236 nav___12"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/kopie-von-eroeffnung-nordic-zentrum.html"  class="fontsize_small"  ><span>Ausbildungsstätte Nordic Zentrum</span><span class="extra"></span></a></li>
+		<li class="nav_4_13 nav__eroeffnung-nordic-zentrum nav__147235 nav___13 last"><a href="https://www.nordic-zentrum-oberstdorf.de/aktuell/eroeffnung-nordic-zentrum.html"  class="fontsize_small"  ><span>Eröffnung Nordic Zentrum</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	<li class="nav_5 nav__nordicevents nav__129571 nav___5 has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/" class="fontsize_large bold"   ><span>EVENTS</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_5_1 nav__nordic-day-2027 nav__160621 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/nordic-day-2027.html"  class="fontsize_small"  ><span>Nordic Day 2027</span><span class="extra"></span></a></li>
+		<li class="nav_5_2 nav__fis-tour-de-ski-2022-23 nav__129624 nav___2"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/fis-tour-de-ski-2022-23.html"  class="fontsize_small"  ><span>FIS Tour de Ski 2026_2027</span><span class="extra"></span></a></li>
+		<li class="nav_5_3 nav__deutsche-meisterschaften-skilanglauf-vereinsstaffel-langstrecke-2027 nav__138483 nav___3"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/deutsche-meisterschaften-skilanglauf-vereinsstaffel-langstrecke-2027.html"  class="fontsize_small"  ><span>Deutsche Meisterschaften Skilanglauf – Vereinsstaffel &amp; Langstrecke 2027</span><span class="extra"></span></a></li>
+		<li class="nav_5_4 nav__deutsche-meisterschaften-nordische-kombination nav__136869 nav___4"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/deutsche-meisterschaften-nordische-kombination.html"  class="fontsize_small"  ><span>Deutsche Meisterschaften Nordische Kombination</span><span class="extra"></span></a></li>
+		<li class="nav_5_5 nav__gebirgstaeler-halbmarathon nav__132984 nav___5"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/gebirgstaeler-halbmarathon.html"  class="fontsize_small"  ><span>Gebirgstäler-Halbmarathon</span><span class="extra"></span></a></li>
+		<li class="nav_5_6 nav__eventkalender nav__130009 nav___6 last"><a href="https://www.nordic-zentrum-oberstdorf.de/nordicevents/eventkalender.html"  class="fontsize_small"  ><span>Eventkalender</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	<li class="nav_6 nav__service nav__126681 nav___6 has_children"><a href="https://www.nordic-zentrum-oberstdorf.de/service/" class="fontsize_large bold"   ><span>SERVICE</span><span class="extra"></span></a>
+		<div class="ul"><ul class="nav">
+		<li class="nav_6_1 nav__ansprechpartner nav__152257 nav___1 first"><a href="https://www.nordic-zentrum-oberstdorf.de/service/ansprechpartner.html"  class="fontsize_small"  ><span>Ansprechpartner</span><span class="extra"></span></a></li>
+		<li class="nav_6_2 nav__haeufige-fragen nav__149129 nav___2"><a href="https://www.nordic-zentrum-oberstdorf.de/service/haeufige-fragen.html"  class="fontsize_small"  ><span>Häufige Fragen</span><span class="extra"></span></a></li>
+		<li class="nav_6_3 nav__anfahrtparken nav__124787 nav___3"><a href="https://www.nordic-zentrum-oberstdorf.de/service/anfahrtparken.html"  class="fontsize_small"  ><span>Anfahrt &amp; Parken</span><span class="extra"></span></a></li>
+		<li class="nav_6_4 nav__nordic-schulen nav__130856 nav___4"><a href="https://www.nordic-zentrum-oberstdorf.de/service/nordic-schulen.html"  class="fontsize_small"  ><span>Nordic Schulen/Verleih</span><span class="extra"></span></a></li>
+		<li class="nav_6_5 nav__partner-sponsoren nav__130090 nav___5"><a href="https://www.nordic-zentrum-oberstdorf.de/service/partner-sponsoren.html"  class="fontsize_small"  ><span>Partner &amp; Sponsoren</span><span class="extra"></span></a></li>
+		<li class="nav_6_6 nav__webcam nav__124775 nav___6 last"><a href="https://www.nordic-zentrum-oberstdorf.de/service/webcam.html"  class="fontsize_small"  ><span>Webcams</span><span class="extra"></span></a></li>
+		</ul></div>
+	</li>
+	</ul></div>
+				
+			</nav>
+
+			
+
+			
+			
+			<div class="bottomwrapper">
+
+				
+			</div>
+
+		</div>
+
+		
+		
+		
+		
+		
+		
+
+
+		
+
+		
+
+
+		<div id="nav_icon_wrapper" class="noprint">
+			<div id="nav_icon">
+				<div class="nav_line bgcolor nav_line1"></div>
+				<div class="nav_line bgcolor nav_line2"></div>
+				<div class="nav_line bgcolor nav_line3"></div>
+			</div>
+		</div>
+	</div>
+</div>
+					
+				</header>
+			
+				<section class="TraminoVorlage T2862 S4513 nomargin TraminoVorlage_2" id="TraminoAnhang296729"   >
+					<div class="motiv">
+		
+		
+		
+		
+		
+			
+			
+			
+		
+			
+
+			
+			
+
+			
+			
+			
+		
+			
+			
+			
+		
+			
+
+			
+			
+
+			
+			
+			
+		
+			
+			
+			
+		
+			
+
+			
+			
+
+			
+			
+			
+		
+			
+			
+			
+		
+			
+
+			
+			
+
+			
+			
+			
+		
+			
+			
+			
+		
+			
+
+			
+			
+
+			
+			
+			
+		
+
+		
+			
+			
+			
+
+		
+		
+		<picture ><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/1280x480.webp 1x" type="image/webp" media="(min-width: 1024px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/1024x384.webp 1x" type="image/webp" media="(min-width: 768px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/768x432.webp 1x" type="image/webp" media="(min-width: 567px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/567x319.webp 1x" type="image/webp" ><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/1280x480.jpg 1x" type="image/jpeg" media="(min-width: 1024px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/1024x384.jpg 1x" type="image/jpeg" media="(min-width: 768px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/768x432.jpg 1x" type="image/jpeg" media="(min-width: 567px)"><source srcset="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/567x319.jpg 1x" type="image/jpeg" ><img src="https://storage.tramino.net/nordic-zentrum-oberstdorf/1605859/567x319.jpg" width="567" height="319" fetchpriority="high" loading='eager' alt="Schneedepot-Loipe im Herbst" /></picture>
+	
+
+	</div>
+
+	
+		
+
+	
+	
+
+	
+	
+	
+	
+
+
+	<div class="text">
+		
+	</div>
+					
+				</section>
+			
+				<section class="TraminoVorlage T2835  maxwidth TraminoVorlage_3" id="TraminoAnhang296748"   >
+					<div class="maxwidthsmall">
+		
+
+		
+			<div data-shortcut="headline" class="headline color specialfont fontsize_xlarge bold">Anmeldung für Trainingseinheiten</div>
+		
+		
+			<div data-shortcut="intro" class="intro fontsize_xlarge bold">Ob Bundes- oder Landeskader, Stützpunkt oder Vereinstraining. Bitte hier die Zeiten anmelden. Erst nach Freigabe im Kalender sind die Trainingszeiten fix gebucht.
+
+Spezielle Anforderungen wie z.B. Start &amp; Zielspuren etc...bitte über das Feld "Notiz" eintragen.</div>
+		
+	</div>
+
+
+
+
+
+
+
+
+
+<div class="maxwidth ">
+	
+	
+	
+	
+	
+	
+	
+	<div class="wrapper">
+
+		
+			
+			<div class="col col1">
+				<a href="" class="fancybox" rel="p_124995">
+						
+					</a>
+				
+				
+
+				
+				
+				
+
+			</div>
+			
+			<div class="col col2">
+				<a href="" class="fancybox" rel="p_124995">
+						
+					</a>
+			
+				
+
+				
+				
+				
+
+			</div>
+		
+		
+	</div>
+	
+</div>
+					
+				</section>
+			
+				<section class="TraminoVorlage T3255 TraminoVorlage_4" id="TraminoAnhang301667"   >
+					
+					
+				</section>
+			
+				<section class="TraminoVorlage T3030 TraminoVorlage_5" id="TraminoAnhang300572"   >
+					<div class="maxwidth">
+	
+	
+		<div data-shortcut="headline" class="headline color specialfont fontsize_xlarge">Belegungskalender Nordic Zentrum</div>
+	
+	
+	<div class="wrapper">
+		
+		
+		
+		
+		
+		
+	
+		
+		
+		<script type='text/javascript'>
+
+			let clickTimer = null;
+
+			TraminoReady(function() {
+				
+				ih = window.innerHeight - 190;
+				
+				
+				// if ( $.cookie('calendar_date') ) {
+				// 	calendar.fullCalendar( "gotoDate", $.fullCalendar.parseDate( $.cookie('calendar_date') ) );
+				// }
+				
+				if ( $.cookie('calendar_date') &&  $.cookie('calendar_date') != "Invalid Date" ) {
+					var date = new Date( $.cookie('calendar_date') );
+				} else {
+					var date = new Date();
+				}
+
+				var y = date.getFullYear();
+				var m = date.getMonth();
+				var d = date.getDate();
+
+				var default_view = 'agendaWeek';
+				if ( $(window).width() < 750 ) { default_view = 'agendaDay' };
+
+				var calendar = $('#fullCalendar').fullCalendar({
+
+					year: y,
+					month: m,
+					date: d,
+					
+					
+					eventSources: [
+
+						{
+							url: '/api/fullcalendar/',
+							type: 'POST',
+							data: {
+								mode: 'none',
+								filter: '',
+								filter_gruppe: '680',
+								filter_status: '',
+								filter_project: '',
+								filter_user: '',
+								filter_todo: '',
+								filter_query: '',
+								view_customer: '',
+								show_all: '1'
+							},
+							error: function() {
+							    alert('Kalender-Termine können derzeit nicht geladen werden.');
+							},
+						}
+					],
+					
+					viewDisplay: function(view) {
+						d = $('#fullCalendar').fullCalendar("getDate").toGMTString();
+						$.cookie('calendar_date', d, { expires: 7 } );
+						
+					},
+					
+					
+					
+					
+					height: ih,
+					
+					header: {
+					    left:   'title',
+					    center: 'agendaDay,agendaWeek,month',
+					    right:  'prev,today,next'
+					},
+
+					defaultView: default_view,
+					
+					buttonText: {
+						prev:     '&lsaquo;&lsaquo;', // <
+						next:     '&rsaquo;&rsaquo;', // >
+						prevYear: '&laquo;',  // <<
+						nextYear: '&raquo;',  // >>
+						today:    'Heute',
+						month:    'Monat',
+						week:     'Woche',
+						day:      'Tag'
+					},
+					columnFormat: {
+					    month: 'ddd',
+					    week: 'dddd, dd.',
+					    day: 'dddd'
+					},
+					timeFormat: {
+						agenda: 'HH:mm{ - HH:mm}',
+						'': 'HH:mm'
+					},
+					titleFormat: {
+					    month: 'MMMM yyyy',
+					    week: "d.[ yyyy][ MMMM] { 'bis' d. MMMM yyyy}",
+					    day: 'dddd, dd. MMMM yyyy'
+					},
+					
+					weekMode: "liquid",
+					weekNumberTitle: 'KW ',
+					weekNumbers: true,
+					
+					// Agenda View
+					allDaySlot: true,
+					allDayText: 'Ganztägig',
+					axisFormat: 'HH:mm',
+					
+					slotMinutes: 30,
+					snapMinutes: 15,
+					defaultEventMinute: 30,
+					firstHour: 8,
+					minTime: 7,
+					maxTime: 24,
+					
+					
+					fixedWeeks: false,
+					abbrevDayHeadings: false,
+					firstDay: 1,
+					monthNames: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+					monthNamesShort: ['Jan', 'Feb', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+					dayNames: [ 'Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag' ],
+					dayNamesShort: [ 'So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa' ]
+					
+				});
+				
+				
+				
+				
+				
+				
+			});
+			
+			
+			
+		</script>
+		
+		<style>
+			#fullCalendar * { box-sizing: content-box; }
+			#TraminoContent #footer { display: none; }
+			#TraminoContent .TraminoForm { border-bottom: 0px solid #fff; padding-bottom: 0px; }
+
+
+			@media all and (max-width: 767px) {
+				#fullCalendar .fc-header-title h2 { font-size: 15px; margin-bottom: 10px;}
+				#fullCalendar .fc-header-left { display: block; width: auto;  text-align: center;}
+				#fullCalendar .fc-header-center { display: none; }
+				#fullCalendar .fc-header-right { display: block; width: auto; text-align: center;}
+			}
+
+
+		</style>
+		<div id='fullCalendar'></div>
+	
+
+		
+		
+		
+		<link type="text/css" media="all" rel="stylesheet" href="https://storage.tramino.net/static/root/css/fullcalendar.css"/>
+		
+
+		
+
+		
+		
+	</div>
+	
+</div>
+					
+				</section>
+			
+				<section class="TraminoVorlage T2066 TraminoVorlage_6" id="TraminoAnhang296732"   >
+					<link rel="stylesheet" href="https://www.tramino.de/tramino/css/form.css?r=47" type="text/css" media="all"  />
+
+
+<div class="maxwidthsmall">
+	<div id="addEvent296732"></div>
+	<h2 class="headline color specialfont fontsize_xlarge">Termine eintragen</h2>
+	
+	
+
+	
+
+	
+		
+		
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	<form id="submitTermin_296732" action="#addEvent296732" method="post" enctype="multipart/form-data">
+		
+		<div class="editor">
+			<div id="event-table" class="rows">
+				
+				<div class="header">
+					<div class="col event-name">Status</div>
+					<div class="col event-name">Name (o. Team/Gruppe)</div>
+					<div class="col event-date">Datum</div>
+					<div class="col event-time">Uhrzeit</div>
+					<div class="col event-end">Ende</div>
+					<div class="col event-location">Ort</div>
+
+					<div class="col event-del"></div>
+					<div class="col event-add"></div>
+				</div>
+				
+				
+				
+
+				
+				
+
+				
+					<div class="row first last">
+						<input type="hidden" name="event-id" value="">
+						<div class="col event-status request">
+							<input type="text" readonly="readonly" value="Anfrage" size="8">
+						</div>
+						<div class="col event-name">
+							<input type="text" name="event-name" size="30" maxlength="30" required value="" placeholder="Name (Team/Gruppe)">
+						</div>
+						<div class="col event-date">
+							<input type="date" name="event-date" size="10" maxlength="10" min="2026-12-10"  placeholder="Datum" required value="">
+						</div>
+						<div class="col event-time">
+							<input type="time" name="event-time" size="6" maxlength="5" min="7:00" max="24:00" placeholder="Uhrzeit" required  value="">
+						</div>
+						<div class="col event-end">
+							<input type="time" name="event-end" size="6" maxlength="5" min="7:00" max="24:00" placeholder="Endzeit" required  value="">
+						</div>
+
+						
+							<div class="col event-location">
+								<select name="event-location" required>
+									
+										<option value="6983" >
+											Funktionsgebäude_Bauteil A
+										</option>
+									
+										<option value="6708" >
+											Trainerbüro_Sport
+										</option>
+									
+										<option value="5547" >
+											Trainingshalle_1
+										</option>
+									
+										<option value="6033" >
+											Trainingshalle_2 (Laufband)
+										</option>
+									
+										<option value="5548" >
+											Videoanalyse-Raum
+										</option>
+									
+										<option value="5621" >
+											Zeitnahmeraum BT-A
+										</option>
+									
+										<option value="7692" >
+											Schnee-Depot-Loipe 1.0km
+										</option>
+									
+										<option value="5525" >
+											Rollerbahn Stadionrunde 0.8km
+										</option>
+									
+										<option value="5528" >
+											Rollerbahn Ried - Burgstall - Egli-Hügel 1.7km
+										</option>
+									
+										<option value="5526" >
+											Rollerbahn Riedwald 1.8km
+										</option>
+									
+										<option value="5527" >
+											Rollerbahn Zimmeroy 2.2km
+										</option>
+									
+										<option value="6646" >
+											Rollerbahn Spairube 2.4km
+										</option>
+									
+										<option value="5529" >
+											Rollerbahn Zimmeroy mit Freiberganstieg 2.5km
+										</option>
+									
+										<option value="6054" >
+											Rollerbahn - alle Strecken 5.7km
+										</option>
+									
+								</select>
+							</div>
+						
+						
+						<div class="col event-del"><span class="button">&times;</span></div>
+						<div class="col event-add"><span class="button">+</span></div>
+					</div>
+				
+			</div>
+		</div>
+		
+		<script>
+			TraminoReady(function(){
+
+				$('#TraminoAnhang296732 input[type="submit"]').on('click',function(){
+					$('.TraminoVorlage.T2066').not('#TraminoAnhang296732').remove();
+				});
+
+				$("#TraminoAnhang296732 #event-table .event-add").on('click',function(){
+					var row = $(this).parents(".row");
+					var row_clone = $(row).clone( { withDataAndEvents: true } )
+					$(row_clone).insertAfter(row);
+					$(row_clone).find(".event-name input").val("");
+					$(row_clone).find("input[name='event-id']").val("");
+					
+					$("#TraminoAnhang296732 #event-table .row").removeClass("last").last().addClass("last");
+					$("#TraminoAnhang296732 #event-table .row").removeClass("first").first().addClass("first");
+					
+				});
+				
+				$("#TraminoAnhang296732 #event-table .event-del").on('click',function(){
+					var row = $(this).parents(".row");
+					
+					$(row).remove();
+					
+					$("#TraminoAnhang296732 #event-table .row").removeClass("last").last().addClass("last");
+					$("#TraminoAnhang296732 #event-table .row").removeClass("first").first().addClass("first");
+					
+				});
+			});
+		</script>
+		<div class="kontakt">
+			
+			<div class="col">
+				
+				
+					
+				<div class="createWidget AdressecreateWidget createWidget_event-adresse ">
+					
+					<label for="event-adresse">Kontakt</label>
+					
+					
+		<div class="Widget AdresseWidget  no_fax no_abteilung"	>
+			<input type="hidden" name="event-adresse" value="" />
+	
+			
+		<div class="Zeile">
+			<div class="Feld adresse_vorname ">
+				<div class="input"><input type="text" name="event-adresse_vorname" id="event-adresse_vorname" value=""   maxlength="64" autocomplete="given-name"/></div>
+				<label for="event-adresse_vorname" class="Label">Vorname <span class="star"></span></label>
+			</div>
+			<div class="Feld adresse_nachname last ">
+				<div class="input"><input type="text" name="event-adresse_nachname" id="event-adresse_nachname" value=""   maxlength="64" autocomplete="family-name"/></div>
+				<label for="event-adresse_nachname" class="Label">Nachname <span class="star"></span></label>
+			</div>
+			<div class="break"></div>
+		</div>
+
+	<div class="Zeile">
+				<div class="Feld adresse_firma ">
+					<div class="input"><input type="text" name="event-adresse_firma" id="event-adresse_firma" value=""   maxlength="80" /></div>
+					<label for="event-adresse_firma" class="Label ">Firma/Organisation <span class="star"></span></label>
+				</div>
+			
+				<div class="break"></div>
+			</div>
+			
+			<div class="Zeile">
+				<div class="Feld adresse_strasse ">
+					<div class="input"><input type="text" name="event-adresse_strasse" id="event-adresse_strasse" value=""
+						maxlength="64" autocomplete="street-address" /></div>
+					<label for="event-adresse_strasse" class="Label">Strasse/Anschrift <span class="star"></span></label>
+				</div>
+				<div class="Feld adresse_hausnr last ">
+					<div class="input"><input type="text" name="event-adresse_hausnr" id="event-adresse_hausnr" value=""
+						maxlength="32"/></div>
+					<label for="event-adresse_hausnr" class="Label">Hausnr. <span class="star"></span></label>
+				</div>
+				
+				<div class="break"></div>
+			</div>
+			
+		
+
+				<div class="Zeile">
+					<div class="Feld adresse_plz " >
+						<div class="input" ><input type="text" name="event-adresse_plz" id="event-adresse_plz" value=""
+							maxlength="16" autocomplete="postal-code"/></div>
+						<label for="event-adresse_plz" class="Label">PLZ <span class="star"></span></label>
+					</div>
+					<div class="Feld adresse_ort ">
+						<div class="input"><input type="text" name="event-adresse_ort" id="event-adresse_ort" value=""
+							maxlength="64" autocomplete="address-level2"/></div>
+						<label for="event-adresse_ort" class="Label">Ort <span class="star"></span></label>
+					</div>
+					<div class="Feld adresse_ortsteil  last">
+						<div class="input"><input type="text" name="event-adresse_ortsteil" id="event-adresse_ortsteil" value=""
+							maxlength="32" autocomplete="address-level3"/></div>
+						<label for="event-adresse_ortsteil" class="Label">Ortsteil</label>
+					</div>
+					<div class="break"></div>
+				</div>
+				
+			
+		<div class="Zeile">
+			<div class="Feld adresse_land last ">
+				<select id="event-adresse_land"   size="1"   name="event-adresse_land"><optgroup label="Europäische Union" class="noprint"><option selected="selected" value="de" class="noprint"  >Deutschland</option><option  value="be" class="noprint"  >Belgien</option><option  value="bg" class="noprint"  >Bulgarien</option><option  value="dk" class="noprint"  >Dänemark</option><option  value="ee" class="noprint"  >Estland</option><option  value="fi" class="noprint"  >Finnland</option><option  value="fr" class="noprint"  >Frankreich</option><option  value="gr" class="noprint"  >Griechenland</option><option  value="ie" class="noprint"  >Irland</option><option  value="it" class="noprint"  >Italien</option><option  value="hr" class="noprint"  >Kroatien</option><option  value="lv" class="noprint"  >Lettland</option><option  value="lt" class="noprint"  >Litauen</option><option  value="lu" class="noprint"  >Luxemburg</option><option  value="mt" class="noprint"  >Malta</option><option  value="nl" class="noprint"  >Niederlande</option><option  value="at" class="noprint"  >Österreich</option><option  value="pl" class="noprint"  >Polen</option><option  value="pt" class="noprint"  >Portugal</option><option  value="ro" class="noprint"  >Rumänien</option><option  value="se" class="noprint"  >Schweden</option><option  value="sk" class="noprint"  >Slowakei</option><option  value="si" class="noprint"  >Slowenien</option><option  value="es" class="noprint"  >Spanien</option><option  value="cz" class="noprint"  >Tschechien</option><option  value="hu" class="noprint"  >Ungarn</option><option  value="uk" class="noprint"  >Vereinigtes Königreich</option><option  value="cy" class="noprint"  >Zypern</option></optgroup><optgroup label="Weitere Staaten in Europa" class="noprint"><option  value="al" class="noprint"  >Albanien</option><option  value="ad" class="noprint"  >Andorra</option><option  value="am" class="noprint"  >Armenien</option><option  value="by" class="noprint"  >Belarus</option><option  value="ba" class="noprint"  >Bosnien und Herzegowina</option><option  value="fo" class="noprint"  >Färöer</option><option  value="ge" class="noprint"  >Georgien</option><option  value="gi" class="noprint"  >Gibraltar</option><option  value="is" class="noprint"  >Island</option><option  value="yu" class="noprint"  >Jugoslawien (1918-2003)</option><option  value="kz" class="noprint"  >Kasachstan</option><option  value="kg" class="noprint"  >Kirgisistan</option><option  value="xk" class="noprint"  >Kosovo</option><option  value="li" class="noprint"  >Liechtenstein</option><option  value="mk" class="noprint"  >Mazedonien</option><option  value="md" class="noprint"  >Moldawien</option><option  value="mc" class="noprint"  >Monaco</option><option  value="me" class="noprint"  >Montenegro</option><option  value="no" class="noprint"  >Norwegen</option><option  value="ru" class="noprint"  >Russland</option><option  value="sm" class="noprint"  >San Marino</option><option  value="ch" class="noprint"  >Schweiz</option><option  value="rs" class="noprint"  >Serbien</option><option  value="cs" class="noprint"  >Serbien und Montenegro</option><option  value="tr" class="noprint"  >Türkei</option><option  value="ua" class="noprint"  >Ukraine</option><option  value="uz" class="noprint"  >Usbekistan</option><option  value="va" class="noprint"  >Vatikanstadt</option></optgroup><optgroup label="Amerika (Karibik)" class="noprint"><option  value="vi" class="noprint"  >Amerikanische Jungferninseln</option><option  value="ai" class="noprint"  >Anguilla</option><option  value="ag" class="noprint"  >Antigua und Barbuda</option><option  value="vg" class="noprint"  >Britische Jungferninseln</option><option  value="dm" class="noprint"  >Dominica</option><option  value="gd" class="noprint"  >Grenada</option><option  value="ky" class="noprint"  >Kaimaninseln</option><option  value="cu" class="noprint"  >Kuba</option><option  value="mq" class="noprint"  >Martinique</option><option  value="kn" class="noprint"  >St. Kitts und Nevis</option><option  value="lc" class="noprint"  >St. Lucia</option><option  value="vc" class="noprint"  >St. Vincent und die Grenadinen</option></optgroup><optgroup label="Amerika (Mittelamerika)" class="noprint"><option  value="aw" class="noprint"  >Aruba</option><option  value="bs" class="noprint"  >Bahamas</option><option  value="bb" class="noprint"  >Barbados</option><option  value="bz" class="noprint"  >Belize</option><option  value="bm" class="noprint"  >Bermuda</option><option  value="cr" class="noprint"  >Costa Rica</option><option  value="do" class="noprint"  >Dominikanische Republik</option><option  value="sv" class="noprint"  >El Salvador</option><option  value="gp" class="noprint"  >Guadeloupe</option><option  value="gt" class="noprint"  >Guatemala</option><option  value="ht" class="noprint"  >Haiti</option><option  value="hn" class="noprint"  >Honduras</option><option  value="jm" class="noprint"  >Jamaika</option><option  value="mx" class="noprint"  >Mexiko</option><option  value="ni" class="noprint"  >Nicaragua</option><option  value="an" class="noprint"  >Niederländische Antillen</option><option  value="pa" class="noprint"  >Panama</option></optgroup><optgroup label="Amerika (Nord)" class="noprint"><option  value="gl" class="noprint"  >Grönland</option><option  value="ca" class="noprint"  >Kanada</option><option  value="us" class="noprint"  >USA</option></optgroup><optgroup label="Amerika (Süd)" class="noprint"><option  value="ar" class="noprint"  >Argentinien</option><option  value="bo" class="noprint"  >Bolivien</option><option  value="br" class="noprint"  >Brasilien</option><option  value="cl" class="noprint"  >Chile</option><option  value="ec" class="noprint"  >Ecuador</option><option  value="fk" class="noprint"  >Falklandinseln</option><option  value="gf" class="noprint"  >Französisch-Guayana</option><option  value="gy" class="noprint"  >Guyana</option><option  value="co" class="noprint"  >Kolumbien</option><option  value="py" class="noprint"  >Paraguay</option><option  value="pe" class="noprint"  >Peru</option><option  value="pr" class="noprint"  >Puerto Rico</option><option  value="gs" class="noprint"  >Südgeorgien</option><option  value="sr" class="noprint"  >Suriname</option><option  value="tt" class="noprint"  >Trinidad und Tobago</option><option  value="uy" class="noprint"  >Uruguay</option><option  value="ve" class="noprint"  >Venezuela</option></optgroup><optgroup label="Afrika" class="noprint"><option  value="eg" class="noprint"  >Ägypten</option><option  value="dz" class="noprint"  >Algerien</option><option  value="ao" class="noprint"  >Angola</option><option  value="gq" class="noprint"  >Äquatorialguinea</option><option  value="et" class="noprint"  >Äthiopien</option><option  value="bj" class="noprint"  >Benin</option><option  value="bw" class="noprint"  >Botswana</option><option  value="bf" class="noprint"  >Burkina Faso</option><option  value="bi" class="noprint"  >Burundi</option><option  value="dj" class="noprint"  >Dschibuti</option><option  value="ci" class="noprint"  >Elfenbeinküste</option><option  value="er" class="noprint"  >Eritrea</option><option  value="sz" class="noprint"  >Eswatini</option><option  value="tf" class="noprint"  >Französische Süd- und Antarktisgebiete</option><option  value="ga" class="noprint"  >Gabun</option><option  value="gm" class="noprint"  >Gambia</option><option  value="gh" class="noprint"  >Ghana</option><option  value="gn" class="noprint"  >Guinea</option><option  value="gw" class="noprint"  >Guinea-Bissau</option><option  value="cm" class="noprint"  >Kamerun</option><option  value="cv" class="noprint"  >Kap Verde</option><option  value="ke" class="noprint"  >Kenia</option><option  value="km" class="noprint"  >Komoren</option><option  value="cg" class="noprint"  >Kongo</option><option  value="cd" class="noprint"  >Kongo, Demokratische Republik</option><option  value="ls" class="noprint"  >Lesotho</option><option  value="lr" class="noprint"  >Liberia</option><option  value="ly" class="noprint"  >Libyen</option><option  value="mg" class="noprint"  >Madagaskar</option><option  value="mw" class="noprint"  >Malawi</option><option  value="ml" class="noprint"  >Mali</option><option  value="ma" class="noprint"  >Marokko</option><option  value="mr" class="noprint"  >Mauretanien</option><option  value="mu" class="noprint"  >Mauritius</option><option  value="yt" class="noprint"  >Mayotte</option><option  value="mz" class="noprint"  >Mosambik</option><option  value="na" class="noprint"  >Namibia</option><option  value="ne" class="noprint"  >Niger</option><option  value="ng" class="noprint"  >Nigeria</option><option  value="re" class="noprint"  >Réunion</option><option  value="rw" class="noprint"  >Ruanda</option><option  value="zm" class="noprint"  >Sambia</option><option  value="st" class="noprint"  >São Tomé und Príncipe</option><option  value="sn" class="noprint"  >Senegal</option><option  value="sc" class="noprint"  >Seychellen</option><option  value="sl" class="noprint"  >Sierra Leone</option><option  value="zw" class="noprint"  >Simbabwe</option><option  value="so" class="noprint"  >Somalia</option><option  value="za" class="noprint"  >Südafrika</option><option  value="sd" class="noprint"  >Sudan</option><option  value="tz" class="noprint"  >Tansania (Vereinigte Republik)</option><option  value="tg" class="noprint"  >Togo</option><option  value="td" class="noprint"  >Tschad</option><option  value="tn" class="noprint"  >Tunesien</option><option  value="ug" class="noprint"  >Uganda</option><option  value="cf" class="noprint"  >Zentralafrikanische Republik</option></optgroup><optgroup label="Asien" class="noprint"><option  value="af" class="noprint"  >Afghanistan</option><option  value="az" class="noprint"  >Aserbaidschan</option><option  value="bh" class="noprint"  >Bahrain</option><option  value="bd" class="noprint"  >Bangladesch</option><option  value="bt" class="noprint"  >Bhutan</option><option  value="io" class="noprint"  >Britisches Territorium im Indischen Ozean</option><option  value="bn" class="noprint"  >Brunei</option><option  value="cn" class="noprint"  >China</option><option  value="hk" class="noprint"  >Hongkong</option><option  value="in" class="noprint"  >Indien</option><option  value="id" class="noprint"  >Indonesien</option><option  value="iq" class="noprint"  >Irak</option><option  value="ir" class="noprint"  >Iran (Islamische Republik)</option><option  value="il" class="noprint"  >Israel</option><option  value="jp" class="noprint"  >Japan</option><option  value="ye" class="noprint"  >Jemen</option><option  value="jo" class="noprint"  >Jordanien</option><option  value="kh" class="noprint"  >Kambodscha</option><option  value="qa" class="noprint"  >Katar</option><option  value="kw" class="noprint"  >Kuwait</option><option  value="la" class="noprint"  >Laos</option><option  value="lb" class="noprint"  >Libanon</option><option  value="mo" class="noprint"  >Macao</option><option  value="my" class="noprint"  >Malaysia</option><option  value="mv" class="noprint"  >Malediven</option><option  value="mn" class="noprint"  >Mongolei</option><option  value="mm" class="noprint"  >Myanmar</option><option  value="np" class="noprint"  >Nepal</option><option  value="kp" class="noprint"  >Nordkorea</option><option  value="om" class="noprint"  >Oman</option><option  value="tl" class="noprint"  >Osttimor</option><option  value="pk" class="noprint"  >Pakistan</option><option  value="ps" class="noprint"  >Palästina</option><option  value="pw" class="noprint"  >Palau</option><option  value="ph" class="noprint"  >Philippinen</option><option  value="sa" class="noprint"  >Saudi-Arabien</option><option  value="sg" class="noprint"  >Singapur</option><option  value="lk" class="noprint"  >Sri Lanka</option><option  value="kr" class="noprint"  >Südkorea</option><option  value="sy" class="noprint"  >Syrien (Arabische Republik)</option><option  value="tj" class="noprint"  >Tadschikistan</option><option  value="tw" class="noprint"  >Taiwan</option><option  value="th" class="noprint"  >Thailand</option><option  value="tm" class="noprint"  >Turkmenistan</option><option  value="ae" class="noprint"  >Vereinigte Arabische Emirate</option><option  value="vn" class="noprint"  >Vietnam</option></optgroup><optgroup label="Ozeanien" class="noprint"><option  value="as" class="noprint"  >Amerikanisch-Samoa</option><option  value="aq" class="noprint"  >Antarktis</option><option  value="au" class="noprint"  >Australien</option><option  value="ck" class="noprint"  >Cookinseln</option><option  value="fj" class="noprint"  >Fidschi</option><option  value="pf" class="noprint"  >Französisch-Polynesien</option><option  value="gu" class="noprint"  >Guam</option><option  value="ki" class="noprint"  >Kiribati</option><option  value="mh" class="noprint"  >Marshallinseln</option><option  value="fm" class="noprint"  >Mikronesien</option><option  value="nr" class="noprint"  >Nauru</option><option  value="nc" class="noprint"  >Neukaledonien</option><option  value="nz" class="noprint"  >Neuseeland</option><option  value="nu" class="noprint"  >Niue</option><option  value="mp" class="noprint"  >Nördliche Marianen</option><option  value="nf" class="noprint"  >Norfolkinseln</option><option  value="pg" class="noprint"  >Papua-Neuguinea</option><option  value="sb" class="noprint"  >Salomonen</option><option  value="ws" class="noprint"  >Samoa</option><option  value="tk" class="noprint"  >Tokelau</option><option  value="to" class="noprint"  >Tonga</option><option  value="tv" class="noprint"  >Tuvalu</option><option  value="vu" class="noprint"  >Vanuatu</option></optgroup></select>
+				<label for="event-adresse_land" class="Label">Land</label>
+			</div>
+			<div class="break"></div>
+		</div>
+	
+			<div class="Zeile">
+				<div class="Feld adresse_telefon ">
+					<div class="input"><input type="tel" name="event-adresse_tel" id="event-adresse_tel" value=""
+						style="letter-spacing: 0px; word-spacing: -2px;" maxlength="32" autocomplete="tel"/></div>
+					<label for="event-adresse_tel" class="Label">Telefon <span class="star"></span></label>
+				</div>
+		
+					<div class="Feld  adresse_mobil ">
+						<div class="input"><input type="tel" name="event-adresse_mobil" id="event-adresse_mobil" value=""
+							style="letter-spacing: 0px; word-spacing: -2px;" maxlength="64" autocomplete="off"/></div>
+						<label for="event-adresse_mobil" class="Label">Mobil <span class="star"></span></label>
+					</div>	
+					
+				<div class="break"></div>
+			</div>
+		
+
+		<div class="Zeile">
+			<div class="Feld adresse_email " >
+				<div class="input"><input type="email" name="event-adresse_email" id="event-adresse_email"  value=""   required
+					style="width: 350px;" maxlength="64" autocomplete="email"/></div>
+				<label for="event-adresse_email" class="Label">E-Mail-Adresse <span class="star">*</span></label>
+			</div>
+			<div class="break"></div>
+		</div>
+			
+		</div>
+				</div>
+			
+				
+				
+
+
+				
+					<br>
+					<div class="createWidget">
+						<label for="event-max">Anzahl Athleten*</label>
+						<input type="number" id="event-max" name="event-max" value="" required>
+					</div>
+						
+					<div class="createWidget">
+						<label for="event-min">Anzahl Betreuer*</label>
+						<input type="number" id="event-min" name="event-min" value="" required>
+					</div>
+				
+
+				
+			</div>
+			
+			<div class="col">
+				
+				
+					
+					
+
+					<div class="createWidget">
+						<label for="event-tags">Zusatzwünsche</label>
+						<div class="content">
+							
+								<label for="event_tag_52964">
+									<input type="checkbox" name="tags" id="event_tag_52964"  value="Wachskabine">
+									Wachskabine
+								</label>
+							
+								<label for="event_tag_4466">
+									<input type="checkbox" name="tags" id="event_tag_4466"  value="Wettkampf">
+									Wettkampf
+								</label>
+							
+						</div>
+					</div>
+				
+				
+				
+				
+				
+				
+				
+				<div class="createWidget textareacreateWidget createWidget_notiz ">
+					
+					<label for="notiz">Notiz</label>
+					
+					
+		
+		<div class="Widget TextAreaWidget">
+			<textarea rows="10" id="notiz"     cols="20"   name="notiz" style="width: 100%;height: 70px;"></textarea>
+		</div>
+		
+	
+				</div>
+						
+				
+				<div class="createWidget reCaptchacreateWidget createWidget_spam ">
+					
+					<label for="spam">Spamschutz *</label>
+					
+					
+		<div class="Widget Spamstop2WidgetInner formid_">
+			<span class="z1 left"><img src="https://tramino.s3.amazonaws.com/gfx/spamstop2/43.png" aria-label="Spamschutz: Zahl 1: 7"></span>
+			<span class="rz left"><img src="https://tramino.s3.amazonaws.com/gfx/spamstop2/31.png" aria-label="Spamschutz: Operator +"></span>
+			<span class="z2 left"><img src="https://tramino.s3.amazonaws.com/gfx/spamstop2/43.png" aria-label="Spamschutz: Zahl 2: 7"></span>
+			<span class="z2 left"><img src="https://tramino.s3.amazonaws.com/gfx/spamstop2/49.png" aria-label="Spamschutz: Gleichzeichen"></span>
+			<input type="text" name="spam" value="" maxlength="2" size="2" class="left " aria-label="Spamschutz: Ergebnis">
+			<input type="hidden" name="spam_xs1" value="X40">
+			<input type="hidden" id="form_checksum" name="form_checksum" value="1">
+		</div>
+		
+
+		<script>
+			TraminoReady(function(){
+				let form_checksum = document.getElementById("form_checksum");
+				setTimeout(function() { form_checksum.setAttribute("value","14"); }, 4000);
+			});
+		</script>
+		
+		
+		<style type="text/css">
+			.Spamstop2WidgetInner, .Spamstop2WidgetInner * { box-sizing: border-box; }
+			.Spamstop2WidgetInner.formid_ {
+				display: flex;
+				    justify-content: center;
+					align-items: stretch;
+					padding: 0.5rem;
+					background-color: #fff;
+					max-width: 360px;
+					border-radius: .5rem;
+					width: 100%;
+				}
+			}
+			.Spamstop2WidgetInner input[type=hidden] { width: 1px; }
+			.Spamstop2WidgetInner input[type=text] {
+				display: block;
+				width: auto;
+				height: auto;
+				padding: 0px;
+				margin: 0px;
+				outline: 0;
+				font-size: 25px;
+				text-align: center;
+			}
+		</style>
+	
+				</div>
+				
+				
+			</div>
+			<div class="clear"></div>
+			<input type="submit" class="button bgcolor fontsize_large" name="event-save" value="Abschicken" />
+		</div>
+		<br>
+		
+		
+		
+	</form>
+	
+	
+</div>
+					
+				</section>
+			
+				<section class="TraminoVorlage T2887 S4997 TraminoVorlage_7" id="TraminoAnhang327539"   >
+					<div class="maxwidthsmall">
+	
+	
+
+		
+		
+		
+		
+		
+		<div class="wrapper">
+			
+			
+
+			
+				
+				
+				
+
+				
+				
+					
+					
+				
+				
+				<section id="b1264064" class=" ">
+					
+					
+
+					
+					
+					
+					
+					    
+					    
+							<div class="image">
+								<a href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1264064/registration-form-nordic-zentrum.pdf" rel="nofollow" target="doc">
+									
+										<img src="https://storage.tramino.net/nordic-zentrum-oberstdorf/1264064/200.jpg" alt="Registration Form Nordic Zentrum"  title="Registration Form Nordic Zentrum" width="200" height="282"   loading="lazy"  />
+									
+								</a>
+							</div>
+						
+						
+					
+					
+					<div class="text fontsize_medium ">
+						
+						<h3 class="specialfont color fontsize_xsmall"><a href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1264064/registration-form-nordic-zentrum.pdf" rel="nofollow" target="doc">Registration Form Nordic Zentrum</a></h3>
+						<div class="info fontsize_large"></div>
+						
+						
+						<div class="download fontsize_medium">
+							
+								PDF Dateigröße 95,83 kB<br>
+							
+							
+							
+								Angelegt am 11.07.2023<br>
+							
+							
+							<div class="download_buttons">
+
+								
+
+								
+								
+								
+								
+								
+								<a target="_blank"   class="btn btn-small" rel="nofollow" href="/api/download/image/?dltoken=eyJzdG9yYWdlIjoiMTI2NDA2NCIsInRpbWUiOjE3OTY4ODczODZ9.nOWahWcUIMV2CzzohMCsbEc5TtLLqop9zHsTUaZuF8k">Download</a>
+								<br>
+
+								
+								
+								
+
+								
+							</div>
+						</div>
+					</div>
+					<div class="clear"></div>
+				</section>
+			
+				
+				
+				
+
+				
+				
+					
+					
+				
+				
+				<section id="b1252068" class="mod2 ">
+					
+					
+
+					
+					
+					
+					
+					    
+					    
+							<div class="image">
+								<a href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1252068/nordic-zentrum-oberstdorf-benutzungsordnung-2023.pdf" rel="nofollow" target="doc">
+									
+										<img src="https://storage.tramino.net/nordic-zentrum-oberstdorf/1252068/200.jpg" alt="Nordic Zentrum Oberstdorf Benutzungsordnung 2023"  title="Nordic Zentrum Oberstdorf Benutzungsordnung 2023" width="200" height="282"   loading="lazy"  />
+									
+								</a>
+							</div>
+						
+						
+					
+					
+					<div class="text fontsize_medium ">
+						
+						<h3 class="specialfont color fontsize_xsmall"><a href="https://storage.tramino.net/nordic-zentrum-oberstdorf/1252068/nordic-zentrum-oberstdorf-benutzungsordnung-2023.pdf" rel="nofollow" target="doc">Nordic Zentrum Oberstdorf Benutzungsordnung 2023</a></h3>
+						<div class="info fontsize_large"></div>
+						
+						
+						<div class="download fontsize_medium">
+							
+								PDF Dateigröße 535,72 kB<br>
+							
+							
+							
+								Angelegt am 04.05.2023<br>
+							
+							
+							<div class="download_buttons">
+
+								
+
+								
+								
+								
+								
+								
+								<a target="_blank"   rel="nofollow" class="btn btn-small"  href="/api/download/image/?dltoken=eyJzdG9yYWdlIjoiMTI1MjA2OCIsInRpbWUiOjE3OTY4ODczODZ9.XXQJ090Blf5YZOG0EO2rdzFkPnb6kPux_NLNLkD6yRU">Download</a>
+								<br>
+
+								
+								
+								
+
+								
+							</div>
+						</div>
+					</div>
+					<div class="clear"></div>
+				</section>
+			
+			<div class="clear"></div>
+		</div>
+	
+	
+	
+</div>
+					
+				</section>
+			
+				<footer class="TraminoVorlage T2820  noanimation TraminoVorlage_8" id="TraminoAnhang296728"  style=" margin-top: 0vw !important; "   >
+					<div class="pattern1"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fontsize_medium   background wrapper text-transform noprint">
+	<div class="inner boxes maxwidth">
+		
+
+		<section class="box box1">
+
+			<div class="inner text">
+
+				
+					
+					<h3 class="headline color fontsize_medium bold">Adresse Nordic Zentrum:</h3>
+					<p>Nordic Zentrum Oberstdorf<br />
+Birgsauer Straße 39<br />
+87561 Oberstdorf</p>
+
+<p><a href="https://www.eissportzentrum-oberstdorf.de/info/newsletter.html" target="_blank" title="Externer Link auf www.eissportzentrum-oberstdorf.de/info/newsletter.html, Sie verlassen diesen Internetauftritt" class="externlink"><span>Sportstätten Newsletter</span></a></p>
+				
+				
+				
+			</div>
+		</section>
+
+
+
+
+
+
+		
+		<section class="box box2 ">
+			
+			<div class="inner text">
+
+				
+
+					<h3 class="headline color fontsize_medium bold"></h3>
+
+					
+						<ul class="list">						
+						
+							<li><a href="/service/ansprechpartner.html"><span class='icon'></span><span class="name">Ansprechpartner</span></a></li>
+						
+							<li><a title="Sicher auf der Loipe!" href="/nordic-active/fis-regeln.html"><span class='icon'></span><span class="name">FIS-Regeln</span></a></li>
+						
+							<li><a title="Langlaufkurs Basic | Biathlon-Schnupperstunde | Schneeschuhschnuppertour"  href="/erlebnis/schnupperkurse.html"><span class='icon'></span><span class="name">Schnupperkurse</span></a></li>
+						
+							<li><a href="/nordic-active/loipen/"  title="Täglich hervorragend präparierte Loipen bieten beste Bedingungen für Profis und Hobby-Langläufer. Insgesamt stehen in Oberstdorf 10 Loipen für jeden Geschmack zur Verfügung."><span class='icon'></span><span class="name">Langlaufen Oberstdorf</span></a></li>
+						
+							<li><a href="/service/anfahrtparken.html"  title="Finden Sie den schnellsten Anfahrtsweg von Zuhause ins Nordic Zentrum Oberstdorf per Routenplaner."><span class='icon'></span><span class="name">Anfahrt &amp; Parken</span></a></li>
+						
+						</ul>
+					
+
+
+					
+					
+					
+					
+
+
+					
+
+				
+
+				
+				
+			</div>
+			
+		</section>
+		
+
+
+
+
+
+			
+		<section class="box box3 ">
+			
+			<div class="inner text">
+
+				<h3 class="headline color fontsize_medium bold">Kontakt:</h3>
+				
+				<div class="clear"></div>
+				<p>Sportstätten Oberstdorf<br />Nordic Zentrum Oberstdorf<br />Felix Mayer<br />Roßbichlstr. 2-6<br />87561 Oberstdorf<br />Tel. 08322 700 5005<br />      08322 700 5253<br /><a href="mailto:%69%6E%66%6F%40%6E%6F%72%64%69%63%2D%7A%65%6E%74%72%75%6D%2D%6F%62%65%72%73%74%64%6F%72%66%2E%64%65">info@nordic-zentrum-oberstdorf.de</a></p>
+			</div>
+			
+		</section>
+		
+
+
+
+
+
+
+		
+		<section class="box box4 ">
+			
+			<div class="inner text">
+				
+				
+
+				
+				
+				
+					<h3 class="headline color fontsize_medium bold">Öffnungszeiten Nordic Café | Geschäftsstelle NZO</h3>
+					<div><p><strong>Nordic Café</strong></p>
+
+
+<p>Ab 09. November bis einschließlich 13. Dezember 2026 geschlossen.<br />
+Geplante Öffnung ab Montag, 14. Dezember 2026  - täglich 10:00 bis 16:30 Uhr (kein Ruhetag)<br />
+Abhängig von den Schneeverhältnissen, Änderungen möglich</p>
+
+<p><strong>Öffnungszeiten Geschäftsstelle NZO</strong></p>
+
+<p>MO - DO von 09:00 - 12:00 Uhr | 14:00 - 17:00 Uhr, FR von 09:00 - 12:00 Uhr</p>
+
+<p>*Änderungen vorbehalten</p></div>
+				
+				
+				
+
+				
+				
+			</div>
+			
+		</section>
+		
+
+
+	</div>
+
+	
+	
+
+
+	
+
+	<div class="badges maxwidth align-">
+
+		
+
+		
+
+
+		
+
+		
+
+		
+
+		
+		
+
+		
+
+		
+
+		
+		
+		
+
+		
+			
+			
+				<a class="oberstdorf" href="https://www.oberstdorf.de/" title="Externer Link auf oberstdorf.de, Sie verlassen diesen Internetauftritt"><img src="https://storage.tramino.net/root/897755/oberstdorf-300.png?r=3" alt="Logo: Oberstdorf"  title="Logo: Oberstdorf" width="300" height="191"   loading="lazy"  /></a>
+				
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+		
+
+		
+		
+
+		
+	</div>
+	
+	
+
+
+
+
+
+
+
+
+	
+	<div class="inner maxwidth copyright fontsize_small">
+		<div class="links">
+			<ul>
+				
+				
+				
+				<li>
+					
+						<a href="/impressum/">Impressum</a>
+					
+				</li>
+
+				
+				
+
+				<li>
+					
+						<a href="/datenschutz/">Datenschutz</a>
+					
+				</li>
+				
+				
+
+				
+
+				
+
+				
+				<li>
+					
+						<a href="/barrierefreiheit/">Barrierefreiheit</a>
+					
+				</li>
+				
+				
+				
+				
+				
+				
+
+				<li><a href="#" data-openConsentSetttings="2">Cookie-Einstellungen</a></li>
+				
+				
+
+				
+				
+				
+				
+				
+
+			</ul>
+		</div>
+		
+		
+
+		
+		<div class="social">
+		
+			
+			<a href="https://www.facebook.com/nordiczentrumoberstdorfallgaeu" title="Externer Link auf facebook.com, Sie verlassen diesen Internetauftritt" title="Externer Link, Sie verlassen diesen Internetauftritt" target="blank"><i class="icon-facebook"></i> Facebook</a>
+		
+		
+			
+			<a href="https://www.instagram.com/nordiczentrum_oberstdorf/" title="Externer Link auf instagram.com, Sie verlassen diesen Internetauftritt" title="Externer Link, Sie verlassen diesen Internetauftritt" target="blank"><i class="icon-instagram"></i> Instagram</a>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	</div>
+		
+		
+		<div class="tc ">
+	
+	Erstellt
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+		mit <a href="https://www.tramino.de" target="blank">Tramino</a>
+	
+</div>
+		
+		
+		
+		
+	</div>
+	
+
+
+
+	
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<style>
+	.T2820 .pattern1 { background: repeat-x url(https://storage.tramino.net/nordic-zentrum-oberstdorf/1072017/footer-bg.jpg); height: 270px; }
+</style>
+
+
+
+<style>
+
+
+
+footer#TraminoAnhang296728 {
+		--footer_bg_color: #0000000C;
+	}
+	footer#TraminoAnhang296728 .wrapper { background-color: #0000000C; }
+
+
+
+
+
+
+
+
+
+
+</style>
+					
+				</footer>
+			
+		</div><div class="TraminoConsent overlay" data-page="124995" data-checksum="4a99fa479cfa6a9212123a06a4cd8508_v1" data-domain="nordic-zentrum-oberstdorf.de">
+
+
+	
+	<div class="background"></div>
+	
+	<div class="inner">
+		<form action="#" class="">
+
+			<div class="screen first show">
+				<div class="top">
+					<div class="headline specialfont">Wir verwenden Cookies und andere Technologien.</div>
+					<div class="info">
+						Wir und unsere Partner verwenden Cookies und vergleichbare Technologien, um unsere Webseite optimal zu gestalten und fortlaufend zu verbessern. Dabei können personenbezogene Daten wie Browserinformationen erfasst und analysiert werden. Durch Klicken auf &#8222;Alle akzeptieren&#8220; stimmen Sie der Verwendung zu. Durch Klicken auf &#8222;Einstellungen&#8220; können Sie eine individuelle Auswahl treffen und erteilte Einwilligungen für die Zukunft widerrufen. Weitere Informationen erhalten Sie in unserer Datenschutzerklärung.
+					</div>
+				</div>
+				<div class="bottom">
+					<button type="submit" name="action" class="bgcolor" value="acceptConsentAll">Alle akzeptieren</button>
+					<button type="submit" name="action" class="bgcolor" value="acceptConsent">Nur notwendige akzeptieren</button>
+				</div>
+				<div class="foot">
+
+					<span class="settings">Einstellungen</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="/datenschutz/">Datenschutzerklärung</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="/impressum/">Impressum</a>
+					
+				</div>
+			</div>
+			<div class="screen settings ">
+				
+				<span class="back"><i class="icon-arrow-left"></i>zurück</span>
+				
+				
+					<div class="headline specialfont fontsize_large">Cookie- und Datenschutzeinstellungen</div>
+				
+				<div class="checkboxen">
+					<div class="item">
+						<label class="container">
+							<span>Notwendig</span>
+							<input type="checkbox" name="consent" value="essenziell" checked disabled>
+							<span class="checkmark"></span>
+						</label>
+						<div class="info">
+							Cookies die für den Betrieb der Webseite unbedingt notwendig sind. <a href="#" class="more color">weitere Details</a>
+						</div>
+						<div class="moreinfos">
+							
+							
+							<div class="item">
+
+		
+		<div class="head">Website</div>
+		
+
+		<div class="table">
+			
+			<div class="row">
+				<b>Verwendungszweck:</b> Unbedingt erforderliche Cookies gewährleisten Funktionen, ohne die Sie unsere Webseite nicht wie vorgesehen nutzen können.<br/><br />
+	<b>Anbieter:</b> Diese Cookies werden von Nordic Zentrum Oberstdorf auf Basis des eingestezten Redaktionssystems Tramino angeboten.<br/><br />
+	<b>verwendete Cookies:</b><br />
+	<ul class="cookies">
+		<li><b>TraminoCartSession</b>:Speicherung des Warenkorbs und der Gefällt-mir Angaben auf dieser Website.</li>
+		<li><b>TraminoSession</b>: Speicherung der Sitzung eines Besuchers.</li>
+		<li><b>Consent</b>: Speicherung Ihrer Entscheidung hinsichtlich der Verwendung der Cookies.</li>
+	</ul>
+	<b>Speicherdauer:</b> Die Cookies werden bis zu 1 Jahr gespeichert.<br/><br />
+	<b>Rechtsgrundlage:</b> Berechtigtes Interesse (kein Opt-Out möglich) (DSGVO 6.1.f)<br/>
+			</div>
+			
+			
+		</div>
+	</div>
+						</div>
+					</div>
+					
+					
+					
+
+					
+					
+
+					
+
+					
+					
+
+
+
+					
+					<div class="item">
+						<label class="container">
+							<span>Marketing/Statistik</span>
+							<input type="checkbox" name="consent" value="marketing">
+							<span class="checkmark"></span>
+						</label>
+						<div class="info">
+							Cookies die wir benötigen um den Aufenthalt auf unserer Seite noch besser zugestalten. <a href="#" class="more color">weitere Details</a>
+						</div>
+						<div class="moreinfos">
+							<div class="item">
+
+		
+		<div class="head">Externer Videodienst YouTube</div>
+		
+
+		<div class="table">
+			
+			<div class="row">
+				<b>Verwendungszweck:</b> Cookies die benötigt werden um YouTube Videos auf der Webseite zu integrieren und vom Benutzer abgespielt werden können. Dieser Anbieter kann Ihre personenbezogenen Daten außerhalb des EWR/der EU übertragen, speichern oder verarbeiten. Diese Länder haben möglicherweise nicht das gleiche Datenschutzniveau und die Durchsetzung Ihrer Rechte kann eingeschränkt oder nicht möglich sein.<br /><br />
+		<b>Anbieter:</b> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland<br /><br />
+		<b>verwendete Cookies:</b><br />
+		<ul class="cookies">
+			<li><b>VISITOR_INFO1_LIVE</b>: Speicherung der Performance-Parameter eines Nutzers.</li>
+			<li><b>YSC</b>: Speicherung der Sitzung eines Nutzers für die Videointeraktion.</li>
+			<li><b>PREF</b>: Speicherung der Nutzereinstellungen.</li>
+			<li><b>IDE</b>: Speicherung für Werbung und Messung von Anzeigen.</li>
+			<li><b>CONSENT</b>: Speicherung der Cookie-Einwilligung.</li>
+		</ul>
+		<b>Speicherdauer:</b> Die Cookies werden bis zu 179 Tage gespeichert.<br /><br />
+		<b>Rechtsgrundlage:</b> Einwilligung (DSGVO 6.1.a)<br/><br />
+		<b>Datenschutzerklärung:</b> <a href="https://policies.google.com/privacy?hl=de&amp;gl=de" target="_blank" title="Externer Link auf policies.google.com/privacy?hl=de&amp;gl=de, Sie verlassen diesen Internetauftritt" class="externlink"><span>https://policies.google.com/privacy?hl=de&amp;gl=de</span></a>
+			</div>
+			
+			
+		</div>
+	</div>
+	
+	
+	
+	<div class="item">
+
+		
+		<div class="head">Externer Videodienst Vimeo</div>
+		
+
+		<div class="table">
+			
+			<div class="row">
+				<b>Verwendungszweck:</b> Cookies die benötigt werden um Vimeo Videos auf der Webseite zu integrieren und vom Benutzer abgespielt werden können. Dieser Anbieter kann Ihre personenbezogenen Daten außerhalb des EWR/der EU übertragen, speichern oder verarbeiten. Diese Länder haben möglicherweise nicht das gleiche Datenschutzniveau und die Durchsetzung Ihrer Rechte kann eingeschränkt oder nicht möglich sein.<br /><br />
+		<b>Anbieter:</b> Vimeo.com, Inc., 330 West 34th Street, 5th Floor, New York 10001, USA<br /><br />
+		<b>verwendete Cookies:</b><br />
+		<ul class="cookies">
+			<li><b>vuid</b>: Speicherung der Sitzung eines Nutzers.</li>
+			<li><b>player</b>: Speicherung der Nutzereinstellungen am Player.</li>
+			<li><b>_abexps</b>: Speicherung von Informatioenbei A/B-Tests zur Optimierung des Players.</li>
+			<li><b>continous_play_v3</b>: Speicherung von Player-Einstellungen.</li>
+		</ul>
+		<b>Speicherdauer:</b> Die Cookies werden bis zu 1 Jahr gespeichert.<br /><br />
+		<b>Rechtsgrundlage:</b> Einwilligung (DSGVO 6.1.a)<br/><br />
+		<b>Datenschutzerklärung:</b> <a href="https://vimeo.com/privacy" target="_blank" title="Externer Link auf vimeo.com/privacy, Sie verlassen diesen Internetauftritt" class="externlink"><span>https://vimeo.com/privacy</span></a>
+			</div>
+			
+			
+		</div>
+	</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="bottom">
+					<button type="submit" name="action" class="bgcolor" value="acceptConsentAll">Alle akzeptieren</button>
+					<button type="submit" name="action" class="bgcolor" value="acceptConsent">Einstellungen speichern</button>
+				</div>
+				<div class="foot">
+					<a href="/datenschutz/">Datenschutzerklärung</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="/impressum/">Impressum</a>
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+
+<style>
+.disable-scroll { overflow: hidden !important; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; position: fixed !important; left: 0; right: 0; }
+
+
+.TraminoConsent {
+	font-size: 14px;
+}
+
+.TraminoConsent.overlay { display: none; }
+
+.TraminoConsent.show {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	opacity: 1;
+z-index: 1000;
+}
+
+.TraminoConsent.hide { display: none; !important; }
+
+.TraminoConsent.overlay .background {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 10002;
+	background-color: rgba(0,0,0,0.3);
+	
+}
+
+.TraminoConsent.overlay .inner {
+	width: auto;
+	max-height: 90%;
+	overflow-y: scroll;
+	position: fixed;
+	bottom: 2em;
+	left: 1em;
+	right: 1em;
+
+	z-index: 10003;
+	background-color: #FFF;
+	padding: 1.2em 1em;
+	box-shadow: 0 0 10px rgba(0,0,0,.4);
+	border-radius: 5px;
+}
+
+.Mandant_800 .TraminoConsent.overlay .inner { z-index: 10000003; }
+.Mandant_800 .TraminoConsent.overlay .background { z-index: 10000002; }
+
+
+.TraminoConsent.include .inner { width: 100%; }
+
+.TraminoConsent .screen { display: none; }
+.TraminoConsent .screen.show { display: block; }
+
+.TraminoConsent .screen .back { cursor: pointer; }
+
+/* Einstellung wenn auf der Seite die Einstellungen geöffnet werden */
+.TraminoConsent.settingonly .back { display: none; }
+.TraminoConsent.settingonly .inner .bottom button { background-color: #257832; color: #FFF !important; }
+.TraminoConsent.settingonly .inner .bottom button:hover { background-color: #35a847; }
+.TraminoConsent.settingonly .inner .bottom button[value=acceptConsentAll] { display: none; }
+
+.TraminoConsent .headline { font-size: 1.65em; color: #333 !important; margin-bottom: 0.3em; margin-top: 1rem; }
+
+.TraminoConsent .info { color: #333 !important; line-height: 1.4; }
+body .TraminoConsent .info * { color: #333; }
+body .TraminoConsent .info a { color: #333 !important; }
+
+.TraminoConsent .inner .checkboxen .item {
+	margin: 20px 0 20px 0;
+}
+
+.TraminoConsent .inner .checkboxen .moreinfos {
+	margin: 10px 0;
+	display: none;
+}
+.TraminoConsent .inner .checkboxen .moreinfos.show {
+	display: block;
+}
+
+.TraminoConsent .inner .checkboxen .moreinfos .head { font-size: 1.3em; margin-bottom: 5px; }
+
+.TraminoConsent .inner .checkboxen .moreinfos .table { width: 100%; }
+.TraminoConsent .inner .checkboxen .moreinfos .table .row p { margin: 0 0 1em 0; }
+
+.TraminoConsent .table  { color: #333; line-height: 1.4; }
+.TraminoConsent .table  a { color: #333; }
+
+.TraminoConsent .row ul.cookies { margin: 0; padding:10px 0; font-size: 0.85em; }
+.TraminoConsent .row ul.cookies li { margin: 0 0 2px; list-style: none; background:#fff; color:#333;padding:5px 10px; }
+
+
+/* Buttons */
+
+.TraminoConsent .inner .bottom {
+	margin: 1.5em 0 0 0;
+	display: flex;
+	justify-content: flex-end;
+	flex-direction: column;
+}
+
+.TraminoConsent .inner .bottom button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-width: 0;
+	font-size: 1em;
+	width: 100%;
+	padding: 1rem 0;
+	border-radius: 3px;
+	margin-bottom: 10px;
+	cursor: pointer;
+	order: 2;
+}
+
+.TraminoConsent .inner .bottom button i {
+	font-size: 1.5em;
+	margin-right: 10px;
+}
+
+.TraminoConsent .inner .bottom button:last-child { margin-bottom: 0; }
+
+/* Hover Buttons */
+.TraminoConsent .inner .bottom button:hover {
+		filter: brightness(1.4);
+}
+
+
+
+.TraminoConsent .inner .foot {  margin-top: 1em; padding-top: 0.6em; border-top: 1px solid #DDD; text-align: right; font-size: 0.85em; cursor: pointer; }
+.TraminoConsent .inner .foot a, .TraminoConsent .inner .foot span { color: #000; text-decoration: none; }
+.TraminoConsent .inner .foot a:hover, .TraminoConsent .inner .foot span:hover { text-decoration: underline; }
+
+.TraminoConsent .inner .foot .debug {
+	font-size: 1.1rem;
+	color: #333;
+	margin-top: 0.2rem;
+}
+
+/* Checkbox */
+.container {
+display: block;
+position: relative;
+padding-left: 35px;
+margin-bottom: 12px;
+cursor: pointer;
+font-size: 22px;
+-webkit-user-select: none;
+-moz-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+
+.container span { color: #333 !important; }
+
+/* Hide the browser's default checkbox */
+.container input {
+position: absolute;
+opacity: 0;
+cursor: pointer;
+height: 0;
+width: 0;
+}
+
+/* Create a custom checkbox */
+.TraminoConsent .checkmark {
+position: absolute;
+top: 0;
+left: 0;
+height: 25px;
+width: 25px;
+background-color: #FFF;
+border: 2px solid  #b52121;
+border-radius: 2px
+}
+
+/* On mouse-over, add a grey background color */
+.TraminoConsent .container:hover input ~ .checkmark {
+background-color: #fff;
+border-color: #257832;
+}
+
+/* When the checkbox is checked, add a blue background */
+.TraminoConsent .container input:checked ~ .checkmark {
+background-color: #257832;
+border-color: #257832;
+}
+
+
+.TraminoConsent .container input:disabled ~ .checkmark {
+background-color: #ddd;
+border-color: #ddd;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.TraminoConsent .checkmark:after {
+content: "";
+position: absolute;
+display: none;
+}
+
+/* Show the checkmark when checked */
+.TraminoConsent .container input:checked ~ .checkmark:after {
+display: block;
+}
+
+/* Style the checkmark/indicator */
+.TraminoConsent .container .checkmark:after {
+left: 8px;
+top: 4px;
+width: 4px;
+height: 8px;
+border: solid white;
+border-width: 0 3px 3px 0;
+-webkit-transform: rotate(45deg);
+-ms-transform: rotate(45deg);
+transform: rotate(45deg);
+}
+
+@media (min-width: 567px) {
+	.TraminoConsent { font-size: 16px; }
+	.TraminoConsent.overlay .inner {
+		width: 80%;
+		max-width: none;
+		top: 50%;
+		bottom: auto;
+		left: 50%;
+		right: auto;
+		transform: translate(-50%, -50%);
+		padding: 1.2em 1.5em;
+	}
+	.TraminoConsent .headline { font-size: 1.9em; margin-bottom: 0.5em; }
+
+	.TraminoConsent .inner .checkboxen > .item { margin-right: 0.8em; }
+	.TraminoConsent .inner .checkboxen > .item:last-child { margin-right: 0; }
+
+	.TraminoConsent .inner .moreinfos .item {
+		border-top: 2px solid #ddd;
+		padding: 10px;
+		background: #eee;
+	}
+	
+	.TraminoConsent .inner .bottom {
+		flex-direction: row;
+	}
+
+	.TraminoConsent .inner .bottom button{ width: auto !important; margin-bottom: 0; padding-left: 3rem; padding-right: 3rem;}
+	.TraminoConsent .inner .bottom button[value=acceptConsent] { order: 1;}
+	.TraminoConsent .inner .bottom button[value=acceptConsentAll] { order: 2; margin-left: 0.8em;  }
+}
+
+@media (min-width: 768px) {
+
+	.TraminoConsent.overlay .inner {
+		width: 70%;
+		padding: 1.2em 2em;
+	}
+
+
+
+}
+
+@media (min-width: 1024px) {
+	.TraminoConsent.overlay .inner {
+		width: 60%;
+		max-width: 800px;
+	}
+}
+
+@media (min-width: 1280px) {
+
+}
+
+
+</style>
+
+<script>
+"use strict";
+	
+
+	var last_scroll_pos = null;
+
+	function inIframe () {
+		try {
+			return window.self !== window.top;
+		} catch (e) {
+			return true;
+		}
+	}
+
+	let sendConsent = false;
+	let sendConsentLock = false;
+	let stop_flag = false;
+
+
+
+	let consentHide = function( consent ) {
+		consent.classList.remove(".show");
+		consent.classList.add(".hide");
+
+	}
+
+	let consent = document.querySelector('.TraminoConsent');
+	let body = document.querySelector('body');
+
+
+	if ( ! navigator.cookieEnabled ) {
+		consentHide( consent );
+		stop_flag = true;
+	}
+
+	// Hide Consent in iframe &amp; safari
+	if ( inIframe() && navigator.userAgent.match("Safari") ) {
+		consentHide( consent );
+		stop_flag = true;
+	}
+
+	// Hide Consent in iframe & App Webview
+	if ( inIframe() && navigator.userAgent.match("iPhone") && navigator.userAgent.match("AppleWebKit") && navigator.userAgent.match("Mobile/") ) {
+		consentHide( consent );
+		stop_flag = true;
+	}
+
+	// Hide Consent in Lighthousetest
+	if ( navigator.userAgent.match("Chrome-Lighthouse") ) {
+		consentHide( consent );
+		stop_flag = true;
+	}
+
+	// Hide Consent in Sitesucker
+	if ( navigator.userAgent.match("SiteSucker") ) {
+		consentHide( consent );
+		stop_flag = true;
+	}
+
+
+	if ( consent.querySelector('.debug') !== null ) {
+		consent.querySelector('.debug').innerHTML = navigator.userAgent;
+
+	}
+
+
+	var cookies_temp = document.cookie.split(";")
+	var cookies = {};
+	for (var i = 0; i < cookies_temp.length; i++) {
+		var temp = cookies_temp[i].split("=");
+		if ( temp[0] !== undefined && temp[1] !== undefined )
+		cookies[temp[0].trim()] = temp[1].trim();
+
+	}
+
+	
+
+
+	let consentPing = function(s) {
+
+		var xhttp = new XMLHttpRequest();
+		xhttp.onreadystatechange = function() {
+			if (this.readyState == 4 && this.status == 200) {
+				console.log("success: consent ping");
+			} else if ( this.readyState == 4 && this.status == 500 ) {
+				console.log("error: consent ping");
+			}
+		};
+
+		let url = "/api/consent/ping/";
+		url += "?p=" + consent.dataset.page;
+		url += "&s=" + s;
+
+		xhttp.open("GET", url, true);
+		xhttp.send();
+
+	}
+
+	let sendPing = function() {
+		if ( sendConsent === true ) {
+			return;
+		}
+
+		if ( sendConsentLock === true ) {
+			return;
+		}
+
+		sendConsentLock = true;
+
+
+		consentPing("1");
+
+	}
+
+
+
+	var showConsentBanner = function() {
+		last_scroll_pos = window.scrollY;
+		consent.setAttribute('data-consent-pending', '');
+		body.classList.add('disable-scroll');
+		consent.classList.add('show');
+
+		// Tracking Initalisieren
+		addEventListener("mousemove", (event) => { sendPing() });
+		addEventListener("touchstart", (event) => { sendPing() });
+
+	}
+
+	var closeConsentBanner = function() {
+		
+		body.classList.remove('disable-scroll');
+		consent.classList.remove('show');
+		consent.removeAttribute('data-consent-pending');
+
+		if ( last_scroll_pos !== null ) {
+			
+			window.scroll({
+				top: last_scroll_pos,
+				left: 0,
+				behavior: 'smooth'
+			});
+
+			last_scroll_pos = null;
+			
+		}
+
+	}
+
+	var checkCheckbox = function() {
+
+		if ( document.cookie.match("Consent="+ consent.dataset.checksum)  ) {
+			consent.querySelector('.checkboxen input[value=marketing]').checked = true;
+		}
+
+	}
+
+	// window.tcookies = cookies;
+
+	//  Consent banner anzeigen
+	if ( consent.classList.contains('overlay') ) {
+
+		var needaction = true;
+		
+		if ( cookies.Consent == 0 ) {
+			needaction = false;
+		}
+
+		if ( cookies.Consent == consent.dataset.checksum && consent.dataset.checksum !== undefined ) {
+			needaction = false;
+		}
+
+		if ( cookies.Consent != undefined && cookies.Consent != 0 && cookies.Consent == consent.dataset.checksum  ) {
+			needaction = false;
+		}
+
+
+		if ( needaction && stop_flag === false ) {
+			consent.setAttribute('data-consent-pending', '');
+			window.addEventListener("load", function(){
+				setTimeout(showConsentBanner,750);
+			});
+		}
+
+	}
+
+	if ( consent.classList.contains('include') ) {
+		checkCheckbox();
+	}
+
+	var showScreen = function(type) {
+		
+		if ( type === undefined )
+			return;
+
+		let allScreens = consent.querySelectorAll('.screen');
+		for (var i = 0; i < allScreens.length; i++) {
+			allScreens[i].classList.remove('show');
+		}
+		
+		consent.querySelector('.screen.' + type).classList.add('show');
+
+	}
+
+
+	consent.querySelector('.screen.first .settings').addEventListener('click', function(event) {
+		event.preventDefault();
+		showScreen("settings");
+	});
+
+	if ( consent.querySelector('.screen.settings .back') != null ){
+		consent.querySelector('.screen.settings .back').addEventListener('click',function(event) {
+			event.preventDefault();
+			showScreen("first");
+		});
+	}
+
+	let allmorebuttons = consent.querySelectorAll('.screen.settings .more');
+	for (var i = 0; i < allmorebuttons.length; i++) {
+		
+		allmorebuttons[i].addEventListener('click', function(event) {
+			event.preventDefault();
+			let item = this.closest('.item');
+			item.querySelector('.moreinfos').classList.toggle('show');
+		});
+
+	}
+
+
+
+	let allSetting1Buttons = document.querySelectorAll('[data-openConsentSetttings="1"]');
+	for (var i = 0; i < allSetting1Buttons.length; i++) {
+		allSetting1Buttons[i].addEventListener('click', function(event) {
+			event.preventDefault();
+
+			showConsentBanner();
+
+		});
+	}
+	let allSetting2Buttons = document.querySelectorAll('[data-openConsentSetttings="2"]');
+	for (var i = 0; i < allSetting2Buttons.length; i++) {
+		allSetting2Buttons[i].addEventListener('click', function(event) {
+			event.preventDefault();
+
+			showConsentBanner();
+
+			showScreen("settings");
+			checkCheckbox();
+			consent.classList.add('settingonly');
+		
+		});
+	}
+
+	let allacceptButtons = consent.querySelectorAll('button[value="acceptConsent"]');
+	for (var i = 0; i < allacceptButtons.length; i++) {
+
+		allacceptButtons[i].addEventListener('click', function(event) {
+			event.preventDefault();
+
+			if ( consent.querySelector('.checkboxen input[value=marketing]').checked ) {
+				
+				consentPing("3");
+				window.dataLayer = window.dataLayer || []
+				
+				dataLayer.push({
+					'event': 'TraminoConsentUpdate',
+					'value': '3'
+				});
+				window.releaseConsentBuffer();
+				window.releaseInlineBlocks();
+				localStorage.setItem("consentPermission","true");
+				window.setConsentCookie( consent.dataset.checksum )
+			} else {
+				consentPing("2");
+				localStorage.setItem("consentPermission","false");
+				
+				window.setConsentCookie( 0 )		
+			}
+
+			closeConsentBanner();
+
+			console.log("TraminoConsent",localStorage.getItem("consentPermission"));
+			
+		});
+	}
+
+	let allacceptAllButtons = consent.querySelectorAll('button[value="acceptConsentAll"]');
+	for (var i = 0; i < allacceptAllButtons.length; i++) {
+		allacceptAllButtons[i].addEventListener('click', function(event) {
+			event.preventDefault();
+
+			consentPing("3");
+			
+			
+			window.dataLayer = window.dataLayer || []
+			dataLayer.push({
+				 'event': 'TraminoConsentUpdate',
+				 'value': '3'
+			});
+			window.releaseConsentBuffer();
+			window.releaseInlineBlocks();
+
+			localStorage.setItem("consentPermission","true");
+			window.setConsentCookie( consent.dataset.checksum )
+			closeConsentBanner();
+			
+		});
+	}
+
+
+
+</script>
+
+</div>
+
+
+		<script>if ( typeof window.checkReleaseConsent == "function" ) { window.checkReleaseConsent(); }</script>
+	
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Nordic Zentrum Oberstdorf","inLanguage":"de-DE","url":"https://www.nordic-zentrum-oberstdorf.de","description":"Als Austragungsort von Weltcups und Weltmeisterschaften, bietet das Nordic Zentrum ganzj\u00e4hrig ideale Trainingsbedingungen und Angebote f\u00fcr Spitzensport, Nachwuchs-Leistungssport, Breitensport und Tourismus."},{"@type":"WebPage","name":"Onlineanmeldung Training","about":{"url":"https://www.nordic-zentrum-oberstdorf.de","name":"Nordic Zentrum Oberstdorf","@type":"Organization"},"url":"https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html","description":"Starten Sie jetzt durch im Nordic Zentrum Oberstdorf Allg\u00e4u! Nutzen Sie unsere bequeme Online-Anmeldung f\u00fcr Bundes- oder Landeskader, St\u00fctzpunkt oder Vereinstraining."},{"image":["https://storage.tramino.net/nordic-zentrum-oberstdorf/1469141/1200.jpg?r=1","https://storage.tramino.net/nordic-zentrum-oberstdorf/1469123/1200.jpg","https://storage.tramino.net/nordic-zentrum-oberstdorf/1434390/1200.jpg"],"email":"info@nordic-zentrum-oberstdorf.de","geo":{"latitude":47.3846664428711,"longitude":10.2826023101807,"@type":"GeoCoordinates"},"name":"Nordic Zentrum Oberstdorf","@type":"LocalBusiness","url":"https://www.nordic-zentrum-oberstdorf.de","telephone":"+49 8322 700 50 05","address":{"addressCountry":"DE","postalCode":"87561","@type":"PostalAddress","streetAddress":"Birgsauerstra\u00dfe 39","addressLocality":"Oberstdorf"}},{"@type":"BreadcrumbList","itemListElement":[{"item":{"@id":"https://www.nordic-zentrum-oberstdorf.de/","name":"Nordic Zentrum Oberstdorf","image":"https://storage.tramino.net/oberstdorf-marketing/1242553/dji-0207-1200.jpg?r=2"},"@type":"ListItem","position":1},{"@type":"ListItem","item":{"name":"NORDIC ACTIVE","@id":"https://www.nordic-zentrum-oberstdorf.de/nordic-active/"},"position":2},{"position":3,"@type":"ListItem","item":{"@id":"https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html","name":"Anmeldung Training"}},{"@type":"ListItem","item":{"name":"Anmeldung Training","@id":"https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html"},"position":4}]}]}</script>
+</body>
+</html>

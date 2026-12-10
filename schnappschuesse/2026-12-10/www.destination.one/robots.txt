@@ -1,0 +1,18 @@
+User-agent: *
+Disallow: /fileadmin
+Disallow: /uploads
+Disallow: /*tx_form_formframework
+Disallow: */All/*
+Disallow: /*?data-api=calendar
+Allow: /fileadmin/_processed_
+Allow: /uploads/images
+Allow: /fileadmin/Mediendatenbank/
+Allow: /fileadmin/form_definitions/
+Allow: /fileadmin/mediendatenbank_TTA/
+Allow: /fileadmin/forms_TTA/
+Allow: /fileadmin/mediendatenbank_EnkelEuropas/
+Allow: /fileadmin/forms_enkeleuropas/
+Allow: /fileadmin/mediendatenbank_GPB/
+Allow: /fileadmin/forms_GPB/
+
+Sitemap: https://www.destination.one/sitemap.xml

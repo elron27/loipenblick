@@ -1,0 +1,11 @@
+User-Agent: *
+Disallow:
+
+#Allow: /
+#Allow: /typo3/sysext/frontend/Resources/Public/*
+#Disallow: /*?id=*
+#Disallow: /typo3/
+#Disallow: /typo3_src/
+
+
+

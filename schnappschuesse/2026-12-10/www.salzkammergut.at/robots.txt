@@ -1,0 +1,11 @@
+User-agent:          *
+Disallow:
+Disallow:            /e/
+Disallow:            /d/
+Disallow:            /de/
+Disallow:            *nix-*
+Disallow:            /alias/
+Disallow:            /sixcms/
+Crawl-delay:         5
+Sitemap:             https://www.salzkammergut.at/sitemap.xml
+Sitemap:             https://www.salzkammergut.at/en/sitemap.xml

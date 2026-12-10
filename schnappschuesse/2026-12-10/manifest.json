@@ -1,0 +1,907 @@
+{
+ "stand": "2026-12-10T07:13:54+00:00",
+ "user_agent": "LoipenBot/0.1 (+https://github.com/elron27/loipenblick)",
+ "hosts": {
+  "www.tourismus-oberaudorf.de": [
+   {
+    "url": "https://www.tourismus-oberaudorf.de/robots.txt",
+    "status": 420,
+    "datei": ""
+   },
+   {
+    "url": "https://www.tourismus-oberaudorf.de/",
+    "status": 420,
+    "datei": "www.tourismus-oberaudorf.de/index.html"
+   }
+  ],
+  "www.tourismus-kiefersfelden.de": [
+   {
+    "url": "https://www.tourismus-kiefersfelden.de/robots.txt",
+    "status": 420,
+    "datei": ""
+   },
+   {
+    "url": "https://www.tourismus-kiefersfelden.de/",
+    "status": 420,
+    "datei": "www.tourismus-kiefersfelden.de/index.html"
+   }
+  ],
+  "www.schliersee.de": [
+   {
+    "url": "https://www.schliersee.de/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.schliersee.de/",
+    "status": 200,
+    "datei": "www.schliersee.de/index.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/schlierseer-weihnachtszauber/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_schlierseer-weihnachtszauber.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/unsere-seen/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_unsere-seen.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/wintersport/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_wintersport.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/wellness-gesundheit/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_wellness-gesundheit.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/erlebenswert/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_erlebenswert.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/sport/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_sport.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/schliersee-erleben/schneebericht/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_schliersee-erleben_schneebericht.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/museen/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_museen.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/denkmaeler/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_denkmaeler.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/bauerntheater/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_bauerntheater.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/heiraten/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_heiraten.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/ortsgeschichte/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_ortsgeschichte.html"
+   },
+   {
+    "url": "https://www.schliersee.de/winter/kultur-lebensart/feste/",
+    "status": 200,
+    "datei": "www.schliersee.de/winter_kultur-lebensart_feste.html"
+   }
+  ],
+  "www.miesbach.de": [
+   {
+    "url": "https://www.miesbach.de/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.miesbach.de/",
+    "status": 200,
+    "datei": "www.miesbach.de/index.html"
+   }
+  ],
+  "www.destination.one": [
+   {
+    "url": "https://www.destination.one/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.destination.one/",
+    "status": 200,
+    "datei": "www.destination.one/index.html"
+   }
+  ],
+  "www.pillerseetal.at": [
+   {
+    "url": "https://www.pillerseetal.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.pillerseetal.at/",
+    "status": 200,
+    "datei": "www.pillerseetal.at/index.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/wi/urlaub.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_wi_urlaub.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/aktuelles/schneebericht.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_aktuelles_schneebericht.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/aktuelles/loipen-status.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_aktuelles_loipen-status.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/familie-wi.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_familie-wi.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/wi/ski/betriebszeiten.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_wi_ski_betriebszeiten.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/wi/langlaufen/urlaub.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_wi_langlaufen_urlaub.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/gaestekarte-winter.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_gaestekarte-winter.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/fesa-continentalcup-langlauf.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_fesa-continentalcup-langlauf.html"
+   },
+   {
+    "url": "https://www.pillerseetal.at/de/pital/nordic-spirit.html",
+    "status": 200,
+    "datei": "www.pillerseetal.at/de_pital_nordic-spirit.html"
+   }
+  ],
+  "www.hohe-salve.com": [
+   {
+    "url": "https://www.hohe-salve.com/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.hohe-salve.com/",
+    "status": 200,
+    "datei": "www.hohe-salve.com/index.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/wi/urlaub.html",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_wi_urlaub.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/ski.html",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_ski.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/wi/familie/urlaub.html",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_wi_familie_urlaub.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/events/retroskitag.html",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_events_retroskitag.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/alpakawanderung-in-itter-winter.html?date=10.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_alpakawanderung-in-itter-winter.html_date_10.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/freeride-snowboard-coaching-in-der-skiwelt-und-den-kitzbueheler-alpen.html?date=10.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_freeride-snowboard-coaching-in-der-skiwelt-und-den-kitzbueheler-alpen.html_date_10.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/yoga-auf-der-kraftalm-winter.html?date=15.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_yoga-auf-der-kraftalm-winter.html_date_15.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/skisafari-eine-tour-durch-die-skiwelt.html?date=16.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_skisafari-eine-tour-durch-die-skiwelt.html_date_16.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/schneeschuhwanderung-in-hopfgarten-kelchsau.html?date=21.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_schneeschuhwanderung-in-hopfgarten-kelchsau.html_date_21.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/gefuehrte-skitour.html?date=25.12.2026",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_gefuehrte-skitour.html_date_25.12.2026.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/langlaufkurs-in-angerberg.html?date=05.01.2027",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_langlaufkurs-in-angerberg.html_date_05.01.2027.html"
+   },
+   {
+    "url": "https://www.hohe-salve.com/de/hosa/aktuelles/events/langlauf-schnupperkurs.html?date=15.01.2027",
+    "status": 200,
+    "datei": "www.hohe-salve.com/de_hosa_aktuelles_events_langlauf-schnupperkurs.html_date_15.01.2027.html"
+   }
+  ],
+  "www.zugspitzarena.com": [
+   {
+    "url": "https://www.zugspitzarena.com/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.zugspitzarena.com/",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/index.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis/skifahren-snowboarden",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis_skifahren-snowboarden.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis/langlaufen",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis_langlaufen.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis/abseits-der-piste",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis_abseits-der-piste.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis/wintersport-am-abend",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis_wintersport-am-abend.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/winter-erlebnis/familien-winter",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_winter-erlebnis_familien-winter.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/News-Events/Skishows",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_News-Events_Skishows.html"
+   },
+   {
+    "url": "https://www.zugspitzarena.com/de/Abenteuer%20TZA/Winter-Erlebnis/Skigebiete",
+    "status": 200,
+    "datei": "www.zugspitzarena.com/de_Abenteuer_20TZA_Winter-Erlebnis_Skigebiete.html"
+   }
+  ],
+  "www.mieminger-plateau.at": [
+   {
+    "url": "https://www.mieminger-plateau.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.mieminger-plateau.at/",
+    "status": 200,
+    "datei": "www.mieminger-plateau.at/index.html"
+   }
+  ],
+  "www.regionhall.at": [
+   {
+    "url": "https://www.regionhall.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.regionhall.at/",
+    "status": 200,
+    "datei": "www.regionhall.at/index.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/aktiv-im-winter-1.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_aktiv-im-winter-1.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winterzauber-programm.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winterzauber-programm.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/skifahren-snowboarden.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_skifahren-snowboarden.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winter-wochenprogramm.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winter-wochenprogramm.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winterwandern-tirol.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winterwandern-tirol.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/langlaufen-in-der-region-hall-wattens.html",
+    "status": 404,
+    "datei": "www.regionhall.at/de_langlaufen-in-der-region-hall-wattens.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winterurlaub-mit-der-ganzen-familie.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winterurlaub-mit-der-ganzen-familie.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/neuer-schartenkogellift-im-skigebiet-glungezer-in-der-wintersaison-2026-27.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_neuer-schartenkogellift-im-skigebiet-glungezer-in-der-wintersaison-2026-27.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/fruehling-in-der-region-hall-wattens.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_fruehling-in-der-region-hall-wattens.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winterurlaub-tirol.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winterurlaub-tirol.html"
+   },
+   {
+    "url": "https://www.regionhall.at/de/winterpauschalen-tirol.html",
+    "status": 200,
+    "datei": "www.regionhall.at/de_winterpauschalen-tirol.html"
+   }
+  ],
+  "www.innsbruck.info": [
+   {
+    "url": "https://www.innsbruck.info/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.innsbruck.info/",
+    "status": 200,
+    "datei": "www.innsbruck.info/index.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/sport/winter.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/sport_winter.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/skifahren.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/skifahren.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/sport/winterwandern.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/sport_winterwandern.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/skifahren/ski-plus-city-pass.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/skifahren_ski-plus-city-pass.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/events/brauchtum.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/events_brauchtum.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/destination/winterurlaub.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/destination_winterurlaub.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/destination/familie-winter.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/destination_familie-winter.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/brauchtum-und-events/brauchtum/braeuche-im-winter.html",
+    "status": 200,
+    "datei": "www.innsbruck.info/brauchtum-und-events_brauchtum_braeuche-im-winter.html"
+   },
+   {
+    "url": "https://www.innsbruck.info/blog/de/podcast/der-innsbruck-podcast/schnee-schaufel-shaping-was-steckt-hinter-snowparks/",
+    "status": 200,
+    "datei": "www.innsbruck.info/blog_de_podcast_der-innsbruck-podcast_schnee-schaufel-shaping-was-steckt-hinter-snowparks.html"
+   }
+  ],
+  "www.sonthofen.de": [
+   {
+    "url": "https://www.sonthofen.de/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.sonthofen.de/",
+    "status": 200,
+    "datei": "www.sonthofen.de/index.html"
+   },
+   {
+    "url": "https://www.sonthofen.de/winterurlaub-allgaeu",
+    "status": 200,
+    "datei": "www.sonthofen.de/winterurlaub-allgaeu.html"
+   },
+   {
+    "url": "https://www.sonthofen.de/skifahren-snowboard",
+    "status": 200,
+    "datei": "www.sonthofen.de/skifahren-snowboard.html"
+   },
+   {
+    "url": "https://www.sonthofen.de/langlaufen-skating",
+    "status": 200,
+    "datei": "www.sonthofen.de/langlaufen-skating.html"
+   },
+   {
+    "url": "https://www.sonthofen.de/winterwandern-schneeschuh",
+    "status": 200,
+    "datei": "www.sonthofen.de/winterwandern-schneeschuh.html"
+   },
+   {
+    "url": "https://www.sonthofen.de/wintersportbericht",
+    "status": 200,
+    "datei": "www.sonthofen.de/wintersportbericht.html"
+   }
+  ],
+  "www.allgaeu.de": [
+   {
+    "url": "https://www.allgaeu.de/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.allgaeu.de/",
+    "status": 200,
+    "datei": "www.allgaeu.de/index.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/ski",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_ski.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/ski/superschnee",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_ski_superschnee.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/ski/skischulen",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_ski_skischulen.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/familie/ski",
+    "status": 200,
+    "datei": "www.allgaeu.de/familie_ski.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/langlauf",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_langlauf.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/langlauf/loipen",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_langlauf_loipen.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/langlauf/langlaufen-lernen",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_langlauf_langlaufen-lernen.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/winterglueck",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_winterglueck.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/winterglueck/winterwandern",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_winterglueck_winterwandern.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/winterglueck/8-tipps-winter",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_winterglueck_8-tipps-winter.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/wald/winter",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_wald_winter.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/winterorte",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_winterorte.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/wintersportveranstaltungen",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_wintersportveranstaltungen.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/draussen/schneebericht",
+    "status": 200,
+    "datei": "www.allgaeu.de/draussen_schneebericht.html"
+   },
+   {
+    "url": "https://www.allgaeu.de/familie/ski/skigebiete",
+    "status": 200,
+    "datei": "www.allgaeu.de/familie_ski_skigebiete.html"
+   }
+  ],
+  "www.nordic-zentrum-oberstdorf.de": [
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/index.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/erlebnis/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/erlebnis.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordicpark.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/erlebnis_nordicpark.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordic-cafe.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/erlebnis_nordic-cafe.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/erlebnis/nordic-zentrum-programm.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/erlebnis_nordic-zentrum-programm.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/loipen/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active_loipen.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/rollerbahnleistungssport.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active_rollerbahnleistungssport.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/onlineanmeldung-training.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active_onlineanmeldung-training.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/bundesstuetzpunkt.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active_bundesstuetzpunkt.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-active/fis-regeln.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-active_fis-regeln.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-nature/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-nature.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/nordic-nature/verantwortung.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/nordic-nature_verantwortung.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/aktuell/",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/aktuell.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/aktuell/kopie-von-uebersommerung-von-schnee.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/aktuell_kopie-von-uebersommerung-von-schnee.html"
+   },
+   {
+    "url": "https://www.nordic-zentrum-oberstdorf.de/aktuell/feuerwehr-fahrtraining.html",
+    "status": 200,
+    "datei": "www.nordic-zentrum-oberstdorf.de/aktuell_feuerwehr-fahrtraining.html"
+   }
+  ],
+  "www.salzkammergut.at": [
+   {
+    "url": "https://www.salzkammergut.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.salzkammergut.at/",
+    "status": 200,
+    "datei": "www.salzkammergut.at/index.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/wintergeheimnis.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/wintergeheimnis.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/advent-und-brauchtum/adventkalender.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_advent-und-brauchtum_adventkalender.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/advent-und-brauchtum.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_advent-und-brauchtum.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/skifahren-snowboarden.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_skifahren-snowboarden.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/langlaufen.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_langlaufen.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/skitouren-im-salzkammergut.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_skitouren-im-salzkammergut.html"
+   },
+   {
+    "url": "https://www.salzkammergut.at/erleben/winter/winterbaden-im-salzkammergut.html",
+    "status": 200,
+    "datei": "www.salzkammergut.at/erleben_winter_winterbaden-im-salzkammergut.html"
+   }
+  ],
+  "www.kaunertal.com": [
+   {
+    "url": "https://www.kaunertal.com/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.kaunertal.com/",
+    "status": 200,
+    "datei": "www.kaunertal.com/index.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Gletscher-Skigebiete",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Gletscher-Skigebiete.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/fuer-Familien-Kinder/Skigebiet-Fendels",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_fuer-Familien-Kinder_Skigebiet-Fendels.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Gletscher-Skigebiete/Skibus",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Gletscher-Skigebiete_Skibus.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Skipasspreise-Verleihe",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Skipasspreise-Verleihe.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Winterurlaub_2.0",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Winterurlaub_2.0.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Langlaufen",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Langlaufen.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Skitouren-Freeride",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Skitouren-Freeride.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Winter-Schneeschuhwandern",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Winter-Schneeschuhwandern.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Rodeln",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Rodeln.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Eisklettern",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Eisklettern.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Skischule",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Skischule.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Wintertalcard",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Wintertalcard.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Naturpark-Kaunergrat",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Naturpark-Kaunergrat.html"
+   },
+   {
+    "url": "https://www.kaunertal.com/de/Ihr-Kaunertal/im-Winter/Advent-im-Kaunertal",
+    "status": 200,
+    "datei": "www.kaunertal.com/de_Ihr-Kaunertal_im-Winter_Advent-im-Kaunertal.html"
+   }
+  ],
+  "www.kaernten.at": [
+   {
+    "url": "https://www.kaernten.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.kaernten.at/",
+    "status": 200,
+    "datei": "www.kaernten.at/index.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/abseits-der-pisten/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_abseits-der-pisten.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/familie/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_familie.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/freeriden/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_freeriden.html"
+   },
+   {
+    "url": "https://www.kaernten.at/ski/",
+    "status": 200,
+    "datei": "www.kaernten.at/ski.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/wellness/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_wellness.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/advent-in-kaernten/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_advent-in-kaernten.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/eislaufen/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_eislaufen.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/langlaufen/langlaufgebiete/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_langlaufen_langlaufgebiete.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/rodeln/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_rodeln.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/schneeschuhwandern/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_schneeschuhwandern.html"
+   },
+   {
+    "url": "https://www.kaernten.at/skitouren/",
+    "status": 200,
+    "datei": "www.kaernten.at/skitouren.html"
+   },
+   {
+    "url": "https://www.kaernten.at/urlaub-mit-hund/winterurlaub-mit-hund/",
+    "status": 200,
+    "datei": "www.kaernten.at/urlaub-mit-hund_winterurlaub-mit-hund.html"
+   },
+   {
+    "url": "https://www.kaernten.at/wandern/winter/winterwandern/",
+    "status": 200,
+    "datei": "www.kaernten.at/wandern_winter_winterwandern.html"
+   },
+   {
+    "url": "https://www.kaernten.at/service/wetter/schneeberichte/",
+    "status": 200,
+    "datei": "www.kaernten.at/service_wetter_schneeberichte.html"
+   },
+   {
+    "url": "https://www.kaernten.at/aktivitaeten/winter/skifahren/",
+    "status": 200,
+    "datei": "www.kaernten.at/aktivitaeten_winter_skifahren.html"
+   }
+  ],
+  "www.bergfex.at": [
+   {
+    "url": "https://www.bergfex.at/robots.txt",
+    "status": 200,
+    "datei": ""
+   },
+   {
+    "url": "https://www.bergfex.at/",
+    "status": 403,
+    "datei": "www.bergfex.at/index.html"
+   }
+  ]
+ }
+}

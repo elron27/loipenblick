@@ -1,0 +1,3 @@
+User-Agent: *
+		Allow: /
+		Sitemap: http://redir.pillerseetal.at/sitemap.xml
