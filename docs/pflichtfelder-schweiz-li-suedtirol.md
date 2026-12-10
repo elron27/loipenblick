@@ -19,6 +19,11 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 
 Stand 09.12.2026 abends (Seite aus Schnappschüssen, 749 Loipen): Parkplatz 25, Parkplatz-Gebühr 257, Länge 117, Klassisch 1, Schwierigkeit 427, Technik 38, Rundkurs 458, Flutlicht 149 unbekannt.
 
+## Ehrliche Antwort statt „unbekannt“ (Stefan, 10.12.2026)
+
+„Quelle nennt keine Angabe, geprüft am <Datum>“ zählt als grüne Antwort (`loipen/keine_angabe.py`, gilt für alle Regionen): Parkplatz-Gebühr, wenn ein Parkplatz mit Name und Lage da ist, aber weder Handangabe noch OSM-Tag eine Gebühr nennen (Quelle OpenStreetMap, Datum = Stand des Auszugs); Schwierigkeit, Technik und Flutlicht, wenn die Quelle der Loipe sie nicht nennt (Quelle und letzter Abruf). Länge und Rundkurs nie, sie lassen sich aus dem Streckenverlauf berechnen. Die Seite zeigt den Beleg an der Stelle des Wertes.
+Wirkung (Testdaten, 749 Loipen): Parkplatz-Gebühr 257 → 25, Schwierigkeit 427 → 0, Technik 38 → 0, Flutlicht 149 → 0. Offen: Parkplatz 25, Länge 117, Rundkurs 458, Klassisch 1.
+
 ## Offen mit Begründung
 
 - **Schweiz Tourismus, 300 Einzelloipen**: keine Schwierigkeit, keine Koordinate, kein Verlauf in der Quelle. Nächster Schritt: Zuordnung zu OSM-Routen (Name im Ort) für Verlauf, Rundkurs, Schwierigkeit (`piste:difficulty`), danach SchweizMobil-Routennummern; was nicht zuordenbar ist, bekommt einen ehrlichen Hinweis.

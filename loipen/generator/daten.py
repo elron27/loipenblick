@@ -13,7 +13,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, loipenfelder, osm, osmauszug, plausibel
+from loipen import ableitung, keine_angabe, loipenfelder, osm, osmauszug, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -380,6 +380,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
+                keine_angabe.markiere(d, (osm_auszug.get(g.slug) or {}).get("stand"))  # D28: gepruefte Luecken mit Beleg
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]
