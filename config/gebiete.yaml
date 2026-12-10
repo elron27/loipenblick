@@ -4318,6 +4318,7 @@ gebiete:
   # Recherche 10.12.2026 (Thread Oberland/Allgäu): Gebühren der Gemeinde-Parkplätze laut oberstdorf.de/parken;
   # Lage des Nordic-Zentrum-Parkplatzes nicht belegt, daher Gebietstext statt Parkplatz mit Navigation.
   parken_gebiet:
+    # Rohrmoos-Maut zuletzt am 28.11.2026 geprüft, Nordic Zentrum und Faistenoy am 10.12.2026
     text: 'Parkplatz Nordic Zentrum (mit Schranke), Winter: 30 Min. frei, dann 3 € je Stunde, max. 15 € (6-20 Uhr), nachts 0,50 € je Stunde, max. 5 €. Parkplatz Faistenoy: 30 Min. frei, 1,50 € je Stunde, max. 15 € (6-20 Uhr). Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus.'
     url: https://www.oberstdorf.de/parken
     geprueft_am: 2026-12-10
