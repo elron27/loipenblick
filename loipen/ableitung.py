@@ -5,6 +5,7 @@ den Hinweis neben dem Wert. Was sich nicht ableiten laesst, bleibt None.
 
 - Rundkurs aus dem Streckenverlauf (GPX/OSM): Start und Ziel dicht beieinander und die Strecke fuehrt nicht auf
   demselben Weg zurueck. Sonst "nein" (kein Rundkurs: Strecke offen oder hin und zurueck).
+- Rundkurs zuletzt aus dem Namen ("Rundkurs", "...runde", "Verbindungsloipe"), nur wenn nichts anderes vorliegt.
 - Laenge aus dem Streckenverlauf, wenn keine Quelle eine Laenge nennt.
 - Klassisch/Skating je Technik aus dem Status der Loipe, wenn die Quelle nur einen Gesamtstatus meldet; die
   nicht angebotene Technik heisst "nicht_angeboten".
@@ -12,7 +13,12 @@ den Hinweis neben dem Wert. Was sich nicht ableiten laesst, bleibt None.
   zaehlt nicht in den Summen der Seite).
 """
 
+import re
+
 from loipen.osm import km
+
+RUND_NAME = re.compile(r"\b\w*rund(?:e|kurs|strecke|loipe)\b|\bring\w*", re.I)
+VERBINDUNG_NAME = re.compile(r"verbindung", re.I)
 
 GESCHLOSSEN_NAH_KM = 0.25     # Start und Ziel hoechstens so weit auseinander: geschlossene Runde
 RETRACE_KM = 0.03             # ein Punkt liegt "auf dem Rueckweg", wenn ein Punkt der anderen Haelfte so nah ist
@@ -73,6 +79,12 @@ def ableiten(d: dict, punkte) -> dict:
         if r is not None:
             d["rundkurs"] = r
             von["rundkurs"] = "aus dem Streckenverlauf berechnet"
+    if d.get("rundkurs") is None and d.get("name"):
+        # letzter Rueckgriff: der Name sagt es ("Rundkurs ...", "... runde", "Verbindungsloipe ...")
+        if RUND_NAME.search(d["name"]) and not VERBINDUNG_NAME.search(d["name"]):
+            d["rundkurs"], von["rundkurs"] = True, "laut Name der Loipe"
+        elif VERBINDUNG_NAME.search(d["name"]):
+            d["rundkurs"], von["rundkurs"] = False, "laut Name der Loipe (Verbindungsloipe)"
     if d.get("laenge_km") is None and ls:
         d["laenge_km"] = round(laenge_km(ls), 1)
         von["laenge_km"] = "aus dem Streckenverlauf berechnet"

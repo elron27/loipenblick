@@ -315,6 +315,466 @@ quellen:
       lon: 13.57697
       url: https://www.openstreetmap.org/relation/2064984
       geprueft_am: '2026-12-09'
+  davos-klosters:
+    '474054':
+      laenge_km: 3.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.85643
+      lon: 9.94617
+      url: https://www.openstreetmap.org/relation/10929374
+      geprueft_am: '2026-12-10'
+    '474098':
+      laenge_km: 1.1
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.86123
+      lon: 9.93185
+      url: https://www.openstreetmap.org/relation/10929416
+      geprueft_am: '2026-12-10'
+  dolomiti-nordicski:
+    dns_121686475:
+      laenge_km: 4.0
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/17314490
+      geprueft_am: '2026-12-10'
+    dns_121686478:
+      laenge_km: 3.4
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.56182
+      lon: 11.77195
+      url: https://www.openstreetmap.org/relation/9619471
+      geprueft_am: '2026-12-10'
+    dns_121687025:
+      laenge_km: 4.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.79186
+      lon: 12.05929
+      url: https://www.openstreetmap.org/relation/20290216
+      geprueft_am: '2026-12-10'
+    dns_121704439:
+      laenge_km: 9.1
+      rundkurs: true
+      lat: 46.60537
+      lon: 12.47821
+      url: https://www.openstreetmap.org/way/1253661706
+      geprueft_am: '2026-12-10'
+    dns_121704440:
+      laenge_km: 9.1
+      rundkurs: true
+      lat: 46.60537
+      lon: 12.47821
+      url: https://www.openstreetmap.org/way/1253661706
+      geprueft_am: '2026-12-10'
+    dns_121704499:
+      laenge_km: 5.5
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.54195
+      lon: 11.61781
+      url: https://www.openstreetmap.org/relation/5913059
+      geprueft_am: '2026-12-10'
+    dns_121704501:
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620999
+      geprueft_am: '2026-12-10'
+    dns_121704511:
+      laenge_km: 3.1
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620354
+      geprueft_am: '2026-12-10'
+    dns_121704513:
+      laenge_km: 5.5
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540850
+      geprueft_am: '2026-12-10'
+    dns_121704521:
+      laenge_km: 2.1
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540870
+      geprueft_am: '2026-12-10'
+    dns_121704525:
+      laenge_km: 12.0
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540862
+      geprueft_am: '2026-12-10'
+    dns_121704527:
+      laenge_km: 9.4
+      technik: beides
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.56182
+      lon: 11.77195
+      url: https://www.openstreetmap.org/relation/9615410
+      geprueft_am: '2026-12-10'
+    dns_121704529:
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.53269
+      lon: 11.66996
+      url: https://www.openstreetmap.org/relation/20276156
+      geprueft_am: '2026-12-10'
+    dns_121704533:
+      laenge_km: 15.3
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 46.53926
+      lon: 11.64587
+      url: https://www.openstreetmap.org/relation/5900860
+      geprueft_am: '2026-12-10'
+    dns_121704539:
+      laenge_km: 7.2
+      technik: beides
+      schwierigkeit: schwer
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9621013
+      geprueft_am: '2026-12-10'
+    dns_121704549:
+      laenge_km: 1.3
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.56182
+      lon: 11.77195
+      url: https://www.openstreetmap.org/relation/9615418
+      geprueft_am: '2026-12-10'
+    dns_121704553:
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.5402
+      lon: 11.64602
+      url: https://www.openstreetmap.org/relation/20275875
+      geprueft_am: '2026-12-10'
+    dns_121770073:
+      laenge_km: 5.2
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620377
+      geprueft_am: '2026-12-10'
+    dns_121800053:
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.70227
+      lon: 12.15281
+      url: https://www.openstreetmap.org/relation/18622995
+      geprueft_am: '2026-12-10'
+    dns_121800054:
+      laenge_km: 1.7
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      rundkurs: false
+      lat: 46.73308
+      lon: 12.17975
+      url: https://www.openstreetmap.org/way/1321968548
+      geprueft_am: '2026-12-10'
+    dns_121803803:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.66552
+      lon: 12.35351
+      url: https://www.openstreetmap.org/relation/3423699
+      geprueft_am: '2026-12-10'
+    dns_121803808:
+      laenge_km: 4.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.72984
+      lon: 12.27532
+      url: https://www.openstreetmap.org/relation/3423774
+      geprueft_am: '2026-12-10'
+    dns_121803812:
+      laenge_km: 4.1
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.71414
+      lon: 12.14391
+      url: https://www.openstreetmap.org/relation/18622994
+      geprueft_am: '2026-12-10'
+    dns_121803932:
+      laenge_km: 3.5
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71746
+      lon: 12.22163
+      url: https://www.openstreetmap.org/relation/18137374
+      geprueft_am: '2026-12-10'
+    dns_121803940:
+      laenge_km: 5.0
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137377
+      geprueft_am: '2026-12-10'
+    dns_121803941:
+      laenge_km: 2.0
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.71739
+      lon: 12.10702
+      url: https://www.openstreetmap.org/relation/18622992
+      geprueft_am: '2026-12-10'
+    dns_121803944:
+      laenge_km: 15.3
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.71712
+      lon: 12.22354
+      url: https://www.openstreetmap.org/relation/18623001
+      geprueft_am: '2026-12-10'
+    dns_121803945:
+      laenge_km: 2.0
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.71934
+      lon: 12.13562
+      url: https://www.openstreetmap.org/relation/18622993
+      geprueft_am: '2026-12-10'
+    dns_121803946:
+      laenge_km: 3.8
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137375
+      geprueft_am: '2026-12-10'
+    dns_121803947:
+      laenge_km: 2.6
+      schwierigkeit: mittel
+      lat: 46.68009
+      lon: 12.36308
+      url: https://www.openstreetmap.org/relation/3423725
+      geprueft_am: '2026-12-10'
+    dns_121803954:
+      laenge_km: 2.7
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.72805
+      lon: 12.13989
+      url: https://www.openstreetmap.org/relation/18622997
+      geprueft_am: '2026-12-10'
+    dns_121803956:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137376
+      geprueft_am: '2026-12-10'
+    dns_121803957:
+      laenge_km: 3.3
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.67762
+      lon: 12.14974
+      url: https://www.openstreetmap.org/relation/18622996
+      geprueft_am: '2026-12-10'
+    dns_121803961:
+      laenge_km: 7.0
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.72679
+      lon: 12.23791
+      url: https://www.openstreetmap.org/relation/3423799
+      geprueft_am: '2026-12-10'
+    dns_121803966:
+      laenge_km: 15.3
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.71712
+      lon: 12.22354
+      url: https://www.openstreetmap.org/relation/18623001
+      geprueft_am: '2026-12-10'
+    dns_121822893:
+      laenge_km: 35.1
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.76079
+      lon: 12.11363
+      url: https://www.openstreetmap.org/relation/18618972
+      geprueft_am: '2026-12-10'
+    dns_121964356:
+      laenge_km: 3.9
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.54043
+      lon: 11.69962
+      url: https://www.openstreetmap.org/relation/17314491
+      geprueft_am: '2026-12-10'
+  engadin:
+    '210068':
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.42075
+      lon: 9.72666
+      url: https://www.openstreetmap.org/relation/9673827
+      geprueft_am: '2026-12-10'
+    '210087':
+      laenge_km: 2.5
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.42851
+      lon: 9.75777
+      url: https://www.openstreetmap.org/relation/9674013
+      geprueft_am: '2026-12-10'
+    '210089':
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.43878
+      lon: 9.77295
+      url: https://www.openstreetmap.org/relation/9430626
+      geprueft_am: '2026-12-10'
+    '210105':
+      laenge_km: 2.2
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.46194
+      lon: 9.80442
+      url: https://www.openstreetmap.org/relation/10876828
+      geprueft_am: '2026-12-10'
+    '210147':
+      laenge_km: 6.3
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.50007
+      lon: 9.87225
+      url: https://www.openstreetmap.org/relation/4629205
+      geprueft_am: '2026-12-10'
+    '210162':
+      laenge_km: 0.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.50511
+      lon: 9.88659
+      url: https://www.openstreetmap.org/relation/10885195
+      geprueft_am: '2026-12-10'
+    '210167':
+      laenge_km: 5.1
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.48586
+      lon: 9.89734
+      url: https://www.openstreetmap.org/relation/9555873
+      geprueft_am: '2026-12-10'
+    '210185':
+      laenge_km: 1.6
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54221
+      lon: 9.89238
+      url: https://www.openstreetmap.org/relation/9712943
+      geprueft_am: '2026-12-10'
+    '210209':
+      laenge_km: 0.9
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.57237
+      lon: 9.92523
+      url: https://www.openstreetmap.org/relation/9712956
+      geprueft_am: '2026-12-10'
+    '210230':
+      laenge_km: 13.1
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.61862
+      lon: 10.00648
+      url: https://www.openstreetmap.org/relation/9464273
+      geprueft_am: '2026-12-10'
+    '210234':
+      laenge_km: 1.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.69568
+      lon: 10.1019
+      url: https://www.openstreetmap.org/relation/9531922
+      geprueft_am: '2026-12-10'
+    '276838':
+      laenge_km: 0.8
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.4946
+      lon: 9.86506
+      url: https://www.openstreetmap.org/relation/13941289
+      geprueft_am: '2026-12-10'
+    '276949':
+      laenge_km: 0.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.50511
+      lon: 9.88659
+      url: https://www.openstreetmap.org/relation/10885195
+      geprueft_am: '2026-12-10'
   fichtelgebirge:
     '113900':
       laenge_km: 0.9
@@ -432,6 +892,15 @@ quellen:
       lon: 8.3635
       url: https://www.openstreetmap.org/relation/4624633
       geprueft_am: '2026-12-09'
+  goms:
+    '447908':
+      laenge_km: 3.8
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.4999
+      lon: 8.30633
+      url: https://www.openstreetmap.org/relation/2066586
+      geprueft_am: '2026-12-10'
   hall-wattens:
     langlauf-loipe-rinn-golfloipe-1:
       laenge_km: 3.1
@@ -1380,6 +1849,407 @@ quellen:
       lon: 8.3635
       url: https://www.openstreetmap.org/relation/4624633
       geprueft_am: '2026-12-09'
+  myswitzerland:
+    mys_102_Groppiloipe Classic:
+      laenge_km: 2.2
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.43826
+      lon: 7.55589
+      url: https://www.openstreetmap.org/relation/18894119
+      geprueft_am: '2026-12-10'
+    mys_102_Groppiloipe Skating:
+      laenge_km: 2.2
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.43826
+      lon: 7.55589
+      url: https://www.openstreetmap.org/relation/18894119
+      geprueft_am: '2026-12-10'
+    mys_102_Lägerloipe Classic:
+      laenge_km: 4.3
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.44524
+      lon: 7.56635
+      url: https://www.openstreetmap.org/relation/18894120
+      geprueft_am: '2026-12-10'
+    mys_102_Lägerloipe Skating:
+      laenge_km: 4.3
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.44524
+      lon: 7.56635
+      url: https://www.openstreetmap.org/relation/18894120
+      geprueft_am: '2026-12-10'
+    mys_109_Fröschenseeli:
+      laenge_km: 6.9
+      technik: klassisch
+      schwierigkeit: leicht
+      lat: 46.89454
+      lon: 8.1245
+      url: https://www.openstreetmap.org/relation/12579599
+      geprueft_am: '2026-12-10'
+    mys_116_Langlaufloipe Vals:
+      laenge_km: 2.9
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.62365
+      lon: 9.18487
+      url: https://www.openstreetmap.org/relation/19952552
+      geprueft_am: '2026-12-10'
+    mys_123_Prätschalploipe:
+      laenge_km: 7.8
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.80109
+      lon: 9.69304
+      url: https://www.openstreetmap.org/relation/17383434
+      geprueft_am: '2026-12-10'
+    mys_124_Loipennetz Val Müstair:
+      laenge_km: 18.7
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.61256
+      lon: 10.37194
+      url: https://www.openstreetmap.org/relation/8997511
+      geprueft_am: '2026-12-10'
+    mys_129_2 Savognin - Tinizong - Savognin:
+      laenge_km: 5.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.59519
+      lon: 9.59555
+      url: https://www.openstreetmap.org/relation/11011439
+      geprueft_am: '2026-12-10'
+    mys_129_Sursetter - Loipe (271):
+      laenge_km: 14.1
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54929
+      lon: 9.62123
+      url: https://www.openstreetmap.org/relation/7864768
+      geprueft_am: '2026-12-10'
+    mys_130_Runde Disentis/Salaplauna - Rieven - Acla da Fontauna, 3,5 km klassisch:
+      laenge_km: 3.2
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.7016
+      lon: 8.85643
+      url: https://www.openstreetmap.org/relation/13941813
+      geprueft_am: '2026-12-10'
+    mys_130_Runde Disentis/Salaplauna - Rieven - Acla da Fontauna, 3,5 km skating:
+      laenge_km: 3.2
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.7016
+      lon: 8.85643
+      url: https://www.openstreetmap.org/relation/13941813
+      geprueft_am: '2026-12-10'
+    mys_14_Boucle de la Cuvette:
+      laenge_km: 1.2
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.45473
+      lon: 6.10861
+      url: https://www.openstreetmap.org/way/30731988
+      geprueft_am: '2026-12-10'
+    mys_14_Givrine-Les Pralets:
+      laenge_km: 9.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.49802
+      lon: 6.16788
+      url: https://www.openstreetmap.org/relation/13874928
+      geprueft_am: '2026-12-10'
+    mys_151_la Cuva:
+      laenge_km: 3.2
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.51665
+      lon: 6.9793
+      url: https://www.openstreetmap.org/way/1429949088
+      geprueft_am: '2026-12-10'
+    mys_158_Alt St. Johann-Starkenbach-Alt St. Johann "412" - Klassisch:
+      laenge_km: 4.9
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: false
+      lat: 47.19276
+      lon: 9.28203
+      url: https://www.openstreetmap.org/way/469740863
+      geprueft_am: '2026-12-10'
+    mys_158_Alt St. Johann-Starkenbach-Alt St. Johann "412" - Skating:
+      laenge_km: 4.9
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: false
+      lat: 47.19276
+      lon: 9.28203
+      url: https://www.openstreetmap.org/way/469740863
+      geprueft_am: '2026-12-10'
+    mys_158_Munzenriet "414":
+      laenge_km: 2.8
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 47.20006
+      lon: 9.34769
+      url: https://www.openstreetmap.org/way/469740846
+      geprueft_am: '2026-12-10'
+    mys_158_Rietbad - Säntisloipe klassisch "413":
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 47.245
+      lon: 9.23374
+      url: https://www.openstreetmap.org/relation/7968879
+      geprueft_am: '2026-12-10'
+    mys_158_Rietbad - Säntisloipe skating "413":
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 47.245
+      lon: 9.23374
+      url: https://www.openstreetmap.org/relation/7968879
+      geprueft_am: '2026-12-10'
+    mys_178_Dorfloipe Kippel:
+      laenge_km: 2.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.39897
+      lon: 7.77513
+      url: https://www.openstreetmap.org/relation/19741343
+      geprueft_am: '2026-12-10'
+    mys_178_Loipe Kippel-Wiler:
+      laenge_km: 2.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.39897
+      lon: 7.77513
+      url: https://www.openstreetmap.org/relation/19741397
+      geprueft_am: '2026-12-10'
+    mys_20_Bubrugg:
+      laenge_km: 6.9
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 47.10707
+      lon: 8.67481
+      url: https://www.openstreetmap.org/relation/20124073
+      geprueft_am: '2026-12-10'
+    mys_20_Schlänggli:
+      laenge_km: 15.0
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 47.10707
+      lon: 8.67481
+      url: https://www.openstreetmap.org/relation/20124271
+      geprueft_am: '2026-12-10'
+    mys_20_Schwyzerbrugg:
+      laenge_km: 19.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 47.10707
+      lon: 8.67481
+      url: https://www.openstreetmap.org/relation/20124270
+      geprueft_am: '2026-12-10'
+    mys_211_Piste des Mille Sapins (Les Breuleux) (8 km):
+      laenge_km: 5.3
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 47.19939
+      lon: 6.99997
+      url: https://www.openstreetmap.org/relation/2629794
+      geprueft_am: '2026-12-10'
+    mys_225_Langlauf Bidmi (Klassisch):
+      laenge_km: 0.9
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.74427
+      lon: 8.2175
+      url: https://www.openstreetmap.org/way/1260554156
+      geprueft_am: '2026-12-10'
+    mys_225_Langlauf Bidmi (Skating):
+      laenge_km: 0.9
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.74427
+      lon: 8.2175
+      url: https://www.openstreetmap.org/way/1260554156
+      geprueft_am: '2026-12-10'
+    mys_249_Bolzberg:
+      laenge_km: 9.6
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 47.12374
+      lon: 8.73727
+      url: https://www.openstreetmap.org/relation/65801
+      geprueft_am: '2026-12-10'
+    mys_249_Trachslau:
+      laenge_km: 9.5
+      technik: beides
+      schwierigkeit: leicht
+      lat: 47.12374
+      lon: 8.73727
+      url: https://www.openstreetmap.org/relation/65802
+      geprueft_am: '2026-12-10'
+    mys_24_Melchsee-Frutt - Tannalp:
+      laenge_km: 11.6
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.77419
+      lon: 8.27366
+      url: https://www.openstreetmap.org/relation/1455474
+      geprueft_am: '2026-12-10'
+    mys_2_Pista Pian Doss:
+      laenge_km: 3.5
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.45343
+      lon: 9.19839
+      url: https://www.openstreetmap.org/relation/19741242
+      geprueft_am: '2026-12-10'
+    mys_2_Pista Pian Doss CL:
+      laenge_km: 3.5
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.45343
+      lon: 9.19839
+      url: https://www.openstreetmap.org/relation/19741242
+      geprueft_am: '2026-12-10'
+    mys_336_Groppiloipe Classic:
+      laenge_km: 2.2
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.43826
+      lon: 7.55589
+      url: https://www.openstreetmap.org/relation/18894119
+      geprueft_am: '2026-12-10'
+    mys_336_Groppiloipe Skating:
+      laenge_km: 2.2
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.43826
+      lon: 7.55589
+      url: https://www.openstreetmap.org/relation/18894119
+      geprueft_am: '2026-12-10'
+    mys_336_Lägerloipe Classic:
+      laenge_km: 4.3
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.44524
+      lon: 7.56635
+      url: https://www.openstreetmap.org/relation/18894120
+      geprueft_am: '2026-12-10'
+    mys_336_Lägerloipe Skating:
+      laenge_km: 4.3
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.44524
+      lon: 7.56635
+      url: https://www.openstreetmap.org/relation/18894120
+      geprueft_am: '2026-12-10'
+    mys_67_Bargis:
+      laenge_km: 7.3
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.85417
+      lon: 9.32654
+      url: https://www.openstreetmap.org/way/1236324253
+      geprueft_am: '2026-12-10'
+    mys_67_Loipe Plaun:
+      laenge_km: 3.3
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.84623
+      lon: 9.23265
+      url: https://www.openstreetmap.org/way/1236325928
+      geprueft_am: '2026-12-10'
+    mys_67_Sagogn:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.79072
+      lon: 9.25601
+      url: https://www.openstreetmap.org/relation/19737933
+      geprueft_am: '2026-12-10'
+    mys_67_Sagogn - Schluein:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.79072
+      lon: 9.25601
+      url: https://www.openstreetmap.org/relation/19737933
+      geprueft_am: '2026-12-10'
+    mys_83_Klassisch Daubensee:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.41082
+      lon: 7.61953
+      url: https://www.openstreetmap.org/relation/2078073
+      geprueft_am: '2026-12-10'
+    mys_83_Lämmerenboden:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.39752
+      lon: 7.60274
+      url: https://www.openstreetmap.org/relation/2078075
+      geprueft_am: '2026-12-10'
+    mys_83_Skating Daubensee:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.41082
+      lon: 7.61953
+      url: https://www.openstreetmap.org/relation/2078073
+      geprueft_am: '2026-12-10'
+    mys_94_Talboden Lenk - Simmenfälle - Lenk Skating:
+      laenge_km: 9.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.42816
+      lon: 7.47478
+      url: https://www.openstreetmap.org/relation/19950440
+      geprueft_am: '2026-12-10'
   nauders:
     reschenloipe-nauders:
       laenge_km: 7.1
@@ -1445,6 +2315,421 @@ quellen:
       lon: 10.23568
       url: https://www.openstreetmap.org/way/323586153
       geprueft_am: '2026-12-09'
+  opendatahub:
+    smgpoi026bdf218911658416b49f09758010d4:
+      laenge_km: 12.0
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540862
+      geprueft_am: '2026-12-10'
+    smgpoi02f404ea206d4f24fe6879175908f9f5:
+      laenge_km: 5.9
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.64282
+      lon: 11.49179
+      url: https://www.openstreetmap.org/relation/17962452
+      geprueft_am: '2026-12-10'
+    smgpoi10afa74c585805179728732934c812a4:
+      laenge_km: 4.0
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.76814
+      lon: 11.7641
+      url: https://www.openstreetmap.org/relation/18704938
+      geprueft_am: '2026-12-10'
+    smgpoi17faaa004cf1379acfb36ca943176ba1:
+      laenge_km: 0.2
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: true
+      lat: 46.7186
+      lon: 12.22372
+      url: https://www.openstreetmap.org/relation/18139300
+      geprueft_am: '2026-12-10'
+    smgpoi19c8ce1b99ba2e3ce45f9bd49a2dabab:
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.70227
+      lon: 12.15281
+      url: https://www.openstreetmap.org/relation/18622995
+      geprueft_am: '2026-12-10'
+    smgpoi1b30a4e6b56f33eeda6553888080c72f:
+      laenge_km: 5.2
+      technik: beides
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620377
+      geprueft_am: '2026-12-10'
+    smgpoi1b66acc3ebe4b20e111d02ac25370629:
+      laenge_km: 0.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.73404
+      lon: 12.18716
+      url: https://www.openstreetmap.org/way/1321968549
+      geprueft_am: '2026-12-10'
+    smgpoi234cc4dd6d387f84983e36c9be43cc5f:
+      laenge_km: 5.9
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.35521
+      lon: 11.49276
+      url: https://www.openstreetmap.org/relation/1529492
+      geprueft_am: '2026-12-10'
+    smgpoi298c5cf3797fab52079fdb89be1eaab0:
+      laenge_km: 9.4
+      technik: beides
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.56182
+      lon: 11.77195
+      url: https://www.openstreetmap.org/relation/9615410
+      geprueft_am: '2026-12-10'
+    smgpoi2a4f55e72054822a9af7f516ee666dda:
+      laenge_km: 5.5
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540850
+      geprueft_am: '2026-12-10'
+    smgpoi2a6d0f59f9438db9c6f0f6ceb2eac04c:
+      laenge_km: 8.3
+      technik: beides
+      lat: 46.70652
+      lon: 10.47232
+      url: https://www.openstreetmap.org/relation/2853995
+      geprueft_am: '2026-12-10'
+    smgpoi3381cca553a3acbfeb36d6ff02ac2ab3:
+      laenge_km: 1.7
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      rundkurs: false
+      lat: 46.73308
+      lon: 12.17975
+      url: https://www.openstreetmap.org/way/1321968548
+      geprueft_am: '2026-12-10'
+    smgpoi357ab09edb39852f4d15618538b3a10b:
+      laenge_km: 8.3
+      technik: klassisch
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.84987
+      lon: 10.50479
+      url: https://www.openstreetmap.org/relation/9524852
+      geprueft_am: '2026-12-10'
+    smgpoi3732a044b7da1ffd332945553cd27e37:
+      laenge_km: 4.1
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.34174
+      lon: 11.47175
+      url: https://www.openstreetmap.org/relation/18580900
+      geprueft_am: '2026-12-10'
+    smgpoi3fd35eb293393a15461dfd59c57ae823:
+      laenge_km: 3.3
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.67762
+      lon: 12.14974
+      url: https://www.openstreetmap.org/relation/18622996
+      geprueft_am: '2026-12-10'
+    smgpoi4b7b8848db574b96e5c1a13ebeaaee09:
+      laenge_km: 2.7
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.72805
+      lon: 12.13989
+      url: https://www.openstreetmap.org/relation/18622997
+      geprueft_am: '2026-12-10'
+    smgpoi55dfcaa45e25151359616de6402fcc1c:
+      laenge_km: 4.0
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/17314490
+      geprueft_am: '2026-12-10'
+    smgpoi569586dd3a8b10f4aaa7df8046154781:
+      laenge_km: 7.2
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.64102
+      lon: 12.19548
+      url: https://www.openstreetmap.org/relation/18619311
+      geprueft_am: '2026-12-10'
+    smgpoi56dcd8121f896292e7b599c4893339dc:
+      laenge_km: 0.2
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: true
+      lat: 46.7186
+      lon: 12.22372
+      url: https://www.openstreetmap.org/relation/18139302
+      geprueft_am: '2026-12-10'
+    smgpoi5e607a16930d1a4102e65750e1e3aef3:
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620999
+      geprueft_am: '2026-12-10'
+    smgpoi5fe34ccb23f0918a57622bb1b8c58358:
+      laenge_km: 4.2
+      technik: klassisch
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.54971
+      lon: 11.96497
+      url: https://www.openstreetmap.org/relation/12112492
+      geprueft_am: '2026-12-10'
+    smgpoi657fb8fac8f28ff9a51d7ea7b34bd306:
+      laenge_km: 2.0
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.71739
+      lon: 12.10702
+      url: https://www.openstreetmap.org/relation/18622992
+      geprueft_am: '2026-12-10'
+    smgpoi73f2f43acfe42723668e5ac4e7137fd7:
+      laenge_km: 5.5
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.54195
+      lon: 11.61781
+      url: https://www.openstreetmap.org/relation/5913059
+      geprueft_am: '2026-12-10'
+    smgpoi743046225cac40fe02eae184237db84f:
+      laenge_km: 2.4
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.61684
+      lon: 12.21679
+      url: https://www.openstreetmap.org/relation/18623002
+      geprueft_am: '2026-12-10'
+    smgpoi7880260f68a89dfb47af8ec32528e14a:
+      laenge_km: 3.1
+      technik: beides
+      schwierigkeit: mittel
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9620354
+      geprueft_am: '2026-12-10'
+    smgpoi7fef8af6604814ffa25beaee760159b7:
+      laenge_km: 2.6
+      schwierigkeit: mittel
+      lat: 46.68009
+      lon: 12.36308
+      url: https://www.openstreetmap.org/relation/3423725
+      geprueft_am: '2026-12-10'
+    smgpoi8372df769b2034cf2df8bc743c0955b5:
+      laenge_km: 7.2
+      technik: beides
+      schwierigkeit: schwer
+      rundkurs: true
+      lat: 46.54935
+      lon: 11.71357
+      url: https://www.openstreetmap.org/relation/9621013
+      geprueft_am: '2026-12-10'
+    smgpoi8683d8a950d921aec3e8fecadd8928b8:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137376
+      geprueft_am: '2026-12-10'
+    smgpoi8880543191b6edd01722ea07a32bb32a:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.66552
+      lon: 12.35351
+      url: https://www.openstreetmap.org/relation/3423699
+      geprueft_am: '2026-12-10'
+    smgpoi8da43980682e03c6f4af7ee0b20fd1b8:
+      laenge_km: 3.9
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.54043
+      lon: 11.69962
+      url: https://www.openstreetmap.org/relation/17314491
+      geprueft_am: '2026-12-10'
+    smgpoi98dccbb4d6a1f8cc477d9631a8b703f8:
+      laenge_km: 3.8
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137375
+      geprueft_am: '2026-12-10'
+    smgpoi9e09c06277f8a82b39723743811f6f5f:
+      laenge_km: 4.1
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.34174
+      lon: 11.47175
+      url: https://www.openstreetmap.org/relation/18580900
+      geprueft_am: '2026-12-10'
+    smgpoia011861a45df68cecdd718c4c18808ea:
+      laenge_km: 2.0
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.71934
+      lon: 12.13562
+      url: https://www.openstreetmap.org/relation/18622993
+      geprueft_am: '2026-12-10'
+    smgpoiafcfff9d239d17ce2f54af895baa20d5:
+      laenge_km: 4.7
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.66552
+      lon: 12.35351
+      url: https://www.openstreetmap.org/relation/3423699
+      geprueft_am: '2026-12-10'
+    smgpoib402fcc85d44411d8aee6ffafe7f56cc:
+      laenge_km: 2.1
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.54031
+      lon: 11.64597
+      url: https://www.openstreetmap.org/relation/4540870
+      geprueft_am: '2026-12-10'
+    smgpoib633594e831bee18af6735d3bafa01e1:
+      laenge_km: 5.0
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137377
+      geprueft_am: '2026-12-10'
+    smgpoib66fa66da650717e0964a4e30a716dae:
+      laenge_km: 3.5
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: true
+      lat: 46.71746
+      lon: 12.22163
+      url: https://www.openstreetmap.org/relation/18137374
+      geprueft_am: '2026-12-10'
+    smgpoib800b4a142b32338afb906b0e4a99552:
+      laenge_km: 4.4
+      technik: beides
+      schwierigkeit: leicht
+      lat: 46.79186
+      lon: 12.05929
+      url: https://www.openstreetmap.org/relation/20290216
+      geprueft_am: '2026-12-10'
+    smgpoib93fc5013230031f850986431584e978:
+      laenge_km: 1.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      rundkurs: true
+      lat: 46.5402
+      lon: 11.64602
+      url: https://www.openstreetmap.org/relation/20275875
+      geprueft_am: '2026-12-10'
+    smgpoib962fcab4368d334e041d5f0da07387d:
+      laenge_km: 15.3
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.71712
+      lon: 12.22354
+      url: https://www.openstreetmap.org/relation/18623001
+      geprueft_am: '2026-12-10'
+    smgpoic2d6ea2e253bc5724c501cda742739e3:
+      laenge_km: 15.3
+      technik: beides
+      schwierigkeit: schwer
+      nachtloipe: false
+      lat: 46.53926
+      lon: 11.64587
+      url: https://www.openstreetmap.org/relation/5900860
+      geprueft_am: '2026-12-10'
+    smgpoic7eac04b73ba56e7d8278839d2526319:
+      laenge_km: 4.1
+      technik: beides
+      schwierigkeit: mittel
+      lat: 46.71414
+      lon: 12.14391
+      url: https://www.openstreetmap.org/relation/18622994
+      geprueft_am: '2026-12-10'
+    smgpoic841c0bed1ccdd643955065a696eed34:
+      laenge_km: 7.0
+      schwierigkeit: leicht
+      rundkurs: true
+      lat: 46.72679
+      lon: 12.23791
+      url: https://www.openstreetmap.org/relation/3423799
+      geprueft_am: '2026-12-10'
+    smgpoice711f3b0158ab156c609d8661363a6c:
+      laenge_km: 4.4
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: false
+      lat: 46.72984
+      lon: 12.27532
+      url: https://www.openstreetmap.org/relation/3423774
+      geprueft_am: '2026-12-10'
+    smgpoicfa366dd0ef49cef657411bd7ae1120c:
+      laenge_km: 6.6
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.53269
+      lon: 11.66996
+      url: https://www.openstreetmap.org/relation/20276156
+      geprueft_am: '2026-12-10'
+    smgpoicfc57664415ab9f1a99e017d7930da99:
+      laenge_km: 1.0
+      technik: beides
+      schwierigkeit: leicht
+      nachtloipe: true
+      lat: 46.71971
+      lon: 12.22363
+      url: https://www.openstreetmap.org/relation/18137373
+      geprueft_am: '2026-12-10'
+    smgpoie4daf51734db74f8468b92d2114c6887:
+      laenge_km: 35.1
+      technik: beides
+      schwierigkeit: mittel
+      nachtloipe: false
+      lat: 46.76079
+      lon: 12.11363
+      url: https://www.openstreetmap.org/relation/18618972
+      geprueft_am: '2026-12-10'
+    smgpoiffe28864a6cc14796b10094ad9d4aaf9:
+      laenge_km: 4.1
+      technik: beides
+      schwierigkeit: schwer
+      lat: 46.34174
+      lon: 11.47175
+      url: https://www.openstreetmap.org/relation/18580900
+      geprueft_am: '2026-12-10'
   osttirol:
     '11330250':
       laenge_km: 2.2

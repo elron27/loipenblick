@@ -124,6 +124,13 @@ KERN_FELDER = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe"
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
 
 
+def _eigene_lage(l: Loipe) -> tuple[float | None, float | None]:
+    """Lage fuer den Dublettenvergleich: nur, was die Quelle der Loipe selbst nennt. Ein aus OpenStreetMap ergaenzter
+    Start (D28, Stammdaten) liegt oft weit vom Start der anderen Quelle und liesse Dubletten ungleich erscheinen."""
+    von = ((l.herkunft or {}).get("lat") or {}).get("herkunft")
+    return (None, None) if von and von != "quelle" else (l.lat, l.lon)
+
+
 def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
             gebiet_osm: list[dict] | None = None) -> list[dict]:
     """P39: Parkplaetze an dieser Loipe, der naechste zuerst. Von Hand recherchierte (config/gebiete.yaml) gehen vor;
@@ -226,7 +233,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
               if gezeigt(l)]
     verdeckt = finde_dubletten([
         Eintrag(l.id, l.name, l.quelle.key, int((l.quelle.config or {}).get("rang", 10)), l.gebiet.slug, l.gebiet.name,
-                l.lat, l.lon, l.gebiet.region.slug if l.gebiet.region else "")
+                *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "")
         for l in aktive])
     auch_bei: dict[int, list[dict]] = {}
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
