@@ -202,15 +202,20 @@ def _mitte(gebiete: list[dict]) -> list[float] | None:
     return [round(sum(p[0] for p in punkte) / len(punkte), 3), round(sum(p[1] for p in punkte) / len(punkte), 3)]
 
 
-def sichtbar(quelle: Quelle, oeffentlich: bool) -> bool:
+def sichtbar(quelle: Quelle, oeffentlich: bool, nur_freigegeben: bool = False) -> bool:
     """Eine Quelle ohne Zustimmung (erlaubnis nur_test) erscheint nur in der Testversion (docs/kontaktliste.md).
-    Eine abgelehnte Quelle (B30) erscheint nie, auch wenn noch alte Daten in der Datenbank liegen."""
+    Eine abgelehnte Quelle (B30) erscheint nie, auch wenn noch alte Daten in der Datenbank liegen.
+    nur_freigegeben (Vorschau, B35): nur Quellen mit belegter Zustimmung (erlaubnis liegt_vor), auch keine
+    ausstehende Quelle nach Ablauf der Antwortfrist."""
     erlaubnis = (quelle.config or {}).get("erlaubnis")
+    if nur_freigegeben:
+        return bool(quelle.enabled) and erlaubnis == "liegt_vor"
     return (quelle.enabled and erlaubnis != "abgelehnt"
             and not (oeffentlich and erlaubnis == "nur_test"))
 
 
-def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 7, oeffentlich: bool = False) -> dict:
+def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 7, oeffentlich: bool = False,
+         vorschau: bool = False) -> dict:
     """Gibt {"index": ..., "regionen": {slug: {...}}, "strecken": {slug: {...}}, "verdeckt": {id: fuehrend}} zurueck.
     "verdeckt" (Dubletten) braucht die Saisonstatistik fuer den Quellenvergleich (U39)."""
     heute = jetzt.astimezone(BERLIN).date()
@@ -223,11 +228,13 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     # B30 AK 3: ausgeblendete Gebiete und Loipen fehlen in beiden Versionen, gleich von welcher Quelle
     # B30 AK 5: Gebiete und Loipen unter nur_test fehlen nur auf der oeffentlichen Seite
     gebiete_yaml = lade_yaml(config_dir / "gebiete.yaml") if (config_dir / "gebiete.yaml").exists() else {}
+    # B35: Die Vorschau ist nach aussen sichtbar und filtert darum wie die oeffentliche Seite, nur strenger
+    oeffentlich = oeffentlich or vorschau
     gebiete_aus, loipen_aus = ausgeblendet(gebiete_yaml, oeffentlich=oeffentlich)
     test_gebiete, test_loipen = ({}, {}) if oeffentlich else nur_test_gebiete(gebiete_yaml)
 
     def gezeigt(l: Loipe) -> bool:
-        return (sichtbar(l.quelle, oeffentlich) and l.gebiet.slug not in gebiete_aus
+        return (sichtbar(l.quelle, oeffentlich, vorschau) and l.gebiet.slug not in gebiete_aus
                 and (l.gebiet.slug, l.name) not in loipen_aus)
     aktive = [l for l in session.scalars(select(Loipe).join(Quelle).where(Loipe.active, Quelle.enabled))
               if gezeigt(l)]
@@ -392,6 +399,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]
                 gesamt += 1
+            if vorschau and not loipen:
+                continue  # B35 AK 2: die Vorschau zeigt nur Gebiete mit Loipen aus freigegebenen Quellen
             gebiete.append({
                 "slug": g.slug,
                 "name": g.name,
@@ -426,6 +435,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 "vorhersage": vorhersage,
                 "loipen": loipen,
             })
+        if vorschau and not gebiete:
+            continue  # B35 AK 2: ebenso keine leeren Regionen
         regionen[region.slug] = {"region": {"slug": region.slug, "name": region.name, "land": region.land,
                                             "bundesland": region.bundesland}, "gebiete": gebiete}
         # P13 AK 2: Anbindungsstand je Region
@@ -436,9 +447,16 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                           "ohne_quelle": len(gebiete) - mit_zustand - nur_stamm})
         strecken[region.slug] = verlaeufe
 
+    if vorschau:  # B35 AK 2: Nachbarn nur, wenn die Vorschau ihr Gebiet auch zeigt (keine toten Links)
+        gezeigte = {g["slug"] for r in regionen.values() for g in r["gebiete"]}
+        for r in regionen.values():
+            for g in r["gebiete"]:
+                g["nachbarn"] = [n for n in g["nachbarn"] if n in gezeigte]
     orte_yaml = lade_yaml(config_dir / "orte.yaml") if (config_dir / "orte.yaml").exists() else {}
     orte = orte_yaml.get("orte", [])
     standard = orte_yaml.get("standard")
+    if vorschau:  # B35: alle freigegebenen Quellen liegen in Tirol und Suedtirol, Rottach-Egern waere am Rand
+        standard = orte_yaml.get("standard_vorschau") or standard
     index = {
         "version": 1,
         "erzeugt": jetzt.astimezone(BERLIN).isoformat(timespec="minutes"),
@@ -459,6 +477,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             for q in session.scalars(select(Quelle).order_by(Quelle.key))
             if (q.config or {}).get("erlaubnis") != "abgelehnt"
             and not (oeffentlich and (q.config or {}).get("erlaubnis") == "nur_test")
+            and not (vorschau and (q.config or {}).get("erlaubnis") != "liegt_vor")
         ],
         "abdeckung": abdeckung,
         # Quellen ohne Zustimmung, die nur die Testversion zeigt (docs/kontaktliste.md)
@@ -468,6 +487,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "dubletten": len(verdeckt),
         # B30 AK 5: die Testversion traegt einen sichtbaren Hinweis "nur Test, nicht oeffentlich"
         "testversion": not oeffentlich,
+        # B35: kleine oeffentliche Vorschau nur mit freigegebenen Quellen
+        "vorschau": vorschau,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
                        "veraltet": veraltet, "unplausibel": len(unplausibel), **kennzahl},
     }

@@ -36,6 +36,8 @@ services:
     env_file: .env
     environment:
       LOIPEN_SITE_DIR: /app/site
+      # B35: kleine oeffentliche Vorschau (nur bei LOIPEN_VORSCHAU=true oder LOIPEN_VORSCHAU_UPLOAD_URL)
+      LOIPEN_VORSCHAU_SITE_DIR: /app/site-vorschau
       LOIPEN_BACKUP_DIR: /app/backup
       # B34: worker.log im Ordner logs neben dieser Datei (rotierend, hoechstens ca. 6 MB)
       LOIPEN_LOG_DIR: /app/logs
@@ -45,6 +47,7 @@ services:
       # und den Ordner config/ neben die docker-compose.yml legen.
       # - ./config:/app/config:ro
       - ./site:/app/site
+      - ./site-vorschau:/app/site-vorschau
       - ${BACKUP_DIR:-./backup}:/app/backup
       - ./logs:/app/logs
       # Livegang: known_hosts, SSH-Schluessel und eigener Datenschutztext (nie ins Repo)
@@ -61,3 +64,12 @@ services:
       - "${VORSCHAU_PORT:-8080}:80"
     volumes:
       - ./site:/usr/share/nginx/html:ro
+
+  # B35: die kleine oeffentliche Vorschau im Heimnetz ansehen, bevor sie hochgeladen wird (Port 8081)
+  vorschau-klein:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${VORSCHAU_KLEIN_PORT:-8081}:80"
+    volumes:
+      - ./site-vorschau:/usr/share/nginx/html:ro

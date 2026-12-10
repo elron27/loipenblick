@@ -1,5 +1,7 @@
 # Gebiet, das die Seite als Standard-Standort nimmt, bis jemand einen Ort waehlt
 standard: Rottach-Egern
+# Standard der kleinen Vorschau (B35, nur freigegebene Quellen in Tirol und Suedtirol)
+standard_vorschau: Innsbruck
 # Orte fuer die Suche und den Umkreis (U4, U21), auch solche ohne eigene Loipe.
 # Koordinaten: Ortsmitte, auf zwei Stellen nach dem Komma genau, aus OpenStreetMap uebernommen.
 orte:
