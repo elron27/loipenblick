@@ -19,6 +19,10 @@ Parkplatz 547, Parkplatz-Gebühr 614, Länge 117, Klassisch 1, Schwierigkeit 467
 
 Stand 09.12.2026 abends (Seite aus Schnappschüssen, 749 Loipen): Parkplatz 25, Parkplatz-Gebühr 257, Länge 117, Klassisch 1, Schwierigkeit 427, Technik 38, Rundkurs 458, Flutlicht 149 unbekannt.
 
+## Stand 10.12.2026 (Seite aus Schnappschüssen, 748 Loipen)
+
+Nach OSM-Lauf 18 (`osm-loipen` für Schweiz, Liechtenstein, Südtirol: Länge, Technik, Schwierigkeit, Flutlicht, Rundkurs aus OSM-Wegen, 1339 neue Zeilen in `config/stammdaten/osm-loipen.yaml`) und der gemeinsamen Regel „Quelle nennt keine Angabe, geprüft am …“ (`loipenfelder.belege_luecken`, Stefan 10.12.): unbekannt sind nur noch Parkplatz 25, Parkplatz-Gebühr 25 und Klassisch 1; Länge, Schwierigkeit, Technik, Rundkurs und Flutlicht 0. Was als „Quelle nennt keine Angabe“ beantwortet ist, trägt Quelle und Datum.
+
 ## Offen mit Begründung
 
 - **Schweiz Tourismus, 300 Einzelloipen**: keine Schwierigkeit, keine Koordinate, kein Verlauf in der Quelle. Nächster Schritt: Zuordnung zu OSM-Routen (Name im Ort) für Verlauf, Rundkurs, Schwierigkeit (`piste:difficulty`), danach SchweizMobil-Routennummern; was nicht zuordenbar ist, bekommt einen ehrlichen Hinweis.

@@ -87,6 +87,16 @@ quellen:
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
       hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
       geprueft_am: '2026-12-10'
+    addressbase_26523:   # Höhenloipe Gamsgarten am Stubaier Gletscher
+      parken: [{name: Parkplatz Talstation Stubaier Gletscher}]
+      url: https://www.stubaier-gletscher.com/
+      geprueft_am: '2026-12-10'
+      hinweis: Lage ungefähr (Loipenstart); Gebühr nennt die Quelle nicht
+    addressbase_28284:   # Loipe Fernau am Stubaier Gletscher (11)
+      parken: [{name: Parkplatz Fernau}]
+      url: https://www.stubai.at/
+      geprueft_am: '2026-12-10'
+      hinweis: Lage ungefähr (Loipenstart); Gebühr nennt die Quelle nicht
   kitzbueheler-alpen:
     l6-weissachloipe-fieberbrunn-mittel:
       nachtloipe: false

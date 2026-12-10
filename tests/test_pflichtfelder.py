@@ -163,3 +163,18 @@ def test_d28_einzeltechnik_loipe_hat_fuer_die_andere_technik_keinen_zustand_auch
     d = loipe(status="geschlossen", technik="skating", status_klassisch="unbekannt", status_skating="geschlossen")
     ableiten(d, None)
     assert (d["status_klassisch"], d["status_skating"]) == ("nicht_angeboten", "geschlossen")
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_d28_rundkurs_zuletzt_aus_dem_namen():
+    for name, erwartet in (("Rundloipe Zöblen", True), ("17 Loipe Rundkurs Lechaschauer Feld", True), ("Abendrunde", True),
+                           ("2 Verbindungsloipe Vils - Musau", False), ("Loipe Reith", None)):
+        d = loipe(name=name, status="unbekannt")
+        ableiten(d, None)
+        assert d["rundkurs"] is erwartet, name
+        assert ("rundkurs" in d["abgeleitet"]) == (erwartet is not None)
+    # Verlauf und Quelle gehen vor
+    d = loipe(name="Rundloipe X", rundkurs=False, status="unbekannt")
+    ableiten(d, None)
+    assert d["rundkurs"] is False and d["abgeleitet"] == {}
+
