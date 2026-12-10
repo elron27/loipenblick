@@ -23,7 +23,7 @@ from loipen.generator import mithilfe as vorlage
 from loipen.generator import zaehler
 from loipen.konfig import parkplaetze_ueberlagern
 from loipen.loipenfelder import ergaenze, lade
-from loipen.mithilfe import (HAND_DATEI, bericht, fundstellen, offene_gebiete, pruefe_eintrag, quellen_der_handschicht,
+from loipen.mithilfe import (HAND_DATEI, ziele, bericht, fundstellen, offene_gebiete, pruefe_eintrag, quellen_der_handschicht,
                              uebernehmen, vergleiche)
 from loipen.pflichtfelder import unbekannte
 from loipen.upload import freigegeben
@@ -259,6 +259,7 @@ def webspace(tmp_path: Path):
         zaehler.php_json(zaehler.einstellungen(PASSWORT, "mithilfe:test", False)).encode())
     karten = offene_gebiete(regionen(), SCHLUESSEL)
     (ordner / "offen.php").write_bytes(zaehler.php_json({"stand": "2026-12-10T08:00", "gebiete": karten}).encode())
+    (ordner / "ziele.php").write_bytes(zaehler.php_json(ziele(regionen(), SCHLUESSEL)).encode())
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -353,8 +354,11 @@ def test_php_lehnt_unvollstaendige_eingaben_ab_und_speichert_dann_nichts(tmp_pat
                 ({**gut, "wert": "extrem"}, "nicht erlaubt"),
                 ({**gut, "wert": "keine_angabe", "quelle": "Telefonat"}, "Link"),
                 ({**gut, "feld": "laenge_km", "wert": 900}, "Länge"),
-                ({**gut, "loipe_id": 4}, "nicht (mehr)"),      # Loipe 4 hat nichts offen
-                ({**gut, "gebiet": "fertig"}, "nicht in der Liste"),
+                ({**gut, "loipe_id": 99}, "unbekannt"),
+                ({**gut, "gebiet": "klein"}, "unbekannt"),     # Loipe 2 gehoert nicht zu "klein"
+                ({**gut, "gebiet": "gibtsnicht"}, "unbekannt"),
+                ({**gut, "feld": "gpx_url", "wert": "ftp://x"}, "https"),
+                ({**gut, "feld": "notiz", "wert": "ab"}, "Notiz"),
                 ({"art": "parkplatz", "gebiet": "gross", "feld": "parkplatz", "quelle": URL, "wert": {"name": "X"}}, "Gebühr"),
                 ({"art": "parkplatz", "gebiet": "gross", "feld": "parkplatz", "quelle": URL,
                   "wert": {"name": "X", "gebuehr_text": "kostenlos", "lat": 10, "lon": 10}}, "Koordinate"),
@@ -371,3 +375,35 @@ def test_zu_viele_falsche_passwoerter_sperren_die_anmeldung(tmp_path):
         codes = [api(http, "anmelden", passwort="falsch")[0] for _ in range(6)]
         assert codes[:5] == [403] * 5 and codes[5] == 429
         assert api(http, "anmelden", passwort=PASSWORT)[0] == 429  # auch das richtige Passwort, bis die Stunde um ist
+
+
+@ohne_php
+@pytest.mark.req("D28", ak=3)
+def test_entwicklermodus_gpx_notiz_und_beliebige_loipe(tmp_path):
+    with webspace(tmp_path) as (ordner, http):
+        token = anmelden(http)
+        # auch eine Loipe, bei der nichts offen ist, nimmt Angaben an
+        gpx = {"art": "loipe", "gebiet": "fertig", "loipe_id": 5, "feld": "gpx_url", "wert": "https://example.org/a.gpx", "quelle": URL}
+        notiz = {"art": "loipe", "gebiet": "fertig", "loipe_id": 5, "feld": "notiz", "wert": "Parkplatz am Ortsende, 5 Euro laut Aushang", "quelle": "Aushang vor Ort"}
+        code, j = api(http, "speichern", token=token, eintraege=[gpx, notiz])
+        assert code == 200 and j["gespeichert"] == 2
+        code, j = api(http, "loipe", token=token, id=5)
+        assert code == 200 and j["loipe"]["name"] == "Alles da" and len(j["eintraege"]) == 2
+        assert api(http, "loipe", token=token, id=99)[0] == 404
+        assert api(http, "loipe", token="falsch", id=5)[0] == 401
+        ex = api(http, "export", token=token)[1]["eintraege"]
+        erg = uebernehmen(ex, tmp_path / HAND_DATEI)
+        assert erg["uebernommen"] == 2 and erg["abgelehnt"] == []
+        text = (tmp_path / HAND_DATEI).read_text()
+        assert "gpx_url" in text and "https://example.org/a.gpx" in text and "notizen" in text and "Aushang vor Ort" in text
+
+
+@pytest.mark.req("D28", ak=3)
+def test_ziele_und_flag_nur_auf_der_testseite(session, tmp_path):
+    lade_alle_fixtures(session, JETZT, mit_wetter=False)
+    generator.erzeuge(session, tmp_path / "test", JETZT, mithilfe={"passwort": PASSWORT})
+    assert (tmp_path / "test" / "mithilfe" / "ziele.php").read_text().startswith("<?php")
+    assert (tmp_path / "test" / "mithilfe" / "loipe.js").exists()
+    assert json.loads((tmp_path / "test" / "daten.json").read_text())["mithilfe"] is True
+    generator.erzeuge(session, tmp_path / "oeff", JETZT, oeffentlich=True, mithilfe={"passwort": PASSWORT})
+    assert "mithilfe" not in json.loads((tmp_path / "oeff" / "daten.json").read_text())

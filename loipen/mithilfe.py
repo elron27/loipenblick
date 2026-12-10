@@ -39,6 +39,10 @@ FELD_NAMEN = {"schwierigkeit": "Schwierigkeit", "technik": "Technik", "rundkurs"
 WERTE = {"schwierigkeit": ["leicht", "mittel", "schwer"], "technik": ["klassisch", "skating", "beides"],
          "rundkurs": [True, False], "nachtloipe": [True, False]}
 KEINE_ANGABE = "keine_angabe"
+# Nur von der Loipenseite der Testversion (Entwicklermodus): Zusatzangaben, die die Seite noch nicht selbst anzeigt.
+# Sie landen mit Quelle in der Handschicht (gpx_url, notizen) und werden von Claude weiterverarbeitet.
+ZUSATZ = ("gpx_url", "notiz")
+ZUSATZ_NAMEN = {"gpx_url": "GPX-Link", "notiz": "Notiz"}
 
 
 # ---------------------------------------------------------------- 1. offene Felder
@@ -82,6 +86,20 @@ def offene_gebiete(regionen: dict, schluessel: dict[int, tuple[str, str]], zuers
     return karten
 
 
+def ziele(regionen: dict, schluessel: dict[int, tuple[str, str]]) -> dict:
+    """Alle Loipen und Gebiete der Seite fuer den Entwicklermodus auf der Loipenseite (ziele.php):
+    {"loipen": {id: [quelle_key, source_key, name, gebiet, region]}, "gebiete": {slug: region}}."""
+    loipen, gebiete = {}, {}
+    for rslug, r in regionen.items():
+        for g in r["gebiete"]:
+            gebiete[g["slug"]] = rslug
+            for l in g["loipen"]:
+                qk, sk = schluessel.get(l["id"], (None, None))
+                if qk and sk:
+                    loipen[str(l["id"])] = [qk, str(sk), l["name"], g["slug"], rslug]
+    return {"loipen": loipen, "gebiete": gebiete}
+
+
 # ---------------------------------------------------------------- 2. Export -> Handschicht
 
 def pruefe_eintrag(e: dict) -> list[str]:
@@ -100,6 +118,13 @@ def pruefe_eintrag(e: dict) -> list[str]:
             f.append("Parkplatz ohne Name")
         elif not (wert.get("gebuehr_text") or wert.get("gebuehr_eur_tag") is not None):
             f.append("Parkplatz ohne Gebuehr")
+    elif art == "loipe" and feld in ZUSATZ:
+        if feld == "gpx_url" and not re.fullmatch(r"https?://[^\s<>\"']{4,480}", str(wert or "")):
+            f.append("GPX-Link muss eine https-Adresse sein")
+        if feld == "notiz" and not 3 <= len(str(wert or "").strip()) <= 500:
+            f.append("Notiz: 3 bis 500 Zeichen")
+        if not (e.get("quelle_key") and e.get("source_key")):
+            f.append("Loipe ohne Quelle-Schluessel")
     elif art in ("loipe", "gebiet"):
         if feld not in FELD_NAMEN:
             f.append(f"unbekanntes Feld {feld}")
@@ -160,6 +185,15 @@ def uebernehmen(eintraege: list[dict], pfad: Path) -> dict:
             if b.get("hinweis"):
                 p["quelle_hinweis"] = b["hinweis"]
             liste[:] = [x for x in liste if x.get("name") != p["name"]] + [p]
+        elif art == "loipe" and feld in ZUSATZ:
+            satz = hand["quellen"].setdefault(e["quelle_key"], {}).setdefault(str(e["source_key"]), {})
+            if feld == "gpx_url":
+                satz["gpx_url"] = wert
+                satz.setdefault("belege", {})["gpx_url"] = b
+            else:
+                text = str(wert).strip()
+                liste = satz.setdefault("notizen", [])
+                liste[:] = [n for n in liste if n.get("text") != text] + [{"text": text, **b}]
         else:
             if art == "loipe":
                 satz = hand["quellen"].setdefault(e["quelle_key"], {}).setdefault(str(e["source_key"]), {})
@@ -208,6 +242,8 @@ def quellen_der_handschicht(hand: dict) -> dict[str, list[dict]]:
         for sk, satz in (loipen or {}).items():
             for feld, b in (satz.get("belege") or {}).items():
                 add(b.get("url"), f"{qk}/{sk}", feld, satz.get(feld, KEINE_ANGABE), b.get("geprueft_am"))
+            for n in satz.get("notizen") or []:
+                add(n.get("url"), f"{qk}/{sk}", "Notiz", n.get("text"), n.get("geprueft_am"))
     for slug, satz in (hand.get("gebiete") or {}).items():
         for feld, b in (satz.get("belege") or {}).items():
             add(b.get("url"), f"Gebiet {slug}", feld, satz.get(feld, KEINE_ANGABE), b.get("geprueft_am"))
