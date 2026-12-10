@@ -39,6 +39,8 @@ tourinfra
 # (erledigt) osm-loipen --auszug austria --region kleinwalsertal
 # Lauf 17 (10.12.2026, D28, Oberland/Allgaeu): Parkplaetze am Start aus OSM (osm-loipen lieferte 41 Zuordnungen, Start jetzt bekannt)
 # (erledigt) osm --region oberallgaeu --region ostallgaeu --region alpenwelt-karwendel --region ammergauer-alpen --region zwei-seen-land --region kleinwalsertal
+# Lauf 18 (10.12.2026, D28, Nordbayern): Parkplaetze am Start fuer die OSM-Netze (osm-*) und die zwei Passauer-Land-Loipen (bayerischer-wald)
+osm --region osm-franken --region osm-frankenwald --region osm-oberpfalz --region osm-rhoen --region osm-spessart --region bayerischer-wald
 # Lauf 18 (10.12.2026, D28): OSM-Wege den Loipen zuordnen fuer Schweiz, Liechtenstein, Suedtirol, Cortina
 osm-loipen --auszug switzerland --auszug liechtenstein --auszug italien-nordost --region drei-zinnen --region eggental --region eisacktal-wipptal --region groeden-seiser-alm --region pustertal --region vinschgau-meran --region cortina-comelico --region basel-jura --region berner-oberland --region freiburg --region davos-klosters --region engadin --region graubuenden --region jura-drei-seen-land --region ostschweiz --region tessin --region waadtlaender-alpen --region goms --region wallis --region zentralschweiz --region zuercher-oberland --region liechtenstein
 # Lauf 15 (09.12.2026, D28): Parkplaetze fuer die BW-Gebiete ohne Loipenstart (Gebietsmitte als Ausgangspunkt, im Gebiet gekennzeichnet)

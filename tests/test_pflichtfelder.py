@@ -155,6 +155,17 @@ def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
 
 
 @pytest.mark.req("D28", ak=[2])
+def test_d28_einzeltechnik_loipe_hat_fuer_die_andere_technik_keinen_zustand_auch_bei_unbekannt_und_geschlossen():
+    # tourinfra (Bayerischer Wald): Loipe nur klassisch, Quelle meldet Skating "unbekannt", Gesamtstatus geschlossen
+    d = loipe(status="geschlossen", technik="klassisch", status_klassisch="geschlossen", status_skating="unbekannt")
+    ableiten(d, None)
+    assert (d["status_klassisch"], d["status_skating"]) == ("geschlossen", "nicht_angeboten")
+    d = loipe(status="geschlossen", technik="skating", status_klassisch="unbekannt", status_skating="geschlossen")
+    ableiten(d, None)
+    assert (d["status_klassisch"], d["status_skating"]) == ("nicht_angeboten", "geschlossen")
+
+
+@pytest.mark.req("D28", ak=[2])
 def test_d28_rundkurs_zuletzt_aus_dem_namen():
     for name, erwartet in (("Rundloipe Zöblen", True), ("17 Loipe Rundkurs Lechaschauer Feld", True), ("Abendrunde", True),
                            ("2 Verbindungsloipe Vils - Musau", False), ("Loipe Reith", None)):
