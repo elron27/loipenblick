@@ -2693,6 +2693,22 @@ gebiete:
     url: https://www.seiseralm.it/de/aktiv/winter/langlaufen/langlauftickets.html
     geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  # Handrecherche 10.12.2026 (D28): Parkplatzseiten des Tourismusvereins; Straße nach Compatsch für Privatverkehr 9-17 Uhr gesperrt
+  parkplaetze:
+  - name: Parkplatz P2 Compatsch (Online-Reservierung Pflicht)
+    lat: 46.5399
+    lon: 11.617
+    gebuehr_text: 'Pkw 31,00 € pro Tag, Online-Reservierung Pflicht (bis 3 Tage vorher); offen 5-23 Uhr'
+    url: https://www.seiseralm.it/en/points-of-interest/rid-9AA771C79C64046677206620236F645F-p-parkplatz-p2-compatsch.html
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 31.0
+  - name: Parkplatz P1 Spitzbühl (Online-Reservierung Pflicht)
+    lat: 46.538
+    lon: 11.6051
+    gebuehr_text: 'in der Wintersaison gebührenfrei, nur 1 € Buchungsgebühr; Online-Reservierung Pflicht, Einfahrt bis 9:30 Uhr'
+    url: https://www.seiseralm.it/en/points-of-interest/rid-E7503F91A0D51BC9FEB48FEE16D368CE-p-parkplatz-p1-spitzbuehl.html
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 0.0
 - slug: groeden
   name: Gröden
   namen: {it: "Val Gardena"}
