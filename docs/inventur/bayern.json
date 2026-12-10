@@ -562,9 +562,9 @@
 {
 "kreis": "Landkreis Kronach",
 "ort": "Kleintettau",
-"lat": 50.4735,
-"lon": 11.2945,
-"wege": 43,
+"lat": 50.4734,
+"lon": 11.2947,
+"wege": 44,
 "laenge_km": 21.7,
 "abgedeckt": true,
 "naechstes_gebiet": "osm-kleintettau",
