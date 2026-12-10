@@ -31,5 +31,7 @@ Parkplatz sank zuerst durch den OSM-Rückfall (#116), dann durch den Auftrag `os
 - Oberstdorf: Parkplatz Nordic Zentrum (Winter 3 €/Std., max. 15 €, nachts max. 5 €) und Faistenoy (1,50 €/Std., max. 15 €), Beleg oberstdorf.de/parken. Lage nicht belegt, daher als Gebietstext (`parken_gebiet`), nicht mit Navigation.
 - Pfronten: Skizentrum Steinach/Breitenbergbahn gebührenpflichtig, Betrag nicht genannt; übrige Lots ohne Angabe (pfronten.de Langlaufen).
 - Mittenwald Riedboden: kostenpflichtig, Betrag nicht genannt.
-- Ohne Treffer: Füssen (fuessen.de nennt kein Parken an Loipen), Immenstadt-Diepolz, Sonthofen. Hosts sonthofen.de, allgaeu.de und nordic-zentrum-oberstdorf.de sind in dieser Umgebung gesperrt (403 des Proxys), kleinwalsertal.com liefert 403 selbst.
+- Nordic Zentrum zweiter Beleg (Betreiber, 10.12.): nordic-zentrum-oberstdorf.de/service/anfahrtparken.html, Winter 3 €/Std., Tagesticket 15 €, Nacht 5 €, 30 Min. frei; auch hier keine Koordinate.
+- Ohne Treffer: Füssen (fuessen.de), Immenstadt-Diepolz, Sonthofen (alpsee-gruenten.de nennt 20 km gespurte Loipen, aber keine Parkplätze oder Gebühren). Hosts sind seit 10.12. freigegeben; kleinwalsertal.com liefert weiter 403.
+- Nächster Schritt: alpsee-gruenten.de/tour/<name> nennt je Loipe Rundtour, Technik, Einstieg (robots erlaubt); nur 10 Touren stehen im HTML, die Zuordnung zu unseren Loipen fehlt noch.
 - Die „Quelle nennt keine Angabe“-Antworten erzeugt jetzt der allgemeine Mechanismus aus main (`belege_luecken`); die gebietsweise Liste aus PR 137 entfällt.
