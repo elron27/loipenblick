@@ -69,3 +69,11 @@ mindestens einem unbekannten Feld.
   erreichbar ist; bleibt danach eine Lücke, ist sie echt und braucht eine Handangabe vor Ort (Gemeinde anrufen).
 - Erreichbarkeit der Cloud-Umgebung: erreichbar passauer-land.de, fichtelgebirge.bayern, bodenmais.de,
   nationalpark-ferienland-bayerischer-wald.de, fraenkische-schweiz.com; gesperrt zwiesel.de, tourinfra.com (HTTP 403 vom Proxy).
+
+## Frankenwald (10.12.2026, nur_test)
+
+Quelle `frankenwald-tourismus` (tourinfra, 49 Loipen in 15 Orten) angebunden, Region `frankenwald` in der Gruppe `nordbayern`.
+Status, Länge, Schwierigkeit, Technik, Rundkurs und Flutlicht kommen aus dem Feed (0 Lücken). Offen bei allen 49: Parkplatz und Gebühr.
+Die Detailseiten nennen nur „Hauptstartort: Ort / Straße beim Skilift“ und „Kostenfrei“ (Loipe), keinen Parkplatz mit Gebührenangabe.
+Nächster Schritt: Auftrag `osm --region frankenwald` (OSM-Parkplätze am Start), sobald Geofabrik vom Runner erreichbar ist, danach Handangaben mit Beleg.
+Die Stammdaten-Läufe vom 10.12. scheiterten an den Geofabrik-Aufträgen anderer Threads in `scripts/stammdaten.txt`, die Frankenwald-Detailseiten wurden trotzdem gelesen.
