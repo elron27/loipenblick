@@ -217,6 +217,42 @@ def _ganzzahl(text: str) -> int | None:
         return None
 
 
+_GEBUEHR = {"gebührenpflichtig": "gebuehrenpflichtig", "kostenpflichtig": "gebuehrenpflichtig", "kostenlos": "kostenlos",
+            "kostenfrei": "kostenlos", "gebührenfrei": "kostenlos"}
+
+
+def _text_fakten(seite: str) -> dict:
+    """D28: Fakten aus dem Beschreibungstext (nur Parkplatz-Zeile, Schwierigkeit und Stil, keine Saetze uebernehmen, E-40).
+
+    - "Parkplatz (gebuehrenpflichtig|kostenlos): <Name>" im Infrastruktur-Block
+    - "DSV-Klassifizierung: leicht|mittel|schwer" oder "... als leicht|mittelschwer|schwer einzustufen"
+    - "Stilart: Klassische und Skating-Technik" bzw. nur eine der beiden
+    """
+    from html import unescape
+
+    text = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", seite)
+    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", text)))
+    d: dict = {}
+    if m := re.search(r"Parkplatz\s*\((gebührenpflichtig|kostenpflichtig|kostenlos|kostenfrei|gebührenfrei)\)\s*:\s*"
+                      r"(.+?)(?=\s+[A-ZÄÖÜ][\wäöüß]*:|$)", text):
+        name = m.group(2).strip(" .,;")
+        if 2 < len(name) <= 80:
+            d["parkplatz"] = {"name": name, "gebuehr": _GEBUEHR[m.group(1)]}
+    stufe = None
+    if m := re.search(r"DSV-Klassifizierung:\s*(leicht|mittel|schwer)\b", text):
+        stufe = m.group(1)
+    elif m := re.search(r"Schwierigkeit ist [^.]{0,60}? als (leicht|mittelschwer|mittel|schwer) einzustufen", text):
+        stufe = "mittel" if m.group(1).startswith("mittel") else m.group(1)
+    if stufe:
+        d["schwierigkeit"] = stufe
+    if m := re.search(r"Stilart:\s*([^:]{3,60}?)(?=\s+[A-ZÄÖÜ][\wäöüß]*:|$)", text):
+        t = m.group(1).lower()
+        klassisch, skating = "klassisch" in t, "skating" in t or "skate" in t
+        if klassisch or skating:
+            d["technik"] = "beides" if klassisch and skating else "klassisch" if klassisch else "skating"
+    return d
+
+
 def parse_details(seite: str, startort: str | None = None) -> dict:
     """Fakten einer tourinfra-Detailseite (P42 AK 2). Fehlt eine Angabe, fehlt der Schluessel.
 
@@ -244,6 +280,7 @@ def parse_details(seite: str, startort: str | None = None) -> dict:
         d["merkmale"] = merkmale
     if unbekannt:
         d["unbekannte_merkmale"] = unbekannt
+    d.update(_text_fakten(seite))
     webcams = []
     for url, inhalt in re.findall(
             r'<a href="(https://www\.webcams\.travel/webcam/\d+)"[^>]*>[\s\S]*?<figcaption[^>]*>([\s\S]*?)</figcaption>',
