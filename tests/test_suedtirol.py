@@ -283,15 +283,3 @@ def test_u31_italienische_gebiete_nennen_maut_und_vignette():
         if g["region"] in SUEDTIROL | {"cortina-comelico"}:
             assert "Vignette" in g["grenzinfo"] and "Maut" in g["grenzinfo"], g["slug"]
             assert g["namen"]["it"], g["slug"]
-
-
-@pytest.mark.req("D15", ak=1)
-def test_d15_osm_lage_wird_bei_gleichem_namen_weiter_gefasst():
-    """D28: Hat eine Quelle keine Koordinate und die Lage kommt aus einer OSM-Relation, liegt sie oft 2 bis 5 km vom echten Start."""
-    from loipen.dubletten import Eintrag, finde_dubletten
-    name = "36B Altprags (Skilifte) - Brückele"
-    dolomiti = Eintrag(1, name, "dolomiti-nordicski", 2, "prags", "Prags", 46.7171, 12.1070, "pustertal", lage_osm=True)
-    odh = Eintrag(2, name, "opendatahub", 3, "prags", "Prags", 46.7400, 12.1500, "pustertal")
-    assert finde_dubletten([dolomiti, odh]) == {2: 1}
-    # ohne OSM-Kennzeichen bleibt es bei 2 km
-    assert finde_dubletten([Eintrag(1, name, "dolomiti-nordicski", 2, "prags", "Prags", 46.7171, 12.1070, "pustertal"), odh]) == {}

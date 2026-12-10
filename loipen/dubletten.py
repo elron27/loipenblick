@@ -8,7 +8,7 @@ Regel: zwei Eintraege verschiedener Quellen sind dieselbe Loipe, wenn
 - der Name aehnlich ist (Vergleich ohne Ortsnamen und Fuellwoerter wie "Loipe", Aehnlichkeit >= 0,75)
   und die Startpunkte unter 300 m auseinander liegen, oder
 - der Name gleich ist und die Startpunkte unter 2 km auseinander liegen (Quellen setzen den Start
-  verschieden: Parkplatz, Ortsmitte, Einstieg; stammt eine Lage aus OSM-Stammdaten, unter 5 km), oder
+  verschieden: Parkplatz, Ortsmitte, Einstieg), oder
 - einer Quelle die Koordinate fehlt, beide im selben Gebiet (oder derselben Region) liegen und der Name gleich ist.
 
 Innerhalb einer Quelle (D18): tirol.at fuehrt manche Loipen zwei- bis fuenfmal mit demselben Namen und
@@ -27,7 +27,6 @@ from loipen.adapters.normalisierung import slugify
 AEHNLICH = 0.75
 NAH_KM = 0.3
 GLEICH_NAH_KM = 2.0
-OSM_LAGE_KM = 5.0  # D28: Lage aus einer OSM-Relation (statt Startpunkt der Quelle) ist nur ungefaehr; bei gleichem Namen weiter fassen
 FUELLWOERTER = {"loipe", "loipen", "loipennetz", "langlaufloipe", "langlaufloipen", "langlauf", "nr", "die", "der",
                 "km", "klassisch", "skating", "und", "u", "barrierefrei"}
 SELBE_QUELLE_KM = 0.1
@@ -47,7 +46,6 @@ class Eintrag:
     lat: float | None
     lon: float | None
     region: str = ""
-    lage_osm: bool = False  # Koordinate stammt aus OpenStreetMap-Stammdaten, nicht aus der Quelle
 
 
 def _ohne_loipe(t: str) -> str:
@@ -103,8 +101,7 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # gleichen Gebiet ist dieselbe Loipe
         return a.gebiet == b.gebiet and kurzname(a.name).lower() == kurzname(b.name).lower()
     abstand = _km(a, b)
-    gleich_nah = OSM_LAGE_KM if (a.lage_osm or b.lage_osm) else GLEICH_NAH_KM
-    if abstand is not None and abstand >= max(NAH_KM, gleich_nah):
+    if abstand is not None and abstand >= max(NAH_KM, GLEICH_NAH_KM):
         return False  # zu weit weg, egal wie aehnlich (spart den teuren Namensvergleich)
     if abstand is None:
         # D18: Gebietsgrenzen setzen die Quellen verschieden (Seefeld/Leutasch), die Region ist dieselbe
@@ -130,7 +127,7 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         return ka == kb or (len(klein) >= 2 and klein <= gross)
     return ((abstand < NAH_KM and SequenceMatcher(None, ka, kb).ratio() >= AEHNLICH)
-            or (ka == kb and abstand < gleich_nah))
+            or (ka == kb and abstand < GLEICH_NAH_KM))
 
 
 def _naehe(b: Eintrag, e: Eintrag) -> tuple:
