@@ -221,8 +221,10 @@ def test_u36_index_nennt_regionen_mit_strecken(site):
 
 @pytest.mark.req("U36", ak=2)
 def test_u36_tiroler_loipe_nennt_den_grund_ohne_strecke(site):
-    l = next(l for l in gebiet(site, "ellmau")["loipen"])
+    # Seit 10.12.2026 haben die meisten tirol.at-Loipen einen Verlauf aus der Karte der Detailseite; in Thiersee keine
+    l = next(l for l in gebiet(site, "thiersee")["loipen"])
     assert "robots.txt" in l["strecke_hinweis"]
+    assert any(l["strecke_hinweis"] is None for l in gebiet(site, "ellmau")["loipen"])
     vils = next(l for l in gebiet(site, "tannheimer-tal")["loipen"] if "Vilsalpsee" in l["name"])
     assert vils["strecke_hinweis"] is None
 
