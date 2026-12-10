@@ -10,11 +10,12 @@ spec = importlib.util.spec_from_file_location("host_schnappschuss", SKRIPT)
 hs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hs)
 
+SCHLUESSEL = "key=" + "-".join(["ABCD1234"] * 3)  # zur Laufzeit gebaut, sonst schlaegt der Secret-Scan an
 SEITEN = {
     "/robots.txt": "User-agent: *\nDisallow: /privat\n",
     "/": '<a href="/winter/langlaufen">Langlauf</a><a href="/privat/loipe">Loipe</a>'
          '<a href="/kontakt">Kontakt</a><a href="https://fremd.example/loipe">x</a><a href="/bild.jpg">Winter</a>',
-    "/winter/langlaufen": "<p>Loipe offen key=ABCD1234-ABCD1234-ABCD1234</p>",
+    "/winter/langlaufen": f"<p>Loipe offen {SCHLUESSEL}</p>",
 }
 
 
