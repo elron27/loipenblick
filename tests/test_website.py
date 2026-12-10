@@ -147,7 +147,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
     assert kz["gebiete"] == sum(r["gebiete"] for r in lies(site, "daten.json")["regionen"])
     assert {q["key"] for q in lies(site, "daten.json")["quellen"]} == {
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
-        "bayerischer-wald", "fichtelgebirge", "frankenwald",  # P44, 10.12.
+        "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
         "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal", "passauer-land", "frankenwald-tourismus",  # P46, P47, 09.12.  # Handloipen 30.11.
         "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere", "hochschwarzwald",  # P49-P51
