@@ -40,6 +40,8 @@ Geprüft, aber nichts Belegbares gefunden (offizielle Seite nennt für den Winte
 - Engadin, Goms (Nordisches Zentrum Geschinen): engadin.ch und goms.ch nennen keine Parkgebühr.
 - Zuoz, La Resgia: laut Engadin-Karte „ausreichend kostenlose Parkplätze“, aber die Seite maps.engadin.ch ist in der Cloud-Umgebung gesperrt, Koordinate fehlt. Nächster Schritt.
 
+OSM-Lauf 18 (`osm-loipen`) hat Zuordnungen geliefert (u. a. Schweiz Tourismus 45, Open Data Hub 48, Dolomiti 37, Engadin 13). Ein zweiter Lauf scheiterte, weil der Runner download.geofabrik.de nicht erreicht (Liechtenstein hat keinen Ausweichserver erreicht); die Zeile steht deshalb als erledigt in `scripts/stammdaten.txt`.
+
 Gesperrte Hosts (Cloud-Umgebung, Stand 10.12.): maps.engadin.ch, dreizinnen.com, suedtirol.info, suedtirol.live, prags.bz, lagodibraies.com, dolomitisuperski.com, roterhahn.it, stmoritz.ch, pontresina.ch, samedan.ch, laax.com, adelboden.ch, lenk-simmental.ch, val-gardena.com, cortina.dolomiti.org, klosters.ch, gsiesertal.com, sexten.it, hochpustertal.info. Sie tragen die offiziellen Parkseiten der Gebiete, bei denen die Gebühr offen ist (Prags/Pragser Wildsee, Sexten/Fischleintal, Gsies, Toblach, Zuoz, Pontresina, Laax, Adelboden, Lenk, Cortina). Ohne Freigabe bleibt es bei der belegten Lücke.
 
 ## Offen mit Begründung
