@@ -5,104 +5,104 @@
 gebiete:
   hochschwarzwald:
     # Detailseiten der 140 Loipen (toubiz): Parkplatz-Teaser nennen Name und Entfernung, nie eine Gebühr; 2 Seiten ohne Technik-Feld
-    keine_angabe: [parkgebuehr, technik]
+    keine_angabe: [{felder: [parkgebuehr, technik], url: 'https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30', geprueft_am: '2026-12-09', hinweis: 'Detailseiten der Loipen auf hochschwarzwald.de'}]
     url: https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
     geprueft_am: '2026-12-09'
     hinweis: Detailseiten der Loipen auf hochschwarzwald.de
   kniebis-freudenstadt:
     # Loipenförderverein Freudenstadt: nur Länge, Technik, Zustand; keine Schwierigkeit, kein Parkplatz, keine Gebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.freudenstadt-loipen.de/', geprueft_am: '2026-12-09', hinweis: 'Seite des Loipenfördervereins Freudenstadt'}]
     url: https://www.freudenstadt-loipen.de/
     geprueft_am: '2026-12-09'
     hinweis: Seite des Loipenfördervereins Freudenstadt
   obertal-buhlbach:
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald, Eintrag ohne Infotext'}]
     url: https://www.loipenportal.de/nordschwarzwald
     geprueft_am: '2026-12-09'
     hinweis: Loipenportal Nordschwarzwald, Eintrag ohne Infotext
   unterstmatt:
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald, Eintrag ohne Infotext'}]
     url: https://www.loipenportal.de/nordschwarzwald
     geprueft_am: '2026-12-09'
     hinweis: Loipenportal Nordschwarzwald, Eintrag ohne Infotext
   forbach-herrenwies:
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald, Eintrag „Keine Informationen“'}]
     url: https://www.loipenportal.de/nordschwarzwald
     geprueft_am: '2026-12-09'
     hinweis: Loipenportal Nordschwarzwald, Eintrag „Keine Informationen“
   bad-peterstal-griesbach:
-    keine_angabe: [parkgebuehr]
+    keine_angabe: [{felder: [parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald'}]
     url: https://www.loipenportal.de/nordschwarzwald
     geprueft_am: '2026-12-09'
     hinweis: Loipenportal Nordschwarzwald
   baiersbronn-seebach:
-    keine_angabe: [parkgebuehr]
+    keine_angabe: [{felder: [parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald nennt Start Seibelseckle, aber keine Gebühr'}]
     url: https://www.loipenportal.de/nordschwarzwald
     geprueft_am: '2026-12-09'
     hinweis: Loipenportal Nordschwarzwald nennt Start Seibelseckle, aber keine Gebühr
   blaubeuren-seissen:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   grabenstetten:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   heroldstatt:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   laichingen:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   lenningen-schopfloch:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   mehrstetten:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   muensingen:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   roemerstein:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   st-johann-alb:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   westerheim:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
   wiesensteig:
     # Loipenbericht der Sphäre-Online (Alb): je Loipe Spur ja/nein und Schneehöhe, keine Schwierigkeit, keine Parkgebühr
-    keine_angabe: [schwierigkeit, parkgebuehr]
+    keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.biosphaere-alb.com/?p=914', geprueft_am: '2026-12-02', hinweis: 'Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)'}]
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)

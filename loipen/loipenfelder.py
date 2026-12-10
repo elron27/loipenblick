@@ -110,6 +110,8 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 d[feld] = h[feld]
                 von[feld] = {"art": "hand", **beleg}
         for feld in h.get("keine_angabe") or []:
+            if not isinstance(feld, str):
+                continue  # Listenform mit {felder, url, ...} behandelt die Schleife weiter unten
             # Ehrliche Antwort statt "unbekannt": Quelle (url) und Pruefdatum sind Pflicht (Stefan 10.12.2026).
             if h.get("url") and h.get("geprueft_am") and d.get(feld) in UNBEKANNT and feld not in ("parkplatz", "parkgebuehr"):
                 d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
