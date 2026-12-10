@@ -49,3 +49,32 @@ def test_d40_zuordnung_nach_name_und_naehe():
     assert zuordnen({"name": "Kirchbergloipe", "lat": 47.0005, "lon": 11.0, "laenge_km": None}, gebiet, [o])["technik"] == "klassisch"
     assert zuordnen({"name": "Kirchbergloipe", "lat": 47.5, "lon": 11.5, "laenge_km": None}, gebiet, [o]) is None   # zu weit weg
     assert zuordnen({"name": "Talblickloipe", "lat": 47.0, "lon": 11.0, "laenge_km": None}, gebiet, [o]) is None   # anderer Name
+
+
+def test_d28_werte_aus_wegen_in_der_naehe_auch_unbenannt(tmp_path):
+    """Plan Datenluecken Stufe 2: alle nordischen Wege nahe am Start zaehlen, auch unbenannte; Mehrheit nach Laenge."""
+    import pytest
+
+    from loipen.osmloipen import IN_DER_NAEHE, umgebung_werte, wege_in_der_naehe
+
+    datei = tmp_path / "a.osm"
+    datei.write_text(OSM, encoding="utf-8")
+    alle: list = []
+    lies_nordisch(str(datei), alle)
+    assert sorted(w["id"] for w in alle) == ["way/10", "way/11", "way/12", "way/13"]   # auch unbenannte und Relationsglieder
+    # Start am unbenannten Weg 13 im Sueden der Kirchbergloipe
+    assert {w["id"] for w in wege_in_der_naehe((47.0001, 11.0015), alle)} == {"way/10", "way/13"}
+    w = umgebung_werte((47.0001, 11.0015), alle)
+    assert (w["technik"], w["schwierigkeit"], w["nachtloipe"]) == ("beides", "leicht", True)
+    assert set(w["hinweise"].values()) == {IN_DER_NAEHE} and "rundkurs" not in w and "laenge_km" not in w
+    # Start am Weg 11 (skating, ohne Schwierigkeit am Weg): nur Technik
+    w = umgebung_werte((47.1001, 11.1001), alle)
+    assert w["technik"] == "skating" and "schwierigkeit" not in w
+    # weit weg: nichts
+    assert umgebung_werte((47.5, 11.5), alle) == {}
+    # widerspruechliche Wege ohne klare Mehrheit: kein Wert
+    streit = [{"id": "way/1", "laenge_km": 1.0, "tags": {"difficulty": "easy"}, "linien": [[[47.0, 11.0], [47.009, 11.0]]]},
+              {"id": "way/2", "laenge_km": 0.9, "tags": {"difficulty": "advanced"}, "linien": [[[47.0, 11.0], [47.0, 11.012]]]}]
+    assert "schwierigkeit" not in umgebung_werte((47.0, 11.0), streit)
+    streit[1]["laenge_km"] = 0.4
+    assert umgebung_werte((47.0, 11.0), streit)["schwierigkeit"] == "leicht"

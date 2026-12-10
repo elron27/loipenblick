@@ -351,6 +351,8 @@ quellen:
               hinweis: "GPX auf tirol.mapservices.eu per robots.txt gesperrt, daher kein Streckenverlauf"}
     config:
       default_gebiet: kufstein
+      # Plan Datenluecken Stufe 2: Streckenverlauf aus der Karte der Detailseiten (scripts/tirolat_details.py)
+      verlauf_datei: config/stammdaten/tirolat-verlauf.json
       # Jede Loipe gehoert zum naechsten Gebiet dieser Liste, wenn es naeher als radius_km liegt.
       # Ganz Tirol (P14 AK 2): 701 Loipen der Karte; dazu Bayrischzell, das tirol.at mitfuehrt
       # (dort fuehrt die Ortsquelle, D15). Die Kitzbueheler Gebiete melden auch kitzbueheler-alpen.
