@@ -1,0 +1,11 @@
+# Pflichtfelder von Hand, Gebiet blaichach (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberland-allgaeu.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberland-allgaeu.md
+quellen:
+  loipenportal:
+    # --- Blaichach / Gunzesried ---
+    '26262': {schwierigkeit: mittel, hinweis: 'Beschreibung: "mittelschwere Loipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '26261': {schwierigkeit: schwer, rundkurs: true, hinweis: 'Beschreibung: "Anspruchsvolle Loipe ... Rundkurs"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Parkplatz Gunzesried-Säge (kostenpflichtig)}]}
+    '26260': {schwierigkeit: leicht, hinweis: 'Beschreibung: "Leichte Uebungsloipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '26698': {schwierigkeit: leicht, hinweis: 'Beschreibung: "Leichte Uebungsloipe"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}

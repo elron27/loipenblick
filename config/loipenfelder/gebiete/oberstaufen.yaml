@@ -1,0 +1,15 @@
+# Pflichtfelder von Hand, Gebiet oberstaufen (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberland-allgaeu.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberland-allgaeu.md
+quellen:
+  loipenportal:
+    # --- Oberstaufen ---
+    '25743': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "Rundkurs ... recht einfach"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09', parken: [{name: Parkplatz Hündlebahn}]}
+    '25742': {nachtloipe: true, schwierigkeit: leicht, technik: beides, hinweis: 'Beschreibung: "fuer Einsteiger ... Abendstunden taeglich beleuchtet ... Diagonal- sowie Skating-Spuren"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25744': {schwierigkeit: leicht, hinweis: 'Beschreibung: "ohne nennenswerte Steigungen, ideal fuer Einsteiger"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25740': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "durchwegs flach ... Einsteiger ... Moosgebiet umrundet"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25746': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "malerischer Rundkurs ... ohne groessere Steigungen"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25749': {schwierigkeit: schwer, hinweis: 'Beschreibung: "knackiger Anstieg ... setzt Langlauferfahrung voraus"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25741': {schwierigkeit: mittel, rundkurs: true, technik: beides, hinweis: 'Beschreibung: "Trainingsloipe fuer ambitionierte Laeufer ... Rundkurs ... Diagonal und Skating"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}
+    '25738': {schwierigkeit: leicht, rundkurs: true, hinweis: 'Beschreibung: "relativ flach ... Rundkurs ... Genussläufer"', url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-09'}

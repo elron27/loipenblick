@@ -1,0 +1,11 @@
+# Pflichtfelder von Hand, Gebiet zwiesel-eisenstein (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/nordbayern.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+gebiet:
+  parkgebuehr:
+    - gilt_fuer: [Parkplatz Hohenzollern Langlaufstadion]
+      text: kostenlos
+      url: https://www.nationalpark-ferienland-bayerischer-wald.de/wp-content/uploads/2022/03/ferienregion-langlaufen-winter.pdf
+      geprueft_am: '2026-12-10'
+      hinweis: 'Flyer der Ferienregion (Stand 2022) zur Hohenzollernloipe: "Kostenloser Parkplatz vorhanden."'

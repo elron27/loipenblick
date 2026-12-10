@@ -1,0 +1,25 @@
+# Pflichtfelder von Hand, Gebiet inzell (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  chiemgau:
+    # Inzell: Seiten von chiemsee-chiemgau.info und inzell.de nennen "schwer"
+    '41452':
+      schwierigkeit: schwer
+      hinweis: Seite nennt schwer, Beschreibung mittelschwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-oberlandloipe
+      geprueft_am: '2026-12-09'
+    '85668':
+      schwierigkeit: schwer
+      hinweis: Seite nennt schwer, Beschreibung mittelschwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-unterlandloipe
+      geprueft_am: '2026-12-09'
+    '85841':
+      schwierigkeit: schwer
+      url: https://www.chiemsee-chiemgau.info/en/inzell-ausserlandloipe
+      geprueft_am: '2026-12-09'
+    '86355':
+      schwierigkeit: schwer
+      url: https://www.inzell.de/inzell-runde
+      geprueft_am: '2026-12-09'

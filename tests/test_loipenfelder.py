@@ -87,7 +87,7 @@ def test_handdateien_haben_keine_doppelten_schluessel():
         return yaml.SafeLoader.construct_mapping(loader, node, deep)
 
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
-    for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
+    for datei in loipenfelder.handdateien(Path(__file__).resolve().parent.parent / "config"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
 
 

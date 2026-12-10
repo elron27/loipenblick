@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet admont (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-west-salzburg-steiermark-kaernten.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-west-salzburg-steiermark-kaernten.md
+quellen:
+  steiermark:
+    # Tourenseite Hoehenloipe Kaiserau (Anreise): "Bitte beachten Sie die neuen Parkgebuehren! KOSTENLOS: Bei Kauf eines gueltigen Ski-
+    # oder Langlauftickets (ausgenommen 1 Tag Langlauf, Skilift Einzelfahrt, Tageskarte Kleinkinder) wird das Parkticket am Kauftag
+    # von 09:00 bis 16:00 Uhr an der Kassa der Kaiserau Tourismus GmbH entwertet" (Schnappschuss details-2026-12-09/1430806.html)
+    hoehenloipe-kaiserau:
+      parkgebuehr:
+        - text: 'gebührenpflichtig; kostenlos bei Kauf eines gültigen Ski- oder Langlauftickets (nicht „1 Tag Langlauf“), Parkticket wird am Kauftag 09-16 Uhr an der Kassa entwertet'
+          url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
+          geprueft_am: '2026-12-10'
+      url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
+      geprueft_am: '2026-12-10'

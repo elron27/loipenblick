@@ -1,0 +1,6 @@
+# Pflichtfelder von Hand, Gebiet mittenwald (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberland-allgaeu.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberland-allgaeu.md
+  # Parkgebuehr Mittenwald (Recherche 10.12.2026): Parkplatz Riedboden ist kostenpflichtig, Betrag nennt die Seite nicht.
+gebiet: {parken: [{name: Parkplatz Riedboden, gebuehr_text: 'kostenpflichtig (Betrag nicht genannt)', url: 'https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-the-riedboden-near-mittenwald'}], url: 'https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-the-riedboden-near-mittenwald', geprueft_am: '2026-12-10', hinweis: 'Parkplatz Riedboden kostenpflichtig (Betrag nicht genannt)'}

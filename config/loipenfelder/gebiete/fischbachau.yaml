@@ -1,0 +1,37 @@
+# Pflichtfelder von Hand, Gebiet fischbachau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  fischbachau:
+    a-point-hundham:   # Fischbachau - Elbach - Hundham: 17,5 km, schwer, Skater und Klassische, "und wieder zurueck"
+      technik: beides
+      rundkurs: false
+      hinweis: Route fuehrt von Fischbachau nach Hundham und wieder zurueck (Seite nennt kein Rundkurs)
+      url: https://pages.destination.one/de/open-data-vorlage/default/detail/Tour/t_100289451/fischbachau---elbach---hundham
+      geprueft_am: '2026-12-09'
+    a-kleine-schreiern-runde:
+      technik: klassisch
+      url: https://www.fischbachau.de/a-kleine-schreiern-runde
+      geprueft_am: '2026-12-09'
+    a-lippmuehlenrunde:
+      technik: beides
+      url: https://www.fischbachau.de/a-lippmuehlenrunde-1
+      geprueft_am: '2026-12-09'
+    a-hundham-kleine-uebungsrunde:
+      parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
+      url: https://www.fischbachau.de/langlaufen
+      geprueft_am: '2026-12-09'
+    a-kleine-runde-hundham:
+      technik: beides
+      parken: [{name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}]
+      url: https://www.fischbachau.de/langlaufen
+      geprueft_am: '2026-12-09'
+    a-schreyern-runde:   # Grosse Schreiern Runde: klassisch, mittel, Start am Parkplatz Leonhardi-Kapelle Hundham
+      technik: klassisch
+      schwierigkeit: mittel
+      rundkurs: true
+      parken:
+        - {name: 'Hundham, Parkplatz bei Leonhardi-Kapelle (Start Hundham-Runden)'}
+      url: https://web.destination.one/en/tour/grosse-schreiern-runde
+      geprueft_am: '2026-12-09'

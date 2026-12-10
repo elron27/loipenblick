@@ -1,0 +1,30 @@
+# Pflichtfelder von Hand, Gebiet schliersee (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  loipenportal:
+    '1332':   # Valepper-Almen-Loipe: 6,5 km, schwer, skating und klassisch, Rundkurs ab Roßkopfweg
+      technik: beides
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal; Technik nur als Loipe fuer Skater und Klassische beschrieben
+      url: https://web.destination.one/en/tour/valepper-almen-trails
+      geprueft_am: '2026-12-09'
+    '1333':
+      technik: beides
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweis: Angabe zur Valepper-Almen-Loipe (6,5 km), zwei Eintraege im Loipenportal; Technik nur als Loipe fuer Skater und Klassische beschrieben
+      url: https://web.destination.one/en/tour/valepper-almen-trails
+      geprueft_am: '2026-12-09'
+    '3024':   # Hoamatsau-Loipe: leicht, 2 km, Rundweg ab Kurvenlift Spitzingsee
+      schwierigkeit: leicht
+      rundkurs: true
+      url: https://pages.destination.one/de/open-data-vorlage/streaming/detail/Tour/t_100289497/hoamatsau-loipe
+      geprueft_am: '2026-12-09'
+    '3025':   # Kirchbichl-Loipe: mittel, 3,65 km, Rundweg ab Kalkgraben-Parkplatz Schliersee
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://web.destination.one/tour/kirchbichl-loipe
+      geprueft_am: '2026-12-09'

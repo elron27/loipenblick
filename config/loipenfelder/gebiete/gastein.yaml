@@ -1,0 +1,23 @@
+# Pflichtfelder von Hand, Gebiet gastein (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-west-salzburg-steiermark-kaernten.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-west-salzburg-steiermark-kaernten.md
+quellen:
+  gastein:
+    # tourinfra-Detailseiten der Gasteiner Loipen (Tourbeschreibung, "Parkmöglichkeiten"), geprüft 10.12.2026
+    '206173':   # Böcksteinloipe mittel: "Kostenlose Parkmöglichkeiten befinden sich direkt an den Startpunkten der Loipe in Böckstein, beim Parkplatz Hirschau und dem Parkplatz Ullmannwiese"
+      parkgebuehr: [{text: kostenlos, url: 'https://module.tourinfra.com/gastein/details.php?id=206173', geprueft_am: '2026-12-10', hinweis: 'Tourbeschreibung: kostenlose Parkmöglichkeiten an den Startpunkten Böckstein, Parkplatz Hirschau und Parkplatz Ullmannwiese'}]
+      url: 'https://module.tourinfra.com/gastein/details.php?id=206173'
+      geprueft_am: '2026-12-10'
+    '206180':   # Böckstein Loipe schwer: Parken kostenlos an den Startpunkten Böckstein und Parkplatz Hirschau
+      parkgebuehr: [{text: kostenlos, url: 'https://module.tourinfra.com/gastein/details.php?id=206180', geprueft_am: '2026-12-10', hinweis: 'Tourbeschreibung: kostenlose Parkmöglichkeiten an den Startpunkten in Böckstein und beim Parkplatz Hirschau'}]
+      url: 'https://module.tourinfra.com/gastein/details.php?id=206180'
+      geprueft_am: '2026-12-10'
+    '218103':   # Böckstein Flutlichtloipe: "Kostenlose Parkmöglichkeiten befinden sich direkt gegenüber dem Startpunkt der Loipe in Böckstein"
+      parkgebuehr: [{text: kostenlos, url: 'https://module.tourinfra.com/gastein/details.php?id=218103', geprueft_am: '2026-12-10', hinweis: 'Tourbeschreibung: kostenlose Parkmöglichkeiten direkt gegenüber dem Startpunkt in Böckstein'}]
+      url: 'https://module.tourinfra.com/gastein/details.php?id=218103'
+      geprueft_am: '2026-12-10'
+    '218105':   # Hundeloipe Ullmannwiese: Start am Parkplatz Ullmannwiese, der laut Seite der Böcksteinloipe mittel kostenlos ist
+      parkgebuehr: [{text: kostenlos, url: 'https://module.tourinfra.com/gastein/details.php?id=206173', geprueft_am: '2026-12-10', hinweis: 'Parkplatz Ullmannwiese ist laut Tourbeschreibung der Böcksteinloipe mittel kostenlos; die Hundeloipe startet dort'}]
+      url: 'https://module.tourinfra.com/gastein/details.php?id=218105'
+      geprueft_am: '2026-12-10'

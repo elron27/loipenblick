@@ -2,7 +2,7 @@
 
 Regionen: oberallgaeu, ostallgaeu, kleinwalsertal, alpenwelt-karwendel, ammergauer-alpen, zwei-seen-land (177 Loipen).
 Prüfung: `python scripts/pflichtfelder.py --seite <Seite> --gruppe oberland-allgaeu` (Seite ohne Netz mit `scripts/seite_aus_fixtures.py`).
-Handangaben: `config/loipenfelder/oberland-allgaeu.yaml`, je Eintrag Beleg und Prüfdatum. Tölz, Garmisch und Holzkirchen haben keine Quelle (anderer Thread).
+Handangaben: `config/loipenfelder/gebiete/<gebiet>.yaml` (bis 10.12. `oberland-allgaeu.yaml`), je Eintrag Beleg und Prüfdatum. Tölz, Garmisch und Holzkirchen haben keine Quelle (anderer Thread).
 
 ## Stand (Fixture-Seite)
 

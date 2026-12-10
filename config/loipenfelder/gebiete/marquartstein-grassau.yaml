@@ -1,0 +1,18 @@
+# Pflichtfelder von Hand, Gebiet marquartstein-grassau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  chiemgau:
+    '88875':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: Strecke von Grassau ueber Marquartstein nach Schleching
+      url: https://www.chiemsee-chiemgau.info/achentalloipe
+      geprueft_am: '2026-12-09'
+    '101427':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: Verbindungsloipe
+      url: https://www.chiemsee-chiemgau.info/verbindungsloipe-niedernfels-lanzing
+      geprueft_am: '2026-12-09'

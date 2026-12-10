@@ -1,0 +1,25 @@
+# Pflichtfelder von Hand, Gebiet faistenau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-west-salzburg-steiermark-kaernten.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-west-salzburg-steiermark-kaernten.md
+gebiet:
+  # Seite nennt unter Anreise/Lage: "Parkgebühren keine"
+  parkgebuehr:
+    - text: 'keine Parkgebühren'
+      url: https://www.salzkammergut.at/oesterreich-poi/detail/202639/langlaufen-in-faistenau.html
+      geprueft_am: '2026-12-10'
+      hinweis: 'Seite des Tourismusverbands Faistenau: Anreise/Lage "Parkgebühren keine"'
+quellen:
+  langlaufdorf:
+    # Seite "Langlaufen in Faistenau" (salzkammergut.at, Tourismusverband Faistenau), geprüft 10.12.2026
+    kugelberg-nachtloipe:   # "Die ca. 5 km lange Kugelberg Loipe besteht aus einer klassischen Loipe, sowie einer Skating-Spur und ist täglich ab Dämmerung bis 21.00 Uhr beleuchtet"
+      technik: beides
+      nachtloipe: true
+      url: https://www.salzkammergut.at/oesterreich-poi/detail/202639/langlaufen-in-faistenau.html
+      geprueft_am: '2026-12-10'
+    tiefbrunnau-loipe:      # "Die Loipe in Tiefbrunnau ist mit jeweils 20 km skating und klassisch zu befahren und aufgrund der Loipenführung besonders für Anfänger geeignet"
+      technik: beides
+      schwierigkeit: leicht
+      hinweis: 'Seite: "besonders für Anfänger geeignet"'
+      url: https://www.salzkammergut.at/oesterreich-poi/detail/202639/langlaufen-in-faistenau.html
+      geprueft_am: '2026-12-10'

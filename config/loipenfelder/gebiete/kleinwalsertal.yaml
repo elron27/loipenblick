@@ -1,0 +1,9 @@
+# Pflichtfelder von Hand, Gebiet kleinwalsertal (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberland-allgaeu.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberland-allgaeu.md
+quellen:
+  kleinwalsertal:
+    # kleinwalsertal.com, Uebersicht der Loipen: Schwarzwasserloipe 5 Rundkurse, nur klassisch
+    kwt-7647: {laenge_km: 6.8, rundkurs: true, hinweis: 'kleinwalsertal.com: Egg-Runde 6,8 km, Rundkurs der Schwarzwasserloipe', url: 'https://www.kleinwalsertal.com/en/discover-kleinwalsertal/ski-resorts-kleinwalsertal/cross-country-trails-kleinwalsertal', geprueft_am: '2026-12-09'}
+    kwt-7646: {laenge_km: 3.8, rundkurs: true, hinweis: 'kleinwalsertal.com: Küren-Runde 3,8 km, Rundkurs der Schwarzwasserloipe', url: 'https://www.kleinwalsertal.com/en/discover-kleinwalsertal/ski-resorts-kleinwalsertal/cross-country-trails-kleinwalsertal', geprueft_am: '2026-12-09'}

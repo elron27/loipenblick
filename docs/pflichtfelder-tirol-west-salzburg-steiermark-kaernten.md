@@ -42,7 +42,7 @@ Ist ein Feld nach allen Schichten leer, schreibt der Generator `keine_angabe[fel
 
 ## Echte Recherche statt Lückenhinweis (10.12.2026)
 
-Neue Handschicht `config/loipenfelder/tirol-west-salzburg-steiermark-kaernten.yaml` (Felder `parkgebuehr` und `ersetze_im_gebiet`, siehe `loipen/loipenfelder.py`). Jeder Eintrag nennt Seite und Prüftag.
+Neue Handschicht `config/loipenfelder/gebiete/<gebiet>.yaml` (bis 10.12. `tirol-west-salzburg-steiermark-kaernten.yaml`) (Felder `parkgebuehr` und `ersetze_im_gebiet`, siehe `loipen/loipenfelder.py`). Jeder Eintrag nennt Seite und Prüftag.
 
 | Loipe | Angabe | Beleg |
 | --- | --- | --- |
