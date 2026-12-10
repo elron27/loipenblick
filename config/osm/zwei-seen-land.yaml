@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-12-02'
+stand: '2026-12-10'
 gebiete:
   kochel-walchensee:
     haltestellen:
@@ -48,6 +48,62 @@ gebiete:
       lon: 11.369509
       url: https://www.openstreetmap.org/way/448778884
       fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1488759047
+      name: null
+      lat: 47.654417
+      lon: 11.368566
+      url: https://www.openstreetmap.org/way/1488759047
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/448778888
+      name: null
+      lat: 47.66021
+      lon: 11.37057
+      url: https://www.openstreetmap.org/way/448778888
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/8902431298
+      name: null
+      lat: 47.649127
+      lon: 11.370395
+      url: https://www.openstreetmap.org/node/8902431298
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/350153312
+      name: null
+      lat: 47.659358
+      lon: 11.364604
+      url: https://www.openstreetmap.org/way/350153312
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/448778885
+      name: null
+      lat: 47.660351
+      lon: 11.371239
+      url: https://www.openstreetmap.org/way/448778885
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1035409670
+      name: null
+      lat: 47.655775
+      lon: 11.363017
+      url: https://www.openstreetmap.org/way/1035409670
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1342649676
+      name: null
+      lat: 47.65837
+      lon: 11.364452
+      url: https://www.openstreetmap.org/way/1342649676
+      fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
