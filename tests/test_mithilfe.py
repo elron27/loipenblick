@@ -1,4 +1,4 @@
-"""Versteckte Mitmach-Seite (E-47, D29): offene Felder, Passwortschutz, Eingaben mit Quelle, Handschicht, Nachpruefung.
+"""Versteckte Mitmach-Seite (E-47, D28 AK 1 und 3): offene Felder, Passwortschutz, Eingaben mit Quelle, Handschicht, Nachpruefung.
 
 PHP-Tests laufen mit dem eingebauten Webserver von PHP (uebersprungen ohne PHP, der GitHub-Runner hat PHP).
 Nichts davon ruft das Netz auf; Seitenabrufe der Nachpruefung sind eingespielte Texte.
@@ -58,7 +58,7 @@ SCHLUESSEL = {1: ("quelle-a", "a-runde"), 2: ("quelle-a", "b"), 3: ("quelle-a", 
 
 # ---------- Liste der offenen Felder ----------
 
-@pytest.mark.req("D29", ak=1)
+@pytest.mark.req("D28", ak=1)
 def test_offene_felder_je_gebiet_meistbesuchte_zuerst():
     karten = offene_gebiete(regionen(), SCHLUESSEL)
     assert [k["slug"] for k in karten] == ["gross", "klein"]  # "fertig" hat nichts offen, mehr offene Loipen zuerst
@@ -80,7 +80,7 @@ def eintrag(**kw):
             "loipe_id": 2, "loipe_name": "Runde B", **kw}
 
 
-@pytest.mark.req("D29", ak=2)
+@pytest.mark.req("D28", ak=3)
 def test_eintrag_braucht_quelle_wert_und_datum():
     assert pruefe_eintrag(eintrag()) == []
     assert "Quelle fehlt" in pruefe_eintrag(eintrag(quelle=" "))
@@ -101,7 +101,7 @@ def test_eintrag_braucht_quelle_wert_und_datum():
 
 # ---------- Handschicht ----------
 
-@pytest.mark.req("D29", ak=3)
+@pytest.mark.req("D28", ak=3)
 def test_export_wird_handschicht_mit_beleg_je_feld(tmp_path):
     ziel = tmp_path / "loipenfelder" / HAND_DATEI
     ziel.parent.mkdir()
@@ -129,7 +129,7 @@ def test_export_wird_handschicht_mit_beleg_je_feld(tmp_path):
     assert b["schwierigkeit"] == "schwer" and "technik" not in b and set(b["keine_angabe"]) == {"rundkurs", "technik"}
 
 
-@pytest.mark.req("D29", ak=3)
+@pytest.mark.req("D28", ak=3)
 def test_handschicht_fuellt_luecken_und_nennt_quelle_je_feld(tmp_path):
     verz = tmp_path / "loipenfelder"
     verz.mkdir()
@@ -149,7 +149,7 @@ def test_handschicht_fuellt_luecken_und_nennt_quelle_je_feld(tmp_path):
     assert d2["schwierigkeit"] == "leicht" and "schwierigkeit" not in d2["felder_von"]
 
 
-@pytest.mark.req("D29", ak=3)
+@pytest.mark.req("D28", ak=3)
 def test_parkplatz_gebuehr_ueberlagert_gebiete_yaml_ohne_sie_zu_aendern(tmp_path):
     verz = tmp_path / "loipenfelder"
     verz.mkdir()
@@ -181,7 +181,7 @@ SEITE_ALT = "<html><nav>Menue Heute 10.12.</nav><p>Parkplatz Mitte: Tagesticket 
 SEITE_NEU = "<html><nav>Menue Heute 17.12.</nav><p>Parkplatz Mitte: Tagesticket 10 € (8-18 Uhr)</p><p>Loipe leicht, 4,5 km</p></html>"
 
 
-@pytest.mark.req("D29", ak=4)
+@pytest.mark.req("D28", ak=3)
 def test_nachpruefung_meldet_geaenderte_fundstellen_nicht_das_menue():
     tag = date(2026, 12, 10)
     erst = vergleiche(URL, None, 200, SEITE_ALT, tag)
@@ -198,7 +198,7 @@ def test_nachpruefung_meldet_geaenderte_fundstellen_nicht_das_menue():
     assert fundstellen(SEITE_ALT)[0].startswith("Parkplatz Mitte")
 
 
-@pytest.mark.req("D29", ak=4)
+@pytest.mark.req("D28", ak=3)
 def test_quellen_der_handschicht_und_bericht(tmp_path):
     ziel = tmp_path / HAND_DATEI
     uebernehmen([eintrag(), eintrag(id="x2", feld="technik", wert="skating", quelle="Telefonat", quelle_url=None)], ziel)
@@ -220,7 +220,7 @@ def test_upload_nimmt_skripte_aber_nie_daten():
         assert not freigegeben(rel), rel
 
 
-@pytest.mark.req("D29", ak=[1, 5])
+@pytest.mark.req("D28", ak=1)
 def test_nur_testseite_und_nur_mit_passwort(session, tmp_path):
     lade_alle_fixtures(session, JETZT, mit_wetter=False)
     konfig = {"passwort": PASSWORT}
@@ -288,7 +288,7 @@ def anmelden(http):
 
 
 @ohne_php
-@pytest.mark.req("D29", ak=5)
+@pytest.mark.req("D28", ak=3)
 def test_ohne_passwort_oder_token_kommt_nichts_heraus(tmp_path):
     with webspace(tmp_path) as (_, http):
         assert http.get("/mithilfe/api.php").status_code == 405
@@ -306,7 +306,7 @@ def test_ohne_passwort_oder_token_kommt_nichts_heraus(tmp_path):
 
 
 @ohne_php
-@pytest.mark.req("D29", ak=[1, 2, 3, 4])
+@pytest.mark.req("D28", ak=1)
 def test_eingeben_ersetzen_exportieren_loeschen(tmp_path):
     with webspace(tmp_path) as (ordner, http):
         token = anmelden(http)
@@ -343,7 +343,7 @@ def test_eingeben_ersetzen_exportieren_loeschen(tmp_path):
 
 
 @ohne_php
-@pytest.mark.req("D29", ak=2)
+@pytest.mark.req("D28", ak=3)
 def test_php_lehnt_unvollstaendige_eingaben_ab_und_speichert_dann_nichts(tmp_path):
     with webspace(tmp_path) as (ordner, http):
         token = anmelden(http)
@@ -365,7 +365,7 @@ def test_php_lehnt_unvollstaendige_eingaben_ab_und_speichert_dann_nichts(tmp_pat
 
 
 @ohne_php
-@pytest.mark.req("D29", ak=5)
+@pytest.mark.req("D28", ak=3)
 def test_zu_viele_falsche_passwoerter_sperren_die_anmeldung(tmp_path):
     with webspace(tmp_path) as (_, http):
         codes = [api(http, "anmelden", passwort="falsch")[0] for _ in range(6)]

@@ -1,4 +1,4 @@
-"""Mitmach-Seite (E-47, D29): Stefan ergaenzt fehlende Pflichtfelder von Hand, mit Quelle und Datum.
+"""Mitmach-Seite (E-47): Stefan ergaenzt fehlende Pflichtfelder von Hand, mit Quelle und Datum.
 
 Drei Teile, alle ohne Netz testbar:
 
