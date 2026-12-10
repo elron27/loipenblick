@@ -113,6 +113,5 @@ def ableiten(d: dict, punkte) -> dict:
     elif status == "offen" and d.get("gespurt_km") is None and d.get("laenge_km") is not None:
         # eigener Schluessel: die Summen "gespurte km" der Seite zaehlen nur, was die Quelle meldet
         d["gespurt_geschaetzt_km"] = d["laenge_km"]
-        von["gespurt_km"] = "geschätzt: als geöffnet gemeldet, ganze Länge"
     d["abgeleitet"] = von
     return von

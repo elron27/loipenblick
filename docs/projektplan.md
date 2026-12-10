@@ -230,7 +230,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
-
+- [x] 10.12. Loipen-Detail: Zusatz „geschätzt: als geöffnet gemeldet, ganze Länge“ und „≈“ bei Gespurt entfernt („geöffnet ist geöffnet“, Stefans Wunsch); Summen der Seite unverändert – Thread „Entferne Hinweis geschätzt bei Gespurt“
 - [x] 10.12. Quellen für den vollen Livegang freigeschaltet (Stefan 10.12.): 37 Quellen (inkl. Münsingen, PR #163 und Sphäre-Absage PR #162 hier eingearbeitet) von `nur_test` auf `ausstehend`, Chiemgau auf `liegt_vor` (nur nicht kommerziell); `nur_test` bleiben Innsbruck, Zugspitz Arena, Hörnerdörfer (Intermaps) und Sphäre bis PR #162; Achensee bleibt `abgelehnt` – Thread „Schalte Quellen für Livegang heute frei“
 - [x] 10.12. Stefan: Let's Encrypt für die Hauptadresse, kontakt@/service@-Weiterleitung, Log-Frist und PHP-Version erledigt (Schritte 1–3 der Livegang-Schrittliste)
 - [x] 10.12. Livegang-Entscheidung von Stefan eingearbeitet: voller Livegang statt Vorschau; Livegang-Checkliste, livegang.md und Aufgabenseite aktualisiert, neue Schrittliste [livegang-schritte-stefan.md](livegang-schritte-stefan.md) (Teil A jetzt, Teil B am 11.12., Teil C danach) – Thread „Aktualisiere Livegang-Checkliste für Stefan“
