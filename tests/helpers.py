@@ -151,6 +151,11 @@ SEITEN_QUELLEN = {
                         **{f"planen-buchen/touren-finden/langlauf-loipen?page={n}": f"2026-12-02/langlauf-loipen-p{n}.html"
                            for n in range(2, 13)}},
     "alb-sphaere": {"wordpress/?p=914": "2026-12-02/loipenbericht.html"},  # P50
+    # P53 (10.12.2026): Muensingen, Liste (2 Seiten) und 22 Detailseiten (gekuerzt)
+    "muensingen": {"aktivitaeten/winter/langlaufloipen-1": "2026-12-10/langlaufloipen.html",
+                   "aktivitaeten/winter/langlaufloipen-1?page=2": "2026-12-10/langlaufloipen-p2.html",
+                   **{f"tour/{f.stem}": f"2026-12-10/touren/{f.name}"
+                      for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-10" / "touren").glob("*.html"))}},
     # P48 (02.12.2026): Loipenportal
     "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html"},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",

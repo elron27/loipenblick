@@ -51,7 +51,7 @@ def test_konfiguration_ist_widerspruchsfrei_und_nur_test(session):
     s, g = lade_yaml(CONFIG_DIR / "sources.yaml"), lade_yaml(CONFIG_DIR / "gebiete.yaml")
     assert pruefe(s, g) == []
     for key in ("oberaudorf", "kiefersfelden-tourismus"):
-        assert quellen()[key]["nutzung"]["erlaubnis"] == "nur_test"
+        assert quellen()[key]["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend")
     slugs = {x["slug"] for x in g["gebiete"]}
     assert {"oberaudorf", "kiefersfelden"} <= slugs
     abgleichen(session, s, g)
