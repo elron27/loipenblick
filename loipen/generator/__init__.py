@@ -41,6 +41,9 @@ HINWEIS = "Alle Angaben ohne Gewähr. Quelle und Stand stehen bei jedem Wert."
 
 # B30 AK 5: Kopfzeile der Testversion (LOIPEN_OEFFENTLICH=false)
 TESTBAND = ('<p class="testband" id="testband" role="note"><b>Testversion, nur Test, nicht öffentlich.</b> Hier stehen auch Gebiete, die die öffentliche Seite nicht zeigt.</p>')
+# B35 AK 3: Kopfzeile der kleinen oeffentlichen Vorschau (LOIPEN_VORSCHAU_UPLOAD_URL)
+VORSCHAUBAND = ('<p class="testband" id="vorschauband" role="note"><b>Vorschau, nicht immer aktuell.</b> '
+                'Nur Gebiete, deren Betreiber zugestimmt haben. Maßgeblich ist der Loipenbericht vor Ort.</p>')
 
 
 def _schreibe(ziel: Path, inhalt: str | bytes) -> None:
@@ -120,6 +123,7 @@ def erzeuge(
     zaehler_dateien: dict[str, bytes] | None = None,
     basis_url: str | None = None,
     mithilfe: dict | None = None,
+    vorschau: bool = False,
 ) -> list[Path]:
     """Schreibt die Seite. rechtliches: name, anschrift (Zeilen mit "|" getrennt), email, hoster,
     log_tage, datenschutz_html, spenden_url. kacheln: url, attribution, fremd (B23).
@@ -128,10 +132,19 @@ def erzeuge(
     push: server und praefix der oeffentlichen ntfy-Themen (N10), sonst kein Push-Hinweis auf der Seite.
     zaehler_dateien: Ordner zaehler/ fuer den Besucherzaehler (B13, E-42), siehe generator/zaehler.py.
     basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17).
-    mithilfe: passwort und datenordner der versteckten Mitmach-Seite (E-47), nur auf der Testseite, siehe generator/mithilfe.py."""
+    mithilfe: passwort und datenordner der versteckten Mitmach-Seite (E-47), nur auf der Testseite, siehe generator/mithilfe.py.
+    vorschau: kleine oeffentliche Vorschau (B35): nur Quellen mit erlaubnis liegt_vor, Hinweis "Vorschau, nicht immer
+    aktuell", fuer Suchmaschinen gesperrt, ohne Abo, Meldungen, Zaehler, Mitmach-Seite, Push und Spendenlink."""
     site = Path(site_dir)
+    if vorschau:
+        oeffentlich = False  # Suchmaschinen gesperrt, bis Stefan den Livegang freigibt (B35 AK 4)
+        abo_dateien = zaehler_dateien = mithilfe = push = None
+        rechtliches = {**(rechtliches or {}), "spenden_url": None}
+        basis_url = None  # keine Sitemap und kein Canonical, solange die Vorschau gesperrt ist
+    band = VORSCHAUBAND if vorschau else TESTBAND
     jetzt = jetzt or datetime.now(ZoneInfo("Europe/Berlin"))
-    daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich)
+    daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich,
+                 vorschau=vorschau)
     if unplausibel is not None:
         unplausibel.update(daten["unplausibel"])
     stand = app_version()
@@ -184,8 +197,8 @@ def erzeuge(
                 inhalt = inhalt.replace(b"__STAND__", stand.encode())  # neue App-Version -> Cache erneuern
                 if rel == "index.html" and not oeffentlich:
                     inhalt = inhalt.replace(b"<title>", b'<meta name="robots" content="noindex, nofollow">\n<title>', 1)
-                    # B30 AK 5: sichtbarer Hinweis, dass dies die Testversion ist
-                    inhalt = inhalt.replace(b'<header class="top">', TESTBAND.encode() + b'\n<header class="top">', 1)
+                    # B30 AK 5: sichtbarer Hinweis, dass dies die Testversion ist (B35: oder die Vorschau)
+                    inhalt = inhalt.replace(b'<header class="top">', band.encode() + b'\n<header class="top">', 1)
                 if rel == "index.html" and basis:  # B17 AK 6: Startseite mit Canonical und WebSite-Angabe
                     kopf = (f'<link rel="canonical" href="{basis}/">\n<script type="application/ld+json">'
                             + seiten_mod._jsonld({"@context": "https://schema.org", "@type": "WebSite",
@@ -204,19 +217,19 @@ def erzeuge(
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
     quellen = [{"name": q.name, "url": q.base_url, "host": _host(q.base_url)}
                for q in session.scalars(select(Quelle).where(Quelle.enabled).order_by(Quelle.name))
-               if sichtbar(q, oeffentlich)]
+               if sichtbar(q, oeffentlich or vorschau, vorschau)]
     werte = {"name": r.get("name"), "anschrift": anschrift, "email": r.get("email"), "hoster": r.get("hoster"),
              "log_tage": r.get("log_tage") or 7, "statistik_logs": bool(r.get("statistik_logs")),
              "kacheln_fremd": kacheln.get("fremd", True), "quellen": quellen,
              "fehlt": rechtliches_fehlt(r), "abo": bool(abo_dateien), "meldungen": meldungen, "meldungen_stunden": meldungen_stunden, "spenden": spende,
-             "push": push or None, "zaehler": bool(zaehler_dateien),
+             "push": push or None, "zaehler": bool(zaehler_dateien), "vorschau": vorschau,
              "eigener_text": Markup(r["datenschutz_html"]) if r.get("datenschutz_html") else None}
     for name, titel, base in (("impressum", "Impressum", None), ("datenschutz", "Datenschutz", None),
                               ("hinweise", "Hinweise und Betreiber", None), ("404", "Nicht gefunden", "/")):
         inhalt = Markup(env.get_template(f"{name}.html.j2").render(**werte))
         schreibe(f"{name}.html", env.get_template("seite.html.j2").render(
             titel=titel, inhalt=inhalt, stand=stand, oeffentlich=oeffentlich, base=base, spenden=spende,
-            testband=Markup(TESTBAND)))
+            testband=Markup(band)))
     bild_hosts = [f"https://{_host(kacheln['url'])}"] if kacheln.get("fremd", True) else []
     schreibe(".htaccess", env.get_template("htaccess.j2").render(oeffentlich=oeffentlich, bild_hosts=bild_hosts))
     if abo_dateien:
@@ -270,7 +283,7 @@ def erzeuge(
             krumen = krumen[:1] + [("Alle Gebiete", s["pfad"])]
         html = env.get_template("seite.html.j2").render(
             titel=s["h1"], kopf_titel=s["titel"], beschreibung=s["beschreibung"], inhalt=inhalt, stand=stand,
-            oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(TESTBAND), krumen=krumen,
+            oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(band), krumen=krumen,
             robots=None if s["index"] else "noindex, follow", seitenart="einzelseite",
             canonical=f"{basis}/{s['pfad']}" if basis and s["index"] else None,
             jsonld=[Markup(j) for j in s["jsonld"]])

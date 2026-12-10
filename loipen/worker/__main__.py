@@ -104,6 +104,8 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                           zaehler_dateien=zaehler_dateien(session, settings),
                           basis_url=settings.oeffentliche_url,
                           mithilfe={"passwort": settings.mithilfe_passwort, "datenordner": settings.mithilfe_datenordner})
+        if vorschau_aktiv(settings):
+            baue_vorschau(session, settings)
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein
@@ -111,6 +113,9 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
     meldung = hochladen(settings)
+    if meldung:
+        meldungen.append(meldung)
+    meldung = hochladen_vorschau(settings)
     if meldung:
         meldungen.append(meldung)
     _melde(settings, sender, ereignisse, meldungen)
@@ -178,6 +183,67 @@ def hochladen(settings, **kw) -> tuple[str, str] | None:
     except Exception as e:
         log.error("Upload: %s", e)
         return upload_meldung(status, False, str(e))
+
+
+def vorschau_aktiv(settings) -> bool:
+    """B35: Vorschau bauen, wenn sie eingeschaltet ist oder ein Upload-Ziel fuer sie in der .env steht."""
+    return bool(getattr(settings, "vorschau", False) or getattr(settings, "vorschau_upload_url", None))
+
+
+def baue_vorschau(session, settings) -> None:
+    """B35: zweiter Seitenbau aus derselben Datenbank, ohne erneuten Abruf. Ein Fehler hier darf die
+    Testseite nie verhindern."""
+    try:
+        generator.erzeuge(session, settings.vorschau_site_dir, config_dir=settings.config_dir,
+                          stale_days=settings.stale_days, rechtliches=rechtliches(settings),
+                          version=settings.version, vorschau=True)
+        log.info("Vorschau erzeugt in %s", settings.vorschau_site_dir)
+    except Exception:
+        log.exception("Vorschau nicht erzeugt")
+
+
+class _Vorschauziel:
+    """Die Einstellungen der Vorschau: eigenes Upload-Ziel und eigene Adresse, sonst wie die Testseite.
+    Kein Heartbeat (gehoert zur Testseite) und keine Meldung an Suchmaschinen (oeffentlich bleibt aus)."""
+
+    def __init__(self, basis):
+        self._basis = basis
+        self.upload_url = basis.vorschau_upload_url
+        self.upload_passwort = basis.vorschau_upload_passwort
+        self.oeffentliche_url = basis.vorschau_url
+        self.oeffentlich = False
+        self.heartbeat_url = None
+
+    def __getattr__(self, name):
+        return getattr(self._basis, name)
+
+
+def vorschau_fehlt(settings) -> list[str]:
+    """B35 AK 5: Was vor dem ersten Upload der Vorschau noch fehlt. Leer heisst: darf hochladen."""
+    r = rechtliches(settings)
+    fehlt = ["Impressum " + f for f in generator.rechtliches_fehlt(r)]
+    if not r.get("hoster") and not r.get("datenschutz_html"):
+        fehlt.append("Datenschutz (LOIPEN_HOSTER oder eigener Text)")
+    if not str(settings.vorschau_url or "").startswith("https://"):
+        fehlt.append("https-Adresse in LOIPEN_VORSCHAU_URL")
+    return fehlt
+
+
+def hochladen_vorschau(settings, **kw) -> tuple[str, str] | None:
+    """B35: die Vorschau auf ihr eigenes Ziel hochladen, nur mit Impressum, Datenschutz und HTTPS."""
+    if not getattr(settings, "vorschau_upload_url", None):
+        return None
+    status = Path(settings.backup_dir) / "upload-status-vorschau.json"
+    try:
+        fehlt = vorschau_fehlt(settings)
+        if fehlt:
+            raise UploadFehler("Vorschau nicht hochgeladen, es fehlen: " + ", ".join(fehlt))
+        veroeffentliche(_Vorschauziel(settings), settings.vorschau_site_dir, **kw)
+        meldung = upload_meldung(status, True, None)
+    except Exception as e:
+        log.error("Upload Vorschau: %s", e)
+        meldung = upload_meldung(status, False, str(e))
+    return (meldung[0].replace("Upload", "Upload der Vorschau"), meldung[1]) if meldung else None
 
 
 def ohne_ausgeblendete(ereignisse: list, config_dir: Path) -> list:

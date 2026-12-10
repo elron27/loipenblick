@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     upload_wartezeiten_s: str = "30,120,600"  # Pausen zwischen den drei Versuchen
     heartbeat_url: str | None = None  # B22, z. B. https://hc-ping.com/<uuid>
     oeffentlich: bool = False  # True erst nach Stefans Freigabe: Suchmaschinen erlaubt
+    # B35: kleine oeffentliche Vorschau (docs/vorschau.md). Nur Quellen mit erlaubnis liegt_vor, immer noindex.
+    # vorschau=true baut sie zusaetzlich in vorschau_site_dir; mit vorschau_upload_url wird sie auch hochgeladen,
+    # aber nur mit vollstaendigem Impressum, Hoster (Datenschutz) und einer https-Adresse in vorschau_url.
+    vorschau: bool = False
+    vorschau_site_dir: str = "site-vorschau"
+    vorschau_upload_url: str | None = None  # eigenes FTP-/SFTP-Konto fuer den Web-Ordner der Hauptadresse
+    vorschau_upload_passwort: str | None = None
+    vorschau_url: str | None = None  # z. B. https://loipen-blick.de, zum Pruefen nach dem Upload
     # B6: Impressum und Datenschutz. Anschrift mit "|" fuer Zeilenumbrueche.
     impressum_name: str | None = None
     impressum_anschrift: str | None = None
