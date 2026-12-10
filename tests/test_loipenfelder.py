@@ -159,3 +159,17 @@ def test_keine_angabe_je_loipe_und_gebiet_mit_parken():
     loipenfelder.ergaenze(d, "q", "k", None, hand, "g")
     assert d["parken"][0]["geschaetzt"] is True and d["parken"][0]["name"] == "P1"
     assert d["keine_angabe"]["parkgebuehr"]["url"] == "http://x" and d["keine_angabe"]["flutlicht"]["url"] == "http://g"
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_keine_angabe_im_listenformat_geht_auch_mit_url_auf_loipenebene():
+    """Eine Loipe mit eigener url/geprueft_am (z. B. wegen parken) und keine_angabe im Listenformat darf nicht abstuerzen."""
+    from loipen.pflichtfelder import unbekannte
+    hand = {("q", "k"): {"url": "https://x/", "geprueft_am": "2026-12-10",
+                         "keine_angabe": [{"felder": ["parkplatz", "parkgebuehr"], "url": "https://x/tour", "geprueft_am": "2026-12-10",
+                                           "hinweis": "Seite nennt keinen Parkplatz"}]}}
+    d = {"schwierigkeit": "leicht", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,
+         "status": "offen", "status_klassisch": "offen", "status_skating": "offen", "gespurt_km": 3.0, "parken": []}
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert d["keine_angabe"]["parkplatz"]["url"] == "https://x/tour"
+    assert "parkplatz" not in unbekannte(d) and "parkgebuehr" not in unbekannte(d)
