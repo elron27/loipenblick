@@ -1,0 +1,392 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-10'
+gebiete:
+  blaubeuren-seissen:
+    haltestellen:
+    - name: Seißen Gewerbegebiet Leinenstraße
+      art: Bus
+      lat: 48.427895
+      lon: 9.762764
+      url: https://www.openstreetmap.org/node/3426420878
+      fuss_min: 8
+      herkunft: osm
+    - name: Seißen Gewerbegebiet Lehmstraße
+      art: Bus
+      lat: 48.428207
+      lon: 9.758703
+      url: https://www.openstreetmap.org/node/3426420873
+      fuss_min: 13
+      herkunft: osm
+    - name: Hessenhöfe Ort
+      art: Bus
+      lat: 48.430581
+      lon: 9.773544
+      url: https://www.openstreetmap.org/node/7859160419
+      fuss_min: 13
+      herkunft: osm
+    parkplaetze:
+    - id: way/1315266664
+      name: null
+      lat: 48.427728
+      lon: 9.76335
+      url: https://www.openstreetmap.org/way/1315266664
+      fuss_min: 9
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  grabenstetten:
+    haltestellen:
+    - name: Uracher Straße
+      art: Bus
+      lat: 48.518216
+      lon: 9.407903
+      url: https://www.openstreetmap.org/node/31287357
+      fuss_min: 18
+      herkunft: osm
+    - name: Hülben Rathaus
+      art: Bus
+      lat: 48.520224
+      lon: 9.407809
+      url: https://www.openstreetmap.org/node/266323665
+      fuss_min: 18
+      herkunft: osm
+    - name: Rathaus
+      art: Bus
+      lat: 48.520173
+      lon: 9.407785
+      url: https://www.openstreetmap.org/way/44804851
+      fuss_min: 18
+      herkunft: osm
+    parkplaetze: []
+    verleih: []
+  heroldstatt:
+    haltestellen:
+    - name: Neue Ortsmitte Steig 1
+      art: Bus
+      lat: 48.443073
+      lon: 9.660792
+      url: https://www.openstreetmap.org/node/288608610
+      fuss_min: 3
+      herkunft: osm
+    - name: Heroldstatt, Neue Ortsmitte
+      art: Bus
+      lat: 48.443005
+      lon: 9.660834
+      url: https://www.openstreetmap.org/node/8358875013
+      fuss_min: 3
+      herkunft: osm
+    - name: Neue Ortsmitte Steig 2
+      art: Bus
+      lat: 48.443231
+      lon: 9.66198
+      url: https://www.openstreetmap.org/node/288608685
+      fuss_min: 4
+      herkunft: osm
+    parkplaetze:
+    - id: node/289525242
+      name: null
+      lat: 48.442428
+      lon: 9.660323
+      url: https://www.openstreetmap.org/node/289525242
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/543912889
+      name: null
+      lat: 48.441805
+      lon: 9.659483
+      url: https://www.openstreetmap.org/way/543912889
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/289525288
+      name: null
+      lat: 48.441875
+      lon: 9.661059
+      url: https://www.openstreetmap.org/node/289525288
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/397703837
+      name: null
+      lat: 48.443181
+      lon: 9.660745
+      url: https://www.openstreetmap.org/way/397703837
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/397703590
+      name: null
+      lat: 48.44404
+      lon: 9.660247
+      url: https://www.openstreetmap.org/way/397703590
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1480423919
+      name: null
+      lat: 48.442065
+      lon: 9.651344
+      url: https://www.openstreetmap.org/way/1480423919
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  laichingen:
+    haltestellen: []
+    parkplaetze: []
+    verleih: []
+  lenningen-schopfloch:
+    haltestellen:
+    - name: Schopfl. Schlatterhöhe L1212
+      art: Bus
+      lat: 48.529744
+      lon: 9.52743
+      url: https://www.openstreetmap.org/node/5879351334
+      fuss_min: 13
+      herkunft: osm
+    - name: Schopfloch Kreislerstraße
+      art: Bus
+      lat: 48.536405
+      lon: 9.532445
+      url: https://www.openstreetmap.org/node/833192353
+      fuss_min: 15
+      herkunft: osm
+    - name: Schopfl. Schlatterhöhe B465
+      art: Bus
+      lat: 48.529501
+      lon: 9.525592
+      url: https://www.openstreetmap.org/node/2958625523
+      fuss_min: 15
+      herkunft: osm
+    parkplaetze:
+    - id: way/267641091
+      name: Wanderparkplatz Pfulb
+      lat: 48.530178
+      lon: 9.536627
+      url: https://www.openstreetmap.org/way/267641091
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1024375414
+      name: null
+      lat: 48.531665
+      lon: 9.534022
+      url: https://www.openstreetmap.org/way/1024375414
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/267641090
+      name: Wanderparkplatz Landtafel
+      lat: 48.527034
+      lon: 9.532864
+      url: https://www.openstreetmap.org/way/267641090
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/273438367
+      name: Wanderparkplatz Kreisler
+      lat: 48.532951
+      lon: 9.532963
+      url: https://www.openstreetmap.org/way/273438367
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  mehrstetten:
+    haltestellen:
+    - name: Mehrstetten Greut
+      art: Bus
+      lat: 48.374363
+      lon: 9.546906
+      url: https://www.openstreetmap.org/node/246812598
+      fuss_min: 7
+      herkunft: osm
+    - name: Mehrstetten Schmiedgasse
+      art: Bus
+      lat: 48.374939
+      lon: 9.561891
+      url: https://www.openstreetmap.org/node/3785884598
+      fuss_min: 8
+      herkunft: osm
+    - name: Mehrstetten Ziegelhof
+      art: Bus
+      lat: 48.375537
+      lon: 9.547167
+      url: https://www.openstreetmap.org/node/4919397419
+      fuss_min: 9
+      herkunft: osm
+    parkplaetze:
+    - id: node/14364855113
+      name: null
+      lat: 48.374151
+      lon: 9.548359
+      url: https://www.openstreetmap.org/node/14364855113
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  muensingen:
+    haltestellen:
+    - name: Buttenhausen Hauenstraße
+      art: Bus
+      lat: 48.361046
+      lon: 9.478628
+      url: https://www.openstreetmap.org/node/369525204
+      fuss_min: 8
+      herkunft: osm
+    - name: Buttenhausen Kirchbergstraße
+      art: Bus
+      lat: 48.36198
+      lon: 9.477989
+      url: https://www.openstreetmap.org/node/280950629
+      fuss_min: 9
+      herkunft: osm
+    - name: Buttenhausen, Wasserstetter Straße
+      art: Bus
+      lat: 48.361668
+      lon: 9.477255
+      url: https://www.openstreetmap.org/node/5137493790
+      fuss_min: 9
+      herkunft: osm
+    parkplaetze:
+    - id: node/509368494
+      name: Schützenhaus
+      lat: 48.402206
+      lon: 9.494839
+      url: https://www.openstreetmap.org/node/509368494
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/1876743438
+      name: null
+      lat: 48.427863
+      lon: 9.419287
+      url: https://www.openstreetmap.org/node/1876743438
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/32984881
+      name: null
+      lat: 48.428593
+      lon: 9.435555
+      url: https://www.openstreetmap.org/way/32984881
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/370335577
+      name: null
+      lat: 48.358935
+      lon: 9.481374
+      url: https://www.openstreetmap.org/way/370335577
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/32984891
+      name: null
+      lat: 48.427359
+      lon: 9.435211
+      url: https://www.openstreetmap.org/way/32984891
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/370335579
+      name: null
+      lat: 48.358552
+      lon: 9.479969
+      url: https://www.openstreetmap.org/way/370335579
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/214153674
+      name: null
+      lat: 48.425209
+      lon: 9.436128
+      url: https://www.openstreetmap.org/way/214153674
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/529358914
+      name: null
+      lat: 48.350671
+      lon: 9.48336
+      url: https://www.openstreetmap.org/way/529358914
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  roemerstein:
+    haltestellen: []
+    parkplaetze: []
+    verleih: []
+  st-johann-alb:
+    haltestellen:
+    - name: Bleichstetten Sonnenhalde
+      art: Bus
+      lat: 48.461281
+      lon: 9.35031
+      url: https://www.openstreetmap.org/node/272453861
+      fuss_min: 8
+      herkunft: osm
+    - name: Bleichstetten Schule
+      art: Bus
+      lat: 48.462029
+      lon: 9.356744
+      url: https://www.openstreetmap.org/node/276973877
+      fuss_min: 8
+      herkunft: osm
+    - name: Würtingen Im Ried
+      art: Bus
+      lat: 48.459249
+      lon: 9.340556
+      url: https://www.openstreetmap.org/node/416680596
+      fuss_min: 19
+      herkunft: osm
+    parkplaetze:
+    - id: way/142974095
+      name: Rutschenhof
+      lat: 48.46585
+      lon: 9.353997
+      url: https://www.openstreetmap.org/way/142974095
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/278183156
+      name: null
+      lat: 48.461855
+      lon: 9.356151
+      url: https://www.openstreetmap.org/node/278183156
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih: []
+  westerheim:
+    haltestellen:
+    - name: Machtolsheim Merklinger Straße
+      art: Bus
+      lat: 48.497488
+      lon: 9.739915
+      url: https://www.openstreetmap.org/node/13945201021
+      fuss_min: 14
+      herkunft: osm
+    - name: Machtolsheim Kirche
+      art: Bus
+      lat: 48.494441
+      lon: 9.740014
+      url: https://www.openstreetmap.org/node/1161718279
+      fuss_min: 15
+      herkunft: osm
+    - name: Machtolsheim, Kirche
+      art: Bus
+      lat: 48.494282
+      lon: 9.740182
+      url: https://www.openstreetmap.org/node/5264498466
+      fuss_min: 15
+      herkunft: osm
+    parkplaetze: []
+    verleih: []
+  wiesensteig:
+    haltestellen: []
+    parkplaetze: []
+    verleih: []

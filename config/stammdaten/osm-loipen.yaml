@@ -121,7 +121,7 @@ quellen:
       lat: 49.33461
       lon: 12.77511
       url: https://www.openstreetmap.org/relation/16767098
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '278521':
       laenge_km: 13.9
       technik: skating
@@ -198,14 +198,14 @@ quellen:
       lat: 50.11393
       lon: 11.85021
       url: https://www.openstreetmap.org/relation/2021659
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '151010':
       laenge_km: 7.6
       technik: beides
       lat: 50.19123
       lon: 12.08684
       url: https://www.openstreetmap.org/relation/12211100
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '60778':
       laenge_km: 3.5
       technik: beides
@@ -213,21 +213,21 @@ quellen:
       lat: 50.02551
       lon: 11.81358
       url: https://www.openstreetmap.org/relation/1388605
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '60781':
       laenge_km: 15.4
       technik: beides
       lat: 50.00522
       lon: 11.77046
       url: https://www.openstreetmap.org/relation/1994271
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '61343':
       laenge_km: 0.9
       technik: beides
       lat: 50.11393
       lon: 11.85021
       url: https://www.openstreetmap.org/relation/2021659
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
     '61348':
       laenge_km: 1.9
       technik: beides
@@ -235,7 +235,7 @@ quellen:
       lat: 49.98026
       lon: 11.99194
       url: https://www.openstreetmap.org/relation/1388952
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
   freudenstadt-loipen:
     freudenstadt-6er-Spur:
       laenge_km: 4.0
