@@ -47,6 +47,8 @@
 # (offen aus Region-Threads, pausiert seit 10.12.) osm --auszug baden-wuerttemberg --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
 # Lauf 18 (10.12.2026, D28, Oberbayern Ost): OSM-Wege den Loipen zuordnen (Start, Laenge, Technik, Flutlicht, Rundkurs) fuer die Gebiete der Regionalentwicklung Oberland (Holzkirchen, Waakirchen, Valley, Warngau, Weyarn, Otterfing, Schliersee)
 # (nicht gelaufen, Geofabrik-Download vom Runner am 10.12. zweimal verweigert; Auftrag entfernt, Handangaben mit Beleg decken die Luecken) osm-loipen --auszug bayern --region tegernseer-tal --region schlierseer-land --region osm-miesbacher-land --region osm-rosenheimer-land
+# Lauf 19 (10.12.2026, Nordbayern): Detailseiten der neuen Quelle frankenwald-tourismus (Parkplatz, Gebuehr, Merkmale)
+# (von main uebernommen, lief auf dem Branch des Nordbayern-Threads) tourinfra --quelle frankenwald-tourismus
 # Lauf 19 (10.12.2026, Plan Datenluecken Stufe 2): tirol.at-Detailseiten neu lesen, jetzt mit Streckenverlauf aus der
 # Karte (config/stammdaten/tirolat-verlauf.json); OSM-Wege allen Loipen zuordnen, auch unbenannte Wege in der Naehe
 # (erledigt) tirolat
