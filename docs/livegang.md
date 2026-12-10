@@ -6,6 +6,10 @@ Stand 13.11.2026. Recherche und Abwägung. Teil 1 der Umsetzung (Upload, Textsei
 
 Die Anforderungen dazu stehen in `spec/` (Filter `livegang`, Entscheidung E-17). Was Stefan selbst tun muss, steht in [livegang-checkliste-stefan.md](livegang-checkliste-stefan.md).
 
+## Stand 10.12.2026
+
+Stefan entschied am 10.12.: **voller Livegang wie geplant nach Ablauf der Antwortfrist am 11.12.** Die kleine Vorschau (B35, PR #157) ist nicht mehr der Plan. Quellen ohne Rückmeldung werden mit Quellenhinweis gezeigt; nur ausdrückliche Absagen (Achensee, Sphäre/Schwäbische Alb) bleiben draußen. Chiemgau (nur nicht kommerziell erlaubt) ist dabei; Stefan hält den Spendenlink für vereinbar und trägt die Verantwortung. Erledigt: Domain, netcup-Webhosting, AVV, Testadresse, 15 Erlaubnis-Mails (19.11.), Impressum, Datenschutz. Offen und mit Dauer: [livegang-schritte-stefan.md](livegang-schritte-stefan.md).
+
 ## Kurzfassung
 
 | Thema | Empfehlung |
