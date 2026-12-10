@@ -38,7 +38,7 @@ FREIGABE_NAMEN = {".htaccess"}
 HASH_DATEI = re.compile(r"^(daten|strecken|statistik)/[^/]+\.[0-9a-f]{12}\.json$")
 ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfolge
 # B17: eigene Seiten je Gebiet und Loipe (<gebiet>/index.html, <gebiet>/<loipe>/index.html)
-SEITE = re.compile(r"^(?!abo/|zaehler/)[a-z0-9-]+/(?:[a-z0-9-]+/)?index\.html$")
+SEITE = re.compile(r"^(?!abo/|zaehler/|mithilfe/)[a-z0-9-]+/(?:[a-z0-9-]+/)?index\.html$")
 INDEXNOW = "https://api.indexnow.org/indexnow"
 LANGSAM_S = 300  # B17 AK 9: ein Upload ueber 5 Minuten gibt eine Warnung
 
@@ -78,6 +78,11 @@ def freigegeben(rel: str) -> bool:
     if rel.startswith("zaehler/daten/"):
         return False
     if rel.startswith("zaehler/") and name.endswith(".php"):
+        return True
+    # E-47: Mitmach-Seite (nur Testseite): PHP, JS und CSS im Ordner mithilfe/, nie deren Daten
+    if rel.startswith("mithilfe/daten/"):
+        return False
+    if rel.startswith("mithilfe/") and name.endswith(".php"):
         return True
     return posixpath.splitext(name)[1].lower() in FREIGABE
 

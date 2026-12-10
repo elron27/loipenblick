@@ -23,6 +23,7 @@ from markupsafe import Markup
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen.generator import mithilfe as mithilfe_mod
 from loipen.generator import seiten as seiten_mod
 from loipen.generator.daten import baue, sichtbar
 from loipen.generator.icons import png_icon
@@ -118,6 +119,7 @@ def erzeuge(
     push: dict | None = None,
     zaehler_dateien: dict[str, bytes] | None = None,
     basis_url: str | None = None,
+    mithilfe: dict | None = None,
 ) -> list[Path]:
     """Schreibt die Seite. rechtliches: name, anschrift (Zeilen mit "|" getrennt), email, hoster,
     log_tage, datenschutz_html, spenden_url. kacheln: url, attribution, fremd (B23).
@@ -125,7 +127,8 @@ def erzeuge(
     unplausibel: wird mit den Loipen gefuellt, deren Offen-Meldung unplausibel ist (D19 AK 5).
     push: server und praefix der oeffentlichen ntfy-Themen (N10), sonst kein Push-Hinweis auf der Seite.
     zaehler_dateien: Ordner zaehler/ fuer den Besucherzaehler (B13, E-42), siehe generator/zaehler.py.
-    basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17)."""
+    basis_url: oeffentliche Adresse (LOIPEN_OEFFENTLICHE_URL) fuer Canonical, Sitemap und IndexNow (B17).
+    mithilfe: passwort und datenordner der versteckten Mitmach-Seite (E-47), nur auf der Testseite, siehe generator/mithilfe.py."""
     site = Path(site_dir)
     jetzt = jetzt or datetime.now(ZoneInfo("Europe/Berlin"))
     daten = baue(session, jetzt, Path(config_dir) if config_dir else CONFIG_DIR, stale_days, oeffentlich=oeffentlich)
@@ -226,6 +229,15 @@ def erzeuge(
             schreibe(rel, inhalt)
     elif (site / "zaehler").is_dir():
         shutil.rmtree(site / "zaehler")
+    mithilfe_dateien = mithilfe_mod.dateien(
+        session, daten["regionen"], (mithilfe or {}).get("passwort"), oeffentlich, seite=basis or "",
+        datenordner=(mithilfe or {}).get("datenordner", ""), config_dir=Path(config_dir) if config_dir else CONFIG_DIR,
+        jetzt=jetzt) if mithilfe else {}
+    if mithilfe_dateien:
+        for rel, inhalt in mithilfe_dateien.items():
+            schreibe(rel, inhalt)
+    elif (site / "mithilfe").is_dir():
+        shutil.rmtree(site / "mithilfe")  # E-47: nie auf der oeffentlichen Seite, nie ohne Passwort
     # B17: eigene Seiten je Gebiet und Loipe, Sitemap, robots.txt, IndexNow-Schluessel
     alter_stand = {}
     if (site / seiten_mod.STAND_DATEI).exists():

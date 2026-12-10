@@ -1,0 +1,37 @@
+# Mitmach-Seite (E-47): Reihenfolge der Gebiete, meistbesuchte zuerst. Gebiete ohne Eintrag folgen danach,
+# sortiert nach der Zahl offener Felder. Die Besucherzahlen stehen in der privaten Auswertung des Zaehlers
+# (zaehler/auswertung.php); hier die Gebiete der Heimatregion und die bekanntesten Langlaufziele.
+zuerst:
+  - tegernsee
+  - rottach-egern
+  - bad-wiessee
+  - kreuth
+  - gmund
+  - waakirchen
+  - bayrischzell
+  - fischbachau
+  - sachrang
+  - schliersee
+  - ruhpolding
+  - reit-im-winkl
+  - inzell
+  - schleching
+  - unterwoessen
+  - walchsee
+  - koessen
+  - kufstein
+  - thiersee
+  - seefeld
+  - leutasch
+  - mittenwald
+  - kruen-klais
+  - wallgau
+  - oberammergau-ettal
+  - oberstdorf
+  - achensee
+  - ramsau
+  - berchtesgaden
+  - schoenau-am-koenigssee
+  - kitzbuehel
+  - st-johann-in-tirol
+  - hochschwarzwald

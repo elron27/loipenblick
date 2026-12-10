@@ -1,0 +1,55 @@
+name: Mithilfe-Nachpruefung
+
+# E-47: Jeden Montag die Quell-URLs der Handangaben von der Mitmach-Seite (config/loipenfelder/mithilfe-stefan.yaml)
+# erneut abrufen. Hat sich eine Seite an den relevanten Stellen (Gebuehren, Schwierigkeit, Technik, Laengen ...)
+# geaendert, oeffnet der Lauf ein GitHub-Issue mit der Abweichung. Der Pruefstand (config/mithilfe-pruefstand.json)
+# wird mit dem Ergebnis in einer Branch fortgeschrieben; ohne Stand gilt der erste Abruf als Ausgangspunkt.
+on:
+  schedule:
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LOIPEN_USER_AGENT: ${{ vars.LOIPEN_USER_AGENT || 'LoipenBot/0.1 (+https://github.com/elron27/loipenblick)' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Letzten Pruefstand holen
+        run: |
+          git fetch origin mithilfe-pruefstand && git checkout FETCH_HEAD -- config/mithilfe-pruefstand.json || echo "Noch kein Pruefstand, erster Lauf legt ihn an."
+      - name: Quellen pruefen
+        id: pruefen
+        run: |
+          if [ ! -f config/loipenfelder/mithilfe-stefan.yaml ]; then echo "Noch keine Handschicht, nichts zu pruefen."; echo "befund=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          set +e
+          python scripts/mithilfe_nachpruefung.py --ausgabe nachpruefung.md
+          echo "befund=$([ $? -eq 1 ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+      - name: Issue oeffnen
+        if: steps.pruefen.outputs.befund == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titel="$(head -1 nachpruefung.md | sed 's/^# //')"
+          gh issue create --repo "${GITHUB_REPOSITORY}" --title "$titel" --body-file nachpruefung.md
+      - name: Pruefstand sichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain config/mithilfe-pruefstand.json)" ]; then exit 0; fi
+          git config user.name "loipenblick-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout -B mithilfe-pruefstand
+          git add config/mithilfe-pruefstand.json
+          git commit -m "Mithilfe: Pruefstand der Quellen $(date +%F)"
+          git push --force origin mithilfe-pruefstand
