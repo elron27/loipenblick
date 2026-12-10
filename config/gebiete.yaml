@@ -2693,6 +2693,22 @@ gebiete:
     url: https://www.seiseralm.it/de/aktiv/winter/langlaufen/langlauftickets.html
     geprueft_am: 2026-11-28
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  # Handrecherche 10.12.2026 (D28): Parkplatzseiten des Tourismusvereins; Straße nach Compatsch für Privatverkehr 9-17 Uhr gesperrt
+  parkplaetze:
+  - name: Parkplatz P2 Compatsch (Online-Reservierung Pflicht)
+    lat: 46.5399
+    lon: 11.617
+    gebuehr_text: 'Pkw 31,00 € pro Tag, Online-Reservierung Pflicht (bis 3 Tage vorher); offen 5-23 Uhr'
+    url: https://www.seiseralm.it/en/points-of-interest/rid-9AA771C79C64046677206620236F645F-p-parkplatz-p2-compatsch.html
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 31.0
+  - name: Parkplatz P1 Spitzbühl (Online-Reservierung Pflicht)
+    lat: 46.538
+    lon: 11.6051
+    gebuehr_text: 'in der Wintersaison gebührenfrei, nur 1 € Buchungsgebühr; Online-Reservierung Pflicht, Einfahrt bis 9:30 Uhr'
+    url: https://www.seiseralm.it/en/points-of-interest/rid-E7503F91A0D51BC9FEB48FEE16D368CE-p-parkplatz-p1-spitzbuehl.html
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 0.0
 - slug: groeden
   name: Gröden
   namen: {it: "Val Gardena"}
@@ -4315,10 +4331,13 @@ gebiete:
     url: https://www.oberstdorf.de/winter/langlaufen/nachtloipe.html
     geprueft_am: 2026-12-02
   # Handrecherche 28.11.2026: Zufahrt Rohrmoos (D26), kein einzelner Parkplatz
+  # Recherche 10.12.2026 (Thread Oberland/Allgäu): Gebühren der Gemeinde-Parkplätze laut oberstdorf.de/parken;
+  # Lage des Nordic-Zentrum-Parkplatzes nicht belegt, daher Gebietstext statt Parkplatz mit Navigation.
   parken_gebiet:
-    text: 'Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus'
-    url: https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/
-    geprueft_am: 2026-11-28
+    # Rohrmoos-Maut zuletzt am 28.11.2026 geprüft, Nordic Zentrum und Faistenoy am 10.12.2026
+    text: 'Parkplatz Nordic Zentrum (mit Schranke), Winter: 30 Min. frei, dann 3 € je Stunde, max. 15 € (6-20 Uhr), nachts 0,50 € je Stunde, max. 5 €. Parkplatz Faistenoy: 30 Min. frei, 1,50 € je Stunde, max. 15 € (6-20 Uhr). Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus.'
+    url: https://www.oberstdorf.de/parken
+    geprueft_am: 2026-12-10
   wetterstation:
     id: '03730'
     name: Oberstdorf
@@ -4359,6 +4378,11 @@ gebiete:
   lat: 47.582
   lon: 10.552
   tourist_url: https://www.pfronten.de/aktiv/winterurlaub-im-allgaeu/wintersportbericht/
+  # Recherche 10.12.2026: Betrag nennt die Seite nicht, nur "gebührenpflichtig"
+  parken_gebiet:
+    text: 'Skizentrum Pfronten-Steinach und Breitenbergbahn (Startpunkt Rundloipe Steinach und Große Talloipe): Parkplätze gebührenpflichtig, Betrag nicht genannt. Wanderparkplatz Röfleuten, Dorfer Weiher, Ried und Leonhardsplatz: Gebühr nicht genannt.'
+    url: https://www.pfronten.de/aktiv/winterurlaub-im-allgaeu/langlaufen/
+    geprueft_am: 2026-12-10
   wetterstation:
     id: '03926'
     name: Pfronten-Rehbichel

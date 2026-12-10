@@ -9,8 +9,7 @@ quellen:
       technik: klassisch
       rundkurs: true
       nachtloipe: false
-      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Obermieming/Affenhausen
-        Nr. 1'
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Obermieming/Affenhausen Nr. 1'
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
       geprueft_am: '2026-12-09'
     mieming-2-mieming-gschwent:
@@ -19,8 +18,7 @@ quellen:
       technik: beides
       rundkurs: true
       nachtloipe: false
-      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr.
-        2'
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr. 2'
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
       geprueft_am: '2026-12-09'
     obsteig-2-gschwent:
@@ -29,8 +27,7 @@ quellen:
       technik: beides
       rundkurs: true
       nachtloipe: false
-      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr.
-        2'
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr. 2'
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
       geprueft_am: '2026-12-09'
     obsteig-3-arzkasten:
@@ -57,44 +54,183 @@ quellen:
       hinweis: 'gleiche Loipe laut tirol.at: Loipe Obsteig - Burkleite Nr. 6'
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
       geprueft_am: '2026-12-09'
-  # Pillerseetal (10.12.2026): Loipenliste des TVB bei kitzbueheler-alpen.com; beleuchtet ist dort ausdruecklich nur L13.1 (Hochfilzen)
+    rinn-golfloipe-klassisch:
+      laenge_km: 5.8
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-golfloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Golfloipe'
+    rinn-golfloipe-skating:
+      laenge_km: 5.8
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-golfloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Golfloipe'
+    rinn-panoramaloipe-klassisch:
+      laenge_km: 6.4
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Panoramaloipe'
+    rinn-panoramaloipe-skating:
+      laenge_km: 6.4
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Panoramaloipe'
+    praxmar-luesens-fernerboden-loipe-klassisch-skating:
+      laenge_km: 5.5
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/fernerboden-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Fernerboden Loipe Lüsens'
+    praxmar-luesens-tiroler-loipe-klassisch-skating:
+      laenge_km: 5.5
+      schwierigkeit: leicht
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tiroler-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Tiroler Loipe Lüsens'
+    praxmar-luesens-trainingsloipe-klassisch-skating:
+      laenge_km: 0.6
+      schwierigkeit: leicht
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainings-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Trainings Loipe Lüsens'
+    praxmar-luesens-wasserfall-loipe-skating:
+      laenge_km: 0.7
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wasserfall-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Wasserfall Loipe Lüsens'
   tirol:
     addressbase_55073:
       schwierigkeit: leicht
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: L2 St. Ulrich Loipe 8,8 km, leicht; als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: L2 St. Ulrich Loipe 8,8 km, leicht; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     addressbase_76042:
       schwierigkeit: mittel
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: L3 Panoramaloipe 9,6 km, mittel; als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: L3 Panoramaloipe 9,6 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     addressbase_55075:
       schwierigkeit: mittel
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: L7 Sonnenloipe 4,2 km, mittel; als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: L7 Sonnenloipe 4,2 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     addressbase_55074:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     addressbase_20894:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
+    addressbase_26523:   # Höhenloipe Gamsgarten am Stubaier Gletscher
+      parken: [{name: Parkplatz Talstation Stubaier Gletscher}]
+      url: https://www.stubaier-gletscher.com/
+      geprueft_am: '2026-12-10'
+      hinweis: Lage ungefähr (Loipenstart); Gebühr nennt die Quelle nicht
+    addressbase_28284:   # Loipe Fernau am Stubaier Gletscher (11)
+      parken: [{name: Parkplatz Fernau}]
+      url: https://www.stubai.at/
+      geprueft_am: '2026-12-10'
+      hinweis: Lage ungefähr (Loipenstart); Gebühr nennt die Quelle nicht
   kitzbueheler-alpen:
     l6-weissachloipe-fieberbrunn-mittel:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     l61-weissachloipe-fieberbrunn-leicht:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
+    dorfrunde:
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfrunde-oberndorf
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Dorfrunde Oberndorf'
+      rundkurs: true
+  alpbachtal:
+    reintalerseeloipe:
+      laenge_km: 4.1
+      schwierigkeit: mittel
+      technik: klassisch
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/reintalerseenloipe-kramsach
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Reintalerseenloipe - Kramsach'
+  wildschoenau:
+    hoehenloipe-schoenangeralm:
+      laenge_km: 6.3
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-schoenanger
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Höhenloipe Schönanger'
+    loipe-auffach-bernau:
+      laenge_km: 2.3
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-bernau
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Bernau'
+  zugspitzarena:
+    biberwier-sonnenspitzloipe-a4:
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a4-sonnenspitzloipe-biberwier
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: A4 Sonnenspitzloipe Biberwier'
+    ehrwald-golf-rundloipe-a3:
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a3-golf-rundloipe-kleine-runde
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: A3 Golf-Rundloipe kleine Runde'
+    ehrwald-ponoefenloipe-a8:
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a8-ponoefenloipe-ehrwald
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: A8 Ponöfenloipe Ehrwald'
+  kaiserwinkl:
+    peternhof-uebungsloipe:
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/peternhof-uebungsrunde
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Peternhof Übungsrunde'
+  osttirol:
+    '122221018':
+      laenge_km: 0.4
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-st-jakob-id
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Übungsloipe St. Jakob i.D.'
