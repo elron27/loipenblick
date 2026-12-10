@@ -215,6 +215,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 10.12. Offene PRs zusammengeführt (#108, #109, #110, #113, #117, #119, #123, Konflikte gelöst) und `.gitattributes` mit `merge=union` für `schnappschuss-protokoll.txt`, damit das Protokoll nicht mehr bei jedem PR kollidiert – Thread „Merge offene PRs und Konflikte lösen“
 - [x] 09.12. Antwort der Tourist Info Sachrang eingetragen: schaut die Website nach Livegang an, keine Freigabe, kein Nachfassen; Kontaktliste und Abschnitt 3 ergänzt
 - [x] 09.12. Rote Tests auf main repariert: U32-Startseite brauchte mit inzwischen 2596 Loipen unter 4-facher CPU-Drosselung 3,3 s (Grenze 3,0 s, kein Flackern); Ursache Unschärfe und Einblend-Animation je Listenzeile, jetzt flach (ca. 0,9 s). Issue-99-Tippfläche 43,99 px: Einblend-Animation der Kartenauswahl entfernt. Grenzwerte unverändert.
 - [x] 09.12. Dezember-Nachprüfung Bayern (Runde 36): Passauer Land mit Büchlberg und Geiersberg als `nur_test`-Quelle angebunden (2 Loipen, übrige 50 schon über Bayerischer Wald); Traunstein, Waging, Spessart, Murnau weiter leer; alle angebundenen Bayern-Loipen am Morgen noch „geschlossen“ – PR #112
