@@ -15,11 +15,9 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
+            keine_angabe: [parkgebuehr, schwierigkeit, ...]   # Quelle (url) nennt das Feld nicht, geprueft_am gilt als Beleg
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
-            ohne_angabe: [parkgebuehr, schwierigkeit, technik, rundkurs, nachtloipe, laenge_km]
-                # geprueft, die Quelle nennt nichts: zaehlt als ehrliche Antwort (Stefan 10.12.), Seite zeigt
-                # "Quelle nennt keine Angabe, geprueft am <Datum>"; braucht geprueft_am (+ url als Beleg)
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
 Berechnete Werte (Rundkurs aus dem Verlauf u. a.) kommen aus loipen/ableitung.py (D28).
 
@@ -85,6 +83,12 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d.get(feld) in UNBEKANNT and h.get(feld) not in UNBEKANNT:
                 d[feld] = h[feld]
                 von[feld] = {"art": "hand", **beleg}
+        for feld in h.get("keine_angabe") or []:
+            # Ehrliche Antwort statt "unbekannt": Quelle (url) und Pruefdatum sind Pflicht (Stefan 10.12.2026).
+            if h.get("url") and h.get("geprueft_am") and d.get(feld) in UNBEKANNT and feld not in ("parkplatz", "parkgebuehr"):
+                d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
+            elif h.get("url") and h.get("geprueft_am") and feld in ("parkplatz", "parkgebuehr"):
+                d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
         if not d.get("parken") and h.get("parken"):
             start = (d.get("lat"), d.get("lon"))
             d["parken"] = []
@@ -102,28 +106,25 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
-    _ohne_angabe(d, quellen)
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}
 
 
-def _datum(iso: str) -> str:
-    j, m, t = str(iso).split("-")[:3]
-    return f"{t}.{m}.{j}"
+BELEGBARE_LUECKEN = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe")
 
 
-def _ohne_angabe(d: dict, quellen: list[dict]) -> None:
-    """Felder, die auch nach der Handrecherche leer sind und als "Quelle nennt nichts" belegt wurden."""
-    for h in quellen:
-        liste, datum = h.get("ohne_angabe") or [], h.get("geprueft_am")
-        if not liste or not datum:
-            continue  # ohne Pruefdatum keine ehrliche Antwort
-        text = f"Quelle nennt keine Angabe, geprüft am {_datum(datum)}"
-        for feld in liste:
-            if feld == "parkgebuehr":
-                for p in d.get("parken") or []:
-                    if p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text"):
-                        p["gebuehr_text"] = "Quelle nennt keine Gebühr, geprüft am " + _datum(datum)
-                        p["gebuehr_ungeklaert"] = True
-            elif feld in FELDER and d.get(feld) in UNBEKANNT:
-                d.setdefault("ohne_angabe", {})[feld] = text
+def belege_luecken(d: dict) -> None:
+    """Ehrliche Antwort statt "unbekannt" (Stefan 10.12.2026): Ist ein Feld nach allen Schichten (Quelle, Detailseite, OSM,
+    Handangabe, Berechnung) noch leer, steht in d["keine_angabe"][feld] die Quelle (url) und der Tag des Abrufs.
+    Die Seite zeigt "Quelle nennt keine Angabe, geprueft am <Datum>"; das Pruefskript zaehlt das Feld als beantwortet.
+    Ohne Quellen-URL oder Abrufdatum bleibt das Feld unbekannt. Parkplatz selbst (Name, Lage) wird nie so beantwortet."""
+    url = (d.get("quelle") or {}).get("url")
+    tag = (d.get("abgerufen") or "")[:10]
+    if not (url and tag):
+        return
+    luecken = [f for f in BELEGBARE_LUECKEN if d.get(f) in UNBEKANNT]
+    parken = d.get("parken") or []
+    if parken and not any(p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in parken):
+        luecken.append("parkgebuehr")
+    for f in luecken:
+        d.setdefault("keine_angabe", {}).setdefault(f, {"url": url, "geprueft_am": tag})

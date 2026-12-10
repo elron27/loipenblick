@@ -2,7 +2,7 @@
 (function () {
 "use strict";
 var WORT = {offen: "Offen", eingeschraenkt: "Eingeschränkt", geschlossen: "Geschlossen", unbekannt: "Unbekannt", nicht_angeboten: "Nicht angeboten"};
-function abg(l, f) { var t = (l.abgeleitet && l.abgeleitet[f]) || (l.ohne_angabe && l.ohne_angabe[f]); return t ? '<span class="fine">' + esc(t) + "</span>" : ""; }
+function abg(l, f) { var t = l.abgeleitet && l.abgeleitet[f]; return t ? '<span class="fine">' + esc(t) + "</span>" : ""; }
 var SYM = {
   offen: '<path d="M20 6 9 17l-5-5"/>',
   eingeschraenkt: '<path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
@@ -554,8 +554,13 @@ function streckeHerkunft(l) {
 var MERKMAL = {einkehr: "Einkehr", familientauglich: "familientauglich", hoehenloipe: "Höhenloipe", bergbahn: "mit Bergbahn erreichbar",
   schneesicher: "schneesicher", hundeloipe: "Hunde erlaubt", kunstschnee: "Kunstschnee", nachtloipe: "Nachtloipe", kostenlos: "kostenlos"};
 /* D28: Herkunft einer Angabe, die nicht aus der Loipenquelle stammt (Hand, OSM, berechnet) */
+function keineAngabe(l, feld) {
+  var k = l.keine_angabe && l.keine_angabe[feld];
+  return k ? '<span class="fine">Quelle nennt keine Angabe, geprüft am ' + esc(k.geprueft_am) + "</span>" : "";
+}
 function kernVon(l, feld) {
   var v = l.kern_von && l.kern_von[feld];
+  if (!v && l.keine_angabe && l.keine_angabe[feld]) return keineAngabe(l, feld);
   return v && (v.hinweis || HERKUNFT[v.herkunft]) ? '<span class="fine">' + esc(v.hinweis || HERKUNFT[v.herkunft]) + "</span>" : "";
 }
 var HERKUNFT = {quelle: "laut Quelle", hand: "von Hand recherchiert", osm: "laut OpenStreetMap", berechnet: "aus dem Höhenmodell berechnet"};
@@ -636,7 +641,7 @@ function standHand(g) {
 function anreiseHtml(l) {
   var p = l.parken || [], h = '<h2 class="sec">Anreise</h2><ul class="plain" id="anreise">';
   h += p.map(function (x) {
-    var teile = ["Gebühr: " + (x.gebuehr_text || (x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt"))];
+    var teile = ["Gebühr: " + (x.gebuehr_text || (x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : (l.keine_angabe && l.keine_angabe.parkgebuehr ? "Quelle nennt keine Gebühr, geprüft am " + l.keine_angabe.parkgebuehr.geprueft_am : "unbekannt")))];
     if (x.entfernung_m != null) teile.push(x.entfernung_m < 50 ? "am Loipenstart" : (x.entfernung_m < 1000 ? Math.round(x.entfernung_m) + " m" : zahl(x.entfernung_m / 1000) + " km") + " vom Loipenstart");
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
     if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));

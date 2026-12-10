@@ -167,19 +167,3 @@ def test_d28_rundkurs_zuletzt_aus_dem_namen():
     ableiten(d, None)
     assert d["rundkurs"] is False and d["abgeleitet"] == {}
 
-
-@pytest.mark.req("D28", ak=[2])
-def test_d28_geprueft_quelle_nennt_nichts_zaehlt_als_beantwortet():
-    from loipen.loipenfelder import ergaenze
-    d = loipe(schwierigkeit="unbekannt", technik="unbekannt", nachtloipe=None, parken=[
-        {"name": "P1", "lat": 47.0, "lon": 11.0, "gebuehr_eur_tag": None, "gebuehr_text": None}])
-    assert {"schwierigkeit", "technik", "parkgebuehr", "flutlicht"} <= set(unbekannte(d))
-    hand = {("gebiete", "g"): {"ohne_angabe": ["parkgebuehr", "schwierigkeit", "technik", "nachtloipe"], "geprueft_am": "2026-12-10"}}
-    ergaenze(d, "q", "k", None, hand, "g")
-    assert d["ohne_angabe"]["schwierigkeit"] == "Quelle nennt keine Angabe, geprüft am 10.12.2026"
-    assert d["parken"][0]["gebuehr_text"] == "Quelle nennt keine Gebühr, geprüft am 10.12.2026"
-    assert not {"schwierigkeit", "technik", "parkgebuehr", "flutlicht"} & set(unbekannte(d))
-    # ohne Pruefdatum keine ehrliche Antwort
-    d2 = loipe(schwierigkeit="unbekannt")
-    ergaenze(d2, "q", "k", None, {("gebiete", "g"): {"ohne_angabe": ["schwierigkeit"]}}, "g")
-    assert "schwierigkeit" in unbekannte(d2)

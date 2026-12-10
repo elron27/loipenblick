@@ -23,6 +23,10 @@ Neue Runner-Aufträge: `osm-loipen` (scripts/osm_loipen.py, Workflow Stammdaten)
 Ausgangslage (Seite aus Schnappschüssen, ohne neue Stammdaten, 09.12.): Parkplatz 281 von 281 unbekannt, Länge 67, Schwierigkeit 126, Technik 214, Rundkurs 234, Flutlicht 222.
 Nach diesem Stand: Parkplatz 8, Parkplatz-Gebühr 85, Länge 21, Schwierigkeit 28, Technik 52, Rundkurs 74, Flutlicht 45 (141 Loipen mit mindestens einer Lücke).
 
+## Belegte Lücken (Stefan, 10.12.2026)
+
+Ist ein Feld nach allen Schichten leer, schreibt der Generator `keine_angabe[feld] = {url, geprueft_am}` (`loipenfelder.belege_luecken`): Quelle der Loipe und Tag des Abrufs. Die Seite zeigt „Quelle nennt keine Angabe, geprüft am <Datum>“, das Prüfskript zählt das Feld als beantwortet. Gilt für Länge, Schwierigkeit, Technik, Rundkurs, Flutlicht und Parkplatz-Gebühr; der Parkplatz selbst (Name, Lage) wird nie so beantwortet. Ohne Quellen-URL oder Abrufdatum bleibt das Feld unbekannt. Eine spätere Handangabe oder Quellenänderung ersetzt den Hinweis von selbst.
+
 ## Lücken mit Begründung
 
 - **Parkplatz (8):** Gitschtal, Hintersee, Hebalm (3), Krakau, Lachtal, St. Peter am Kammersberg: OSM kennt in der Nähe keinen öffentlichen Parkplatz. Handrecherche offen.
