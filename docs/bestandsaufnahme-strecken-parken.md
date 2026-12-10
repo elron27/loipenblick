@@ -1,6 +1,6 @@
 # Bestandsaufnahme Strecken und Parkinfos
 
-Datenstand der Seite: 2026-12-10T00:16+01:00. Loipen aus den Schnappschüssen in tests/fixtures (Stand der Quellen bis 19.11.2026), OpenStreetMap vom 09.12.2026.
+Datenstand der Seite: 2026-12-10T06:27+01:00. Loipen aus den Schnappschüssen in tests/fixtures (Stand der Quellen bis 19.11.2026), OpenStreetMap vom 10.12.2026.
 
 Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Daten zählen bei der führenden Loipe.
 
@@ -9,15 +9,15 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | | Loipen | Anteil |
 | --- | ---: | ---: |
 | Loipen | 2639 | |
-| mit Streckenverlauf | 1249 | 1249 (47 %) |
+| mit Streckenverlauf | 1250 | 1250 (47 %) |
 | davon von der Quelle selbst | 813 | |
 | davon von einer anderen Quelle derselben Loipe | 0 | |
-| davon aus OpenStreetMap | 436 | |
-| mit Lage (Startpunkt) | 1947 | 1947 (74 %) |
+| davon aus OpenStreetMap | 437 | |
+| mit Lage (Startpunkt) | 1958 | 1958 (74 %) |
 | mit Länge | 2427 | 2427 (92 %) |
-| mit Parkplatz | 2348 | 2348 (89 %) |
-| davon von Hand recherchiert | 77 | |
-| davon aus OpenStreetMap | 2271 | |
+| mit Parkplatz | 2418 | 2418 (92 %) |
+| davon von Hand recherchiert | 72 | |
+| davon aus OpenStreetMap | 2346 | |
 | mit Höhenangabe | 1198 | 1198 (45 %) |
 | mit Gehzeit | 447 | 447 (17 %) |
 | mit Merkmalen | 759 | 759 (29 %) |
@@ -27,9 +27,9 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | --- | ---: | ---: |
 | Gebiete mit Loipen | 369 | |
 | mit Loipengebühr | 76 | 76 (21 %) |
-| mit Haltestelle | 288 | 288 (78 %) |
+| mit Haltestelle | 293 | 293 (79 %) |
 | mit Webcam | 66 | 66 (18 %) |
-| mit Skiverleih | 102 | 102 (28 %) |
+| mit Skiverleih | 104 | 104 (28 %) |
 
 ## Je Quelle
 
@@ -45,7 +45,7 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | Steiermark Tourismus (Tourenportal Langlauf) | 77 | 77 (100 %) | 0 | 16 (21 %) | 77 (100 %) | 71 (92 %) | 71 |
 | Fichtelgebirge (tourinfra Loipenmanager) | 75 | 75 (100 %) | 0 | 75 (100 %) | 75 (100 %) | 75 (100 %) | 75 |
 | Chiemgau Tourismus (tourinfra Loipenmanager) | 69 | 69 (100 %) | 0 | 69 (100 %) | 69 (100 %) | 69 (100 %) | 23 |
-| Loipenportal (Stiftung Sicherheit im Skisport, DSV) | 53 | 13 (25 %) | 13 | 13 (25 %) | 53 (100 %) | 5 (9 %) | 0 |
+| Loipenportal (Stiftung Sicherheit im Skisport, DSV) | 53 | 13 (25 %) | 13 | 16 (30 %) | 53 (100 %) | 52 (98 %) | 52 |
 | Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) | 42 | 2 (5 %) | 2 | 42 (100 %) | 42 (100 %) | 0 (0 %) | 0 |
 | Olympiaregion Seefeld (tourinfra Loipenmanager) | 42 | 42 (100 %) | 0 | 42 (100 %) | 42 (100 %) | 42 (100 %) | 42 |
 | Ramsau am Dachstein (tourinfra Loipenmanager) | 42 | 42 (100 %) | 0 | 42 (100 %) | 42 (100 %) | 42 (100 %) | 42 |
@@ -57,16 +57,16 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | Ammergauer Alpen (tourinfra Loipenmanager) | 27 | 27 (100 %) | 0 | 27 (100 %) | 27 (100 %) | 27 (100 %) | 27 |
 | Stadt Leutkirch im Allgäu (Aktueller Loipenbericht) | 26 | 5 (19 %) | 5 | 6 (23 %) | 13 (50 %) | 0 (0 %) | 0 |
 | Tegernseer Tal Tourismus | 26 | 17 (65 %) | 17 | 26 (100 %) | 26 (100 %) | 26 (100 %) | 14 |
-| Tourismus Hörnerdörfer (Schneebericht, Intermaps) | 26 | 2 (8 %) | 2 | 2 (8 %) | 25 (96 %) | 22 (85 %) | 22 |
+| Tourismus Hörnerdörfer (Schneebericht, Intermaps) | 26 | 2 (8 %) | 2 | 2 (8 %) | 25 (96 %) | 26 (100 %) | 26 |
 | Tourismusverband Kaiserwinkl (Loipenbericht) | 22 | 14 (64 %) | 14 | 19 (86 %) | 22 (100 %) | 22 (100 %) | 22 |
 | Innsbruck Tourismus (Wintersportbericht, Intermaps) | 21 | 0 (0 %) | 0 | 0 (0 %) | 6 (29 %) | 21 (100 %) | 21 |
 | Kufsteinerland (Schneebericht) | 21 | 2 (10 %) | 2 | 18 (86 %) | 20 (95 %) | 21 (100 %) | 21 |
 | Tourismusverband Tannheimer Tal (Loipenbericht) | 21 | 21 (100 %) | 0 | 21 (100 %) | 21 (100 %) | 21 (100 %) | 21 |
 | Kleinwalsertal Tourismus (Loipen aktiv) | 19 | 3 (16 %) | 3 | 3 (16 %) | 5 (26 %) | 19 (100 %) | 19 |
-| Alpenwelt Karwendel (Loipenbericht) | 15 | 9 (60 %) | 9 | 9 (60 %) | 15 (100 %) | 1 (7 %) | 1 |
+| Alpenwelt Karwendel (Loipenbericht) | 15 | 10 (67 %) | 10 | 11 (73 %) | 15 (100 %) | 14 (93 %) | 14 |
 | Gastein Tourismus (tourinfra Loipenmanager) | 15 | 15 (100 %) | 0 | 15 (100 %) | 15 (100 %) | 15 (100 %) | 15 |
 | Tourismusverband St. Anton am Arlberg (Loipenzustand) | 15 | 0 (0 %) | 0 | 1 (7 %) | 15 (100 %) | 15 (100 %) | 15 |
-| Tourismus Oberstdorf (Wintersportbericht) | 14 | 0 (0 %) | 0 | 0 (0 %) | 14 (100 %) | 14 (100 %) | 14 |
+| Tourismus Oberstdorf (Wintersportbericht) | 14 | 0 (0 %) | 0 | 5 (36 %) | 14 (100 %) | 14 (100 %) | 14 |
 | Isny Marketing (Schneehöhen- und Loipenbericht) | 12 | 7 (58 %) | 7 | 8 (67 %) | 12 (100 %) | 12 (100 %) | 12 |
 | Loipenförderverein Freudenstadt (Loipenbericht) | 12 | 8 (67 %) | 8 | 8 (67 %) | 12 (100 %) | 0 (0 %) | 0 |
 | Kitzbüheler Alpen Loipenstatus | 11 | 2 (18 %) | 2 | 4 (36 %) | 11 (100 %) | 11 (100 %) | 11 |
@@ -79,7 +79,7 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | Bergerlebnis Berchtesgaden | 6 | 1 (17 %) | 1 | 6 (100 %) | 6 (100 %) | 6 (100 %) | 5 |
 | Fischbachau Tourismus | 6 | 5 (83 %) | 5 | 6 (100 %) | 6 (100 %) | 6 (100 %) | 5 |
 | Nassfeld-Pressegger See (Wintersportbericht) | 6 | 0 (0 %) | 0 | 0 (0 %) | 0 (0 %) | 5 (83 %) | 5 |
-| Stadt Kempten (Loipen in Kempten und Umgebung) | 6 | 0 (0 %) | 0 | 0 (0 %) | 6 (100 %) | 0 (0 %) | 0 |
+| Stadt Kempten (Loipen in Kempten und Umgebung) | 6 | 0 (0 %) | 0 | 0 (0 %) | 6 (100 %) | 6 (100 %) | 6 |
 | Tourismus Oberaudorf (Handdaten) | 6 | 2 (33 %) | 2 | 2 (33 %) | 6 (100 %) | 6 (100 %) | 6 |
 | Langlaufdorf Faistenau / Hintersee | 5 | 1 (20 %) | 1 | 1 (20 %) | 5 (100 %) | 4 (80 %) | 4 |
 | TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen) | 5 | 1 (20 %) | 1 | 1 (20 %) | 5 (100 %) | 5 (100 %) | 5 |
@@ -87,7 +87,7 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | Aschau i. Chiemgau Schneebericht | 4 | 1 (25 %) | 1 | 4 (100 %) | 4 (100 %) | 4 (100 %) | 4 |
 | Füssen Tourismus und Marketing (Aktuelle Loipen-Info) | 3 | 0 (0 %) | 0 | 0 (0 %) | 0 (0 %) | 3 (100 %) | 3 |
 | Tourismusverband Pitztal (Tourenportal Langlaufen) | 3 | 1 (33 %) | 1 | 3 (100 %) | 3 (100 %) | 3 (100 %) | 3 |
-| Tourist-Info Wertach (Wintersportbericht) | 3 | 0 (0 %) | 0 | 0 (0 %) | 3 (100 %) | 3 (100 %) | 3 |
+| Tourist-Info Wertach (Wintersportbericht) | 3 | 0 (0 %) | 0 | 1 (33 %) | 3 (100 %) | 3 (100 %) | 3 |
 | Wildschönau Tourismus (Öffnungsstatus Loipen) | 3 | 0 (0 %) | 0 | 0 (0 %) | 0 (0 %) | 3 (100 %) | 3 |
 | Passauer Land (tourinfra Loipenmanager) | 2 | 2 (100 %) | 0 | 2 (100 %) | 2 (100 %) | 0 (0 %) | 0 |
 | Tourismus Kiefersfelden (Handdaten) | 2 | 1 (50 %) | 1 | 1 (50 %) | 2 (100 %) | 2 (100 %) | 2 |
@@ -102,8 +102,9 @@ Gebiete, in denen mindestens einer Loipe Strecke oder Parkplatz fehlt. „Hand�
 
 | Region | Gebiet | Loipen | ohne Strecke | ohne Parkplatz | Parkplätze Hand | Gebühr | Haltestellen |
 | --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
-| Alpenwelt Karwendel | Krün und Klais | 8 | 3 | 8 | 0 | ja | 1 |
-| Alpenwelt Karwendel | Wallgau | 6 | 3 | 6 | 0 | ja | 0 |
+| Alpenwelt Karwendel | Krün und Klais | 8 | 2 | 0 | 0 | ja | 3 |
+| Alpenwelt Karwendel | Mittenwald | 1 | 0 | 1 | 0 | ja | 0 |
+| Alpenwelt Karwendel | Wallgau | 6 | 3 | 0 | 0 | ja | 3 |
 | Bayerischer Wald | Büchlberg (Passauer Land) | 1 | 0 | 1 | 0 | unbekannt | 0 |
 | Bayerischer Wald | Geiersberg (Passauer Land) | 1 | 0 | 1 | 0 | unbekannt | 0 |
 | Bayerisches Inntal | Kiefersfelden | 2 | 1 | 0 | 0 | unbekannt | 2 |
@@ -141,15 +142,15 @@ Gebiete, in denen mindestens einer Loipe Strecke oder Parkplatz fehlt. „Hand�
 | Nordschwarzwald | Kniebis und Freudenstadt | 15 | 7 | 15 | 0 | unbekannt | 0 |
 | Nordschwarzwald | Obertal und Buhlbach (Baiersbronn) | 7 | 4 | 7 | 0 | unbekannt | 0 |
 | Nordschwarzwald | Unterstmatt (Hornisgrinde) | 4 | 0 | 4 | 0 | unbekannt | 0 |
-| Oberallgäu | Balderschwang | 4 | 2 | 4 | 0 | unbekannt | 3 |
-| Oberallgäu | Blaichach | 4 | 3 | 3 | 0 | unbekannt | 0 |
+| Oberallgäu | Balderschwang | 4 | 2 | 0 | 0 | unbekannt | 3 |
+| Oberallgäu | Blaichach | 4 | 3 | 0 | 0 | unbekannt | 2 |
 | Oberallgäu | Hörnerdörfer (Fischen, Obermaiselstein, Bolsterlang, Ofterschwang) | 22 | 22 | 0 | 0 | unbekannt | 1 |
-| Oberallgäu | Immenstadt | 18 | 12 | 15 | 0 | unbekannt | 0 |
-| Oberallgäu | Kempten und Umgebung (Durach) | 6 | 6 | 6 | 0 | unbekannt | 0 |
-| Oberallgäu | Oberstaufen | 13 | 7 | 12 | 0 | unbekannt | 0 |
+| Oberallgäu | Immenstadt | 18 | 12 | 0 | 0 | unbekannt | 3 |
+| Oberallgäu | Kempten und Umgebung (Durach) | 6 | 6 | 0 | 0 | unbekannt | 3 |
+| Oberallgäu | Oberstaufen | 13 | 7 | 0 | 0 | unbekannt | 2 |
 | Oberallgäu | Oberstdorf | 14 | 14 | 0 | 0 | ja | 3 |
-| Oberallgäu | Sonthofen | 17 | 17 | 17 | 0 | unbekannt | 0 |
-| Oberallgäu | Wertach | 3 | 3 | 0 | 0 | unbekannt | 2 |
+| Oberallgäu | Sonthofen | 17 | 17 | 0 | 0 | unbekannt | 3 |
+| Oberallgäu | Wertach | 3 | 3 | 0 | 0 | unbekannt | 3 |
 | Oberpfalz | Altglashütte (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
 | Oberpfalz | Högen (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
 | Oberpfalz | Letzau (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
