@@ -4315,10 +4315,12 @@ gebiete:
     url: https://www.oberstdorf.de/winter/langlaufen/nachtloipe.html
     geprueft_am: 2026-12-02
   # Handrecherche 28.11.2026: Zufahrt Rohrmoos (D26), kein einzelner Parkplatz
+  # Recherche 10.12.2026 (Thread Oberland/Allgäu): Gebühren der Gemeinde-Parkplätze laut oberstdorf.de/parken;
+  # Lage des Nordic-Zentrum-Parkplatzes nicht belegt, daher Gebietstext statt Parkplatz mit Navigation.
   parken_gebiet:
-    text: 'Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus'
-    url: https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/
-    geprueft_am: 2026-11-28
+    text: 'Parkplatz Nordic Zentrum (mit Schranke), Winter: 30 Min. frei, dann 3 € je Stunde, max. 15 € (6-20 Uhr), nachts 0,50 € je Stunde, max. 5 €. Parkplatz Faistenoy: 30 Min. frei, 1,50 € je Stunde, max. 15 € (6-20 Uhr). Ins Rohrmoostal (Loipe Rohrmoos) im Winter nur über eine private Mautstraße, ca. 5 € in Münzen; kein Bus.'
+    url: https://www.oberstdorf.de/parken
+    geprueft_am: 2026-12-10
   wetterstation:
     id: '03730'
     name: Oberstdorf
@@ -4359,6 +4361,11 @@ gebiete:
   lat: 47.582
   lon: 10.552
   tourist_url: https://www.pfronten.de/aktiv/winterurlaub-im-allgaeu/wintersportbericht/
+  # Recherche 10.12.2026: Betrag nennt die Seite nicht, nur "gebührenpflichtig"
+  parken_gebiet:
+    text: 'Skizentrum Pfronten-Steinach und Breitenbergbahn (Startpunkt Rundloipe Steinach und Große Talloipe): Parkplätze gebührenpflichtig, Betrag nicht genannt. Wanderparkplatz Röfleuten, Dorfer Weiher, Ried und Leonhardsplatz: Gebühr nicht genannt.'
+    url: https://www.pfronten.de/aktiv/winterurlaub-im-allgaeu/langlaufen/
+    geprueft_am: 2026-12-10
   wetterstation:
     id: '03926'
     name: Pfronten-Rehbichel
