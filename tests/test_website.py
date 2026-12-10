@@ -150,7 +150,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
         "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal", "passauer-land",  # P46, P47, 09.12.  # Handloipen 30.11.
-        "freudenstadt-loipen", "loipenportal-nordschwarzwald", "alb-sphaere", "hochschwarzwald",  # P49-P51
+        "freudenstadt-loipen", "loipenportal-nordschwarzwald", "hochschwarzwald",  # P49-P51; alb-sphaere abgelehnt (B30, 10.12.)
         "regionalentwicklung-oberland",  # P52
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",

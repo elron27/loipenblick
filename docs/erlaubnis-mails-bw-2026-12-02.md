@@ -51,6 +51,8 @@ loipen-blick.de
 
 ## 3. Sphäre-Online / ALBentdecken (Loipen- und Schneebericht Schwäbische Alb)
 
+> **Erledigt: abgelehnt am 10.12.2026** (Felix Fuchs, Redaktion SPHÄRE). Der Entwurf unten wird nicht mehr versendet; Quelle `alb-sphaere` steht auf `abgelehnt` (B30), siehe [kontaktliste.md](kontaktliste.md).
+
 **An:** info@biosphaere-alb.com (Impressum von biosphaere-alb.com, Sphäre-Verlag, Lindenplatz 6, 72587 Römerstein)
 **Betreff:** Loipen- und Schneebericht Schwäbische Alb auf loipen-blick.de zeigen – Ihr Einverständnis?
 

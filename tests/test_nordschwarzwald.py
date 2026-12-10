@@ -151,8 +151,9 @@ def test_p47_alb_ja_wird_offen_und_fehlende_zeile_warnt():
 
 
 @pytest.mark.req("P50", ak=2)
-def test_p47_alb_gebiete_und_nur_test():
-    assert quelle("alb-sphaere")["nutzung"]["erlaubnis"] == "nur_test"
+def test_p47_alb_gebiete_und_abgelehnt():
+    # Sphaere hat am 10.12.2026 abgelehnt (B30): die Quelle ist aus, die Gebiete bleiben fuer andere Quellen stehen
+    assert quelle("alb-sphaere")["nutzung"]["erlaubnis"] == "abgelehnt" and quelle("alb-sphaere")["enabled"] is False
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     assert {r["slug"]: r for r in gebiete["regionen"]}["schwaebische-alb"]["bundesland"] == "Baden-Württemberg"
     orte = {g["slug"]: g for g in gebiete["gebiete"]}
