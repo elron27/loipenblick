@@ -9,7 +9,9 @@ quellen:
     # von 09:00 bis 16:00 Uhr an der Kassa der Kaiserau Tourismus GmbH entwertet" (Schnappschuss details-2026-12-09/1430806.html)
     hoehenloipe-kaiserau:
       parkgebuehr:
-        text: 'gebührenpflichtig; kostenlos bei Kauf eines gültigen Ski- oder Langlauftickets (nicht „1 Tag Langlauf“), Parkticket wird am Kauftag 09-16 Uhr an der Kassa entwertet'
+        - text: 'gebührenpflichtig; kostenlos bei Kauf eines gültigen Ski- oder Langlauftickets (nicht „1 Tag Langlauf“), Parkticket wird am Kauftag 09-16 Uhr an der Kassa entwertet'
+          url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
+          geprueft_am: '2026-12-10'
       url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
       geprueft_am: '2026-12-10'
     # Tourenseiten Joglland-Loipen, Anreise: "Gasthof Orthofer St. Jakob im Walde, Gasthof Orthofer (kostenlos)"; Start/Ziel am Gasthof.
