@@ -2058,6 +2058,7 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 
 # Lauf 2026-12-10 06:45 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 # Lauf 2026-12-10 06:26 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+# Lauf 2026-12-10 06:36 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 # Lauf 2026-12-10 06:40 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
 200 https://module.tourinfra.com/robots.txt
 200    62211 tests/fixtures/bayerischer-wald/2026-12-10/details-97621.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97621

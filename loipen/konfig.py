@@ -201,11 +201,59 @@ def abgleichen(session: Session, sources: dict, gebiete: dict, config_dir: Path 
     session.flush()
 
 
+PARK_FELDER = ("gebuehr_text", "gebuehr_eur_tag", "url", "geprueft_am", "quelle_hinweis")
+
+
+def parkplaetze_ueberlagern(gebiete: dict, config_dir: Path) -> None:
+    """Handschicht der Mitmach-Seite: config/loipenfelder/*.yaml, Schluessel `parkplaetze: {gebiet_slug: [...]}`.
+
+    Ein Eintrag mit bekanntem Namen ergaenzt Gebuehr und Beleg des Parkplatzes (auch aus parkplaetze_ohne_koordinate,
+    dann rueckt er mit Koordinate nach parkplaetze); ein neuer Name mit lat/lon wird ein neuer Parkplatz, ohne
+    Koordinate landet er in parkplaetze_ohne_koordinate. Die Datei gebiete.yaml bleibt unveraendert."""
+    verz = Path(config_dir) / "loipenfelder"
+    if not verz.is_dir():
+        return
+    nach_slug = {g["slug"]: g for g in gebiete.get("gebiete", [])}
+    for datei in sorted(verz.glob("*.yaml")):
+        for slug, eintraege in ((lade_yaml(datei).get("parkplaetze")) or {}).items():
+            g = nach_slug.get(slug)
+            if g is None:
+                continue
+            for e in eintraege or []:
+                name = e.get("name")
+                if not name:
+                    continue
+                mit = g.setdefault("parkplaetze", [])
+                ohne = g.setdefault("parkplaetze_ohne_koordinate", [])
+                ziel = next((p for p in mit if p.get("name") == name), None)
+                ziel_ohne = next((p for p in ohne if p.get("name") == name), None)
+                koord = e.get("lat") is not None and e.get("lon") is not None
+                if ziel is None and ziel_ohne is not None and koord:
+                    ohne.remove(ziel_ohne)
+                    mit.append(ziel_ohne)
+                    ziel = ziel_ohne
+                if ziel is None and ziel_ohne is None:
+                    ziel = {"name": name}
+                    (mit if koord else ohne).append(ziel)
+                ziel = ziel if ziel is not None else ziel_ohne
+                if koord:
+                    ziel.update(lat=e["lat"], lon=e["lon"], koordinate_geschaetzt=False)
+                for k in PARK_FELDER:
+                    if e.get(k) is not None:
+                        ziel[k] = e[k]
+    for g in gebiete.get("gebiete", []):
+        for k in ("parkplaetze", "parkplaetze_ohne_koordinate"):
+            if k in g and not g[k]:
+                del g[k]
+
+
 def lade_und_abgleichen(session: Session, config_dir: Path = CONFIG_DIR) -> None:
+    gebiete = lade_yaml(config_dir / "gebiete.yaml")
+    parkplaetze_ueberlagern(gebiete, Path(config_dir))
     abgleichen(
         session,
         lade_yaml(config_dir / "sources.yaml"),
-        lade_yaml(config_dir / "gebiete.yaml"),
+        gebiete,
         config_dir,
     )
     # D21: gepflegte Stammdaten der Loipen (Detailseiten, Handrecherche, Hoehenmodell)

@@ -21,7 +21,7 @@ TECHNIK = {
     "skating": Technik.SKATING,
     "klassisch/skating": Technik.BEIDES,
 }
-SCHWIERIGKEIT = {1: "leicht", 2: "mittel", 3: "schwer"}  # tourinfra: 1 blau, 2 rot, 3 schwarz
+SCHWIERIGKEIT = {1: "leicht", 2: "leicht", 3: "mittel", 4: "schwer"}  # tourinfra-Stufen 2 leicht, 3 mittel, 4 schwer (an Detailseiten von Gastein, Ramsau und Chiemgau am 10.12.2026 geprüft; 1 kommt nicht vor)
 
 
 def _name(tourname: str) -> str:
