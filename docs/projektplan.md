@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 08.12.2026.
+Stand: 10.12.2026.
 
 > **Zum Abhaken zwischendurch:** [Aufgabenseite](https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia) mit allen Stefan-Aufgaben bis zum Livegang, nach Dauer sortiert, mit Abhängigkeiten, Filter 5/10/30 Min und gespeichertem Häkchen. Diese Datei bleibt die Quelle; wer hier eine Stefan-Aufgabe ergänzt oder abhakt, pflegt auch die Aufgabenseite nach (Datenbank-Sammlung `aufgaben`, Vorlage im Projektordner `aufgaben/`). Hakt Stefan dort ab, übernimmt der Koordinator das hierher.
 
@@ -215,6 +215,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 10.12. Host-Schnappschuss für Seiten, die die Cloud-Umgebung nicht erreicht (Limit 128 Hosts): `scripts/host_schnappschuss.py` + Hostliste `scripts/host_schnappschuss.txt` + Workflow „Host-Schnappschuss“ (Branch `schnappschuesse`), robots.txt beachtet, 5 s Pause, Doku [host-schnappschuss.md](host-schnappschuss.md). Kein neuer `.env`-Name. – Thread „Hole Schnappschüsse gesperrter Quellseiten“
 - [x] 10.12. Offene PRs zusammengeführt (#108, #109, #110, #113, #117, #119, #123, Konflikte gelöst) und `.gitattributes` mit `merge=union` für `schnappschuss-protokoll.txt`, damit das Protokoll nicht mehr bei jedem PR kollidiert – Thread „Merge offene PRs und Konflikte lösen“
 - [x] 09.12. Antwort der Tourist Info Sachrang eingetragen: schaut die Website nach Livegang an, keine Freigabe, kein Nachfassen; Kontaktliste und Abschnitt 3 ergänzt
 - [x] 09.12. Rote Tests auf main repariert: U32-Startseite brauchte mit inzwischen 2596 Loipen unter 4-facher CPU-Drosselung 3,3 s (Grenze 3,0 s, kein Flackern); Ursache Unschärfe und Einblend-Animation je Listenzeile, jetzt flach (ca. 0,9 s). Issue-99-Tippfläche 43,99 px: Einblend-Animation der Kartenauswahl entfernt. Grenzwerte unverändert.
