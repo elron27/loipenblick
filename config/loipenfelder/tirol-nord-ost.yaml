@@ -54,7 +54,6 @@ quellen:
       hinweis: 'gleiche Loipe laut tirol.at: Loipe Obsteig - Burkleite Nr. 6'
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
       geprueft_am: '2026-12-09'
-<<<<<<< HEAD
     rinn-golfloipe-klassisch:
       laenge_km: 5.8
       schwierigkeit: schwer
@@ -112,75 +111,47 @@ quellen:
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wasserfall-loipe-luesens
       geprueft_am: '2026-12-10'
       hinweis: 'gleiche Loipe laut tirol.at: Wasserfall Loipe Lüsens'
-=======
-  # Pillerseetal (10.12.2026): Loipenliste des TVB bei kitzbueheler-alpen.com; beleuchtet ist dort ausdruecklich nur L13.1 (Hochfilzen)
->>>>>>> origin/main
   tirol:
     addressbase_55073:
       schwierigkeit: leicht
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: L2 St. Ulrich Loipe 8,8 km, leicht; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
         L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: L2 St. Ulrich Loipe 8,8 km, leicht; als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
     addressbase_76042:
       schwierigkeit: mittel
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: L3 Panoramaloipe 9,6 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
         L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: L3 Panoramaloipe 9,6 km, mittel; als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
     addressbase_55075:
       schwierigkeit: mittel
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: L7 Sonnenloipe 4,2 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
         L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: L7 Sonnenloipe 4,2 km, mittel; als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
     addressbase_55074:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
     addressbase_20894:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
   kitzbueheler-alpen:
     l6-weissachloipe-fieberbrunn-mittel:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
-=======
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
->>>>>>> origin/main
       geprueft_am: '2026-12-10'
     l61-weissachloipe-fieberbrunn-leicht:
       nachtloipe: false
       url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
-<<<<<<< HEAD
       hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
       geprueft_am: '2026-12-10'
     dorfrunde:
@@ -188,6 +159,7 @@ quellen:
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfrunde-oberndorf
       geprueft_am: '2026-12-10'
       hinweis: 'gleiche Loipe laut tirol.at: Dorfrunde Oberndorf'
+      rundkurs: true
   alpbachtal:
     reintalerseeloipe:
       laenge_km: 4.1
@@ -252,7 +224,3 @@ quellen:
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-st-jakob-id
       geprueft_am: '2026-12-10'
       hinweis: 'gleiche Loipe laut tirol.at: Übungsloipe St. Jakob i.D.'
-=======
-      hinweis: 'Loipenliste Pillerseetal: als beleuchtet nur L13.1 Hochfilzen genannt'
-      geprueft_am: '2026-12-10'
->>>>>>> origin/main
