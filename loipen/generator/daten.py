@@ -380,6 +380,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
+                loipenfelder.belege_luecken(d)  # D28: Rest mit Quelle und Datum als "Quelle nennt keine Angabe"
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]
