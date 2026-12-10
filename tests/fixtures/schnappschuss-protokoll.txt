@@ -2056,3 +2056,8 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 200    60253 tests/fixtures/bayerischer-wald/2026-12-10/details-97722.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97722
 200    63004 tests/fixtures/fichtelgebirge/2026-12-10/details-151000.html https://module.tourinfra.com/fichtelgebirge/details.php?id=151000
 
+# Lauf 2026-12-10 06:41 UTC, User-Agent LoipenBot/0.1 (+https://github.com/elron27/loipenblick)
+200 https://module.tourinfra.com/robots.txt
+200    62211 tests/fixtures/bayerischer-wald/2026-12-10/details-97621.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97621
+200    60253 tests/fixtures/bayerischer-wald/2026-12-10/details-97722.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97722
+200    63004 tests/fixtures/fichtelgebirge/2026-12-10/details-151000.html https://module.tourinfra.com/fichtelgebirge/details.php?id=151000
