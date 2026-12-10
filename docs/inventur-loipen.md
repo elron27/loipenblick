@@ -1,10 +1,10 @@
-# Inventur der Loipen in OpenStreetMap (Stand 09.12.2026)
+# Inventur der Loipen in OpenStreetMap (Stand 10.12.2026)
 
 Quelle: OpenStreetMap-Auszüge von Geofabrik (Wege mit `piste:type=nordic`), © OpenStreetMap-Mitwirkende (ODbL). Erzeugt mit `scripts/osm_inventur.py`, Regeln in `loipen/inventur.py`. Eine Loipe in OSM ist keine Zusage, dass sie gespurt wird: viele sind alte oder private Spuren. Die Zahlen messen, wo Loipen *liegen* und wir *nichts* haben, nicht, wo ein Status online ist.
 
 ## Bayern
 
-4990 Wege, 104 Landkreise/kreisfreie Städte im Auszug.
+4991 Wege, 104 Landkreise/kreisfreie Städte im Auszug.
 
 170 Loipennetze, 2826 km in OpenStreetMap; davon 2413 km (85 %) nahe eines unserer Gebiete (höchstens 8 km Abstand zur Gebietsmitte), Lücke: 413 km.
 
