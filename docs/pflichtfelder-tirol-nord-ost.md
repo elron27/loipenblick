@@ -37,3 +37,7 @@ Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbü
 ## Lücken mit Begründung
 
 Wird mit jedem Lauf fortgeschrieben. Offen: Parkplatz-Gebühren (OSM nennt sie nur teilweise), Rundkurs ohne Streckenverlauf (tirol.at sperrt die GPX per robots.txt), Loipen, deren Detailseite bei tirol.at fehlt (404).
+
+## Geprüft, Quelle nennt nichts (Stefan, 10.12.2026)
+
+Stefan hat zugestimmt: "Quelle nennt keine Angabe, geprüft am <Datum>" zählt als ehrliche, beantwortete Antwort statt "unbekannt". In der Handschicht (`config/loipenfelder/*.yaml`) steht dafür `ohne_angabe: [parkgebuehr, schwierigkeit, technik, rundkurs, nachtloipe, laenge_km]` mit `geprueft_am`; ohne Datum gilt es nicht. Die Seite zeigt den Text unter dem Feld, das Prüfskript zählt das Feld als beantwortet. Zuerst angewendet auf die Parkgebühr aller 38 Gebiete Tirol Nord/Ost mit OSM-Parkplätzen ohne Gebührenangabe (OSM-Auszug vom 09.12.2026); die Gebühr bleibt damit ausdrücklich ungeklärt und wird bei echter Quelle (Gemeinde, Skiclub, tirol.at) ersetzt. Seltene Felder (Flutlicht, Schwierigkeit, Technik, Länge) werden nur nach echter Prüfung so markiert.

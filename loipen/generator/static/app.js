@@ -2,7 +2,7 @@
 (function () {
 "use strict";
 var WORT = {offen: "Offen", eingeschraenkt: "Eingeschränkt", geschlossen: "Geschlossen", unbekannt: "Unbekannt", nicht_angeboten: "Nicht angeboten"};
-function abg(l, f) { var t = l.abgeleitet && l.abgeleitet[f]; return t ? '<span class="fine">' + esc(t) + "</span>" : ""; }
+function abg(l, f) { var t = (l.abgeleitet && l.abgeleitet[f]) || (l.ohne_angabe && l.ohne_angabe[f]); return t ? '<span class="fine">' + esc(t) + "</span>" : ""; }
 var SYM = {
   offen: '<path d="M20 6 9 17l-5-5"/>',
   eingeschraenkt: '<path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/>',
