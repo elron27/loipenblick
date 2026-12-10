@@ -463,4 +463,4 @@ def test_d26_parkinfo_je_gebiet_in_konfig_und_saisonpruefung():
     assert pg["url"].startswith("https://www.tannheimertal.com") and "lat" not in pg
     parken = [a for a in saison.lade(CONFIG_DIR) if a.art == "Parken"]
     assert {a.gebiet for a in parken} >= {"Tannheimer Tal", "Oberstdorf"}
-    assert all(a.url and a.geprueft_am == "2026-11-28" for a in parken)
+    assert all(a.url and str(a.geprueft_am) >= "2026-11-28" for a in parken)

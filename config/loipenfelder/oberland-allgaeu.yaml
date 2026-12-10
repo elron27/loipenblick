@@ -51,3 +51,5 @@ gebiete:
   balderschwang: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan der Hoernerdoerfer nennt nur eine beleuchtete Loipe (in Fischen)'}
   # Oberstdorf: die Gebietsseiten nennen als einzige beleuchtete Loipe die Nachtloipe am Nordic Zentrum
   oberstdorf: {nachtloipe: false, url: 'https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/nordic-zentrum-stadium.html', geprueft_am: '2026-12-09', hinweis: 'nur die Nachtloipe am Nordic Zentrum ist beleuchtet (oberstdorf.de, bergfex: 1 beleuchtete Loipe, 2 km)'}
+  # Parkgebuehr Mittenwald (Recherche 10.12.2026): Parkplatz Riedboden ist kostenpflichtig, Betrag nennt die Seite nicht.
+  mittenwald: {parken: [{name: Parkplatz Riedboden, gebuehr_text: 'kostenpflichtig (Betrag nicht genannt)', url: 'https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-the-riedboden-near-mittenwald'}], url: 'https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-the-riedboden-near-mittenwald', geprueft_am: '2026-12-10', hinweis: 'Parkplatz Riedboden kostenpflichtig (Betrag nicht genannt)'}
