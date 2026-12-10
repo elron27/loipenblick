@@ -1,10 +1,10 @@
 # Livegang: Deine Schritte bis zur vollen Seite
 
-Stand: 10.12.2026. Entscheidung von Stefan am 10.12.: **Wir gehen komplett live, wie geplant, nach Ablauf der Antwortfrist am 11.12.** Keine verkleinerte Vorschau. Wer nicht geantwortet hat, kommt mit Quellenhinweis dazu. Nur wer ausdrücklich widersprochen hat, bleibt draußen (Achensee, Sphäre/Schwäbische Alb). Chiemgau ist dabei: Du bleibst dabei, dass die Seite nicht kommerziell ist, auch mit Spendenlink, und trägst dafür die Verantwortung (Beleg [erlaubnisse/chiemgau-2026-12-08.md](erlaubnisse/chiemgau-2026-12-08.md)).
+Stand: 10.12.2026, 18:20 Uhr. Schritte 1 bis 3 sind erledigt (Stefan). Entscheidung von Stefan am 10.12.: **Wir gehen komplett live, wie geplant, nach Ablauf der Antwortfrist am 11.12.** Keine verkleinerte Vorschau. Wer nicht geantwortet hat, kommt mit Quellenhinweis dazu. Nur wer ausdrücklich widersprochen hat, bleibt draußen (Achensee, Sphäre/Schwäbische Alb). Chiemgau ist dabei: Du bleibst dabei, dass die Seite nicht kommerziell ist, auch mit Spendenlink, und trägst dafür die Verantwortung (Beleg [erlaubnisse/chiemgau-2026-12-08.md](erlaubnisse/chiemgau-2026-12-08.md)).
 
 Die kleine Vorschau aus PR #157 ([vorschau.md](vorschau.md)) **entfällt als Plan**. Setze die `LOIPEN_VORSCHAU*`-Zeilen in der `.env` nicht. Ihre Vorarbeiten (Image-Update, eigenes FTP-Konto, Let's Encrypt, kontakt@) brauchst du trotzdem, sie stehen unten.
 
-Regeln: Ein Schritt ist eine Handlung. Passwörter und Schlüssel nie in den Chat, nur in die `.env` am NAS oder ins netcup-Panel. Fragen jederzeit im [Livegang-Thread](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+Regeln: Ein Schritt ist eine Handlung. Passwörter und Schlüssel nie in den Chat, nur in die `.env` am NAS oder ins netcup-Panel. Fragen und Rückmeldungen schreibst du einfach in diesen Thread („Aktualisiere Livegang-Checkliste für Stefan“).
 
 ## Schon erledigt (nichts mehr zu tun)
 
@@ -14,9 +14,9 @@ Domain `loipen-blick.de` und netcup Webhosting 1000 bestellt (19.11.), Vertrag z
 
 | # | Was du tust | Dauer | Wo du klickst |
 |---|---|---|---|
-| 1 | **Let's Encrypt einschalten.** Zertifikat für `loipen-blick.de` und `www.loipen-blick.de` anfordern, „HTTP auf HTTPS umleiten“ aktivieren. Danach `https://loipen-blick.de` im Browser öffnen: Es muss ein Schloss erscheinen (die Seite selbst ist noch leer, das ist richtig). | 5 Min. | netcup-Kundenmenü (CCP) › Webhosting › SSL |
-| 2 | **kontakt@ einrichten.** Weiterleitung `kontakt@loipen-blick.de` auf dein Postfach, auch `service@` als Alias. Mit deinem privaten Konto eine Testmail schicken und prüfen, dass sie ankommt. Antworten der Quellbetreiber gehen dorthin. | 10 Min. | netcup-CCP › E-Mail |
-| 3 | **Log-Frist und PHP nachsehen.** Wie lange speichert netcup die Zugriffs-Logs (die Datenschutzerklärung sagt 7 Tage), und läuft PHP 8.x für `loipen-blick.de`? Ergebnis in einem Satz in den Livegang-Thread schreiben. | 5 Min. | netcup-CCP › Webhosting |
+| 1 ✅ | ~~**Let's Encrypt einschalten.**~~ erledigt 10.12. Zertifikat für `loipen-blick.de` und `www.loipen-blick.de` anfordern, „HTTP auf HTTPS umleiten“ aktivieren. Danach `https://loipen-blick.de` im Browser öffnen: Es muss ein Schloss erscheinen (die Seite selbst ist noch leer, das ist richtig). | 5 Min. | netcup-Kundenmenü (CCP) › Webhosting › SSL |
+| 2 ✅ | ~~**kontakt@ einrichten.**~~ erledigt 10.12. Weiterleitung `kontakt@loipen-blick.de` auf dein Postfach, auch `service@` als Alias. Mit deinem privaten Konto eine Testmail schicken und prüfen, dass sie ankommt. Antworten der Quellbetreiber gehen dorthin. | 10 Min. | netcup-CCP › E-Mail |
+| 3 ✅ | ~~**Log-Frist und PHP nachsehen.**~~ erledigt 10.12. Wie lange speichert netcup die Zugriffs-Logs (die Datenschutzerklärung sagt 7 Tage), und läuft PHP 8.x für `loipen-blick.de`? Ergebnis in einem Satz in den Livegang-Thread schreiben. | 5 Min. | netcup-CCP › Webhosting |
 | 4 | **Neues FTP-Konto für die Hauptadresse.** Konto nur für den Web-Ordner von `loipen-blick.de` anlegen, nicht das Konto `loipentest` benutzen. Name zum Beispiel `loipenlive`. Passwort nur notieren, nicht in den Chat. | 10 Min. | netcup-CCP › Webhosting › FTP-Konten |
 | 5 | **DWD-Quellenhinweis nachsehen.** Auf dwd.de den vorgeschriebenen Wortlaut für die Quellenangabe bei Wetterdaten suchen und in den Thread kopieren (die Seite sperrt automatische Abrufe). | 10 Min. | Browser, dwd.de |
 | 6 | **Google Search Console anmelden.** „Property hinzufügen“ › Typ **Domain** › `loipen-blick.de`. Den TXT-Wert im netcup-CCP unter Domains › DNS als neuen Eintrag (Typ `TXT`, Host `@`) speichern, nach 10 bis 60 Minuten „Bestätigen“. **Noch keine Sitemap senden.** Den TXT-Wert nicht in den Chat schreiben. | 20 Min. | search.google.com/search-console, netcup-CCP |
@@ -51,8 +51,8 @@ Domain `loipen-blick.de` und netcup Webhosting 1000 bestellt (19.11.), Vertrag z
 
 | Thema | Stand | Was nötig ist |
 |---|---|---|
-| Quellen, die nie angefragt wurden (elf: St. Anton, Kitzbüheler Alpen, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, MySwitzerland, Nassfeld, Steiermark) und die neu angebundenen `nur_test`-Quellen (Bayerischer Wald, Fichtelgebirge, Frankenwald, Kempten, Leutkirch, Oberland, REO, BW u. a.) | Deine Regel „ohne Rückmeldung kommt rein“ gilt für die, die wir am 19.11. angefragt haben. Wer nie angefragt wurde, hatte keine Chance zu antworten. | **Entscheidung (5 Min.):** (a) wie bisher: nie Angefragte bleiben `nur_test`, bis Mails raus sind und eine Frist von 7 Tagen vorbei ist (meine Empfehlung), oder (b) alle sofort zeigen. Danach verschickst du die Mails (je Mail 5 Min., Entwürfe liegen im Projektordner `livegang/vorbereitung/`). |
-| Kufsteinerland | Keine Antwort, Impressum verbietet Speichern in Datenbanken | Nach deiner Regel kommt sie mit rein. Sag im Thread „Kufsteinerland raus“, wenn du das Risiko nicht tragen willst. |
+| Quellen, die nie angefragt wurden (elf: St. Anton, Kitzbüheler Alpen, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, MySwitzerland, Nassfeld, Steiermark) und die neu angebundenen `nur_test`-Quellen | **Entschieden (Stefan, 10.12.): Wir zeigen sie, mit Quellenhinweis.** Claude stellt sie vor Schritt 12 von `nur_test` auf öffentlich. Ausnahmen bleiben draußen, solange du nichts anderes sagst: ausdrücklich Abgelehnte, Quellen, deren robots.txt den Abruf verbietet, und Bezahldienste (z. B. Innsbruck über Intermaps). | Die Erlaubnis-Mails an diese Betreiber solltest du trotzdem verschicken (je 5 Min., Entwürfe im Projektordner `livegang/vorbereitung/`), damit sie sich melden können. Kommt ein Widerspruch, sag es hier, dann wird die Quelle sofort abgeschaltet. |
+| Kufsteinerland | Keine Antwort, Impressum verbietet Speichern in Datenbanken | **Entschieden (Stefan, 10.12.): wird gezeigt.** Das Risiko trägst du bewusst. |
 | Sphäre / Schwäbische Alb | Abgelehnt am 10.12. | Thread „Setze Absage Sphäre Schwäbische Alb um“ blendet sie wie Achensee aus. Muss vor Schritt 12 gemergt sein. |
 | Münsingen | in Prüfung (Thread „Prüfe Münsingen als Loipenquelle“) | Nichts für dich, bleibt `nur_test`. |
 | Chiemgau | Nutzung erlaubt (nicht kommerziell), Datenexport mit Greensolutions offen | Mail an Lampl ist raus. Antwort an den Thread geben. |

@@ -14,11 +14,11 @@ Reihenfolge und Zieltermine. Hintergrund und Quellen stehen in [livegang.md](liv
 ## Bis Freitag, 27.11.
 
 5. ✅ **Webspace und Domain bestellen.** *(erledigt 19.11.)* AVV (Vertrag zur Auftragsverarbeitung) im Kundenmenü abschließen, bei netcup im Kundenmenü (CCP), dort ein Klick.
-6. ⏳ **Let's Encrypt** für die Domain einschalten *(Hauptadresse noch offen, siehe Schritt 1 in livegang-schritte-stefan.md)*, „HTTP auf HTTPS umleiten“ aktivieren.
+6. ✅ **Let's Encrypt** für die Domain einschalten *(Hauptadresse noch offen, siehe Schritt 1 in livegang-schritte-stefan.md)*, „HTTP auf HTTPS umleiten“ aktivieren.
 7. ✅ (Testadresse) / ⏳ (Hauptadresse: neues Konto, Schritt 4 in livegang-schritte-stefan.md) **Eigenes SFTP/FTPS-Konto** nur für den Web-Ordner anlegen, dazu eine Subdomain `test.` (ohne Passwortschutz per `.htaccess`, weil der Upload die `.htaccess` mitbringt; die Testseite sperrt Suchmaschinen selbst).
 8. ✅ (Testadresse) **Zugangsdaten in die `.env` auf dem NAS** eintragen: `LOIPEN_UPLOAD_URL`, `LOIPEN_UPLOAD_PASSWORT`, Impressum-Angaben und `LOIPEN_HOSTER` (Vorlage `.env.example`, Ablauf im README unter „Online stellen“). Nicht in Nachrichten oder ins Repo.
 9. **Log-Aufbewahrung** beim Hoster auf kurz stellen (z. B. 7 Tage), wenn einstellbar.
-10. ⏳ **E-Mail-Weiterleitung** `kontakt@<domain>` auf dein Postfach einrichten.
+10. ✅ **E-Mail-Weiterleitung** `kontakt@<domain>` auf dein Postfach einrichten.
 10a. **Postfach `abo@<domain>`** für das E-Mail-Abo anlegen und Zugangsdaten (SMTP) sowie einen Schlüssel (`openssl rand -hex 32`) in die `.env` eintragen (`LOIPEN_ABO_*`, `LOIPEN_SMTP_*`, README „E-Mail-Abo“). Prüfen, dass der Tarif PHP und `mail()` erlaubt.
 10b. **Push für Besucher einschalten** (E-25, freiwillig): in der `.env` auf dem NAS `LOIPEN_PUSH_PRAEFIX=loipenblick-` plus drei bis fünf zufällige Zeichen eintragen (z. B. `loipenblick-x7q`), Container neu erstellen. Danach zeigt jede Loipe „Per Push aufs Handy“. Test: ntfy-App installieren, Thema einer Loipe abonnieren. Details in [benachrichtigung.md](benachrichtigung.md).
 
