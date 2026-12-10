@@ -1,0 +1,55 @@
+name: Host-Schnappschuss
+
+# Holt Seiten der Hosts aus scripts/host_schnappschuss.txt (robots.txt wird beachtet, 5 s Pause je Host) und legt sie
+# unter schnappschuesse/<Datum>/<host>/ auf dem Branch "schnappschuesse" ab (nicht auf main, damit das Repo klein bleibt).
+# Die Cloud-Umgebung erreicht viele Hosts nicht (Limit 128), der Runner schon. Lesen: git fetch origin schnappschuesse.
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: "Hostliste im Repo"
+        required: false
+        default: "scripts/host_schnappschuss.txt"
+      nur:
+        description: "Nur diese Hosts (durch Leerzeichen getrennt), leer = alle"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  holen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LOIPEN_USER_AGENT: ${{ vars.LOIPEN_USER_AGENT || 'LoipenBot/0.1 (+https://github.com/elron27/loipenblick)' }}
+      LISTE: ${{ inputs.liste || 'scripts/host_schnappschuss.txt' }}
+      NUR: ${{ inputs.nur }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Schnappschuesse holen
+        run: python scripts/host_schnappschuss.py --liste "$LISTE" --ausgabe "$RUNNER_TEMP/out/$(date -u +%F)" --nur $NUR
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-schnappschuesse
+          path: ${{ runner.temp }}/out
+      - name: Auf Branch schnappschuesse legen
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r "$RUNNER_TEMP/out" /tmp/out
+          if git ls-remote --exit-code origin schnappschuesse >/dev/null; then
+            git fetch origin schnappschuesse && git checkout -B schnappschuesse FETCH_HEAD
+          else
+            git checkout --orphan schnappschuesse && git rm -rf . >/dev/null
+          fi
+          mkdir -p schnappschuesse && cp -r /tmp/out/. schnappschuesse/
+          printf '%s\n' "Schnappschuesse der Hosts aus scripts/host_schnappschuss.txt. Nur intern lesen (nur_test), nicht oeffentlich zeigen." > README.md
+          git add -A
+          git commit -m "Host-Schnappschuss $(date -u +%F)"
+          git push origin schnappschuesse
