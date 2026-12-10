@@ -152,3 +152,20 @@ def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
     assert (l.lat, l.lon) == (47.9, 8.1)
     uebernimm_stammdaten(l, {"lat": 1.0, "lon": 2.0}, "quelle", "http://x", "2026-12-09")
     assert (l.lat, l.lon) == (47.9, 8.1)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_keine_angabe_mit_quelle_und_datum_zaehlt_als_gruene_antwort():
+    from loipen.keine_angabe import markiere
+    park_osm = {"name": "P", "lat": 1.0, "lon": 1.0, "quelle": "OpenStreetMap", "gebuehr_text": None, "gebuehr_eur_tag": None}
+    d = {**loipe(laenge_km=1.0, rundkurs=True, status="unbekannt", technik="unbekannt", schwierigkeit="unbekannt", nachtloipe=None),
+         "quelle": {"name": "Quelle X"}, "abgerufen": "2026-12-10T05:00:00+01:00", "parken": [park_osm]}
+    assert set(unbekannte(d)) == {"technik", "schwierigkeit", "flutlicht", "parkgebuehr"}
+    k = markiere(d, "2026-11-24")
+    assert k["schwierigkeit"] == {"quelle": "Quelle X", "geprueft_am": "2026-12-10"}
+    assert k["parkgebuehr"] == {"quelle": "OpenStreetMap", "geprueft_am": "2026-11-24"}
+    assert unbekannte(d) == []
+    # ohne Beleg (kein Datum) bleibt es eine Luecke; Laenge und Rundkurs werden nie so beantwortet
+    d2 = {**d, "abgerufen": None, "laenge_km": None, "rundkurs": None}
+    markiere(d2, None)
+    assert set(unbekannte(d2)) == {"laenge", "technik", "schwierigkeit", "flutlicht", "rundkurs", "parkgebuehr"}
