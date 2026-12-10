@@ -1,309 +1,306 @@
 region,gebiet,name,loipen,fehlend,anteil_kumuliert,parkplatz,parkgebuehr,laenge,gespurt,klassisch,skating,schwierigkeit,technik,rundkurs,flutlicht,davon_keine_angabe,quellen
-wuerttembergisches-allgaeu,leutkirch,"Leutkirch im Allgäu (Winterstetten, Friesenhofen, Herlazhofen)",26,132,3.6,26,26,13,0,0,0,20,0,23,24,80,Stadt Leutkirch im Allgäu (Aktueller Loipenbericht) (26)
-drei-zinnen,gsies,Gsieser Tal und Welsberg,26,87,6.0,0,22,18,2,5,5,18,6,6,5,75,Open Data Hub Südtirol (LTS) (18); Dolomiti NordicSki (Loipenstatus) (8)
-graubuenden,arosa-lenzerheide,Arosa Lenzerheide,25,73,8.0,0,0,0,0,0,0,25,0,25,23,73,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (25)"
-oberallgaeu,sonthofen,Sonthofen,17,67,9.8,0,17,0,0,0,0,17,0,17,16,67,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (17)"
-nordschwarzwald,kniebis-freudenstadt,Kniebis und Freudenstadt,15,57,11.3,15,15,0,0,0,0,4,0,15,8,27,Loipenförderverein Freudenstadt (Loipenbericht) (12); Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (3)
-zentralschweiz,andermatt-sedrun,Andermatt und Sedrun,19,54,12.8,0,0,0,0,0,0,19,0,19,16,54,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (19)"
-bayerischer-wald,mauth-finsterau,"Mauth, Finsterau und Freyung",48,49,14.1,0,31,0,0,3,10,5,0,0,0,36,Bayerischer Wald (tourinfra Loipenmanager) (48)
-schwaebische-alb,muensingen,Münsingen,11,49,15.5,11,11,4,0,0,0,6,0,8,9,27,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (11)
-cortina-comelico,comelico,Val Comelico (Padola),12,47,16.7,0,12,0,0,0,0,0,12,12,11,47,Dolomiti NordicSki (Loipenstatus) (12)
-oberland-arlberg,st-anton,St. Anton am Arlberg,23,46,18.0,0,0,0,0,0,0,0,14,19,13,46,Tourismusverband St. Anton am Arlberg (Loipenzustand) (15); Tirol Werbung (tirol.at) (8)
-graubuenden,spluegen,Splügen,15,45,19.2,0,15,0,0,0,0,15,0,15,0,45,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (15)"
-drei-zinnen,antholz,Antholzertal,24,44,20.4,0,5,5,1,0,0,5,6,16,6,43,Dolomiti NordicSki (Loipenstatus) (19); Open Data Hub Südtirol (LTS) (5)
-wallis,saas-almagell,Saas-Almagell,14,42,21.6,0,14,0,0,0,0,14,0,14,0,42,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (14)"
-kitzbueheler-alpen,pillerseetal,Pillerseetal,27,41,22.7,0,21,1,0,0,0,2,1,14,2,41,Tirol Werbung (tirol.at) (24); Kitzbüheler Alpen Loipenstatus (3)
-oberallgaeu,immenstadt,Immenstadt,18,41,23.8,0,2,0,0,0,0,8,0,16,15,41,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (18)"
-graubuenden,laax,Laax,12,36,24.8,0,12,0,0,0,0,12,0,12,0,36,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (12)"
-eggental,lavaze,Aldein und Lavazè,12,35,25.7,0,2,12,0,0,0,12,0,9,0,35,Open Data Hub Südtirol (LTS) (12)
-innsbruck-umgebung,sellraintal,Sellraintal,18,34,26.7,0,0,6,0,0,0,6,0,16,6,34,"Tirol Werbung (tirol.at) (12); Innsbruck Tourismus (Wintersportbericht, Intermaps) (6)"
-schwaebische-alb,heroldstatt,Heroldstatt und Hohenstein,7,34,27.6,7,7,0,0,0,0,6,0,7,7,20,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (7)
-alpbachtal-wildschoenau,wildschoenau,Wildschönau,15,33,28.5,0,15,3,0,0,0,3,3,5,4,33,Tirol Werbung (tirol.at) (12); Wildschönau Tourismus (Öffnungsstatus Loipen) (3)
-ausserfern,zugspitz-arena,Tiroler Zugspitz Arena,26,33,29.4,0,7,0,0,0,0,1,1,16,8,33,"Tirol Werbung (tirol.at) (17); Zugspitz Arena Tourismus (Wintersportbericht, Intermaps) (9)"
-graubuenden,savognin,Savognin,8,32,30.3,0,8,0,0,0,0,8,0,8,8,32,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
-eggental,deutschnofen-welschnofen,"Eggental (Deutschnofen, Welschnofen)",11,31,31.1,0,2,11,0,0,0,11,0,7,0,31,Open Data Hub Südtirol (LTS) (11)
-groeden-seiser-alm,seiser-alm,Seiser Alm und Kastelruth,14,31,31.9,0,14,1,0,0,0,1,1,13,1,31,Dolomiti NordicSki (Loipenstatus) (13); Open Data Hub Südtirol (LTS) (1)
-oberallgaeu,hoernerdoerfer,"Hörnerdörfer (Fischen, Obermaiselstein, Bolsterlang, Ofterschwang)",22,31,32.8,0,0,1,0,0,0,15,0,15,0,31,"Tourismus Hörnerdörfer (Schneebericht, Intermaps) (22)"
-oberallgaeu,oberstaufen,Oberstaufen,13,31,33.6,0,11,0,0,0,0,4,0,8,8,31,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (13)"
-oberallgaeu,oberstdorf,Oberstdorf,14,31,34.5,0,0,0,1,1,1,9,9,10,0,28,Tourismus Oberstdorf (Wintersportbericht) (14)
-osm-miesbacher-land,holzkirchen,Holzkirchen,10,31,35.3,10,10,0,0,0,0,0,0,10,1,11,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (10)"
-bayerischer-wald,dreisessel-neureichenau,"Dreisessel, Neureichenau und Wegscheid",22,30,36.1,0,19,0,0,2,7,2,0,0,0,21,Bayerischer Wald (tourinfra Loipenmanager) (22)
-berner-oberland,adelboden,Adelboden,10,30,37.0,0,10,0,0,0,0,10,0,10,0,30,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (10)"
-groeden-seiser-alm,alta-badia,Alta Badia,10,30,37.8,0,0,10,0,0,0,10,0,10,0,30,Open Data Hub Südtirol (LTS) (10)
-groeden-seiser-alm,groeden,Gröden,15,29,38.6,0,0,4,0,0,0,4,4,13,4,29,Dolomiti NordicSki (Loipenstatus) (11); Open Data Hub Südtirol (LTS) (4)
-kitzbueheler-alpen,hohe-salve,Hohe Salve,17,29,39.4,0,11,0,0,0,0,6,0,6,6,29,Tirol Werbung (tirol.at) (11); Kitzbüheler Alpen Loipenstatus (6)
-kitzbueheler-alpen,kitzbuehel,Kitzbühel,16,29,40.1,0,14,0,0,0,0,1,0,14,0,29,Tirol Werbung (tirol.at) (16)
-nordschwarzwald,obertal-buhlbach,Obertal und Buhlbach (Baiersbronn),7,29,40.9,7,7,0,0,0,0,1,0,7,7,15,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (7)
-oberland-arlberg,kaunertal,Kaunertal,9,29,41.7,0,9,4,0,0,0,4,4,4,4,29,Tirol Werbung (tirol.at) (9)
-zentralschweiz,engelberg,Engelberg,10,29,42.5,0,0,0,0,0,0,10,0,10,9,29,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (10)"
-alpbachtal-wildschoenau,alpbachtal,Alpbachtal,16,28,43.3,0,2,5,0,0,0,5,5,6,5,28,Tirol Werbung (tirol.at) (11); Alpbachtal Tourismus (Loipenbericht) (5)
-ostschweiz,toggenburg,Toggenburg,14,28,44.0,0,0,0,0,0,0,14,0,14,0,28,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (14)"
-schwaebische-alb,mehrstetten,Mehrstetten,6,28,44.8,6,6,0,0,0,0,5,0,6,5,16,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (6)
-freiburg,les-paccots-la-veveyse,Les Paccots - La Veveyse,9,27,45.5,0,0,0,0,0,0,9,0,9,9,27,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (9)"
-goms,obergoms,Obergoms (Oberwald bis Geschinen),27,27,46.3,0,24,0,0,0,0,3,0,0,0,27,Goms Tourismus (tourinfra Loipenmanager) (27)
-innsbruck-umgebung,innsbruck,Innsbrucker Mittelgebirge,7,27,47.0,0,5,5,0,0,0,5,1,6,5,27,"Innsbruck Tourismus (Wintersportbericht, Intermaps) (5); Tirol Werbung (tirol.at) (2)"
-seefeld-mieming,seefeld,Seefeld und Scharnitz,47,26,47.7,0,0,4,0,0,0,8,1,7,6,26,Olympiaregion Seefeld (tourinfra Loipenmanager) (28); Tirol Werbung (tirol.at) (12); Olympiaregion Seefeld (Loipenbericht) (7)
-berner-oberland,kandersteg,Kandersteg,13,25,48.4,0,0,0,0,0,0,12,0,12,1,25,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (13)"
-innsbruck-umgebung,hall-wattens,Hall-Wattens,10,25,49.1,0,6,4,0,0,0,4,0,6,5,25,"Tirol Werbung (tirol.at) (6); Innsbruck Tourismus (Wintersportbericht, Intermaps) (4)"
-vinschgau-meran,martell,Martelltal und Sulden,8,25,49.8,0,0,8,1,0,0,8,0,8,0,24,Open Data Hub Südtirol (LTS) (8)
-berner-oberland,lenk-im-simmental,Lenk im Simmental,8,24,50.4,0,8,0,0,0,0,8,0,8,0,24,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
-graubuenden,san-bernardino,San Bernardino,8,24,51.1,0,0,0,0,0,0,8,0,8,8,24,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
-nordschwarzwald,bad-peterstal-griesbach,Bad Peterstal-Griesbach,6,24,51.7,6,6,0,0,0,0,0,0,6,6,12,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (6)
-vinschgau-meran,obervinschgau,Obervinschgau,8,24,52.4,0,2,8,0,0,0,8,0,6,0,24,Open Data Hub Südtirol (LTS) (8)
-oberallgaeu,kempten,Kempten und Umgebung (Durach),6,23,53.0,0,0,0,0,0,0,6,5,6,6,23,Stadt Kempten (Loipen in Kempten und Umgebung) (6)
-oetztal-pitztal,pitztaler-gletscher,Pitztaler Gletscher und Mandarfen,7,23,53.6,0,7,3,0,0,0,3,4,4,2,23,Tirol Werbung (tirol.at) (6); Tourismusverband Pitztal (Tourenportal Langlaufen) (1)
-schlierseer-land,schliersee,"Schliersee (Spitzingsee, Valepper)",7,23,54.2,7,7,0,0,0,0,1,0,7,1,9,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (6); Loipenportal (Stiftung Sicherheit im Skisport, DSV) (1)"
-seefeld-mieming,mieming,Mieminger Plateau,25,23,54.9,0,8,0,0,0,0,0,0,15,0,23,"Tirol Werbung (tirol.at) (19); Innsbruck Tourismus (Wintersportbericht, Intermaps) (6)"
-waadtlaender-alpen,st-cergue,St-Cergue,11,23,55.5,0,0,0,0,0,0,11,1,11,0,23,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (11)"
-davos-klosters,davos,Davos,26,22,56.1,0,17,0,0,0,0,5,0,0,0,22,Destination Davos Klosters (tourinfra Loipenmanager) (26)
-drei-zinnen,toblach,Toblach,22,22,56.7,0,1,3,0,1,1,3,2,9,2,20,Dolomiti NordicSki (Loipenstatus) (19); Open Data Hub Südtirol (LTS) (3)
-fuschlseeregion,faistenau,Faistenau,4,22,57.3,0,4,0,0,1,1,4,4,4,4,20,Langlaufdorf Faistenau / Hintersee (4)
-zillertal,zell-gerlos,Zell am Ziller und Gerlos,17,22,57.9,0,8,0,0,0,0,0,0,14,0,22,Tirol Werbung (tirol.at) (17)
-bayerischer-wald,hohenbogen-furth,"Hohenbogen, Furth im Wald und Waldmünchen",22,21,58.5,0,7,0,0,1,2,11,0,0,0,18,Bayerischer Wald (tourinfra Loipenmanager) (22)
-ostallgaeu,pfronten,Pfronten,10,21,59.0,0,2,0,0,0,0,2,0,9,8,21,Pfronten Tourismus (Wintersportbericht) (10)
-schwaebische-alb,roemerstein,Römerstein,4,21,59.6,4,4,1,0,0,0,4,0,4,4,13,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (4)
-tegernseer-tal,waakirchen,Waakirchen,7,21,60.2,7,7,0,0,0,0,0,0,7,0,7,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (7)"
-wallis,saas-grund,Saas-Grund,7,21,60.8,0,7,0,0,0,0,7,0,7,0,21,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (7)"
-jura-drei-seen-land,les-breuleux,Les Breuleux,5,20,61.3,0,5,0,0,0,0,5,0,5,5,20,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
-oberland-arlberg,paznaun,Galtür und Silvretta,26,20,61.8,0,1,3,0,0,0,4,3,6,3,20,"Tirol Werbung (tirol.at) (24); TVB Paznaun-Ischgl (Geöffnete Anlagen, Langlauf) (2)"
-oetztal-pitztal,pitztal,Pitztal,11,20,62.4,0,10,1,0,0,0,1,2,3,3,20,Tirol Werbung (tirol.at) (8); Tourismusverband Pitztal (Tourenportal Langlaufen) (2); TVB Tiroler Oberland (Geöffnete Einrichtungen) (1)
-wallis,aletsch-arena,Aletsch Arena,5,20,62.9,5,5,0,0,0,0,5,0,5,0,10,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
-wuerttembergisches-allgaeu,isny,Isny und Maierhöfen,12,20,63.5,0,0,0,0,0,0,0,0,8,12,20,Isny Marketing (Schneehöhen- und Loipenbericht) (12)
-oberland-arlberg,tiroler-oberland,Nauders und Tiroler Oberland,15,19,64.0,0,5,0,0,0,0,0,0,10,4,19,"Tirol Werbung (tirol.at) (10); TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen) (5)"
-schwaebische-alb,laichingen,Laichingen,4,19,64.5,4,4,0,0,0,0,4,0,4,3,11,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (4)
-bayerisches-inntal,oberaudorf,Oberaudorf,6,18,65.0,0,0,0,0,0,0,6,0,6,6,18,Tourismus Oberaudorf (Handdaten) (6)
-jura-drei-seen-land,saignelegier,Saignelégier,6,18,65.5,0,0,0,0,0,0,6,0,6,6,18,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (6)"
-ausserfern,jungholz,Jungholz und Schattwald,4,16,65.9,0,0,3,0,0,0,3,3,4,3,16,Tirol Werbung (tirol.at) (4)
-bayerischer-wald,nationalpark-grafenau,"Nationalpark (Spiegelau, Neuschönau, Grafenau)",31,16,66.4,0,9,0,0,0,5,2,0,0,0,11,Bayerischer Wald (tourinfra Loipenmanager) (31)
-osm-miesbacher-land,valley,Valley,4,16,66.8,4,4,0,0,0,0,0,0,4,4,8,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (4)"
-osttirol,osttirol-lienz,Lienz und Lienzer Dolomiten,7,16,67.2,0,7,2,0,0,0,2,2,2,1,16,Tirol Werbung (tirol.at) (7)
-seefeld-mieming,leutasch,Leutasch,24,16,67.7,0,0,3,0,0,0,1,2,7,3,16,Olympiaregion Seefeld (tourinfra Loipenmanager) (14); Tirol Werbung (tirol.at) (7); Olympiaregion Seefeld (Loipenbericht) (3)
-wallis,leukerbad,Leukerbad,8,16,68.1,0,0,0,0,0,0,8,0,8,0,16,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
-achensee-karwendel,achensee,Achensee,12,15,68.5,0,4,1,0,0,0,1,1,3,5,15,Tirol Werbung (tirol.at) (12)
-alpenwelt-karwendel,kruen-klais,Krün und Klais,8,15,68.9,0,0,0,0,0,0,1,0,7,7,15,Alpenwelt Karwendel (Loipenbericht) (8)
-alpenwelt-karwendel,wallgau,Wallgau,6,15,69.3,0,0,0,0,0,0,3,0,6,6,15,Alpenwelt Karwendel (Loipenbericht) (6)
-eisacktal-wipptal,ratschings,Ratschings und Ridnaun,4,15,69.7,0,4,4,0,0,0,4,0,3,0,15,Open Data Hub Südtirol (LTS) (4)
-nordschwarzwald,forbach-herrenwies,Forbach und Herrenwies,4,15,70.2,4,4,0,0,0,0,0,0,4,3,7,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
-ostallgaeu,fuessen,"Füssen, Weißensee und Hopfen am See",3,15,70.6,0,0,3,0,0,0,3,3,3,3,15,Füssen Tourismus und Marketing (Aktuelle Loipen-Info) (3)
-bayerischer-wald,bodenmais,Bodenmais und Bretterschachten,31,14,70.9,0,12,0,0,0,0,2,0,0,0,14,Bayerischer Wald (tourinfra Loipenmanager) (31)
-cortina-comelico,cortina,Cortina d'Ampezzo,2,14,71.3,2,2,0,0,2,2,0,2,2,2,6,Dolomiti NordicSki (Loipenstatus) (2)
-eisacktal-wipptal,sarntal,Sarntal,4,14,71.7,0,2,4,0,0,0,4,0,4,0,14,Open Data Hub Südtirol (LTS) (4)
-kaiserwinkl,koessen,Kössen,10,14,72.1,0,1,1,0,0,0,2,2,4,4,14,Tourismusverband Kaiserwinkl (Loipenbericht) (8); Tirol Werbung (tirol.at) (2)
-nordschwarzwald,baiersbronn-seebach,Baiersbronn: Ruhestein und Seebach,4,14,72.5,4,4,0,0,0,0,0,0,4,2,6,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
-pustertal,gitschberg-jochtal,Gitschberg Jochtal,5,14,72.8,0,0,5,0,0,0,5,0,4,0,14,Open Data Hub Südtirol (LTS) (5)
-vinschgau-meran,reschen,Reschenpass und Langtaufers,5,14,73.2,0,0,5,0,0,0,5,0,4,0,14,Open Data Hub Südtirol (LTS) (5)
-ausserfern,reutte,Reutte,13,13,73.6,0,7,0,0,0,0,0,0,6,0,13,Tirol Werbung (tirol.at) (13)
-engadin,oberengadin-seen,"Maloja, Sils und Silvaplana",35,13,73.9,0,8,0,0,1,0,4,0,0,0,12,Engadin Tourismus (tourinfra Loipenmanager) (35)
-nordschwarzwald,unterstmatt,Unterstmatt (Hornisgrinde),4,13,74.3,4,4,0,0,0,0,0,0,2,3,5,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
-bayerischer-wald,zwiesel-eisenstein,"Zwiesel, Bayerisch Eisenstein und Frauenau",37,12,74.6,0,8,0,0,1,0,3,0,0,0,11,Bayerischer Wald (tourinfra Loipenmanager) (37)
-groeden-seiser-alm,villnoess,Villnöss und Lüsen,4,12,74.9,0,1,4,0,0,0,4,0,3,0,12,Open Data Hub Südtirol (LTS) (4)
-jura-drei-seen-land,la-chaux-de-fonds,La Chaux-de-Fonds,3,12,75.3,0,3,0,0,0,0,3,0,3,3,12,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-kaiserwinkl,walchsee,Walchsee,9,12,75.6,0,0,0,0,0,0,2,2,5,3,12,Tourismusverband Kaiserwinkl (Loipenbericht) (7); Tirol Werbung (tirol.at) (2)
-ostschweiz,braunwald,Braunwald,3,12,75.9,3,3,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-osttirol,obertilliach,Obertilliach,11,12,76.3,0,11,0,0,0,0,0,0,1,0,12,Tirol Werbung (tirol.at) (11)
-pustertal,ahrntal,Tauferer Ahrntal,4,12,76.6,0,0,0,3,1,1,0,2,3,2,7,Dolomiti NordicSki (Loipenstatus) (4)
-zentralschweiz,stoos,Stoos,3,12,76.9,3,3,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-ausserfern,berwang,Berwang,16,11,77.2,0,6,0,0,0,0,0,0,4,1,11,"Tirol Werbung (tirol.at) (15); Zugspitz Arena Tourismus (Wintersportbericht, Intermaps) (1)"
-schwaebische-alb,lenningen-schopfloch,Lenningen-Schopfloch,3,11,77.5,3,3,1,0,0,0,1,1,1,1,5,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (3)
-tegernseer-tal,kreuth,Kreuth,11,11,77.8,0,0,0,0,0,0,0,0,11,0,11,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (11)"
-vinschgau-meran,passeier,Passeiertal und Meran 2000,3,11,78.1,0,2,3,0,0,0,3,0,3,0,11,Open Data Hub Südtirol (LTS) (3)
-bayerischer-wald,lamer-winkel,"Lamer Winkel (Arrach, Lohberg, Arnbruck)",13,10,78.4,0,3,0,0,0,0,7,0,0,0,10,Bayerischer Wald (tourinfra Loipenmanager) (13)
-osm-miesbacher-land,warngau,Warngau,3,10,78.6,3,3,0,0,0,0,0,0,3,1,4,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (3)"
-ostschweiz,flumserberg,Flumserberg,5,10,78.9,0,0,0,0,0,0,5,0,5,0,10,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
-osttirol,hochpustertal,Sillian und Hochpustertal,10,10,79.2,0,6,1,0,0,0,0,1,2,0,10,Tirol Werbung (tirol.at) (10)
-schladming-dachstein,ramsau-am-dachstein,Ramsau am Dachstein,48,10,79.5,0,6,0,0,1,0,3,0,0,0,9,Ramsau am Dachstein (tourinfra Loipenmanager) (44); Steiermark Tourismus (Tourenportal Langlauf) (4)
-schwaebische-alb,westerheim,Westerheim,2,10,79.7,2,2,0,0,0,0,2,0,2,2,6,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (2)
-vinschgau-meran,schnals,Schnalstal,2,10,80.0,2,2,2,0,0,0,2,0,2,0,6,Open Data Hub Südtirol (LTS) (2)
-ausserfern,weissenbach,Weißenbach am Lech,5,9,80.3,0,4,0,0,0,0,0,0,5,0,9,Tirol Werbung (tirol.at) (5)
-freiburg,charmey,Charmey,3,9,80.5,0,0,0,0,0,0,3,0,3,3,9,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-kaiserwinkl,schwendt,Schwendt,7,9,80.7,0,2,0,0,0,0,1,1,3,2,9,Tourismusverband Kaiserwinkl (Loipenbericht) (7)
-kitzbueheler-alpen,st-johann-in-tirol,St. Johann in Tirol,23,9,81.0,0,4,0,0,0,0,0,0,4,1,9,Tirol Werbung (tirol.at) (22); Kitzbüheler Alpen Loipenstatus (1)
-oberallgaeu,balderschwang,Balderschwang,4,9,81.2,0,3,0,0,0,0,2,0,4,0,9,"Tourismus Hörnerdörfer (Schneebericht, Intermaps) (4)"
-zentralschweiz,rigi,Rigi,4,9,81.5,0,0,1,0,0,0,4,0,4,0,9,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
-ausserfern,tannheimer-tal,Tannheimer Tal,24,8,81.7,0,0,1,0,0,0,2,1,3,1,8,Tourismusverband Tannheimer Tal (Loipenbericht) (21); Tirol Werbung (tirol.at) (3)
-berner-oberland,engstligenalp,Engstligenalp,4,8,81.9,0,0,0,0,0,0,4,0,4,0,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
-berner-oberland,sigriswil,Sigriswil,2,8,82.1,0,0,2,0,0,0,2,0,2,2,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
-eisacktal-wipptal,pfitsch,Sterzing und Pfitsch,2,8,82.4,0,2,2,0,0,0,2,0,2,0,8,Open Data Hub Südtirol (LTS) (2)
-eisacktal-wipptal,ritten-villanders,Ritten und Villanders,3,8,82.6,0,0,3,0,0,0,3,0,2,0,8,Open Data Hub Südtirol (LTS) (3)
-fichtelgebirge,waldstein,Waldstein und Weißenstadt,16,8,82.8,0,7,0,0,0,0,1,0,0,0,8,Fichtelgebirge (tourinfra Loipenmanager) (16)
-graubuenden,brigels,Brigels,3,8,83.0,0,0,0,0,0,0,3,0,3,2,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-jura-drei-seen-land,les-genevez,Les Genevez,4,8,83.2,0,0,0,0,0,0,4,0,4,0,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
-murau,murau-stadt,Murau,4,8,83.4,0,4,0,0,1,1,0,2,0,0,6,Steiermark Tourismus (Tourenportal Langlauf) (4)
-schwaebische-alb,st-johann-alb,St. Johann (Alb),2,8,83.7,2,2,0,0,0,0,1,0,2,1,4,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (2)
-zentralschweiz,soerenberg,Sörenberg,4,8,83.9,0,0,0,0,0,0,4,0,4,0,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
-achensee-karwendel,silberregion-karwendel,Silberregion Karwendel,6,7,84.1,0,4,0,0,0,0,0,0,3,0,7,Tirol Werbung (tirol.at) (6)
-ausserfern,lechtal,Oberes Lechtal,16,7,84.3,0,5,0,0,0,0,2,0,0,0,7,Tirol Werbung (tirol.at) (16)
-bayerischer-wald,vorderer-bayerischer-wald,"Vorderer Bayerischer Wald (Falkenstein, Brennberg)",11,7,84.4,0,3,0,0,0,0,4,0,0,0,7,Bayerischer Wald (tourinfra Loipenmanager) (11)
-drei-zinnen,sexten,Sexten,11,7,84.6,0,1,0,1,0,0,0,0,5,0,6,Dolomiti NordicSki (Loipenstatus) (11)
-engadin,pontresina,Pontresina,25,7,84.8,0,3,0,0,1,0,3,0,0,0,6,Engadin Tourismus (tourinfra Loipenmanager) (25)
-engadin,zuoz-s-chanf,"Zuoz, S-chanf und La Punt",13,7,85.0,0,6,0,0,0,0,1,0,0,0,7,Engadin Tourismus (tourinfra Loipenmanager) (13)
-kufsteinerland,ebbs,Ebbs,2,7,85.2,0,2,1,0,0,0,1,1,1,1,7,Kufsteinerland (Schneebericht) (2)
-lipizzanerheimat,hebalm,Hebalm,3,7,85.4,3,3,0,0,0,0,0,1,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (3)
-nassfeld-gailtal,gitschtal,Gitschtal,1,7,85.6,1,1,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
-tegernseer-tal,rottach-egern,Rottach-Egern,7,7,85.8,0,0,0,0,0,0,0,0,7,0,7,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (7)"
-zillertal,zillertal-fuegen,Fügen und Hochfügen,5,7,86.0,0,2,0,0,0,0,0,0,5,0,7,Tirol Werbung (tirol.at) (5)
-drei-zinnen,niederdorf,Niederdorf,5,6,86.1,0,4,0,0,0,0,0,0,2,0,6,Dolomiti NordicSki (Loipenstatus) (5)
-graubuenden,samnaun,Samnaun,2,6,86.3,0,2,0,0,0,0,2,0,2,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
-kufsteinerland,langkampfen,Langkampfen,2,6,86.5,0,2,0,0,0,0,1,1,1,1,6,Kufsteinerland (Schneebericht) (1); Tirol Werbung (tirol.at) (1)
-nassfeld-gailtal,dellach-gailtal,Dellach im Gailtal,1,6,86.6,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
-nassfeld-gailtal,hermagor,Hermagor (Nassfeld-Pressegger See),1,6,86.8,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
-nassfeld-gailtal,kirchbach,Kirchbach im Gailtal,1,6,87.0,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
-oetztal-pitztal,imst,Imst,2,6,87.1,0,0,1,0,0,0,1,1,2,1,6,Tirol Werbung (tirol.at) (2)
-oetztal-pitztal,oetztal,"Ötztal (Längenfeld, Umhausen)",19,6,87.3,0,0,0,0,0,0,0,0,3,3,6,Tirol Werbung (tirol.at) (16); Ötztal Tourismus (Loipen-Detailseiten) (3)
-ostschweiz,amden-arvenbueel,Amden Arvenbüel,3,6,87.4,0,0,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-osttirol,defereggental,Defereggental,19,6,87.6,0,6,0,0,0,0,0,0,0,0,6,Tirol Werbung (tirol.at) (19)
-schladming-dachstein,grimming-donnersbachtal,Grimming-Donnersbachtal,5,6,87.8,0,5,0,0,0,0,0,1,0,0,6,Steiermark Tourismus (Tourenportal Langlauf) (5)
-schwaebische-alb,blaubeuren-seissen,Blaubeuren-Seißen,1,6,87.9,1,1,1,0,0,0,1,0,1,1,4,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (1)
-schwaebische-alb,wiesensteig,Wiesensteig (Bläsiberg),1,6,88.1,1,1,0,0,0,0,1,1,1,1,4,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (1)
-tegernseer-tal,gmund,Gmund,6,6,88.3,0,0,0,0,0,0,0,0,6,0,6,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (6)"
-wallis,grimentz-zinal-anniviers,Grimentz-Zinal /Anniviers,3,6,88.4,0,0,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-wallis,lauchernalp-loetschental,Lauchernalp-Lötschental,3,6,88.6,0,0,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
-zentralschweiz,melchsee-frutt,Melchsee-Frutt,2,6,88.8,0,2,0,0,0,0,2,0,2,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
-ausserfern,stanzach,"Unteres Lechtal (Stanzach, Elmen)",13,5,88.9,0,5,0,0,0,0,0,0,0,0,5,Tirol Werbung (tirol.at) (13)
-bayerischer-wald,sankt-englmar,Sankt Englmar und Grandsberg,13,5,89.0,0,4,0,0,0,0,1,0,0,0,5,Bayerischer Wald (tourinfra Loipenmanager) (13)
-engadin,st-moritz,St. Moritz und Celerina,15,5,89.2,0,4,0,0,0,0,1,0,0,0,5,Engadin Tourismus (tourinfra Loipenmanager) (15)
-fichtelgebirge,kornberg,"Kornberg (Schönwald, Marktleuthen)",6,5,89.3,0,5,0,0,0,0,0,0,0,0,5,Fichtelgebirge (tourinfra Loipenmanager) (6)
-gasteinertal,gastein,Gastein,15,5,89.4,0,4,0,0,0,0,1,0,0,0,5,Gastein Tourismus (tourinfra Loipenmanager) (15)
-kufsteinerland,thiersee,Thiersee,2,5,89.6,0,0,1,0,0,0,1,1,1,1,5,Kufsteinerland (Schneebericht) (1); Tirol Werbung (tirol.at) (1)
-nassfeld-gailtal,koetschach-mauthen,Kötschach-Mauthen,1,5,89.7,0,0,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
-oberallgaeu,blaichach,Blaichach,4,5,89.8,0,0,0,0,0,0,0,0,2,3,5,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (4)"
-osm-franken,osm-hegendorf,Hegendorf (Loipennetz aus OpenStreetMap),1,5,90.0,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-franken,osm-leinburg,Leinburg (Loipennetz aus OpenStreetMap),1,5,90.1,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-franken,osm-ohlangen,Ohlangen (Loipennetz aus OpenStreetMap),1,5,90.3,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-elbersreuth,Elbersreuth (Loipennetz aus OpenStreetMap),1,5,90.4,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-hogen,Högen (Loipennetz aus OpenStreetMap),1,5,90.5,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-richt,Richt (Loipennetz aus OpenStreetMap),1,5,90.7,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-riedelhof,Riedelhof (Loipennetz aus OpenStreetMap),1,5,90.8,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rosenheimer-land,osm-atzing,Atzing (Loipennetz aus OpenStreetMap),1,5,90.9,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-egenried,Egenried (Loipennetz aus OpenStreetMap),1,5,91.1,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-schwaebische-alb,grabenstetten,Grabenstetten,1,5,91.2,1,1,0,0,0,0,1,0,1,1,3,Sphäre-Online Loipen- und Schneebericht Schwäbische Alb (1)
-vinschgau-meran,ulten,Ultental,2,5,91.3,0,0,2,0,0,0,2,0,1,0,5,Open Data Hub Südtirol (LTS) (2)
-weissensee,weissensee-techendorf,Weissensee,1,5,91.5,0,0,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
-achensee-karwendel,steinberg-rofan,Steinberg am Rofan,11,4,91.6,0,0,0,0,0,0,0,0,2,2,4,Tirol Werbung (tirol.at) (11)
-alpenwelt-karwendel,mittenwald,Mittenwald,1,4,91.7,1,1,0,0,0,0,0,0,1,1,2,Alpenwelt Karwendel (Loipenbericht) (1)
-bayerischer-wald,schoefweg-dreiburgenland,Schöfweg und Dreiburgenland,14,4,91.8,0,3,0,0,0,0,1,0,0,0,4,Bayerischer Wald (tourinfra Loipenmanager) (14)
-berchtesgadener-land,berchtesgaden,Berchtesgaden,2,4,91.9,0,0,0,0,0,0,1,1,1,1,4,Bergerlebnis Berchtesgaden (2)
-berner-oberland,brienz-axalp,Brienz - Axalp,2,4,92.0,0,0,0,0,0,0,2,0,2,0,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
-berner-oberland,grindelwald,Grindelwald,2,4,92.1,0,0,0,0,0,0,2,0,2,0,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
-berner-oberland,jaunpass-boltigen,Jaunpass - Boltigen,1,4,92.2,0,1,0,0,0,0,1,0,1,1,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-eisacktal-wipptal,gossensass,Gossensass und Brenner,2,4,92.3,0,0,2,0,0,0,2,0,0,0,4,Open Data Hub Südtirol (LTS) (2)
-engadin,zernez,Zernez,10,4,92.5,0,1,0,0,0,0,0,0,3,0,4,Engadin Tourismus (tourinfra Loipenmanager) (10)
-innsbruck-umgebung,stubaier-gletscher,Stubaier Gletscher,2,4,92.6,2,2,0,0,0,0,0,0,0,0,0,Tirol Werbung (tirol.at) (2)
-kitzbueheler-alpen,brixental,Brixental,4,4,92.7,0,4,0,0,0,0,0,0,0,0,4,Tirol Werbung (tirol.at) (4)
-oberallgaeu,wertach,Wertach,3,4,92.8,0,0,0,0,0,0,0,0,2,2,4,Tourist-Info Wertach (Wintersportbericht) (3)
-oberland-arlberg,serfaus-fiss-ladis,Serfaus-Fiss-Ladis,7,4,92.9,0,3,0,0,0,0,0,0,1,0,4,Tirol Werbung (tirol.at) (7)
-osm-franken,osm-riegelstein,Riegelstein (Loipennetz aus OpenStreetMap),1,4,93.0,1,1,0,0,0,0,1,1,0,0,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-brux,Brüx (Loipennetz aus OpenStreetMap),1,4,93.1,1,1,0,0,0,0,1,0,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-fassmannsreuth,Faßmannsreuth (Loipennetz aus OpenStreetMap),1,4,93.2,1,1,0,0,0,0,1,0,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-schwarzenbach-am-wald,Schwarzenbach am Wald (Loipennetz aus OpenStreetMap),1,4,93.3,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-miesbacher-land,otterfing,Otterfing,1,4,93.4,1,1,0,0,0,0,0,0,1,1,2,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
-osm-miesbacher-land,weyarn,Weyarn,1,4,93.5,1,1,0,0,0,0,0,0,1,1,2,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
-osm-spessart,osm-waldzell,Waldzell (Loipennetz aus OpenStreetMap),1,4,93.7,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-amerdingen,Amerdingen (Loipennetz aus OpenStreetMap),1,4,93.8,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-peiting,Peiting (Loipennetz aus OpenStreetMap),1,4,93.9,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-sauerlach,Sauerlach (Loipennetz aus OpenStreetMap),1,4,94.0,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-pustertal,kronplatz,Bruneck und Kronplatz,1,4,94.1,0,1,1,0,0,0,1,0,1,0,4,Open Data Hub Südtirol (LTS) (1)
-pustertal,st-vigil,St. Vigil in Enneberg,2,4,94.2,0,0,2,0,0,0,2,0,0,0,4,Open Data Hub Südtirol (LTS) (2)
-wilder-kaiser,ellmau,Ellmau,3,4,94.3,0,1,0,0,0,0,0,0,2,1,4,Tirol Werbung (tirol.at) (3)
-zillertal,mayrhofen,Mayrhofen und Hippach,11,4,94.4,0,4,0,0,0,0,0,0,0,0,4,Tirol Werbung (tirol.at) (11)
-zwei-seen-land,kochel-walchensee,Kochel am See und Walchensee,2,4,94.5,0,0,0,0,0,0,0,0,2,2,4,"Zwei-Seen-Land (Kochel am See, Walchensee) (2)"
-ausseerland,bad-mitterndorf,Bad Mitterndorf und Tauplitz,22,3,94.6,0,0,0,0,0,0,0,1,2,0,3,Steiermark Tourismus (Tourenportal Langlauf) (22)
-bayerischer-wald,rusel-deggendorf,Rusel und Oberbreitenau (Deggendorf),11,3,94.7,0,2,0,0,0,0,1,0,0,0,3,Bayerischer Wald (tourinfra Loipenmanager) (11)
-berner-oberland,heimenschwand,Heimenschwand,1,3,94.8,1,1,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-engadin,samedan-bever,Samedan und Bever,10,3,94.9,0,3,0,0,0,0,0,0,0,0,3,Engadin Tourismus (tourinfra Loipenmanager) (10)
-fichtelgebirge,koesseine-luisenburg,"Kösseine und Luisenburg (Tröstau, Wunsiedel)",14,3,94.9,0,3,0,0,0,0,0,0,0,0,3,Fichtelgebirge (tourinfra Loipenmanager) (14)
-fichtelgebirge,ochsenkopf,"Ochsenkopf (Bischofsgrün, Fichtelberg, Warmensteinach)",31,3,95.0,0,1,0,0,0,0,2,0,0,0,3,Fichtelgebirge (tourinfra Loipenmanager) (31)
-fuschlseeregion,hintersee,Hintersee,1,3,95.1,1,1,0,0,0,0,0,0,1,0,1,Langlaufdorf Faistenau / Hintersee (1)
-graubuenden,gruesch-danusa,Grüsch-Danusa,1,3,95.2,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-hochsteiermark,wildalpen,Wildalpen,3,3,95.3,0,3,0,0,0,0,0,0,0,0,3,Steiermark Tourismus (Tourenportal Langlauf) (3)
-murau,krakau,Krakau,1,3,95.3,1,1,0,0,0,0,0,1,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
-osm-franken,osm-bondorf,Bondorf (Loipennetz aus OpenStreetMap),1,3,95.4,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-nordhalben,Nordhalben (Loipennetz aus OpenStreetMap),1,3,95.5,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-reichenbach,Reichenbach (Loipennetz aus OpenStreetMap),1,3,95.6,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-altglashutte,Altglashütte (Loipennetz aus OpenStreetMap),1,3,95.7,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-traunfeld,Traunfeld (Loipennetz aus OpenStreetMap),1,3,95.8,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rhoen,osm-oberwildflecken,Oberwildflecken (Loipennetz aus OpenStreetMap),1,3,95.8,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rosenheimer-land,osm-flintsbach-am-inn,Flintsbach am Inn (Loipennetz aus OpenStreetMap),1,3,95.9,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rosenheimer-land,osm-samerberg,Samerberg (Loipennetz aus OpenStreetMap),1,3,96.0,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-spessart,osm-habichsthal,Habichsthal (Loipennetz aus OpenStreetMap),1,3,96.1,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-baierbrunn,Baierbrunn (Loipennetz aus OpenStreetMap),1,3,96.2,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-glonn,Glonn (Loipennetz aus OpenStreetMap),1,3,96.2,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-niederpframmern,Niederpframmern (Loipennetz aus OpenStreetMap),1,3,96.3,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-obermuhlhausen,Obermühlhausen (Loipennetz aus OpenStreetMap),1,3,96.4,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-schoffelding,Schöffelding (Loipennetz aus OpenStreetMap),1,3,96.5,1,1,0,0,0,0,0,1,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-winzer,Winzer (Loipennetz aus OpenStreetMap),1,3,96.6,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-oststeiermark,st-jakob-im-walde,St. Jakob im Walde,5,3,96.7,0,3,0,0,0,0,0,0,0,0,3,Steiermark Tourismus (Tourenportal Langlauf) (5)
-tegernseer-tal,bad-wiessee,Bad Wiessee,3,3,96.7,0,0,0,0,0,0,0,0,3,0,3,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (3)"
-waadtlaender-alpen,rougemont-videmanette,Rougemont - Videmanette,1,3,96.8,0,0,0,0,0,0,1,0,1,1,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-wilder-kaiser,soell,Söll,4,3,96.9,0,2,0,0,0,0,0,0,1,0,3,Tirol Werbung (tirol.at) (4)
-zentralschweiz,moerlialp-giswil,Mörlialp - Giswil,1,3,97.0,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-zentralschweiz,mythenregion,Mythenregion,1,3,97.1,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-ammergauer-alpen,unterammergau-saulgrub,Unterammergau und Saulgrub,9,2,97.1,0,2,0,0,0,0,0,0,0,0,2,Ammergauer Alpen (tourinfra Loipenmanager) (9)
-ausserfern,namlos,Namlos und Bschlabs,3,2,97.2,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (3)
-ausserfern,warth,Warth am Lech,4,2,97.2,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (4)
-bayerischer-wald,buechlberg,Büchlberg (Passauer Land),1,2,97.3,1,1,0,0,0,0,0,0,0,0,0,Passauer Land (tourinfra Loipenmanager) (1)
-bayerischer-wald,geiersberg,Geiersberg (Passauer Land),1,2,97.3,1,1,0,0,0,0,0,0,0,0,0,Passauer Land (tourinfra Loipenmanager) (1)
-berner-oberland,bumbach-schangnau,Bumbach / Schangnau,1,2,97.4,0,1,0,0,0,0,0,0,0,1,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,elsigen-metsch,Elsigen - Metsch,1,2,97.4,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,kiental-ramslauenen,Kiental-Ramslauenen,1,2,97.5,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-chiemgau,chieming,Chieming,2,2,97.5,0,2,0,0,0,0,0,0,0,0,2,Chiemgau Tourismus (tourinfra Loipenmanager) (2)
-drei-zinnen,prags,Prags,9,2,97.6,0,1,0,0,0,0,0,0,1,0,2,Dolomiti NordicSki (Loipenstatus) (9)
-gesaeuse,ardning,Ardning,1,2,97.7,0,1,0,0,0,0,0,1,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (1)
-graubuenden,tschiertschen,Tschiertschen,1,2,97.7,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-graubuenden,vals,Vals,1,2,97.8,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-kitzbueheler-alpen,jochberg,Jochberg und Pass Thurn,1,2,97.8,0,0,0,0,0,0,1,0,1,0,2,Tirol Werbung (tirol.at) (1)
-kufsteinerland,kufstein,Kufstein,7,2,97.9,0,2,0,0,0,0,0,0,0,0,2,Kufsteinerland (Schneebericht) (7)
-leitzachtal,bayrischzell,Bayrischzell,12,2,97.9,0,0,0,0,0,0,0,0,1,1,2,"Bayrischzell Tourismus (9); Tirol Werbung (tirol.at) (2); Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
-murau,lachtal,Lachtal (Oberwölz),1,2,98.0,1,1,0,0,0,0,0,0,0,0,0,Steiermark Tourismus (Tourenportal Langlauf) (1)
-murau,st-peter-am-kammersberg,St. Peter am Kammersberg,1,2,98.0,1,1,0,0,0,0,0,0,0,0,0,Steiermark Tourismus (Tourenportal Langlauf) (1)
-murau,turracher-hoehe,Turracher Höhe,3,2,98.1,0,0,0,0,0,0,0,2,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (3)
-oetztal-pitztal,soelden,Sölden,2,2,98.1,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (2)
-oetztal-pitztal,vent,Vent,2,2,98.2,0,0,0,0,0,0,0,0,1,1,2,Tirol Werbung (tirol.at) (2)
-osm-franken,osm-oberhochstatt,Oberhochstatt (Loipennetz aus OpenStreetMap),1,2,98.3,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-frankenwald,osm-kleintettau,Kleintettau (Loipennetz aus OpenStreetMap),1,2,98.3,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-miesbacher-land,osm-holzkirchen,Holzkirchen (Loipennetz aus OpenStreetMap),1,2,98.4,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-miesbacher-land,osm-spitzingsee,Spitzingsee (Loipennetz aus OpenStreetMap),1,2,98.4,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-oberpfalz,osm-letzau,Letzau (Loipennetz aus OpenStreetMap),1,2,98.5,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rhoen,osm-riedenberg,Riedenberg (Loipennetz aus OpenStreetMap),1,2,98.5,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-rhoen,osm-roth,Roth (Loipennetz aus OpenStreetMap),1,2,98.6,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-hohenkirchen-siegertsbrunn,Höhenkirchen-Siegertsbrunn (Loipennetz aus OpenStreetMap),1,2,98.6,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-lauterbach,Lauterbach (Loipennetz aus OpenStreetMap),1,2,98.7,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osm-voralpenland,osm-oberdiessen,Oberdießen (Loipennetz aus OpenStreetMap),1,2,98.7,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
-osttirol,kals,Kals am Großglockner,8,2,98.8,0,0,1,0,0,0,0,0,1,0,2,Tirol Werbung (tirol.at) (8)
-priental,sachrang,Sachrang,4,2,98.9,0,0,0,0,0,0,0,0,2,0,2,Aschau i. Chiemgau Schneebericht (4)
-schladming-dachstein,haus-im-ennstal,Haus im Ennstal,1,2,98.9,0,1,0,0,0,0,0,1,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (1)
-schladming-dachstein,schladming,Schladming,2,2,99.0,0,2,0,0,0,0,0,0,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (2)
-waadtlaender-alpen,les-pleiades,Les Pléiades,1,2,99.0,0,1,0,0,0,0,0,0,0,1,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-wallis,blatten-belalp,Blatten-Belalp,1,2,99.1,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-wallis,simplon,Simplon,1,2,99.1,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-zentralschweiz,langis-glaubenberg,Langis - Glaubenberg,1,2,99.2,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berchtesgadener-land,schoenau-am-koenigssee,Schönau a. Königssee,1,1,99.2,0,1,0,0,0,0,0,0,0,0,1,Bergerlebnis Berchtesgaden (1)
-berner-oberland,aeschi-aeschiried,Aeschi / Aeschiried,1,1,99.2,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,eriz,Eriz,1,1,99.3,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,gadmen,Gadmen,1,1,99.3,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,gstaad,Gstaad,1,1,99.3,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-berner-oberland,zweisimmen-sparenmoos,Zweisimmen - Sparenmoos,1,1,99.3,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-davos-klosters,klosters,Klosters,10,1,99.4,0,0,0,0,0,0,1,0,0,0,1,Destination Davos Klosters (tourinfra Loipenmanager) (10)
-fichtelgebirge,steinwald,Steinwald,8,1,99.4,0,1,0,0,0,0,0,0,0,0,1,Fichtelgebirge (tourinfra Loipenmanager) (8)
-fraenkische-schweiz,pegnitz,Pegnitz,3,1,99.4,0,1,0,0,0,0,0,0,0,0,1,Fränkische Schweiz (tourinfra Loipenmanager) (3)
-gesaeuse,admont,Admont,2,1,99.5,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (2)
-goms,goms-muenster,Münster und Reckingen,13,1,99.5,0,0,0,0,0,0,1,0,0,0,1,Goms Tourismus (tourinfra Loipenmanager) (13)
-graubuenden,berguen-filisur,Bergün Filisur,1,1,99.5,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-graubuenden,scuol,Scuol (Unterengadin),1,1,99.5,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-graubuenden,val-muestair,Val Müstair,1,1,99.6,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-hochsteiermark,rettenegg,Rettenegg (Hochwechsel),1,1,99.6,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
-innsbruck-umgebung,stubai,Stubaital,14,1,99.6,0,0,0,0,0,0,0,0,1,0,1,Tirol Werbung (tirol.at) (14)
-innsbruck-umgebung,wipptal,Wipptal,8,1,99.6,0,1,0,0,0,0,0,0,0,0,1,Tirol Werbung (tirol.at) (8)
-leitzachtal,fischbachau,Fischbachau,6,1,99.7,0,0,0,0,0,0,0,0,1,0,1,Fischbachau Tourismus (6)
-murau,muehlen,Mühlen,1,1,99.7,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
+drei-zinnen,gsies,Gsieser Tal und Welsberg,26,82,2.7,0,22,18,2,4,4,18,5,5,4,72,Open Data Hub Südtirol (LTS) (18); Dolomiti NordicSki (Loipenstatus) (8)
+schwaebische-alb,muensingen,Münsingen,13,75,5.1,0,12,0,0,12,12,0,13,13,13,51,Stadt Muensingen Tourismus (Langlaufloipen) (13)
+graubuenden,arosa-lenzerheide,Arosa Lenzerheide,25,71,7.4,0,0,0,0,0,0,24,0,24,23,71,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (25)"
+oberallgaeu,sonthofen,Sonthofen,17,67,9.6,0,17,0,0,0,0,17,0,17,16,67,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (17)"
+wuerttembergisches-allgaeu,leutkirch,"Leutkirch im Allgäu (Winterstetten, Friesenhofen, Herlazhofen)",26,54,11.4,0,4,13,0,0,0,20,0,17,0,54,Stadt Leutkirch im Allgäu (Aktueller Loipenbericht) (26)
+oberland-arlberg,st-anton,St. Anton am Arlberg,23,51,13.0,0,0,0,0,3,3,0,14,18,13,45,Tourismusverband St. Anton am Arlberg (Loipenzustand) (15); Tirol Werbung (tirol.at) (8)
+cortina-comelico,comelico,Val Comelico (Padola),12,45,14.5,0,12,0,0,0,0,0,12,10,11,45,Dolomiti NordicSki (Loipenstatus) (12)
+graubuenden,spluegen,Splügen,15,45,16.0,0,15,0,0,0,0,15,0,15,0,45,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (15)"
+zentralschweiz,andermatt-sedrun,Andermatt und Sedrun,19,42,17.3,0,0,0,0,0,0,19,0,7,16,42,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (19)"
+drei-zinnen,antholz,Antholzertal,24,40,18.6,0,5,5,1,0,0,5,6,12,6,39,Dolomiti NordicSki (Loipenstatus) (19); Open Data Hub Südtirol (LTS) (5)
+wallis,saas-almagell,Saas-Almagell,14,40,19.9,0,14,0,0,0,0,14,0,12,0,40,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (14)"
+kitzbueheler-alpen,pillerseetal,Pillerseetal,24,35,21.1,0,19,1,0,0,0,2,1,10,2,35,Tirol Werbung (tirol.at) (24)
+bayerischer-wald,mauth-finsterau,"Mauth, Finsterau und Freyung",48,31,22.1,0,31,0,0,0,0,0,0,0,0,31,Bayerischer Wald (tourinfra Loipenmanager) (48)
+kitzbueheler-alpen,hohe-salve,Hohe Salve,18,29,23.0,0,12,0,0,0,0,6,0,4,7,29,Tirol Werbung (tirol.at) (11); Kitzbüheler Alpen Loipenstatus (7)
+zentralschweiz,engelberg,Engelberg,10,29,24.0,0,0,0,0,0,0,10,0,10,9,29,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (10)"
+graubuenden,laax,Laax,12,28,24.9,0,12,0,0,0,0,8,0,8,0,28,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (12)"
+nordschwarzwald,kniebis-freudenstadt,Kniebis und Freudenstadt,15,28,25.8,0,1,0,0,0,0,4,0,15,8,28,Loipenförderverein Freudenstadt (Loipenbericht) (12); Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (3)
+eggental,deutschnofen-welschnofen,"Eggental (Deutschnofen, Welschnofen)",11,27,26.7,0,2,11,0,0,0,11,0,3,0,27,Open Data Hub Südtirol (LTS) (11)
+graubuenden,savognin,Savognin,8,27,27.6,0,7,0,0,0,0,6,0,8,6,27,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
+groeden-seiser-alm,alta-badia,Alta Badia,10,27,28.4,0,0,9,0,0,0,9,0,9,0,27,Open Data Hub Südtirol (LTS) (10)
+kitzbueheler-alpen,kitzbuehel,Kitzbühel,16,27,29.3,0,14,0,0,0,0,1,0,12,0,27,Tirol Werbung (tirol.at) (16)
+oberallgaeu,oberstdorf,Oberstdorf,14,27,30.2,0,0,0,1,1,1,9,9,6,0,24,Tourismus Oberstdorf (Wintersportbericht) (14)
+groeden-seiser-alm,seiser-alm,Seiser Alm und Kastelruth,14,26,31.0,0,12,1,0,0,0,1,1,10,1,26,Dolomiti NordicSki (Loipenstatus) (13); Open Data Hub Südtirol (LTS) (1)
+innsbruck-umgebung,innsbruck,Innsbrucker Mittelgebirge,7,26,31.9,0,5,5,0,0,0,5,1,5,5,26,"Innsbruck Tourismus (Wintersportbericht, Intermaps) (5); Tirol Werbung (tirol.at) (2)"
+oberallgaeu,oberstaufen,Oberstaufen,13,26,32.7,0,11,0,0,0,0,4,0,3,8,26,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (13)"
+oberland-arlberg,kaunertal,Kaunertal,9,26,33.6,0,9,4,0,0,0,4,4,1,4,26,Tirol Werbung (tirol.at) (9)
+berner-oberland,kandersteg,Kandersteg,13,25,34.4,0,0,0,0,0,0,12,0,12,1,25,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (13)"
+freiburg,les-paccots-la-veveyse,Les Paccots - La Veveyse,9,25,35.2,0,0,0,0,0,0,8,0,8,9,25,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (9)"
+oberallgaeu,immenstadt,Immenstadt,18,25,36.0,0,2,0,0,0,0,8,0,0,15,25,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (18)"
+seefeld-mieming,seefeld,Seefeld und Scharnitz,47,25,36.8,0,0,4,0,0,0,8,1,6,6,25,Olympiaregion Seefeld (tourinfra Loipenmanager) (28); Tirol Werbung (tirol.at) (14); Olympiaregion Seefeld (Loipenbericht) (5)
+vinschgau-meran,martell,Martelltal und Sulden,8,25,37.7,0,0,8,1,0,0,8,0,8,0,24,Open Data Hub Südtirol (LTS) (8)
+goms,obergoms,Obergoms (Oberwald bis Geschinen),27,24,38.4,0,24,0,0,0,0,0,0,0,0,24,Goms Tourismus (tourinfra Loipenmanager) (27)
+oberallgaeu,hoernerdoerfer,"Hörnerdörfer (Fischen, Obermaiselstein, Bolsterlang, Ofterschwang)",22,24,39.2,0,0,1,0,0,0,15,0,8,0,24,"Tourismus Hörnerdörfer (Schneebericht, Intermaps) (22)"
+osm-miesbacher-land,holzkirchen,Holzkirchen,10,24,40.0,10,10,0,0,0,0,0,0,3,1,24,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (10)"
+alpbachtal-wildschoenau,alpbachtal,Alpbachtal,16,23,40.7,0,2,4,0,0,0,4,4,5,4,23,Tirol Werbung (tirol.at) (11); Alpbachtal Tourismus (Loipenbericht) (5)
+berner-oberland,lenk-im-simmental,Lenk im Simmental,8,23,41.5,0,8,0,0,0,0,7,0,8,0,23,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
+eggental,lavaze,Aldein und Lavazè,12,23,42.2,0,2,8,0,0,0,8,0,5,0,23,Open Data Hub Südtirol (LTS) (12)
+graubuenden,san-bernardino,San Bernardino,8,23,43.0,0,1,0,0,0,0,7,0,7,8,23,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
+oetztal-pitztal,pitztaler-gletscher,Pitztaler Gletscher und Mandarfen,7,23,43.7,0,7,3,0,0,0,3,4,4,2,23,Tirol Werbung (tirol.at) (6); Tourismusverband Pitztal (Tourenportal Langlaufen) (1)
+vinschgau-meran,obervinschgau,Obervinschgau,8,23,44.5,0,2,7,0,0,0,8,0,6,0,23,Open Data Hub Südtirol (LTS) (8)
+berner-oberland,adelboden,Adelboden,10,22,45.2,0,10,0,0,0,0,6,0,6,0,22,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (10)"
+nordschwarzwald,obertal-buhlbach,Obertal und Buhlbach (Baiersbronn),7,22,45.9,0,7,0,0,0,0,1,0,7,7,22,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (7)
+seefeld-mieming,mieming,Mieminger Plateau,25,22,46.6,0,8,0,0,0,0,0,0,14,0,22,"Tirol Werbung (tirol.at) (19); Innsbruck Tourismus (Wintersportbericht, Intermaps) (6)"
+zillertal,zell-gerlos,Zell am Ziller und Gerlos,17,22,47.4,0,8,0,0,0,0,0,0,14,0,22,Tirol Werbung (tirol.at) (17)
+alpbachtal-wildschoenau,wildschoenau,Wildschönau,15,21,48.0,0,15,1,0,0,0,1,1,1,2,21,Tirol Werbung (tirol.at) (12); Wildschönau Tourismus (Öffnungsstatus Loipen) (3)
+nordschwarzwald,bad-peterstal-griesbach,Bad Peterstal-Griesbach,6,21,48.7,3,6,0,0,0,0,0,0,6,6,18,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (6)
+oberallgaeu,kempten,Kempten und Umgebung (Durach),6,21,49.4,0,0,0,0,0,0,6,5,4,6,21,Stadt Kempten (Loipen in Kempten und Umgebung) (6)
+waadtlaender-alpen,st-cergue,St-Cergue,11,21,50.1,0,0,0,0,0,0,10,1,10,0,21,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (11)"
+innsbruck-umgebung,sellraintal,Sellraintal,18,20,50.7,0,0,2,0,0,0,2,0,14,2,20,"Tirol Werbung (tirol.at) (12); Innsbruck Tourismus (Wintersportbericht, Intermaps) (6)"
+oberland-arlberg,paznaun,Galtür und Silvretta,26,20,51.4,0,1,3,0,0,0,4,3,6,3,20,"Tirol Werbung (tirol.at) (24); TVB Paznaun-Ischgl (Geöffnete Anlagen, Langlauf) (2)"
+oetztal-pitztal,pitztal,Pitztal,11,20,52.1,0,10,1,0,0,0,1,2,3,3,20,Tirol Werbung (tirol.at) (8); Tourismusverband Pitztal (Tourenportal Langlaufen) (2); TVB Tiroler Oberland (Geöffnete Einrichtungen) (1)
+ostschweiz,toggenburg,Toggenburg,14,20,52.7,0,0,0,0,0,0,9,0,11,0,20,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (14)"
+schwaebische-alb,hohenstein,Hohenstein (Ödenwaldstetten),4,20,53.4,4,4,0,0,0,0,0,4,4,4,12,Stadt Muensingen Tourismus (Langlaufloipen) (4)
+wallis,aletsch-arena,Aletsch Arena,5,20,54.0,5,5,0,0,0,0,5,0,5,0,10,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
+wallis,saas-grund,Saas-Grund,7,20,54.7,0,7,0,0,0,0,7,0,6,0,20,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (7)"
+bayerischer-wald,dreisessel-neureichenau,"Dreisessel, Neureichenau und Wegscheid",22,19,55.3,0,19,0,0,0,0,0,0,0,0,19,Bayerischer Wald (tourinfra Loipenmanager) (22)
+drei-zinnen,toblach,Toblach,22,19,55.9,0,1,3,0,1,1,3,1,8,1,17,Dolomiti NordicSki (Loipenstatus) (19); Open Data Hub Südtirol (LTS) (3)
+tegernseer-tal,waakirchen,Waakirchen,7,19,56.5,6,7,0,0,0,0,0,0,6,0,19,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (7)"
+wuerttembergisches-allgaeu,isny,Isny und Maierhöfen,12,19,57.1,0,2,0,0,0,0,0,0,5,12,19,Isny Marketing (Schneehöhen- und Loipenbericht) (12)
+ausserfern,zugspitz-arena,Tiroler Zugspitz Arena,18,18,57.7,0,5,0,0,0,0,1,1,10,1,18,"Tirol Werbung (tirol.at) (17); Zugspitz Arena Tourismus (Wintersportbericht, Intermaps) (1)"
+bayerisches-inntal,oberaudorf,Oberaudorf,6,18,58.3,0,0,0,0,0,0,6,0,6,6,18,Tourismus Oberaudorf (Handdaten) (6)
+jura-drei-seen-land,les-breuleux,Les Breuleux,5,18,58.9,0,5,0,0,0,0,4,0,5,4,18,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
+jura-drei-seen-land,saignelegier,Saignelégier,6,18,59.5,0,0,0,0,0,0,6,0,6,6,18,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (6)"
+schlierseer-land,schliersee,"Schliersee (Spitzingsee, Valepper)",7,18,60.1,3,6,0,0,0,0,1,0,7,1,18,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (6); Loipenportal (Stiftung Sicherheit im Skisport, DSV) (1)"
+davos-klosters,davos,Davos,26,17,60.6,0,17,0,0,0,0,0,0,0,0,17,Destination Davos Klosters (tourinfra Loipenmanager) (26)
+oberland-arlberg,tiroler-oberland,Nauders und Tiroler Oberland,14,16,61.1,0,4,0,0,0,0,0,0,8,4,16,"Tirol Werbung (tirol.at) (10); TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen) (4)"
+ostallgaeu,pfronten,Pfronten,10,16,61.7,0,2,0,0,0,0,2,0,4,8,16,Pfronten Tourismus (Wintersportbericht) (10)
+achensee-karwendel,achensee,Achensee,12,15,62.1,0,4,1,0,0,0,1,1,3,5,15,Tirol Werbung (tirol.at) (12)
+alpenwelt-karwendel,wallgau,Wallgau,6,15,62.6,0,0,0,0,0,0,3,0,6,6,15,Alpenwelt Karwendel (Loipenbericht) (6)
+groeden-seiser-alm,groeden,Gröden,15,15,63.1,0,0,4,0,0,0,4,1,4,2,15,Dolomiti NordicSki (Loipenstatus) (11); Open Data Hub Südtirol (LTS) (4)
+ostallgaeu,fuessen,"Füssen, Weißensee und Hopfen am See",3,15,63.6,0,0,3,0,0,0,3,3,3,3,15,Füssen Tourismus und Marketing (Aktuelle Loipen-Info) (3)
+osttirol,osttirol-lienz,Lienz und Lienzer Dolomiten,7,15,64.1,0,7,2,0,0,0,2,2,1,1,15,Tirol Werbung (tirol.at) (7)
+schwaebische-alb,gomadingen,Gomadingen,3,15,64.6,3,3,0,0,0,0,0,3,3,3,9,Stadt Muensingen Tourismus (Langlaufloipen) (3)
+alpenwelt-karwendel,kruen-klais,Krün und Klais,8,14,65.0,0,0,0,0,0,0,1,0,6,7,14,Alpenwelt Karwendel (Loipenbericht) (8)
+ausserfern,jungholz,Jungholz und Schattwald,4,14,65.5,0,0,3,0,0,0,3,3,2,3,14,Tirol Werbung (tirol.at) (4)
+cortina-comelico,cortina,Cortina d'Ampezzo,2,14,66.0,2,2,0,0,2,2,0,2,2,2,6,Dolomiti NordicSki (Loipenstatus) (2)
+eisacktal-wipptal,ratschings,Ratschings und Ridnaun,4,14,66.4,0,4,4,0,0,0,4,0,2,0,14,Open Data Hub Südtirol (LTS) (4)
+frankenwald,schwarzenbach-am-wald,Schwarzenbach am Wald,7,14,66.9,7,7,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (7)
+innsbruck-umgebung,hall-wattens,Hall-Wattens,10,13,67.3,0,6,0,0,0,0,0,0,6,1,13,"Tirol Werbung (tirol.at) (6); Innsbruck Tourismus (Wintersportbericht, Intermaps) (4)"
+seefeld-mieming,leutasch,Leutasch,22,13,67.7,0,0,3,0,0,0,1,2,5,2,13,Olympiaregion Seefeld (tourinfra Loipenmanager) (14); Tirol Werbung (tirol.at) (7); Olympiaregion Seefeld (Loipenbericht) (1)
+bayerischer-wald,bodenmais,Bodenmais und Bretterschachten,31,12,68.1,0,12,0,0,0,0,0,0,0,0,12,Bayerischer Wald (tourinfra Loipenmanager) (31)
+frankenwald,presseck,Presseck,6,12,68.5,6,6,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (6)
+fuschlseeregion,faistenau,Faistenau,4,12,68.9,0,0,0,0,0,0,3,2,4,3,12,Langlaufdorf Faistenau / Hintersee (4)
+jura-drei-seen-land,la-chaux-de-fonds,La Chaux-de-Fonds,3,12,69.3,0,3,0,0,0,0,3,0,3,3,12,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+osm-miesbacher-land,valley,Valley,4,12,69.7,4,4,0,0,0,0,0,0,0,4,12,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (4)"
+ostschweiz,braunwald,Braunwald,3,12,70.1,3,3,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+vinschgau-meran,reschen,Reschenpass und Langtaufers,5,12,70.5,0,0,4,0,0,0,4,0,4,0,12,Open Data Hub Südtirol (LTS) (5)
+wallis,leukerbad,Leukerbad,8,12,70.8,0,0,0,0,0,0,5,0,7,0,12,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (8)"
+zentralschweiz,stoos,Stoos,3,12,71.2,3,3,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+eisacktal-wipptal,sarntal,Sarntal,4,11,71.6,0,2,4,0,0,0,4,0,1,0,11,Open Data Hub Südtirol (LTS) (4)
+groeden-seiser-alm,villnoess,Villnöss und Lüsen,4,11,72.0,0,1,4,0,0,0,4,0,2,0,11,Open Data Hub Südtirol (LTS) (4)
+osttirol,obertilliach,Obertilliach,11,11,72.3,0,11,0,0,0,0,0,0,0,0,11,Tirol Werbung (tirol.at) (11)
+pustertal,gitschberg-jochtal,Gitschberg Jochtal,5,11,72.7,0,0,4,0,0,0,4,0,3,0,11,Open Data Hub Südtirol (LTS) (5)
+vinschgau-meran,passeier,Passeiertal und Meran 2000,3,11,73.0,0,2,3,0,0,0,3,0,3,0,11,Open Data Hub Südtirol (LTS) (3)
+frankenwald,bad-steben,Bad Steben,5,10,73.4,5,5,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (5)
+frankenwald,grafengehaig,Grafengehaig (Walberngrüner Gletscher),5,10,73.7,5,5,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (5)
+frankenwald,helmbrechts,Helmbrechts (Wüstenselbitz),5,10,74.0,5,5,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (5)
+nordschwarzwald,baiersbronn-seebach,Baiersbronn: Ruhestein und Seebach,4,10,74.3,0,4,0,0,0,0,0,0,4,2,10,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
+pustertal,ahrntal,Tauferer Ahrntal,4,10,74.7,0,0,0,3,1,1,0,2,1,2,5,Dolomiti NordicSki (Loipenstatus) (4)
+vinschgau-meran,schnals,Schnalstal,2,10,75.0,2,2,2,0,0,0,2,0,2,0,6,Open Data Hub Südtirol (LTS) (2)
+ausserfern,berwang,Berwang,15,9,75.3,0,6,0,0,0,0,0,0,3,0,9,Tirol Werbung (tirol.at) (15)
+bayerischer-wald,nationalpark-grafenau,"Nationalpark (Spiegelau, Neuschönau, Grafenau)",31,9,75.6,0,9,0,0,0,0,0,0,0,0,9,Bayerischer Wald (tourinfra Loipenmanager) (31)
+freiburg,charmey,Charmey,3,9,75.9,0,0,0,0,0,0,3,0,3,3,9,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+oberallgaeu,balderschwang,Balderschwang,4,9,76.2,0,3,0,0,0,0,2,0,4,0,9,"Tourismus Hörnerdörfer (Schneebericht, Intermaps) (4)"
+ostschweiz,flumserberg,Flumserberg,5,9,76.4,0,0,0,0,0,0,5,0,4,0,9,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (5)"
+osttirol,hochpustertal,Sillian und Hochpustertal,10,9,76.7,0,6,1,0,0,0,0,1,1,0,9,Tirol Werbung (tirol.at) (10)
+tegernseer-tal,kreuth,Kreuth,11,9,77.0,0,0,0,0,0,0,0,0,9,0,9,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (11)"
+zentralschweiz,rigi,Rigi,4,9,77.3,0,0,1,0,0,0,4,0,4,0,9,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
+ausserfern,reutte,Reutte,13,8,77.6,0,7,0,0,0,0,0,0,1,0,8,Tirol Werbung (tirol.at) (13)
+bayerischer-wald,zwiesel-eisenstein,"Zwiesel, Bayerisch Eisenstein und Frauenau",37,8,77.9,0,8,0,0,0,0,0,0,0,0,8,Bayerischer Wald (tourinfra Loipenmanager) (37)
+berner-oberland,sigriswil,Sigriswil,2,8,78.1,0,0,2,0,0,0,2,0,2,2,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
+engadin,oberengadin-seen,"Maloja, Sils und Silvaplana",35,8,78.4,0,8,0,0,0,0,0,0,0,0,8,Engadin Tourismus (tourinfra Loipenmanager) (35)
+frankenwald,teuschnitz,Teuschnitz,4,8,78.6,4,4,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (4)
+graubuenden,brigels,Brigels,3,8,78.9,0,0,0,0,0,0,3,0,3,2,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+jura-drei-seen-land,les-genevez,Les Genevez,4,8,79.2,0,0,0,0,0,0,4,0,4,0,8,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
+kaiserwinkl,koessen,Kössen,10,8,79.4,0,2,1,0,0,0,1,1,2,1,8,Tirol Werbung (tirol.at) (10)
+murau,murau-stadt,Murau,4,8,79.7,0,4,0,0,1,1,0,2,0,0,6,Steiermark Tourismus (Tourenportal Langlauf) (4)
+osm-miesbacher-land,warngau,Warngau,3,8,79.9,3,3,0,0,0,0,0,0,1,1,8,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (3)"
+achensee-karwendel,silberregion-karwendel,Silberregion Karwendel,6,7,80.2,0,4,0,0,0,0,0,0,3,0,7,Tirol Werbung (tirol.at) (6)
+ausserfern,lechtal,Oberes Lechtal,16,7,80.4,0,5,0,0,0,0,2,0,0,0,7,Tirol Werbung (tirol.at) (16)
+bayerischer-wald,hohenbogen-furth,"Hohenbogen, Furth im Wald und Waldmünchen",22,7,80.6,0,7,0,0,0,0,0,0,0,0,7,Bayerischer Wald (tourinfra Loipenmanager) (22)
+fichtelgebirge,waldstein,Waldstein und Weißenstadt,16,7,80.8,0,7,0,0,0,0,0,0,0,0,7,Fichtelgebirge (tourinfra Loipenmanager) (16)
+kufsteinerland,ebbs,Ebbs,2,7,81.1,0,2,1,0,0,0,1,1,1,1,7,Kufsteinerland (Schneebericht) (2)
+lipizzanerheimat,hebalm,Hebalm,3,7,81.3,3,3,0,0,0,0,0,1,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (3)
+nassfeld-gailtal,gitschtal,Gitschtal,1,7,81.5,1,1,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
+nordschwarzwald,forbach-herrenwies,Forbach und Herrenwies,4,7,81.8,0,0,0,0,0,0,0,0,4,3,7,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
+zentralschweiz,soerenberg,Sörenberg,4,7,82.0,0,0,0,0,0,0,4,0,3,0,7,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (4)"
+zillertal,zillertal-fuegen,Fügen und Hochfügen,5,7,82.2,0,2,0,0,0,0,0,0,5,0,7,Tirol Werbung (tirol.at) (5)
+eisacktal-wipptal,pfitsch,Sterzing und Pfitsch,2,6,82.4,0,2,2,0,0,0,2,0,0,0,6,Open Data Hub Südtirol (LTS) (2)
+engadin,zuoz-s-chanf,"Zuoz, S-chanf und La Punt",13,6,82.6,0,6,0,0,0,0,0,0,0,0,6,Engadin Tourismus (tourinfra Loipenmanager) (13)
+frankenwald,steinbach-am-wald,Steinbach am Wald,3,6,82.8,3,3,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (3)
+graubuenden,samnaun,Samnaun,2,6,83.0,0,2,0,0,0,0,2,0,2,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
+kufsteinerland,langkampfen,Langkampfen,2,6,83.2,0,2,0,0,0,0,1,1,1,1,6,Kufsteinerland (Schneebericht) (1); Tirol Werbung (tirol.at) (1)
+kufsteinerland,thiersee,Thiersee,3,6,83.4,0,0,1,0,0,0,1,1,1,2,6,Kufsteinerland (Schneebericht) (2); Tirol Werbung (tirol.at) (1)
+nassfeld-gailtal,dellach-gailtal,Dellach im Gailtal,1,6,83.6,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
+nassfeld-gailtal,hermagor,Hermagor (Nassfeld-Pressegger See),1,6,83.8,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
+nassfeld-gailtal,kirchbach,Kirchbach im Gailtal,1,6,84.0,0,1,1,0,0,0,1,1,1,1,6,Nassfeld-Pressegger See (Wintersportbericht) (1)
+oetztal-pitztal,imst,Imst,2,6,84.2,0,0,1,0,0,0,1,1,2,1,6,Tirol Werbung (tirol.at) (2)
+oetztal-pitztal,oetztal,"Ötztal (Längenfeld, Umhausen)",19,6,84.4,0,0,0,0,0,0,0,0,3,3,6,Tirol Werbung (tirol.at) (16); Ötztal Tourismus (Loipen-Detailseiten) (3)
+ostschweiz,amden-arvenbueel,Amden Arvenbüel,3,6,84.6,0,0,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+osttirol,defereggental,Defereggental,19,6,84.8,0,6,0,0,0,0,0,0,0,0,6,Tirol Werbung (tirol.at) (19)
+schladming-dachstein,grimming-donnersbachtal,Grimming-Donnersbachtal,5,6,85.0,0,5,0,0,0,0,0,1,0,0,6,Steiermark Tourismus (Tourenportal Langlauf) (5)
+schladming-dachstein,ramsau-am-dachstein,Ramsau am Dachstein,46,6,85.1,0,6,0,0,0,0,0,0,0,0,6,Ramsau am Dachstein (tourinfra Loipenmanager) (44); Steiermark Tourismus (Tourenportal Langlauf) (2)
+schwaebische-alb,st-johann-alb,St. Johann (Alb),2,6,85.3,0,0,0,0,0,0,0,2,2,2,6,Stadt Muensingen Tourismus (Langlaufloipen) (2)
+vinschgau-meran,ulten,Ultental,2,6,85.5,0,0,2,1,0,0,2,0,1,0,5,Open Data Hub Südtirol (LTS) (2)
+wallis,grimentz-zinal-anniviers,Grimentz-Zinal /Anniviers,3,6,85.7,0,0,0,0,0,0,3,0,3,0,6,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+ausserfern,stanzach,"Unteres Lechtal (Stanzach, Elmen)",13,5,85.9,0,5,0,0,0,0,0,0,0,0,5,Tirol Werbung (tirol.at) (13)
+ausserfern,tannheimer-tal,Tannheimer Tal,24,5,86.1,0,0,1,0,0,0,1,1,1,1,5,Tourismusverband Tannheimer Tal (Loipenbericht) (21); Tirol Werbung (tirol.at) (3)
+eisacktal-wipptal,ritten-villanders,Ritten und Villanders,3,5,86.2,0,0,2,0,0,0,2,0,1,0,5,Open Data Hub Südtirol (LTS) (3)
+fichtelgebirge,kornberg,"Kornberg (Schönwald, Marktleuthen)",6,5,86.4,0,5,0,0,0,0,0,0,0,0,5,Fichtelgebirge (tourinfra Loipenmanager) (6)
+frankenwald,tettau,Tettau,2,5,86.5,2,2,0,0,0,0,0,0,1,0,1,Frankenwald (tourinfra Loipenmanager) (2)
+kitzbueheler-alpen,st-johann-in-tirol,St. Johann in Tirol,23,5,86.7,0,4,0,0,0,0,0,0,1,0,5,Tirol Werbung (tirol.at) (22); Kitzbüheler Alpen Loipenstatus (1)
+nassfeld-gailtal,koetschach-mauthen,Kötschach-Mauthen,1,5,86.9,0,0,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
+nordschwarzwald,unterstmatt,Unterstmatt (Hornisgrinde),4,5,87.0,0,0,0,0,0,0,0,0,2,3,5,Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) (4)
+oberallgaeu,blaichach,Blaichach,4,5,87.2,0,0,0,0,0,0,0,0,2,3,5,"Loipenportal (Stiftung Sicherheit im Skisport, DSV) (4)"
+osm-franken,osm-hegendorf,Hegendorf (Loipennetz aus OpenStreetMap),1,5,87.4,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-franken,osm-leinburg,Leinburg (Loipennetz aus OpenStreetMap),1,5,87.5,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-franken,osm-ohlangen,Ohlangen (Loipennetz aus OpenStreetMap),1,5,87.7,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-elbersreuth,Elbersreuth (Loipennetz aus OpenStreetMap),1,5,87.9,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-oberpfalz,osm-hogen,Högen (Loipennetz aus OpenStreetMap),1,5,88.0,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-oberpfalz,osm-richt,Richt (Loipennetz aus OpenStreetMap),1,5,88.2,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-oberpfalz,osm-riedelhof,Riedelhof (Loipennetz aus OpenStreetMap),1,5,88.3,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rosenheimer-land,osm-atzing,Atzing (Loipennetz aus OpenStreetMap),1,5,88.5,1,1,0,0,0,0,1,1,0,1,5,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-egenried,Egenried (Loipennetz aus OpenStreetMap),1,5,88.7,1,1,0,0,0,0,1,1,0,1,3,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+weissensee,weissensee-techendorf,Weissensee,1,5,88.8,0,0,1,0,0,0,1,1,1,1,5,Nassfeld-Pressegger See (Wintersportbericht) (1)
+zentralschweiz,melchsee-frutt,Melchsee-Frutt,2,5,89.0,0,2,0,0,0,0,1,0,2,0,5,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
+achensee-karwendel,steinberg-rofan,Steinberg am Rofan,11,4,89.1,0,0,0,0,0,0,0,0,2,2,4,Tirol Werbung (tirol.at) (11)
+ausserfern,weissenbach,Weißenbach am Lech,5,4,89.3,0,4,0,0,0,0,0,0,0,0,4,Tirol Werbung (tirol.at) (5)
+bayerischer-wald,sankt-englmar,Sankt Englmar und Grandsberg,13,4,89.4,0,4,0,0,0,0,0,0,0,0,4,Bayerischer Wald (tourinfra Loipenmanager) (13)
+berchtesgadener-land,berchtesgaden,Berchtesgaden,2,4,89.5,0,0,0,0,0,0,1,1,1,1,4,Bergerlebnis Berchtesgaden (2)
+berner-oberland,brienz-axalp,Brienz - Axalp,2,4,89.6,0,0,0,0,0,0,2,0,2,0,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
+berner-oberland,grindelwald,Grindelwald,2,4,89.8,0,0,0,0,0,0,2,0,2,0,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (2)"
+berner-oberland,jaunpass-boltigen,Jaunpass - Boltigen,1,4,89.9,0,1,0,0,0,0,1,0,1,1,4,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+drei-zinnen,niederdorf,Niederdorf,5,4,90.0,0,4,0,0,0,0,0,0,0,0,4,Dolomiti NordicSki (Loipenstatus) (5)
+eisacktal-wipptal,gossensass,Gossensass und Brenner,2,4,90.2,0,0,2,0,0,0,2,0,0,0,4,Open Data Hub Südtirol (LTS) (2)
+engadin,st-moritz,St. Moritz und Celerina,15,4,90.3,0,4,0,0,0,0,0,0,0,0,4,Engadin Tourismus (tourinfra Loipenmanager) (15)
+engadin,zernez,Zernez,10,4,90.4,0,1,0,0,0,0,0,0,3,0,4,Engadin Tourismus (tourinfra Loipenmanager) (10)
+frankenwald,geroldsgruen,Geroldsgrün,2,4,90.6,2,2,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (2)
+frankenwald,naila,Naila,2,4,90.7,2,2,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (2)
+frankenwald,nordhalben,Nordhalben,2,4,90.8,2,2,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (2)
+frankenwald,pressig,Pressig,2,4,90.9,2,2,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (2)
+frankenwald,selbitz,Selbitz,2,4,91.1,2,2,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (2)
+kitzbueheler-alpen,brixental,Brixental,4,4,91.2,0,4,0,0,0,0,0,0,0,0,4,Tirol Werbung (tirol.at) (4)
+oberallgaeu,wertach,Wertach,3,4,91.3,0,0,0,0,0,0,0,0,2,2,4,Tourist-Info Wertach (Wintersportbericht) (3)
+oberland-arlberg,serfaus-fiss-ladis,Serfaus-Fiss-Ladis,7,4,91.5,0,3,0,0,0,0,0,0,1,0,4,Tirol Werbung (tirol.at) (7)
+osm-franken,osm-riegelstein,Riegelstein (Loipennetz aus OpenStreetMap),1,4,91.6,1,1,0,0,0,0,1,1,0,0,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-brux,Brüx (Loipennetz aus OpenStreetMap),1,4,91.7,1,1,0,0,0,0,1,0,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-fassmannsreuth,Faßmannsreuth (Loipennetz aus OpenStreetMap),1,4,91.9,1,1,0,0,0,0,1,0,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-schwarzenbach-am-wald,Schwarzenbach am Wald (Loipennetz aus OpenStreetMap),1,4,92.0,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-miesbacher-land,weyarn,Frankenwald,1,4,92.1,1,1,0,0,0,0,0,0,1,1,4,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
+osm-spessart,osm-waldzell,Waldzell (Loipennetz aus OpenStreetMap),1,4,92.2,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-amerdingen,Amerdingen (Loipennetz aus OpenStreetMap),1,4,92.4,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-peiting,Peiting (Loipennetz aus OpenStreetMap),1,4,92.5,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-sauerlach,Sauerlach (Loipennetz aus OpenStreetMap),1,4,92.6,1,1,0,0,0,0,0,1,0,1,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+pustertal,kronplatz,Bruneck und Kronplatz,1,4,92.8,0,1,1,0,0,0,1,0,1,0,4,Open Data Hub Südtirol (LTS) (1)
+pustertal,st-vigil,St. Vigil in Enneberg,2,4,92.9,0,0,2,0,0,0,2,0,0,0,4,Open Data Hub Südtirol (LTS) (2)
+wilder-kaiser,ellmau,Ellmau,3,4,93.0,0,1,0,0,0,0,0,0,2,1,4,Tirol Werbung (tirol.at) (3)
+zillertal,mayrhofen,Mayrhofen und Hippach,11,4,93.2,0,4,0,0,0,0,0,0,0,0,4,Tirol Werbung (tirol.at) (11)
+zwei-seen-land,kochel-walchensee,Kochel am See und Walchensee,2,4,93.3,0,0,0,0,0,0,0,0,2,2,4,"Zwei-Seen-Land (Kochel am See, Walchensee) (2)"
+bayerischer-wald,lamer-winkel,"Lamer Winkel (Arrach, Lohberg, Arnbruck)",13,3,93.4,0,3,0,0,0,0,0,0,0,0,3,Bayerischer Wald (tourinfra Loipenmanager) (13)
+bayerischer-wald,schoefweg-dreiburgenland,Schöfweg und Dreiburgenland,14,3,93.5,0,3,0,0,0,0,0,0,0,0,3,Bayerischer Wald (tourinfra Loipenmanager) (14)
+bayerischer-wald,vorderer-bayerischer-wald,"Vorderer Bayerischer Wald (Falkenstein, Brennberg)",11,3,93.6,0,3,0,0,0,0,0,0,0,0,3,Bayerischer Wald (tourinfra Loipenmanager) (11)
+berner-oberland,heimenschwand,Heimenschwand,1,3,93.7,1,1,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+engadin,pontresina,Pontresina,25,3,93.8,0,3,0,0,0,0,0,0,0,0,3,Engadin Tourismus (tourinfra Loipenmanager) (25)
+engadin,samedan-bever,Samedan und Bever,10,3,93.9,0,3,0,0,0,0,0,0,0,0,3,Engadin Tourismus (tourinfra Loipenmanager) (10)
+fichtelgebirge,koesseine-luisenburg,"Kösseine und Luisenburg (Tröstau, Wunsiedel)",14,3,94.0,0,3,0,0,0,0,0,0,0,0,3,Fichtelgebirge (tourinfra Loipenmanager) (14)
+fuschlseeregion,hintersee,Hintersee,1,3,94.1,1,1,0,0,0,0,0,0,1,0,1,Langlaufdorf Faistenau / Hintersee (1)
+graubuenden,gruesch-danusa,Grüsch-Danusa,1,3,94.2,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+hochsteiermark,wildalpen,Wildalpen,3,3,94.3,0,3,0,0,0,0,0,0,0,0,3,Steiermark Tourismus (Tourenportal Langlauf) (3)
+murau,krakau,Krakau,1,3,94.4,1,1,0,0,0,0,0,1,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
+osm-franken,osm-bondorf,Bondorf (Loipennetz aus OpenStreetMap),1,3,94.5,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-nordhalben,Nordhalben (Loipennetz aus OpenStreetMap),1,3,94.6,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-reichenbach,Reichenbach (Loipennetz aus OpenStreetMap),1,3,94.7,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-miesbacher-land,otterfing,Otterfing,1,3,94.8,0,1,0,0,0,0,0,0,1,1,3,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
+osm-oberpfalz,osm-altglashutte,Altglashütte (Loipennetz aus OpenStreetMap),1,3,94.9,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-oberpfalz,osm-traunfeld,Traunfeld (Loipennetz aus OpenStreetMap),1,3,95.0,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rhoen,osm-oberwildflecken,Oberwildflecken (Loipennetz aus OpenStreetMap),1,3,95.0,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-spessart,osm-habichsthal,Habichsthal (Loipennetz aus OpenStreetMap),1,3,95.1,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-baierbrunn,Baierbrunn (Loipennetz aus OpenStreetMap),1,3,95.2,1,1,0,0,0,0,1,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-glonn,Glonn (Loipennetz aus OpenStreetMap),1,3,95.3,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-niederpframmern,Niederpframmern (Loipennetz aus OpenStreetMap),1,3,95.4,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-obermuhlhausen,Obermühlhausen (Loipennetz aus OpenStreetMap),1,3,95.5,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-schoffelding,Schöffelding (Loipennetz aus OpenStreetMap),1,3,95.6,1,1,0,0,0,0,0,1,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-winzer,Winzer (Loipennetz aus OpenStreetMap),1,3,95.7,1,1,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+oststeiermark,st-jakob-im-walde,St. Jakob im Walde,5,3,95.8,0,3,0,0,0,0,0,0,0,0,3,Steiermark Tourismus (Tourenportal Langlauf) (5)
+waadtlaender-alpen,rougemont-videmanette,Rougemont - Videmanette,1,3,95.9,0,0,0,0,0,0,1,0,1,1,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+zentralschweiz,moerlialp-giswil,Mörlialp - Giswil,1,3,96.0,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+zentralschweiz,mythenregion,Mythenregion,1,3,96.1,0,1,0,0,0,0,1,0,1,0,3,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+alpenwelt-karwendel,mittenwald,Mittenwald,1,2,96.2,0,0,0,0,0,0,0,0,1,1,2,Alpenwelt Karwendel (Loipenbericht) (1)
+ammergauer-alpen,unterammergau-saulgrub,Unterammergau und Saulgrub,9,2,96.3,0,2,0,0,0,0,0,0,0,0,2,Ammergauer Alpen (tourinfra Loipenmanager) (9)
+ausserfern,namlos,Namlos und Bschlabs,3,2,96.3,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (3)
+ausserfern,warth,Warth am Lech,4,2,96.4,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (4)
+bayerischer-wald,rusel-deggendorf,Rusel und Oberbreitenau (Deggendorf),11,2,96.4,0,2,0,0,0,0,0,0,0,0,2,Bayerischer Wald (tourinfra Loipenmanager) (11)
+berner-oberland,bumbach-schangnau,Bumbach / Schangnau,1,2,96.5,0,1,0,0,0,0,0,0,0,1,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,elsigen-metsch,Elsigen - Metsch,1,2,96.6,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,kiental-ramslauenen,Kiental-Ramslauenen,1,2,96.6,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+drei-zinnen,prags,Prags,9,2,96.7,0,2,0,0,0,0,0,0,0,0,2,Dolomiti NordicSki (Loipenstatus) (9)
+drei-zinnen,sexten,Sexten,11,2,96.8,0,1,0,1,0,0,0,0,0,0,1,Dolomiti NordicSki (Loipenstatus) (11)
+frankenwald,lichtenberg,Lichtenberg (Oberfranken),1,2,96.8,1,1,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (1)
+frankenwald,marktrodach,Marktrodach (Radspitz),1,2,96.9,1,1,0,0,0,0,0,0,0,0,0,Frankenwald (tourinfra Loipenmanager) (1)
+gesaeuse,ardning,Ardning,1,2,97.0,0,1,0,0,0,0,0,1,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (1)
+graubuenden,tschiertschen,Tschiertschen,1,2,97.0,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+innsbruck-umgebung,stubaier-gletscher,Stubaier Gletscher,2,2,97.1,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (2)
+kaiserwinkl,schwendt,Schwendt,4,2,97.2,0,1,0,0,0,0,0,0,0,1,2,Tirol Werbung (tirol.at) (4)
+kitzbueheler-alpen,jochberg,Jochberg und Pass Thurn,1,2,97.2,0,0,0,0,0,0,1,0,1,0,2,Tirol Werbung (tirol.at) (1)
+kufsteinerland,kufstein,Kufstein,7,2,97.3,0,2,0,0,0,0,0,0,0,0,2,Kufsteinerland (Schneebericht) (7)
+leitzachtal,bayrischzell,Bayrischzell,12,2,97.4,0,0,0,0,0,0,0,0,1,1,2,"Bayrischzell Tourismus (9); Tirol Werbung (tirol.at) (2); Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (1)"
+murau,lachtal,Lachtal (Oberwölz),1,2,97.4,1,1,0,0,0,0,0,0,0,0,0,Steiermark Tourismus (Tourenportal Langlauf) (1)
+murau,st-peter-am-kammersberg,St. Peter am Kammersberg,1,2,97.5,1,1,0,0,0,0,0,0,0,0,0,Steiermark Tourismus (Tourenportal Langlauf) (1)
+murau,turracher-hoehe,Turracher Höhe,3,2,97.6,0,0,0,0,0,0,0,2,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (3)
+oetztal-pitztal,soelden,Sölden,2,2,97.6,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (2)
+oetztal-pitztal,vent,Vent,2,2,97.7,0,0,0,0,0,0,0,0,1,1,2,Tirol Werbung (tirol.at) (2)
+osm-franken,osm-oberhochstatt,Oberhochstatt (Loipennetz aus OpenStreetMap),1,2,97.8,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-frankenwald,osm-kleintettau,Kleintettau (Loipennetz aus OpenStreetMap),1,2,97.8,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-miesbacher-land,osm-holzkirchen,Holzkirchen (Loipennetz aus OpenStreetMap),1,2,97.9,1,1,0,0,0,0,0,0,0,0,2,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-oberpfalz,osm-letzau,Letzau (Loipennetz aus OpenStreetMap),1,2,97.9,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rhoen,osm-riedenberg,Riedenberg (Loipennetz aus OpenStreetMap),1,2,98.0,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rhoen,osm-roth,Roth (Loipennetz aus OpenStreetMap),1,2,98.1,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-hohenkirchen-siegertsbrunn,Höhenkirchen-Siegertsbrunn (Loipennetz aus OpenStreetMap),1,2,98.1,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-lauterbach,Lauterbach (Loipennetz aus OpenStreetMap),1,2,98.2,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-voralpenland,osm-oberdiessen,Oberdießen (Loipennetz aus OpenStreetMap),1,2,98.3,1,1,0,0,0,0,0,0,0,0,0,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osttirol,kals,Kals am Großglockner,8,2,98.3,0,0,1,0,0,0,0,0,1,0,2,Tirol Werbung (tirol.at) (8)
+priental,sachrang,Sachrang,4,2,98.4,0,0,0,0,0,0,0,0,2,0,2,Aschau i. Chiemgau Schneebericht (4)
+schladming-dachstein,haus-im-ennstal,Haus im Ennstal,1,2,98.5,0,1,0,0,0,0,0,1,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (1)
+schladming-dachstein,schladming,Schladming,2,2,98.5,0,2,0,0,0,0,0,0,0,0,2,Steiermark Tourismus (Tourenportal Langlauf) (2)
+waadtlaender-alpen,les-pleiades,Les Pléiades,1,2,98.6,0,1,0,0,0,0,0,0,0,1,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+wallis,blatten-belalp,Blatten-Belalp,1,2,98.7,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+wallis,lauchernalp-loetschental,Lauchernalp-Lötschental,3,2,98.7,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (3)"
+wallis,simplon,Simplon,1,2,98.8,0,0,0,0,0,0,1,0,1,0,2,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+wilder-kaiser,soell,Söll,4,2,98.9,0,2,0,0,0,0,0,0,0,0,2,Tirol Werbung (tirol.at) (4)
+ausseerland,bad-mitterndorf,Bad Mitterndorf und Tauplitz,22,1,98.9,0,0,0,0,0,0,0,1,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (22)
+bayerischer-wald,buechlberg,Büchlberg (Passauer Land),1,1,98.9,0,1,0,0,0,0,0,0,0,0,1,Passauer Land (tourinfra Loipenmanager) (1)
+bayerischer-wald,geiersberg,Geiersberg (Passauer Land),1,1,99.0,0,1,0,0,0,0,0,0,0,0,1,Passauer Land (tourinfra Loipenmanager) (1)
+berchtesgadener-land,schoenau-am-koenigssee,Schönau a. Königssee,1,1,99.0,0,1,0,0,0,0,0,0,0,0,1,Bergerlebnis Berchtesgaden (1)
+berner-oberland,aeschi-aeschiried,Aeschi / Aeschiried,1,1,99.0,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,eriz,Eriz,1,1,99.1,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,gadmen,Gadmen,1,1,99.1,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,gstaad,Gstaad,1,1,99.1,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+berner-oberland,zweisimmen-sparenmoos,Zweisimmen - Sparenmoos,1,1,99.2,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+fichtelgebirge,ochsenkopf,"Ochsenkopf (Bischofsgrün, Fichtelberg, Warmensteinach)",31,1,99.2,0,1,0,0,0,0,0,0,0,0,1,Fichtelgebirge (tourinfra Loipenmanager) (31)
+fichtelgebirge,steinwald,Steinwald,8,1,99.2,0,1,0,0,0,0,0,0,0,0,1,Fichtelgebirge (tourinfra Loipenmanager) (8)
+fraenkische-schweiz,pegnitz,Pegnitz,3,1,99.3,0,1,0,0,0,0,0,0,0,0,1,Fränkische Schweiz (tourinfra Loipenmanager) (3)
+gesaeuse,admont,Admont,2,1,99.3,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (2)
+graubuenden,berguen-filisur,Bergün Filisur,1,1,99.3,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+graubuenden,scuol,Scuol (Unterengadin),1,1,99.3,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+graubuenden,val-muestair,Val Müstair,1,1,99.4,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
+hochsteiermark,rettenegg,Rettenegg (Hochwechsel),1,1,99.4,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
+innsbruck-umgebung,stubai,Stubaital,14,1,99.4,0,0,0,0,0,0,0,0,1,0,1,Tirol Werbung (tirol.at) (14)
+innsbruck-umgebung,wipptal,Wipptal,8,1,99.5,0,1,0,0,0,0,0,0,0,0,1,Tirol Werbung (tirol.at) (8)
+kaiserwinkl,walchsee,Walchsee,6,1,99.5,0,0,0,0,0,0,0,0,1,0,1,Tirol Werbung (tirol.at) (6)
+murau,muehlen,Mühlen,1,1,99.5,0,1,0,0,0,0,0,0,0,0,1,Steiermark Tourismus (Tourenportal Langlauf) (1)
+osm-miesbacher-land,osm-spitzingsee,Spitzingsee (Loipennetz aus OpenStreetMap),1,1,99.6,0,1,0,0,0,0,0,0,0,0,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rosenheimer-land,osm-flintsbach-am-inn,Flintsbach am Inn (Loipennetz aus OpenStreetMap),1,1,99.6,0,0,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
+osm-rosenheimer-land,osm-samerberg,Samerberg (Loipennetz aus OpenStreetMap),1,1,99.6,0,0,0,0,0,0,0,0,0,1,1,"Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) (1)"
 ostschweiz,elm,Elm,1,1,99.7,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-osttirol,matrei,Matrei in Osttirol,4,1,99.8,0,0,0,0,0,0,0,0,1,0,1,Tirol Werbung (tirol.at) (4)
+tegernseer-tal,gmund,Gmund,6,1,99.7,0,0,0,0,0,0,0,0,1,0,1,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (6)"
+tegernseer-tal,rottach-egern,Rottach-Egern,7,1,99.7,0,0,0,0,0,0,0,0,1,0,1,"Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) (7)"
 waadtlaender-alpen,glacier-3000,Glacier 3000,1,1,99.8,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 waadtlaender-alpen,les-mosses-la-lecherette,Les Mosses - La Lécherette,1,1,99.8,0,0,0,0,0,0,0,0,0,1,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 waadtlaender-alpen,sainte-croix-les-rasses,Sainte-Croix / Les Rasses,1,1,99.8,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 wallis,moosalpregion-buerchen-toerbel,Moosalpregion Bürchen - Törbel,1,1,99.9,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 wallis,nax-mont-noble,Nax / Mont-Noble,1,1,99.9,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-wallis,saas-fee,Saas-Fee,1,1,99.9,0,0,0,0,1,0,0,0,0,0,0,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 wallis,thyon-4-vallees,Thyon - 4 Vallées,1,1,99.9,0,1,0,0,0,0,0,0,0,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
-wilder-kaiser,going,Going,4,1,100.0,0,0,0,0,0,0,0,0,1,0,1,Tirol Werbung (tirol.at) (4)
+zentralschweiz,langis-glaubenberg,Langis - Glaubenberg,1,1,100.0,0,0,0,0,0,0,0,0,1,0,1,"Schweiz Tourismus (Schneebericht, Daten infosnow.ch) (1)"
 zillertal,tux,Tux,6,1,100.0,0,1,0,0,0,0,0,0,0,0,1,Tirol Werbung (tirol.at) (6)
