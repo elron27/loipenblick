@@ -235,3 +235,8 @@
 
 # Runde 40 (09.12.2026): REO-Cloud, genau die Abfrage des Adapters (Kategorie Langlaufen)
 # (erledigt) tests/fixtures/regionalentwicklung-oberland/2026-12-09/graphql-langlaufen.json https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht scripts/schnappschuss-bodies/reo-langlaufen.json
+
+# Runde 41 (10.12.2026, D28, Nordbayern): tourinfra-Detailseiten mit Parkplatz-Zeile und Schwierigkeit im Text
+tests/fixtures/bayerischer-wald/2026-12-10/details-97621.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97621
+tests/fixtures/bayerischer-wald/2026-12-10/details-97722.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97722
+tests/fixtures/fichtelgebirge/2026-12-10/details-151000.html https://module.tourinfra.com/fichtelgebirge/details.php?id=151000
