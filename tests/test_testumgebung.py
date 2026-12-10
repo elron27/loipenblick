@@ -94,7 +94,7 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
         + 40 + 7 + 7 \
         + 59 + 21 \
         + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 42 + 6 + 26 \
-        + 12 + 39 + 42 + 140 + 2 + 49  # Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Schwäbische Alb, Hochschwarzwald
+        + 12 + 39 + 140 + 2 + 49  # Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Hochschwarzwald (Schwäbische Alb: Sphäre abgelehnt, B30)
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
 
 

@@ -1760,16 +1760,21 @@ quellen:
         Unterstmatt: unterstmatt
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
-  # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter). Keine Erlaubnis angefragt.
+  # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
+  # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser
+  # Einverstaendnis leider NICHT erteilen" (aufwaendig recherchierte Inhalte inkl. Loipenkarte, Besucher sollen die
+  # Informationen beim Urheber abrufen). erlaubnis abgelehnt (B30): nie abrufen, nirgends zeigen, auch nicht in der
+  # Testversion. Adapter und Schnappschuss bleiben nur fuer die Tests; die Loipenliste unten wird nicht uebernommen.
   - key: alb-sphaere
+    enabled: false
     adapter: alb_sphaere
     name: Sphäre-Online Loipen- und Schneebericht Schwäbische Alb
     base_url: http://www.biosphaere-alb.com
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht von Sphäre-Online nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt fehlt (404) = keine Sperre; Quelle ist ein Verlagsbeitrag (Sphäre-Verlag, CopyWrite); Erlaubnis noch nicht angefragt (info@biosphaere-alb.com)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: abgelehnt,
+              hinweis: "Absage per Mail am 10.12.2026 (Felix Fuchs, Redaktion SPHÄRE/alb#entdecken, info@biosphaere-alb.com): keine Einwilligung, Inhalte inkl. Loipenkarte sollen beim Urheber abgerufen werden"}
     config:
       pfad: /wordpress/?p=914
       default_gebiet: westerheim
