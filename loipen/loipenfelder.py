@@ -19,6 +19,10 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
         # Parkgebuehr fuer bereits vorhandene Parkplaetze ohne Gebuehrangabe (z. B. aus OSM ohne fee-Tag), je Gebiet:
         #   parkgebuehr: [{gilt_fuer: [Parkplatzname, ...] oder alle, text: "kostenlos", url: ..., geprueft_am: ..., hinweis: ...}]
+        # Ehrliche Antwort statt "unbekannt" (Stefan 10.12.2026), je Loipe oder je Gebiet:
+        #   keine_angabe: [{felder: [parkgebuehr, schwierigkeit, technik, flutlicht, ...], url: <geprueft bei>, geprueft_am: ...,
+        #                   hinweis: "Quelle X nennt keine Parkgebuehr"}]
+        #   Wirkt nur auf Felder, die sonst unbekannt bleiben; die Seite zeigt "Quelle nennt keine Angabe (geprueft am ...)".
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
 Berechnete Werte (Rundkurs aus dem Verlauf u. a.) kommen aus loipen/ableitung.py (D28).
 
@@ -101,6 +105,11 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
+    for h in quellen:
+        for e in h.get("keine_angabe") or []:
+            beleg = {k: e[k] for k in ("url", "geprueft_am", "hinweis") if e.get(k)}
+            for feld in e.get("felder") or []:
+                d.setdefault("keine_angabe", {}).setdefault(feld, beleg)
     for h in quellen:
         for regel in h.get("parkgebuehr") or []:
             gilt = regel.get("gilt_fuer", "alle")

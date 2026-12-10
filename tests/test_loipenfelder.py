@@ -58,14 +58,16 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
         regeln = h.get("parkgebuehr") or []
         for r in regeln:   # jede Parkgebuehr-Regel hat Beleg, Datum und Text
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
-        if set(h) != {"parkgebuehr"}:
+        for r in h.get("keine_angabe") or []:   # ehrliche Leer-Antwort: Beleg, Datum, Felder
+            assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("felder"), schluessel
+        if not set(h) <= {"parkgebuehr", "keine_angabe"}:
             assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
             assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "url", "geprueft_am", "hinweis"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -98,3 +100,16 @@ def test_d28_parkgebuehr_je_gebiet_fuellt_nur_fehlende_gebuehren():
     assert d["parken"][0]["gebuehr_text"] == "kostenlos" and d["parken"][0]["gebuehr_von"]["url"] == "https://x"
     assert d["parken"][1]["gebuehr_text"] is None                      # nicht genannt
     assert d["parken"][2]["gebuehr_text"].startswith("kostenpflichtig")  # vorhandene Angabe bleibt
+
+
+def test_d28_keine_angabe_mit_beleg_zaehlt_im_pruefskript_als_gefuellt():
+    from loipen.pflichtfelder import unbekannte
+    d = {"schwierigkeit": "unbekannt", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,
+         "status": "offen", "status_klassisch": "offen", "status_skating": "offen", "gespurt_km": 3.0,
+         "parken": [{"name": "P", "lat": 1, "lon": 1, "gebuehr_text": None, "gebuehr_eur_tag": None}]}
+    assert set(unbekannte(d)) == {"schwierigkeit", "parkgebuehr"}
+    hand = {("gebiete", "g"): {"keine_angabe": [{"felder": ["parkgebuehr", "schwierigkeit"], "url": "https://x",
+                                                 "geprueft_am": "2026-12-10", "hinweis": "Ortsseite nennt nichts"}]}}
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert unbekannte(d) == []
+    assert d["keine_angabe"]["parkgebuehr"]["geprueft_am"] == "2026-12-10"
