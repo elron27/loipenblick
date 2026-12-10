@@ -1,6 +1,6 @@
 # Live-Seite mit vermindertem Datensatz (B35)
 
-> Stand 10.12.2026. Zweck: Quellbetreiber sollen in einer Erlaubnis-Mail auf eine echte Seite schauen können. Stefan am 10.12.: Die Seite soll aussehen wie die Live-Seite, nur mit vermindertem Datensatz. Im Code und in der `.env` heißt sie weiter „Vorschau“. Suchmaschinen bleiben gesperrt, bis Stefan `LOIPEN_VORSCHAU_SUCHMASCHINEN=true` setzt.
+> Stand 10.12.2026. Zweck: Quellbetreiber sollen in einer Erlaubnis-Mail auf eine echte Seite schauen können. Stefan am 10.12.: Die Seite soll aussehen wie die Live-Seite, nur mit vermindertem Datensatz. Im Code und in der `.env` heißt sie weiter „Vorschau“. Stefan am 10.12. abends: „wir gehn live“, mit Google an (`LOIPEN_VORSCHAU_SUCHMASCHINEN=true` in der `.env`).
 
 Nicht verwechseln: Der Container `vorschau` in `docker-compose.yml` ist die alte Heimnetz-Ansicht der Testseite (Port 8080). Die kleine öffentliche Vorschau liegt im Heimnetz auf Port 8081 (Container `vorschau-klein`).
 
@@ -51,8 +51,8 @@ Der Thread führt Schritt für Schritt, je Nachricht ein Schritt. Reihenfolge:
 | 5 | netcup: Let's Encrypt für `loipen-blick.de` (und `www.`) einschalten, „HTTP auf HTTPS umleiten“ an | offen |
 | 6 | netcup: `kontakt@loipen-blick.de` als Weiterleitung auf dein Postfach, Testmail schicken | offen |
 | 7 | netcup: eigenes FTP-Konto nur für den Web-Ordner der Hauptadresse anlegen (nicht `loipentest`) | offen |
-| 8 | `.env`: `LOIPEN_VORSCHAU_UPLOAD_URL`, `LOIPEN_VORSCHAU_UPLOAD_PASSWORT`, `LOIPEN_VORSCHAU_URL=https://loipen-blick.de`, Container neu erstellen | offen, **erst nach Stefans ausdrücklichem OK** zum Hochladen |
-| 9 | Nach dem ersten Upload: `https://loipen-blick.de` am Handy und PC prüfen (Hinweis oben, Impressum, Datenschutz, Quellen-Links), `https://loipen-blick.de/robots.txt` zeigt `Disallow: /` | offen |
+| 8 | `.env`: `LOIPEN_VORSCHAU_UPLOAD_URL`, `LOIPEN_VORSCHAU_UPLOAD_PASSWORT`, `LOIPEN_VORSCHAU_URL=https://loipen-blick.de`, `LOIPEN_VORSCHAU_SUCHMASCHINEN=true`, Container neu erstellen | offen; Stefan am 10.12.: „wir gehn live“, Google sofort an |
+| 9 | Nach dem ersten Upload: `https://loipen-blick.de` am Handy und PC prüfen (Impressum, Datenschutz, Quellen-Links), `https://loipen-blick.de/robots.txt` zeigt `Allow: /` und die Sitemap; dann Search Console (Sitemap senden), Bing, UptimeRobot | offen |
 
 Spendenlink und „nicht kommerziell“: am 09.12. entschieden (Spendenlink bleibt, gilt als nicht kommerziell). Er erscheint, sobald `LOIPEN_SPENDEN_URL` in der `.env` steht, wie auf der Live-Seite.
 
