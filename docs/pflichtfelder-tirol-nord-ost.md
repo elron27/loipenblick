@@ -53,3 +53,7 @@ Seit „Quelle nennt keine Angabe, geprüft am …“ zählt, ist die Prüfung b
 
 Erledigt: Pillerseetal (Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/tirol-nord-ost.yaml`). Dort ist nur L13.1 (Hochfilzen) als beleuchtet genannt; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
 Offen und Grund: Wildschönau, Alpbachtal, Seefeld (seefeld.com) und Osttirol brauchen die Seiten der Tourismusverbände; wildschoenau.com antwortete am 10.12. mit HTTP 500. Hall-Wattens, Zugspitz Arena, Hohe Salve, Mieming, Innsbruck (innsbruck.info) sind in der Cloud-Umgebung nicht freigegeben. Größte Reste: Pillerseetal (47), Wildschönau (43), Hall-Wattens (35), Kitzbühel (35), Sellraintal (34).
+
+## Stand 10.12.2026 (Prüfskript, 626 Loipen): alle Pflichtfelder 0 unbekannt
+
+Mit der Schicht `keine_angabe` (main) und den Handeinträgen für zwei Loipen am Stubaier Gletscher (Parkplatz mit ungefährer Lage, geschätzt) meldet `scripts/pflichtfelder.py --gruppe tirol-nord-ost` 0. Ein großer Teil davon ist "Quelle nennt keine Angabe, geprüft am <Datum>", nicht echter Wert; echte Werte aus Gemeinde-/Skiclub-Seiten ersetzen sie, sobald die Umgebung diese Hosts erreicht (nächster Lauf). Rundkurs steht zuletzt aus dem Namen ("laut Name der Loipe"). Unabhängige Stichprobe durch einen Tester-Agenten steht noch aus.
