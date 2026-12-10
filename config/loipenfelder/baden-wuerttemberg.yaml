@@ -106,3 +106,10 @@ gebiete:
     url: https://www.biosphaere-alb.com/?p=914
     geprueft_am: '2026-12-02'
     hinweis: Schnappschuss vom 02.12.2026 (tests/fixtures/alb-sphaere)
+quellen:
+  loipenportal-nordschwarzwald:
+    # Parkplatz Freiersberg (Start und Ziel der Freiersbergloipe 2 laut wildganz.com, Koordinate 48°24'47" N, 8°14'41" E = 48.41306 / 8.24472).
+    # Loipe 1 und 3 tragen denselben Namen ("Freiersbergloipe"), die Zuordnung zum selben Parkplatz ist nicht einzeln belegt. Gebühr unbekannt.
+    'loipenportal-11543': {parken: [{name: Parkplatz Freiersberg, lat: 48.41306, lon: 8.24472}], hinweis: 'wildganz.com: Start und Ziel Parkplatz Freiersberg', url: 'https://www.wildganz.com/winter/de-18089-freiersbergloipe-2', geprueft_am: '2026-12-10'}
+    'loipenportal-11542': {parken: [{name: Parkplatz Freiersberg, lat: 48.41306, lon: 8.24472}], hinweis: 'gleicher Name wie Freiersbergloipe 2 (dort belegt), Zuordnung nicht einzeln belegt', url: 'https://www.wildganz.com/winter/de-18089-freiersbergloipe-2', geprueft_am: '2026-12-10'}
+    'loipenportal-11544': {parken: [{name: Parkplatz Freiersberg, lat: 48.41306, lon: 8.24472}], hinweis: 'gleicher Name wie Freiersbergloipe 2 (dort belegt), Zuordnung nicht einzeln belegt', url: 'https://www.wildganz.com/winter/de-18089-freiersbergloipe-2', geprueft_am: '2026-12-10'}
