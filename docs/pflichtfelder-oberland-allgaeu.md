@@ -6,17 +6,17 @@ Handangaben: `config/loipenfelder/oberland-allgaeu.yaml`, je Eintrag Beleg und P
 
 ## Stand (Fixture-Seite)
 
-| Feld | 09.12. vorher | 09.12. 17 Uhr |
-| --- | ---: | ---: |
-| Parkplatz | 167 | 76 |
-| Parkplatz: Gebühr oder kostenlos | – | 98 |
-| Länge | 23 | 23 |
-| Schwierigkeit | 137 | 111 |
-| Technik | 23 | 23 |
-| Rundkurs | 156 | 136 |
-| Flutlicht | 145 | 106 |
+| Feld | 09.12. vorher | nach Handangaben (09.12.) | nach osm-loipen und osm (10.12.) |
+| --- | ---: | ---: | ---: |
+| Parkplatz | 167 | 76 | 1 |
+| Parkplatz: Gebühr oder kostenlos | – | 98 | 57 |
+| Länge | 23 | 23 | 21 |
+| Schwierigkeit | 137 | 111 | 89 |
+| Technik | 23 | 23 | 17 |
+| Rundkurs | 156 | 136 | 125 |
+| Flutlicht | 145 | 106 | 96 |
 
-Parkplatz sank durch den OSM-Rückfall aus dem Prüfskript-PR (#116), nicht durch Handarbeit.
+Parkplatz sank zuerst durch den OSM-Rückfall (#116), dann durch den Auftrag `osm` (Parkplätze am Start, `config/osm/*.yaml`); `osm-loipen` ordnete 41 OSM-Wege zu (`config/stammdaten/osm-loipen.yaml`). Kleinwalsertal (19 Loipen) hat keine Namenstreffer in OSM.
 
 ## Was eingetragen ist
 - Immenstadt, Blaichach, Oberstaufen: Schwierigkeit, Rundkurs, Technik, Flutlicht (Kalzhofer-Loipe) aus den Beschreibungen im Loipenportal.
