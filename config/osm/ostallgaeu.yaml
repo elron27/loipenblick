@@ -1,6 +1,6 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-10'
 gebiete:
   fuessen:
     haltestellen:
@@ -8,37 +8,37 @@ gebiete:
       art: Bus
       lat: 47.568294
       lon: 10.684206
-      url: null
+      url: https://www.openstreetmap.org/node/8521158646
       fuss_min: 4
       herkunft: osm
     - name: Kemptener Str./ Festplatz
       art: Bus
       lat: 47.56834
       lon: 10.676119
-      url: null
+      url: https://www.openstreetmap.org/node/8521158649
       fuss_min: 4
       herkunft: osm
     - name: FlixBus
       art: Bus
       lat: 47.568098
       lon: 10.675496
-      url: null
+      url: https://www.openstreetmap.org/node/5065739823
       fuss_min: 6
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/25335207
       name: Festplatz
       lat: 47.567674
       lon: 10.675579
-      url: null
+      url: https://www.openstreetmap.org/way/25335207
       fuss_min: 7
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/28643252
       name: Eissportzentrum
       lat: 47.568051
       lon: 10.68874
-      url: null
+      url: https://www.openstreetmap.org/way/28643252
       fuss_min: 9
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
@@ -49,38 +49,118 @@ gebiete:
       art: Bus
       lat: 47.582522
       lon: 10.548384
-      url: null
+      url: https://www.openstreetmap.org/node/1388678871
       fuss_min: 1
       herkunft: osm
     - name: Pfronten-Kreuzegg
       art: Bus
       lat: 47.596307
       lon: 10.564352
-      url: null
+      url: https://www.openstreetmap.org/node/5191417265
       fuss_min: 1
       herkunft: osm
     - name: Röfleuten, Im Lus
       art: Bus
       lat: 47.589439
       lon: 10.545415
-      url: null
+      url: https://www.openstreetmap.org/node/8592221818
       fuss_min: 3
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/288046902
       name: Röfleuten Wanderparkplatz
       lat: 47.590957
       lon: 10.54553
-      url: null
+      url: https://www.openstreetmap.org/way/288046902
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/1191045941
       name: Steinach Skizentrum P3
       lat: 47.56563
       lon: 10.564404
-      url: null
+      url: https://www.openstreetmap.org/way/1191045941
       fuss_min: 1
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1365964692
+      name: null
+      lat: 47.596207
+      lon: 10.5636
+      url: https://www.openstreetmap.org/way/1365964692
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/192033140
+      name: Steinach Skizentrum P1
+      lat: 47.565878
+      lon: 10.561591
+      url: https://www.openstreetmap.org/way/192033140
+      fuss_min: 3
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1044272773
+      name: null
+      lat: 47.583104
+      lon: 10.549409
+      url: https://www.openstreetmap.org/way/1044272773
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1056989213
+      name: null
+      lat: 47.589775
+      lon: 10.544683
+      url: https://www.openstreetmap.org/way/1056989213
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/197768472
+      name: null
+      lat: 47.597375
+      lon: 10.561502
+      url: https://www.openstreetmap.org/way/197768472
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1056989211
+      name: null
+      lat: 47.589992
+      lon: 10.543248
+      url: https://www.openstreetmap.org/way/1056989211
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1056989212
+      name: null
+      lat: 47.589854
+      lon: 10.543983
+      url: https://www.openstreetmap.org/way/1056989212
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1566798587
+      name: null
+      lat: 47.580895
+      lon: 10.550005
+      url: https://www.openstreetmap.org/way/1566798587
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1566798591
+      name: null
+      lat: 47.581694
+      lon: 10.549438
+      url: https://www.openstreetmap.org/way/1566798591
+      fuss_min: 4
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/968751374
+      name: Steinach Skizentrum P2
+      lat: 47.566772
+      lon: 10.560178
+      url: https://www.openstreetmap.org/way/968751374
+      fuss_min: 5
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []

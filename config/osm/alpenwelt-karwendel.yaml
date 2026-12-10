@@ -1,68 +1,218 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-12-02'
+stand: '2026-12-10'
 gebiete:
   kruen-klais:
     haltestellen:
-    - name: Krün, Süd
+    - name: Krün, Bärnbichl/Abzw. Hochstraße
       art: Bus
-      lat: 47.500423
-      lon: 11.277938
-      url: https://www.openstreetmap.org/node/1170499414
-      fuss_min: 17
+      lat: 47.503651
+      lon: 11.270395
+      url: https://www.openstreetmap.org/node/31169004
+      fuss_min: 2
       herkunft: osm
-    parkplaetze: []
-    verleih: []
-  mittenwald:
-    haltestellen:
-    - name: Dekan-Karl-Platz
+    - name: Krün, Bärnbichl
       art: Bus
-      lat: 47.438695
-      lon: 11.260281
-      url: https://www.openstreetmap.org/node/2376216013
-      fuss_min: 4
-      herkunft: osm
-    - name: Mittenwald, Bahnhof
-      art: Bus
-      lat: 47.44016
-      lon: 11.265026
-      url: https://www.openstreetmap.org/node/4541296080
-      fuss_min: 4
-      herkunft: osm
-    - name: Mittenwald
-      art: Bahn
-      lat: 47.439992
-      lon: 11.265749
-      url: https://www.openstreetmap.org/node/13925786
+      lat: 47.502939
+      lon: 11.26711
+      url: https://www.openstreetmap.org/node/7474347532
       fuss_min: 5
       herkunft: osm
+    - name: Schulbushaltestelle
+      art: Bus
+      lat: 47.503817
+      lon: 11.279208
+      url: https://www.openstreetmap.org/node/4709745104
+      fuss_min: 6
+      herkunft: osm
     parkplaetze:
-    - id: way/27453286
+    - id: node/6616799110
       name: null
-      lat: 47.440801
-      lon: 11.262064
-      url: https://www.openstreetmap.org/way/27453286
+      lat: 47.505113
+      lon: 11.271624
+      url: https://www.openstreetmap.org/node/6616799110
       fuss_min: 1
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
-    - id: way/308184555
+    - id: way/1562728283
       name: null
-      lat: 47.441131
-      lon: 11.261558
-      url: https://www.openstreetmap.org/way/308184555
+      lat: 47.488425
+      lon: 11.199056
+      url: https://www.openstreetmap.org/way/1562728283
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
-    - id: way/428964312
+    - id: node/6616799111
       name: null
-      lat: 47.4413
-      lon: 11.263034
-      url: https://www.openstreetmap.org/way/428964312
+      lat: 47.505961
+      lon: 11.272587
+      url: https://www.openstreetmap.org/node/6616799111
       fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/120071180
+      name: null
+      lat: 47.504275
+      lon: 11.285694
+      url: https://www.openstreetmap.org/way/120071180
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/912165156
+      name: null
+      lat: 47.503986
+      lon: 11.282877
+      url: https://www.openstreetmap.org/way/912165156
+      fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    verleih: []
-  wallgau:
+    - id: way/252034618
+      name: null
+      lat: 47.506618
+      lon: 11.275484
+      url: https://www.openstreetmap.org/way/252034618
+      fuss_min: 4
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/646322973
+      name: null
+      lat: 47.504364
+      lon: 11.280952
+      url: https://www.openstreetmap.org/way/646322973
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/701872606
+      name: null
+      lat: 47.503384
+      lon: 11.280925
+      url: https://www.openstreetmap.org/way/701872606
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1060663998
+      name: null
+      lat: 47.503436
+      lon: 11.281691
+      url: https://www.openstreetmap.org/way/1060663998
+      fuss_min: 5
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/996655073
+      name: null
+      lat: 47.490697
+      lon: 11.21225
+      url: https://www.openstreetmap.org/way/996655073
+      fuss_min: 7
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/252525504
+      name: null
+      lat: 47.500954
+      lon: 11.277768
+      url: https://www.openstreetmap.org/way/252525504
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Skiverleih Brunner
+      lat: 47.481631
+      lon: 11.0932
+      url: https://www.ski-gapa.de/
+      osm: https://www.openstreetmap.org/way/396480261
+      auto_min: 14
+      verleih_bestaetigt: false
+      herkunft: osm
+    - name: Skiverleih Brunner
+      lat: 47.481631
+      lon: 11.0932
+      url: https://www.ski-gapa.de/
+      osm: null
+      auto_min: 14
+      verleih_bestaetigt: false
+      herkunft: osm
+  mittenwald:
     haltestellen: []
     parkplaetze: []
+    verleih: []
+  wallgau:
+    haltestellen:
+    - name: Wallgau, Alpenhof
+      art: Bus
+      lat: 47.515978
+      lon: 11.281817
+      url: https://www.openstreetmap.org/node/577388047
+      fuss_min: 3
+      herkunft: osm
+    - name: Wallgau, Isarstraße/Kindergarten
+      art: Bus
+      lat: 47.517652
+      lon: 11.284471
+      url: https://www.openstreetmap.org/node/582084573
+      fuss_min: 7
+      herkunft: osm
+    - name: Krün, Nord
+      art: Bus
+      lat: 47.509684
+      lon: 11.279266
+      url: https://www.openstreetmap.org/node/7474347530
+      fuss_min: 7
+      herkunft: osm
+    parkplaetze:
+    - id: way/45673419
+      name: null
+      lat: 47.517792
+      lon: 11.277586
+      url: https://www.openstreetmap.org/way/45673419
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/73832966
+      name: Finzbrücke
+      lat: 47.514587
+      lon: 11.281492
+      url: https://www.openstreetmap.org/way/73832966
+      fuss_min: 2
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/45673417
+      name: null
+      lat: 47.516998
+      lon: 11.282861
+      url: https://www.openstreetmap.org/way/45673417
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/24917218
+      name: null
+      lat: 47.520205
+      lon: 11.282066
+      url: https://www.openstreetmap.org/way/24917218
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/399085159
+      name: null
+      lat: 47.521526
+      lon: 11.281917
+      url: https://www.openstreetmap.org/way/399085159
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/45675535
+      name: null
+      lat: 47.521976
+      lon: 11.282301
+      url: https://www.openstreetmap.org/way/45675535
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/252004779
+      name: null
+      lat: 47.508596
+      lon: 11.279882
+      url: https://www.openstreetmap.org/way/252004779
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
     verleih: []
