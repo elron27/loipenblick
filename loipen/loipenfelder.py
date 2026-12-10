@@ -18,6 +18,8 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             keine_angabe: [parkgebuehr, schwierigkeit, ...]   # Quelle (url) nennt das Feld nicht, geprueft_am gilt als Beleg
             belege:                          # optional, Beleg je Feld statt einer url fuer die ganze Loipe (Mitmach-Seite)
               schwierigkeit: {url: ..., geprueft_am: '2026-12-10', hinweis: 'Telefonat Tourist-Info'}
+            parkgebuehr: [{text: '...', url: ..., geprueft_am: ...}]   # wie bei "gebiete" (Liste, gilt_fuer optional), hier je Loipe
+            ersetze_im_gebiet: true                           # "parken" ersetzt Parkplaetze, die nur "im Gebiet" liegen (Quelle nennt den echten Startparkplatz)
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
         # Parkgebuehr fuer bereits vorhandene Parkplaetze ohne Gebuehrangabe (z. B. aus OSM ohne fee-Tag), je Gebiet:
@@ -118,13 +120,15 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d.get(feld) in UNBEKANNT and h.get(feld) not in UNBEKANNT:
                 d[feld] = h[feld]
                 von[feld] = {"art": "hand", **beleg_von(feld)}
-        for feld in h.get("keine_angabe") or []:
+        for feld in [x for x in h.get("keine_angabe") or [] if isinstance(x, str)]:
             # Ehrliche Antwort statt "unbekannt": Quelle (url) und Pruefdatum sind Pflicht (Stefan 10.12.2026).
             b = beleg_von(feld)
             if b.get("url") and b.get("geprueft_am") and (d.get(feld) in UNBEKANNT or feld in ("parkplatz", "parkgebuehr")):
                 d.setdefault("keine_angabe", {}).setdefault(feld, {"url": b["url"], "geprueft_am": str(b["geprueft_am"])})
-        if not d.get("parken") and h.get("parken"):
+        nur_im_gebiet = bool(d.get("parken")) and all(p.get("im_gebiet") for p in d["parken"])
+        if (not d.get("parken") or (h.get("ersetze_im_gebiet") and nur_im_gebiet)) and h.get("parken"):
             start = (d.get("lat"), d.get("lon"))
+            alt = d.get("parken") or []
             d["parken"] = []
             for p in h["parken"]:
                 bekannt = hand.get(("parkplaetze", p.get("name"))) or {}  # Gebuehr und Beleg aus gebiete.yaml
@@ -139,7 +143,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d["parken"]:
                 von["parken"] = {"art": "hand", **beleg}
             else:
-                d["parken"] = []
+                d["parken"] = alt
     h0 = quellen[0]
     if (pq := h0.get("parkplatz_quelle")) and d.get("lat") is not None and not any(
             p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in d.get("parken") or []):
@@ -151,7 +155,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
         d["felder_von"] = {**(d.get("felder_von") or {}), "parken": {"art": "quelle", "url": h0.get("url"),
                                                                     "geprueft_am": h0.get("geprueft_am")}}
     for h in quellen:
-        for e in h.get("keine_angabe") or []:
+        for e in [x for x in h.get("keine_angabe") or [] if isinstance(x, dict)]:
             beleg = {k: e[k] for k in ("url", "geprueft_am", "hinweis") if e.get(k)}
             for feld in e.get("felder") or []:
                 d.setdefault("keine_angabe", {}).setdefault(feld, beleg)
