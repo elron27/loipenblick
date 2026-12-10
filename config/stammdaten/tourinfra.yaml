@@ -9431,6 +9431,850 @@ quellen:
         url: https://www.webcams.travel/webcam/1793913197
       url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88586
       geprueft_am: '2026-12-02'
+  frankenwald-tourismus:
+    '148149':
+      dauer_min: 60
+      hoehenmeter: 189
+      tiefster_punkt_m: 567
+      hoechster_punkt_m: 667
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=148149
+      geprueft_am: '2026-12-10'
+    '150399':
+      dauer_min: 60
+      hoehenmeter: 82
+      tiefster_punkt_m: 702
+      hoechster_punkt_m: 752
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150399
+      geprueft_am: '2026-12-10'
+    '150422':
+      dauer_min: 180
+      hoehenmeter: 195
+      tiefster_punkt_m: 601
+      hoechster_punkt_m: 696
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150422
+      geprueft_am: '2026-12-10'
+    '150434':
+      dauer_min: 120
+      hoehenmeter: 169
+      tiefster_punkt_m: 644
+      hoechster_punkt_m: 689
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150434
+      geprueft_am: '2026-12-10'
+    '150439':
+      hoehenmeter: 200
+      tiefster_punkt_m: 652
+      hoechster_punkt_m: 735
+      webcams:
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Lauscha: Bahnhof - Lauscha'
+        url: https://www.webcams.travel/webcam/1638169480
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150439
+      geprueft_am: '2026-12-10'
+    '382619':
+      hoehenmeter: 120
+      tiefster_punkt_m: 641
+      hoechster_punkt_m: 644
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=382619
+      geprueft_am: '2026-12-10'
+    '59215':
+      dauer_min: 60
+      hoehenmeter: 103
+      tiefster_punkt_m: 631
+      hoechster_punkt_m: 692
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59215
+      geprueft_am: '2026-12-10'
+    '59224':
+      dauer_min: 90
+      hoehenmeter: 195
+      tiefster_punkt_m: 565
+      hoechster_punkt_m: 653
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59224
+      geprueft_am: '2026-12-10'
+    '59250':
+      dauer_min: 45
+      hoehenmeter: 37
+      tiefster_punkt_m: 569
+      hoechster_punkt_m: 595
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59250
+      geprueft_am: '2026-12-10'
+    '59367':
+      dauer_min: 120
+      hoehenmeter: 333
+      tiefster_punkt_m: 532
+      hoechster_punkt_m: 688
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59367
+      geprueft_am: '2026-12-10'
+    '59371':
+      dauer_min: 30
+      hoehenmeter: 50
+      tiefster_punkt_m: 556
+      hoechster_punkt_m: 598
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Saalburg-Ebersdorf › Südwesten: Bleilochtalsperre'
+        url: https://www.webcams.travel/webcam/1624001878
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59371
+      geprueft_am: '2026-12-10'
+    '59406':
+      dauer_min: 90
+      hoehenmeter: 218
+      tiefster_punkt_m: 631
+      hoechster_punkt_m: 721
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59406
+      geprueft_am: '2026-12-10'
+    '97167':
+      dauer_min: 90
+      hoehenmeter: 201
+      tiefster_punkt_m: 554
+      hoechster_punkt_m: 655
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      - name: 'Hof: Flughafen - Plauen, Blick Richtung Westen/ Anflug Piste 08'
+        url: https://www.webcams.travel/webcam/1713225188
+      - name: 'Hof: Flughafen - Plauen, Blick zur Stadt - Anflug Piste 26'
+        url: https://www.webcams.travel/webcam/1713225130
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97167
+      geprueft_am: '2026-12-10'
+    '97171':
+      dauer_min: 45
+      hoehenmeter: 127
+      tiefster_punkt_m: 555
+      hoechster_punkt_m: 642
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      - name: 'Hof: Flughafen - Plauen, Blick Richtung Westen/ Anflug Piste 08'
+        url: https://www.webcams.travel/webcam/1713225188
+      - name: 'Hof: Flughafen - Plauen, Blick zur Stadt - Anflug Piste 26'
+        url: https://www.webcams.travel/webcam/1713225130
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97171
+      geprueft_am: '2026-12-10'
+    '97270':
+      dauer_min: 60
+      hoehenmeter: 98
+      tiefster_punkt_m: 584
+      hoechster_punkt_m: 629
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97270
+      geprueft_am: '2026-12-10'
+    '97306':
+      dauer_min: 60
+      hoehenmeter: 76
+      tiefster_punkt_m: 591
+      hoechster_punkt_m: 638
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97306
+      geprueft_am: '2026-12-10'
+    '97315':
+      dauer_min: 50
+      hoehenmeter: 86
+      tiefster_punkt_m: 567
+      hoechster_punkt_m: 619
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: 'Sonneberg › Südosten: Köppelsdorf'
+        url: https://www.webcams.travel/webcam/1758545313
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97315
+      geprueft_am: '2026-12-10'
+    '97323':
+      dauer_min: 60
+      hoehenmeter: 101
+      tiefster_punkt_m: 620
+      hoechster_punkt_m: 659
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97323
+      geprueft_am: '2026-12-10'
+    '97327':
+      dauer_min: 40
+      hoehenmeter: 63
+      tiefster_punkt_m: 598
+      hoechster_punkt_m: 624
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97327
+      geprueft_am: '2026-12-10'
+    '97344':
+      dauer_min: 90
+      hoehenmeter: 189
+      tiefster_punkt_m: 640
+      hoechster_punkt_m: 723
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97344
+      geprueft_am: '2026-12-10'
+    '97359':
+      dauer_min: 50
+      hoehenmeter: 166
+      tiefster_punkt_m: 566
+      hoechster_punkt_m: 667
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97359
+      geprueft_am: '2026-12-10'
+    '97361':
+      dauer_min: 40
+      hoehenmeter: 54
+      tiefster_punkt_m: 678
+      hoechster_punkt_m: 696
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97361
+      geprueft_am: '2026-12-10'
+    '97362':
+      dauer_min: 60
+      hoehenmeter: 103
+      tiefster_punkt_m: 645
+      hoechster_punkt_m: 696
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97362
+      geprueft_am: '2026-12-10'
+    '97366':
+      dauer_min: 45
+      hoehenmeter: 84
+      tiefster_punkt_m: 644
+      hoechster_punkt_m: 678
+      merkmale:
+      - kostenlos
+      - nachtloipe
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97366
+      geprueft_am: '2026-12-10'
+    '97368':
+      dauer_min: 20
+      hoehenmeter: 28
+      tiefster_punkt_m: 664
+      hoechster_punkt_m: 682
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97368
+      geprueft_am: '2026-12-10'
+    '97372':
+      dauer_min: 50
+      hoehenmeter: 102
+      tiefster_punkt_m: 629
+      hoechster_punkt_m: 700
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97372
+      geprueft_am: '2026-12-10'
+    '97375':
+      dauer_min: 15
+      hoehenmeter: 41
+      tiefster_punkt_m: 700
+      hoechster_punkt_m: 700
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97375
+      geprueft_am: '2026-12-10'
+    '97406':
+      dauer_min: 60
+      hoehenmeter: 134
+      tiefster_punkt_m: 613
+      hoechster_punkt_m: 676
+      merkmale:
+      - einkehr
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97406
+      geprueft_am: '2026-12-10'
+    '97409':
+      dauer_min: 90
+      hoehenmeter: 152
+      tiefster_punkt_m: 630
+      hoechster_punkt_m: 706
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97409
+      geprueft_am: '2026-12-10'
+    '97479':
+      dauer_min: 30
+      hoehenmeter: 41
+      tiefster_punkt_m: 683
+      hoechster_punkt_m: 708
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97479
+      geprueft_am: '2026-12-10'
+    '97529':
+      dauer_min: 45
+      hoehenmeter: 65
+      tiefster_punkt_m: 575
+      hoechster_punkt_m: 619
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97529
+      geprueft_am: '2026-12-10'
+    '97531':
+      dauer_min: 15
+      hoehenmeter: 42
+      tiefster_punkt_m: 599
+      hoechster_punkt_m: 629
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97531
+      geprueft_am: '2026-12-10'
+    '97533':
+      dauer_min: 60
+      hoehenmeter: 60
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 665
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97533
+      geprueft_am: '2026-12-10'
+    '97534':
+      dauer_min: 60
+      hoehenmeter: 60
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 665
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97534
+      geprueft_am: '2026-12-10'
+    '97535':
+      dauer_min: 60
+      hoehenmeter: 90
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 665
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97535
+      geprueft_am: '2026-12-10'
+    '97536':
+      dauer_min: 60
+      hoehenmeter: 120
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 665
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97536
+      geprueft_am: '2026-12-10'
+    '97537':
+      dauer_min: 60
+      hoehenmeter: 20
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 665
+      merkmale:
+      - kostenlos
+      - nachtloipe
+      webcams:
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913179
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97537
+      geprueft_am: '2026-12-10'
+    '97538':
+      dauer_min: 60
+      hoehenmeter: 60
+      tiefster_punkt_m: 413
+      hoechster_punkt_m: 417
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Sonneberg › Südosten: Köppelsdorf'
+        url: https://www.webcams.travel/webcam/1758545313
+      - name: 'Rotheul: Sternwarte'
+        url: https://www.webcams.travel/webcam/1400403900
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1672826860
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97538
+      geprueft_am: '2026-12-10'
+    '97539':
+      dauer_min: 60
+      hoehenmeter: 5
+      tiefster_punkt_m: 413
+      hoechster_punkt_m: 417
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Sonneberg › Südosten: Köppelsdorf'
+        url: https://www.webcams.travel/webcam/1758545313
+      - name: Sonneberg › Südosten
+        url: https://www.webcams.travel/webcam/1623585966
+      - name: Sonneberg › Norden
+        url: https://www.webcams.travel/webcam/1623585937
+      - name: Sonneberg › Nordosten
+        url: https://www.webcams.travel/webcam/1623585941
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97539
+      geprueft_am: '2026-12-10'
+    '97637':
+      dauer_min: 180
+      hoehenmeter: 295
+      tiefster_punkt_m: 625
+      hoechster_punkt_m: 779
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97637
+      geprueft_am: '2026-12-10'
+    '97650':
+      dauer_min: 180
+      hoehenmeter: 199
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 779
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97650
+      geprueft_am: '2026-12-10'
+    '97651':
+      dauer_min: 60
+      hoehenmeter: 153
+      tiefster_punkt_m: 662
+      hoechster_punkt_m: 779
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97651
+      geprueft_am: '2026-12-10'
+    '97652':
+      dauer_min: 30
+      hoehenmeter: 63
+      tiefster_punkt_m: 727
+      hoechster_punkt_m: 772
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97652
+      geprueft_am: '2026-12-10'
+    '97653':
+      dauer_min: 60
+      hoehenmeter: 98
+      tiefster_punkt_m: 701
+      hoechster_punkt_m: 747
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97653
+      geprueft_am: '2026-12-10'
+    '97654':
+      dauer_min: 10
+      hoehenmeter: 22
+      tiefster_punkt_m: 718
+      hoechster_punkt_m: 738
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913173
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913172
+      - name: 'Presseck: Pressecker Knock'
+        url: https://www.webcams.travel/webcam/1793913174
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97654
+      geprueft_am: '2026-12-10'
+    '97655':
+      dauer_min: 75
+      hoehenmeter: 30
+      tiefster_punkt_m: 539
+      hoechster_punkt_m: 540
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Hirschberg › Süden: Saale): Sportanlagen'
+        url: https://www.webcams.travel/webcam/1434210985
+      - name: 'Hof: Flughafen - Plauen, Blick Richtung Westen/ Anflug Piste 08'
+        url: https://www.webcams.travel/webcam/1713225188
+      - name: 'Hof: Flughafen - Plauen, Blick zur Stadt - Anflug Piste 26'
+        url: https://www.webcams.travel/webcam/1713225130
+      - name: 'Hof: Flughafen - Plauen, Blick zum Fichtelgebirge - Waldstein/ Schneeberg'
+        url: https://www.webcams.travel/webcam/1713311501
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97655
+      geprueft_am: '2026-12-10'
+    '97657':
+      dauer_min: 50
+      hoehenmeter: 110
+      tiefster_punkt_m: 516
+      hoechster_punkt_m: 516
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Hof: Flughafen - Plauen, Blick Richtung Westen/ Anflug Piste 08'
+        url: https://www.webcams.travel/webcam/1713225188
+      - name: 'Hof: Flughafen - Plauen, Blick zur Stadt - Anflug Piste 26'
+        url: https://www.webcams.travel/webcam/1713225130
+      - name: 'Hof: Flughafen - Plauen, Blick zum Fichtelgebirge - Waldstein/ Schneeberg'
+        url: https://www.webcams.travel/webcam/1713311501
+      - name: Schwarzenbach am Wald › Osten
+        url: https://www.webcams.travel/webcam/1638470006
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97657
+      geprueft_am: '2026-12-10'
+    '97659':
+      dauer_min: 120
+      hoehenmeter: 144
+      tiefster_punkt_m: 600
+      hoechster_punkt_m: 717
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      - name: 'Lauscha: Bahnhof - Lauscha'
+        url: https://www.webcams.travel/webcam/1638169480
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97659
+      geprueft_am: '2026-12-10'
+    '97672':
+      dauer_min: 120
+      hoehenmeter: 156
+      tiefster_punkt_m: 600
+      hoechster_punkt_m: 717
+      merkmale:
+      - kostenlos
+      webcams:
+      - name: 'Tettau › Norden: Bayern, Deutschland - Kirche Ad Portam Coeli'
+        url: https://www.webcams.travel/webcam/1465295489
+      - name: 'Tettau: Kirche Ad portam coeli - Evangelisch-Lutherische Kirchengemeinde Tettau (Ofr.)'
+        url: https://www.webcams.travel/webcam/1747471772
+      - name: 'Tettau › Südosten: im Frankenwald'
+        url: https://www.webcams.travel/webcam/1359221316
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97672
+      geprueft_am: '2026-12-10'
   gastein:
     '181588':
       dauer_min: 30
