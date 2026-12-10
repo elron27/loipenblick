@@ -4932,6 +4932,22 @@ gebiete:
   lat: 48.585
   lon: 9.63
   tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+- slug: hohenstein
+  name: "Hohenstein (Ödenwaldstetten)"
+  hoehe_m: 760
+  region: schwaebische-alb
+  # Mittel der Loipenlagen aus muensingen.com (10.12.2026), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.35
+  lon: 9.39
+  tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
+- slug: gomadingen
+  name: "Gomadingen"
+  hoehe_m: 740
+  region: schwaebische-alb
+  # Mittel der Loipenlagen aus muensingen.com (10.12.2026), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.38
+  lon: 9.39
+  tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
 - slug: hochschwarzwald
   name: Hochschwarzwald (Feldberg, Titisee, Notschrei, Thurner)
   hoehe_m: 900

@@ -1786,6 +1786,24 @@ quellen:
         - {key: alb-blaubeuren-seissen-loipe-blaubeuren-seisen, zeile: "Blaubeuren-Seißen", gebiet: blaubeuren-seissen, name: "Loipe Blaubeuren-Seißen", technik: klassisch}
         - {key: alb-wiesensteig-blasiberg-loipe, zeile: "Wiesensteig", gebiet: wiesensteig, name: "Bläsiberg-Loipe", laenge_km: 2, technik: unbekannt}
 
+  # Muensingen und Umgebung (10.12.2026): toubiz-Tourenportal von muensingen.com, 22 Loipen mit Status je Loipe (Detailseite,
+  # eingebettetes JSON open/closed/none). Ergaenzt die Alb-Gebiete um Hohenstein und Gomadingen. Erlaubnis nicht angefragt.
+  - key: muensingen
+    adapter: muensingen
+    name: Stadt Muensingen Tourismus (Langlaufloipen)
+    base_url: https://www.muensingen.com
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenseiten von muensingen.com bieten einen GPX-Download, der Verlauf wird nicht uebernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /neos/; Status je Loipe auf der Detailseite (toubiz); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-muensingen.md"}
+    config:
+      pfad: /aktivitaeten/winter/langlaufloipen-1
+      seiten: 2
+      mindestens: 15
+      default_gebiet: muensingen
+      gebiet_map: {"Münsingen": muensingen, "Hohenstein": hohenstein, "Gomadingen": gomadingen, "St. Johann": st-johann-alb}
+
   # Hochschwarzwald (P51, 2.12.2026): 140 Loipen der toubiz-Liste auf hochschwarzwald.de, nur Stammdaten (Laenge,
   # Schwierigkeit); den Zustand liefert nur das Skript des Schneeberichts (toubiz-Schnittstelle), die ohne Zustimmung
   # nicht abgerufen wird. Erlaubnis nicht angefragt.
