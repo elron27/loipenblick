@@ -1,0 +1,42 @@
+# Pflichtfelder von Hand, Gebiet waakirchen (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  regionalentwicklung-oberland:
+    '48320':
+      parken: [{name: 'Sportplatz Schaftlach (Krottenthaler Straße)', lat: 47.79385, lon: 11.69706, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://web.destination.one/tour/schaftlach-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Schaftlach Krottenthaler Straße, Friedhof Schaftlach oder südlicher Ortsrand; Lage TSV Schaftlach nach OpenStreetMap, ungefähr; keine Gebühr genannt'}]
+      hinweis: 'Start Sportplatz Schaftlach Krottenthaler Straße, Friedhof Schaftlach oder südlicher Ortsrand; Lage TSV Schaftlach nach OpenStreetMap, ungefähr; keine Gebühr genannt'
+      url: https://web.destination.one/tour/schaftlach-loipe
+      geprueft_am: '2026-12-10'
+    '48335':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/berg-loipe, geprueft_am: '2026-12-10', hinweis: 'Start B318 Abzweigung Schaftlach (Hinterholz) oder B472 Parkbucht am Bahnübergang; Seite: Parkplatz wird im Winter extra geräumt, ohne Lage und Gebühr'}]
+      hinweis: 'Start B318 Abzweigung Schaftlach (Hinterholz) oder B472 Parkbucht am Bahnübergang; Seite: Parkplatz wird im Winter extra geräumt, ohne Lage und Gebühr'
+      url: https://web.destination.one/tour/berg-loipe
+      geprueft_am: '2026-12-10'
+    '48147':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/hauserdoerfl-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Hauserdörfl, Moosrainer Weg / Kirchseestraße; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Hauserdörfl, Moosrainer Weg / Kirchseestraße; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/hauserdoerfl-loipe
+      geprueft_am: '2026-12-10'
+    '48171':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/hauserdoerfl-nachtloipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz am Krai; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz am Krai; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/hauserdoerfl-nachtloipe
+      geprueft_am: '2026-12-10'
+    '48150':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/piesenkam-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Ortsende Piesenkam gegenüber der Kirche; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Ortsende Piesenkam gegenüber der Kirche; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/piesenkam-loipe
+      geprueft_am: '2026-12-10'
+    '48246':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/schaftlach-loipe-kleine-runde, geprueft_am: '2026-12-10', hinweis: 'Start südlicher Ortsrand Schaftlach (MB 6); Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start südlicher Ortsrand Schaftlach (MB 6); Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/schaftlach-loipe-kleine-runde
+      geprueft_am: '2026-12-10'
+    '48263':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/waakirchen-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Allgaustraße Waakirchen; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Allgaustraße Waakirchen; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/waakirchen-loipe
+      geprueft_am: '2026-12-10'

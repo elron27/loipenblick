@@ -1,0 +1,12 @@
+# Pflichtfelder von Hand, Gebiet otterfing (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  regionalentwicklung-oberland:
+    '48010':
+      parken: [{name: 'Sportzentrum Otterfing (Nordring)', lat: 47.91442, lon: 11.67155, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://web.destination.one/en/tour/otterfing-cross-country-ski-trail, geprueft_am: '2026-12-10', hinweis: 'Einstieg am Sportzentrum Otterfing, in Bergham (Schusterberg) oder Palnkam (Erlacherweg); Lage nach OpenStreetMap, keine Gebühr genannt'}]
+      hinweis: 'Einstieg am Sportzentrum Otterfing, in Bergham (Schusterberg) oder Palnkam (Erlacherweg); Lage nach OpenStreetMap, keine Gebühr genannt'
+      url: https://web.destination.one/en/tour/otterfing-cross-country-ski-trail
+      geprueft_am: '2026-12-10'

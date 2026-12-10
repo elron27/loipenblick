@@ -1,0 +1,8 @@
+# Pflichtfelder von Hand, Gebiet osm-atzing (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  osm-lage-bayern:
+    osm-atzing:
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.openstreetmap.org/, geprueft_am: '2026-12-10', hinweis: 'In OpenStreetMap am Netz nur Kundenparkplaetze am Gasthof Stocker; keine Gemeinde- oder Tourismusseite nennt einen Loipenparkplatz'}]

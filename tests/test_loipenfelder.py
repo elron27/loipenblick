@@ -148,3 +148,17 @@ def test_d28_parkplatz_aus_loipenmanager_wird_mit_gebuehr_ergaenzt():
     neu = d["parken"][-1]
     assert neu["name"] == "Sportzentrum X" and neu["geschaetzt"] is True and neu["gebuehr_text"] == "gebührenpflichtig laut Loipenmanager"
     assert d["felder_von"]["parken"]["url"] == "https://m/details.php?id=7"
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_keine_angabe_im_listenformat_geht_auch_mit_url_auf_loipenebene():
+    """Eine Loipe mit eigener url/geprueft_am (z. B. wegen parken) und keine_angabe im Listenformat darf nicht abstuerzen."""
+    from loipen.pflichtfelder import unbekannte
+    hand = {("q", "k"): {"url": "https://x/", "geprueft_am": "2026-12-10",
+                         "keine_angabe": [{"felder": ["parkplatz", "parkgebuehr"], "url": "https://x/tour", "geprueft_am": "2026-12-10",
+                                           "hinweis": "Seite nennt keinen Parkplatz"}]}}
+    d = {"schwierigkeit": "leicht", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,
+         "status": "offen", "status_klassisch": "offen", "status_skating": "offen", "gespurt_km": 3.0, "parken": []}
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert d["keine_angabe"]["parkplatz"]["url"] == "https://x/tour"
+    assert "parkplatz" not in unbekannte(d) and "parkgebuehr" not in unbekannte(d)

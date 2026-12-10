@@ -1,0 +1,56 @@
+# Pflichtfelder von Hand, Gebiet holzkirchen (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  regionalentwicklung-oberland:
+    '48301':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/thanner-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Neuer Friedhof Holzkirchen; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Neuer Friedhof Holzkirchen; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/thanner-loipe
+      geprueft_am: '2026-12-10'
+    '48314':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/roggersdorfer-waldtrasse, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/roggersdorfer-waldtrasse
+      geprueft_am: '2026-12-10'
+    '48076':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Sonnenrunde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Sonnenrunde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48315':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Minirunde (Start an der Langlauf-Tafel am Ortsausgang); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Minirunde (Start an der Langlauf-Tafel am Ortsausgang); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '47830':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Föchinger Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Föchinger Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48133':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: FOS-Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: FOS-Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48257':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Hartpenning; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Hartpenning; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48412':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Föching; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Föching; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48297':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Nach Klein- und Großhartpenning (Einstieg nahe B13); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Nach Klein- und Großhartpenning (Einstieg nahe B13); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48280':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Großhartpenninger Sportplatz-Runde (Start Sportplatz Großhartpenning, laut Plan Parkmöglichkeiten dort); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Großhartpenninger Sportplatz-Runde (Start Sportplatz Großhartpenning, laut Plan Parkmöglichkeiten dort); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
