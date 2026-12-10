@@ -93,7 +93,7 @@ def test_p52_unbekannte_gemeinde_gibt_warnung_und_default():
 @pytest.mark.req("P52", ak=3)
 def test_p52_quelle_nur_test_und_hosts_in_der_umgebung():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["rang"] == 3
+    assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend") and q["rang"] == 3
     hosts = set(lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"])
     assert {"www.regionalentwicklung-oberland.de", "datahub.tourismus-kompetenz.de"} <= hosts
     assert DATEI.exists()

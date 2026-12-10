@@ -1,6 +1,6 @@
 """Dateien fuer die Mitmach-Seite auf dem Webspace (E-47): PHP und JS aus loipen/generator/mithilfe, dazu
-einstellungen.php (nur ein PBKDF2-Wert des Passworts, nie das Passwort) und offen.php (offene Pflichtfelder je Gebiet,
-meistbesuchte zuerst).
+einstellungen.php (nur ein PBKDF2-Wert des Passworts, nie das Passwort), offen.php (offene Pflichtfelder je Gebiet,
+meistbesuchte zuerst) und ziele.php (alle Loipen und Gebiete fuer den Entwicklermodus auf der Loipenseite).
 
 Nur auf der Testseite: Mit LOIPEN_OEFFENTLICH=true oder ohne LOIPEN_MITHILFE_PASSWORT entsteht kein mithilfe/-Ordner
 (auf der oeffentlichen Seite gibt es die Seite nie). Auf der lokalen Vorschau am NAS laeuft kein PHP.
@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from loipen.generator import zaehler
-from loipen.mithilfe import lade_konfig, offene_gebiete
+from loipen.mithilfe import lade_konfig, offene_gebiete, ziele
 from loipen.models import Loipe
 
 log = logging.getLogger(__name__)
@@ -45,6 +45,7 @@ def dateien(session: Session, regionen: dict, passwort: str | None, oeffentlich:
         zaehler.einstellungen(passwort, "mithilfe:" + seite, False, datenordner)).encode()
     out["mithilfe/offen.php"] = zaehler.php_json(
         {"stand": jetzt.isoformat(timespec="minutes") if jetzt else None, "gebiete": karten}).encode()
+    out["mithilfe/ziele.php"] = zaehler.php_json(ziele(regionen, schluessel)).encode()
     return out
 
 

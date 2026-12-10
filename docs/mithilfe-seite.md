@@ -30,3 +30,11 @@ Jede Eingabe braucht eine **Quelle** (Link oder Freitext wie „Telefonat Touris
 `scripts/mithilfe_nachpruefung.py` ruft jede Quell-URL der Handschicht erneut ab, vergleicht die Fundstellen (Zeilen mit Gebühren, Schwierigkeit, Technik, Längen; Menüs und Fußleisten zählen nicht) mit dem Stand in `config/mithilfe-pruefstand.json` und schreibt einen Bericht. Der Workflow „Mithilfe-Nachpruefung“ läuft montags und öffnet bei einem Befund ein GitHub-Issue; der Prüfstand liegt auf dem Branch `mithilfe-pruefstand`. Freitext-Quellen ohne Link (Telefonat) lassen sich nicht prüfen. Nach Sichtung: Werte anpassen und `--stand-aktualisieren` ausführen.
 
 Getestet in `tests/test_mithilfe.py` (PHP-Schutz, Speichern, Export, Handschicht, Nachprüfung, Generator, Upload).
+
+## Entwicklermodus auf der Loipenseite (E-47)
+
+Wer sich unter `/mithilfe/` angemeldet hat (Token im Browser), sieht auf jeder Loipenseite der Testversion (`#/loipe/<id>`) das aufklappbare Feld „Entwickler: Angabe zu dieser Loipe ergänzen“. Es erscheint nur, wenn `daten.json` `"mithilfe": true` meldet (also nie öffentlich) und ein Token vorliegt.
+
+- Angaben: GPX-Link, Parkplatz mit Gebühr (bekannter oder neuer mit Koordinate), Schwierigkeit, Technik, Rundkurs, Flutlicht, Länge, freie Notiz (3 bis 500 Zeichen). Die **Quelle** ist immer Pflicht, das Datum setzt die Seite.
+- Die Loipe muss nicht mehr „offen“ sein: `mithilfe/ziele.php` (vom Generator geschrieben) nennt alle Loipen und Gebiete.
+- Der Export (`scripts/mithilfe_uebernehmen.py`) schreibt `gpx_url` (mit Beleg) und `notizen` (`text`, `geprueft_am`, `url`) in `config/loipenfelder/mithilfe-stefan.yaml`. GPX-Links und Notizen werden nicht automatisch angezeigt; Claude wertet sie danach aus.

@@ -4856,7 +4856,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.5
   lon: 9.73
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.westerheim.de
 - slug: st-johann-alb
   name: "St. Johann (Alb)"
   hoehe_m: 760
@@ -4864,7 +4864,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.45
   lon: 9.35
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.st-johann.de
 - slug: roemerstein
   name: "Römerstein"
   hoehe_m: 760
@@ -4872,7 +4872,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.45
   lon: 9.62
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.roemerstein.de
 - slug: muensingen
   name: "Münsingen"
   hoehe_m: 700
@@ -4880,7 +4880,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.41
   lon: 9.5
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.muensingen.com
 - slug: mehrstetten
   name: "Mehrstetten"
   hoehe_m: 730
@@ -4888,7 +4888,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.37
   lon: 9.6
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.mehrstetten.de
 - slug: lenningen-schopfloch
   name: "Lenningen-Schopfloch"
   hoehe_m: 760
@@ -4896,7 +4896,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.52
   lon: 9.52
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.lenningen.de
 - slug: laichingen
   name: "Laichingen"
   hoehe_m: 750
@@ -4904,7 +4904,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.49
   lon: 9.69
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.laichingen.de
 - slug: heroldstatt
   name: "Heroldstatt und Hohenstein"
   hoehe_m: 740
@@ -4912,7 +4912,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.5
   lon: 9.74
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.heroldstatt.de
 - slug: grabenstetten
   name: "Grabenstetten"
   hoehe_m: 700
@@ -4920,7 +4920,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.52
   lon: 9.42
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.grabenstetten.de
 - slug: blaubeuren-seissen
   name: "Blaubeuren-Seißen"
   hoehe_m: 650
@@ -4928,7 +4928,7 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.43
   lon: 9.77
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.blaubeuren.de
 - slug: wiesensteig
   name: "Wiesensteig (Bläsiberg)"
   hoehe_m: 650
@@ -4936,7 +4936,23 @@ gebiete:
   # Ortsmitte ungefaehr (P47, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
   lat: 48.585
   lon: 9.63
-  tourist_url: https://www.biosphaere-alb.com/wordpress/?p=914
+  tourist_url: https://www.wiesensteig.de
+- slug: hohenstein
+  name: "Hohenstein (Ödenwaldstetten)"
+  hoehe_m: 760
+  region: schwaebische-alb
+  # Mittel der Loipenlagen aus muensingen.com (10.12.2026), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.35
+  lon: 9.39
+  tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
+- slug: gomadingen
+  name: "Gomadingen"
+  hoehe_m: 740
+  region: schwaebische-alb
+  # Mittel der Loipenlagen aus muensingen.com (10.12.2026), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.38
+  lon: 9.39
+  tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
 - slug: hochschwarzwald
   name: Hochschwarzwald (Feldberg, Titisee, Notschrei, Thurner)
   hoehe_m: 900

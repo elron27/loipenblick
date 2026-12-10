@@ -1,0 +1,62 @@
+"""P53: Münsingen und Umgebung (muensingen.com, toubiz-Tourenportal), Schnappschuss vom 10.12.2026."""
+
+import pytest
+
+from loipen.adapters.muensingen import MuensingenAdapter, parse_detail
+from loipen.models import Schwierigkeit, Status
+from loipen.konfig import CONFIG_DIR, lade_yaml
+from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
+from tests.test_nordschwarzwald import lauf, quelle
+
+
+@pytest.mark.req("P53", ak=1)
+def test_p53_22_loipen_mit_status_aus_liste_und_detailseiten():
+    r = lauf("muensingen", MuensingenAdapter())
+    assert len(r.loipen) == 22 and not r.warnungen and r.vollstaendig
+    assert len({d.source_key for d in r.loipen}) == 22
+    assert {d.gebiet_slug for d in r.loipen} == {"muensingen", "hohenstein", "gomadingen", "st-johann-alb"}
+    zahl = {s: sum(1 for d in r.loipen if d.status == s) for s in Status}
+    assert zahl == {Status.OFFEN: 12, Status.GESCHLOSSEN: 9, Status.EINGESCHRAENKT: 0, Status.UNBEKANNT: 1}
+    heutal = next(d for d in r.loipen if d.name == "Münsingen: Heutal-Loipe")
+    assert heutal.status == Status.OFFEN and heutal.laenge_km == 7.9 and heutal.status_rohtext == "open"
+    assert heutal.lat == pytest.approx(48.4037, abs=1e-3) and heutal.stammdaten["hoechster_punkt_m"] == 744
+    assert heutal.source_url.startswith("https://www.muensingen.com/tour/muensingen-heutal-loipe-")
+    taele = next(d for d in r.loipen if d.name == "St. Johann: Im Täle")
+    assert taele.status == Status.GESCHLOSSEN and taele.laenge_km == 3.0 and taele.gebiet_slug == "st-johann-alb"
+    assert taele.schwierigkeit == Schwierigkeit.MITTEL
+    assert next(d for d in r.loipen if "Apfelstetter" in d.name).status == Status.UNBEKANNT
+    assert not any(d.unbekannte_begriffe for d in r.loipen)
+
+
+@pytest.mark.req("P53", ak=2)
+def test_p53_fehlende_seite_und_fehlende_detailseite_machen_den_lauf_unvollstaendig():
+    q = quelle("muensingen")
+    ohne_seite = {k: v for k, v in SEITEN_QUELLEN["muensingen"].items() if not k.endswith("page=2")}
+    r = MuensingenAdapter().run(q["base_url"], q["config"], FixtureFetcher("muensingen", q["base_url"], seiten=ohne_seite))
+    assert not r.vollstaendig and any("Seite 2" in w for w in r.warnungen) and len(r.loipen) == 15
+    ohne_detail = {k: v for k, v in SEITEN_QUELLEN["muensingen"].items() if "heutal" not in k}
+    r = MuensingenAdapter().run(q["base_url"], q["config"], FixtureFetcher("muensingen", q["base_url"], seiten=ohne_detail))
+    assert not r.vollstaendig and any("Heutal" in w for w in r.warnungen)
+    assert next(d for d in r.loipen if "Heutal" in d.name).status == Status.UNBEKANNT
+
+
+@pytest.mark.req("P53", ak=2)
+def test_p53_status_ohne_eindeutiges_feld_bleibt_unbekannt():
+    q = quelle("muensingen")
+    seiten = dict(SEITEN_QUELLEN["muensingen"])
+    heutal = next(k for k in seiten if "heutal" in k)
+    f = FixtureFetcher("muensingen", q["base_url"], seiten=seiten,
+                       ersetze={heutal: "<html><h1>x</h1>kein Status</html>"})
+    r = MuensingenAdapter().run(q["base_url"], q["config"], f)
+    assert any("Status bei Münsingen: Heutal-Loipe" in w for w in r.warnungen)
+    assert parse_detail('"status":"warn","a":"x"')["status"] == "warn"
+    assert parse_detail("")  == {}
+
+
+@pytest.mark.req("P53", ak=3)
+def test_p53_quelle_nur_test_gebiete_und_host():
+    assert quelle("muensingen")["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend")
+    ort = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    for slug in ("hohenstein", "gomadingen"):
+        assert ort[slug]["region"] == "schwaebische-alb" and ort[slug]["lat"] and ort[slug]["hoehe_m"]
+    assert "www.muensingen.com" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]

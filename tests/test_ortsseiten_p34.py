@@ -114,7 +114,7 @@ def test_p34_quellen_nur_test_mit_rang_4_und_querpruefung():
     for key in ("alpbachtal", "wildschoenau", "wilderkaiser"):
         q = quelle(key)
         assert q["rang"] == 4 and q["querpruefung"] is True, key
-        assert q["nutzung"]["erlaubnis"] == "nur_test", key
+        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend"), key
     assert quelle("tirol")["rang"] < 4  # tirol.at bleibt fuehrend
 
 

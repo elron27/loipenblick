@@ -87,6 +87,8 @@ Lungau wurde ebenfalls angefragt; die Lungau-Loipen kommen heute nicht über ein
 
 ### 2.4 Nur auf der Testseite (`nur_test`)
 
+**Stand 10.12.2026 (Stefan, voller Livegang):** Quellen ohne Rückmeldung kommen mit Quellenhinweis auf die öffentliche Seite (`erlaubnis: ausstehend`), nur ausdrücklich Widersprechende bleiben draußen. 36 Quellen wurden von `nur_test` auf `ausstehend` gestellt, Chiemgau auf `liegt_vor` (Beleg `docs/erlaubnisse/chiemgau-2026-12-08.md`, Bedingung „nur nicht kommerziell“; Stefan: Seite gilt trotz Spendenlink als nicht kommerziell, er trägt die Verantwortung). Weiter `nur_test` bleiben Innsbruck, Zugspitz Arena und Hörnerdörfer (Intermaps, Bezahldienst), `abgelehnt` bleibt Achensee, Sphäre (PR #162) ist in Arbeit. Die Liste darunter ist der Stand vor dieser Umstellung.
+
 Chiemgau (Freigabe offen), Alpbachtal, Wildschönau, Wilder Kaiser, Ötztal, Pitztal, Tiroler Oberland, Nauders, Serfaus-Fiss-Ladis, Paznaun, Hall-Wattens, Silberregion Karwendel, Osttirol, Innsbruck und Zugspitz Arena (Intermaps), Oberstdorf, Wertach, Pfronten, Kleinwalsertal, Füssen, Isny, Hörnerdörfer. Die Befunde aus den Impressen stehen schon im Feld `hinweis` in `config/sources.yaml` (geprüft 19. und 20.11.). Öffentlich nur mit Zustimmung. achensee.com ist `abgelehnt`.
 
 ### 2.5 Weitere Daten und Dienste
