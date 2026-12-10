@@ -61,7 +61,8 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis", "keine_angabe"}, schluessel
+        assert set(h.get("keine_angabe") or []) <= set(loipenfelder.KEINE_ANGABE), schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -83,3 +84,30 @@ def test_handdateien_haben_keine_doppelten_schluessel():
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_keine_angabe_ist_ehrliche_antwort_mit_beleg_und_datum():
+    from loipen.pflichtfelder import unbekannte
+    hand = {("gebiete", "g"): {"keine_angabe": ["parkgebuehr", "schwierigkeit", "laenge_km"], "url": "http://x",
+                               "geprueft_am": "2026-12-10"}}
+    d = loipe(parken=[{"name": "P", "lat": 1.0, "lon": 2.0, "gebuehr_eur_tag": None, "gebuehr_text": None}])
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert d["parken"][0]["gebuehr_text"] == "Quelle nennt keine Gebühr (geprüft am 10.12.2026)"
+    assert set(d["keine_angabe"]) == {"schwierigkeit", "laenge_km"}
+    assert d["keine_angabe"]["schwierigkeit"] == {"url": "http://x", "geprueft_am": "2026-12-10"}
+    fehlt = unbekannte({**d, "status": "unbekannt", "nachtloipe": None})
+    assert "schwierigkeit" not in fehlt and "laenge" not in fehlt and "parkgebuehr" not in fehlt
+    assert "technik" in fehlt  # nur genannte Felder zaehlen
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_keine_angabe_ohne_beleg_zaehlt_nicht_und_ueberschreibt_nichts():
+    hand = {("q", "k"): {"keine_angabe": ["schwierigkeit", "technik"], "geprueft_am": "2026-12-10"}}  # url fehlt
+    d = loipe()
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert "keine_angabe" not in d
+    hand = {("q", "k"): {"keine_angabe": ["schwierigkeit"], "url": "http://x", "geprueft_am": "2026-12-10"}}
+    d = loipe(schwierigkeit="mittel")  # Quelle liefert: bleibt
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert d["schwierigkeit"] == "mittel" and "keine_angabe" not in d

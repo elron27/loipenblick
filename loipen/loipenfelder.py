@@ -15,6 +15,7 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
+            keine_angabe: [parkgebuehr, schwierigkeit, ...]  # Quelle (url) nennt dazu nichts: ehrliche Antwort, geprueft_am Pflicht
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
@@ -67,6 +68,32 @@ def _namen_ohne_koordinate(pfad: str, _stand: float) -> dict:
             for p in g.get("parkplaetze_ohne_koordinate") or [] if isinstance(p, dict) and p.get("name")}
 
 
+KEINE_ANGABE = ("parkgebuehr",) + FELDER
+
+
+def _keine_angabe(d: dict, h: dict) -> None:
+    """Ehrliche Antwort statt "unbekannt": `keine_angabe: [feld, ...]` (mit url + geprueft_am) sagt, dass die genannte Quelle
+    zu diesem Feld nichts nennt. Fuellt nur Luecken; die Seite zeigt "Quelle nennt keine Angabe (geprueft am ...)"."""
+    felder = [f for f in h.get("keine_angabe") or [] if f in KEINE_ANGABE]
+    if not felder or not h.get("url") or not h.get("geprueft_am"):
+        return
+    beleg = {"url": h["url"], "geprueft_am": str(h["geprueft_am"])}
+    text = "Quelle nennt keine Gebühr (geprüft am " + _datum(beleg["geprueft_am"]) + ")"
+    for f in felder:
+        if f == "parkgebuehr":
+            for p in d.get("parken") or []:
+                if p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text"):
+                    p["gebuehr_text"] = text
+                    p.setdefault("url", beleg["url"])
+        elif d.get(f) in UNBEKANNT:
+            d.setdefault("keine_angabe", {})[f] = beleg
+
+
+def _datum(iso: str) -> str:
+    j, m, t = (iso.split("-") + ["", ""])[:3]
+    return f"{t}.{m}.{j}" if t else iso
+
+
 def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, hand: dict,
              gebiet_slug: str | None = None) -> None:
     """Fuellt Luecken in d (Loipe der Seite) und vermerkt die Herkunft in d["felder_von"].
@@ -99,5 +126,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
+    for h in quellen:
+        _keine_angabe(d, h)
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}

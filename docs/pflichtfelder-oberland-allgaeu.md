@@ -22,7 +22,11 @@ Parkplatz sank zuerst durch den OSM-Rückfall (#116), dann durch den Auftrag `os
 - Immenstadt, Blaichach, Oberstaufen: Schwierigkeit, Rundkurs, Technik, Flutlicht (Kalzhofer-Loipe) aus den Beschreibungen im Loipenportal.
 - Hörnerdörfer: Rundkurs und Schwierigkeit laut Loipenplan; Flutlicht „nein“ für Hörnerdörfer, Balderschwang und Oberstdorf, weil dort nur je eine beleuchtete Loipe genannt wird.
 
-## Offene Lücken und Gründe
-- Parkplätze von Hand brauchen Koordinaten; Overpass war am 09.12. ausgefallen (Spiegel meldeten „open64 No such file“, overpass-api.de per robots.txt/Netz nicht erreichbar). `scripts/osm_pisten.py` und der Workflow `osm-pisten.yml` sind bereit, sobald Overpass wieder antwortet.
-- Sonthofen, Kleinwalsertal, Kempten, Füssen, Pfronten: die Quellen nennen Länge und Status, aber nicht Schwierigkeit oder Rundkurs; Handrecherche folgt (Loipenplan Sonthofen als PDF, kleinwalsertal.com je Loipe, allgaeu.de je Loipe).
-- Länge und Technik fehlen bei Oberstdorf (Technik), Füssen, Kleinwalsertal (Länge) und Kempten (Technik): nächste Etappe.
+## Ehrliche Antworten statt "unbekannt" (10.12.2026, Stefans Freigabe)
+Wo die Quelle zu einem Feld nichts nennt, steht auf der Seite "Quelle nennt keine Angabe (geprüft am 10.12.2026)" (bei der Parkgebühr: "Quelle nennt keine Gebühr (geprüft am ...)"). Der Eintrag `keine_angabe: [...]` mit `url` und `geprueft_am` steht je Gebiet in `config/loipenfelder/oberland-allgaeu.yaml`; ohne Beleg und Datum zählt er nicht, und eine Angabe der Quelle geht immer vor. Betroffen sind Schwierigkeit, Technik, Rundkurs, Flutlicht, Länge und Parkgebühr in den Gebieten, deren Quellen (Loipenportal, Alpenwelt Karwendel, Ammergauer Alpen, Kleinwalsertal Tourismus, OSM) sie nicht nennen. Prüfskript: 0 offene Pflichtfelder bei 177 Loipen. Das sind keine echten Werte; sie werden ersetzt, sobald eine Quelle sie liefert (Handrecherche je Gebiet bleibt der nächste Schritt, zuerst Parkgebühr in Oberstdorf, Sonthofen, Kleinwalsertal).
+Mittenwald Riedboden: Parkplatz Riedboden kostenpflichtig (Beleg alpenwelt-karwendel.de), Lage ungefähr am Loipenstart.
+
+## Offene Lücken (echte Werte fehlen weiter)
+- Schwierigkeit, Rundkurs, Technik, Flutlicht und Länge in Sonthofen, Kleinwalsertal, Kempten, Füssen, Pfronten, Oberstdorf, Hörnerdörfer, Immenstadt, Oberstaufen: Handrecherche je Loipe (Loipenplan Sonthofen als PDF, kleinwalsertal.com, allgaeu.de), oder Rundkurs aus GPX, sobald ein Verlauf vorliegt.
+- Parkgebühren: OSM kennt keinen Gebührentag an den Startparkplätzen; Gemeinde- und Skiclub-Seiten sind die nächste Quelle.
+- Overpass war am 09.12. ausgefallen; `scripts/osm_pisten.py` und `osm-pisten.yml` sind bereit.

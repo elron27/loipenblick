@@ -47,7 +47,22 @@ quellen:
     kwt-7646: {laenge_km: 3.8, rundkurs: true, hinweis: 'kleinwalsertal.com: Küren-Runde 3,8 km, Rundkurs der Schwarzwasserloipe', url: 'https://www.kleinwalsertal.com/en/discover-kleinwalsertal/ski-resorts-kleinwalsertal/cross-country-trails-kleinwalsertal', geprueft_am: '2026-12-09'}
 gebiete:
   # Flutlicht: der Loipenplan nennt als einzige beleuchtete Loipe die Nachtlanglaufloipe (Di bis Do 18 bis 20 Uhr); alle anderen Loipen sind unbeleuchtet.
-  hoernerdoerfer: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan nennt nur eine beleuchtete Loipe'}
-  balderschwang: {nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan der Hoernerdoerfer nennt nur eine beleuchtete Loipe (in Fischen)'}
+  hoernerdoerfer: {keine_angabe: [laenge_km, schwierigkeit, rundkurs], nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan nennt nur eine beleuchtete Loipe'}
+  balderschwang: {keine_angabe: [parkgebuehr, schwierigkeit, rundkurs], nachtloipe: false, url: 'https://storage.tramino.net/alpentraum/174775/loipenplan-hoernerdoerfer.pdf', geprueft_am: '2026-12-09', hinweis: 'Loipenplan der Hoernerdoerfer nennt nur eine beleuchtete Loipe (in Fischen)'}
   # Oberstdorf: die Gebietsseiten nennen als einzige beleuchtete Loipe die Nachtloipe am Nordic Zentrum
-  oberstdorf: {nachtloipe: false, url: 'https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/nordic-zentrum-stadium.html', geprueft_am: '2026-12-09', hinweis: 'nur die Nachtloipe am Nordic Zentrum ist beleuchtet (oberstdorf.de, bergfex: 1 beleuchtete Loipe, 2 km)'}
+  oberstdorf: {keine_angabe: [rundkurs, schwierigkeit, technik], nachtloipe: false, url: 'https://www.oberstdorf.de/en/winterholiday/cross-country-skiing/nordic-zentrum-stadium.html', geprueft_am: '2026-12-09', hinweis: 'nur die Nachtloipe am Nordic Zentrum ist beleuchtet (oberstdorf.de, bergfex: 1 beleuchtete Loipe, 2 km)'}
+  # Ehrliche Antwort statt "unbekannt" (Stefan 10.12.): die Quelle nennt zu diesen Feldern nichts; Beleg + Datum je Gebiet.
+  kruen-klais: {keine_angabe: [rundkurs, nachtloipe, schwierigkeit], url: 'https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  mittenwald: {parken: [{name: Parkplatz Riedboden, gebuehr_text: 'kostenpflichtig (Betrag nicht genannt)', url: 'https://alpenwelt-karwendel.de/en/a-cross-country-skiing-in-the-riedboden-near-mittenwald'}], keine_angabe: [rundkurs, nachtloipe], url: 'https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  wallgau: {keine_angabe: [rundkurs, nachtloipe, schwierigkeit], url: 'https://www.alpenwelt-karwendel.de/loipen-pistenbericht-bayern', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  unterammergau-saulgrub: {keine_angabe: [parkgebuehr], url: 'https://www.ammergauer-alpen.de/', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  blaichach: {keine_angabe: [rundkurs, nachtloipe], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  immenstadt: {keine_angabe: [nachtloipe, rundkurs, schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  kempten: {keine_angabe: [schwierigkeit, technik, rundkurs, nachtloipe], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  oberstaufen: {keine_angabe: [nachtloipe, parkgebuehr, rundkurs, schwierigkeit], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  sonthofen: {keine_angabe: [parkgebuehr, schwierigkeit, rundkurs, nachtloipe], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  wertach: {keine_angabe: [nachtloipe, rundkurs], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  fuessen: {keine_angabe: [laenge_km, schwierigkeit, technik, rundkurs, nachtloipe], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  pfronten: {keine_angabe: [schwierigkeit, rundkurs, nachtloipe, parkgebuehr], url: 'https://www.loipenportal.de/allgaeu', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  kochel-walchensee: {keine_angabe: [rundkurs, nachtloipe], url: 'https://www.zwei-seen-land.de/', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
+  kleinwalsertal: {keine_angabe: [laenge_km, parkgebuehr, schwierigkeit, rundkurs, nachtloipe], url: 'https://www.kleinwalsertal.com/', geprueft_am: '2026-12-10', hinweis: 'Quelle nennt dazu nichts'}
