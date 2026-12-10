@@ -31,7 +31,6 @@
 # (erledigt) osm --region drei-zinnen --region eggental --region eisacktal-wipptal --region groeden-seiser-alm --region pustertal --region vinschgau-meran --region cortina-comelico --region basel-jura --region berner-oberland --region freiburg --region davos-klosters --region engadin --region graubuenden --region jura-drei-seen-land --region ostschweiz --region tessin --region waadtlaender-alpen --region goms --region wallis --region zentralschweiz --region zuercher-oberland --region liechtenstein
 
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
-# tourinfra   (Leerlauf, bis 10.12.)
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
 # (erledigt) osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
 # Lauf 16a (09.12.2026, D28, Oberland/Allgaeu): OSM-Wege den Loipen zuordnen; Kleinwalsertal liegt im Oesterreich-Auszug
@@ -45,9 +44,12 @@
 # (nicht gelaufen, Geofabrik-Download vom Runner am 10.12. zweimal verweigert; Auftrag entfernt, Handangaben mit Beleg decken die Luecken) osm-loipen --auszug bayern --region tegernseer-tal --region schlierseer-land --region osm-miesbacher-land --region osm-rosenheimer-land
 # Lauf 19 (10.12.2026, Plan Datenluecken Stufe 2): tirol.at-Detailseiten neu lesen, jetzt mit Streckenverlauf aus der
 # Karte (config/stammdaten/tirolat-verlauf.json); OSM-Wege allen Loipen zuordnen, auch unbenannte Wege in der Naehe
-tirolat
-osm-loipen --auszug bayern --arbeitsordner .osm-loipen-by
-osm-loipen --auszug baden-wuerttemberg --arbeitsordner .osm-loipen-bw
-osm-loipen --auszug austria --arbeitsordner .osm-loipen-at
-osm-loipen --auszug switzerland --auszug liechtenstein --auszug italien-nordost --arbeitsordner .osm-loipen-ch
+# (erledigt) tirolat
+# (erledigt) osm-loipen --auszug bayern --arbeitsordner .osm-loipen-by
+# (erledigt) osm-loipen --auszug baden-wuerttemberg --arbeitsordner .osm-loipen-bw
+# (erledigt) osm-loipen --auszug austria --arbeitsordner .osm-loipen-at
+# (erledigt) osm-loipen --auszug switzerland --auszug liechtenstein --auszug italien-nordost --arbeitsordner .osm-loipen-ch
 # Je Auftrag ein eigener Arbeitsordner: osm_auszug.lade_auszuege nimmt sonst die gemischte Datei des vorigen Auftrags
+# Lauf 19 erfolgreich: 566 tirol.at-Verlaeufe; OSM ueber den Namen 491 Zuordnungen, 162 Loipen mit Wegen in der Naehe
+# Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
+tourinfra
