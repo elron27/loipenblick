@@ -35,6 +35,11 @@ class Settings(BaseSettings):
     upload_wartezeiten_s: str = "30,120,600"  # Pausen zwischen den drei Versuchen
     heartbeat_url: str | None = None  # B22, z. B. https://hc-ping.com/<uuid>
     oeffentlich: bool = False  # True erst nach Stefans Freigabe: Suchmaschinen erlaubt
+    # B36: Testseite (Testband, nur_test sichtbar, noindex) mit eigenem Upload-Ziel, unabhaengig von oeffentlich.
+    test_upload_url: str | None = None  # eigenes FTP-Konto, z. B. ftps://loipentest@host/test.loipen-blick.de
+    test_upload_passwort: str | None = None
+    test_url: str | None = None  # z. B. https://test.loipen-blick.de, zum Pruefen nach dem Upload
+    test_site_dir: str = "site-test"
     # B6: Impressum und Datenschutz. Anschrift mit "|" fuer Zeilenumbrueche.
     impressum_name: str | None = None
     impressum_anschrift: str | None = None
