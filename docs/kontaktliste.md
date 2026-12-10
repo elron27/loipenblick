@@ -8,6 +8,8 @@ Stand 27.11.2026. Wird bei jeder neuen Quelle ergänzt. Gepflegt im Repo, Kopie 
 Anbindung funktioniert, mit einer Vorführung der Testseite. Vor dem Livegang wird jede Quelle auf `nur_test` geprüft
 (Pflichtpunkt in [livegang-checkliste-stefan.md](livegang-checkliste-stefan.md)).
 
+**Livegang-Regel (Stefan, 10.12.2026):** Voller Livegang noch am 10.12. Quellen ohne Rückmeldung stehen auf `ausstehend` und werden mit Quellenhinweis gezeigt; nur ausdrücklich Widersprechende (`abgelehnt`) und die Intermaps-Quellen (Innsbruck, Zugspitz Arena, Hörnerdörfer, Bezahldienst) bleiben `nur_test`. Chiemgau steht auf `liegt_vor` (nur nicht kommerziell, Stefan trägt die Verantwortung). Die Spalte „Stand“ unten nennt teils noch `nur_test`; maßgeblich ist `config/sources.yaml`. Kein Nachfassen, bei Beschwerde erst Gespräch.
+
 Erlaubnis-Status in `sources.yaml` (`nutzung.erlaubnis`):
 
 | Wert | Bedeutung | Öffentliche Seite |

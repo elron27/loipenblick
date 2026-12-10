@@ -67,9 +67,11 @@ def test_b27_livegang_liste_nennt_nur_test_quellen():
 
 
 @pytest.mark.req("B27", ak=3)
-def test_b27_chiemgau_ohne_freigabe_nur_in_der_testversion():
-    """Chiemgau GmbH 20.11.2026: Freigabe ausstehend, Loipenmanager-Daten vorerst nicht uebernehmen."""
-    assert "chiemgau" in nur_test_quellen(lade_yaml(CONFIG_DIR / "sources.yaml"))
+def test_b27_chiemgau_nur_nicht_kommerziell_mit_beleg():
+    """Chiemgau GmbH 08.12.2026: nur nicht kommerziell; Stefan 10.12.2026: gezeigt, er traegt die Verantwortung."""
+    q = {x["key"]: x for x in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}["chiemgau"]
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and "nicht kommerziell" in q["nutzung"]["bedingung"]
+    assert "chiemgau" not in nur_test_quellen(lade_yaml(CONFIG_DIR / "sources.yaml"))
 
 
 @pytest.mark.req("B31", ak=1)

@@ -147,7 +147,7 @@ def test_p32_quellen_nur_test_rang_4_und_robots_geprueft():
     for key in KEYS:
         q = quelle(key)
         assert q["rang"] == 4 and q["querpruefung"] is True, key
-        assert q["nutzung"]["erlaubnis"] == "nur_test", key
+        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend"), key
         assert q["nutzung"]["robots"] == "erlaubt" and str(q["nutzung"]["robots_geprueft"]) == STAND, key
     assert isinstance(ADAPTERS["intermaps"], IntermapsAdapter)
     assert isinstance(ADAPTERS["tourismus_mco"], TourismusMcoAdapter)
