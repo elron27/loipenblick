@@ -77,15 +77,22 @@ def ableiten(d: dict, punkte) -> dict:
         d["laenge_km"] = round(laenge_km(ls), 1)
         von["laenge_km"] = "aus dem Streckenverlauf berechnet"
     status, technik = d.get("status"), d.get("technik")
+    leer = (None, "", "unbekannt")   # tourinfra meldet fuer die nicht gespurte Technik "unbekannt"
+    if technik in ("klassisch", "skating"):
+        # Loipe mit nur einer Technik: fuer die andere gibt es keinen Zustand, egal ob offen oder geschlossen
+        for feld, stil in (("status_klassisch", "klassisch"), ("status_skating", "skating")):
+            if technik != stil and d.get(feld) in leer:
+                d[feld] = "nicht_angeboten"
+                von[feld] = "aus der Technik der Loipe abgeleitet (nur " + technik + ")"
     if status in BEFAHRBAR and technik in ("klassisch", "skating", "beides"):
         for feld, stil in (("status_klassisch", "klassisch"), ("status_skating", "skating")):
-            if d.get(feld) is None:
+            if d.get(feld) in leer:
                 angeboten = technik in (stil, "beides")
                 d[feld] = status if angeboten else "nicht_angeboten"
                 von[feld] = "aus Gesamtstatus und Technik abgeleitet"
     if status == "geschlossen":
         for feld in ("status_klassisch", "status_skating"):
-            if d.get(feld) is None:
+            if d.get(feld) in leer:
                 d[feld] = "geschlossen"
                 von[feld] = "aus Gesamtstatus abgeleitet"
         if d.get("gespurt_km") is None:
