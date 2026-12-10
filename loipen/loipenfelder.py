@@ -16,6 +16,8 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
             keine_angabe: [parkgebuehr, schwierigkeit, ...]   # Quelle (url) nennt das Feld nicht, geprueft_am gilt als Beleg
+            parkgebuehr: {text: '...', eur_tag: 5.0}          # Quelle (url) nennt die Gebuehr fuer die vorhandenen Parkplaetze der Loipe
+            ersetze_im_gebiet: true                           # "parken" ersetzt Parkplaetze, die nur "im Gebiet" liegen (Quelle nennt den echten Startparkplatz)
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
@@ -89,8 +91,19 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
             elif h.get("url") and h.get("geprueft_am") and feld in ("parkplatz", "parkgebuehr"):
                 d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
-        if not d.get("parken") and h.get("parken"):
+        pg = h.get("parkgebuehr")
+        if pg and h.get("url") and h.get("geprueft_am") and d.get("parken"):
+            # Gebuehr aus der Quelle (url) fuer Parkplaetze, die noch keine Gebuehr haben
+            for p in d["parken"]:
+                if p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text"):
+                    p["gebuehr_text"] = pg.get("text")
+                    p["gebuehr_eur_tag"] = pg.get("eur_tag")
+                    p["url"] = p.get("url") or h["url"]
+            von["parkgebuehr"] = {"art": "hand", **beleg}
+        nur_im_gebiet = bool(d.get("parken")) and all(p.get("im_gebiet") for p in d["parken"])
+        if (not d.get("parken") or (h.get("ersetze_im_gebiet") and nur_im_gebiet)) and h.get("parken"):
             start = (d.get("lat"), d.get("lon"))
+            alt = d.get("parken") or []
             d["parken"] = []
             for p in h["parken"]:
                 bekannt = hand.get(("parkplaetze", p.get("name"))) or {}  # Gebuehr und Beleg aus gebiete.yaml
@@ -105,7 +118,7 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d["parken"]:
                 von["parken"] = {"art": "hand", **beleg}
             else:
-                d["parken"] = []
+                d["parken"] = alt
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}
 

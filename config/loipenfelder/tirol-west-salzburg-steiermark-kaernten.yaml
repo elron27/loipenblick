@@ -1,0 +1,26 @@
+# Pflichtfelder von Hand, Region Tirol West, Salzburg, Steiermark, Kaernten (Format und Regeln: loipen/loipenfelder.py).
+# Nur belegte Angaben aus echter Recherche: jeder Eintrag nennt die Seite, auf der es steht (url) und den Tag der Pruefung.
+# Wo die Quelle nichts nennt, bleibt es bei "Quelle nennt keine Angabe, geprueft am" (loipenfelder.belege_luecken).
+# Gepflegt vom Thread "Fuelle Loipendaten: Tirol West, Salzburg, Steiermark, Kaernten"; Stand und Luecken: docs/pflichtfelder-tirol-west-salzburg-steiermark-kaernten.md.
+quellen:
+  steiermark:
+    # Tourenseite Hoehenloipe Kaiserau (Anreise): "Bitte beachten Sie die neuen Parkgebuehren! KOSTENLOS: Bei Kauf eines gueltigen Ski-
+    # oder Langlauftickets (ausgenommen 1 Tag Langlauf, Skilift Einzelfahrt, Tageskarte Kleinkinder) wird das Parkticket am Kauftag
+    # von 09:00 bis 16:00 Uhr an der Kassa der Kaiserau Tourismus GmbH entwertet" (Schnappschuss details-2026-12-09/1430806.html)
+    hoehenloipe-kaiserau:
+      parkgebuehr:
+        text: 'gebührenpflichtig; kostenlos bei Kauf eines gültigen Ski- oder Langlauftickets (nicht „1 Tag Langlauf“), Parkticket wird am Kauftag 09-16 Uhr an der Kassa entwertet'
+      url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Hoehenloipe-Kaiserau_tour_1430806
+      geprueft_am: '2026-12-10'
+    # Tourenseiten Joglland-Loipen, Anreise: "Gasthof Orthofer St. Jakob im Walde, Gasthof Orthofer (kostenlos)"; Start/Ziel am Gasthof.
+    # Die Koordinate ist der Loipenstart der Quelle (als geschaetzt gekennzeichnet). Nur die Seiten, die "(kostenlos)" nennen.
+    haus-loipe-jogllandloipe-st-jakob-im-walde:
+      ersetze_im_gebiet: true
+      parken: [{name: Gasthof Orthofer, gebuehr_text: kostenlos}]
+      url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Haus-Loipe-Jogllandloipe-St.Jakob-im-Walde_tour_853712
+      geprueft_am: '2026-12-10'
+    blochplatz-loipe-joglland-loipe-st-jakob-im-walde:
+      ersetze_im_gebiet: true
+      parken: [{name: Gasthof Orthofer, gebuehr_text: kostenlos}]
+      url: https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Blochplatz-Loipe-Joglland-Loipe-St.Jakob-im-Walde_tour_853718
+      geprueft_am: '2026-12-10'
