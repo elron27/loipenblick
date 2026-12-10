@@ -70,7 +70,7 @@ def test_p33_leere_seite_ergibt_warnung():
 @pytest.mark.req("P33", ak=3)
 def test_p33_quelle_nur_test_rang_4_querpruefung():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["rang"] == 4 and q["querpruefung"] is True
+    assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend") and q["rang"] == 4 and q["querpruefung"] is True
     assert q["nutzung"]["robots"] == "erlaubt" and q["nutzung"]["robots_geprueft"]
     sources = lade_yaml(CONFIG_DIR / "sources.yaml")
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")

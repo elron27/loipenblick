@@ -257,7 +257,7 @@ def test_p44_fichtelgebirge_alle_orte_zugeordnet():
 def test_p44_neue_quellen_nur_test_und_gebiete_vollstaendig():
     quellen = {q["key"]: q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
     for key in ("bayerischer-wald", "fichtelgebirge"):
-        assert quellen[key]["nutzung"]["erlaubnis"] == "nur_test"
+        assert quellen[key]["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend")
         assert quellen[key]["rang"] == 2
     g = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     regionen = {r["slug"]: r for r in g["regionen"]}

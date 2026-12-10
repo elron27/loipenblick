@@ -176,9 +176,9 @@ quellen:
     base_url: https://module.tourinfra.com/chiemgau
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: liegt_vor,
               beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
-              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; bis zur Klaerung nur_test"}
+              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; Stefan 10.12.2026: gezeigt, Seite gilt als nicht kommerziell, Stefan traegt die Verantwortung"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
       default_gebiet: chieming
@@ -917,7 +917,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Der Loipenbericht Alpbachtal nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum und AGB ohne Regel zur Datenuebernahme; nicht angefragt"}
     config:
       pfad: /de/winter/langlaufen
@@ -931,7 +931,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Der Loipenstatus Wildschönau nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Elemente urheberrechtlich geschuetzt, alle Rechte vorbehalten; nicht angefragt"}
     config:
       pfad: /de/aktivitaeten/winter/langlaufen
@@ -945,7 +945,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Der Loipenstatus Wilder Kaiser nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Links erwuenscht, Einbetten in Frames unzulaessig; zur Datenuebernahme nichts; nicht angefragt"}
     config:
       pfad: /de/langlaufen-am-wilden-kaiser.html
@@ -968,7 +968,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "oetztal.com nennt keinen Streckenverlauf ohne Outdooractive-Schlüssel; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "robots.txt regelt nur Meta-Bots (Crawl-delay 2); Impressum ohne Regel zur Weiterverwendung"}
     config:
       default_gebiet: oetztal
@@ -988,7 +988,7 @@ quellen:
     art: portal
     rang: 4
     querpruefung: true
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Texte und Grafiken in anderen Publikationen nur mit Zustimmung"}
     config:
       pfad: /de/tourenportal-langlaufen.html
@@ -1005,7 +1005,7 @@ quellen:
     art: portal
     rang: 4
     querpruefung: true
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum und AGB ohne Regel zur Weiterverwendung; Nauders liest die eigene Quelle nauders"}
     config:
       pfad: /de/Aktuelles/Geoeffnete-Einrichtungen
@@ -1022,7 +1022,7 @@ quellen:
     art: portal
     rang: 4
     querpruefung: true
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum und AGB ohne Regel zur Weiterverwendung"}
     config:
       pfad: /de/Aktuelles/Einrichtungen-Nauders
@@ -1035,7 +1035,7 @@ quellen:
     art: portal
     rang: 4
     querpruefung: true
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Inhalte und Bilder für andere Seiten nur mit Erlaubnis der Redaktion"}
     config:
       default_gebiet: serfaus-fiss-ladis
@@ -1047,7 +1047,7 @@ quellen:
     art: portal
     rang: 4
     querpruefung: true
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt ajaxRequestType, nicht ajax=1; Fusszeile: alle Rechte vorbehalten"}
     config:
       pfad: /de/winter/silvretta-arena/geoeffnete-anlagen?type=cross-country
@@ -1094,7 +1094,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Die Seite von Hall-Wattens nennt nur den Startpunkt der Loipe."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Verwendung von Texten, Grafiken, Bildern nur mit ausdruecklicher Genehmigung"}
     config:
       pfad: /de/langlaufen.html
@@ -1108,7 +1108,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Die Seite der Silberregion Karwendel nennt nur den Startpunkt der Loipe."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: Vervielfaeltigung ohne Einverstaendnis des Urhebers nicht erlaubt"}
     config:
       pfad: /de/langlaufen.html
@@ -1128,7 +1128,7 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Die Loipenliste von Osttirol nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "Impressum: alle Inhalte urheberrechtlich geschützt, keine Freigabe zur Übernahme"}
     config:
       pfad: /aktiv-outdoor/langlaufen-und-biathlon/alle-loipen
@@ -1212,7 +1212,7 @@ quellen:
     schliesst: [oberstdorf]
     rang: 2
     strecke_hinweis: "Der Oberstdorfer Wintersportbericht nennt keinen Streckenverlauf und keine Koordinaten."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum: Vervielfaeltigung und Verwertung nur mit schriftlicher Zustimmung, Kopien nur privat; Bericht ruht bis ca. Ende November"}
     config:
       pfad: /sommer/alpininfo/wintersportbericht/
@@ -1226,7 +1226,7 @@ quellen:
     schliesst: [wertach]
     rang: 2
     strecke_hinweis: "Der Wintersportbericht Wertach nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum wie Oberstdorf (Tramino-Vorlage): Verwertung nur mit schriftlicher Zustimmung; Aktualisierung werktags"}
     config:
       pfad: /service/wintersportbericht.html
@@ -1240,7 +1240,7 @@ quellen:
     schliesst: [pfronten]
     rang: 2
     strecke_hinweis: "Pfronten nennt den Einstieg je Loipe, aber keinen Streckenverlauf im Bericht."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum ohne Freigabe zur Datenuebernahme; Daten im HTML der Liste (eo-POI-Widget), der API-Schluessel der Seite wird nicht genutzt"}
     config:
       pfad: /aktiv/winterurlaub-im-allgaeu/wintersportbericht/liste-winter/
@@ -1255,7 +1255,7 @@ quellen:
     schliesst: [kleinwalsertal]
     rang: 2
     strecke_hinweis: "Der Bergsportbericht Kleinwalsertal nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum und AGB ohne Freigabe zur Datenuebernahme; nicht angefragt"}
     config:
       pfad: /de/kleinwalsertal-live/bergsportbericht-kleinwalsertal/loipen-aktiv-kleinwalsertal
@@ -1269,7 +1269,7 @@ quellen:
     schliesst: [fuessen]
     rang: 2
     strecke_hinweis: "Füssen meldet nur Loipengruppen (F1, W1/W2, H1/H2), keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum ohne Freigabe zur Datenuebernahme; nicht angefragt"}
     config:
       pfad: /outdoor/aktiver-winter/langlauf/
@@ -1283,7 +1283,7 @@ quellen:
     schliesst: [isny]
     rang: 2
     strecke_hinweis: "Der Loipenbericht Isny nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "Impressum Stadt Isny: Verwertung nur mit schriftlicher Zustimmung, Kopien nur privat"}
     config:
       pfad: /freizeit-urlaub/wintersport/schneehoehen-loipenbericht.html
@@ -1298,7 +1298,7 @@ quellen:
     schliesst: [kempten]
     rang: 2
     strecke_hinweis: "Die Stadt Kempten beschreibt den Verlauf nur in Worten, ohne Koordinaten."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur SEO-Bots; Impressum nicht auf Freigabe zur Datenuebernahme geprueft, nicht angefragt; Status wird donnerstags aktualisiert"}
     config:
       pfad: /loipen-531.html
@@ -1312,7 +1312,7 @@ quellen:
     schliesst: [leutkirch]
     rang: 2
     strecke_hinweis: "Der Loipenbericht Leutkirch nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: 2026-11-30, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur SEO-Bots; Impressum nicht auf Freigabe zur Datenuebernahme geprueft, nicht angefragt; ehrenamtliche Betreuer tragen Datum und Zustand ein"}
     config:
       pfad: /de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
@@ -1345,7 +1345,7 @@ quellen:
     base_url: https://module.tourinfra.com/bayerischer-wald
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-27, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-27, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Erlaubnis-Mail noch nicht verschickt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1409,7 +1409,7 @@ quellen:
     base_url: https://module.tourinfra.com/fichtelgebirge
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-27, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-27, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Erlaubnis-Mail noch nicht verschickt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1446,7 +1446,7 @@ quellen:
     base_url: https://module.tourinfra.com/fraenkische-schweiz
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Erlaubnis-Mail noch nicht verschickt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1465,7 +1465,7 @@ quellen:
     base_url: https://module.tourinfra.com/passauer-land
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Erlaubnis-Mail noch nicht verschickt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1483,7 +1483,7 @@ quellen:
     base_url: https://module.tourinfra.com/frankenwald-tourismus
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Erlaubnis-Mail noch nicht verschickt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1514,7 +1514,7 @@ quellen:
     base_url: https://module.tourinfra.com/ammergau
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Loipenbericht von ammergauer-alpen.de/langlaufen/loipenbericht; Erlaubnis noch nicht angefragt"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -1534,7 +1534,7 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Der Loipenbericht der Alpenwelt Karwendel nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Loipenbericht von alpenwelt-karwendel.de/loipen-pistenbericht-bayern; Erlaubnis noch nicht angefragt"}
     config:
       pfad: /loipen-pistenbericht-bayern
@@ -1552,7 +1552,7 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Die Seite des Zwei-Seen-Lands nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Tourenseiten der Tourist Information Kochel; Erlaubnis noch nicht angefragt"}
     config:
       default_gebiet: kochel-walchensee
@@ -1568,7 +1568,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die REO-Cloud nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-09, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Abruf per POST wie im oeffentlichen Widget (datahub.tourismus-kompetenz.de, ohne Schluessel); Impressum nennt keine Nutzungsbedingungen; Erlaubnis-Mail an die Regionalentwicklung Oberland vorbereitet (erlaubnis-mails-reo.md), noch nicht versendet"}
     config:
       api_url: https://datahub.tourismus-kompetenz.de/pimcore-graphql-webservices/schneebericht
@@ -1598,7 +1598,7 @@ quellen:
     art: portal
     rang: 4
     strecke_hinweis: "Das Loipenportal nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Anfrage an info@stiftung.ski vorbereitet (erlaubnis-mails-sis.md), noch nicht versendet. Allgaeu steht dort ueberall auf unbekannt."}
     config:
       seiten: [tegernsee-schliersee, allgaeu]
@@ -1620,7 +1620,7 @@ quellen:
     base_url: https://www.tourismus-oberaudorf.de
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Handrecherche 30.11.2026, kein Abruf; Erlaubnis-Mail noch nicht verschickt"}
     zeitplan:
       saison_uhrzeiten: [7]
@@ -1647,7 +1647,7 @@ quellen:
     base_url: https://www.tourismus-kiefersfelden.de
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Handrecherche 30.11.2026, kein Abruf; Erlaubnis-Mail noch nicht verschickt"}
     zeitplan:
       saison_uhrzeiten: [7]
@@ -1670,7 +1670,7 @@ quellen:
     base_url: https://www.openstreetmap.org
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: ausstehend,
               hinweis: "OSM-Inventur 02.12.2026 (ODbL, © OpenStreetMap-Mitwirkende), kein Abruf"}
     zeitplan:
       saison_uhrzeiten: [7]
@@ -1732,7 +1732,7 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Der Loipenbericht des Loipenfördervereins Freudenstadt nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum und Datenschutz ohne Aussage zu automatischer Nutzung; Erlaubnis noch nicht angefragt (info@freudenstadt-loipen.de)"}
     config:
       pfad: /
@@ -1745,7 +1745,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Das Loipenportal Nordschwarzwald nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum nur mit Haftungsbeschraenkung; Erlaubnis noch nicht angefragt (info@stiftung.ski)"}
     config:
       pfad: /nordschwarzwald
@@ -1762,16 +1762,21 @@ quellen:
         Unterstmatt: unterstmatt
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
-  # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter). Keine Erlaubnis angefragt.
+  # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
+  # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser
+  # Einverstaendnis leider NICHT erteilen" (aufwaendig recherchierte Inhalte inkl. Loipenkarte, Besucher sollen die
+  # Informationen beim Urheber abrufen). erlaubnis abgelehnt (B30): nie abrufen, nirgends zeigen, auch nicht in der
+  # Testversion. Adapter und Schnappschuss bleiben nur fuer die Tests; die Loipenliste unten wird nicht uebernommen.
   - key: alb-sphaere
+    enabled: false
     adapter: alb_sphaere
     name: Sphäre-Online Loipen- und Schneebericht Schwäbische Alb
     base_url: http://www.biosphaere-alb.com
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht von Sphäre-Online nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt fehlt (404) = keine Sperre; Quelle ist ein Verlagsbeitrag (Sphäre-Verlag, CopyWrite); Erlaubnis noch nicht angefragt (info@biosphaere-alb.com)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: abgelehnt,
+              hinweis: "Absage per Mail am 10.12.2026 (Felix Fuchs, Redaktion SPHÄRE/alb#entdecken, info@biosphaere-alb.com): keine Einwilligung, Inhalte inkl. Loipenkarte sollen beim Urheber abgerufen werden"}
     config:
       pfad: /wordpress/?p=914
       default_gebiet: westerheim
@@ -1819,6 +1824,24 @@ quellen:
         - {key: alb-blaubeuren-seissen-loipe-blaubeuren-seisen, zeile: "Blaubeuren-Seißen", gebiet: blaubeuren-seissen, name: "Loipe Blaubeuren-Seißen", technik: klassisch}
         - {key: alb-wiesensteig-blasiberg-loipe, zeile: "Wiesensteig", gebiet: wiesensteig, name: "Bläsiberg-Loipe", laenge_km: 2, technik: unbekannt}
 
+  # Muensingen und Umgebung (10.12.2026): toubiz-Tourenportal von muensingen.com, 22 Loipen mit Status je Loipe (Detailseite,
+  # eingebettetes JSON open/closed/none). Ergaenzt die Alb-Gebiete um Hohenstein und Gomadingen. Erlaubnis nicht angefragt.
+  - key: muensingen
+    adapter: muensingen
+    name: Stadt Muensingen Tourismus (Langlaufloipen)
+    base_url: https://www.muensingen.com
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenseiten von muensingen.com bieten einen GPX-Download, der Verlauf wird nicht uebernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur /neos/; Status je Loipe auf der Detailseite (toubiz); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-muensingen.md"}
+    config:
+      pfad: /aktivitaeten/winter/langlaufloipen-1
+      seiten: 2
+      mindestens: 15
+      default_gebiet: muensingen
+      gebiet_map: {"Münsingen": muensingen, "Hohenstein": hohenstein, "Gomadingen": gomadingen, "St. Johann": st-johann-alb}
+
   # Hochschwarzwald (P51, 2.12.2026): 140 Loipen der toubiz-Liste auf hochschwarzwald.de, nur Stammdaten (Laenge,
   # Schwierigkeit); den Zustand liefert nur das Skript des Schneeberichts (toubiz-Schnittstelle), die ohne Zustimmung
   # nicht abgerufen wird. Erlaubnis nicht angefragt.
@@ -1829,7 +1852,7 @@ quellen:
     art: portal
     rang: 9
     strecke_hinweis: "Die Loipenliste des Hochschwarzwalds nennt keinen Streckenverlauf; die Detailseiten enthalten ihn, werden aber nicht abgerufen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, nicht abgerufen; Erlaubnis noch nicht angefragt"}
     config:
       pfad: /planen-buchen/touren-finden/langlauf-loipen

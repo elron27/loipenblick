@@ -199,6 +199,8 @@ function loipeKarte(l, mitGebiet) {
   return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" href="#/loipe/' + l.id + '"><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status) +
     '<span class="d">' + esc(teile.filter(Boolean).join(" · ")) + " · " + frisch + esc(stand) + (l.quelle_fehler ? " · letzter Abruf fehlgeschlagen" : "") + "</span></a>";
 }
+// DWD-Quellenhinweis (DWDG § 7): neben dem Messwert steht "Deutscher Wetterdienst", nicht nur die Abkuerzung.
+function quelleText(q) { return q ? q.replace(/^DWD /, "Deutscher Wetterdienst, ") : "unbekannt"; }
 function neu48(l) { var s = l.gebiet && l.gebiet.schnee; return s && s.neuschnee_48h_cm != null ? s.neuschnee_48h_cm : -1; }
 function neuschneeBadge(g) { return g.schnee && g.schnee.neuschnee_48h_cm >= 1 ? ' <span class="badge neu">Neuschnee ' + zahl(g.schnee.neuschnee_48h_cm, 0) + " cm in 48 h</span>" : ""; }
 function istWochenende(iso) { var d = new Date(iso + "T12:00:00").getDay(); return d === 0 || d === 6; }
@@ -235,7 +237,7 @@ function schneeHtml(g) {
   if (s.messtag == null) return '<p class="fine">Noch keine Messwerte für dieses Gebiet.</p>';
   return '<div class="kv"><div class="glass"><small>Schneehöhe</small><b>' + (s.schneehoehe_cm == null ? "unbekannt" : zahl(s.schneehoehe_cm, 0) + " cm") + "</b></div>" +
     ["24", "48", "72"].map(function (h) { var x = s["neuschnee_" + h + "h_cm"]; return '<div class="glass"><small>Neuschnee ' + h + " h</small><b>" + (x == null ? "unbekannt" : zahl(x, 0) + " cm") + "</b></div>"; }).join("") +
-    '</div><p class="fine">Gemessen am ' + esc(datum(s.messtag)) + " an der Station " + esc(s.station_name || s.station_id || "unbekannt") + ", Quelle " + esc(s.quelle || "unbekannt") + ".</p>";
+    '</div><p class="fine">Gemessen am ' + esc(datum(s.messtag)) + " an der Station " + esc(s.station_name || s.station_id || "unbekannt") + ", Quelle " + esc(quelleText(s.quelle)) + ".</p>";
 }
 function nahesterOrt() { return S.ort; }
 
@@ -531,6 +533,15 @@ function miniKarte(l) {
   var grund = pts.length ? streckeHerkunft(l) : '<p class="fine" id="ohne-strecke">Nur Startpunkt, kein Streckenverlauf' + (l.strecke_hinweis ? ": " + esc(l.strecke_hinweis) : ".") + "</p>";
   return '<div id="minimap" class="minimap" role="region" aria-label="Karte der Loipe"></div>' + grund;
 }
+function mithilfeLoipe(l) {
+  var tok = ""; try { tok = localStorage.getItem("mithilfe_token") || ""; } catch (e) {}
+  if (!S.idx.mithilfe || !tok) return;
+  var box = document.createElement("div"); box.id = "mithilfe-loipe";
+  view.appendChild(box);
+  var fertig = function () { if (window.MithilfeLoipe) window.MithilfeLoipe(box, l); };
+  if (window.MithilfeLoipe) { fertig(); return; }
+  var sc = document.createElement("script"); sc.src = "mithilfe/loipe.js"; sc.onload = fertig; document.head.appendChild(sc);
+}
 function miniKarteZeichnen(l) {
   var el = document.getElementById("minimap"); if (!el) return;
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
@@ -695,6 +706,7 @@ function zeichneLoipe(l) {
       (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("l:" + l.id, "diese Loipe") + pushBlock([l], g) + meldeFormular(l) : "");
     miniKarteZeichnen(l);
     lmLaden();
+    mithilfeLoipe(l);  /* E-47: Entwicklermodus, nur Testseite und nur mit Anmeldung auf mithilfe/ */
     if (LB.saisonLoipe) LB.saisonLoipe(l, document.getElementById("saison"));  /* U19 */
   })();
 }
