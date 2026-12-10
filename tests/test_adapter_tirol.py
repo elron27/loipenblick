@@ -234,7 +234,7 @@ def test_gespeicherter_verlauf_gilt_ohne_detailabruf(tmp_path):
     from loipen.adapters import tirolat
 
     datei = tmp_path / "verlauf.json"
-    ergebnis, _ = lauf(details_pro_lauf=0)
+    ergebnis, _ = lauf(details_pro_lauf=0, verlauf_datei=None)
     ident = ergebnis.loipen[0].source_key
     assert ergebnis.loipen[0].verlauf is None
     datei.write_text(json.dumps({"verlaeufe": {ident: [[47.0, 11.0], [47.01, 11.0], [47.0, 11.01]]}}), encoding="utf-8")
@@ -242,3 +242,15 @@ def test_gespeicherter_verlauf_gilt_ohne_detailabruf(tmp_path):
     ergebnis, _ = lauf(details_pro_lauf=0, verlauf_datei=str(datei))
     d = next(d for d in ergebnis.loipen if d.source_key == ident)
     assert d.verlauf == [(47.0, 11.0), (47.01, 11.0), (47.0, 11.01)]
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_gespeicherte_tirol_verlaeufe_passen_zur_liste():
+    """config/stammdaten/tirolat-verlauf.json (Stammdaten-Lauf 19, 10.12.2026): je Loipe eine Linie [lat, lon] in Tirol."""
+    from loipen.adapters.tirolat import gespeicherte_verlaeufe
+
+    v = gespeicherte_verlaeufe(Q["config"]["verlauf_datei"])
+    assert len(v) >= 500 and all(k.startswith("addressbase_") for k in v)
+    for linie in v.values():
+        assert 2 <= len(linie) <= 120
+        assert all(46.0 < lat < 48.5 and 9.5 < lon < 13.5 for lat, lon in linie)
