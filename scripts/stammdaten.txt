@@ -35,5 +35,5 @@ tourinfra
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
 osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
 # Lauf 15 (09.12.2026, D28): Parkplaetze fuer die BW-Gebiete ohne Loipenstart (Gebietsmitte als Ausgangspunkt, im Gebiet gekennzeichnet)
-# Lauf 15 scheiterte am Bayern-Auszug (Geofabrik nicht erreichbar); Lauf 16 laedt nur den BW-Auszug
+# Lauf 17 (wiederholt, 10.12.2026): Lauf 15 und 16 scheiterten, weil Geofabrik vom Runner nicht erreichbar war
 osm --auszug baden-wuerttemberg --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
