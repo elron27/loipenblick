@@ -120,3 +120,19 @@ def test_u24_rundkurs_unklar_ohne_genug_punkte():
     from loipen.adapters.tourinfra import _rundkurs
     assert _rundkurs([]) is None and _rundkurs([[47.6, 12.5], [47.6, 12.5]]) is None
     assert _rundkurs([[47.6, 12.5], [47.61, 12.5], [47.6045, 12.5]]) is None  # 500 m: weder noch
+
+
+def test_d28_detailseite_liefert_parkplatz_schwierigkeit_und_stil():
+    """Echte Schnappschuesse vom 10.12.2026 (Runner): Bayerwaldloipe Finsterau, Dreikoenigsloipe Mauth, Kornberg Ost."""
+    from pathlib import Path
+
+    from loipen.adapters.tourinfra import parse_details
+
+    fx = Path(__file__).parent / "fixtures"
+    finsterau = parse_details((fx / "bayerischer-wald/2026-12-10/details-97621.html").read_text(encoding="utf-8"))
+    assert finsterau["parkplatz"] == {"name": "Ski-/Sportzentrum Finsterau", "gebuehr": "gebuehrenpflichtig"}
+    assert finsterau["schwierigkeit"] == "mittel"
+    mauth = parse_details((fx / "bayerischer-wald/2026-12-10/details-97722.html").read_text(encoding="utf-8"))
+    assert "parkplatz" not in mauth            # nur "Ausgangspunkt ist der P+R Parkplatz": keine Gebuehrangabe
+    kornberg = parse_details((fx / "fichtelgebirge/2026-12-10/details-151000.html").read_text(encoding="utf-8"))
+    assert (kornberg["schwierigkeit"], kornberg["technik"]) == ("mittel", "beides")
