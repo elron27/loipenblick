@@ -37,3 +37,19 @@ Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbü
 ## Lücken mit Begründung
 
 Wird mit jedem Lauf fortgeschrieben. Offen: Parkplatz-Gebühren (OSM nennt sie nur teilweise), Rundkurs ohne Streckenverlauf (tirol.at sperrt die GPX per robots.txt), Loipen, deren Detailseite bei tirol.at fehlt (404).
+
+## Stand 10.12.2026 (Fortsetzung, Handrecherche mit Beleg)
+
+Seit „Quelle nennt keine Angabe, geprüft am …“ zählt, ist die Prüfung bei 2 von 626 Loipen offen (Parkplatz). Echte Werte statt belegter Lücken (Ziel Stefan: Gebühr, Länge, Schwierigkeit, Technik, Flutlicht, Rundkurs):
+
+| Feld | belegte Lücke Ausgang 10.12. | nach Handrecherche |
+| --- | ---: | ---: |
+| Parkgebühr | 211 | 211 |
+| Rundkurs | 212 | 212 |
+| Flutlicht | 94 | 87 |
+| Schwierigkeit | 69 | 66 |
+| Länge | 46 | 46 |
+| Technik | 45 | 45 |
+
+Erledigt: Pillerseetal (Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/tirol-nord-ost.yaml`). Dort ist nur L13.1 (Hochfilzen) als beleuchtet genannt; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
+Offen und Grund: Wildschönau, Alpbachtal, Seefeld (seefeld.com) und Osttirol brauchen die Seiten der Tourismusverbände; wildschoenau.com antwortete am 10.12. mit HTTP 500. Hall-Wattens, Zugspitz Arena, Hohe Salve, Mieming, Innsbruck (innsbruck.info) sind in der Cloud-Umgebung nicht freigegeben. Größte Reste: Pillerseetal (47), Wildschönau (43), Hall-Wattens (35), Kitzbühel (35), Sellraintal (34).
