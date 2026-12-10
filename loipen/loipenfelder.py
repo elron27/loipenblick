@@ -15,10 +15,15 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
-            ohne_angabe: [parkgebuehr, schwierigkeit]   # geprueft, Quelle nennt es nicht (url + geprueft_am sind der Beleg);
-                                                         # Felder: parkplatz, parkgebuehr, laenge, schwierigkeit, technik, rundkurs, flutlicht
+            keine_angabe: [parkgebuehr, schwierigkeit, ...]   # Quelle (url) nennt das Feld nicht, geprueft_am gilt als Beleg
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
+        # Parkgebuehr fuer bereits vorhandene Parkplaetze ohne Gebuehrangabe (z. B. aus OSM ohne fee-Tag), je Gebiet:
+        #   parkgebuehr: [{gilt_fuer: [Parkplatzname, ...] oder alle, text: "kostenlos", url: ..., geprueft_am: ..., hinweis: ...}]
+        # Ehrliche Antwort statt "unbekannt" (Stefan 10.12.2026), je Loipe oder je Gebiet:
+        #   keine_angabe: [{felder: [parkgebuehr, schwierigkeit, technik, flutlicht, ...], url: <geprueft bei>, geprueft_am: ...,
+        #                   hinweis: "Quelle X nennt keine Parkgebuehr"}]
+        #   Wirkt nur auf Felder, die sonst unbekannt bleiben; die Seite zeigt "Quelle nennt keine Angabe (geprueft am ...)".
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
 Berechnete Werte (Rundkurs aus dem Verlauf u. a.) kommen aus loipen/ableitung.py (D28).
 
@@ -54,10 +59,28 @@ def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
     verz = Path(config_dir) / "loipenfelder"
     if verz.is_dir():
         index.update(_lies(tuple((str(p), p.stat().st_mtime) for p in sorted(verz.glob("*.yaml")))))
+    # D28: Parkplatz-Zeile der Detailseite (Loipenmanager), z. B. "Parkplatz (gebuehrenpflichtig): Ski-/Sportzentrum Finsterau"
+    stamm = Path(config_dir) / "stammdaten" / "tourinfra.yaml"
+    if stamm.exists():
+        for quelle, loipen in _parkplaetze_aus_stammdaten(str(stamm), stamm.stat().st_mtime).items():
+            for key, p in loipen.items():
+                index.setdefault((quelle, key), {}).update(p)
     gebiete = Path(config_dir) / "gebiete.yaml"
     if gebiete.exists() and index:
         index.update(_namen_ohne_koordinate(str(gebiete), gebiete.stat().st_mtime))
     return index
+
+
+@lru_cache(maxsize=2)
+def _parkplaetze_aus_stammdaten(pfad: str, _stand: float) -> dict:
+    inhalt = yaml.safe_load(Path(pfad).read_text(encoding="utf-8")) or {}
+    erg: dict[str, dict[str, dict]] = {}
+    for quelle, loipen in (inhalt.get("quellen") or {}).items():
+        for key, w in (loipen or {}).items():
+            p = (w or {}).get("parkplatz")
+            if isinstance(p, dict) and p.get("name") and p.get("gebuehr") and w.get("url") and w.get("geprueft_am"):
+                erg.setdefault(quelle, {})[str(key)] = {"parkplatz_quelle": p, "url": w["url"], "geprueft_am": str(w["geprueft_am"])}
+    return erg
 
 
 @lru_cache(maxsize=2)
@@ -84,6 +107,14 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
             if d.get(feld) in UNBEKANNT and h.get(feld) not in UNBEKANNT:
                 d[feld] = h[feld]
                 von[feld] = {"art": "hand", **beleg}
+        for feld in h.get("keine_angabe") or []:
+            if not isinstance(feld, str):
+                continue   # Listenform mit Beleg je Eintrag (felder/url/geprueft_am) liest die Schleife weiter unten
+            # Ehrliche Antwort statt "unbekannt": Quelle (url) und Pruefdatum sind Pflicht (Stefan 10.12.2026).
+            if h.get("url") and h.get("geprueft_am") and d.get(feld) in UNBEKANNT and feld not in ("parkplatz", "parkgebuehr"):
+                d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
+            elif h.get("url") and h.get("geprueft_am") and feld in ("parkplatz", "parkgebuehr"):
+                d.setdefault("keine_angabe", {}).setdefault(feld, {"url": h["url"], "geprueft_am": str(h["geprueft_am"])})
         if not d.get("parken") and h.get("parken"):
             start = (d.get("lat"), d.get("lon"))
             d["parken"] = []
@@ -101,20 +132,47 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
+    h0 = quellen[0]
+    if (pq := h0.get("parkplatz_quelle")) and d.get("lat") is not None and not any(
+            p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in d.get("parken") or []):
+        # Der Loipenmanager nennt den Parkplatz mit Gebuehr; Lage = Loipenstart (Naeherung, als geschaetzt gekennzeichnet)
+        text = "kostenlos" if pq["gebuehr"] == "kostenlos" else "gebührenpflichtig"
+        d.setdefault("parken", []).append({
+            "name": pq["name"], "lat": d["lat"], "lon": d["lon"], "quelle": "Loipenmanager", "geschaetzt": True,
+            "gebuehr_eur_tag": None, "gebuehr_text": f"{text} laut Loipenmanager", "url": h0.get("url"), "entfernung_m": None})
+        d["felder_von"] = {**(d.get("felder_von") or {}), "parken": {"art": "quelle", "url": h0.get("url"),
+                                                                    "geprueft_am": h0.get("geprueft_am")}}
+    for h in quellen:
+        for e in h.get("keine_angabe") or []:
+            beleg = {k: e[k] for k in ("url", "geprueft_am", "hinweis") if e.get(k)}
+            for feld in e.get("felder") or []:
+                d.setdefault("keine_angabe", {}).setdefault(feld, beleg)
+    for h in quellen:
+        for regel in h.get("parkgebuehr") or []:
+            gilt = regel.get("gilt_fuer", "alle")
+            for p in d.get("parken") or []:
+                if p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text") and (gilt == "alle" or p.get("name") in gilt):
+                    p["gebuehr_text"] = regel["text"]
+                    p["gebuehr_von"] = {"art": "hand", **{k: regel[k] for k in ("url", "geprueft_am", "hinweis") if regel.get(k)}}
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}
-    _ohne_angabe(d, quellen)
 
 
-def _ohne_angabe(d: dict, vorgaben: list[dict]) -> None:
-    """D28: "ohne_angabe: [parkgebuehr, schwierigkeit, ...]" in der YAML heisst: Quelle und Umgebung nennen die Angabe nicht
-    (geprueft, mit url und geprueft_am). Sie zaehlt dann als ehrliche Antwort statt "unbekannt", aber nur, wo wirklich
-    noch nichts bekannt ist."""
-    from loipen.pflichtfelder import unbekannte  # spaet, damit loipenfelder und pflichtfelder sich nicht gegenseitig laden
+BELEGBARE_LUECKEN = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe")
 
-    fehlt = set(unbekannte(d))
-    for h in vorgaben:
-        for feld in h.get("ohne_angabe") or []:
-            if feld in fehlt:
-                beleg = {k: h[k] for k in ("url", "geprueft_am", "hinweis") if h.get(k)}
-                d["ohne_angabe"] = {**(d.get("ohne_angabe") or {}), feld: beleg}
+
+def belege_luecken(d: dict) -> None:
+    """Ehrliche Antwort statt "unbekannt" (Stefan 10.12.2026): Ist ein Feld nach allen Schichten (Quelle, Detailseite, OSM,
+    Handangabe, Berechnung) noch leer, steht in d["keine_angabe"][feld] die Quelle (url) und der Tag des Abrufs.
+    Die Seite zeigt "Quelle nennt keine Angabe, geprueft am <Datum>"; das Pruefskript zaehlt das Feld als beantwortet.
+    Ohne Quellen-URL oder Abrufdatum bleibt das Feld unbekannt. Parkplatz selbst (Name, Lage) wird nie so beantwortet."""
+    url = (d.get("quelle") or {}).get("url")
+    tag = (d.get("abgerufen") or "")[:10]
+    if not (url and tag):
+        return
+    luecken = [f for f in BELEGBARE_LUECKEN if d.get(f) in UNBEKANNT]
+    parken = d.get("parken") or []
+    if parken and not any(p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in parken):
+        luecken.append("parkgebuehr")
+    for f in luecken:
+        d.setdefault("keine_angabe", {}).setdefault(f, {"url": url, "geprueft_am": tag})

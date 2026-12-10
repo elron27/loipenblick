@@ -45,9 +45,11 @@ def unbekannte(l: dict) -> list[str]:
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
-    for k in l.get("ohne_angabe") or {}:
-        # D28: Quelle nennt die Angabe nicht und wir haben geprueft (config/loipenfelder, "ohne_angabe", mit Beleg und Datum)
-        if k in ok:
+    # Belegte Leerstelle (D28, Stefan 10.12.): "Quelle nennt keine Angabe, geprueft am <Datum>" zaehlt als ehrliche Antwort.
+    # Die Seite zeigt den Hinweis mit Quelle und Datum; ohne beides setzt der Generator das Feld nicht.
+    for k, b in (l.get("keine_angabe") or {}).items():
+        k = {"laenge_km": "laenge", "nachtloipe": "flutlicht"}.get(k, k)
+        if k in ok and b.get("url") and b.get("geprueft_am"):
             ok[k] = True
     if l.get("loipennetz"):
         # Ort-Loipennetz (Schweiz Tourismus, D28): mehrere Loipen in einer Zeile, ohne einheitliche Schwierigkeit/Rundkurs;
@@ -58,7 +60,9 @@ def unbekannte(l: dict) -> list[str]:
         # die Seite zeigt "keine Angabe der Quelle". Sie werden getrennt gezaehlt (ohne_status).
         for k in LIVE:
             ok[k] = True
-    return [k for k, _ in FELDER if not ok[k]]
+    # "Quelle nennt keine Angabe, geprueft am ..." (Stefan 10.12.2026): ehrliche Antwort mit Beleg zaehlt als gefuellt
+    nichts = l.get("keine_angabe") or {}
+    return [k for k, _ in FELDER if not ok[k] and k not in nichts]
 
 
 def pruefe(site: Path, regionen: list[str] | None = None) -> dict:

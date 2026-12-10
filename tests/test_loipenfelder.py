@@ -55,13 +55,19 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
     for schluessel, h in index.items():
         if schluessel[0] == "parkplaetze":
             continue  # Nachschlageliste aus gebiete.yaml
-        assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
-        assert h.get("geprueft_am"), schluessel
+        regeln = h.get("parkgebuehr") or []
+        for r in regeln:   # jede Parkgebuehr-Regel hat Beleg, Datum und Text
+            assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
+        for r in h.get("keine_angabe") or []:   # ehrliche Leer-Antwort: Beleg, Datum, Felder
+            assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("felder"), schluessel
+        if not set(h) <= {"parkgebuehr", "keine_angabe", "parkplatz_quelle"}:
+            assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
+            assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis", "ohne_angabe"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -83,3 +89,46 @@ def test_handdateien_haben_keine_doppelten_schluessel():
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
+
+
+def test_d28_parkgebuehr_je_gebiet_fuellt_nur_fehlende_gebuehren():
+    d = {"parken": [{"name": "A", "gebuehr_eur_tag": None, "gebuehr_text": None},
+                    {"name": "B", "gebuehr_eur_tag": None, "gebuehr_text": None},
+                    {"name": "C", "gebuehr_eur_tag": None, "gebuehr_text": "kostenpflichtig laut OpenStreetMap"}]}
+    hand = {("gebiete", "g"): {"parkgebuehr": [{"gilt_fuer": ["A", "C"], "text": "kostenlos", "url": "https://x", "geprueft_am": "2026-12-10"}]}}
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert d["parken"][0]["gebuehr_text"] == "kostenlos" and d["parken"][0]["gebuehr_von"]["url"] == "https://x"
+    assert d["parken"][1]["gebuehr_text"] is None                      # nicht genannt
+    assert d["parken"][2]["gebuehr_text"].startswith("kostenpflichtig")  # vorhandene Angabe bleibt
+
+
+def test_d28_keine_angabe_mit_beleg_zaehlt_im_pruefskript_als_gefuellt():
+    from loipen.pflichtfelder import unbekannte
+    d = {"schwierigkeit": "unbekannt", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,
+         "status": "offen", "status_klassisch": "offen", "status_skating": "offen", "gespurt_km": 3.0,
+         "parken": [{"name": "P", "lat": 1, "lon": 1, "gebuehr_text": None, "gebuehr_eur_tag": None}]}
+    assert set(unbekannte(d)) == {"schwierigkeit", "parkgebuehr"}
+    hand = {("gebiete", "g"): {"keine_angabe": [{"felder": ["parkgebuehr", "schwierigkeit"], "url": "https://x",
+                                                 "geprueft_am": "2026-12-10", "hinweis": "Ortsseite nennt nichts"}]}}
+    loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+    assert unbekannte(d) == []
+    assert d["keine_angabe"]["parkgebuehr"]["geprueft_am"] == "2026-12-10"
+
+
+def test_d28_parkplatz_aus_loipenmanager_wird_mit_gebuehr_ergaenzt():
+    d = {"lat": 48.9, "lon": 13.5, "parken": [{"name": "Parkplatz", "gebuehr_eur_tag": None, "gebuehr_text": None}]}
+    hand = {("q", "7"): {"parkplatz_quelle": {"name": "Sportzentrum X", "gebuehr": "gebuehrenpflichtig"},
+                         "url": "https://m/details.php?id=7", "geprueft_am": "2026-12-10"}}
+    loipenfelder.ergaenze(d, "q", "7", None, hand)
+    neu = d["parken"][-1]
+    assert neu["name"] == "Sportzentrum X" and neu["geschaetzt"] is True and neu["gebuehr_text"] == "gebührenpflichtig laut Loipenmanager"
+    assert d["felder_von"]["parken"]["url"] == "https://m/details.php?id=7"
+
+
+@pytest.mark.req("D28", ak=[4])
+def test_d28_keine_angabe_listenform_mit_beleg_je_eintrag():
+    d = {"schwierigkeit": None, "technik": "klassisch"}
+    gebiet = {"keine_angabe": [{"felder": ["schwierigkeit", "technik"], "url": "https://x", "geprueft_am": "2026-12-09"}],
+              "url": "https://x", "geprueft_am": "2026-12-09"}
+    loipenfelder.ergaenze(d, "q", "1", [], {("gebiete", "g"): gebiet}, "g")
+    assert "schwierigkeit" in d["keine_angabe"]

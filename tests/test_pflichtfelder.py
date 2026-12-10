@@ -152,21 +152,3 @@ def test_d28_stammdaten_setzen_startpunkt_nur_in_luecken():
     assert (l.lat, l.lon) == (47.9, 8.1)
     uebernimm_stammdaten(l, {"lat": 1.0, "lon": 2.0}, "quelle", "http://x", "2026-12-09")
     assert (l.lat, l.lon) == (47.9, 8.1)
-
-
-@pytest.mark.req("D28", ak=[4])
-def test_d28_ohne_angabe_mit_beleg_zaehlt_als_ehrliche_antwort():
-    from loipen import loipenfelder
-
-    d = loipe(technik="beides", rundkurs=True, nachtloipe=False, laenge_km=3.0,
-              parken=[{"name": "P", "lat": 1.0, "lon": 2.0}])
-    vorgabe = {"ohne_angabe": ["parkgebuehr", "schwierigkeit", "technik"], "url": "http://x", "geprueft_am": "2026-12-09"}
-    loipenfelder._ohne_angabe(d, [vorgabe])
-    assert set(d["ohne_angabe"]) == {"parkgebuehr", "schwierigkeit"}  # Technik ist bekannt, kein Vermerk
-    assert d["ohne_angabe"]["parkgebuehr"] == {"url": "http://x", "geprueft_am": "2026-12-09"}
-    assert "schwierigkeit" not in unbekannte(d) and "parkgebuehr" not in unbekannte(d)
-
-
-@pytest.mark.req("D28", ak=[4])
-def test_d28_ohne_angabe_ohne_vermerk_bleibt_luecke():
-    assert "schwierigkeit" in unbekannte(loipe())
