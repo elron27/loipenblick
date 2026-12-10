@@ -67,7 +67,7 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis", "ersetze_im_gebiet"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -89,6 +89,31 @@ def test_handdateien_haben_keine_doppelten_schluessel():
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_parkgebuehr_je_loipe_fuellt_parkplaetze_ohne_gebuehr():
+    hand = {("q", "k"): {"parkgebuehr": [{"text": "gebührenpflichtig, frei mit Ticket", "url": "http://x", "geprueft_am": "2026-12-10"}]}}
+    d = loipe(parken=[{"name": "P", "lat": 1, "lon": 2, "gebuehr_text": None, "gebuehr_eur_tag": None},
+                      {"name": "Q", "lat": 1, "lon": 2, "gebuehr_text": "2 €", "gebuehr_eur_tag": 2.0}])
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert d["parken"][0]["gebuehr_text"] == "gebührenpflichtig, frei mit Ticket"
+    assert d["parken"][1]["gebuehr_text"] == "2 €"  # eigene Angabe bleibt
+    assert d["parken"][0]["gebuehr_von"]["url"] == "http://x"
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_hand_parken_ersetzt_nur_parkplaetze_im_gebiet():
+    hand = {("q", "k"): {"ersetze_im_gebiet": True, "parken": [{"name": "Gasthof X", "gebuehr_text": "kostenlos"}]}}
+    d = loipe(lat=47.4, lon=15.7, parken=[{"name": "Parkplatz im Gebiet", "lat": 1, "lon": 2, "im_gebiet": True}])
+    loipenfelder.ergaenze(d, "q", "k", None, hand)
+    assert [p["name"] for p in d["parken"]] == ["Gasthof X"]
+    echt = loipe(lat=47.4, lon=15.7, parken=[{"name": "OSM-Parkplatz", "lat": 1, "lon": 2}])
+    loipenfelder.ergaenze(echt, "q", "k", None, hand)
+    assert [p["name"] for p in echt["parken"]] == ["OSM-Parkplatz"]
+    ohne_start = loipe(parken=[{"name": "Parkplatz im Gebiet", "lat": 1, "lon": 2, "im_gebiet": True}])
+    loipenfelder.ergaenze(ohne_start, "q", "k", None, hand)
+    assert [p["name"] for p in ohne_start["parken"]] == ["Parkplatz im Gebiet"]
 
 
 def test_d28_parkgebuehr_je_gebiet_fuellt_nur_fehlende_gebuehren():

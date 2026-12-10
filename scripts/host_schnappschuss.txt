@@ -1,0 +1,21 @@
+# Hosts fuer scripts/host_schnappschuss.py (Workflow "Host-Schnappschuss"). Nur Quellen mit erlaubnis nur_test bzw. Recherche.
+# Format: host [pfad-oder-url ...]; ohne Pfade: Startseite + bis zu 15 Links zu Loipe/Langlauf/Schnee/Winter.
+# Prioritaet 1 (Stefan/Koordinator 10.12.2026): Hosts, die die Cloud-Umgebung nicht erreicht (Host-Limit 128).
+www.tourismus-oberaudorf.de
+www.tourismus-kiefersfelden.de
+www.schliersee.de
+www.miesbach.de
+www.destination.one
+www.pillerseetal.at
+www.hohe-salve.com
+www.zugspitzarena.com
+www.mieminger-plateau.at
+www.regionhall.at
+www.innsbruck.info
+www.sonthofen.de
+www.allgaeu.de
+www.nordic-zentrum-oberstdorf.de
+www.salzkammergut.at
+www.kaunertal.com
+www.kaernten.at
+www.bergfex.at
