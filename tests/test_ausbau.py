@@ -357,4 +357,4 @@ def test_d28_jede_loipe_traegt_abgeleitet_und_dublettenangaben_nennen_ihre_quell
                 assert hinweis.startswith(("laut ", "aus dem Streckenverlauf")) and l[feld] not in (None, "unbekannt")
         # abgeleitete Tageswerte sind nie ein Quellwert: gespurt_geschaetzt_km laeuft getrennt von gespurt_km
         if l.get("gespurt_geschaetzt_km") is not None:
-            assert l["gespurt_km"] is None and "geschätzt" in l["abgeleitet"]["gespurt_km"]
+            assert l["gespurt_km"] is None and "gespurt_km" not in l["abgeleitet"]

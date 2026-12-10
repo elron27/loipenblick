@@ -49,7 +49,7 @@ def test_d28_klassisch_skating_gespurt_aus_status_und_technik():
     ableiten(d, None)
     assert (d["status_klassisch"], d["status_skating"]) == ("offen", "nicht_angeboten")
     assert d["gespurt_geschaetzt_km"] == 4.0 and d["gespurt_km"] is None  # Summen der Seite bleiben unberuehrt
-    assert "geschätzt" in d["abgeleitet"]["gespurt_km"]
+    assert "gespurt_km" not in d["abgeleitet"]  # geöffnet ist geöffnet: kein Hinweis "geschätzt"
     d = loipe(status="geschlossen")
     ableiten(d, None)
     assert (d["status_klassisch"], d["status_skating"], d["gespurt_km"]) == ("geschlossen", "geschlossen", 0.0)
