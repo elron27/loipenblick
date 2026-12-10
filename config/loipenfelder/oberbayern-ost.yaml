@@ -104,6 +104,8 @@ quellen:
       url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
       geprueft_am: '2026-12-09'
   loipenportal:
+    '1355':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.loipenportal.de/tegernsee-schliersee, geprueft_am: '2026-12-10', hinweis: 'Loipenportal nennt zu den Uebungsspuren Spitzingsee nur Laenge und Schwierigkeit'}]
     '1332':   # Valepper-Almen-Loipe: 6,5 km, schwer, skating und klassisch, Rundkurs ab Roßkopfweg
       technik: beides
       schwierigkeit: schwer
@@ -256,6 +258,198 @@ quellen:
       hinweis: 'Startort laut Seite: Seegatterl'
       url: https://www.chiemsee-chiemgau.info/en/nr-6a-weitsee-loipe-klassisch-skating-5-km
       geprueft_am: '2026-12-09'
+  regionalentwicklung-oberland:
+    # Gemeinde-/Tourenseiten der Alpenregion Tegernsee Schliersee (Beleg je Eintrag), 10.12.2026. Wo die Seite keinen Parkplatz oder keine Gebuehr nennt,
+    # steht die ehrliche Antwort (keine_angabe, Beleg + Datum); OSM-Parkplaetze am Start (Stammdaten-Lauf) gehen vor, sobald sie vorliegen.
+    '48260':
+      parken: [{name: 'Kalkgraben-Parkplatz (Karl-Haider-Straße)', lat: 47.74249, lon: 11.85531, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/, geprueft_am: '2026-12-10', hinweis: 'schliersee.de nennt den Kalkgraben-Parkplatz als Start; Lage = Koordinate der Beschreibung dort; keine Gebühr genannt'}]
+      hinweis: 'schliersee.de nennt den Kalkgraben-Parkplatz als Start; Lage = Koordinate der Beschreibung dort; keine Gebühr genannt'
+      url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/
+      geprueft_am: '2026-12-10'
+    '48407':
+      parken: [{name: 'Parkplatz Kirche St. Bernhard (Spitzingsee)', lat: 47.6614, lon: 11.88825, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/, geprueft_am: '2026-12-10', hinweis: 'schliersee.de: am besten auf dem Parkplatz an der Kirche St. Bernhard; Lage = Koordinate der Beschreibung; keine Gebühr genannt'}]
+      hinweis: 'schliersee.de: am besten auf dem Parkplatz an der Kirche St. Bernhard; Lage = Koordinate der Beschreibung; keine Gebühr genannt'
+      url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/
+      geprueft_am: '2026-12-10'
+    '48339':
+      parken: [{name: 'Parkplatz Kurvenlift Spitzingsee', lat: 47.66557, lon: 11.87612, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/, geprueft_am: '2026-12-10', hinweis: 'Start Kurvenlift Spitzingsee; schliersee.de: Parken direkt am Kurvenlift (Koordinate aus der Beschreibung der Unteren Firstalm); keine Gebühr genannt'}]
+      hinweis: 'Start Kurvenlift Spitzingsee; schliersee.de: Parken direkt am Kurvenlift (Koordinate aus der Beschreibung der Unteren Firstalm); keine Gebühr genannt'
+      url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/
+      geprueft_am: '2026-12-10'
+    '48290':
+      parken: [{name: 'Zentrale Sportanlage Hausham', lat: 47.74534, lon: 11.8355, gebuehr_text: 'kostenlos (Loipe: freiwillige Nutzungsgebühr, Tageskarte 3 €)', geschaetzt: true}]
+      hinweis: 'Seite: kostenlose Parkplätze, freiwillige Nutzungsgebühr für die Loipe 3 € je Tag; Lage ungefähr (Parkplatz am Sportplatz Hausham nach OpenStreetMap)'
+      url: https://web.destination.one/tour/haushamer-sportplatzloipe
+      geprueft_am: '2026-12-10'
+    '48010':
+      parken: [{name: 'Sportzentrum Otterfing (Nordring)', lat: 47.91442, lon: 11.67155, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://web.destination.one/en/tour/otterfing-cross-country-ski-trail, geprueft_am: '2026-12-10', hinweis: 'Einstieg am Sportzentrum Otterfing, in Bergham (Schusterberg) oder Palnkam (Erlacherweg); Lage nach OpenStreetMap, keine Gebühr genannt'}]
+      hinweis: 'Einstieg am Sportzentrum Otterfing, in Bergham (Schusterberg) oder Palnkam (Erlacherweg); Lage nach OpenStreetMap, keine Gebühr genannt'
+      url: https://web.destination.one/en/tour/otterfing-cross-country-ski-trail
+      geprueft_am: '2026-12-10'
+    '48320':
+      parken: [{name: 'Sportplatz Schaftlach (Krottenthaler Straße)', lat: 47.79385, lon: 11.69706, geschaetzt: true}]
+      keine_angabe: [{felder: [parkgebuehr], url: https://web.destination.one/tour/schaftlach-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Schaftlach Krottenthaler Straße, Friedhof Schaftlach oder südlicher Ortsrand; Lage TSV Schaftlach nach OpenStreetMap, ungefähr; keine Gebühr genannt'}]
+      hinweis: 'Start Sportplatz Schaftlach Krottenthaler Straße, Friedhof Schaftlach oder südlicher Ortsrand; Lage TSV Schaftlach nach OpenStreetMap, ungefähr; keine Gebühr genannt'
+      url: https://web.destination.one/tour/schaftlach-loipe
+      geprueft_am: '2026-12-10'
+    '48148':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/hachelbach-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Josefsthal (Aurachstraße); Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Josefsthal (Aurachstraße); Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/hachelbach-loipe
+      geprueft_am: '2026-12-10'
+    '48337':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/fischhausen-loipe, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/fischhausen-loipe
+      geprueft_am: '2026-12-10'
+    '48335':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/berg-loipe, geprueft_am: '2026-12-10', hinweis: 'Start B318 Abzweigung Schaftlach (Hinterholz) oder B472 Parkbucht am Bahnübergang; Seite: Parkplatz wird im Winter extra geräumt, ohne Lage und Gebühr'}]
+      hinweis: 'Start B318 Abzweigung Schaftlach (Hinterholz) oder B472 Parkbucht am Bahnübergang; Seite: Parkplatz wird im Winter extra geräumt, ohne Lage und Gebühr'
+      url: https://web.destination.one/tour/berg-loipe
+      geprueft_am: '2026-12-10'
+    '48147':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/hauserdoerfl-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Hauserdörfl, Moosrainer Weg / Kirchseestraße; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Hauserdörfl, Moosrainer Weg / Kirchseestraße; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/hauserdoerfl-loipe
+      geprueft_am: '2026-12-10'
+    '48171':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/hauserdoerfl-nachtloipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz am Krai; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz am Krai; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/hauserdoerfl-nachtloipe
+      geprueft_am: '2026-12-10'
+    '48150':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/piesenkam-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Ortsende Piesenkam gegenüber der Kirche; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Ortsende Piesenkam gegenüber der Kirche; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/piesenkam-loipe
+      geprueft_am: '2026-12-10'
+    '48246':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/schaftlach-loipe-kleine-runde, geprueft_am: '2026-12-10', hinweis: 'Start südlicher Ortsrand Schaftlach (MB 6); Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start südlicher Ortsrand Schaftlach (MB 6); Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/schaftlach-loipe-kleine-runde
+      geprueft_am: '2026-12-10'
+    '48263':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/waakirchen-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Allgaustraße Waakirchen; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Allgaustraße Waakirchen; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/waakirchen-loipe
+      geprueft_am: '2026-12-10'
+    '48324':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/wall-grosse-runde, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/wall-grosse-runde
+      geprueft_am: '2026-12-10'
+    '48309':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/wall-buerg, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Wall; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Wall; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/wall-buerg
+      geprueft_am: '2026-12-10'
+    '48325':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/wall-kleine-runde-und-nachtloipe, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Wall; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Wall; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/wall-kleine-runde-und-nachtloipe
+      geprueft_am: '2026-12-10'
+    '48417':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/weyarner-loipe, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/weyarner-loipe
+      geprueft_am: '2026-12-10'
+    '48248':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-sportplatzrunde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/valleyer-sportplatzrunde
+      geprueft_am: '2026-12-10'
+    '48479':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/oberdarchinger-runde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/oberdarchinger-runde
+      geprueft_am: '2026-12-10'
+    '48498':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-autobahn-und-seilbergrunde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/valleyer-autobahn-und-seilbergrunde
+      geprueft_am: '2026-12-10'
+    '48441':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-braeustueberlrunde, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/valleyer-braeustueberlrunde
+      geprueft_am: '2026-12-10'
+    '48301':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/thanner-loipe, geprueft_am: '2026-12-10', hinweis: 'Start Neuer Friedhof Holzkirchen; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Neuer Friedhof Holzkirchen; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/thanner-loipe
+      geprueft_am: '2026-12-10'
+    '48314':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/roggersdorfer-waldtrasse, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/roggersdorfer-waldtrasse
+      geprueft_am: '2026-12-10'
+    '48076':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Sonnenrunde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Sonnenrunde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48315':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Minirunde (Start an der Langlauf-Tafel am Ortsausgang); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Roggersdorfer Minirunde (Start an der Langlauf-Tafel am Ortsausgang); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '47830':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Föchinger Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Föchinger Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48133':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: FOS-Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: FOS-Runde; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48257':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Hartpenning; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Hartpenning; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48412':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Föching; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Verbindung Holzkirchen-Föching; Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48297':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Nach Klein- und Großhartpenning (Einstieg nahe B13); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Nach Klein- und Großhartpenning (Einstieg nahe B13); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+    '48280':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Großhartpenninger Sportplatz-Runde (Start Sportplatz Großhartpenning, laut Plan Parkmöglichkeiten dort); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'}]
+      hinweis: 'Loipenplan Holzkirchen: Großhartpenninger Sportplatz-Runde (Start Sportplatz Großhartpenning, laut Plan Parkmöglichkeiten dort); Plan nennt keine Parkplatznamen und keine Parkgebühr (Loipenspende 2 € freiwillig)'
+      url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+      geprueft_am: '2026-12-10'
+  osm-lage-bayern:
+    # Loipennetze aus OpenStreetMap (Lage ohne Status), Parkplaetze und Gebuehr nach Gemeinde-/Gebietsseiten, 10.12.2026
+    osm-spitzingsee:
+      parken:
+        - {name: Parkplatz Kurvenlift Spitzingsee, lat: 47.66557, lon: 11.87612, geschaetzt: true}
+        - {name: Parkplatz Kirche St. Bernhard (Spitzingsee), lat: 47.6614, lon: 11.88825, geschaetzt: true}
+      keine_angabe: [{felder: [parkgebuehr], url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/, geprueft_am: '2026-12-10', hinweis: 'schliersee.de nennt beide Parkplaetze, aber keine Gebuehr'}]
+      hinweis: 'schliersee.de: Parken am Kurvenlift (Hoamatsau-Loipe) und an der Kirche St. Bernhard (Valepper-Almen-Loipen); Lage = Koordinaten der Beschreibungen'
+      url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/
+      geprueft_am: '2026-12-10'
+    osm-samerberg:
+      parken: [{name: Wanderparkplatz Dorfen/Steinkirchen, lat: 47.77164, lon: 12.19032, gebuehr_text: 'gebührenpflichtig (Automat oder ParkApp, je Fahrzeug und Tag)', geschaetzt: true}]
+      hinweis: 'Loipenflyer Samerberg: Einstiege an mehreren Parkplaetzen (Naturbad Samerberger Filze, Wanderparkplatz Dorfen/Steinkirchen), Parkgebuehr je Fahrzeug und Tag am Automaten oder per ParkApp; Lage Dorfen nach OpenStreetMap (5 EUR je 24 h)'
+      url: https://samerberg.de/cdn/uploads/01-flyer-loipe-winterkarte-samerberg-low.pdf
+      geprueft_am: '2026-12-10'
+    osm-flintsbach-am-inn:
+      parken: [{name: Wanderparkplatz Flintsbach, lat: 47.72459, lon: 12.10087, gebuehr_text: kostenlos laut OpenStreetMap, geschaetzt: true}]
+      hinweis: 'Parkplatz 40 m vom Netzstart nach OpenStreetMap (fee=no); keine Angabe einer Gemeinde- oder Tourismusseite gefunden'
+      url: https://www.openstreetmap.org/way/219038323
+      geprueft_am: '2026-12-10'
+    osm-atzing:
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.openstreetmap.org/, geprueft_am: '2026-12-10', hinweis: 'In OpenStreetMap am Netz nur Kundenparkplaetze am Gasthof Stocker; keine Gemeinde- oder Tourismusseite nennt einen Loipenparkplatz'}]
+    osm-holzkirchen:
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen, geprueft_am: '2026-12-10', hinweis: 'Loipenplan Holzkirchen: Parkmoeglichkeiten an den vier Uebersichtstafeln, ohne Namen und Gebuehr (Loipenspende 2 EUR freiwillig)'}]
 gebiete:
   bayrischzell:
     technik: beides
