@@ -1,53 +1,230 @@
 # D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
-stand: '2026-11-24'
+stand: '2026-12-10'
 gebiete:
   isny:
     haltestellen:
-    - name: Friedhof
+    - name: Maierhöfen, Gasthof Grenze
       art: Bus
-      lat: 47.690284
-      lon: 10.043082
-      url: null
-      fuss_min: 3
+      lat: 47.676567
+      lon: 10.039426
+      url: https://www.openstreetmap.org/node/8831501777
+      fuss_min: 1
       herkunft: osm
-    - name: isny Wilhelmstraße
+    - name: Isny Argen
       art: Bus
-      lat: 47.6892
-      lon: 10.039172
-      url: null
-      fuss_min: 3
+      lat: 47.667004
+      lon: 10.091116
+      url: https://www.openstreetmap.org/node/4535633855
+      fuss_min: 4
       herkunft: osm
-    - name: Isny Karl-Wilhelm-Heck-Straße
+    - name: Maierhöfen, Hochstädt
       art: Bus
-      lat: 47.690763
-      lon: 10.035986
-      url: null
-      fuss_min: 6
+      lat: 47.673593
+      lon: 10.038221
+      url: https://www.openstreetmap.org/node/12705936388
+      fuss_min: 4
       herkunft: osm
     parkplaetze:
-    - id: null
+    - id: way/432915821
       name: null
-      lat: 47.691396
-      lon: 10.041737
-      url: null
-      fuss_min: 3
-      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      lat: 47.677542
+      lon: 10.027649
+      url: https://www.openstreetmap.org/way/432915821
+      fuss_min: 1
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/432915820
       name: null
-      lat: 47.690172
-      lon: 10.038802
-      url: null
-      fuss_min: 3
-      gebuehr_text: kostenpflichtig laut OpenStreetMap
+      lat: 47.677492
+      lon: 10.028322
+      url: https://www.openstreetmap.org/way/432915820
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
-    - id: null
+    - id: way/450499036
       name: null
-      lat: 47.690936
-      lon: 10.038979
-      url: null
-      fuss_min: 3
+      lat: 47.664744
+      lon: 10.093765
+      url: https://www.openstreetmap.org/way/450499036
+      fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: node/306533267
+      name: null
+      lat: 47.664228
+      lon: 10.095823
+      url: https://www.openstreetmap.org/node/306533267
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/6256716324
+      name: null
+      lat: 47.689284
+      lon: 10.047995
+      url: https://www.openstreetmap.org/node/6256716324
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/841603958
+      name: Wanderparkplatz
+      lat: 47.677878
+      lon: 10.043825
+      url: https://www.openstreetmap.org/way/841603958
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1061060132
+      name: null
+      lat: 47.689192
+      lon: 10.056375
+      url: https://www.openstreetmap.org/way/1061060132
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1061060135
+      name: null
+      lat: 47.687805
+      lon: 10.058398
+      url: https://www.openstreetmap.org/way/1061060135
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/306532338
+      name: null
+      lat: 47.662655
+      lon: 10.099468
+      url: https://www.openstreetmap.org/node/306532338
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1061060129
+      name: null
+      lat: 47.690222
+      lon: 10.057788
+      url: https://www.openstreetmap.org/way/1061060129
+      fuss_min: 10
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  leutkirch:
+    haltestellen:
+    - name: Leutkirch Ausnang
+      art: Bus
+      lat: 47.824842
+      lon: 10.100796
+      url: https://www.openstreetmap.org/node/4526990743
+      fuss_min: 1
+      herkunft: osm
+    - name: Leutkirch Hofs
+      art: Bus
+      lat: 47.834488
+      lon: 10.095615
+      url: https://www.openstreetmap.org/node/4526990754
+      fuss_min: 2
+      herkunft: osm
+    - name: Am Repsweiher
+      art: Bus
+      lat: 47.830229
+      lon: 10.0301
+      url: https://www.openstreetmap.org/node/601041633
+      fuss_min: 3
+      herkunft: osm
+    parkplaetze:
+    - id: way/1132758731
+      name: null
+      lat: 47.824854
+      lon: 10.101173
+      url: https://www.openstreetmap.org/way/1132758731
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/4641638451
+      name: null
+      lat: 47.834765
+      lon: 10.095709
+      url: https://www.openstreetmap.org/node/4641638451
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/469903329
+      name: null
+      lat: 47.835299
+      lon: 10.093982
+      url: https://www.openstreetmap.org/way/469903329
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/361487143
+      name: null
+      lat: 47.830818
+      lon: 10.032198
+      url: https://www.openstreetmap.org/way/361487143
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/469903327
+      name: null
+      lat: 47.835537
+      lon: 10.093088
+      url: https://www.openstreetmap.org/way/469903327
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1126006253
+      name: null
+      lat: 47.774819
+      lon: 10.043446
+      url: https://www.openstreetmap.org/way/1126006253
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1150954828
+      name: null
+      lat: 47.829354
+      lon: 10.027003
+      url: https://www.openstreetmap.org/way/1150954828
+      fuss_min: 5
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/771029034
+      name: null
+      lat: 47.775008
+      lon: 10.044483
+      url: https://www.openstreetmap.org/way/771029034
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/7264937912
+      name: null
+      lat: 47.828216
+      lon: 10.023616
+      url: https://www.openstreetmap.org/node/7264937912
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1150642353
+      name: null
+      lat: 47.828924
+      lon: 10.038006
+      url: https://www.openstreetmap.org/way/1150642353
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1216802023
+      name: null
+      lat: 47.778624
+      lon: 10.04099
+      url: https://www.openstreetmap.org/way/1216802023
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: node/7279435703
+      name: null
+      lat: 47.826295
+      lon: 10.024233
+      url: https://www.openstreetmap.org/node/7279435703
+      fuss_min: 9
+      gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
     verleih: []
