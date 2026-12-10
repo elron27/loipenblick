@@ -312,6 +312,11 @@ regionen:
   land: DE
   bundesland: Bayern
 
+- slug: frankenwald
+  name: Frankenwald
+  land: DE
+  bundesland: Bayern
+
 # OSM-LAGE-BEGINN
 - slug: osm-rhoen
   name: Rhön (Bayern)
@@ -5284,3 +5289,112 @@ gebiete:
   lat: 47.865
   lon: 11.79
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+# Frankenwald (10.12.2026): tourinfra-Loipenmanager frankenwald-tourismus, Lage = Mitte der Loipenverlaeufe, Hoehe geschaetzt (Ortslage)
+  name: Frankenwald
+  land: DE
+  bundesland: Bayern
+- slug: bad-steben
+  name: Bad Steben
+  hoehe_m: 580
+  region: frankenwald
+  lat: 50.375
+  lon: 11.626
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: geroldsgruen
+  name: Geroldsgrün
+  hoehe_m: 520
+  region: frankenwald
+  lat: 50.347
+  lon: 11.554
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: helmbrechts
+  name: Helmbrechts (Wüstenselbitz)
+  hoehe_m: 600
+  region: frankenwald
+  lat: 50.221
+  lon: 11.674
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: lichtenberg
+  name: Lichtenberg (Oberfranken)
+  hoehe_m: 560
+  region: frankenwald
+  lat: 50.376
+  lon: 11.667
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: marktrodach
+  name: Marktrodach (Radspitz)
+  hoehe_m: 450
+  region: frankenwald
+  lat: 50.239
+  lon: 11.437
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: naila
+  name: Naila
+  hoehe_m: 520
+  region: frankenwald
+  lat: 50.341
+  lon: 11.68
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: nordhalben
+  name: Nordhalben
+  hoehe_m: 500
+  region: frankenwald
+  lat: 50.373
+  lon: 11.5
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: presseck
+  name: Presseck
+  hoehe_m: 600
+  region: frankenwald
+  lat: 50.231
+  lon: 11.562
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: pressig
+  name: Pressig
+  hoehe_m: 340
+  region: frankenwald
+  lat: 50.381
+  lon: 11.317
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: schwarzenbach-am-wald
+  name: Schwarzenbach am Wald
+  hoehe_m: 620
+  region: frankenwald
+  lat: 50.276
+  lon: 11.648
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: selbitz
+  name: Selbitz
+  hoehe_m: 540
+  region: frankenwald
+  lat: 50.328
+  lon: 11.751
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: steinbach-am-wald
+  name: Steinbach am Wald
+  hoehe_m: 560
+  region: frankenwald
+  lat: 50.449
+  lon: 11.357
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: tettau
+  name: Tettau
+  hoehe_m: 530
+  region: frankenwald
+  lat: 50.449
+  lon: 11.372
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: teuschnitz
+  name: Teuschnitz
+  hoehe_m: 620
+  region: frankenwald
+  lat: 50.395
+  lon: 11.386
+  tourist_url: https://www.frankenwald-tourismus.de
+- slug: grafengehaig
+  name: Grafengehaig (Walberngrüner Gletscher)
+  hoehe_m: 600
+  region: frankenwald
+  lat: 50.231
+  lon: 11.648
+  tourist_url: https://www.frankenwald-tourismus.de
