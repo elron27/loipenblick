@@ -60,14 +60,14 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
         for r in h.get("keine_angabe") or []:   # ehrliche Leer-Antwort: Beleg, Datum, Felder
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("felder"), schluessel
-        if not set(h) <= {"parkgebuehr", "keine_angabe"}:
+        if not set(h) <= {"parkgebuehr", "keine_angabe", "parkplatz_quelle"}:
             assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
             assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -113,3 +113,13 @@ def test_d28_keine_angabe_mit_beleg_zaehlt_im_pruefskript_als_gefuellt():
     loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
     assert unbekannte(d) == []
     assert d["keine_angabe"]["parkgebuehr"]["geprueft_am"] == "2026-12-10"
+
+
+def test_d28_parkplatz_aus_loipenmanager_wird_mit_gebuehr_ergaenzt():
+    d = {"lat": 48.9, "lon": 13.5, "parken": [{"name": "Parkplatz", "gebuehr_eur_tag": None, "gebuehr_text": None}]}
+    hand = {("q", "7"): {"parkplatz_quelle": {"name": "Sportzentrum X", "gebuehr": "gebuehrenpflichtig"},
+                         "url": "https://m/details.php?id=7", "geprueft_am": "2026-12-10"}}
+    loipenfelder.ergaenze(d, "q", "7", None, hand)
+    neu = d["parken"][-1]
+    assert neu["name"] == "Sportzentrum X" and neu["geschaetzt"] is True and neu["gebuehr_text"] == "gebührenpflichtig laut Loipenmanager"
+    assert d["felder_von"]["parken"]["url"] == "https://m/details.php?id=7"

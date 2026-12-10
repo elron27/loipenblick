@@ -58,10 +58,28 @@ def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
     verz = Path(config_dir) / "loipenfelder"
     if verz.is_dir():
         index.update(_lies(tuple((str(p), p.stat().st_mtime) for p in sorted(verz.glob("*.yaml")))))
+    # D28: Parkplatz-Zeile der Detailseite (Loipenmanager), z. B. "Parkplatz (gebuehrenpflichtig): Ski-/Sportzentrum Finsterau"
+    stamm = Path(config_dir) / "stammdaten" / "tourinfra.yaml"
+    if stamm.exists():
+        for quelle, loipen in _parkplaetze_aus_stammdaten(str(stamm), stamm.stat().st_mtime).items():
+            for key, p in loipen.items():
+                index.setdefault((quelle, key), {}).update(p)
     gebiete = Path(config_dir) / "gebiete.yaml"
     if gebiete.exists() and index:
         index.update(_namen_ohne_koordinate(str(gebiete), gebiete.stat().st_mtime))
     return index
+
+
+@lru_cache(maxsize=2)
+def _parkplaetze_aus_stammdaten(pfad: str, _stand: float) -> dict:
+    inhalt = yaml.safe_load(Path(pfad).read_text(encoding="utf-8")) or {}
+    erg: dict[str, dict[str, dict]] = {}
+    for quelle, loipen in (inhalt.get("quellen") or {}).items():
+        for key, w in (loipen or {}).items():
+            p = (w or {}).get("parkplatz")
+            if isinstance(p, dict) and p.get("name") and p.get("gebuehr") and w.get("url") and w.get("geprueft_am"):
+                erg.setdefault(quelle, {})[str(key)] = {"parkplatz_quelle": p, "url": w["url"], "geprueft_am": str(w["geprueft_am"])}
+    return erg
 
 
 @lru_cache(maxsize=2)
@@ -105,6 +123,16 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
+    h0 = quellen[0]
+    if (pq := h0.get("parkplatz_quelle")) and d.get("lat") is not None and not any(
+            p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in d.get("parken") or []):
+        # Der Loipenmanager nennt den Parkplatz mit Gebuehr; Lage = Loipenstart (Naeherung, als geschaetzt gekennzeichnet)
+        text = "kostenlos" if pq["gebuehr"] == "kostenlos" else "gebührenpflichtig"
+        d.setdefault("parken", []).append({
+            "name": pq["name"], "lat": d["lat"], "lon": d["lon"], "quelle": "Loipenmanager", "geschaetzt": True,
+            "gebuehr_eur_tag": None, "gebuehr_text": f"{text} laut Loipenmanager", "url": h0.get("url"), "entfernung_m": None})
+        d["felder_von"] = {**(d.get("felder_von") or {}), "parken": {"art": "quelle", "url": h0.get("url"),
+                                                                    "geprueft_am": h0.get("geprueft_am")}}
     for h in quellen:
         for e in h.get("keine_angabe") or []:
             beleg = {k: e[k] for k in ("url", "geprueft_am", "hinweis") if e.get(k)}
