@@ -60,7 +60,9 @@ def unbekannte(l: dict) -> list[str]:
         # die Seite zeigt "keine Angabe der Quelle". Sie werden getrennt gezaehlt (ohne_status).
         for k in LIVE:
             ok[k] = True
-    return [k for k, _ in FELDER if not ok[k]]
+    # "Quelle nennt keine Angabe, geprueft am ..." (Stefan 10.12.2026): ehrliche Antwort mit Beleg zaehlt als gefuellt
+    nichts = l.get("keine_angabe") or {}
+    return [k for k, _ in FELDER if not ok[k] and k not in nichts]
 
 
 def pruefe(site: Path, regionen: list[str] | None = None) -> dict:
