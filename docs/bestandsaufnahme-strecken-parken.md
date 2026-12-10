@@ -1,10 +1,6 @@
 # Bestandsaufnahme Strecken und Parkinfos
 
-<<<<<<< HEAD
 Datenstand der Seite: 2026-12-10T00:16+01:00. Loipen aus den Schnappschüssen in tests/fixtures (Stand der Quellen bis 19.11.2026), OpenStreetMap vom 09.12.2026.
-=======
-Datenstand der Seite: 2026-12-10T00:12+01:00. Loipen aus den Schnappschüssen in tests/fixtures (Stand der Quellen bis 19.11.2026), OpenStreetMap vom 09.12.2026.
->>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
 
 Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Daten zählen bei der führenden Loipe.
 
@@ -19,15 +15,9 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | davon aus OpenStreetMap | 436 | |
 | mit Lage (Startpunkt) | 1947 | 1947 (74 %) |
 | mit Länge | 2427 | 2427 (92 %) |
-<<<<<<< HEAD
 | mit Parkplatz | 2348 | 2348 (89 %) |
 | davon von Hand recherchiert | 77 | |
 | davon aus OpenStreetMap | 2271 | |
-=======
-| mit Parkplatz | 2350 | 2350 (89 %) |
-| davon von Hand recherchiert | 77 | |
-| davon aus OpenStreetMap | 2273 | |
->>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
 | mit Höhenangabe | 1198 | 1198 (45 %) |
 | mit Gehzeit | 447 | 447 (17 %) |
 | mit Merkmalen | 759 | 759 (29 %) |
@@ -62,11 +52,7 @@ Gezählt wird, was die Seite zeigt: verdeckte Dubletten zählen nicht, ihre Date
 | Sphäre-Online Loipen- und Schneebericht Schwäbische Alb | 42 | 11 (26 %) | 11 | 13 (31 %) | 35 (83 %) | 0 (0 %) | 0 |
 | Goms Tourismus (tourinfra Loipenmanager) | 39 | 39 (100 %) | 0 | 39 (100 %) | 39 (100 %) | 39 (100 %) | 39 |
 | Destination Davos Klosters (tourinfra Loipenmanager) | 36 | 36 (100 %) | 0 | 36 (100 %) | 36 (100 %) | 36 (100 %) | 36 |
-<<<<<<< HEAD
 | Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) | 34 | 16 (47 %) | 16 | 16 (47 %) | 34 (100 %) | 2 (6 %) | 0 |
-=======
-| Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) | 34 | 16 (47 %) | 16 | 16 (47 %) | 34 (100 %) | 4 (12 %) | 2 |
->>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
 | Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) | 28 | 12 (43 %) | 12 | 12 (43 %) | 28 (100 %) | 0 (0 %) | 0 |
 | Ammergauer Alpen (tourinfra Loipenmanager) | 27 | 27 (100 %) | 0 | 27 (100 %) | 27 (100 %) | 27 (100 %) | 27 |
 | Stadt Leutkirch im Allgäu (Aktueller Loipenbericht) | 26 | 5 (19 %) | 5 | 6 (23 %) | 13 (50 %) | 0 (0 %) | 0 |
@@ -197,11 +183,7 @@ Gebiete, in denen mindestens einer Loipe Strecke oder Parkplatz fehlt. „Hand�
 | Tegernseer Tal | Gmund | 5 | 2 | 0 | 0 | unbekannt | 3 |
 | Tegernseer Tal | Kreuth | 11 | 2 | 0 | 6 | unbekannt | 6 |
 | Tegernseer Tal | Rottach-Egern | 7 | 4 | 0 | 1 | unbekannt | 3 |
-<<<<<<< HEAD
 | Tegernseer Tal | Waakirchen | 7 | 2 | 7 | 0 | unbekannt | 0 |
-=======
-| Tegernseer Tal | Waakirchen | 7 | 2 | 5 | 0 | unbekannt | 0 |
->>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
 | Voralpenland und Schwaben | Amerdingen (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
 | Voralpenland und Schwaben | Baierbrunn (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
 | Voralpenland und Schwaben | Egenried (Loipennetz aus OpenStreetMap) | 1 | 1 | 1 | 0 | unbekannt | 0 |
