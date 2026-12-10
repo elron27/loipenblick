@@ -115,6 +115,7 @@ quellen:
       lon: 9.3545
       url: https://www.openstreetmap.org/relation/2629802
       geprueft_am: '2026-12-09'
+<<<<<<< HEAD
   alpenwelt-karwendel:
     a-langlaufen-auf-dem-rundkurs-klaiskaltenbrunn:
       laenge_km: 9.2
@@ -239,6 +240,8 @@ quellen:
       lon: 11.0661
       url: https://www.openstreetmap.org/relation/6896886
       geprueft_am: '2026-12-09'
+=======
+>>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
   bayerischer-wald:
     '150485':
       laenge_km: 0.4
@@ -459,6 +462,7 @@ quellen:
       lon: 8.18706
       url: https://www.openstreetmap.org/relation/60591
       geprueft_am: '2026-12-09'
+<<<<<<< HEAD
   hoernerdoerfer:
     balderschwang-gschwend-loipe:
       laenge_km: 7.5
@@ -476,6 +480,8 @@ quellen:
       lon: 10.12538
       url: https://www.openstreetmap.org/relation/3587336
       geprueft_am: '2026-12-09'
+=======
+>>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
   innsbruck:
     kuehtai-bilgeriloipe:
       laenge_km: 4.1
@@ -1070,6 +1076,7 @@ quellen:
       lon: 10.04575
       url: https://www.openstreetmap.org/relation/12702661
       geprueft_am: '2026-12-09'
+<<<<<<< HEAD
   loipenportal:
     '25738':
       laenge_km: 7.4
@@ -1209,6 +1216,8 @@ quellen:
       lon: 10.19308
       url: https://www.openstreetmap.org/relation/12475118
       geprueft_am: '2026-12-09'
+=======
+>>>>>>> 0b99b2cdb2b917ec804b1e66d2bb768194a7c3e5
   loipenportal-nordschwarzwald:
     loipenportal-11428:
       laenge_km: 4.0
