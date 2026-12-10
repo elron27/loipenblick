@@ -1,0 +1,30 @@
+# Gebietsregeln Leutkirch (Plan Datenluecken 10.12.2026, Thread B; loipen/loipenfelder.py).
+# Flutlicht: Der Loipenbericht der Stadt nennt vollstaendig die beleuchteten Loipen; alle anderen gelten als nicht beleuchtet.
+# Parkgebuehr: Die Seite nennt weder Parkplaetze noch Gebuehren.
+gebiet:
+  nachtloipe: false
+  url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+  geprueft_am: '2026-12-10'
+  hinweis: 'Loipenbericht Leutkirch nennt als Flutlichtloipen nur Wilhelmshöhe, Ausnang und die Sportplatzrunde Friesenhofen'
+  keine_angabe:
+    - felder: [parkgebuehr]
+      url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+      geprueft_am: '2026-12-10'
+      hinweis: 'Loipenbericht Leutkirch nennt keine Parkplaetze und keine Gebuehren'
+quellen:
+  leutkirch:
+    leutkirch-flutlicht-loipe-wilhelmshoehe:
+      nachtloipe: true
+      url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+      geprueft_am: '2026-12-10'
+      hinweis: 'Loipenbericht Leutkirch: Flutlicht-Loipe Wilhelmshöhe'
+    hofs-ausnang-flutlicht-loipe-ausnang:
+      nachtloipe: true
+      url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+      geprueft_am: '2026-12-10'
+      hinweis: 'Loipenbericht Leutkirch: Flutlicht-Loipe Ausnang'
+    friesenhofen-sportplatzrunde-12-km:
+      nachtloipe: true
+      url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+      geprueft_am: '2026-12-10'
+      hinweis: 'Loipenbericht Leutkirch: Flutlichtangebot auf der Sportplatzrunde 1,2 km dienstags 18-20 Uhr'

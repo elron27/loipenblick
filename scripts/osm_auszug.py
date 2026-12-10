@@ -191,7 +191,11 @@ def main() -> int:
     ap.add_argument("--seite", type=Path, required=True)
     ap.add_argument("--region", action="append")
     ap.add_argument("--arbeitsordner", type=Path, default=Path(".osm-auszug"))
+    ap.add_argument("--auszug", action="append", help="nur diese Geofabrik-Auszuege laden (Schluessel aus AUSZUEGE), Standard: alle")
     args = ap.parse_args()
+    if args.auszug:  # weniger Downloads, robuster, wenn nur Regionen eines Landes gebraucht werden
+        global AUSZUEGE
+        AUSZUEGE = {k: v for k, v in AUSZUEGE.items() if k in args.auszug}
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     args.arbeitsordner.mkdir(parents=True, exist_ok=True)
     seite = lies_regionen(args.seite)
