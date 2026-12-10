@@ -6,6 +6,17 @@ Die kleine Vorschau aus PR #157 ([vorschau.md](vorschau.md)) **entfällt als Pla
 
 Regeln: Ein Schritt ist eine Handlung. Passwörter und Schlüssel nie in den Chat, nur in die `.env` am NAS oder ins netcup-Panel. Fragen und Rückmeldungen schreibst du einfach in diesen Thread („Aktualisiere Livegang-Checkliste für Stefan“).
 
+## Update 10.12., 18:58 Uhr: Wir gehen heute Abend live
+
+Stefan hat entschieden, nicht bis zum 11.12. zu warten. Der Livegang-Tag ist heute. Reihenfolge für heute Abend (Rest bleibt wie unten):
+
+1. **Claude (vorher):** Quellen ohne Widerspruch (inklusive Chiemgau und der nie Angefragten) auf öffentlich, Achensee und Sphäre ausblenden, PR mergen, Image bauen. Claude meldet hier, wann das Image fertig ist.
+2. **Stefan 4a:** Passwort für `hosting255907` setzen (5 Min.).
+3. **Stefan 7:** Image-Update am NAS, erst wenn Claude „Image fertig“ meldet (20 Min.).
+4. **Stefan 8 und 13 zusammen:** `.env` ergänzen und umstellen, `LOIPEN_OEFFENTLICH=true`, Container neu erstellen (20 Min.).
+5. **Stefan 14:** Hauptadresse prüfen (15 Min.). Schritte 15 bis 17 (Google, Bing, UptimeRobot) heute noch oder morgen.
+6. Schritte 6, 9 und 10 (Search Console bestätigen, Testseite, Zähler) laufen parallel oder danach, sie halten den Start nicht auf.
+
 ## Schon erledigt (nichts mehr zu tun)
 
 Domain `loipen-blick.de` und netcup Webhosting 1000 bestellt (19.11.), Vertrag zur Auftragsverarbeitung (AVV) abgeschlossen, Testadresse `test.loipen-blick.de` mit FTP-Konto `loipentest`, 15 Erlaubnis-Mails verschickt (19.11.), Impressum-Adresse und Datenschutzerklärung geklärt, Testseite durchgeklickt, Spendenlink-Entscheidung („nicht kommerziell“, 09./10.12.), Mail an Greensolutions (09.12.), Mitmach-Seite gebaut.
