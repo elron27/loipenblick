@@ -80,12 +80,14 @@ switch ($in['aktion'] ?? '') {
         $neu = [];
         $fehler = [];
         foreach ($liste as $roh) {
-            $slug = (string) ($roh['gebiet'] ?? '');
-            $karte = m_offen()['nach_slug'][$slug] ?? null;
-            if ($karte === null || !is_array($roh)) {
-                $fehler[] = 'Gebiet ' . $slug . ' nicht in der Liste der offenen Felder';
+            $slug = is_array($roh) ? (string) ($roh['gebiet'] ?? '') : '';
+            // Jedes Gebiet der Seite ist erlaubt (Entwicklermodus auf der Loipenseite), nicht nur die mit offenen Feldern
+            $region = m_ziele()['gebiete'][$slug] ?? (m_offen()['nach_slug'][$slug]['region'] ?? null);
+            if ($region === null) {
+                $fehler[] = 'Gebiet ' . $slug . ' unbekannt';
                 continue;
             }
+            $karte = ['slug' => $slug, 'region' => $region];
             [$e, $f] = m_eintrag_aus($roh, $karte);
             if ($f !== null) {
                 $fehler[] = $f;
@@ -115,6 +117,16 @@ switch ($in['aktion'] ?? '') {
             return count($neu);
         });
         m_antwort(200, ['gespeichert' => $n, 'fehler' => []]);
+
+    case 'loipe':   // Eingaben zu einer Loipe und den Parkplaetzen ihres Gebiets (Entwicklermodus auf der Loipenseite)
+        $lid = (int) ($in['id'] ?? 0);
+        $z = m_ziele()['loipen'][$lid] ?? null;
+        if ($z === null) {
+            m_antwort(404, ['fehler' => 'Loipe unbekannt']);
+        }
+        $eigene = array_values(array_filter(m_eintraege(), fn($e) => ($e['loipe_id'] ?? 0) === $lid
+            || (($e['art'] ?? '') === 'parkplatz' && ($e['gebiet'] ?? '') === $z[3])));
+        m_antwort(200, ['loipe' => ['id' => $lid, 'name' => $z[2], 'gebiet' => $z[3]], 'eintraege' => $eigene]);
 
     case 'loeschen':
         $id = (string) ($in['id'] ?? '');

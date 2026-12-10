@@ -21,3 +21,7 @@
 .mh-schlecht{border-color:var(--bad);color:var(--bad)}
 .anmeldung{display:grid;gap:12px;max-width:360px;padding:20px}
 .hinweis{padding:12px 14px}
+
+.mh-karte select,.mh-karte textarea{width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--solid);color:var(--ink);font:inherit}
+.mh-dev{margin:20px 0}.mh-dev summary{min-height:44px;display:flex;align-items:center;padding:0 16px;cursor:pointer;font-weight:700}
+.mh-eigene{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mh-eigene li{display:flex;justify-content:space-between;gap:10px;align-items:center}
