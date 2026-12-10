@@ -1,0 +1,376 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-10'
+gebiete:
+  bad-peterstal-griesbach:
+    haltestellen:
+    - name: Löcherberg Pflug
+      art: Bus
+      lat: 48.431351
+      lon: 8.17573
+      url: https://www.openstreetmap.org/node/8220540978
+      fuss_min: 9
+      herkunft: osm
+    - name: Löcherberg
+      art: Bahn
+      lat: 48.435217
+      lon: 8.172135
+      url: null
+      fuss_min: 16
+      herkunft: osm
+    - name: Bad Peterstal Viadukt
+      art: Bus
+      lat: 48.430356
+      lon: 8.186305
+      url: https://www.openstreetmap.org/node/8677697282
+      fuss_min: 19
+      herkunft: osm
+    parkplaetze: []
+    verleih: []
+  baiersbronn-seebach:
+    haltestellen:
+    - name: Seibelseckle
+      art: Bus
+      lat: 48.595403
+      lon: 8.217614
+      url: https://www.openstreetmap.org/node/727446705
+      fuss_min: 2
+      herkunft: osm
+    - name: Schwarzwaldhochstrasse Seibelseckle
+      art: Bus
+      lat: 48.595389
+      lon: 8.217671
+      url: https://www.openstreetmap.org/node/2881674006
+      fuss_min: 2
+      herkunft: osm
+    - name: Mummelsee
+      art: Bus
+      lat: 48.595956
+      lon: 8.200722
+      url: https://www.openstreetmap.org/node/2881643588
+      fuss_min: 17
+      herkunft: osm
+    parkplaetze:
+    - id: way/58704808
+      name: Seibelseckle
+      lat: 48.596096
+      lon: 8.217869
+      url: https://www.openstreetmap.org/way/58704808
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/494846282
+      name: null
+      lat: 48.596146
+      lon: 8.217159
+      url: https://www.openstreetmap.org/way/494846282
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/30501109
+      name: null
+      lat: 48.595577
+      lon: 8.216213
+      url: https://www.openstreetmap.org/way/30501109
+      fuss_min: 3
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/206200516
+      name: null
+      lat: 48.597535
+      lon: 8.208604
+      url: https://www.openstreetmap.org/way/206200516
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Hoffmann
+      lat: 48.628835
+      lon: 8.207117
+      url: https://www.openstreetmap.org/node/13998264813
+      osm: https://www.openstreetmap.org/node/13998264813
+      auto_min: 9
+      verleih_bestaetigt: true
+      herkunft: osm
+  forbach-herrenwies:
+    haltestellen:
+    - name: Herrenwies Dorfplatz
+      art: Bus
+      lat: 48.658864
+      lon: 8.266347
+      url: https://www.openstreetmap.org/node/315907489
+      fuss_min: 5
+      herkunft: osm
+    - name: Herrenwies Jugendherberge
+      art: Bus
+      lat: 48.659451
+      lon: 8.258554
+      url: https://www.openstreetmap.org/node/3073534671
+      fuss_min: 12
+      herkunft: osm
+    - name: Schwallung
+      art: Bus
+      lat: 48.655313
+      lon: 8.290056
+      url: https://www.openstreetmap.org/node/14101278611
+      fuss_min: 19
+      herkunft: osm
+    parkplaetze:
+    - id: way/37291641
+      name: null
+      lat: 48.658458
+      lon: 8.266871
+      url: https://www.openstreetmap.org/way/37291641
+      fuss_min: 6
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/318440438
+      name: null
+      lat: 48.659233
+      lon: 8.261707
+      url: https://www.openstreetmap.org/node/318440438
+      fuss_min: 9
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Langlauf-Center Herrenwies
+      lat: 48.657317
+      lon: 8.270198
+      url: https://www.langlauf-center.de/
+      osm: https://www.openstreetmap.org/way/28342312
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 1
+    - name: Langlauf-Center Herrenwies
+      lat: 48.657318
+      lon: 8.270198
+      url: https://www.langlauf-center.de/
+      osm: null
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 1
+    - name: Hoffmann
+      lat: 48.628835
+      lon: 8.207117
+      url: https://www.openstreetmap.org/node/13998264813
+      osm: https://www.openstreetmap.org/node/13998264813
+      auto_min: 10
+      verleih_bestaetigt: true
+      herkunft: osm
+  kniebis-freudenstadt:
+    haltestellen:
+    - name: Zwieselberg
+      art: Bus
+      lat: 48.436164
+      lon: 8.360863
+      url: https://www.openstreetmap.org/node/268114016
+      fuss_min: 4
+      herkunft: osm
+    - name: Kniebis Waldeck
+      art: Bus
+      lat: 48.47166
+      lon: 8.305482
+      url: https://www.openstreetmap.org/node/8688146638
+      fuss_min: 6
+      herkunft: osm
+    - name: Kniebis Klosterhof
+      art: Bus
+      lat: 48.471754
+      lon: 8.305743
+      url: https://www.openstreetmap.org/node/8688146640
+      fuss_min: 6
+      herkunft: osm
+    parkplaetze:
+    - id: way/120458041
+      name: Zollstockhütte
+      lat: 48.492349
+      lon: 8.267754
+      url: https://www.openstreetmap.org/way/120458041
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/428920793
+      name: null
+      lat: 48.473772
+      lon: 8.304135
+      url: https://www.openstreetmap.org/way/428920793
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/829959201
+      name: null
+      lat: 48.473678
+      lon: 8.299426
+      url: https://www.openstreetmap.org/way/829959201
+      fuss_min: 4
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/391727665
+      name: null
+      lat: 48.435647
+      lon: 8.360228
+      url: https://www.openstreetmap.org/way/391727665
+      fuss_min: 6
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/150405712
+      name: null
+      lat: 48.470825
+      lon: 8.305621
+      url: https://www.openstreetmap.org/way/150405712
+      fuss_min: 7
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/421643328
+      name: null
+      lat: 48.473853
+      lon: 8.29645
+      url: https://www.openstreetmap.org/way/421643328
+      fuss_min: 7
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/7082406619
+      name: null
+      lat: 48.437107
+      lon: 8.358219
+      url: https://www.openstreetmap.org/node/7082406619
+      fuss_min: 8
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/58727729
+      name: null
+      lat: 48.474129
+      lon: 8.294987
+      url: https://www.openstreetmap.org/way/58727729
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/120458037
+      name: Zimmerholz
+      lat: 48.487311
+      lon: 8.273
+      url: https://www.openstreetmap.org/way/120458037
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1218560646
+      name: null
+      lat: 48.476951
+      lon: 8.30774
+      url: https://www.openstreetmap.org/way/1218560646
+      fuss_min: 8
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/642231309
+      name: Kohlwald
+      lat: 48.478563
+      lon: 8.306379
+      url: https://www.openstreetmap.org/node/642231309
+      fuss_min: 10
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Skiverleih
+      lat: 48.474101
+      lon: 8.300674
+      url: https://www.openstreetmap.org/node/322099496
+      osm: https://www.openstreetmap.org/node/322099496
+      auto_min: 2
+      verleih_bestaetigt: false
+      herkunft: osm
+      fuss_min: 2
+  obertal-buhlbach:
+    haltestellen:
+    - name: Buhlbach Glashütte
+      art: Bus
+      lat: 48.526094
+      lon: 8.263901
+      url: https://www.openstreetmap.org/node/4356031089
+      fuss_min: 3
+      herkunft: osm
+    - name: Buhlbach Waldheim
+      art: Bus
+      lat: 48.526481
+      lon: 8.269417
+      url: https://www.openstreetmap.org/node/9979583044
+      fuss_min: 8
+      herkunft: osm
+    - name: Buhlbach Blume
+      art: Bus
+      lat: 48.527964
+      lon: 8.273271
+      url: https://www.openstreetmap.org/node/1016263796
+      fuss_min: 12
+      herkunft: osm
+    parkplaetze:
+    - id: way/199902298
+      name: null
+      lat: 48.525323
+      lon: 8.261605
+      url: https://www.openstreetmap.org/way/199902298
+      fuss_min: 1
+      gebuehr_text: null
+      herkunft: osm
+    - id: way/1350911107
+      name: null
+      lat: 48.525849
+      lon: 8.262842
+      url: https://www.openstreetmap.org/way/1350911107
+      fuss_min: 2
+      gebuehr_text: null
+      herkunft: osm
+    verleih: []
+  unterstmatt:
+    haltestellen:
+    - name: Unterstmatt
+      art: Bus
+      lat: 48.629425
+      lon: 8.206846
+      url: https://www.openstreetmap.org/node/3073684082
+      fuss_min: 2
+      herkunft: osm
+    parkplaetze:
+    - id: way/58699669
+      name: null
+      lat: 48.629324
+      lon: 8.207281
+      url: https://www.openstreetmap.org/way/58699669
+      fuss_min: 2
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/117198872
+      name: null
+      lat: 48.629401
+      lon: 8.20565
+      url: https://www.openstreetmap.org/way/117198872
+      fuss_min: 3
+      gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    verleih:
+    - name: Hoffmann
+      lat: 48.628835
+      lon: 8.207117
+      url: https://www.openstreetmap.org/node/13998264813
+      osm: https://www.openstreetmap.org/node/13998264813
+      auto_min: 1
+      verleih_bestaetigt: true
+      herkunft: osm
+      fuss_min: 2
+    - name: Langlauf-Center Herrenwies
+      lat: 48.657317
+      lon: 8.270198
+      url: https://www.langlauf-center.de/
+      osm: https://www.openstreetmap.org/way/28342312
+      auto_min: 10
+      verleih_bestaetigt: true
+      herkunft: osm
+    - name: Langlauf-Center Herrenwies
+      lat: 48.657318
+      lon: 8.270198
+      url: https://www.langlauf-center.de/
+      osm: null
+      auto_min: 10
+      verleih_bestaetigt: true
+      herkunft: osm
