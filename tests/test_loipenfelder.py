@@ -150,6 +150,17 @@ def test_d28_parkplatz_aus_loipenmanager_wird_mit_gebuehr_ergaenzt():
     assert d["felder_von"]["parken"]["url"] == "https://m/details.php?id=7"
 
 
+@pytest.mark.req("D27", ak=[1])
+def test_keine_angabe_je_loipe_und_gebiet_mit_parken():
+    # Loipe: Liste von Feldnamen mit url/geprueft_am der Loipe; Gebiet: Liste von Eintraegen mit felder. Beides in einer Datei.
+    hand = {("q", "k"): {"parken": [{"name": "P1"}], "keine_angabe": [{"felder": ["parkgebuehr"], "url": "http://x", "geprueft_am": "2026-12-10"}]},
+            ("gebiete", "g"): {"keine_angabe": [{"felder": ["flutlicht"], "url": "http://g", "geprueft_am": "2026-12-10"}]}}
+    d = loipe(lat=48.6, lon=13.5)
+    loipenfelder.ergaenze(d, "q", "k", None, hand, "g")
+    assert d["parken"][0]["geschaetzt"] is True and d["parken"][0]["name"] == "P1"
+    assert d["keine_angabe"]["parkgebuehr"]["url"] == "http://x" and d["keine_angabe"]["flutlicht"]["url"] == "http://g"
+
+
 @pytest.mark.req("D28", ak=[1])
 def test_keine_angabe_im_listenformat_geht_auch_mit_url_auf_loipenebene():
     """Eine Loipe mit eigener url/geprueft_am (z. B. wegen parken) und keine_angabe im Listenformat darf nicht abstuerzen."""

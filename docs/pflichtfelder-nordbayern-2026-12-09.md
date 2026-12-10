@@ -53,3 +53,19 @@ in `config/loipenfelder/` übernommen, weil Flyer von 2022 vor dem Eintragen geg
 
 Lauf des Inventur-Workflows und der Stammdaten-Aufträge: Geofabrik war vom Runner aus mehrfach nicht erreichbar (404, Verbindungsfehler),
 ein erneuter Lauf mit `workflow_dispatch` ging durch.
+
+## Stand 10.12.2026 (Fortsetzung im neuen Thread)
+
+Messung auf der Seite aus den Schnappschüssen (`scripts/seite_aus_fixtures.py`, Gruppe `nordbayern`, 361 Loipen): 57 Loipen mit
+mindestens einem unbekannten Feld.
+
+- **Klassisch/Skating (31 → 0):** Alle 31 sind Loipen mit nur einer Technik (tourinfra: Technik „klassisch“ oder „skating“). Die Quelle
+  meldet für die andere Technik „unbekannt“. `loipen/ableitung.py` setzt dafür jetzt „nicht angeboten“ (Herkunft „aus der Technik der
+  Loipe abgeleitet“), auch bei geschlossener Loipe und wenn die Quelle den Text „unbekannt“ liefert. Test in `tests/test_pflichtfelder.py`.
+- **Parkplatz und Gebühr (26 offen):** 24 OSM-Netze (Franken, Frankenwald, Oberpfalz, Rhön, Spessart) und Büchlberg/Geiersberg
+  (Passauer Land). Web-Recherche (passauer-land.de Winterseite, Suche) nennt für diese Loipen keinen Parkplatz; die Winterseite führt
+  Büchlberg und Geiersberg nicht als Loipen. Nichts erfunden. Weg: Auftrag `osm` (OSM-Parkplätze am Start) steht in
+  `scripts/stammdaten.txt`, zwei Läufe am 10.12. scheiterten an Geofabrik (Verbindung abgelehnt). Wiederholen, sobald Geofabrik
+  erreichbar ist; bleibt danach eine Lücke, ist sie echt und braucht eine Handangabe vor Ort (Gemeinde anrufen).
+- Erreichbarkeit der Cloud-Umgebung: erreichbar passauer-land.de, fichtelgebirge.bayern, bodenmais.de,
+  nationalpark-ferienland-bayerischer-wald.de, fraenkische-schweiz.com; gesperrt zwiesel.de, tourinfra.com (HTTP 403 vom Proxy).

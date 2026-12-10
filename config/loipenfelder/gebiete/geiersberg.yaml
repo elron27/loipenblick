@@ -1,0 +1,12 @@
+# Pflichtfelder von Hand, Gebiet geiersberg (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Beleg tourinfra-Detailseite: "Hauptstartort: Geiersberg / Parkplatz am Geiersberg"; eine Gebuehr steht dort nicht.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  passauer-land:
+    '46377':
+      parken: [{name: Parkplatz am Geiersberg}]
+      url: https://module.tourinfra.com/passauer-land/details.php?id=46377
+      geprueft_am: '2026-12-10'
+      hinweis: 'Detailseite nennt "Hauptstartort: Geiersberg / Parkplatz am Geiersberg"; Lage = Loipenstart (geschätzt), keine Gebühr genannt'
+      keine_angabe:
+        - {felder: [parkgebuehr], url: 'https://module.tourinfra.com/passauer-land/details.php?id=46377', geprueft_am: '2026-12-10', hinweis: 'Detailseite nennt keine Parkgebühr'}
