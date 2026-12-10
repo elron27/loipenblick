@@ -1,0 +1,13 @@
+# Pflichtfelder von Hand, Gebiet buechlberg (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Beleg Gemeinde Buechlberg (Seite "Sport", Stand der Seite November 2023): "Einstieg ist in Draxing (Parkmoeglichkeit am Einstieg
+# in Draxing vorhanden)", Start gegenueber der Grossschreinerei Waldbauer. Eine Gebuehr nennt die Seite nicht.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  passauer-land:
+    '101425':
+      parken: [{name: Parkplatz am Loipeneinstieg Draxing}]
+      url: https://www.buechlberg.de/sport/
+      geprueft_am: '2026-12-10'
+      hinweis: 'Büchlberger Hügelland: Einstieg Draxing, "Parkmöglichkeit am Einstieg in Draxing vorhanden"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+        - {felder: [parkgebuehr], url: 'https://www.buechlberg.de/sport/', geprueft_am: '2026-12-10', hinweis: 'Seite nennt keine Parkgebühr'}

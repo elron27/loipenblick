@@ -1,0 +1,35 @@
+# Pflichtfelder von Hand, Gebiet sellraintal (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-nord-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-nord-ost.md
+quellen:
+  innsbruck:
+    praxmar-luesens-fernerboden-loipe-klassisch-skating:
+      laenge_km: 5.5
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/fernerboden-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Fernerboden Loipe Lüsens'
+    praxmar-luesens-tiroler-loipe-klassisch-skating:
+      laenge_km: 5.5
+      schwierigkeit: leicht
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tiroler-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Tiroler Loipe Lüsens'
+    praxmar-luesens-trainingsloipe-klassisch-skating:
+      laenge_km: 0.6
+      schwierigkeit: leicht
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainings-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Trainings Loipe Lüsens'
+    praxmar-luesens-wasserfall-loipe-skating:
+      laenge_km: 0.7
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wasserfall-loipe-luesens
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Wasserfall Loipe Lüsens'

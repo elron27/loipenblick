@@ -1,0 +1,57 @@
+# Pflichtfelder von Hand, Gebiet mieming (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-nord-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-nord-ost.md
+quellen:
+  innsbruck:
+    mieming-1-obermieming-affenhausen:
+      laenge_km: 4.6
+      schwierigkeit: mittel
+      technik: klassisch
+      rundkurs: true
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Obermieming/Affenhausen Nr. 1'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'
+    mieming-2-mieming-gschwent:
+      laenge_km: 6.0
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr. 2'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'
+    obsteig-2-gschwent:
+      laenge_km: 6.0
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Mieming - Mieming/Gschwent Nr. 2'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'
+    obsteig-3-arzkasten:
+      laenge_km: 13.0
+      schwierigkeit: mittel
+      technik: klassisch
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Obsteig - Arzkasten Nr. 3'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'
+    obsteig-5-thal-wald:
+      laenge_km: 4.6
+      schwierigkeit: mittel
+      technik: klassisch
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Obsteig - Thal/Wald Nr. 5'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'
+    obsteig-6-burkleite:
+      laenge_km: 8.0
+      schwierigkeit: mittel
+      technik: beides
+      nachtloipe: false
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Obsteig - Burkleite Nr. 6'
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen
+      geprueft_am: '2026-12-09'

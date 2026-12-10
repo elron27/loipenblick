@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet ramsau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  berchtesgaden:
+    # Netze aus mehreren Schleifen (Loops) ab einem Start; Schwierigkeit "mittel" = Tourendetails der Seite
+    touren/langlaufloipen-taubensee-ramsau:
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      hinweis: Netz aus drei Schleifen (Loops) (leicht bis schwer); Beleuchtung wird nicht genannt
+      parken: [{name: Parkplatz Taubensee}]
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-taubensee-ramsau
+      geprueft_am: '2026-12-09'

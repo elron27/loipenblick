@@ -1,0 +1,32 @@
+# Pflichtfelder von Hand, Gebiet sachrang (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  sachrang:
+    # aschau.de/langlauf: Rundkurs Sachrang (klassisch und Skating), beleuchtete Loipe (Di bis Fr 17:30 bis 21 Uhr),
+    # Prientalloipe (klassisch, Hainbach bis Innerwald, ca. 4 km je Richtung)
+    nachtloipe:
+      technik: beides
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    priental-loipe:
+      technik: klassisch
+      rundkurs: false
+      hinweis: Hainbach bis Innerwald, Hin- und Rueckweg (aschau.de nennt ca. 4 km je Richtung)
+      parken: [{name: Parkplatz Hainbach (Start Prientalloipe)}, {name: Parkplatz Innerwald}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    bergerfeld:
+      technik: beides
+      hinweis: Teil des Rundkurses im Gemeindeteil Sachrang (klassisch und Skating) laut aschau.de, Zuordnung nach Lage
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'
+    langlaufrundkurs-lengauer-feld:
+      technik: beides
+      hinweis: Teil des Rundkurses im Gemeindeteil Sachrang (klassisch und Skating) laut aschau.de, Zuordnung nach Lage
+      parken: [{name: Parkplatz Sachrang/Geigelsteinaufstieg}]
+      url: https://www.aschau.de/langlauf
+      geprueft_am: '2026-12-09'

@@ -2,7 +2,11 @@
 
 Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht, Parkplatz). Von Hand gepflegte Werte (Herkunft in `felder_von` je Loipe):
 
-- config/loipenfelder/*.yaml, eine Datei je Region (damit parallele Arbeit nicht kollidiert):
+- config/loipenfelder/gebiete/<gebiet_slug>.yaml, eine Datei je Gebiet (Plan Datenluecken 10.12.2026, Stufe 1): damit
+  parallele Arbeit nicht kollidiert und die Gebiets-Arbeitsliste (scripts/datenqualitaet.py) Datei fuer Datei abgearbeitet
+  werden kann. Aufbau wie unten, nur ohne die Ebene `gebiete`: die Gebietsvorgabe steht unter `gebiet:`, Parkplaetze unter
+  `parkplaetze:` als Liste; `quellen:` wie unten (die Loipen dieses Gebiets).
+- config/loipenfelder/*.yaml (aeltere Dateien je Region, z. B. mithilfe-stefan.yaml von der Mitmach-Seite):
       quellen:
         <quelle_key>:
           <source_key>:
@@ -53,7 +57,15 @@ def _lies(dateien: tuple) -> dict:
                 index[(quelle, str(key))] = werte or {}
         for slug, werte in (inhalt.get("gebiete") or {}).items():
             index[("gebiete", str(slug))] = werte or {}
+        if inhalt.get("gebiet"):   # Datei je Gebiet: config/loipenfelder/gebiete/<slug>.yaml
+            index[("gebiete", Path(pfad).stem)] = inhalt["gebiet"]
     return index
+
+
+def handdateien(config_dir: Path) -> list[Path]:
+    """Alle Dateien der Handschicht: je Region (loipenfelder/*.yaml) und je Gebiet (loipenfelder/gebiete/*.yaml)."""
+    verz = Path(config_dir) / "loipenfelder"
+    return sorted(verz.glob("*.yaml")) + sorted((verz / "gebiete").glob("*.yaml"))
 
 
 def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
@@ -62,7 +74,7 @@ def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
     index: dict[tuple[str, str], dict] = {}
     verz = Path(config_dir) / "loipenfelder"
     if verz.is_dir():
-        index.update(_lies(tuple((str(p), p.stat().st_mtime) for p in sorted(verz.glob("*.yaml")))))
+        index.update(_lies(tuple((str(p), p.stat().st_mtime) for p in handdateien(config_dir))))
     # D28: Parkplatz-Zeile der Detailseite (Loipenmanager), z. B. "Parkplatz (gebuehrenpflichtig): Ski-/Sportzentrum Finsterau"
     stamm = Path(config_dir) / "stammdaten" / "tourinfra.yaml"
     if stamm.exists():
@@ -71,7 +83,7 @@ def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
                 index.setdefault((quelle, key), {}).update(p)
     gebiete = Path(config_dir) / "gebiete.yaml"
     if gebiete.exists() and index:
-        stand = (gebiete.stat().st_mtime, tuple(p.stat().st_mtime for p in sorted(verz.glob("*.yaml"))))
+        stand = (gebiete.stat().st_mtime, tuple(p.stat().st_mtime for p in handdateien(config_dir)))
         index.update(_namen_ohne_koordinate(str(gebiete), stand))
     return index
 

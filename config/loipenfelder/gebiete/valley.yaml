@@ -1,0 +1,26 @@
+# Pflichtfelder von Hand, Gebiet valley (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  regionalentwicklung-oberland:
+    '48248':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-sportplatzrunde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/valleyer-sportplatzrunde
+      geprueft_am: '2026-12-10'
+    '48479':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/oberdarchinger-runde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/oberdarchinger-runde
+      geprueft_am: '2026-12-10'
+    '48498':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-autobahn-und-seilbergrunde, geprueft_am: '2026-12-10', hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'}]
+      hinweis: 'Start Sportplatz Darching; Seite nennt keinen Parkplatz und keine Gebühr'
+      url: https://web.destination.one/tour/valleyer-autobahn-und-seilbergrunde
+      geprueft_am: '2026-12-10'
+    '48441':
+      keine_angabe: [{felder: [parkplatz, parkgebuehr], url: https://web.destination.one/tour/valleyer-braeustueberlrunde, geprueft_am: '2026-12-10', hinweis: 'Seite nennt weder Parkplatz noch Gebühr'}]
+      hinweis: 'Seite nennt weder Parkplatz noch Gebühr'
+      url: https://web.destination.one/tour/valleyer-braeustueberlrunde
+      geprueft_am: '2026-12-10'

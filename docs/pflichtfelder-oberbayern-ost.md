@@ -8,7 +8,7 @@ Gespurt, Klassisch und Skating sind Live-Status; sie kommen aus dem Abruf der Qu
 
 1. Quelle selbst (Seite, tourinfra-Stammdaten), sie geht immer vor.
 2. Berechnet (Rundkurs und Länge aus dem Streckenverlauf, `loipen/ableitung.py`), mit Kennzeichnung.
-3. Von Hand: `config/loipenfelder/oberbayern-ost.yaml`, je Eintrag mit Belegseite und Prüfdatum (`loipen/loipenfelder.py`).
+3. Von Hand: `config/loipenfelder/gebiete/<gebiet>.yaml` (bis 10.12. `oberbayern-ost.yaml`), je Eintrag mit Belegseite und Prüfdatum (`loipen/loipenfelder.py`).
    Die Seite führt die Herkunft je Feld in `felder_von`.
 
 ## Stand

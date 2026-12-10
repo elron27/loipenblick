@@ -1,0 +1,34 @@
+# Pflichtfelder von Hand, Gebiet hall-wattens (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-nord-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-nord-ost.md
+quellen:
+  innsbruck:
+    rinn-golfloipe-klassisch:
+      laenge_km: 5.8
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-golfloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Golfloipe'
+    rinn-golfloipe-skating:
+      laenge_km: 5.8
+      schwierigkeit: schwer
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-golfloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Golfloipe'
+    rinn-panoramaloipe-klassisch:
+      laenge_km: 6.4
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Panoramaloipe'
+    rinn-panoramaloipe-skating:
+      laenge_km: 6.4
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Langlaufzentrum Rinn - Panoramaloipe'

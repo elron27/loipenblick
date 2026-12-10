@@ -1,0 +1,45 @@
+# Pflichtfelder von Hand, Gebiet reit-im-winkl (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  chiemgau:
+    # Reit im Winkl, Achental, Schleching: chiemsee-chiemgau.info (Startort = Parkplatz am Startort, Koordinate = Loipenstart)
+    '73244':
+      schwierigkeit: schwer
+      rundkurs: false
+      hinweis: 'Seite: Connection, Strecke von A nach B; Start am Parkplatz Seegatterl'
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)'}]
+      url: https://www.chiemsee-chiemgau.info/en/cross-country-trail-seegatterl-winklmoos-alm
+      geprueft_am: '2026-12-09'
+    '34609':
+      schwierigkeit: schwer
+      url: https://www.chiemsee-chiemgau.info/en/no-4-cross-country-trail-aktiv
+      geprueft_am: '2026-12-09'
+    '45988':
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)', lat: 47.65819, lon: 12.54028, geschaetzt: true}]
+      hinweis: 'Startort laut Seite: Winklmoosalm; Parkplatz laut Gebietsangabe am Talort Seegatterl, Koordinate = Loipenstart'
+      url: https://www.chiemsee-chiemgau.info/en/no-7-cross-country-trail-grenzland
+      geprueft_am: '2026-12-09'
+    '71121':
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)', lat: 47.65819, lon: 12.54028, geschaetzt: true}]
+      hinweis: 'Startort laut Seite: Winklmoos-Alm; Parkplatz laut Gebietsangabe am Talort Seegatterl, Koordinate = Loipenstart'
+      url: https://www.chiemsee-chiemgau.info/en/no-14-cross-country-trail-moarlack
+      geprueft_am: '2026-12-09'
+    '69487':
+      url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-hemmersuppenalm-skating-10-km
+      geprueft_am: '2026-12-09'
+    '279226':
+      url: https://www.chiemsee-chiemgau.info/en/nr-12-panorama-loipe-kurz-hemmersuppenalm-skating-5-km
+      geprueft_am: '2026-12-09'
+    '69492':
+      url: https://www.chiemsee-chiemgau.info/en/nr8a-panorama-loipe-kurz-hemmersuppenalm-klassisch-5km
+      geprueft_am: '2026-12-09'
+    '279217':
+      url: https://www.chiemsee-chiemgau.info/en/nr-8-panorama-loipe-hemmersuppenalm-klassisch-10-km
+      geprueft_am: '2026-12-09'
+    '73851':
+      parken: [{name: 'Parkplatz Seegatterl (Gondel Winklmoos-Alm)'}]
+      hinweis: 'Startort laut Seite: Seegatterl'
+      url: https://www.chiemsee-chiemgau.info/en/nr-6a-weitsee-loipe-klassisch-skating-5-km
+      geprueft_am: '2026-12-09'

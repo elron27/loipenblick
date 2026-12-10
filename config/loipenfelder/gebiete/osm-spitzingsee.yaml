@@ -1,0 +1,15 @@
+# Pflichtfelder von Hand, Gebiet osm-spitzingsee (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  osm-lage-bayern:
+    # Loipennetze aus OpenStreetMap (Lage ohne Status), Parkplaetze und Gebuehr nach Gemeinde-/Gebietsseiten, 10.12.2026
+    osm-spitzingsee:
+      parken:
+        - {name: Parkplatz Kurvenlift Spitzingsee, lat: 47.66557, lon: 11.87612, geschaetzt: true}
+        - {name: Parkplatz Kirche St. Bernhard (Spitzingsee), lat: 47.6614, lon: 11.88825, geschaetzt: true}
+      keine_angabe: [{felder: [parkgebuehr], url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/, geprueft_am: '2026-12-10', hinweis: 'schliersee.de nennt beide Parkplaetze, aber keine Gebuehr'}]
+      hinweis: 'schliersee.de: Parken am Kurvenlift (Hoamatsau-Loipe) und an der Kirche St. Bernhard (Valepper-Almen-Loipen); Lage = Koordinaten der Beschreibungen'
+      url: https://www.schliersee.de/winter/schliersee-erleben/wintersport/
+      geprueft_am: '2026-12-10'
