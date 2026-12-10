@@ -1,0 +1,84 @@
+name: Datenqualitaet
+
+# Plan Datenluecken (10.12.2026), Stufe 1: misst nach jeder Live-Pruefung auf der erzeugten Seite (Artefakt live-seite),
+# wie viele Pflichtfelder einen echten Wert haben (scripts/datenqualitaet.py), und legt bericht.md, arbeitsliste.csv und
+# verlauf.csv auf den Branch `datenqualitaet` (im Browser: github.com/elron27/loipenblick/tree/datenqualitaet).
+# Ruft keine Quelle ab. Der einzige geplante Lauf ist der der Live-Pruefung; von Hand mit der Lauf-ID einer Live-Pruefung.
+on:
+  workflow_run:
+    workflows: ["Live-Pruefung"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Lauf-ID einer Live-Pruefung (leer = letzter Lauf mit Artefakt live-seite)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: datenqualitaet
+  cancel-in-progress: false
+
+jobs:
+  messen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Lauf bestimmen
+        id: lauf
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EINGABE: ${{ inputs.run_id }}
+          AUSLOESER: ${{ github.event.workflow_run.id }}
+        run: |
+          id="${EINGABE:-$AUSLOESER}"
+          if [ -z "$id" ]; then
+            id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=live-seite&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$id/artifacts?name=live-seite" --jq '.total_count')
+          echo "artefakt=$n" >> "$GITHUB_OUTPUT"
+          [ "$n" != "0" ] || echo "Lauf $id hat kein Artefakt live-seite (abgebrochen?), keine Messung." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/download-artifact@v4
+        if: steps.lauf.outputs.artefakt != '0'
+        with:
+          name: live-seite
+          path: .seite
+          run-id: ${{ steps.lauf.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Branch datenqualitaet holen
+        if: steps.lauf.outputs.artefakt != '0'
+        run: |
+          if git ls-remote --exit-code --heads origin datenqualitaet >/dev/null; then
+            git fetch --depth 1 origin datenqualitaet
+            git worktree add .dq FETCH_HEAD
+            git -C .dq switch -c datenqualitaet
+          else
+            git worktree add --detach .dq
+            git -C .dq switch --orphan datenqualitaet
+          fi
+      - name: Messen
+        if: steps.lauf.outputs.artefakt != '0'
+        run: |
+          python scripts/datenqualitaet.py --seite .seite --ausgabe .dq
+          cat .dq/bericht.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Auf den Branch legen
+        if: steps.lauf.outputs.artefakt != '0'
+        run: |
+          cd .dq
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bericht.md arbeitsliste.csv verlauf.csv
+          if git diff --cached --quiet; then echo "Keine Aenderung."; exit 0; fi
+          git commit -q -m "Datenqualitaet $(head -1 bericht.md | sed 's/^# Datenqualität //')"
+          for i in 1 2 3 4; do git push origin HEAD:datenqualitaet && exit 0; sleep $((i * 5)); done
+          exit 1

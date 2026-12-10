@@ -1,0 +1,48 @@
+# Pflichtfelder von Hand, Gebiet pillerseetal (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-nord-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-nord-ost.md
+quellen:
+  tirol:
+    addressbase_55073:
+      schwierigkeit: leicht
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: L2 St. Ulrich Loipe 8,8 km, leicht; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+    addressbase_76042:
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: L3 Panoramaloipe 9,6 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+    addressbase_55075:
+      schwierigkeit: mittel
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: L7 Sonnenloipe 4,2 km, mittel; nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen
+        L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+    addressbase_55074:
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+    addressbase_20894:
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+  kitzbueheler-alpen:
+    l6-weissachloipe-fieberbrunn-mittel:
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'
+    l61-weissachloipe-fieberbrunn-leicht:
+      nachtloipe: false
+      url: https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/loipen.html
+      hinweis: 'Loipenliste Pillerseetal: nicht als beleuchtet bezeichnet; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a'
+      geprueft_am: '2026-12-10'

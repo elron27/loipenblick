@@ -205,7 +205,7 @@ PARK_FELDER = ("gebuehr_text", "gebuehr_eur_tag", "url", "geprueft_am", "quelle_
 
 
 def parkplaetze_ueberlagern(gebiete: dict, config_dir: Path) -> None:
-    """Handschicht der Mitmach-Seite: config/loipenfelder/*.yaml, Schluessel `parkplaetze: {gebiet_slug: [...]}`.
+    """Handschicht: config/loipenfelder/*.yaml und gebiete/<slug>.yaml, Schluessel `parkplaetze: {gebiet_slug: [...]}`.
 
     Ein Eintrag mit bekanntem Namen ergaenzt Gebuehr und Beleg des Parkplatzes (auch aus parkplaetze_ohne_koordinate,
     dann rueckt er mit Koordinate nach parkplaetze); ein neuer Name mit lat/lon wird ein neuer Parkplatz, ohne
@@ -214,8 +214,14 @@ def parkplaetze_ueberlagern(gebiete: dict, config_dir: Path) -> None:
     if not verz.is_dir():
         return
     nach_slug = {g["slug"]: g for g in gebiete.get("gebiete", [])}
-    for datei in sorted(verz.glob("*.yaml")):
-        for slug, eintraege in ((lade_yaml(datei).get("parkplaetze")) or {}).items():
+    from loipen.loipenfelder import handdateien
+
+    for datei in handdateien(config_dir):
+        inhalt = lade_yaml(datei) or {}
+        park = inhalt.get("parkplaetze") or {}
+        if isinstance(park, list):   # Datei je Gebiet (loipenfelder/gebiete/<slug>.yaml): Liste ohne Slug-Ebene
+            park = {datei.stem: park}
+        for slug, eintraege in park.items():
             g = nach_slug.get(slug)
             if g is None:
                 continue

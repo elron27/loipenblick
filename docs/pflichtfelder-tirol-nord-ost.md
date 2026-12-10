@@ -32,7 +32,7 @@ Messung an der Seite aus den Schnappschüssen (613 Loipen), unbekannte Pflichtfe
 | Flutlicht | 548 | 102 | 89 |
 | Gespurt, Klassisch, Skating | – | 0 | 0 (nur bei bekanntem Status verlangt, 1 Loipe ohne Status) |
 
-Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbühel, Sellraintal, Zell/Gerlos, Seefeld/Scharnitz, Obertilliach. Das sind meist Loipen aus Ortsquellen (Intermaps, TVB-Listen) ohne eigene Stammdaten; sie werden von Hand in `config/loipenfelder/tirol-nord-ost.yaml` ergänzt.
+Größte Reste je Gebiet: Mieminger Plateau, Pillerseetal, Wildschönau, Kitzbühel, Sellraintal, Zell/Gerlos, Seefeld/Scharnitz, Obertilliach. Das sind meist Loipen aus Ortsquellen (Intermaps, TVB-Listen) ohne eigene Stammdaten; sie werden von Hand in `config/loipenfelder/gebiete/<gebiet>.yaml` (bis 10.12. `tirol-nord-ost.yaml`) ergänzt.
 
 ## Lücken mit Begründung
 
@@ -51,7 +51,7 @@ Seit „Quelle nennt keine Angabe, geprüft am …“ zählt, ist die Prüfung b
 | Länge | 46 | 34 |
 | Technik | 45 | 40 |
 
-Erledigt: Pillerseetal und 17 Intermaps-/TVB-Einträge, die dieselbe Loipe wie ein tirol.at-Eintrag sind (Werte von dort, Hinweis „gleiche Loipe laut tirol.at: …“ mit Beleg-URL; Hall-Wattens, Sellraintal, Zugspitz Arena, Wildschönau, Alpbachtal, Kössen, Defereggental). Pillerseetal: Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/tirol-nord-ost.yaml`; beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
+Erledigt: Pillerseetal und 17 Intermaps-/TVB-Einträge, die dieselbe Loipe wie ein tirol.at-Eintrag sind (Werte von dort, Hinweis „gleiche Loipe laut tirol.at: …“ mit Beleg-URL; Hall-Wattens, Sellraintal, Zugspitz Arena, Wildschönau, Alpbachtal, Kössen, Defereggental). Pillerseetal: Loipenliste des TVB bei kitzbueheler-alpen.com, Beleg-URL je Eintrag in `config/loipenfelder/gebiete/<gebiet>.yaml` (bis 10.12. `tirol-nord-ost.yaml`); beleuchtet sind dort nur die Nachtloipen L6.2, L13.1 und L15 a; Parkplatz und Rundkurs nennt die Seite nicht, Loipen im Pillerseetal sind gebührenpflichtig (Loipengebühr, keine Parkgebühr).
 Offen und Grund: Seit der Umstellung auf „Alle Domains“ sind die Tourismusseiten erreichbar (nur innsbruck.info liefert 403). Parkgebühren nennt keine der Seiten, nur die Loipengebühr; Rundkurs ließe sich aus GPX-Verläufen der TVB-Seiten berechnen (noch nicht umgesetzt). Größte Reste: Pillerseetal (47), Wildschönau (43), Hall-Wattens (35), Kitzbühel (35), Sellraintal (34).
 
 ## Stand 10.12.2026 (Prüfskript, 626 Loipen): alle Pflichtfelder 0 unbekannt

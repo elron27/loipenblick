@@ -1,0 +1,24 @@
+# Pflichtfelder von Hand, Gebiet wildschoenau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/tirol-nord-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-tirol-nord-ost.md
+quellen:
+  wildschoenau:
+    hoehenloipe-schoenangeralm:
+      laenge_km: 6.3
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-schoenanger
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Höhenloipe Schönanger'
+    loipe-auffach-bernau:
+      laenge_km: 2.3
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      nachtloipe: false
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-bernau
+      geprueft_am: '2026-12-10'
+      hinweis: 'gleiche Loipe laut tirol.at: Loipe Bernau'

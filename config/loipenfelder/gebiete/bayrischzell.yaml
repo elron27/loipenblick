@@ -1,0 +1,38 @@
+# Pflichtfelder von Hand, Gebiet bayrischzell (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+gebiet:
+  technik: beides
+  hinweis: Loipen im Netz Bayrischzell werden laut tirol.at skating und klassisch gespurt
+  url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kloo-ascher-runde
+  geprueft_am: '2026-12-09'
+quellen:
+  bayrischzell:
+    # Kloo-Ascher-Runde, Hauswies-Runde, Streinalm-Runde, Stocker-Runde: tirol.at nennt "skating / klassisch"
+    a-verbindungsloipe-mariandlalm-loipennetz-bayrischzell:   # Ursprungrunde
+      parken: [{name: Bäckeralm Parkplatz (Start Ursprungrunde)}]
+      url: https://www.bayrischzell.de/langlaufen
+      geprueft_am: '2026-12-09'
+    a-kloo-ascher-runde:
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kloo-ascher-runde
+      geprueft_am: '2026-12-09'
+  tirol:
+    # Dieselben Bayrischzeller Loipen bei tirol.at (TVB Kufsteinerland), Angaben der Seite
+    addressbase_23623:   # Route 36: 35,9 km, schwierig, skating / klassisch, Start und Ende Sportalm Bayrischzell
+      laenge_km: 35.9
+      schwierigkeit: schwer
+      technik: beides
+      rundkurs: true
+      hinweis: Start und Ende an der Sportalm; die Seite nennt das Wort Rundkurs nicht
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/route-36
+      geprueft_am: '2026-12-09'
+    addressbase_23626:   # Bayrischzell-Stocker Runde: 8,2 km, mittelschwierig, Hin- und Rueckweg im Ursprungtal
+      laenge_km: 8.2
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: false
+      hinweis: laut Streckenbeschreibung derselbe Weg hin und zurueck
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bayrischzell-stocker-runde
+      geprueft_am: '2026-12-09'

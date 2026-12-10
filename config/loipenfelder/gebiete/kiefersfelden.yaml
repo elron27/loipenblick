@@ -1,0 +1,18 @@
+# Pflichtfelder von Hand, Gebiet kiefersfelden (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+quellen:
+  kiefersfelden-tourismus:
+    muehlau-doerfl:   # kleine Runde leicht, grosse Runde anspruchsvoll
+      schwierigkeit: mittel
+      nachtloipe: false
+      hinweis: Seite nennt kleine Runde leicht und grosse Runde anspruchsvoll (Mittelwert); keine Beleuchtung genannt
+      url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
+      geprueft_am: '2026-12-09'
+    laiming:
+      schwierigkeit: leicht
+      nachtloipe: false
+      hinweis: Seite nennt keine Beleuchtung
+      url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/
+      geprueft_am: '2026-12-09'

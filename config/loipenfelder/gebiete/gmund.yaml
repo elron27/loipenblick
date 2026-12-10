@@ -1,0 +1,9 @@
+# Pflichtfelder von Hand, Gebiet gmund (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
+# Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+gebiet:
+  technik: beides
+  hinweis: Tegernseer Tal Tourismus nennt die Loipen fuer klassisch und Skating
+  url: https://www.tegernsee.com/en/cross-country-skiing
+  geprueft_am: '2026-12-09'
