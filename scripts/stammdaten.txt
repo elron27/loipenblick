@@ -33,9 +33,7 @@
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
 tourinfra
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
-# (erledigt) osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
-# Lauf 16 (09.12.2026, D28, Oberland/Allgaeu): OSM-Wege den Loipen zuordnen; Kleinwalsertal liegt im Oesterreich-Auszug
-# (erledigt) osm-loipen --auszug bayern --region oberallgaeu --region ostallgaeu --region alpenwelt-karwendel --region ammergauer-alpen --region zwei-seen-land
-# (erledigt) osm-loipen --auszug austria --region kleinwalsertal
-# Lauf 17 (10.12.2026, D28, Oberland/Allgaeu): Parkplaetze am Start aus OSM (osm-loipen lieferte 41 Zuordnungen, Start jetzt bekannt)
-osm --region oberallgaeu --region ostallgaeu --region alpenwelt-karwendel --region ammergauer-alpen --region zwei-seen-land --region kleinwalsertal
+osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
+# Lauf 15 (09.12.2026, D28): Parkplaetze fuer die BW-Gebiete ohne Loipenstart (Gebietsmitte als Ausgangspunkt, im Gebiet gekennzeichnet)
+# Lauf 17 (wiederholt, 10.12.2026): Lauf 15 und 16 scheiterten, weil Geofabrik vom Runner nicht erreichbar war
+osm --auszug baden-wuerttemberg --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
