@@ -61,7 +61,8 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis"}, schluessel
+        assert set(h.get("nicht_genannt") or []) <= set(loipenfelder.NICHT_GENANNT_FELDER), schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "url", "geprueft_am", "hinweis", "nicht_genannt"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
@@ -83,3 +84,28 @@ def test_handdateien_haben_keine_doppelten_schluessel():
     Streng.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     for datei in (Path(__file__).resolve().parent.parent / "config" / "loipenfelder").glob("*.yaml"):
         yaml.load(datei.read_text(encoding="utf-8"), Streng)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_nicht_genannt_ist_ehrliche_antwort_mit_beleg():
+    from loipen import pflichtfelder
+    hand = {("q", "a"): {"nicht_genannt": ["schwierigkeit", "parkplatz"], "url": "https://x.example/", "geprueft_am": "2026-12-10"}}
+    d = {"schwierigkeit": "unbekannt", "parken": []}
+    loipenfelder.ergaenze(d, "q", "a", None, hand)
+    assert d["nicht_genannt"]["schwierigkeit"] == {"url": "https://x.example/", "geprueft_am": "2026-12-10"}
+    u = pflichtfelder.unbekannte(d)
+    assert "schwierigkeit" not in u and "parkplatz" not in u and "parkgebuehr" not in u
+    ohne_beleg = {"schwierigkeit": "unbekannt", "nicht_genannt": {"schwierigkeit": {}}}
+    assert "schwierigkeit" in pflichtfelder.unbekannte(ohne_beleg)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_osm_parkplatz_ohne_fee_tag_ist_gebuehr_nicht_genannt():
+    from loipen import osm
+    from loipen.generator.daten import _gebuehr_nicht_genannt
+    d = {"parken": [{"quelle": osm.QUELLE, "gebuehr_text": None, "gebuehr_eur_tag": None, "url": "https://www.openstreetmap.org/node/1"}]}
+    _gebuehr_nicht_genannt(d, "2026-12-09")
+    assert d["nicht_genannt"]["parkgebuehr"] == {"url": "https://www.openstreetmap.org/node/1", "geprueft_am": "2026-12-09"}
+    d2 = {"parken": [{"quelle": osm.QUELLE, "gebuehr_text": "kostenlos"}]}
+    _gebuehr_nicht_genannt(d2, "2026-12-09")
+    assert "nicht_genannt" not in d2

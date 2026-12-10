@@ -124,6 +124,16 @@ KERN_FELDER = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe"
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
 
 
+def _gebuehr_nicht_genannt(d: dict, stand) -> None:
+    """Parkplatz aus OpenStreetMap ohne Tag fee: ehrliche Antwort "Quelle nennt keine Gebuehr, geprueft am <Stand>"
+    statt "unbekannt" (Stefan 10.12.2026). Handangaben und Quellen mit Gebuehr bleiben unberuehrt."""
+    p = [x for x in d.get("parken") or [] if x.get("quelle") == osm.QUELLE]
+    if not p or not stand or any(x.get("gebuehr_eur_tag") is not None or x.get("gebuehr_text") for x in d["parken"]):
+        return
+    d["nicht_genannt"] = {**(d.get("nicht_genannt") or {}), "parkgebuehr": {
+        "url": p[0].get("url") or "https://www.openstreetmap.org/", "geprueft_am": str(stand)}}
+
+
 def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
             gebiet_osm: list[dict] | None = None) -> list[dict]:
     """P39: Parkplaetze an dieser Loipe, der naechste zuerst. Von Hand recherchierte (config/gebiete.yaml) gehen vor;
@@ -379,6 +389,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
+                _gebuehr_nicht_genannt(d, (osm_auszug.get(g.slug) or {}).get("stand"))
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
                 loipen.append(d)
                 kennzahl[d["status"]] += 1

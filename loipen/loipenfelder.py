@@ -15,6 +15,7 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
+            nicht_genannt: [schwierigkeit, parkgebuehr, ...]   # Quelle (url) nennt das nicht; zaehlt als ehrliche Antwort
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
@@ -30,6 +31,9 @@ import yaml
 
 FELDER = ("schwierigkeit", "technik", "rundkurs", "nachtloipe", "laenge_km")
 UNBEKANNT = (None, "", "unbekannt")
+# Pflichtfelder, bei denen "Quelle nennt nichts, geprueft am <Datum>" als ehrliche Antwort gilt (Stefan 10.12.2026)
+NICHT_GENANNT_FELDER = ("parkplatz", "parkgebuehr", "laenge", "gespurt", "klassisch", "skating", "schwierigkeit",
+                        "technik", "rundkurs", "flutlicht")
 
 
 @lru_cache(maxsize=4)
@@ -99,5 +103,11 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 von["parken"] = {"art": "hand", **beleg}
             else:
                 d["parken"] = []
+    ng = {}
+    for h in reversed(quellen):  # Angabe der Loipe geht vor der Gebietsvorgabe
+        for feld in h.get("nicht_genannt") or []:
+            ng[feld] = {k: h[k] for k in ("url", "geprueft_am") if h.get(k)}
+    if ng:
+        d["nicht_genannt"] = {**(d.get("nicht_genannt") or {}), **ng}
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}

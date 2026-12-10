@@ -40,3 +40,12 @@ Schleifen, Schwierigkeit „mittel“ als Mittelwert, Technik Valepper-Almen. Ko
 - Koordinaten: ein Parkplatz ohne eigene Koordinate bekommt den Loipenstart als Näherung (Kennzeichen „geschätzt“). Loipen ohne
   Startkoordinate (Oberaudorf, Schliersee Loipenportal, OSM-Netze) zeigen deshalb keinen Parkplatz.
 - Hemmersuppenalm (Nr. 8, 8a, 12, 12a): Parkplatz Fellhornweg/Blindau mit Shuttle, Koordinate fehlt, deshalb nicht eingetragen.
+
+## Ehrliche Antwort statt „unbekannt“ (Stefan, 10.12.2026)
+
+Nennt eine Quelle ein Feld nicht, gilt „Quelle nennt dazu nichts, geprüft am <Datum>“ als Antwort (Feld `nicht_genannt` je Loipe, Beleg mit URL und Datum Pflicht, sonst zählt es nicht). Zwei Wege:
+
+- Von Hand: `nicht_genannt: [schwierigkeit, rundkurs, ...]` in `config/loipenfelder/*.yaml` (je Loipe oder je Gebiet). Bisher: Oberaudorf.
+- Automatisch: OSM-Parkplatz ohne Tag `fee` zählt als „OSM nennt keine Gebühr, geprüft am Stand des Auszugs“.
+
+Die Seite zeigt den Hinweis nur, solange das Feld wirklich leer ist; ein später gefundener Wert ersetzt ihn. Nicht damit abgedeckt: Parkplatz bei Loipen ohne jeden Parkplatz in der Nähe, das bleibt Aufgabe der Recherche.

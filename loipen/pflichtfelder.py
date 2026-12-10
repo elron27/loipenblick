@@ -45,6 +45,12 @@ def unbekannte(l: dict) -> list[str]:
         "technik": _bekannt(l.get("technik")), "rundkurs": l.get("rundkurs") is not None,
         "flutlicht": l.get("nachtloipe") is not None,
     }
+    # "Quelle nennt nichts, geprueft am <Datum>" (loipenfelder, nicht_genannt) ist eine ehrliche Antwort; Beleg Pflicht.
+    for k, b in (l.get("nicht_genannt") or {}).items():
+        if k in ok and isinstance(b, dict) and b.get("url") and b.get("geprueft_am"):
+            ok[k] = True
+    if ok["parkplatz"] is True and not park:
+        ok["parkgebuehr"] = True  # ohne Parkplatz gibt es keine Gebuehr, die zu nennen waere
     if l.get("loipennetz"):
         # Ort-Loipennetz (Schweiz Tourismus, D28): mehrere Loipen in einer Zeile, ohne einheitliche Schwierigkeit/Rundkurs;
         # die Seite zeigt "Netz aus mehreren Loipen". Nur dieses Kennzeichen zaehlt, keine Namensraterei im Skript.

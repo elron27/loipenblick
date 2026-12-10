@@ -257,6 +257,10 @@ quellen:
       url: https://www.chiemsee-chiemgau.info/en/nr-6a-weitsee-loipe-klassisch-skating-5-km
       geprueft_am: '2026-12-09'
 gebiete:
+  oberaudorf:
+    nicht_genannt: [schwierigkeit, rundkurs, flutlicht]   # Seite nennt je Loipe nur Name, Länge, Technik
+    url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/
+    geprueft_am: '2026-12-09'
   bayrischzell:
     technik: beides
     hinweis: Loipen im Netz Bayrischzell werden laut tirol.at skating und klassisch gespurt
