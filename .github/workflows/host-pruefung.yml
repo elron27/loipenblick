@@ -1,0 +1,37 @@
+name: Host-Pruefung
+
+# Erreichbarkeit aller Hosts aus docs/cloud-hosts.md (Block A bis C), nur lesend, je Host ein Abruf mit 1 s Abstand.
+# Der GitHub-Runner darf ins Netz, die Cloud-Umgebung nicht ohne Freigabe. Umfang: docs/live-pruefung-mitternacht.md.
+# Einmalig um Mitternacht (Europe/Berlin) vom 9. auf den 10.12. und von Hand ueber "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      bloecke:
+        description: "Bloecke der Hostliste"
+        required: false
+        default: "A B C"
+  schedule:
+    - cron: "0 23 9 12 *"  # 00:00 Uhr deutscher Zeit am 10.12.
+
+permissions:
+  contents: read
+
+jobs:
+  hosts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hosts abrufen
+        env:
+          BLOECKE: ${{ inputs.bloecke || 'A B C' }}
+        run: |
+          python scripts/host_erreichbarkeit.py --bloecke $BLOECKE --ausgabe bericht.md
+          { echo "## Host-Prüfung"; echo; cat bericht.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-bericht
+          path: bericht.md
