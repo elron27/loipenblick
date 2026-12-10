@@ -1,0 +1,8 @@
+# Pflichtfelder von Hand, Gebiet grabenstetten (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/baden-wuerttemberg.yaml (10.12.2026).
+# Offene Luecken: docs/projektplan.md
+quellen:
+  alb-sphaere:
+    # Handrecherche 10.12.2026. Koordinaten aus OpenStreetMap-Nominatim zu den genannten Orten (Halle, Stadion, Lift); die Quellen selbst nennen keine Koordinate.
+    alb-grabenstetten-klassik-loipe-grabenstetten: {parken: [{name: 'Parkplatz Falkensteinhalle', lat: 48.5219885, lon: 9.4606966}], hinweis: 'Gemeinde Grabenstetten, Loipenflyer Stand Dezember 2002 (alt): Start hinter dem Rathaus an der Falkensteinhalle, dort Parkplatz', url: 'https://www.Grabenstetten.de/fileadmin/Dateien/Dateien/FreizeitTouren_Loipen.pdf', geprueft_am: '2026-12-10'}

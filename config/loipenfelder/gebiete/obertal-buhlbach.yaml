@@ -1,0 +1,9 @@
+# Pflichtfelder von Hand, Gebiet obertal-buhlbach (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
+# Uebernommen aus config/loipenfelder/baden-wuerttemberg.yaml (10.12.2026).
+# Offene Luecken: docs/projektplan.md
+gebiet:
+  keine_angabe: [{felder: [schwierigkeit, parkgebuehr], url: 'https://www.loipenportal.de/nordschwarzwald', geprueft_am: '2026-12-09', hinweis: 'Loipenportal Nordschwarzwald, Eintrag ohne Infotext'}]
+  url: https://www.loipenportal.de/nordschwarzwald
+  geprueft_am: '2026-12-09'
+  hinweis: Loipenportal Nordschwarzwald, Eintrag ohne Infotext

@@ -48,3 +48,5 @@ osm-loipen --auszug switzerland --auszug liechtenstein --auszug italien-nordost 
 osm --auszug baden-wuerttemberg --region nordschwarzwald --region schwaebische-alb --region wuerttembergisches-allgaeu
 # Lauf 18 (10.12.2026, D28, Oberbayern Ost): OSM-Wege den Loipen zuordnen (Start, Laenge, Technik, Flutlicht, Rundkurs) fuer die Gebiete der Regionalentwicklung Oberland (Holzkirchen, Waakirchen, Valley, Warngau, Weyarn, Otterfing, Schliersee)
 # (nicht gelaufen, Geofabrik-Download vom Runner am 10.12. zweimal verweigert; Auftrag entfernt, Handangaben mit Beleg decken die Luecken) osm-loipen --auszug bayern --region tegernseer-tal --region schlierseer-land --region osm-miesbacher-land --region osm-rosenheimer-land
+# Lauf 19 (10.12.2026, Nordbayern): Detailseiten der neuen Quelle frankenwald-tourismus (Parkplatz, Gebuehr, Merkmale)
+tourinfra --quelle frankenwald-tourismus
