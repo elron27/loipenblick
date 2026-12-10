@@ -39,3 +39,16 @@ Ist ein Feld nach allen Schichten leer, schreibt der Generator `keine_angabe[fel
 - Der Workflow Schnappschuss ruft **alle** nicht auskommentierten Zeilen aus `scripts/schnappschuss.txt` erneut ab und überschreibt bestehende Fixtures (hier: `loipenportal`, `recherche-2026-12-02`). Erledigte Zeilen deshalb auskommentieren.
 - Der Workflow Stammdaten endet nur grün, wenn mindestens ein Auftrag aktiv ist; als leerer Lauf steht `tourinfra` am Ende von `scripts/stammdaten.txt`.
 - `osmium` (pyosmium) steht in `requirements-dev.txt` für den Test von `loipen/osmloipen.py`.
+
+## Echte Recherche statt Lückenhinweis (10.12.2026)
+
+Neue Handschicht `config/loipenfelder/tirol-west-salzburg-steiermark-kaernten.yaml` (Felder `parkgebuehr` und `ersetze_im_gebiet`, siehe `loipen/loipenfelder.py`). Jeder Eintrag nennt Seite und Prüftag.
+
+| Loipe | Angabe | Beleg |
+| --- | --- | --- |
+| Höhenloipe Kaiserau (Admont) | Parkplatz gebührenpflichtig, kostenlos bei Kauf eines Ski-/Langlauftickets (Parkticket wird an der Kassa entwertet) | steiermark.com, Tour 1430806 |
+| Haus-Loipe Jogllandloipe, Blochplatz-Loipe (St. Jakob im Walde) | Parkplatz Gasthof Orthofer kostenlos (Koordinate = Loipenstart der Quelle, geschätzt) | steiermark.com, Touren 853712 und 853718 |
+
+Geprüft, ohne Gebührenangabe der Quelle (bleibt „Quelle nennt keine Angabe, geprüft am“): übrige St.-Jakob-Loipen (Sport-Loipe V/VII und Flutlicht-Loipe nennen keine Gebühr), Wildalpen, Murau, Grimming-Donnersbachtal, Ardning, Haus im Ennstal, Schladming (Tettermoor), Ramsau (die Seite schladming-dachstein.at nennt Gebühr nur für Rittisberg und Rittisberg-Süd, gebührenfrei für Alte Mühle Rössing; die Parkplätze der betroffenen Loipen sind dort nicht aufgeführt).
+Hinweise aus der Websuche, die noch nicht belegt sind (Quelle von der Cloud nicht erreichbar oder nur Suchausschnitt): Kaunertal (Tageskarte 6 €, Automat Quellalpin; Parkgebühr unbekannt), Hintersee („Parkplatz am Schilift kostenpflichtig, Langlaufkarte gilt als Parkticket“, salzkammergut.at), Serfaus (Parkplatz Waldbahn Winter gebührenpflichtig, nicht der Loipenstart), Gastein (Böckstein: kostenlose Parkplätze laut gastein.com, Seite in der Cloud nicht lesbar). Diese Quellen brauchen einen Abruf von Stefans PC oder eine Freigabe der Hosts (www.salzkammergut.at, www.kaunertal.com).
+Nicht erreichbar in der Cloud: www.kaernten.at, www.bergfex.at, Overpass, Nominatim.
