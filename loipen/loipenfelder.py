@@ -15,6 +15,8 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
+            ohne_angabe: [parkgebuehr, schwierigkeit]   # geprueft, Quelle nennt es nicht (url + geprueft_am sind der Beleg);
+                                                         # Felder: parkplatz, parkgebuehr, laenge, schwierigkeit, technik, rundkurs, flutlicht
       gebiete:                           # Vorgabe fuer alle Loipen eines Gebiets (nur wo die Loipe selbst nichts hat)
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
   Eine Handangabe fuellt nur eine Luecke; was die Quelle selbst liefert, bleibt (Quelle geht vor).
@@ -101,3 +103,18 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 d["parken"] = []
     if von:
         d["felder_von"] = {**(d.get("felder_von") or {}), **von}
+    _ohne_angabe(d, quellen)
+
+
+def _ohne_angabe(d: dict, vorgaben: list[dict]) -> None:
+    """D28: "ohne_angabe: [parkgebuehr, schwierigkeit, ...]" in der YAML heisst: Quelle und Umgebung nennen die Angabe nicht
+    (geprueft, mit url und geprueft_am). Sie zaehlt dann als ehrliche Antwort statt "unbekannt", aber nur, wo wirklich
+    noch nichts bekannt ist."""
+    from loipen.pflichtfelder import unbekannte  # spaet, damit loipenfelder und pflichtfelder sich nicht gegenseitig laden
+
+    fehlt = set(unbekannte(d))
+    for h in vorgaben:
+        for feld in h.get("ohne_angabe") or []:
+            if feld in fehlt:
+                beleg = {k: h[k] for k in ("url", "geprueft_am", "hinweis") if h.get(k)}
+                d["ohne_angabe"] = {**(d.get("ohne_angabe") or {}), feld: beleg}
