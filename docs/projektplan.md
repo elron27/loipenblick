@@ -215,6 +215,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+- [x] 11.12. Parser `inntal` für Schneebericht Oberaudorf (Tabelle) und Loipenseite Kiefersfelden (Freitext), getestet an Schnappschüssen, die Stefan im Browser gespeichert hat (beide Seiten weisen Roboter mit HTTP 420 ab). Abruf bleibt aus (`abruf: false`), bis die Betreiber zugestimmt haben; die Erlaubnis-Mails liegen als Entwurf in service@loipen-blick.de, Kiefersfelden braucht noch eine Empfängeradresse (Stefan). Dann in `sources.yaml` `abruf: true` setzen. – Thread „Hole Schnappschüsse gesperrter Quellseiten“
 - [x] 10.12. Host-Schnappschuss für Seiten, die die Cloud-Umgebung nicht erreicht (Limit 128 Hosts): `scripts/host_schnappschuss.py` + Hostliste `scripts/host_schnappschuss.txt` + Workflow „Host-Schnappschuss“ (Branch `schnappschuesse`), robots.txt beachtet, 5 s Pause, Doku [host-schnappschuss.md](host-schnappschuss.md). Kein neuer `.env`-Name. – Thread „Hole Schnappschüsse gesperrter Quellseiten“
 - [x] 10.12. Offene PRs zusammengeführt (#108, #109, #110, #113, #117, #119, #123, Konflikte gelöst) und `.gitattributes` mit `merge=union` für `schnappschuss-protokoll.txt`, damit das Protokoll nicht mehr bei jedem PR kollidiert – Thread „Merge offene PRs und Konflikte lösen“
 - [x] 09.12. Antwort der Tourist Info Sachrang eingetragen: schaut die Website nach Livegang an, keine Freigabe, kein Nachfassen; Kontaktliste und Abschnitt 3 ergänzt
