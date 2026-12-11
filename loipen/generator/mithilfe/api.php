@@ -18,7 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin') === 'cross-site') {
     m_antwort(403, ['fehler' => 'nicht erlaubt']);
 }
-if (strlen((string) file_get_contents('php://input')) > 400000) {
+if (strlen((string) file_get_contents('php://input')) > 2500000) {
     m_antwort(413, ['fehler' => 'zu gross']);
 }
 $in = json_decode((string) file_get_contents('php://input'), true);
@@ -70,7 +70,7 @@ switch ($in['aktion'] ?? '') {
         if ($karte === null && !$eigene) {
             m_antwort(404, ['fehler' => 'Gebiet unbekannt oder nichts mehr offen']);
         }
-        m_antwort(200, ['karte' => $karte, 'eintraege' => $eigene]);
+        m_antwort(200, ['karte' => $karte, 'eintraege' => array_map('m_ohne_datei', $eigene)]);
 
     case 'speichern':
         $liste = $in['eintraege'] ?? null;
@@ -126,7 +126,7 @@ switch ($in['aktion'] ?? '') {
         }
         $eigene = array_values(array_filter(m_eintraege(), fn($e) => ($e['loipe_id'] ?? 0) === $lid
             || (($e['art'] ?? '') === 'parkplatz' && ($e['gebiet'] ?? '') === $z[3])));
-        m_antwort(200, ['loipe' => ['id' => $lid, 'name' => $z[2], 'gebiet' => $z[3]], 'eintraege' => $eigene]);
+        m_antwort(200, ['loipe' => ['id' => $lid, 'name' => $z[2], 'gebiet' => $z[3]], 'eintraege' => array_map('m_ohne_datei', $eigene)]);
 
     case 'loeschen':
         $id = (string) ($in['id'] ?? '');

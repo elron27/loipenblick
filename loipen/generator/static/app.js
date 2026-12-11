@@ -534,7 +534,8 @@ function miniKarte(l) {
   return '<div id="minimap" class="minimap" role="region" aria-label="Karte der Loipe"></div>' + grund;
 }
 function mithilfeLoipe(l) {
-  if (!S.idx.mithilfe) return;  /* Anmeldung (Passwort) passiert in mithilfe/loipe.js direkt auf der Loipenseite */
+  var tok = ""; try { tok = localStorage.getItem("mithilfe_token") || ""; } catch (e) {}
+  if (!S.idx.mithilfe || !tok) return;  /* nur wer unter mithilfe/ angemeldet ist, sieht das Fenster (Stefan 11.12.) */
   var box = document.createElement("div"); box.id = "mithilfe-loipe";
   view.appendChild(box);
   var fertig = function () { if (window.MithilfeLoipe) window.MithilfeLoipe(box, l); };
