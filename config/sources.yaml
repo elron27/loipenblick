@@ -1048,6 +1048,25 @@ quellen:
         Kaunertal: kaunertal
         Kaunergrat: pitztal
 
+  # Kaunertal (11.12.2026): eigene Loipenliste mit Detailseiten von kaunertal.com (TVB Tiroler Oberland, Erlebnisraum Kaunertal),
+  # 9 Loipen mit Laenge, Schwierigkeit, Technik, Hoehenmetern, Rundkurs und Lage. Der Status hat keinen Zeitstempel
+  # (Kaser-/Anger-Runde standen am 11.12. auf "Geöffnet"), darum offen_beleg: pflicht. Erlaubnis noch nicht angefragt.
+  - key: kaunertal
+    adapter: kaunertal
+    name: TVB Tiroler Oberland, Erlebnisraum Kaunertal (Loipen)
+    base_url: https://www.kaunertal.com
+    art: portal
+    rang: 4
+    querpruefung: true
+    strecke_hinweis: "kaunertal.com bietet einen GPX-Download je Loipe, der Verlauf wird nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-kaunertal.md"}
+    config:
+      offen_beleg: pflicht   # Status ohne Zeitstempel; offen nur mit Stand der letzten 7 Tage oder Schneehoehe
+      pfad: /de/Ihr-Kaunertal/im-Winter/Langlaufen
+      mindestens: 5
+      default_gebiet: kaunertal
+
   - key: nauders
     adapter: tiroler_oberland
     name: TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen)

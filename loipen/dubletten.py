@@ -136,7 +136,10 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         wa, wb = set(woerter(a.name, orte)), set(woerter(b.name, orte))
         klein, gross = sorted((wa, wb), key=len)
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
-        return ka == kb or (len(klein) >= 2 and klein <= gross)
+        # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)
+        ohne_runde = (wa - {"runde"}), (wb - {"runde"})
+        return (ka == kb or (len(klein) >= 2 and klein <= gross)
+                or (ohne_runde[0] == ohne_runde[1] and bool(ohne_runde[0])))
     return ((abstand < NAH_KM and SequenceMatcher(None, ka, kb).ratio() >= AEHNLICH)
             or (ka == kb and abstand < GLEICH_NAH_KM))
 

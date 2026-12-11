@@ -14,6 +14,7 @@ from loipen.adapters.intermaps import IntermapsAdapter
 from loipen.adapters.muensingen import MuensingenAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
+from loipen.adapters.kaunertal import KaunertalAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
 from loipen.adapters.nordschwarzwald import FreudenstadtLoipenAdapter, LoipenportalNordschwarzwaldAdapter
@@ -70,4 +71,6 @@ ADAPTERS: dict[str, Adapter] = {
     "reo_cloud": ReoCloudAdapter(),
     # P48: Loipenportal (SIS/DSV), nur Test
     "loipenportal": LoipenportalAdapter(),
+    # 11.12.2026: Kaunertal, Loipenliste und Detailseiten von kaunertal.com (nur Test)
+    "kaunertal": KaunertalAdapter(),
 }
