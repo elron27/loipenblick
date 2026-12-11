@@ -281,7 +281,9 @@ def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, b
     assert frei, "keine freie Stelle auf der Karte"
     p.mouse.click(*frei)
     p.wait_for_timeout(300)
-    assert p.locator("#sel").is_hidden()
+    diag = p.evaluate("""([x, y]) => { const e = document.elementFromPoint(x, y); return {frei: [x, y], ziel: e && (e.className || e.tagName), sel: document.getElementById('sel').outerHTML.slice(0, 200),
+      frage: (document.querySelector('.kartefrage') || {getBoundingClientRect: () => null}).getBoundingClientRect(), karte: document.getElementById('map').getBoundingClientRect().toJSON()}; }""", frei)
+    assert p.locator("#sel").is_hidden(), diag
     ctx.close()
 
 
