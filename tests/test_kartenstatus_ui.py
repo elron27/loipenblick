@@ -272,7 +272,7 @@ def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, b
     karte = p.locator("#map").bounding_box()
     frei = p.evaluate("""() => {
       const r = document.getElementById('map').getBoundingClientRect();
-      for (let fy = .3; fy < .9; fy += .05) for (let fx = .05; fx < .96; fx += .05) {
+      for (let fy = .3; fy < .9; fy += .05) for (let fx = .95; fx > .04; fx -= .05) {  // von rechts: links liegt die Kartenfrage, deren Breite sich beim Laden der Schrift aendert
         const x = r.left + r.width * fx, y = r.top + r.height * fy;
         const e = document.elementFromPoint(x, y);
         if (e && (e.classList.contains('leaflet-tile') || e.classList.contains('leaflet-container') || e.classList.contains('leaflet-zoom-animated'))) return [x, y];
