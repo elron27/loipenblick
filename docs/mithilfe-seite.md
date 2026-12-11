@@ -33,8 +33,10 @@ Getestet in `tests/test_mithilfe.py` (PHP-Schutz, Speichern, Export, Handschicht
 
 ## Entwicklermodus auf der Loipenseite (E-47)
 
-Wer sich unter `/mithilfe/` angemeldet hat (Token im Browser), sieht auf jeder Loipenseite der Testversion (`#/loipe/<id>`) das aufklappbare Feld „Entwickler: Angabe zu dieser Loipe ergänzen“. Es erscheint nur, wenn `daten.json` `"mithilfe": true` meldet (also nie öffentlich) und ein Token vorliegt.
+Wer sich unter `/mithilfe/` angemeldet hat (Token im Browser), sieht auf jeder Loipenseite der Testversion (`#/loipe/<id>`, ganz unten) das aufklappbare Feld „Mithilfe: Angabe zu dieser Loipe ergänzen“. Ohne Anmeldung erscheint nichts; auf der öffentlichen Seite nie (`daten.json` meldet `"mithilfe": true` nur auf der Testseite).
 
-- Angaben: GPX-Link, Parkplatz mit Gebühr (bekannter oder neuer mit Koordinate), Schwierigkeit, Technik, Rundkurs, Flutlicht, Länge, freie Notiz (3 bis 500 Zeichen). Die **Quelle** ist immer Pflicht, das Datum setzt die Seite.
+- Angaben: GPX-Datei (Upload, bis 1,5 MB), GPX-Link, Parkplatz mit Gebühr (bekannter oder neuer mit Koordinate), Schwierigkeit, Technik, Rundkurs, Flutlicht, Länge, freie Notiz (3 bis 500 Zeichen). Die **Quelle** ist immer Pflicht, das Datum setzt die Seite.
 - Die Loipe muss nicht mehr „offen“ sein: `mithilfe/ziele.php` (vom Generator geschrieben) nennt alle Loipen und Gebiete.
 - Der Export (`scripts/mithilfe_uebernehmen.py`) schreibt `gpx_url` (mit Beleg) und `notizen` (`text`, `geprueft_am`, `url`) in `config/loipenfelder/mithilfe-stefan.yaml`. GPX-Links und Notizen werden nicht automatisch angezeigt; Claude wertet sie danach aus.
+
+- Die hochgeladene GPX-Datei steckt im Export (Base64); `scripts/mithilfe_uebernehmen.py` legt sie als `config/loipenfelder/gpx/<quelle>-<schluessel>.gpx` ab und trägt `gpx_datei` mit Beleg in die Handschicht ein. Listen der Seite enthalten nur Name und Größe.

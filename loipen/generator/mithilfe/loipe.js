@@ -29,7 +29,7 @@
   }
 
   var ARTEN = [
-    ['gpx_url', 'GPX-Link'], ['parkplatz', 'Parkplatz und Gebühr'], ['schwierigkeit', 'Schwierigkeit'], ['technik', 'Technik'],
+    ['gpx_datei', 'GPX-Datei hochladen'], ['gpx_url', 'GPX-Link'], ['parkplatz', 'Parkplatz und Gebühr'], ['schwierigkeit', 'Schwierigkeit'], ['technik', 'Technik'],
     ['rundkurs', 'Rundkurs'], ['nachtloipe', 'Flutlicht'], ['laenge_km', 'Länge in km'], ['notiz', 'Notiz (frei)']
   ];
   var OPT = {
@@ -50,7 +50,7 @@
     return { el: box, wert: function () { return gewaehlt; } };
   }
 
-  function mount(el, l) {
+  function mountEditor(el, l) {
     var quelle = h('input', { type: 'text', id: 'mh-q', autocomplete: 'off', placeholder: 'https://… oder z. B. Telefonat Tourist-Info', value: (function () { try { return localStorage.getItem('mithilfe_quelle_loipe') || ''; } catch (e) { return ''; } })() });
     var art = h('select', { id: 'mh-art', 'aria-label': 'Was ergänzen?' }, ARTEN.map(function (a) { return h('option', { value: a[0], text: a[1] }); }));
     var feld = h('div', { class: 'mh-block' });
@@ -61,7 +61,17 @@
     function zeigeFeld() {
       var a = art.value;
       feld.replaceChildren();
-      if (a === 'gpx_url') {
+      if (a === 'gpx_datei') {
+        var fi = h('input', { type: 'file', accept: '.gpx,application/gpx+xml,text/xml,application/xml', 'aria-label': 'GPX-Datei' });
+        var info = h('p', { class: 'fine', text: 'Eine GPX-Datei je Loipe, bis 1,5 MB. Eine neue ersetzt die alte.' });
+        feld.append(fi, info);
+        lies = function () {
+          var f = fi.files && fi.files[0];
+          if (!f) return { fehler: 'Bitte eine GPX-Datei auswählen.' };
+          if (f.size > 1500000) return { fehler: 'Die Datei ist größer als 1,5 MB.' };
+          return { async: true, feld: a, art: 'loipe', quelleStandard: 'GPX-Datei hochgeladen: ' + f.name.slice(0, 80), datei: f };
+        };
+      } else if (a === 'gpx_url') {
         var u = h('input', { type: 'text', inputmode: 'url', placeholder: 'https://… .gpx oder Seite mit dem Download', 'aria-label': 'GPX-Link' });
         feld.appendChild(u); lies = function () { return { feld: a, wert: u.value.trim(), quelleStandard: u.value.trim() }; };
       } else if (a === 'notiz') {
@@ -115,7 +125,7 @@
     zeigeFeld();
 
     function zeige(text, schlecht) { meldung.hidden = false; meldung.textContent = text; meldung.className = 'hinweis glass' + (schlecht ? ' mh-schlecht' : ''); }
-    function abgelaufen() { try { localStorage.removeItem('mithilfe_token'); } catch (e) {} zeige('Die Anmeldung ist abgelaufen. Bitte unter mithilfe/ neu anmelden.', true); }
+    function abgelaufen() { try { localStorage.removeItem('mithilfe_token'); } catch (e) {} el.replaceChildren(); }  // abgelaufen: Fenster verschwindet, neu anmelden unter mithilfe/
 
     function ladeEigene() {
       api('loipe', { id: l.id }).then(function (j) {
@@ -123,7 +133,7 @@
         eigene.replaceChildren();
         (j.eintraege || []).forEach(function (e) {
           var was = e.art === 'parkplatz' ? e.wert.name + ': ' + (e.wert.gebuehr_text || e.wert.gebuehr_eur_tag + ' €')
-            : (e.feld === 'gpx_url' ? 'GPX-Link: ' : e.feld === 'notiz' ? 'Notiz: ' : e.feld + ' = ') + (e.wert === true ? 'ja' : e.wert === false ? 'nein' : e.wert === 'keine_angabe' ? 'Quelle nennt nichts' : e.wert);
+            : (e.feld === 'gpx_datei' ? 'GPX-Datei: ' : e.feld === 'gpx_url' ? 'GPX-Link: ' : e.feld === 'notiz' ? 'Notiz: ' : e.feld + ' = ') + (e.wert === true ? 'ja' : e.wert === false ? 'nein' : e.wert === 'keine_angabe' ? 'Quelle nennt nichts' : (e.feld === 'gpx_datei' ? e.wert.name + ' (' + Math.round(e.wert.bytes / 1024) + ' KB)' : e.wert));
           eigene.appendChild(h('li', {}, h('span', {}, was, h('small', { class: 'fine', text: ' (Quelle: ' + (e.quelle || '').slice(0, 60) + ', ' + e.geprueft_am + ')' })),
             h('button', { class: 'btn', type: 'button', 'aria-label': 'Eintrag löschen: ' + was, text: '✕', onclick: function () { api('loeschen', { id: e.id }).then(ladeEigene); } })));
         });
@@ -133,6 +143,17 @@
     var speichern = h('button', { class: 'btn prim', type: 'button', text: 'Speichern', onclick: function () {
       var r = lies();
       if (r.fehler) { zeige(r.fehler, true); return; }
+      if (r.datei) {   // GPX: Datei als Base64 mitschicken
+        var rd = new FileReader();
+        rd.onload = function () {
+          r.wert = { name: r.datei.name, daten: String(rd.result).split(',')[1] || '' }; delete r.datei; r.async = false; sende(r);
+        };
+        rd.onerror = function () { zeige('Datei nicht lesbar.', true); };
+        rd.readAsDataURL(r.datei); return;
+      }
+      sende(r);
+    } });
+    function sende(r) {
       if (r.wert === '' || r.wert === undefined || (typeof r.wert === 'number' && isNaN(r.wert))) { zeige('Bitte einen Wert eintragen oder auswählen.', true); return; }
       var q = quelle.value.trim() || r.quelleStandard || '';
       if (q.length < 3) { zeige('Bitte eine Quelle angeben (Link oder Freitext).', true); quelle.focus(); return; }
@@ -147,17 +168,18 @@
         zeige('Gespeichert. Die Angabe steht in der Liste unten und kommt mit Quelle und Datum in die Konfiguration.', false);
         zeigeFeld(); ladeEigene();
       });
-    } });
+    }
 
     el.replaceChildren(h('details', { class: 'mh-dev glass' },
-      h('summary', { text: 'Entwickler: Angabe zu dieser Loipe ergänzen' }),
+      h('summary', { text: 'Mithilfe: Angabe zu dieser Loipe ergänzen' }),
       h('div', { class: 'mh-karte' },
-        h('p', { class: 'fine', text: 'Nur du siehst das (angemeldet auf mithilfe/), nur in der Testversion. Jede Angabe braucht eine Quelle; das Datum setzt die Seite selbst.' }),
+        h('p', { class: 'fine', text: 'Nur du siehst das (angemeldet unter mithilfe/), nur in der Testversion. Jede Angabe braucht eine Quelle; das Datum setzt die Seite selbst.' }),
         h('label', { class: 'feld', for: 'mh-q' }, 'Quelle (Pflicht)', quelle),
         h('label', { class: 'feld', for: 'mh-art' }, 'Was ergänzen?', art),
         feld, meldung, h('div', { class: 'mh-leiste' }, speichern),
         h('h3', { text: 'Schon eingetragen' }), eigene)));
     ladeEigene();
   }
+  function mount(el, l) { if (token()) mountEditor(el, l); }
   window.MithilfeLoipe = mount;
 })();

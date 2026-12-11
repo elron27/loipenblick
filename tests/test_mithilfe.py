@@ -407,3 +407,45 @@ def test_ziele_und_flag_nur_auf_der_testseite(session, tmp_path):
     assert json.loads((tmp_path / "test" / "daten.json").read_text())["mithilfe"] is True
     generator.erzeuge(session, tmp_path / "oeff", JETZT, oeffentlich=True, mithilfe={"passwort": PASSWORT})
     assert "mithilfe" not in json.loads((tmp_path / "oeff" / "daten.json").read_text())
+
+
+@pytest.mark.req("D28", ak=7)
+def test_fenster_auf_der_loipenseite_nur_mit_anmeldung_bei_mithilfe(session, tmp_path):
+    lade_alle_fixtures(session, JETZT, mit_wetter=False)
+    generator.erzeuge(session, tmp_path / "test", JETZT, mithilfe={"passwort": PASSWORT})
+    app = (tmp_path / "test" / "app.js").read_text()
+    kopf = app[app.index("function mithilfeLoipe"):app.index("function miniKarteZeichnen")]
+    assert 'getItem("mithilfe_token")' in kopf and "!tok" in kopf  # ohne Token wird nichts geladen
+    js = (tmp_path / "test" / "mithilfe" / "loipe.js").read_text()
+    assert "type: 'password'" not in js  # kein Anmeldeformular auf der Loipenseite
+    generator.erzeuge(session, tmp_path / "oeff", JETZT, oeffentlich=True, mithilfe={"passwort": PASSWORT})
+    assert not (tmp_path / "oeff" / "mithilfe").exists()
+
+
+GPX = "<?xml version='1.0'?><gpx version='1.1'><trk><trkseg><trkpt lat='47.1' lon='11.1'/><trkpt lat='47.2' lon='11.2'/></trkseg></trk></gpx>"
+
+
+@ohne_php
+@pytest.mark.req("D28", ak=8)
+def test_gpx_datei_hochladen_export_und_handschicht(tmp_path):
+    import base64
+    daten = base64.b64encode(GPX.encode()).decode()
+    with webspace(tmp_path) as (_, http):
+        token = anmelden(http)
+        e = {"art": "loipe", "gebiet": "fertig", "loipe_id": 5, "feld": "gpx_datei", "wert": {"name": "../runde 1.gpx", "daten": daten},
+             "quelle": "GPX-Datei hochgeladen: runde 1.gpx"}
+        code, j = api(http, "speichern", token=token, eintraege=[e])
+        assert code == 200 and j["gespeichert"] == 1
+        # Fremde Datei wird abgelehnt, nichts gespeichert
+        schlecht = dict(e, wert={"name": "x.gpx", "daten": base64.b64encode(b"<html>kein gpx</html>").decode()})
+        assert api(http, "speichern", token=token, eintraege=[schlecht])[0] == 422
+        # Listen liefern den Inhalt nicht mit, der Export schon
+        liste = api(http, "loipe", token=token, id=5)[1]["eintraege"]
+        assert len(liste) == 1 and "daten" not in liste[0]["wert"] and liste[0]["wert"]["bytes"] == len(GPX)
+        ex = api(http, "export", token=token)[1]["eintraege"]
+        assert ex[0]["wert"]["daten"] == daten
+        erg = uebernehmen(ex, tmp_path / HAND_DATEI)
+        assert erg["uebernommen"] == 1 and erg["abgelehnt"] == []
+        datei = tmp_path / "gpx" / "quelle-a-e.gpx"
+        assert datei.read_text() == GPX
+        assert "gpx/quelle-a-e.gpx" in (tmp_path / HAND_DATEI).read_text()
