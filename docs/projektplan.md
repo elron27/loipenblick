@@ -198,6 +198,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 4. Backlog (später)
+- [ ] Gebietsregeln Flutlicht/Parkgebühr, offene Lücken (11.12., Stufe 3 beendet, Leutkirch erledigt in PR #153): **Münsingen** (Seite und 22 Detailseiten ohne Angabe; Betreiber fragen: Touristinfo Münsingen), **Arosa Lenzerheide** (Nachtloipen Bual und Maran belegt auf graubuenden.ch, vollständige Liste fehlt), **Mauth-Finsterau** (Parkgebühr 1,50–6 €, keine Loipengebühr, nur Drittportal alpen-guide.de, Gemeindebeleg fehlt), **Sonthofen** und **Gsies** (keine zitierfähige Quelle gefunden). Thread „Fülle Gebietsregeln nach Arbeitsliste“
 
 - [ ] Neue Schneebericht-Seiten automatisch finden: `statusseiten` (Tegernsee, Bayrischzell, Fischbachau) ist eine feste Liste; neue Loipen bleiben „unbekannt“, bis jemand sie einträgt. Idee: je Tour der Langlaufen-Liste `<slug>-1` probieren und warnen. Wer: `Claude`.
 - [ ] **Dezember: zweiter Satz Schnappschüsse** mit echtem Schnee und echten Saisonwörtern (P18 AK 2). Wer: `Claude`.
