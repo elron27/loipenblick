@@ -544,7 +544,7 @@ function miniKarte(l) {
 }
 function mithilfeLoipe(l) {
   var tok = ""; try { tok = localStorage.getItem("mithilfe_token") || ""; } catch (e) {}
-  if (!S.idx.mithilfe || !tok) return;
+  if (!S.idx.mithilfe || !tok) return;  /* nur wer unter mithilfe/ angemeldet ist, sieht das Fenster (Stefan 11.12.) */
   var box = document.createElement("div"); box.id = "mithilfe-loipe";
   view.appendChild(box);
   var fertig = function () { if (window.MithilfeLoipe) window.MithilfeLoipe(box, l); };

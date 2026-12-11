@@ -18,7 +18,7 @@ const M_LOGIN_VERSUCHE = 5;        // falsche Passwoerter je Anschluss und Stund
 const M_LOGIN_VERSUCHE_ALLE = 30;  // falsche Passwoerter insgesamt je Stunde
 const M_MAX_EINTRAEGE = 20000;
 const M_FELDER = ['schwierigkeit', 'technik', 'rundkurs', 'nachtloipe', 'laenge_km'];
-const M_ZUSATZ = ['gpx_url', 'notiz'];   // nur von der Loipenseite der Testversion (Entwicklermodus)
+const M_ZUSATZ = ['gpx_url', 'gpx_datei', 'notiz'];   // nur von der Loipenseite der Testversion (Entwicklermodus)
 const M_WERTE = [
     'schwierigkeit' => ['leicht', 'mittel', 'schwer'],
     'technik' => ['klassisch', 'skating', 'beides'],
@@ -185,6 +185,15 @@ function m_antwort(int $code, array $daten): never
     exit;
 }
 
+/** Eintrag ohne Dateiinhalt (fuer Listen; der Export liefert die Datei mit). */
+function m_ohne_datei(array $e): array
+{
+    if (($e['feld'] ?? '') === 'gpx_datei' && is_array($e['wert'] ?? null)) {
+        unset($e['wert']['daten']);
+    }
+    return $e;
+}
+
 /** Prueft eine Eingabe der Seite und macht daraus einen Eintrag; Fehler als Text. Gleiche Regeln wie loipen/mithilfe.py. */
 function m_eintrag_aus(array $e, array $karte): array
 {
@@ -229,6 +238,23 @@ function m_eintrag_aus(array $e, array $karte): array
         return [$eintrag, null];
     }
     if ($art === 'loipe' && in_array($feld, M_ZUSATZ, true)) {
+        if ($feld === 'gpx_datei') {
+            $w = is_array($wert) ? $wert : [];
+            $roh = base64_decode((string) ($w['daten'] ?? ''), true);
+            if ($roh === false || $roh === '' || strlen($roh) > 1500000 || stripos(substr($roh, 0, 4000), '<gpx') === false) {
+                return [null, 'Keine gültige GPX-Datei (bis 1,5 MB, muss <gpx> enthalten)'];
+            }
+            $name = preg_replace('/[^A-Za-z0-9._ -]/', '_', basename((string) ($w['name'] ?? 'strecke.gpx')));
+            $lid = (int) ($e['loipe_id'] ?? 0);
+            $z = $ziele['loipen'][$lid] ?? null;
+            if ($z === null || $z[3] !== $karte['slug']) {
+                return [null, 'Loipe unbekannt'];
+            }
+            $eintrag['wert'] = ['name' => mb_substr($name, 0, 100), 'daten' => base64_encode($roh), 'bytes' => strlen($roh)];
+            $eintrag += ['loipe_id' => $lid, 'loipe_name' => $z[2], 'quelle_key' => $z[0], 'source_key' => $z[1]];
+            $eintrag['schluessel'] = 'l|' . $lid . '|gpx_datei';
+            return [$eintrag, null];
+        }
         $text = trim((string) $wert);
         if ($feld === 'gpx_url' && !preg_match('#^https?://[^\s<>"\']{4,480}$#i', $text)) {
             return [null, 'GPX-Link muss eine https-Adresse sein'];

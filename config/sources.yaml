@@ -94,6 +94,38 @@ quellen:
         - a-gsotthaberrunde-1
         - a-gutfelderrunde-1
         - a-sonnenmoosrunde-1
+      # Relaunch der Seite 10./11.12.2026: /a-<name> und /langlaufen gibt es nicht mehr (301), die Tourenliste
+      # blaettert per JavaScript. Die Uebersicht /schneebericht nennt alle Langlauf-Loipen mit Zustand, Laenge
+      # und Schwierigkeit. Sie hat Vorrang, die alten Seiten bleiben als Rueckfall.
+      schneebericht_pfad: /schneebericht
+      # Adresse in /pois/<slug> -> bisheriger source_key, damit Loipen-Nummern und Verlauf erhalten bleiben
+      schluessel_alt:
+        golfplatzrunde-87-km: a-golfplatzrunde
+        sportplatzrunde-35-km-1: a-sportplatzrunde-bad-wiessee
+        sportplatzrunde-17-km-schneebericht: a-sportplatzrunde-17-km-schneebericht
+        verbindungsloipe: a-verbindungsloipe-bad-wiessee
+        gasslerrunde-1: a-gasslerrunde-1
+        oedbergrunde-1: a-oedbergrunde-1
+        panoramablick-1: a-panoramablick-1
+        runde-hainzenhoehe-steinberg-1: a-runde-hainzenhoehe-steinberg-1
+        verbindungsloipe-hainzenhoehe-steinberg: a-verbindungsloipe-hainzenhoehe-steinberg
+        klamm-bayerwald-09-km-skating: a-skatingloipe-klamm-bayerwald-09-km
+        klamm-bayerwald-skating: a-skatingloipe-klamm-bayerwald-26-km
+        klamm-bayerwald-glashuette-109-km-klassisch: a-loipe-klamm-bayerwald-glashuette
+        kreuth-scharling-skating-u-klassisch: a-loipe-kreuth-scharling
+        kreuth-wildbad-kreuth-klassisch: a-loipe-kreuth-wildbad-kreuth
+        nachtloipe-brunnbichl-skating-u-klassisch: a-nachtloipe-brunnbichl
+        ringseeloipe-42-km-skating-u-klassisch: a-ringseeloipe
+        rundkurs-point-skating-u-klassisch: a-rundkurs-point
+        sonnenloipe-scharling-oberhof-skating-u-klassisch: a-sonnenloipe-scharling-oberhof
+        wildbad-kreuth-klamm-klassisch: a-loipe-wildbad-kreuth-klamm
+        ellmaurunde-1: a-ellmaurunde
+        glocknerwiesn-1: a-glocknerwiesn
+        gsotthaberrunde-1: a-gsotthaberrunde
+        gutfelderrunde-1: a-gutfelderrunde
+        skitty-world-langlauf-parcours-suttenrunde: a-skitty-world-langlauf-parcours
+        sonnenmoosrunde-1: a-sonnenmoosrunde
+        suttenrunde-1: a-suttenrunde
       default_gebiet: tegernsee
       # Ortsname in Titel oder Text der Loipe -> Gebiet
       gebiet_map:

@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import base64
+import binascii
 import re
 from datetime import date
 from pathlib import Path
@@ -41,8 +43,8 @@ WERTE = {"schwierigkeit": ["leicht", "mittel", "schwer"], "technik": ["klassisch
 KEINE_ANGABE = "keine_angabe"
 # Nur von der Loipenseite der Testversion (Entwicklermodus): Zusatzangaben, die die Seite noch nicht selbst anzeigt.
 # Sie landen mit Quelle in der Handschicht (gpx_url, notizen) und werden von Claude weiterverarbeitet.
-ZUSATZ = ("gpx_url", "notiz")
-ZUSATZ_NAMEN = {"gpx_url": "GPX-Link", "notiz": "Notiz"}
+ZUSATZ = ("gpx_url", "gpx_datei", "notiz")
+ZUSATZ_NAMEN = {"gpx_url": "GPX-Link", "gpx_datei": "GPX-Datei", "notiz": "Notiz"}
 
 
 # ---------------------------------------------------------------- 1. offene Felder
@@ -119,7 +121,14 @@ def pruefe_eintrag(e: dict) -> list[str]:
         elif not (wert.get("gebuehr_text") or wert.get("gebuehr_eur_tag") is not None):
             f.append("Parkplatz ohne Gebuehr")
     elif art == "loipe" and feld in ZUSATZ:
-        if feld == "gpx_url" and not re.fullmatch(r"https?://[^\s<>\"']{4,480}", str(wert or "")):
+        if feld == "gpx_datei":
+            try:
+                roh = base64.b64decode(str((wert or {}).get("daten") or ""), validate=True)
+            except (ValueError, binascii.Error, AttributeError):
+                roh = b""
+            if not roh or len(roh) > 1_500_000 or b"<gpx" not in roh[:4000].lower():
+                f.append("GPX-Datei ungueltig (bis 1,5 MB, muss <gpx> enthalten)")
+        elif feld == "gpx_url" and not re.fullmatch(r"https?://[^\s<>\"']{4,480}", str(wert or "")):
             f.append("GPX-Link muss eine https-Adresse sein")
         if feld == "notiz" and not 3 <= len(str(wert or "").strip()) <= 500:
             f.append("Notiz: 3 bis 500 Zeichen")
@@ -163,6 +172,10 @@ def lade_hand(pfad: Path) -> dict:
     return d
 
 
+def _sicher(text) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", str(text))[:80]
+
+
 def uebernehmen(eintraege: list[dict], pfad: Path) -> dict:
     """Schreibt gueltige Eintraege in die Handschicht (spaetere gewinnen) und gibt {"uebernommen": n, "abgelehnt": [...]}."""
     hand = lade_hand(pfad)
@@ -187,7 +200,14 @@ def uebernehmen(eintraege: list[dict], pfad: Path) -> dict:
             liste[:] = [x for x in liste if x.get("name") != p["name"]] + [p]
         elif art == "loipe" and feld in ZUSATZ:
             satz = hand["quellen"].setdefault(e["quelle_key"], {}).setdefault(str(e["source_key"]), {})
-            if feld == "gpx_url":
+            if feld == "gpx_datei":
+                rel = f"gpx/{_sicher(e['quelle_key'])}-{_sicher(e['source_key'])}.gpx"
+                ziel = pfad.parent / rel
+                ziel.parent.mkdir(parents=True, exist_ok=True)
+                ziel.write_bytes(base64.b64decode(wert["daten"]))
+                satz["gpx_datei"] = rel
+                satz.setdefault("belege", {})["gpx_datei"] = b
+            elif feld == "gpx_url":
                 satz["gpx_url"] = wert
                 satz.setdefault("belege", {})["gpx_url"] = b
             else:
