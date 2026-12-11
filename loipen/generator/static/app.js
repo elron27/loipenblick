@@ -371,6 +371,12 @@ function schneeChip(g) {
 }
 
 /* ---------- Seiten ---------- */
+/* Roh-Kuerzel aus OSM (z. B. "SC3a") taugen nicht als Name in der Ueberschrift: ein Name braucht ein Wort mit 4 Buchstaben. */
+function lesName(n) { return String(n || "").replace(/\s*\([^)]*\)/g, "").replace(/^[A-Z]{1,3}\d+[a-z]?\s+/, "").trim(); }
+function vonOrt(o) { var k = ortKurz(o && o.name); return !o || o.art === "gps" || /^(bei )|^\d{4,5}$/.test(k) ? "deinem Standort" : k; }
+function nameOk(n) { return /[A-Za-zÄÖÜäöüß]{4,}/.test(n || ""); }
+/* Kurzform fuer Eyebrow und Kopfzeile: ohne Klammerzusatz und ohne "Mein Standort · ". */
+function ortKurz(n, mitPraefix) { n = String(n || "").replace(/\s*\([^)]*\)\s*$/, ""); return mitPraefix ? n : n.replace(/^Mein Standort · /, ""); }
 function seiteHeute(q) {
   var o = S.ort, nah = S.gebiete.slice().sort(function (a, b) { return (dist(o, a) == null) - (dist(o, b) == null) || dist(o, a) - dist(o, b); });
   /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
@@ -383,9 +389,9 @@ function seiteHeute(q) {
   var reco = offene[0], kz = S.idx.kennzahlen;
   var inOrdnung = S.idx.quellen.filter(function (x) { return x.status === "ok"; }).length;  // U51 AK 6
   var h = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
-    '<section class="sky"><div class="herotxt"><div class="eyebrow">' + esc(new Date().toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long"})) + " · <span class=\"nw\">" + esc(o ? o.name : "") + "</span></div><h1>" +
-    (reco ? 'Heute lohnt sich <span class="akz">' + esc(reco.name) + "</span>" : 'Heute keine <span class="akz">offene Loipe</span>') + "</h1><p>" +
-    (reco ? esc(km(reco.laenge_km) + (reco.entf != null ? ", " + zahl(reco.entf, 0) + " km von " + o.name : "") + ", Stand " + alter(reco.abgerufen)) : "Alle Quellen melden die Loipen als geschlossen oder ohne Angabe. Wir prüfen in der Saison dreimal täglich.") +
+    '<section class="sky"><div class="herotxt"><div class="eyebrow">' + esc(new Date().toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long"})) + " · <span class=\"nw\">" + esc(o ? ortKurz(o.name) : "") + "</span></div><h1>" +
+    (reco ? 'Heute lohnt sich <a class="akz" id="reco-link" href="' + (nameOk(lesName(reco.name)) ? "#/loipe/" + reco.id : "#/gebiet/" + esc(reco.gebiet.slug)) + '">' + esc(nameOk(lesName(reco.name)) ? lesName(reco.name) : reco.gebiet.name) + "</a>" : 'Heute keine <span class="akz">offene Loipe</span>') + "</h1><p>" +
+    (reco ? esc(km(reco.laenge_km) + (reco.entf != null ? ", " + zahl(reco.entf, 0) + " km von " + vonOrt(o) : "") + ", Stand " + alter(reco.abgerufen)) : "Alle Quellen melden die Loipen als geschlossen oder ohne Angabe. Wir prüfen in der Saison dreimal täglich.") +
     "</p></div>" + talprofil(zeig) + "</section>" + meineKurz() +
     '<div class="cols" style="margin-top:14px"><div class="reco glass"><h2>' + (reco && reco.entf != null && reco.entf > NAH_KM ? "Nächste offene Loipe" : "Heute in deiner Nähe") + "</h2>" + '<div class="big">' + (reco ? esc(reco.name) : "Heute keine offene Loipe") + "</div><p>" +
     (reco ? esc(reco.gebiet.name) + " · " + WORT[reco.status] + (reco.entf != null ? " · " + zahl(reco.entf, 0) + " km entfernt" : "") : "Wir sagen es dir hier, sobald etwas gespurt ist.") + '</p><div class="facts">' +
@@ -898,7 +904,7 @@ function ortSucheOnline(text) {
     }).filter(function (o) { return o && o.name; });
   });
 }
-function beschrifteOrt() { var b = document.getElementById("ort"); b.textContent = (S.ort ? S.ort.name : "Ort wählen") + " ▾"; b.setAttribute("aria-label", "Standort: " + (S.ort ? S.ort.name : "keiner") + ", ändern"); }
+function beschrifteOrt() { var b = document.getElementById("ort"); b.textContent = (S.ort ? ortKurz(S.ort.name, true) : "Ort wählen") + " ▾"; b.setAttribute("aria-label", "Standort: " + (S.ort ? S.ort.name : "keiner") + ", ändern"); }
 function sucheBinden() {
   var q = document.getElementById("q"), ul = document.getElementById("vorschlaege"), aktiv = -1, items = [];
   function zu() { ul.hidden = true; q.setAttribute("aria-expanded", "false"); aktiv = -1; }
