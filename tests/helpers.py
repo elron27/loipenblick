@@ -93,6 +93,9 @@ TIROL_LISTE = "aktivitaeten/sport/langlaufen/loipen"
 STEIERMARK_LISTE = "de/Urlaub-planen/Tourenportal?tourCategory=46459526"
 PAZNAUN_ANLAGEN = "de/winter/silvretta-arena/geoeffnete-anlagen?type=cross-country"
 # Oetztal: 6 der 22 Loipen-Detailseiten liegen als Schnappschuss vor (Pfad laut Sitemap, Outdooractive-ID)
+KAUNERTAL_TOUREN = [f"Loipe-{n}-Kaunertal_t-{i}" for n, i in (
+    ("Loch-Runde", 18031), ("Kaser-Runde", 18032), ("Feld-Runde", 18033), ("Anger-Runde", 18034), ("Hoelle-Runde", 18054),
+    ("Kaunertal-Runde", 18055), ("Grasse-Runde", 18056), ("Moos-Runde", 18057), ("Winkel-Runde", 18058))]
 OETZTAL_TOUREN = [("lehen-loipe-umhausen-niederthai.r-23683688", "23683688"),
                   ("4-1-nachtloipe-variante-laengenfeld.r-801776311", "801776311"),
                   ("langlaufloipe-zwieselstein-soelden.r-7230466", "7230466"),
@@ -137,6 +140,10 @@ SEITEN_QUELLEN = {
                 "de/tourenportal-langlaufen.html?page=2": "2026-11-19/tourenportal-langlaufen-page2.html"},
     "tiroler-oberland": {"de/Aktuelles/Geoeffnete-Einrichtungen": "2026-11-19/geoeffnete-einrichtungen.html"},
     "nauders": {"de/Aktuelles/Einrichtungen-Nauders": "2026-11-19/einrichtungen.html"},
+    # 11.12.2026: Kaunertal, Liste und 9 Detailseiten (gekuerzt: ohne Skripte und Bilder)
+    "kaunertal": {"de/Ihr-Kaunertal/im-Winter/Langlaufen": "2026-12-11/loipen.html",
+                  **{f"de/Ihr-Kaunertal/im-Winter/Langlaufen/{n}": f"2026-12-11/details/{n.rsplit('_t-', 1)[1]}.html"
+                     for n in KAUNERTAL_TOUREN}},
     "serfaus-fiss-ladis": {"de/winterurlaub/skigebiet-und-winteraktivitaeten/langlaufen": "2026-11-19/langlaufen.html",
                            "de/winterurlaub/skigebietsstatus-und-pistenplan": "2026-11-19/status.html"},
     # P45 (30.11.2026): Oberland
