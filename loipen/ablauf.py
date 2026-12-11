@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from loipen.adapters import ADAPTERS
 from loipen.adapters.base import Fetcher, LoipenDaten
+from loipen.adapters.normalisierung import bereinige_text
 from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik, utcnow
 from loipen.ereignisse import Ereignis, ereignis_fuer
 from loipen.details import uebernimm_stammdaten, wende_gepflegte_an
@@ -42,7 +43,7 @@ class QuellenLauf:
 
 def _stammdaten(loipe: Loipe, d: LoipenDaten) -> None:
     """Uebernimmt, was die Quelle liefert. Ein leerer Wert ueberschreibt nie einen bekannten."""
-    loipe.name = d.name
+    loipe.name = bereinige_text(d.name)
     loipe.source_url = d.source_url
     von_quelle: set[str] = set()
     for feld in ("laenge_km", "lat", "lon", "nachtloipe", "rundkurs", "hund_erlaubt", "kunstschnee",
@@ -107,7 +108,7 @@ def rufe_quelle_ab(
             select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
         )
         if loipe is None:
-            loipe = Loipe(quelle=quelle, source_key=d.source_key, name=d.name, source_url=d.source_url)
+            loipe = Loipe(quelle=quelle, source_key=d.source_key, name=bereinige_text(d.name), source_url=d.source_url)
             session.add(loipe)
         loipe.gebiet = gebiet
         _stammdaten(loipe, d)
