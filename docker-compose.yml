@@ -36,6 +36,7 @@ services:
     env_file: .env
     environment:
       LOIPEN_SITE_DIR: /app/site
+      LOIPEN_TEST_SITE_DIR: /app/site-test
       LOIPEN_BACKUP_DIR: /app/backup
       # B34: worker.log im Ordner logs neben dieser Datei (rotierend, hoechstens ca. 6 MB)
       LOIPEN_LOG_DIR: /app/logs
@@ -45,6 +46,7 @@ services:
       # und den Ordner config/ neben die docker-compose.yml legen.
       # - ./config:/app/config:ro
       - ./site:/app/site
+      - ./site-test:/app/site-test
       - ${BACKUP_DIR:-./backup}:/app/backup
       - ./logs:/app/logs
       # Livegang: known_hosts, SSH-Schluessel und eigener Datenschutztext (nie ins Repo)

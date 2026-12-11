@@ -95,6 +95,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Elf noch nie angefragte Quellen anfragen** (St. Anton, Kitzbüheler Alpen, Dolomiti NordicSki, Engadin, Davos Klosters, Goms, Gastein, Ramsau, MySwitzerland, Nassfeld, Steiermark) und entscheiden, ob Engadin, Davos, MySwitzerland und Nassfeld bis zur Antwort `nur_test` werden (ihre Bedingungen verbieten öffentliche bzw. Datenbank-Nutzung). Vorschlag in [datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 2.3. Wer: `Stefan` entscheidet und verschickt, `Claude` passt Mails und `sources.yaml` an.
 - [ ] **Kufsteinerland**: Impressum untersagt die „Speicherung in Datenbanken“. Entscheiden, ob nach der Frist trotzdem gezeigt wird. Wer: `Stefan`.
 - [ ] **Datenschutz zu klären** ([datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 1): echte Log-Frist bei netcup im CCP nachsehen (`LOIPEN_LOG_TAGE`, Standard 7), Impressum von steiermark.com und kitzbueheler-alpen.com im Browser suchen. Wer: `Stefan`.
+- [ ] **Vor dem Umstellen auf die Hauptadresse: Testseite behalten** (B36, [Checkliste](livegang-checkliste-stefan.md) Schritt 15b). In der NAS-`.env` die bisherigen Upload-Werte der Testseite (FTP-Konto `loipentest`, Basis `/test.loipen-blick.de`) in `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT` und `LOIPEN_TEST_URL` eintragen, erst danach `LOIPEN_UPLOAD_URL`/`LOIPEN_UPLOAD_PASSWORT` auf die Hauptadresse ändern. Image-Update vorher. Wer: `Stefan`. [Thread „Baue zweites Upload-Ziel für Testseite“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyBUveRUfAaRJ8aHc7kphyR8).
 - [ ] **Livegang freigeben** (Hauptadresse statt test., Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. Checkliste Schritt 16. Wer: `Stefan`.
 - [ ] **Am Livegang-Tag:** Google Search Console und Bing Webmaster anmelden, UptimeRobot auf Hauptadresse umstellen. Checkliste 16a–16c. Wer: `Stefan`.
 
@@ -133,6 +134,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 Jetzt:
 
+- [ ] `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT`, `LOIPEN_TEST_URL` – Testseite mit eigenem Upload-Ziel (B36), bleibt nach dem Livegang immer Testmodus. Am Livegang-Tag die bisherigen Upload-Werte hier eintragen, bevor `LOIPEN_UPLOAD_*` auf die Hauptadresse wechseln (Checkliste 15b).
 - [ ] `LOIPEN_OEFFENTLICHE_URL` – die spätere Hauptadresse (`https://loipen-blick.de`). Ohne sie keine Sitemap und keine Meldung an Bing.
 - [ ] `LOIPEN_ZAEHLER_PASSWORT` – eigenes Passwort, mindestens 12 Zeichen (Besucherzähler).
 - [ ] `LOIPEN_SMTP_HOST`, `LOIPEN_SMTP_PORT`, `LOIPEN_SMTP_BENUTZER`, `LOIPEN_SMTP_PASSWORT` – jetzt schon nötig für die Absturz-Mails des Workers (B34), später auch fürs Mail-Abo.
@@ -230,6 +232,8 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 ---
 
 ## 5. Erledigt
+
+- [x] 10.12. Zweites Upload-Ziel für die Testseite (B36): Worker baut und lädt die Testseite im selben Lauf auf `LOIPEN_TEST_UPLOAD_URL` hoch, immer Testmodus, unabhängig von `LOIPEN_OEFFENTLICH`; neue `.env`-Namen `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT`, `LOIPEN_TEST_URL`, Compose-Ordner `site-test` – [Thread „Baue zweites Upload-Ziel für Testseite“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyBUveRUfAaRJ8aHc7kphyR8)
 - [x] 10.12. Loipen-Detail: Zusatz „geschätzt: als geöffnet gemeldet, ganze Länge“ und „≈“ bei Gespurt entfernt („geöffnet ist geöffnet“, Stefans Wunsch); Summen der Seite unverändert – Thread „Entferne Hinweis geschätzt bei Gespurt“
 - [x] 10.12. Quellen für den vollen Livegang freigeschaltet (Stefan 10.12.): 37 Quellen (inkl. Münsingen, PR #163 und Sphäre-Absage PR #162 hier eingearbeitet) von `nur_test` auf `ausstehend`, Chiemgau auf `liegt_vor` (nur nicht kommerziell); `nur_test` bleiben Innsbruck, Zugspitz Arena, Hörnerdörfer (Intermaps) und Sphäre bis PR #162; Achensee bleibt `abgelehnt` – Thread „Schalte Quellen für Livegang heute frei“
 - [x] 10.12. Stefan: Let's Encrypt für die Hauptadresse, kontakt@/service@-Weiterleitung, Log-Frist und PHP-Version erledigt (Schritte 1–3 der Livegang-Schrittliste)

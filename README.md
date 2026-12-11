@@ -133,6 +133,10 @@ Upload ab, bleibt online der alte Stand vollständig. Nach drei Fehlversuchen ko
 einmal beim Wechsel. Ohne vollständiges Impressum (`LOIPEN_IMPRESSUM_NAME`, `_ANSCHRIFT`, `_EMAIL`)
 lädt das NAS nichts hoch (B6).
 
+Die Testseite behält ein eigenes Ziel (B36): Mit `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT` und
+`LOIPEN_TEST_URL` baut der Worker sie bei `LOIPEN_OEFFENTLICH=true` zusätzlich im Ordner `site-test` (immer
+Testband, `nur_test` sichtbar, noindex) und lädt sie auf dieses Ziel hoch.
+
 1. Ordner `geheim/` neben die `docker-compose.yml` legen. Für SFTP den Fingerabdruck des Servers
    holen und mit dem Kundenmenü des Hosters vergleichen:
    `ssh-keyscan -p 22 <host> > geheim/known_hosts`

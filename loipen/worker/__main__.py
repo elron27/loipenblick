@@ -104,6 +104,8 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                           zaehler_dateien=zaehler_dateien(session, settings),
                           basis_url=settings.oeffentliche_url,
                           mithilfe={"passwort": settings.mithilfe_passwort, "datenordner": settings.mithilfe_datenordner})
+        if test_aktiv(settings):
+            baue_testseite(session, settings)
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein
@@ -111,6 +113,9 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
     meldung = hochladen(settings)
+    if meldung:
+        meldungen.append(meldung)
+    meldung = hochladen_test(settings)
     if meldung:
         meldungen.append(meldung)
     _melde(settings, sender, ereignisse, meldungen)
@@ -178,6 +183,72 @@ def hochladen(settings, **kw) -> tuple[str, str] | None:
     except Exception as e:
         log.error("Upload: %s", e)
         return upload_meldung(status, False, str(e))
+
+
+class _Testziel:
+    """B36: Einstellungen der Testseite: eigenes Upload-Ziel und eigene Adresse, immer Testmodus
+    (oeffentlich=False), kein Heartbeat, kein IndexNow."""
+
+    def __init__(self, basis):
+        self._basis = basis
+        self.upload_url = basis.test_upload_url
+        self.upload_passwort = basis.test_upload_passwort
+        self.upload_schluessel = None
+        self.oeffentliche_url = basis.test_url
+        self.oeffentlich = False
+        self.heartbeat_url = None
+
+    def __getattr__(self, name):
+        return getattr(self._basis, name)
+
+
+def test_aktiv(settings) -> bool:
+    """B36: Testseite eigens bauen, wenn ein Test-Upload-Ziel in der .env steht."""
+    return bool(getattr(settings, "test_upload_url", None))
+
+
+def test_ordner(settings) -> str:
+    """Ist die Hauptseite selbst die Testseite (LOIPEN_OEFFENTLICH=false), braucht es keinen zweiten Bau."""
+    return settings.test_site_dir if settings.oeffentlich else settings.site_dir
+
+
+def baue_testseite(session, settings) -> None:
+    """B36: zweiter Seitenbau im Testmodus (Testband, nur_test sichtbar, noindex), solange die Hauptseite
+    oeffentlich ist. Ein Fehler hier darf die Hauptseite nie verhindern."""
+    if not settings.oeffentlich:
+        return
+    try:
+        generator.erzeuge(session, settings.test_site_dir, config_dir=settings.config_dir,
+                          stale_days=settings.stale_days, rechtliches=rechtliches(settings),
+                          oeffentlich=False, abo_dateien=abo_dateien(session, settings),
+                          version=settings.version, push=PushKonfig.aus_settings(settings).fuer_seite(),
+                          zaehler_dateien=zaehler_vorlage.dateien(
+                              session, settings.zaehler_passwort, oeffentlich=False, seite=settings.test_url or "",
+                              datenordner=settings.zaehler_datenordner, config_dir=Path(settings.config_dir)),
+                          basis_url=None,  # Testseite: keine Sitemap, kein Canonical
+                          mithilfe={"passwort": settings.mithilfe_passwort,
+                                    "datenordner": settings.mithilfe_datenordner})
+        log.info("Testseite erzeugt in %s", settings.test_site_dir)
+    except Exception:
+        log.exception("Testseite nicht erzeugt")
+
+
+def hochladen_test(settings, **kw) -> tuple[str, str] | None:
+    """B36: Testseite auf ihr eigenes Ziel hochladen. Eigener Status, eigene Meldung; ein Fehler trifft die
+    Hauptseite nicht."""
+    if not getattr(settings, "test_upload_url", None):
+        return None
+    fehlt = generator.rechtliches_fehlt(rechtliches(settings))
+    status = Path(settings.backup_dir) / "upload-status-test.json"
+    try:
+        if fehlt:
+            raise UploadFehler("Impressum unvollständig, es fehlen: " + ", ".join(fehlt))
+        veroeffentliche(_Testziel(settings), test_ordner(settings), **kw)
+        meldung = upload_meldung(status, True, None)
+    except Exception as e:
+        log.error("Upload Testseite: %s", e)
+        meldung = upload_meldung(status, False, str(e))
+    return (meldung[0].replace("Upload", "Upload der Testseite"), meldung[1]) if meldung else None
 
 
 def ohne_ausgeblendete(ereignisse: list, config_dir: Path) -> list:
