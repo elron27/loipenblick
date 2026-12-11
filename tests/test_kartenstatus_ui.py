@@ -268,6 +268,7 @@ def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, b
     assert p.locator("#sel").is_hidden()
     # freie Karte (links oben ohne Marker, unter der Legende ist Platz am unteren Rand)
     _marker_antippen(p)
+    p.wait_for_timeout(800)  # Zoom-Animation des Markerklicks beenden (CI langsamer)
     karte = p.locator("#map").bounding_box()
     frei = p.evaluate("""() => {
       const r = document.getElementById('map').getBoundingClientRect();
