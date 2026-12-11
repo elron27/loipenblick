@@ -1,0 +1,21 @@
+# Pflichtfelder von Hand, Gebiet tettau (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '150439':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150439
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150439
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '97659':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97659
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97659
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr

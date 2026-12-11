@@ -1,0 +1,11 @@
+# Pflichtfelder von Hand, Gebiet osm-roth (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Parkplatz aus der OpenStreetMap-API (api.openstreetmap.org, 11.12.2026): naechster oeffentlicher Parkplatz bis 1 km, ohne private/Kunden-/Betreiber-Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-roth:
+      parken:
+      - {name: Parkplatz Hillenberg, lat: 50.495898, lon: 10.099291, gebuehr_text: kostenlos}
+      url: https://www.openstreetmap.org/way/42084438
+      geprueft_am: '2026-12-11'
+      hinweis: 'OpenStreetMap way/42084438, 920 m vom Netzmittelpunkt; Tags: access=yes, fee=no, name=Parkplatz Hillenberg, parking=surface'
