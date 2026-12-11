@@ -239,7 +239,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befunde.md`. [Thread „Prüfe Live-Seite als Besucher auf Fehler“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyYMA2uwc1gptViK1jjSyTow)
 
 **Kritisch**
-- [ ] **Datenschutz-Seite zeigt den Entwurfshinweis** („Entwurf aus der Vorlage … vor dem Livegang abgleichen“). Hinweis entfernen; Text von Stefan prüfen lassen und ggf. über `LOIPEN_DATENSCHUTZ_DATEI` ersetzen. Wer: `Stefan` prüft, `Claude` entfernt.
+- [x] 11.12. **Datenschutz-Seite zeigt den Entwurfshinweis** („Entwurf aus der Vorlage … vor dem Livegang abgleichen“). Hinweis entfernen; Text von Stefan prüfen lassen und ggf. über `LOIPEN_DATENSCHUTZ_DATEI` ersetzen. Wer: `Stefan` prüft, `Claude` entfernt.
 - [ ] **Tegernsee-Quelle liefert 0 Loipen** (Warnung 10.12. 20:40): 26 Loipen im Tegernseer Tal „Unbekannt“, zuletzt abgerufen 30.11. (z. B. #/loipe/7, obwohl REO „geschlossen“ meldet). Ursache klärt ein eigener Thread; danach Unbekannt-Fallback auf die zweite Quelle (REO) prüfen. Wer: `Claude`.
 - [ ] **Gebiet „Tegernsee“ hat 0 Loipen** (#/gebiet/tegernsee) und erscheint trotzdem im Talprofil und in „Gebiete in deiner Nähe“: ausblenden oder mit Hinweis füllen. Wer: `Claude`.
 - [ ] **Hochschwarzwald: 140 von 140 Loipen „Unbekannt“**, ohne Stand. Zustand liefern oder ehrlich als „Quelle liefert keinen Zustand“ kennzeichnen. Wer: `Claude`.
