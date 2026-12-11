@@ -195,7 +195,7 @@ function loipeKarte(l, mitGebiet) {
   if (l.entf != null) teile.unshift(zahl(l.entf, 0) + " km entfernt");
   var frisch = l.veraltet ? '<span class="badge">veraltet</span> ' : "";
   // U30, P16: Quelle ohne Praeparierdatum oder ganz ohne Zustand
-  var stand = !l.abgerufen ? "noch kein Abruf" : (l.ohne_zustand ? "Quelle meldet keinen Zustand · " : l.ohne_datum ? "Status ohne Datum · " : "") + "Stand " + alter(l.abgerufen);
+  var stand = !l.abgerufen ? "noch kein Abruf" : (l.ohne_zustand ? "Quelle meldet keinen Zustand · geprüft " : l.ohne_datum ? "Quelle nennt kein Datum · geprüft " : "Stand ") + alter(l.abgerufen);
   return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" href="#/loipe/' + l.id + '"><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status) +
     '<span class="d">' + esc(teile.filter(Boolean).join(" · ")) + " · " + frisch + esc(stand) + (l.quelle_fehler ? " · letzter Abruf fehlgeschlagen" : "") + "</span></a>";
 }

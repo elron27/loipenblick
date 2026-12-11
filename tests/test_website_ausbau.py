@@ -61,7 +61,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
 def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
     seite.open("#/loipen?region=wilder-kaiser")  # nur tirol.at (Kufsteinerland meldet seit P22 mit Stand)
     for d in seite.locator(".lp .d").all_inner_texts():
-        assert re.search(r"Status ohne Datum · Stand vor \d+ (Min\.|Std\.|Tagen)", d), d
+        assert re.search(r"Quelle nennt kein Datum · geprüft vor \d+ (Min\.|Std\.|Tagen)", d), d
         assert "veraltet" not in d
     seite.locator(".lp").first.click()
     seite.wait_for_selector(".hist")
@@ -73,7 +73,7 @@ def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
 @pytest.mark.req("U30", ak=1)
 def test_u30_ohne_datum_steht_bei_letzter_praeparierung_hinten(seite):
     seite.open("#/loipen?demo=1&sort=praeparierung")
-    ohne = ["Status ohne Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
+    ohne = ["Quelle nennt kein Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
     assert any(ohne) and not all(ohne)
     erste = ohne.index(True)
     assert all(ohne[erste:])  # danach nur noch Loipen ohne Datum
