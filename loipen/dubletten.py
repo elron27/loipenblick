@@ -13,7 +13,9 @@ Regel: zwei Eintraege verschiedener Quellen sind dieselbe Loipe, wenn
 
 Innerhalb einer Quelle (D18): tirol.at fuehrt manche Loipen zwei- bis fuenfmal mit demselben Namen und
 demselben Startpunkt (alte Eintraege, die noch als geoeffnet gelten). Gleicher Name und Start unter 100 m
-= derselbe Eintrag. Laengen ("12,5 km"), Nummern ("Nr. 2") und Technik zaehlen beim Namensvergleich nicht.
+= derselbe Eintrag. Ebenso derselbe Name im selben Gebiet unter 3 km (Start und Ende derselben Loipe, Wildschoenau),
+und ohne Koordinate derselbe Name mit gleicher Laenge und Technik im selben Gebiet (Schweiz Tourismus fuehrt
+Andermatt/Sedrun ueber zwei Ortsseiten mit denselben Loipen). Es fuehrt der frischere Eintrag. Laengen ("12,5 km"), Nummern ("Nr. 2") und Technik zaehlen beim Namensvergleich nicht.
 """
 
 import math
@@ -30,6 +32,7 @@ GLEICH_NAH_KM = 2.0
 FUELLWOERTER = {"loipe", "loipen", "loipennetz", "langlaufloipe", "langlaufloipen", "langlauf", "nr", "die", "der",
                 "km", "klassisch", "skating", "und", "u", "barrierefrei"}
 SELBE_QUELLE_KM = 0.1
+SELBE_QUELLE_GEBIET_KM = 3.0
 NUMMER = re.compile(r"(nr)?\d+[a-z]?")  # "nr1", "2", "8a"
 # Loipennummern der Verbaende ("P4", "SC3a", "KU1"): im selben Gebiet eindeutig (P22)
 KENNUNG = re.compile(r"[a-z]{1,2}\d{1,2}[a-z]?")
@@ -46,6 +49,9 @@ class Eintrag:
     lat: float | None
     lon: float | None
     region: str = ""
+    laenge_km: float | None = None
+    technik: str = ""
+    stand: float = 0.0  # Zeitstempel "Stand laut Quelle" bzw. Abruf; bei Doppeleintraegen einer Quelle fuehrt der frischere
 
 
 def _ohne_loipe(t: str) -> str:
@@ -92,9 +98,14 @@ def _km(a: Eintrag, b: Eintrag) -> float | None:
 
 def gleich(a: Eintrag, b: Eintrag) -> bool:
     if a.quelle == b.quelle:
+        if kurzname(a.name).lower() != kurzname(b.name).lower():
+            return False
         abstand = _km(a, b)
-        return (kurzname(a.name).lower() == kurzname(b.name).lower() and abstand is not None
-                and abstand < SELBE_QUELLE_KM)
+        if abstand is not None:
+            return abstand < SELBE_QUELLE_KM or (a.gebiet == b.gebiet and abstand < SELBE_QUELLE_GEBIET_KM)
+        # D18 AK 3: ohne Koordinate nur bei gleicher Laenge und Technik (Sonthofen: drei Einstiege gleichen Namens)
+        return (a.gebiet == b.gebiet and a.laenge_km is not None and a.laenge_km == b.laenge_km
+                and a.technik == b.technik)
     ka, kb = schluessel(a.name, a.gebiet_name), schluessel(b.name, b.gebiet_name)
     if not ka or not kb:
         # P32: der Name besteht nur aus dem Ortsnamen ("Loipe Hinterriss" im Gebiet Hinterriß); gleicher Name im
@@ -155,6 +166,16 @@ def finde_dubletten(eintraege: list[Eintrag]) -> dict[int, int]:
             fuehrend[e.id] = treffer.id
         else:
             behalten.append(e)
+    # D18 AK 3: bei Doppeleintraegen derselben Quelle fuehrt der frischere Eintrag
+    nach_id = {e.id: e for e in eintraege}
+    for versteckt, alt in list(fuehrend.items()):
+        neu, vorher = nach_id[versteckt], nach_id[alt]
+        if neu.quelle == vorher.quelle and neu.stand > vorher.stand and alt not in fuehrend:
+            for k, v in list(fuehrend.items()):
+                if v == alt:
+                    fuehrend[k] = versteckt
+            del fuehrend[versteckt]
+            fuehrend[alt] = versteckt
     return fuehrend
 
 
