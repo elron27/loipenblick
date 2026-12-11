@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet osm-riegelstein (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Parkplatz aus der OpenStreetMap-API (api.openstreetmap.org, 11.12.2026): naechster oeffentlicher Parkplatz bis 1 km, ohne private/Kunden-/Betreiber-Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-riegelstein:
+      parken:
+      - {name: Parkplatz für die Loipe (Winter), lat: 49.643288, lon: 11.434079}
+      url: https://www.openstreetmap.org/node/643487786
+      geprueft_am: '2026-12-11'
+      hinweis: 'OpenStreetMap node/643487786, 10 m vom Netzmittelpunkt; Tags: note=îm Winter für Langlauf-Loipe'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://www.openstreetmap.org/node/643487786
+        geprueft_am: '2026-12-11'
+        hinweis: OpenStreetMap-Eintrag hat kein fee-Tag

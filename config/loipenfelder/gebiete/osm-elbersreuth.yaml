@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet osm-elbersreuth (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Parkplatz aus der OpenStreetMap-API (api.openstreetmap.org, 11.12.2026): naechster oeffentlicher Parkplatz bis 1 km, ohne private/Kunden-/Betreiber-Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-elbersreuth:
+      parken:
+      - {name: Parkplatz, lat: 50.230665, lon: 11.561802}
+      url: https://www.openstreetmap.org/node/13368036385
+      geprueft_am: '2026-12-11'
+      hinweis: 'OpenStreetMap node/13368036385, 40 m vom Netzmittelpunkt; Tags: '
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://www.openstreetmap.org/node/13368036385
+        geprueft_am: '2026-12-11'
+        hinweis: OpenStreetMap-Eintrag hat kein fee-Tag

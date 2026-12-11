@@ -1,0 +1,21 @@
+# Pflichtfelder von Hand, Gebiet pressig (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '97538':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97538
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97538
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '97539':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97539
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97539
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr

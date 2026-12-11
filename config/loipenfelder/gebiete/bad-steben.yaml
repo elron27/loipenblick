@@ -1,0 +1,48 @@
+# Pflichtfelder von Hand, Gebiet bad-steben (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '59406':
+      parken:
+      - {name: Wanderparkplatz Geroldsreuth}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59406
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Einstiegspunkt: Wanderparkplatz Geroldsreuth"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59406
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '59367':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59367
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59367
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '59250':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59250
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59250
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '59215':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59215
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59215
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '59224':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59224
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59224
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr

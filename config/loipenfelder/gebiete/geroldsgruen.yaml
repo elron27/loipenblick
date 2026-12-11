@@ -1,0 +1,27 @@
+# Pflichtfelder von Hand, Gebiet geroldsgruen (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '97359':
+      parken:
+      - {name: Wanderparkplatz Silberstein (Straße nach Lotharheil)}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97359
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Hauptstartort: Geroldsgrün / Wanderparkplatz in Silberstein an der Straße nach Lotharheil"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97359
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '148149':
+      parken:
+      - {name: Wanderparkplatz Silberstein (Straße nach Lotharheil)}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=148149
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Hauptstartort: Geroldsgrün / Wanderparkplatz in Silberstein an der Straße nach Lotharheil"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=148149
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
