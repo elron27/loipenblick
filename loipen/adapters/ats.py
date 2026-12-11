@@ -140,6 +140,46 @@ def lese_statusseite(html: str) -> dict | None:
     }
 
 
+def lese_schneebericht_uebersicht(html: str, base_url: str) -> dict[str, dict]:
+    """Langlauf-Eintraege der Uebersicht /schneebericht (tegernsee.com seit dem Relaunch, 10./11.12.2026).
+
+    Gleiche Form wie lese_statusseite, Schluessel ist der letzte Teil der Detailadresse (/pois/<slug>).
+    Die Detailseiten brauchen wir nicht: Zustand, Gesamtlaenge, Schwierigkeit und Nachtloipe stehen schon hier.
+    """
+    sel = Selector(text=html)
+    zeitpunkte = [d for d in (parse_datum(t) for t in sel.css("p.note::text").getall()) if d]
+    aktualisiert = max(zeitpunkte).strftime("Daten zuletzt aktualisiert am %d.%m.%y um %H:%M Uhr") if zeitpunkte else ""
+    seiten: dict[str, dict] = {}
+    for art in sel.css("article.teaserItem"):
+        if "langlauf" not in (art.css(".badge::text").get() or "").lower():
+            continue
+        link = art.css("a.teaserItem__link::attr(href)").get()
+        zustand = _text(art.css(".teaser__status .text"))
+        if not link or not zustand:
+            continue
+        zeilen, infos = [], {}
+        infos["Loipenzustand"] = re.sub(r"^Zustand:\s*", "", zustand, flags=re.I).strip()
+        for f in art.css(".teaserItem__features__item"):
+            label, wert = _text(f.css(".label")), _text(f.css(".data"))
+            if wert:
+                infos[{"Gesamtlänge": "Loipenlänge gesamt", "Schwierigkeit": "Schwierigkeitsgrad"}.get(label, label)] = wert
+        zeilen.append(f"Loipenzustand: {infos['Loipenzustand']}")
+        if aktualisiert:
+            zeilen.append(aktualisiert)
+        ort = _text(art.css(".teaser__location .text")).removeprefix("Ort:").strip()
+        seiten[_slug(link)] = {
+            "name": _text(art.css(".teaser__title")),
+            "infos": infos,
+            "aktualisiert": aktualisiert,
+            "ort": ort,
+            "lat": None,
+            "lon": None,
+            "rohtext": " | ".join(zeilen),
+            "url": urljoin(base_url + "/", link),
+        }
+    return seiten
+
+
 def technik_aus(titel: str, klassisch_km: float | None, skating_km: float | None) -> Technik:
     """'(4,2 km Skating u. klassisch)' -> beides, '(10,9 km klassisch)' -> klassisch."""
     t = titel.lower()
@@ -159,6 +199,16 @@ class AtsAdapter:
         base_url = base_url.rstrip("/")
         default = config["default_gebiet"]
         gebiet_map = config.get("gebiet_map", {})
+
+        uebersicht = self._lade_uebersicht(base_url, config, fetcher, ergebnis)
+        if uebersicht:
+            # Neue Seite (Relaunch): alles steht in der Uebersicht, die alte Tourenliste gibt es nicht mehr
+            alt = config.get("schluessel_alt", {})
+            for slug, seite in uebersicht.items():
+                ergebnis.loipen.append(
+                    self._baue(seite["url"], alt.get(slug, slug), None, seite, gebiet_map, default)
+                )
+            return ergebnis
 
         touren = self._entdecke(base_url, config.get("list_path", "/langlaufen"), fetcher, ergebnis)
         status = self._lade_statusseiten(base_url, config.get("statusseiten", []), fetcher, ergebnis)
@@ -203,6 +253,20 @@ class AtsAdapter:
             log.info("Schneebericht-Seite %s (%s) hat keine Tour in der Liste", slug, seite["name"])
             ergebnis.loipen.append(self._baue(f"{base_url}/{slug}", slug, None, seite, gebiet_map, default))
         return ergebnis
+
+    @staticmethod
+    def _lade_uebersicht(base_url, config, fetcher, ergebnis) -> dict[str, dict]:
+        pfad = config.get("schneebericht_pfad")
+        if not pfad:
+            return {}
+        try:
+            seiten = lese_schneebericht_uebersicht(fetcher.get(f"{base_url}{pfad}"), base_url)
+        except (HttpFehler, httpx.HTTPError) as e:
+            log.warning("Schneebericht-Uebersicht %s: %s, alte Seiten werden versucht", pfad, _kurz(e))
+            return {}
+        if not seiten:
+            log.warning("Schneebericht-Uebersicht %s: keine Langlauf-Eintraege, alte Seiten werden versucht", pfad)
+        return seiten
 
     @staticmethod
     def _laenge_im_titel(titel: str) -> float | None:
