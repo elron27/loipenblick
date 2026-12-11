@@ -89,6 +89,8 @@ def test_b6_impressum_und_datenschutz_aus_der_konfiguration(site):
     for wort in ("Server-Protokolle", "Beispiel Hosting GmbH", "Karte", "Standort", "localStorage",
                  "Links zu anderen Seiten", "beschweren", "Auftragsverarbeitung"):
         assert wort in ds, wort
+    assert "Entwurf" not in ds and "LOIPEN_DATENSCHUTZ_DATEI" not in ds
+    assert "Datenschutz-Generator" not in ds
 
 
 @pytest.mark.req("U35", ak=2)

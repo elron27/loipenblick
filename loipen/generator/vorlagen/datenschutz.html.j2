@@ -1,7 +1,6 @@
 {% if eigener_text %}
 {{ eigener_text }}
 {% else %}
-<p class="fine">Entwurf aus der Vorlage von Loipenblick. Vor dem Livegang mit einem Datenschutz-Generator abgleichen und bei Bedarf über <code>LOIPEN_DATENSCHUTZ_DATEI</code> durch einen eigenen Text ersetzen.</p>
 
 <h2>Verantwortlicher</h2>
 {% if name %}<p>{{ name }}<br>{% for zeile in anschrift %}{{ zeile }}<br>{% endfor %}E-Mail: <a href="mailto:{{ email }}">{{ email }}</a></p>
