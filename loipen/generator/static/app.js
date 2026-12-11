@@ -1346,7 +1346,8 @@ function start() {
     beschrifteOrt(); sucheBinden();
     document.getElementById("ort").addEventListener("click", ortDialog);
     var dk = document.getElementById("demo-knopf");
-    dk.textContent = S.demo ? "Beispielansicht beenden" : "Beispielansicht mit Schnee (erfundene Werte)";
+    dk.hidden = !S.demo; /* Einstieg nur noch per ?demo=1; der Knopf erscheint nur, um die Beispielansicht zu beenden */
+    dk.textContent = "Beispielansicht beenden";
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
     var kw = document.getElementById("karte-widerruf");
     if (kw) { widerrufZeigen(); kw.addEventListener("click", function () { try { localStorage.removeItem("karte_ok"); } catch (e) {} kw.hidden = true; route(); }); }
