@@ -268,10 +268,11 @@ def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, b
     assert p.locator("#sel").is_hidden()
     # freie Karte (links oben ohne Marker, unter der Legende ist Platz am unteren Rand)
     _marker_antippen(p)
+    p.wait_for_timeout(800)  # Zoom-Animation des Markerklicks beenden (CI langsamer)
     karte = p.locator("#map").bounding_box()
     frei = p.evaluate("""() => {
       const r = document.getElementById('map').getBoundingClientRect();
-      for (let fy = .3; fy < .9; fy += .05) for (let fx = .05; fx < .96; fx += .05) {
+      for (let fy = .3; fy < .9; fy += .05) for (let fx = .95; fx > .04; fx -= .05) {  // von rechts: links liegt die Kartenfrage, deren Breite sich beim Laden der Schrift aendert
         const x = r.left + r.width * fx, y = r.top + r.height * fy;
         const e = document.elementFromPoint(x, y);
         if (e && (e.classList.contains('leaflet-tile') || e.classList.contains('leaflet-container') || e.classList.contains('leaflet-zoom-animated'))) return [x, y];
@@ -280,7 +281,9 @@ def test_issue99_auswahl_schliessen_per_knopf_escape_und_freier_karte(browser, b
     assert frei, "keine freie Stelle auf der Karte"
     p.mouse.click(*frei)
     p.wait_for_timeout(300)
-    assert p.locator("#sel").is_hidden()
+    diag = p.evaluate("""([x, y]) => { const e = document.elementFromPoint(x, y); return {frei: [x, y], ziel: e && (e.className || e.tagName), sel: document.getElementById('sel').outerHTML.slice(0, 200),
+      frage: (document.querySelector('.kartefrage') || {getBoundingClientRect: () => null}).getBoundingClientRect(), karte: document.getElementById('map').getBoundingClientRect().toJSON()}; }""", frei)
+    assert p.locator("#sel").is_hidden(), diag
     ctx.close()
 
 

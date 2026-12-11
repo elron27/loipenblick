@@ -1,0 +1,13 @@
+# Pflichtfelder von Hand, Gebiet osm-oberwildflecken (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Kein oeffentlicher Parkplatz in OpenStreetMap bis 1 km vom Netzmittelpunkt (API-Abfrage 11.12.2026); Handrecherche vor Ort offen.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-oberwildflecken:
+      url: https://www.openstreetmap.org/#map=16/50.36164/9.97761
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://www.openstreetmap.org/#map=16/50.36164/9.97761
+        geprueft_am: '2026-12-11'
+        hinweis: 'OpenStreetMap (API 11.12.2026): im Umkreis von 1 km kein öffentlicher Parkplatz erfasst (private, Kunden- und Betreiberparkplätze zählen nicht)'

@@ -165,7 +165,7 @@ function zeichne(q, st) {
   }
 
   /* U19/U38: Loipen der Auswahl */
-  var loipen = LB.S.loipen.filter(function (l) { return w.loipen[l.id] && (!g || l.gebiet.slug === g) && (!region || l.gebiet.region === region); })
+  var loipen = LB.S.loipen.filter(function (l) { return w.loipen[l.id] && (g || !l.sonder) && (!g || l.gebiet.slug === g) && (!region || l.gebiet.region === region); })
     .map(function (l) { return {l: l, s: w.loipen[l.id]}; }).filter(function (e) { return g || e.s.tage > 0; })
     .sort(function (a, b) { return b.s.tage - a.s.tage || b.s.offen - a.s.offen || a.l.name.localeCompare(b.l.name, "de"); });
   var zeig = loipen.slice(0, g ? 200 : 20);
