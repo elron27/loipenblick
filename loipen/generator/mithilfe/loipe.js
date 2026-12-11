@@ -50,7 +50,7 @@
     return { el: box, wert: function () { return gewaehlt; } };
   }
 
-  function mount(el, l) {
+  function mountEditor(el, l) {
     var quelle = h('input', { type: 'text', id: 'mh-q', autocomplete: 'off', placeholder: 'https://… oder z. B. Telefonat Tourist-Info', value: (function () { try { return localStorage.getItem('mithilfe_quelle_loipe') || ''; } catch (e) { return ''; } })() });
     var art = h('select', { id: 'mh-art', 'aria-label': 'Was ergänzen?' }, ARTEN.map(function (a) { return h('option', { value: a[0], text: a[1] }); }));
     var feld = h('div', { class: 'mh-block' });
@@ -115,7 +115,7 @@
     zeigeFeld();
 
     function zeige(text, schlecht) { meldung.hidden = false; meldung.textContent = text; meldung.className = 'hinweis glass' + (schlecht ? ' mh-schlecht' : ''); }
-    function abgelaufen() { try { localStorage.removeItem('mithilfe_token'); } catch (e) {} zeige('Die Anmeldung ist abgelaufen. Bitte unter mithilfe/ neu anmelden.', true); }
+    function abgelaufen() { try { localStorage.removeItem('mithilfe_token'); } catch (e) {} anmeldung(el, l, 'Die Anmeldung ist abgelaufen. Bitte neu anmelden.'); }
 
     function ladeEigene() {
       api('loipe', { id: l.id }).then(function (j) {
@@ -152,12 +152,29 @@
     el.replaceChildren(h('details', { class: 'mh-dev glass' },
       h('summary', { text: 'Entwickler: Angabe zu dieser Loipe ergänzen' }),
       h('div', { class: 'mh-karte' },
-        h('p', { class: 'fine', text: 'Nur du siehst das (angemeldet auf mithilfe/), nur in der Testversion. Jede Angabe braucht eine Quelle; das Datum setzt die Seite selbst.' }),
+        h('p', { class: 'fine', text: 'Nur du siehst das (angemeldet mit dem Mithilfe-Passwort), nur in der Testversion. Jede Angabe braucht eine Quelle; das Datum setzt die Seite selbst.' }),
         h('label', { class: 'feld', for: 'mh-q' }, 'Quelle (Pflicht)', quelle),
         h('label', { class: 'feld', for: 'mh-art' }, 'Was ergänzen?', art),
         feld, meldung, h('div', { class: 'mh-leiste' }, speichern),
         h('h3', { text: 'Schon eingetragen' }), eigene)));
     ladeEigene();
   }
+  /* Ohne Token: Anmeldung direkt auf der Loipenseite (gleiches Passwort wie mithilfe/), danach der Editor */
+  function anmeldung(el, l, fehler) {
+    var pw = h('input', { type: 'password', id: 'mh-pw', autocomplete: 'current-password', 'aria-label': 'Mithilfe-Passwort' });
+    var msg = h('p', { class: 'hinweis glass mh-schlecht', role: 'status', hidden: !fehler, text: fehler || '' });
+    var f = h('form', { class: 'mh-karte', onsubmit: function (ev) {
+      ev.preventDefault();
+      api('anmelden', { passwort: pw.value }).then(function (j) {
+        if (j.token) { try { localStorage.setItem('mithilfe_token', j.token); } catch (e) {} mount(el, l); }
+        else { msg.hidden = false; msg.textContent = j.status === 429 ? 'Zu viele Versuche. Bitte in einer Stunde noch einmal.' : (j.fehler || 'Passwort stimmt nicht.'); }
+      });
+    } },
+      h('p', { class: 'fine', text: 'Nur Testversion: Mit dem Mithilfe-Passwort kannst du hier Angaben zu dieser Loipe ergänzen.' }),
+      h('label', { class: 'feld', for: 'mh-pw' }, 'Passwort', pw), msg,
+      h('div', { class: 'mh-leiste' }, h('button', { class: 'btn prim', type: 'submit', text: 'Anmelden' })));
+    el.replaceChildren(h('details', { class: 'mh-dev glass', open: !!fehler }, h('summary', { text: 'Entwickler: Angabe ergänzen (anmelden)' }), f));
+  }
+  function mount(el, l) { if (token()) mountEditor(el, l); else anmeldung(el, l); }
   window.MithilfeLoipe = mount;
 })();

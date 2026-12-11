@@ -33,7 +33,7 @@ Getestet in `tests/test_mithilfe.py` (PHP-Schutz, Speichern, Export, Handschicht
 
 ## Entwicklermodus auf der Loipenseite (E-47)
 
-Wer sich unter `/mithilfe/` angemeldet hat (Token im Browser), sieht auf jeder Loipenseite der Testversion (`#/loipe/<id>`) das aufklappbare Feld „Entwickler: Angabe zu dieser Loipe ergänzen“. Es erscheint nur, wenn `daten.json` `"mithilfe": true` meldet (also nie öffentlich) und ein Token vorliegt.
+Auf jeder Loipenseite der Testversion (`#/loipe/<id>`, ganz unten) steht das aufklappbare Feld „Entwickler: Angabe ergänzen (anmelden)“, wenn `daten.json` `"mithilfe": true` meldet (also nie öffentlich). Ohne Token fragt es das Mithilfe-Passwort ab (dasselbe wie `/mithilfe/`); danach öffnet sich „Angabe zu dieser Loipe ergänzen“. Ein abgelaufenes Token führt wieder zur Passwortabfrage.
 
 - Angaben: GPX-Link, Parkplatz mit Gebühr (bekannter oder neuer mit Koordinate), Schwierigkeit, Technik, Rundkurs, Flutlicht, Länge, freie Notiz (3 bis 500 Zeichen). Die **Quelle** ist immer Pflicht, das Datum setzt die Seite.
 - Die Loipe muss nicht mehr „offen“ sein: `mithilfe/ziele.php` (vom Generator geschrieben) nennt alle Loipen und Gebiete.

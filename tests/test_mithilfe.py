@@ -407,3 +407,16 @@ def test_ziele_und_flag_nur_auf_der_testseite(session, tmp_path):
     assert json.loads((tmp_path / "test" / "daten.json").read_text())["mithilfe"] is True
     generator.erzeuge(session, tmp_path / "oeff", JETZT, oeffentlich=True, mithilfe={"passwort": PASSWORT})
     assert "mithilfe" not in json.loads((tmp_path / "oeff" / "daten.json").read_text())
+
+
+@pytest.mark.req("D28", ak=7)
+def test_loipenseite_bietet_anmeldung_ohne_vorherigen_besuch_von_mithilfe(session, tmp_path):
+    lade_alle_fixtures(session, JETZT, mit_wetter=False)
+    generator.erzeuge(session, tmp_path / "test", JETZT, mithilfe={"passwort": PASSWORT})
+    app = (tmp_path / "test" / "app.js").read_text()
+    kopf = app[app.index("function mithilfeLoipe"):app.index("function miniKarteZeichnen")]
+    assert "mithilfe_token" not in kopf and "S.idx.mithilfe" in kopf  # kein Token noetig, um das Feld zu laden
+    js = (tmp_path / "test" / "mithilfe" / "loipe.js").read_text()
+    assert "Angabe ergänzen (anmelden)" in js and "type: 'password'" in js and "api('anmelden'" in js
+    generator.erzeuge(session, tmp_path / "oeff", JETZT, oeffentlich=True, mithilfe={"passwort": PASSWORT})
+    assert not (tmp_path / "oeff" / "mithilfe").exists()

@@ -191,6 +191,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 ### Erledigt, keine Anfrage mehr offen
 
+- [x] 11.12.2026 (PR folgt): **Mithilfe direkt auf der Loipenseite** (D28 AK 7): Auf jeder Loipenseite der Testversion steht unten „Entwickler: Angabe ergänzen (anmelden)“ mit Passwortfeld; ohne vorherigen Besuch von `/mithilfe/`. Voraussetzung am NAS: `LOIPEN_MITHILFE_PASSWORT` gesetzt und Image aktuell. Doku: `docs/mithilfe-seite.md`.
 - Tirol Werbung: erlaubt 23.11. (E-37). Seefeld seefeld.com: erlaubt 27.11. (E-45). Kaiserwinkl: erlaubt 24.11. (E-41).
 - Achensee: abgelehnt 20.11., Quelle abgeschaltet (B30).
 - Ortsseiten der Querprüfung (Zillertal, Innsbruck, Allgäu u. a.): stehen als `nur_test`, siehe Kontaktliste.
