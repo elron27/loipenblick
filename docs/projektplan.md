@@ -234,6 +234,7 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 ## 5. Erledigt
 
+- [x] 11.12. Loipen- und Gebietslinks der App zeigen auf die echten Adressen (`/<gebiet>/<loipe>/`, auch für Google, Teilen und Mittelklick); normaler Klick bleibt in der App, alte `#/loipe/ID`-Links gehen weiter – Thread „Mache Loipen-URLs für Google sichtbar“
 - [x] 10.12. Zweites Upload-Ziel für die Testseite (B36): Worker baut und lädt die Testseite im selben Lauf auf `LOIPEN_TEST_UPLOAD_URL` hoch, immer Testmodus, unabhängig von `LOIPEN_OEFFENTLICH`; neue `.env`-Namen `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT`, `LOIPEN_TEST_URL`, Compose-Ordner `site-test` – [Thread „Baue zweites Upload-Ziel für Testseite“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyBUveRUfAaRJ8aHc7kphyR8)
 - [x] 10.12. Loipen-Detail: Zusatz „geschätzt: als geöffnet gemeldet, ganze Länge“ und „≈“ bei Gespurt entfernt („geöffnet ist geöffnet“, Stefans Wunsch); Summen der Seite unverändert – Thread „Entferne Hinweis geschätzt bei Gespurt“
 - [x] 10.12. Quellen für den vollen Livegang freigeschaltet (Stefan 10.12.): 37 Quellen (inkl. Münsingen, PR #163 und Sphäre-Absage PR #162 hier eingearbeitet) von `nur_test` auf `ausstehend`, Chiemgau auf `liegt_vor` (nur nicht kommerziell); `nur_test` bleiben Innsbruck, Zugspitz Arena, Hörnerdörfer (Intermaps) und Sphäre bis PR #162; Achensee bleibt `abgelehnt` – Thread „Schalte Quellen für Livegang heute frei“
