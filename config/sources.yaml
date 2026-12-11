@@ -8,7 +8,8 @@
 #   tirolat      Landesportal tirol.at (Kartenliste + Detailseiten im Wechsel)
 #   kitzalps     Loipenstatus-Seite der Kitzbueheler Alpen
 #   langlaufdorf langlaufdorf.at (Faistenau, Hintersee)
-#   handloipen   von Hand gepflegte Loipen ohne Zustand, nichts wird abgerufen (Oberaudorf, Kiefersfelden)
+#   handloipen   von Hand gepflegte Loipen ohne Zustand, nichts wird abgerufen
+#   inntal       Handdaten plus Status aus den Seiten von Oberaudorf (Tabelle) und Kiefersfelden (Freitext); Abruf nur mit abruf: true
 #   stammdaten   nur Lage und Laenge, kein Zustand (berchtesgaden.de)
 #   seefeld      Loipenbericht der Olympiaregion Seefeld (gespurte km je Loipe)
 #   achensee     contwise-Schneebericht von achensee.com (gespurte km je Technik, Stand je Ort)
@@ -1647,7 +1648,7 @@ quellen:
   # Laenge, aber keinen Loipenbericht (Schneelage nur ueber bergfex, robots-gesperrt). Darum Handdaten ohne
   # Abruf, Status "unbekannt". Erlaubnis nicht angefragt, nur Fakten (Name, km), darum nur_test.
   - key: oberaudorf
-    adapter: handloipen
+    adapter: inntal
     name: Tourismus Oberaudorf (Handdaten)
     base_url: https://www.tourismus-oberaudorf.de
     art: portal
@@ -1659,6 +1660,11 @@ quellen:
       nebensaison_uhrzeiten: [7]
     config:
       default_gebiet: oberaudorf
+      # Schneebericht-Tabelle (Parser getestet am Schnappschuss 11.12.2026). Die Seite weist Roboter mit HTTP 420 ab:
+      # Abruf bleibt aus, bis der Betreiber zugestimmt hat (Erlaubnis-Mail im Entwurf).
+      abruf: false
+      seite: /tipps/schneebericht/
+      seite_typ: tabelle
       loipen:
         - {key: dorfloipe-oberaudorf, name: Dorfloipe Oberaudorf, laenge_km: 1.9, technik: beides,
            url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
@@ -1668,13 +1674,13 @@ quellen:
            url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
         - {key: sportplatzloipe-oberaudorf, name: Sportplatzloipe Oberaudorf, laenge_km: 2.0, technik: beides,
            url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
-        - {key: tatzelwurm-1, name: Loipe am Tatzelwurm 1, laenge_km: 0.5, technik: beides,
+        - {key: tatzelwurm-1, name: Loipe am Tatzelwurm 1, bericht_name: Loipen am Tatzelwurm, laenge_km: 0.5, technik: beides,
            url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
-        - {key: tatzelwurm-2, name: Loipe am Tatzelwurm 2, laenge_km: 0.5, technik: beides,
+        - {key: tatzelwurm-2, name: Loipe am Tatzelwurm 2, bericht_name: Loipen am Tatzelwurm, laenge_km: 0.5, technik: beides,
            url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/}
 
   - key: kiefersfelden-tourismus
-    adapter: handloipen
+    adapter: inntal
     name: Tourismus Kiefersfelden (Handdaten)
     base_url: https://www.tourismus-kiefersfelden.de
     art: portal
@@ -1686,12 +1692,17 @@ quellen:
       nebensaison_uhrzeiten: [7]
     config:
       default_gebiet: kiefersfelden
+      # Freitext-Aussage je Loipe mit Stand (Parser getestet am Schnappschuss 11.12.2026). Die Seite weist Roboter mit
+      # HTTP 420 ab: Abruf bleibt aus, bis der Betreiber zugestimmt hat.
+      abruf: false
+      seite: /langlaufloipen-kiefersfelden/
+      seite_typ: freitext
       loipen:
-        - {key: muehlau-doerfl, name: Loipe Mühlau / Dörfl (Hochtal Mühlau), laenge_km: 8.2, technik: beides,
+        - {key: muehlau-doerfl, bericht_name: Mühlau, name: Loipe Mühlau / Dörfl (Hochtal Mühlau), laenge_km: 8.2, technik: beides,
            rundkurs: true, startpunkt: "Hochtal Mühlau, Einkehr Café Dörfl",
            hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27; kleine Runde leicht, große anspruchsvoll. Das Café Dörfl nennt die Loipe auf seiner Seite als gespurt (undatiert).",
            url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}
-        - {key: laiming, name: Loipe Laiming (Bippenwald), laenge_km: 3.0, technik: beides, rundkurs: true,
+        - {key: laiming, bericht_name: Laiming, name: Loipe Laiming (Bippenwald), laenge_km: 3.0, technik: beides, rundkurs: true,
            schwierigkeit: leicht,
            hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27.",
            url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}

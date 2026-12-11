@@ -8,6 +8,7 @@ from loipen.adapters.ats import AtsAdapter
 from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
+from loipen.adapters.inntal import InntalAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
 from loipen.adapters.muensingen import MuensingenAdapter
@@ -41,7 +42,7 @@ from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 ADAPTERS: dict[str, Adapter] = {
     "ats": AtsAdapter(), "aschau": AschauAdapter(),
     "tourinfra": TourinfraAdapter(), "tirolat": TirolAtAdapter(),
-    "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(),
+    "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(), "inntal": InntalAdapter(),
     "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(),
     "achensee": AchenseeAdapter(), "skidata": SkidataAdapter(), "kaiserwinkl": KaiserwinklAdapter(),
     "stanton": StAntonAdapter(), "nlw": NlwBerichtAdapter(),
