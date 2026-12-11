@@ -60,6 +60,9 @@ hosts:
   # P45 (30.11.2026): Oberland, noch von Stefan in der Umgebung zu ergaenzen
   - www.alpenwelt-karwendel.de
   - www.zwei-seen-land.de
+  # 11.12.2026: Lenggries (Schneebericht) und Jachenau (nur Quellenangabe, nichts wird abgerufen)
+  - www.lenggries.de
+  - www.jachenau.de
   # 30.11.2026: Handloipen Oberaudorf/Kiefersfelden; es wird nichts abgerufen, die Hosts stehen nur fuer die Quellenangabe
   - www.tourismus-oberaudorf.de
   - www.tourismus-kiefersfelden.de

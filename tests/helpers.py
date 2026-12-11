@@ -142,6 +142,8 @@ SEITEN_QUELLEN = {
     # P45 (30.11.2026): Oberland
     "ammergauer-alpen": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-11-30/loipenmanager.json"},
     "alpenwelt-karwendel": {"loipen-pistenbericht-bayern": "2026-11-30/loipen-pistenbericht-bayern.html"},
+    # 11.12.2026: Lenggries/Jachenau
+    "lenggries": {"aktiv/winter/schneebericht": "2026-12-11/schneebericht.html"},
     "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
                        "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
     # P49 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw

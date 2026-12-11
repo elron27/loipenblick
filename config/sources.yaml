@@ -23,6 +23,7 @@
 #   myswitzerland Schneebericht von Schweiz Tourismus, eine Seite je Ort (Daten infosnow.ch, Stand je Ort)
 #   reo_cloud  REO-Cloud Landkreis Miesbach (P52, GraphQL per POST)
 #   alpenwelt_karwendel, zwei_seen_land  Oberland (P45): Loipenbericht Mittenwald/Kruen/Wallgau, Tourenseiten Kochel/Walchensee
+#   lenggries                          Lenggries (11.12.2026): Schneebericht-Liste mit Gesamtstatus aus dem Text
 #   tourinfra wird auch fuer Engadin, Davos Klosters, Goms, Gastein, Ramsau und Seefeld genutzt (E-20)
 #
 # Pflichtangaben je Quelle (P17, P20, D15):
@@ -1590,6 +1591,39 @@ quellen:
     config:
       default_gebiet: kochel-walchensee
       seiten: [a-loipe-kochel-a-see, a-loipe-walchensee]
+
+  # Lenggries/Jachenau (11.12.2026, Stefan: "muss unbedingt sein"). Lenggries: Liste der Loipen mit Gesamtstatus aus dem Text;
+  # Jachenau: nur Gemeinde-Freitext ohne Daten, daher von Hand gepflegte Loipe ohne Zustand mit Link auf den Loipenbericht.
+  - key: lenggries
+    adapter: lenggries
+    name: Tourismus Lenggries (Schneebericht)
+    base_url: https://www.lenggries.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Die Seite von Lenggries nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Erlaubnis-Mail als Entwurf im Postfach"}
+    config:
+      pfad: /aktiv/winter/schneebericht
+      default_gebiet: lenggries
+      offen_beleg: pflicht
+
+  - key: jachenau
+    adapter: handloipen
+    name: Gemeinde Jachenau (Loipenbericht)
+    base_url: https://www.jachenau.de
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
+    config:
+      default_gebiet: jachenau
+      offen_beleg: pflicht
+      loipen:
+        - {key: jachental-loipe, name: Jachental-Loipe (Jachenau), laenge_km: 32.0, technik: beides, lat: 47.617, lon: 11.417,
+           startpunkt: "Parkplatz Tannern",
+           hinweis: "32 km klassisch und 28 km Skating laut Gemeinde Jachenau (Stand 11.12.2026). Saison 2026/27 noch nicht eröffnet (Bericht vom 26.11.2026); die Gemeinde meldet die Eröffnung auf ihrer Seite. Tageskarte 5 €.",
+           url: https://www.jachenau.de/loipenbericht}
 
   # REO-Cloud (Regionalentwicklung Oberland KU, Landkreis Miesbach), 09.12.2026: 75 Loipen mit Status aus der
   # oeffentlichen GraphQL-Schnittstelle, die das Widget auf regionalentwicklung-oberland.de/schneebericht abfragt.
