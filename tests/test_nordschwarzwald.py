@@ -182,6 +182,13 @@ def test_p48_hochschwarzwald_140_loipen_aus_12_seiten():
     assert next(d for d in r.loipen if d.name == "Gipfelrundloipe").laenge_km == 8.0
 
 
+@pytest.mark.req("P51", ak=4)
+def test_p51_hochschwarzwald_meldet_keinen_zustand_statt_unbekannt():
+    from loipen.adapters.stammdaten import KEIN_ZUSTAND
+    r = lauf("hochschwarzwald", HochschwarzwaldListeAdapter())
+    assert {d.rohtext for d in r.loipen} == {KEIN_ZUSTAND} and {d.status_rohtext for d in r.loipen} == {KEIN_ZUSTAND}
+
+
 @pytest.mark.req("P51", ak=2)
 def test_p48_fehlende_seite_macht_den_lauf_unvollstaendig():
     q = quelle("hochschwarzwald")

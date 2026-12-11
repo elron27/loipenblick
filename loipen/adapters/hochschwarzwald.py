@@ -18,6 +18,7 @@ from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit
+from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.fetcher import HttpFehler
 from loipen.models import Technik
 
@@ -55,7 +56,8 @@ class HochschwarzwaldListeAdapter:
                 lower = name.lower()
                 d.technik = (Technik.SKATING if "skating" in lower or "skatingloipe" in lower else Technik.UNBEKANNT)
                 d.nachtloipe = True if "nachtloipe" in lower or "flutlicht" in lower else None
-                d.rohtext = " | ".join(facetten)
+                # D32: die Quelle liefert keinen Zustand; die Seite sagt das, statt "Unbekannt" zu zeigen
+                d.rohtext = d.status_rohtext = KEIN_ZUSTAND
                 ergebnis.loipen.append(d)
         if len(ergebnis.loipen) < config.get("mindestens", 100):
             ergebnis.warnungen.append(f"Nur {len(ergebnis.loipen)} Loipen gefunden, Seitenaufbau geaendert?")
