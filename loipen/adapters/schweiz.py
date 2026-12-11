@@ -22,7 +22,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
-from loipen.adapters.normalisierung import normiere_zustand
+from loipen.adapters.normalisierung import bereinige_text, normiere_zustand
 from loipen.models import Status, Technik
 
 ZUERICH = ZoneInfo("Europe/Zurich")
@@ -33,7 +33,7 @@ TYP = {"klassisch": Technik.KLASSISCH, "skating": Technik.SKATING, "klassisch un
 
 
 def _text(fragment: str) -> str:
-    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+    return re.sub(r"\s+", " ", bereinige_text(re.sub(r"<[^>]+>", " ", fragment)) or "").strip()
 
 
 def abschnitt_langlauf(seite: str) -> str | None:
