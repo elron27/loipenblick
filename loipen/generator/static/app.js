@@ -511,6 +511,9 @@ function kartenFrage(el) {
     '<p><button type="button" class="btn">Karte laden</button> <label class="fine"><input type="checkbox" checked> künftig immer laden</label></p>';
   L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   el.appendChild(d);
+  /* U51 AK 3: unter die Legende setzen, damit sie die Frage nicht verdeckt */
+  function platz() { if (!d.isConnected) { window.removeEventListener("resize", platz); return; } var lg = (el.closest(".mapw") || el.parentNode).querySelector(".legende"); d.style.top = (lg ? lg.offsetTop + lg.offsetHeight + 8 : 12) + "px"; }
+  platz(); setTimeout(platz, 0); window.addEventListener("resize", platz);
   d.querySelector("button").addEventListener("click", function () {
     if (d.querySelector("input").checked) { speicher("karte_ok", true); widerrufZeigen(); }
     KARTEN.forEach(kachelnLaden);

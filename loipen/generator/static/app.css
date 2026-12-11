@@ -177,7 +177,7 @@ h2.sec.land{margin-top:34px}
 #ortliste{max-height:46vh;overflow:auto}
 .badge.abw{background:var(--unk-bg);color:var(--unk);font-weight:600}
 /* B23: Frage vor dem Laden fremder Kartenkacheln */
-.kartefrage{position:absolute;bottom:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
+.kartefrage{position:absolute;top:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
 .kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* B6, B16, B25: Textseiten */
 .text{max-width:760px;padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:60ch}
@@ -311,4 +311,3 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 
 /* U51 AK 2: Suchvorschlaege am Handy so breit wie der Bildschirm */
 @media(max-width:600px){.suche ul{position:fixed;left:12px;right:12px;top:64px;max-height:60vh}}
-.mapw:has(.kartefrage) .sel{display:none}/* U51 AK 3: Frage zuerst, Hinweis darunter verdeckt sonst den Knopf */
