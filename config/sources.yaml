@@ -1879,6 +1879,7 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /neos/; Status je Loipe auf der Detailseite (toubiz); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-muensingen.md"}
     config:
+      offen_beleg: pflicht   # toubiz-Status hat keinen Zeitstempel; offen nur mit Stand der letzten 7 Tage oder Schneehoehe
       pfad: /aktivitaeten/winter/langlaufloipen-1
       seiten: 2
       mindestens: 15

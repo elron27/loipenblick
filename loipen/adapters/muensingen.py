@@ -9,7 +9,9 @@ Die Seite hat je Loipe eine eigene Detailseite, also 22 Abrufe je Lauf (mit Paus
 """
 
 import html as htmllib
+import json
 import re
+from datetime import datetime, timezone
 from urllib.parse import urljoin
 
 from parsel import Selector
@@ -25,6 +27,15 @@ LAGE = re.compile(r'"(?:longitude|latitude)":(-?[\d.]+),"(?:longitude|latitude)"
 LAGE_LON_ZUERST = re.compile(r'"longitude":(-?[\d.]+),"latitude":(-?[\d.]+)')
 DISTANZ = re.compile(r'"trackInformation":\{"distance":(\d+)')
 HOECHSTER = re.compile(r'"highestPoint":(\d+)')
+# 11.12.2026: `status` ist in toubiz ein von Hand gesetztes Feld ohne Zeitstempel und stand bei Muensingen auf "open",
+# waehrend `currentInformation` "Schneehoehe: 0 cm Stand: 07.01.2025" nannte. Dieser Stand ist der einzige Beleg.
+AKTUELL = re.compile(r'"currentInformation":"((?:[^"\\]|\\.)*)"')
+STAND = re.compile(r"Stand:?\s*(\d{1,2})\.(\d{1,2})\.(\d{4})")
+SCHNEE = re.compile(r"Schnee\w*:?\s*(\d+)\s*cm")
+
+
+def jetzt_utc() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 def _text(sel) -> str:
@@ -47,6 +58,21 @@ def parse_detail(seite: str) -> dict:
     m = HOECHSTER.search(seite)
     if m:
         d["hoechster_punkt_m"] = int(m.group(1))
+    m = AKTUELL.search(seite)
+    if m:
+        try:
+            text = re.sub(r"<[^>]+>", " ", json.loads('"' + m.group(1) + '"'))
+        except ValueError:
+            text = ""
+        st = STAND.search(text)
+        if st:
+            try:
+                d["stand"] = datetime(int(st.group(3)), int(st.group(2)), int(st.group(1)), 12, tzinfo=timezone.utc)
+            except ValueError:
+                pass
+        sc = SCHNEE.search(text)
+        if sc:
+            d["schnee_cm"] = int(sc.group(1))
     return d
 
 
@@ -98,6 +124,10 @@ class MuensingenAdapter:
                     d.status_rohtext = roh
                     if roh not in STATUS:
                         d.unbekannte_begriffe.append(("status", roh))
+                if "stand" in det:
+                    d.quelle_aktualisiert_at = det["stand"]
+                    if det.get("schnee_cm") is not None and (jetzt_utc() - det["stand"]).days <= 7:
+                        d.schneehoehe_cm = det["schnee_cm"]
                 if "lat" in det:
                     d.lat, d.lon = det["lat"], det["lon"]
                 if "hoechster_punkt_m" in det:
