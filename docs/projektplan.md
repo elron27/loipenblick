@@ -234,6 +234,29 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - [ ] **Ausbau weiterer Regionen** (Südtirol-Rest, Kärnten, Schweiz) nach dem Livegang.
 - [ ] **Langläufer-Meldungen** (Stufe 1, in Arbeit seit 05.12.: Anforderungen M1–M10, dann Designs, dann Bau nur für die Testseite) und **Betreiber-Seite** (Stufe 2) laut [Plan](https://claude.ai/artifact/GwLAg49otjcm44W16PKBJb); später Englisch/Italienisch und Hinweis „Langläufer melden anders“. Nicht übernommen von loipe.it: Konto, Fotos, native App, weltweiter OSM-Import. Am 05.12. komplett gebaut, abgeschaltet (Design B eingeklappt, von Stefan gewählt). Nächster Schritt Stefan: auf der Testseite `LOIPEN_MELDUNGEN_AKTIV=true` setzen und ausprobieren; öffentlich erst nach eigener Freigabe. `.env`-Namen siehe Abschnitt 2. Wer: `Claude`, Freigabe `Stefan`. [Thread „Plane Nutzerkommentare zum Loipenzustand“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy3PsUWwVHUjAd3jRaM3vcS1).
 
+### Befunde Seitenprüfung loipen-blick.de (11.12., Besucher-Durchgang Handy und Desktop)
+Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befunde.md`. [Thread „Prüfe Live-Seite als Besucher auf Fehler“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyYMA2uwc1gptViK1jjSyTow)
+
+**Kritisch**
+- [ ] **Datenschutz-Seite zeigt den Entwurfshinweis** („Entwurf aus der Vorlage … vor dem Livegang abgleichen“). Hinweis entfernen; Text von Stefan prüfen lassen und ggf. über `LOIPEN_DATENSCHUTZ_DATEI` ersetzen. Wer: `Stefan` prüft, `Claude` entfernt.
+- [ ] **Tegernsee-Quelle liefert 0 Loipen** (Warnung 10.12. 20:40): 26 Loipen im Tegernseer Tal „Unbekannt“, zuletzt abgerufen 30.11. (z. B. #/loipe/7, obwohl REO „geschlossen“ meldet). Ursache klärt ein eigener Thread; danach Unbekannt-Fallback auf die zweite Quelle (REO) prüfen. Wer: `Claude`.
+- [ ] **Gebiet „Tegernsee“ hat 0 Loipen** (#/gebiet/tegernsee) und erscheint trotzdem im Talprofil und in „Gebiete in deiner Nähe“: ausblenden oder mit Hinweis füllen. Wer: `Claude`.
+- [ ] **Hochschwarzwald: 140 von 140 Loipen „Unbekannt“**, ohne Stand. Zustand liefern oder ehrlich als „Quelle liefert keinen Zustand“ kennzeichnen. Wer: `Claude`.
+
+**Wichtig**
+- [ ] 418 von 2595 Loipen „Unbekannt“ (u. a. Oberallgäu 52/75, Bayerischer Wald 27/255, Waadt 15/17, OSM-Regionen 100 %); Beispiel mit Hinweis „momentan eisig“: #/loipe/3882. Wer: `Claude`.
+- [ ] **Loipenliste:** Standardsortierung „nach Land und Region“ beginnt mit Baden-Württemberg (256 km); auf „nach Entfernung“ stellen. Wer: `Claude`, Geschmack `Stefan`.
+- [ ] **Handy-Suche:** Vorschlagsliste nur 100 px breit (Namen brechen in 5 Zeilen), bleibt beim Seitenwechsel offen. Wer: `Claude`.
+- [ ] **Handy-Karte:** Legende überdeckt den Einwilligungshinweis „Karte laden“; Clusterfarbe grün trotz überwiegend geschlossener Loipen; 603 Loipen ohne Koordinaten. Wer: `Claude`.
+- [ ] **`&amp;` im Namen** (#/loipe/2088, #/loipe/2164): Entität in der Quelle beim Einlesen auflösen. Wer: `Claude`.
+- [ ] **Dubletten:** Andermatt-Sedrun (z. B. 2896/3025, 2895/3024), Sonthofen „Einstieg Sonnenloipe“ (3556–3558), Wildschönau „Loipe Oberau – Roggenboden“ (198/181) – 21 Namen doppelt im selben Gebiet. Wer: `Claude`.
+- [ ] **Statistik verzerrt** durch „für Gruppen mit Voranmeldung“, „Opening Loipe Sedlsee“, „Saisonstart Loipe“ (Platz 1 mit 29 Tagen). Wer: `Claude`.
+- [ ] **„61/62 Quellen ohne Fehler“** stimmt nicht: 1 Fehler (Chiemgau 410) und 6 Warnungen (Tegernsee, Kaiserwinkl, Osttirol je 0 Loipen u. a.). Zähler an den echten Status koppeln. Wer: `Claude`.
+- [ ] **Stand fehlt bei 56 %** der Loipen; Liste zeigt dann „Status ohne Datum · Stand vor 11 Std.“ (widersprüchlich). Wer: `Claude`.
+
+**Klein**
+- [ ] Seitentitel ändert sich nicht je Ansicht; ISO-Datum „2026-12-10“ statt „10.12.2026“ bei „geprüft am“; zwei gleich benannte „Parkplatz im Gebiet“; Suchfeld am Handy 100 px (Platzhalter abgeschnitten); Anzeigename „Seefeld und Scharnitz nur Tirol Werbung (tirol.at)“; Hinweise-Seite nennt `module.tourinfra.com` für Tannheimer Tal; Parkgebühr-Beleg Hochschwarzwald zeigt für alle Loipen dieselbe URL; Rohnamen („01/1 Teilstück …“, „043 St. Moritz …“); „Gespurt 0,0 km“ bei Unbekannt; erster Aufruf lädt 245 Dateien (1,2 MB, 19 MB entpackt), Lazy-Laden je Region prüfen; Fokusrahmen im Suchfeld bleibt sichtbar. Wer: `Claude`.
+
 ---
 
 ## 5. Erledigt
