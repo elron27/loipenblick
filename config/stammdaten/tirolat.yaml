@@ -5,7 +5,7 @@ herkunft: quelle
 quellen:
   tirol:
     addressbase_100896:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 20
       kondition: 2
       laenge_km: 5.3
@@ -16,7 +16,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-neustift-milders-1
     addressbase_100899:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1212
       kondition: 3
       laenge_km: 10.6
@@ -29,7 +29,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-kroessbach-doadleralm-4
     addressbase_102963:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 799
       kondition: 2
       laenge_km: 0.8
@@ -43,7 +43,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ts1-loipe-schneeberglifte
     addressbase_102966:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1205
       laenge_km: 1.0
       merkmale:
@@ -55,7 +55,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/snowfactory-loipe-seefeld
     addressbase_104554:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1659
       kondition: 4
       laenge_km: 3.2
@@ -66,7 +66,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sulztal-loipe-gries
     addressbase_104557:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1577
       kondition: 2
       laenge_km: 1.6
@@ -79,7 +79,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/fischbach-rundloipe-gries
     addressbase_104560:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1562
       kondition: 3
       laenge_km: 1.2
@@ -92,7 +92,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/stiftloipe-gries
     addressbase_105076:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1156
       kondition: 6
       laenge_km: 31.0
@@ -101,7 +101,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ski-trail
     addressbase_105325:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1405
       kondition: 4
       laenge_km: 1.1
@@ -111,11 +111,24 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-innere-pitze
     addressbase_105328:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 7.8
       schwierigkeit: mittel
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
+    addressbase_105427:
+      geprueft_am: '2026-12-10'
+      hoechster_punkt_m: 960
+      kondition: 2
+      laenge_km: 1.7
+      merkmale:
+      - einkehr
+      nachtloipe: false
+      rundkurs: true
+      schwierigkeit: mittel
+      technik: beides
+      technik_note: 3
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/eb2-hoehenloipe-aschinger-alm
     addressbase_20459:
       geprueft_am: '2026-12-09'
       hoechster_punkt_m: 624
@@ -131,7 +144,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/vt1-see-loipe
     addressbase_20460:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 507
       kondition: 2
       laenge_km: 2.5
@@ -144,7 +157,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku1-weissach-i
     addressbase_20461:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 617
       kondition: 4
       laenge_km: 5.9
@@ -158,7 +171,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bh4-panorama-loipe
     addressbase_20464:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 489
       kondition: 2
       laenge_km: 5.2
@@ -171,7 +184,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ni2-jennbach-runde
     addressbase_20465:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 503
       kondition: 5
       laenge_km: 9.6
@@ -209,7 +222,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht4-sonnseit-loipe
     addressbase_20468:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 503
       kondition: 1
       laenge_km: 0.7
@@ -222,7 +235,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku6-morsbach-i
     addressbase_20469:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 638
       kondition: 5
       laenge_km: 9.8
@@ -249,7 +262,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/la1-niederbreitenbach
     addressbase_20471:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 519
       kondition: 1
       laenge_km: 1.8
@@ -262,7 +275,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ni1-sebi-loipe
     addressbase_20472:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 501
       kondition: 1
       laenge_km: 1.1
@@ -275,7 +288,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku3-sparchen-i
     addressbase_20473:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 486
       kondition: 1
       laenge_km: 0.5
@@ -288,7 +301,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku5-endach
     addressbase_20474:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 575
       kondition: 1
       laenge_km: 2.5
@@ -302,7 +315,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc2-dorf-runde
     addressbase_20475:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 628
       kondition: 4
       laenge_km: 2.9
@@ -316,7 +329,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc4-lift-runde
     addressbase_20513:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 846
       kondition: 3
       laenge_km: 2.1
@@ -327,7 +340,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-kelchsau
     addressbase_20514:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 530
       laenge_km: 1.1
       merkmale:
@@ -338,7 +351,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainingsloipe-woergl
     addressbase_20515:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 720
       laenge_km: 3.7
       merkmale:
@@ -349,7 +362,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-itter
     addressbase_20516:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 872
       kondition: 3
       laenge_km: 5.3
@@ -362,7 +375,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/penningberg
     addressbase_20519:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 580
       laenge_km: 7.6
       merkmale:
@@ -373,7 +386,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schneerosental
     addressbase_20520:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 650
       laenge_km: 4.5
       merkmale:
@@ -384,7 +397,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-nachtloipe-zum-schneerosental
     addressbase_20535:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 750
       kondition: 6
       laenge_km: 2.0
@@ -395,7 +408,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainingsloipe
     addressbase_20538:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 687
       kondition: 3
       laenge_km: 5.9
@@ -406,7 +419,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rettenbachloipe
     addressbase_20539:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 670
       kondition: 2
       laenge_km: 3.5
@@ -417,7 +430,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/weitauloipe
     addressbase_20540:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 701
       kondition: 5
       laenge_km: 13.0
@@ -430,7 +443,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sonnenloipe
     addressbase_20541:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 666
       kondition: 1
       laenge_km: 2.5
@@ -441,7 +454,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainings-nachtloipe
     addressbase_20542:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 756
       kondition: 5
       laenge_km: 12.5
@@ -452,7 +465,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bichlachloipe
     addressbase_20543:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 830
       kondition: 4
       laenge_km: 3.1
@@ -465,7 +478,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-gasteig
     addressbase_20544:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 698
       kondition: 1
       laenge_km: 1.7
@@ -479,7 +492,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/laerchenhofloipe
     addressbase_20545:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 2
       laenge_km: 5.6
       merkmale:
@@ -491,7 +504,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/griesenauer-loipe
     addressbase_20546:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 682
       kondition: 1
       laenge_km: 4.5
@@ -504,7 +517,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/erpfendorfer-loipe
     addressbase_20547:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 729
       kondition: 4
       laenge_km: 7.5
@@ -515,7 +528,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/buchbergloipe
     addressbase_20548:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 651
       kondition: 1
       laenge_km: 9.5
@@ -528,7 +541,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kirchdorfer-sonnenloipe
     addressbase_20549:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 700
       kondition: 2
       laenge_km: 7.0
@@ -541,7 +554,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/reithamloipe
     addressbase_20550:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 709
       kondition: 2
       laenge_km: 7.5
@@ -552,7 +565,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/familienloipe
     addressbase_20587:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 803
       kondition: 1
       laenge_km: 1.0
@@ -564,7 +577,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-ellmau
     addressbase_20588:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 700
       kondition: 3
       laenge_km: 5.0
@@ -577,7 +590,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/winklloipe
     addressbase_20627:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 704
       kondition: 2
       laenge_km: 0.9
@@ -589,7 +602,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-dorfbichl-sonnbichl
     addressbase_20629:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 698
       kondition: 1
       laenge_km: 0.9
@@ -600,7 +613,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/panoramaloipe
     addressbase_20631:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 802
       kondition: 3
       laenge_km: 1.2
@@ -613,7 +626,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/blattlloipe
     addressbase_20633:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 940
       kondition: 2
       laenge_km: 1.3
@@ -623,7 +636,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bichlloipe-ellmau
     addressbase_20644:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 690
       kondition: 3
       laenge_km: 9.0
@@ -647,7 +660,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserwinklloipe-start-walchsee-nr-1
     addressbase_20646:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 615
       kondition: 3
       laenge_km: 5.4
@@ -660,7 +673,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hochauloipe-55-km
     addressbase_20647:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 622
       kondition: 3
       laenge_km: 9.0
@@ -673,7 +686,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hochauloipe-9-km
     addressbase_20648:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 690
       kondition: 3
       laenge_km: 5.5
@@ -686,7 +699,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/unterbergloipe
     addressbase_20649:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 641
       kondition: 3
       laenge_km: 11.5
@@ -699,7 +712,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ewigkeitswiesloipe
     addressbase_20650:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 591
       kondition: 1
       laenge_km: 1.4
@@ -712,7 +725,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/niederwiesloipe
     addressbase_20651:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 667
       kondition: 1
       laenge_km: 2.0
@@ -725,7 +738,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kranebittauloipe
     addressbase_20653:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 726
       kondition: 3
       laenge_km: 6.0
@@ -738,7 +751,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lucknerhofloipe
     addressbase_20662:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 724
       kondition: 2
       laenge_km: 15.0
@@ -749,7 +762,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/griesenauloipe
     addressbase_20681:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 698
       kondition: 2
       laenge_km: 2.9
@@ -762,7 +775,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-walchsee
     addressbase_20747:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 825
       kondition: 3
       laenge_km: 5.8
@@ -776,7 +789,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-kitzbuehel
     addressbase_20748:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1302
       kondition: 3
       laenge_km: 2.8
@@ -789,7 +802,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-brixen
     addressbase_20749:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 800
       kondition: 2
       laenge_km: 10.0
@@ -800,7 +813,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipennetz-westendorf-ueber-au-und-unterdorf
     addressbase_20750:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 802
       kondition: 2
       laenge_km: 3.2
@@ -813,7 +826,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufloipe-westendorf-brixen
     addressbase_20755:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 851
       kondition: 3
       laenge_km: 17.9
@@ -826,7 +839,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/brixentaler-langlaufloipe
     addressbase_20770:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 904
       kondition: 1
       laenge_km: 3.0
@@ -837,7 +850,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-steinerhof-freischwimmbad
     addressbase_20790:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 900
       kondition: 2
       laenge_km: 4.0
@@ -859,7 +872,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberau-niederau
     addressbase_20795:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 2
       laenge_km: 6.0
       nachtloipe: false
@@ -880,7 +893,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-muehltal
     addressbase_20797:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 870
       kondition: 2
       laenge_km: 2.3
@@ -891,7 +904,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-bernau
     addressbase_20798:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1216
       kondition: 3
       laenge_km: 6.3
@@ -917,7 +930,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-going-ellmau
     addressbase_20810:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 708
       kondition: 2
       laenge_km: 2.0
@@ -928,15 +941,23 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-schwendt
     addressbase_20811:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 971
       laenge_km: 3.5
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l12-warmingloipe-hochfilzen
+    addressbase_20813:
+      geprueft_am: '2026-12-10'
+      hoechster_punkt_m: 941
+      laenge_km: 3.9
+      nachtloipe: false
+      schwierigkeit: mittel
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l11-halsergrund-loipe
     addressbase_20815:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 769
       laenge_km: 5.1
       nachtloipe: false
@@ -945,7 +966,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l16-strub-loipe-waidring
     addressbase_20817:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 769
       laenge_km: 4.3
       nachtloipe: false
@@ -953,7 +974,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l16-a-steinbergloipe-waidring
     addressbase_20818:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 988
       laenge_km: 9.7
       nachtloipe: false
@@ -961,7 +982,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l142-pass-griessen-loipe-hochfilzen
     addressbase_20820:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 988
       laenge_km: 4.9
       nachtloipe: false
@@ -970,7 +991,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dominik-landertinger-loipe
     addressbase_20821:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 963
       laenge_km: 2.8
       merkmale:
@@ -981,7 +1002,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-hochfilzen
     addressbase_20822:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 910
       laenge_km: 10.8
       nachtloipe: false
@@ -990,7 +1011,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dandlerloipe
     addressbase_20823:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 863
       laenge_km: 1.3
       nachtloipe: false
@@ -998,7 +1019,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l8-verbindungsloipe-reith
     addressbase_20827:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 859
       laenge_km: 9.4
       merkmale:
@@ -1008,7 +1029,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l6-weissachloipe-fieberbrunn-mittel
     addressbase_20872:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 602
       laenge_km: 2.6
       nachtloipe: false
@@ -1017,7 +1038,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/foischingrunde-schneerosental-angerberg
     addressbase_20873:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 630
       laenge_km: 3.3
       nachtloipe: false
@@ -1026,7 +1047,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserblickrunde-schneerosental-angerberg
     addressbase_20877:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 570
       laenge_km: 2.3
       merkmale:
@@ -1037,7 +1058,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mariastein
     addressbase_21292:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1000
       kondition: 2
       laenge_km: 2.0
@@ -1050,7 +1071,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a13-scharnitz-klassik
     addressbase_21314:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1260
       kondition: 2
       laenge_km: 1.6
@@ -1063,7 +1084,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a4-muggenmoos
     addressbase_21338:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1305
       kondition: 3
       laenge_km: 5.0
@@ -1076,7 +1097,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c2-wildmoos
     addressbase_21363:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2269
       kondition: 3
       laenge_km: 5.0
@@ -1089,7 +1110,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rifflseeloipe
     addressbase_21365:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2741
       kondition: 1
       laenge_km: 1.5
@@ -1102,7 +1123,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-am-pitztaler-gletscher-im-herbst-fuer-gruppen-mit-voranmeldung
     addressbase_21366:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1700
       kondition: 4
       laenge_km: 6.8
@@ -1113,7 +1134,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/baerenbadloipe
     addressbase_21367:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1700
       kondition: 4
       laenge_km: 7.5
@@ -1124,7 +1145,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hubertus-loipe-im-naturpark-kaunergrat
     addressbase_21368:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1460
       kondition: 1
       laenge_km: 1.5
@@ -1135,7 +1156,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/neururer-runde
     addressbase_21369:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1305
       kondition: 3
       laenge_km: 4.7
@@ -1146,7 +1167,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/scheibrand-runde
     addressbase_21370:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1418
       kondition: 3
       laenge_km: 5.3
@@ -1159,7 +1180,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/stillebach-runde
     addressbase_21381:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1160
       kondition: 3
       laenge_km: 5.2
@@ -1172,7 +1193,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-alpenbad-a6
     addressbase_21472:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1110
       kondition: 2
       laenge_km: 1.9
@@ -1183,7 +1204,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a8-lehner
     addressbase_21479:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1120
       kondition: 2
       laenge_km: 2.5
@@ -1196,7 +1217,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-weidach-a10
     addressbase_21480:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1030
       kondition: 1
       laenge_km: 1.2
@@ -1209,7 +1230,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a14-baerenwirt
     addressbase_21481:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1200
       kondition: 2
       laenge_km: 1.3
@@ -1222,7 +1243,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b4-skatingzentrum
     addressbase_21482:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1260
       kondition: 3
       laenge_km: 5.0
@@ -1235,7 +1256,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b5-katzenloch
     addressbase_21483:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1210
       kondition: 2
       laenge_km: 2.4
@@ -1246,7 +1267,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b7-panorama
     addressbase_21484:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1390
       kondition: 6
       laenge_km: 7.6
@@ -1259,7 +1280,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b15-hoehenloipe-leutasch-wildmoos
     addressbase_21485:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1390
       kondition: 2
       laenge_km: 2.0
@@ -1272,7 +1293,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c5-kaserwald
     addressbase_21486:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1255
       kondition: 3
       laenge_km: 2.5
@@ -1285,7 +1306,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c10-mundeknie
     addressbase_21488:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 617
       laenge_km: 4.5
       nachtloipe: false
@@ -1294,7 +1315,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-burgschrofen-marathonloipe
     addressbase_21489:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 654
       laenge_km: 2.1
       nachtloipe: false
@@ -1303,7 +1324,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-edenlehen-loipe
     addressbase_21490:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 663
       laenge_km: 0.6
       nachtloipe: false
@@ -1312,7 +1333,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-strasser-loipe
     addressbase_21491:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 632
       laenge_km: 2.1
       nachtloipe: false
@@ -1321,7 +1342,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-durst-loipe
     addressbase_21493:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 612
       laenge_km: 4.0
       nachtloipe: false
@@ -1330,7 +1351,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-hollenzen-loipe
     addressbase_21494:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 615
       laenge_km: 4.2
       nachtloipe: false
@@ -1339,7 +1360,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-schwendau-loipe
     addressbase_21495:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 648
       laenge_km: 1.9
       nachtloipe: false
@@ -1348,7 +1369,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-hochstegen-loipe
     addressbase_21496:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 588
       laenge_km: 5.0
       nachtloipe: false
@@ -1357,7 +1378,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-laimach-loipe
     addressbase_21497:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1019
       laenge_km: 7.1
       nachtloipe: false
@@ -1366,7 +1387,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-ginzling-loipe
     addressbase_21498:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 617
       laenge_km: 1.5
       merkmale:
@@ -1378,7 +1399,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-burgschrofen-nachtloipe
     addressbase_21499:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 617
       laenge_km: 0.9
       merkmale:
@@ -1390,7 +1411,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufen-burgschrofen-sprintloipe
     addressbase_21507:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1310
       kondition: 2
       laenge_km: 1.8
@@ -1403,7 +1424,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a3-torfstich
     addressbase_21508:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1160
       kondition: 2
       laenge_km: 3.0
@@ -1416,7 +1437,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b9-triendlsaege
     addressbase_21598:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1250
       kondition: 1
       laenge_km: 1.0
@@ -1427,7 +1448,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b12-moesern-ortszentrum
     addressbase_21600:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1325
       kondition: 2
       laenge_km: 2.9
@@ -1440,7 +1461,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b13-lottensee-moeserer-see
     addressbase_21603:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1340
       kondition: 1
       laenge_km: 0.5
@@ -1451,7 +1472,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b6-interalpen-zubringer-ost
     addressbase_21604:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1340
       kondition: 3
       laenge_km: 3.0
@@ -1464,7 +1485,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c8-rauthgatter
     addressbase_21639:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1078
       kondition: 1
       laenge_km: 1.5
@@ -1477,7 +1498,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sonnenloipe-sillian
     addressbase_21642:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1156
       laenge_km: 11.2
       merkmale:
@@ -1488,7 +1509,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/grenzloipe
     addressbase_21643:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1075
       kondition: 2
       laenge_km: 3.0
@@ -1501,7 +1522,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rabland-runde
     addressbase_21644:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1070
       laenge_km: 2.3
       nachtloipe: false
@@ -1510,7 +1531,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/strassener-moeser-loipe
     addressbase_21646:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1090
       laenge_km: 2.2
       merkmale:
@@ -1521,7 +1542,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-strassen
     addressbase_21647:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1437
       kondition: 3
       laenge_km: 6.0
@@ -1534,7 +1555,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/villgratental-loipe
     addressbase_21654:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1359
       laenge_km: 6.8
       merkmale:
@@ -1545,7 +1566,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/iselloipe-praegraten
     addressbase_21655:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1330
       laenge_km: 3.3
       merkmale:
@@ -1557,7 +1578,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/unterfeldloipe-praegraten
     addressbase_21656:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1132
       kondition: 3
       laenge_km: 5.0
@@ -1571,7 +1592,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/iselloipe-virgen
     addressbase_21657:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1302
       laenge_km: 1.4
       merkmale:
@@ -1583,7 +1604,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/blusenrunde-praegraten
     addressbase_21658:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1124
       kondition: 4
       laenge_km: 6.2
@@ -1596,7 +1617,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-virgen
     addressbase_21661:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1108
       kondition: 2
       laenge_km: 0.7
@@ -1607,7 +1628,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/habererfeldloipe-virgen
     addressbase_21662:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1407
       laenge_km: 2.5
       merkmale:
@@ -1618,7 +1639,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-panoramaloipe-stroeden
     addressbase_21663:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1435
       laenge_km: 2.1
       nachtloipe: false
@@ -1627,7 +1648,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/panoramaloipe-stroeden
     addressbase_21664:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1506
       kondition: 2
       laenge_km: 2.2
@@ -1640,7 +1661,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tauernhausrunde-matrei
     addressbase_21666:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1096
       kondition: 1
       laenge_km: 0.9
@@ -1651,7 +1672,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-virgen
     addressbase_21675:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 670
       kondition: 1
       laenge_km: 2.1
@@ -1664,7 +1685,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-walchsee
     addressbase_21678:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1522
       kondition: 1
       laenge_km: 0.5
@@ -1678,7 +1699,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-kalstaurer
     addressbase_21679:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1564
       kondition: 3
       laenge_km: 4.2
@@ -1692,7 +1713,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/romantikloipe-kals
     addressbase_21681:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1500
       kondition: 2
       laenge_km: 2.0
@@ -1705,7 +1726,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tauernloipe-kals
     addressbase_21691:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1400
       laenge_km: 6.1
       merkmale:
@@ -1716,7 +1737,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sonnenloipedorferfelder-loipe-kals
     addressbase_21692:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1324
       kondition: 4
       laenge_km: 6.5
@@ -1729,7 +1750,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/promenadenloipe-kals
     addressbase_21695:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1308
       kondition: 2
       laenge_km: 2.1
@@ -1740,7 +1761,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/talblickloipe-kals
     addressbase_21794:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1163
       kondition: 3
       laenge_km: 7.5
@@ -1751,7 +1772,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwarzachloipe-hopfgarten
     addressbase_21795:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1549
       kondition: 5
       laenge_km: 13.0
@@ -1764,7 +1785,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/erlsbachloipe
     addressbase_21799:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1423
       kondition: 3
       laenge_km: 5.6
@@ -1778,7 +1799,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/maria-hilf-loipe
     addressbase_21800:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1388
       kondition: 2
       laenge_km: 2.0
@@ -1791,7 +1812,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sonnenloipe-st-jakob
     addressbase_21801:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1385
       kondition: 1
       laenge_km: 0.4
@@ -1804,7 +1825,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-st-jakob-id
     addressbase_21803:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1384
       kondition: 2
       laenge_km: 2.8
@@ -1818,7 +1839,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwefelbrunnloipe-st-jakob
     addressbase_21804:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1395
       kondition: 4
       laenge_km: 5.0
@@ -1831,7 +1852,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/leonhard-loipe
     addressbase_21831:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1987
       laenge_km: 1.9
       nachtloipe: false
@@ -1849,7 +1870,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/pahlloipe-l9
     addressbase_21833:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1398
       laenge_km: 1.0
       nachtloipe: false
@@ -1858,7 +1879,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/moosloipe-l1
     addressbase_21834:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1398
       laenge_km: 1.3
       nachtloipe: false
@@ -1866,7 +1887,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bichlloipe-l3
     addressbase_21836:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1505
       laenge_km: 1.0
       nachtloipe: false
@@ -1875,7 +1896,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/perdatschloipe-l8
     addressbase_21837:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1875
       laenge_km: 22.4
       nachtloipe: false
@@ -1884,7 +1905,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufroute-schoengampalm-l10
     addressbase_21844:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1270
       kondition: 2
       laenge_km: 2.5
@@ -1895,7 +1916,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/auenloipe-tux-lanersbach
     addressbase_21847:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1368
       kondition: 2
       laenge_km: 2.3
@@ -1906,7 +1927,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/junsloipe
     addressbase_21848:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1410
       kondition: 2
       laenge_km: 3.5
@@ -1917,7 +1938,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/madseitloipe
     addressbase_21849:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1405
       kondition: 3
       laenge_km: 14.3
@@ -1928,7 +1949,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/luggi-gredler-loipe
     addressbase_21966:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1475
       kondition: 2
       laenge_km: 3.9
@@ -1938,7 +1959,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-lackenalm-issalm-l4
     addressbase_21967:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 595
       laenge_km: 1.0
       nachtloipe: false
@@ -1946,7 +1967,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/unterberger-loipe-l3
     addressbase_21968:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 585
       laenge_km: 0.8
       nachtloipe: false
@@ -1954,7 +1975,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/museums-loipe-skating-l6
     addressbase_21969:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1290
       kondition: 1
       laenge_km: 3.8
@@ -1964,7 +1985,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/innertal-funsingau-loipe-l1
     addressbase_21970:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1286
       kondition: 1
       laenge_km: 5.7
@@ -1976,7 +1997,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenachtal-loipe-l2
     addressbase_21971:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1395
       kondition: 2
       laenge_km: 4.2
@@ -1986,7 +2007,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lackenalm-loipe-l3
     addressbase_21972:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 590
       laenge_km: 2.0
       nachtloipe: false
@@ -1994,7 +2015,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/braeufeld-loipe-l2
     addressbase_21973:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 579
       laenge_km: 0.6
       nachtloipe: false
@@ -2002,7 +2023,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/baeckenfeld-loipe-l4
     addressbase_21974:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 585
       laenge_km: 2.0
       nachtloipe: false
@@ -2010,7 +2031,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/zellbergeben-loipe-l5
     addressbase_21975:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 585
       laenge_km: 3.5
       nachtloipe: false
@@ -2018,7 +2039,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/museums-loipe-klassisch-l6
     addressbase_22167:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1950
       kondition: 4
       laenge_km: 10.0
@@ -2028,7 +2049,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-dorfberg
     addressbase_22188:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1411
       laenge_km: 4.2
       merkmale:
@@ -2040,7 +2061,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/biathlonzentrum-wettkampf-und-trainingsloipe
     addressbase_22201:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2031
       kondition: 3
       laenge_km: 4.5
@@ -2053,7 +2074,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obersee-loipe
     addressbase_22225:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 665
       kondition: 3
       laenge_km: 2.4
@@ -2064,7 +2085,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schloss-lengberg-sonnenloipe
     addressbase_22226:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 572
       laenge_km: 1.0
       nachtloipe: false
@@ -2072,7 +2093,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/arena-loipe-skating-l1
     addressbase_22227:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 572
       laenge_km: 1.0
       nachtloipe: false
@@ -2080,7 +2101,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/arena-loipe-klassisch-l1
     addressbase_22271:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1633
       kondition: 2
       laenge_km: 5.5
@@ -2091,7 +2112,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tiroler-loipe-luesens
     addressbase_22272:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1522
       laenge_km: 2.5
       nachtloipe: false
@@ -2099,7 +2120,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-st-sigmund
     addressbase_22273:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1636
       laenge_km: 0.6
       nachtloipe: false
@@ -2107,7 +2128,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainings-loipe-luesens
     addressbase_22323:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1012
       laenge_km: 1.3
       merkmale:
@@ -2117,7 +2138,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberperfuss-aigling
     addressbase_22324:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 862
       laenge_km: 3.2
       merkmale:
@@ -2127,7 +2148,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberperfuss-voelsesgasse
     addressbase_22352:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1651
       laenge_km: 0.8
       nachtloipe: false
@@ -2135,7 +2156,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wasserfall-loipe-luesens
     addressbase_22381:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1695
       laenge_km: 5.0
       nachtloipe: false
@@ -2143,7 +2164,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/waldwegloipe-praxmar-luesens
     addressbase_22423:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1094
       laenge_km: 2.0
       merkmale:
@@ -2153,7 +2174,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-verbindungsloipe-v1
     addressbase_22424:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1026
       laenge_km: 4.6
       nachtloipe: false
@@ -2161,7 +2182,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-thalwald-nr-5
     addressbase_22425:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1106
       laenge_km: 2.0
       nachtloipe: false
@@ -2169,7 +2190,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-uebungsloipe-holzleiten-ue
     addressbase_22427:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1121
       laenge_km: 5.5
       nachtloipe: false
@@ -2177,7 +2198,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-holzleiten-laerchenwiesen-nr-4
     addressbase_22428:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1140
       laenge_km: 8.0
       nachtloipe: false
@@ -2185,7 +2206,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-burkleite-nr-6
     addressbase_22430:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 878
       laenge_km: 1.5
       nachtloipe: false
@@ -2194,7 +2215,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wildermieming-sk4
     addressbase_22432:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 878
       laenge_km: 1.5
       nachtloipe: false
@@ -2203,7 +2224,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wildermieming-uebungsloipe-rodelhuegel-nr-1
     addressbase_22433:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 851
       laenge_km: 1.5
       nachtloipe: false
@@ -2211,7 +2232,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wildermieming-uebungsloipe-affenhausen-nr-2
     addressbase_22434:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1165
       laenge_km: 8.0
       merkmale:
@@ -2221,7 +2242,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-sk1
     addressbase_22435:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 935
       laenge_km: 6.0
       merkmale:
@@ -2231,7 +2252,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mieming-sk2
     addressbase_22436:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 869
       laenge_km: 4.6
       merkmale:
@@ -2242,7 +2263,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mieming-sk3
     addressbase_22437:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 877
       laenge_km: 1.9
       merkmale:
@@ -2253,7 +2274,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mieming-verbindungsloipe-v2
     addressbase_22576:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1950
       laenge_km: 3.4
       merkmale:
@@ -2263,7 +2284,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/maximilianloipe-kuehtai
     addressbase_22577:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1923
       laenge_km: 4.5
       nachtloipe: false
@@ -2272,7 +2293,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bilgeriloipe-kuehtai
     addressbase_22581:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1993
       laenge_km: 2.0
       merkmale:
@@ -2282,7 +2303,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/claudialoipe-kuehtai
     addressbase_22585:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1725
       laenge_km: 5.5
       nachtloipe: false
@@ -2290,7 +2311,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/fernerboden-loipe-luesens
     addressbase_22632:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1422
       laenge_km: 3.5
       nachtloipe: false
@@ -2298,7 +2319,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/arsangsloipe-i-nauders
     addressbase_22633:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1743
       laenge_km: 10.0
       nachtloipe: false
@@ -2307,7 +2328,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwarzer-see
     addressbase_22634:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1272
       kondition: 4
       laenge_km: 1.1
@@ -2334,7 +2355,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wiesenfleck
     addressbase_22639:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1552
       laenge_km: 8.0
       nachtloipe: false
@@ -2343,7 +2364,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/moasloipe-nauders
     addressbase_22640:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1451
       laenge_km: 6.5
       merkmale:
@@ -2354,7 +2375,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/reschenloipe
     addressbase_22641:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1640
       laenge_km: 3.0
       nachtloipe: false
@@ -2376,7 +2397,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/aschauerloipe
     addressbase_22690:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1294
       kondition: 2
       laenge_km: 1.0
@@ -2389,7 +2410,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-kaser-runde-kaunertal
     addressbase_22823:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1068
       laenge_km: 6.5
       merkmale:
@@ -2400,7 +2421,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s1-dorfloipe-steinberg
     addressbase_22880:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1725
       laenge_km: 11.0
       merkmale:
@@ -2411,7 +2432,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sport-loipe-luesens
     addressbase_22900:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 745
       kondition: 2
       laenge_km: 5.3
@@ -2422,7 +2443,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schattseitloipe
     addressbase_22902:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 768
       kondition: 1
       laenge_km: 5.9
@@ -2435,7 +2456,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sunnseitloipe
     addressbase_22921:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1190
       laenge_km: 1.0
       nachtloipe: false
@@ -2443,7 +2464,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-gries-im-sellrain
     addressbase_22931:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 996
       laenge_km: 5.8
       nachtloipe: false
@@ -2451,7 +2472,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-golfloipe
     addressbase_22935:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 904
       laenge_km: 7.7
       merkmale:
@@ -2461,7 +2482,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-natters-neu-goetzens
     addressbase_22950:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1520
       kondition: 3
       laenge_km: 4.1
@@ -2474,7 +2495,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/moosrunde-matrei
     addressbase_22983:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1685
       laenge_km: 8.2
       nachtloipe: false
@@ -2482,7 +2503,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-hochfuegen
     addressbase_23070:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1800
       laenge_km: 2.5
       nachtloipe: false
@@ -2490,7 +2511,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-st-christoph
     addressbase_23074:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1200
       laenge_km: 2.0
       nachtloipe: false
@@ -2498,7 +2519,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-reit
     addressbase_23075:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1200
       laenge_km: 1.5
       nachtloipe: false
@@ -2506,7 +2527,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-pofel-runde
     addressbase_23140:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1286
       kondition: 3
       laenge_km: 1.2
@@ -2517,7 +2538,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/boden-runde
     addressbase_23228:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 860
       laenge_km: 7.2
       merkmale:
@@ -2527,7 +2548,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-vomperberg
     addressbase_23255:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1230
       laenge_km: 27.0
       nachtloipe: false
@@ -2536,7 +2557,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-hinterriss
     addressbase_23256:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1490
       laenge_km: 2.3
       nachtloipe: false
@@ -2544,7 +2565,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-hochpillberg-grafenast-naunz
     addressbase_23327:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1315
       kondition: 6
       laenge_km: 3.6
@@ -2555,7 +2576,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c7-bichlwald
     addressbase_23397:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 867
       laenge_km: 0.5
       merkmale:
@@ -2566,7 +2587,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/7-beleuchteter-rundkurs-waldrast
     addressbase_23398:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 868
       laenge_km: 6.7
       nachtloipe: false
@@ -2574,7 +2595,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/9-rundkurs-ehenbichler-feld
     addressbase_23399:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 907
       laenge_km: 2.1
       merkmale:
@@ -2585,7 +2606,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundkurs-hoefener-feld
     addressbase_23401:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 903
       laenge_km: 2.2
       merkmale:
@@ -2595,7 +2616,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/12-rundkurs-weissenbach-moosberg
     addressbase_23403:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 926
       laenge_km: 14.8
       merkmale:
@@ -2605,7 +2626,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/11-rundkurs-weissenbach-lech
     addressbase_23405:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 838
       laenge_km: 8.2
       nachtloipe: false
@@ -2613,7 +2634,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/5-rundkurs-pinswang
     addressbase_23410:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 867
       laenge_km: 5.1
       merkmale:
@@ -2623,7 +2644,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/1-rundkurs-ranzental-loipe
     addressbase_23414:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 848
       laenge_km: 3.2
       merkmale:
@@ -2633,7 +2654,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/4-musau-oberletzen
     addressbase_23415:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 843
       laenge_km: 6.1
       merkmale:
@@ -2666,7 +2687,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rossbachloipe
     addressbase_23504:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 550
       laenge_km: 6.4
       nachtloipe: false
@@ -2685,7 +2706,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserwinklloipe-schwendt
     addressbase_23508:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 6
       laenge_km: 21.5
       nachtloipe: false
@@ -2695,7 +2716,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiserwinklloipe
     addressbase_23521:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 560
       laenge_km: 6.1
       nachtloipe: false
@@ -2716,7 +2737,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht2-dorf-loipe
     addressbase_23526:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 612
       kondition: 3
       laenge_km: 2.0
@@ -2730,7 +2751,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bh3-sprint-loipe
     addressbase_23527:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 588
       kondition: 1
       laenge_km: 2.5
@@ -2757,7 +2778,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ht1-uebungs-loipe
     addressbase_23529:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 506
       kondition: 1
       laenge_km: 0.8
@@ -2768,7 +2789,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku4-sparchen-ii
     addressbase_23530:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 611
       kondition: 3
       laenge_km: 2.5
@@ -2782,7 +2803,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc3-ganzer-runde
     addressbase_23531:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 497
       kondition: 1
       laenge_km: 0.7
@@ -2793,7 +2814,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku2-weissach-ii
     addressbase_23533:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 568
       laenge_km: 2.0
       nachtloipe: false
@@ -2801,7 +2822,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-ried
     addressbase_23534:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 693
       laenge_km: 2.0
       nachtloipe: false
@@ -2809,7 +2830,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-fuegenberg
     addressbase_23535:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 559
       laenge_km: 1.7
       nachtloipe: false
@@ -2817,7 +2838,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-uderns
     addressbase_23537:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 528
       kondition: 1
       laenge_km: 1.6
@@ -2830,7 +2851,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ku7-morsbach-ii
     addressbase_23622:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 860
       laenge_km: 1.6
       nachtloipe: false
@@ -2838,7 +2859,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hauswies-runde
     addressbase_23623:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 905
       laenge_km: 35.9
       nachtloipe: false
@@ -2846,7 +2867,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/route-36
     addressbase_23624:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 916
       laenge_km: 9.0
       nachtloipe: false
@@ -2854,7 +2875,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kloo-ascher-runde
     addressbase_23625:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 864
       laenge_km: 6.4
       nachtloipe: false
@@ -2862,7 +2883,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nessler-runde
     addressbase_23626:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 848
       laenge_km: 8.2
       nachtloipe: false
@@ -2870,7 +2891,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bayrischzell-stocker-runde
     addressbase_23627:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 827
       laenge_km: 11.0
       nachtloipe: false
@@ -2878,7 +2899,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bayrischzell-geitau-bayrischzell
     addressbase_23628:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 810
       laenge_km: 1.8
       nachtloipe: false
@@ -2886,7 +2907,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/melkstatt-runde
     addressbase_23657:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1279
       kondition: 5
       laenge_km: 1.3
@@ -2897,14 +2918,14 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-hoelle-runde-kaunertal
     addressbase_23660:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 3.7
       nachtloipe: false
       schwierigkeit: leicht
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-aschau-stumm
     addressbase_23662:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1272
       kondition: 3
       laenge_km: 1.0
@@ -2915,7 +2936,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-moos-runde-kaunertal
     addressbase_23668:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1315
       kondition: 3
       laenge_km: 3.1
@@ -2928,7 +2949,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c6-buchen
     addressbase_23746:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 928
       laenge_km: 6.4
       merkmale:
@@ -2938,7 +2959,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufzentrum-rinn-panoramaloipe
     addressbase_23793:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 769
       kondition: 1
       laenge_km: 1.3
@@ -2952,7 +2973,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kramerhofloipe
     addressbase_23812:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1451
       laenge_km: 1.2
       merkmale:
@@ -2962,7 +2983,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-hochpillberg-grafenast-berau
     addressbase_23825:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 867
       laenge_km: 2.2
       nachtloipe: false
@@ -2970,14 +2991,14 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l5-verbindungsloipe-st-ulrich-st-jakob
     addressbase_23837:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.0
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l15-b-uebungsloipe-waidring
     addressbase_23858:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 593
       laenge_km: 0.8
       nachtloipe: false
@@ -2985,7 +3006,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/unterberger-loipe-skating-l3
     addressbase_23862:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 689
       kondition: 5
       laenge_km: 10.5
@@ -2996,7 +3017,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lengberg-noersach-runde
     addressbase_23877:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 954
       laenge_km: 1.4
       nachtloipe: false
@@ -3005,7 +3026,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-auerfeldweg
     addressbase_23890:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 999
       laenge_km: 3.8
       merkmale:
@@ -3015,7 +3036,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/6-sonnenloipe-musteralpe
     addressbase_24004:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 6
       laenge_km: 39.2
       nachtloipe: false
@@ -3025,34 +3046,34 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tiroler-zugspitz-arena-loipe
     addressbase_24005:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.4
       nachtloipe: false
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c3-anschluss-laerchenwaldloipe-ehrwald
     addressbase_24006:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 4.3
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a5-moosloipe-ehrwald
     addressbase_24007:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.3
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a6-weidachloipe-ehrwald
     addressbase_24008:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.8
       nachtloipe: false
       schwierigkeit: schwer
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c3-laerchenwaldloipe-ehrwald
     addressbase_24009:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 3.8
       merkmale:
       - kunstschnee
@@ -3062,21 +3083,21 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a3-golfloipe-einstieg-lermoos
     addressbase_24010:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.7
       nachtloipe: false
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b4-zugspitzloipe-ehrwald
     addressbase_24011:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.3
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a8-ponoefenloipe-ehrwald
     addressbase_24026:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.8
       nachtloipe: false
       rundkurs: true
@@ -3084,7 +3105,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a4-sonnenspitzloipe-biberwier
     addressbase_24028:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 5.9
       merkmale:
       - einkehr
@@ -3094,7 +3115,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b1-weissenseeloipe-biberwier
     addressbase_24029:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1129
       kondition: 4
       laenge_km: 3.9
@@ -3107,7 +3128,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b10-braendleloipe-laehn
     addressbase_24030:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 5.2
       merkmale:
       - einkehr
@@ -3116,7 +3137,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a1-tummebichlloipe-lermoos
     addressbase_24031:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1357
       kondition: 3
       laenge_km: 3.5
@@ -3129,7 +3150,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b23-loipe-kelmen-namlos
     addressbase_24032:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1290
       kondition: 3
       laenge_km: 1.1
@@ -3142,7 +3163,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b20-resswaldloipe-berwang
     addressbase_24033:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1055
       kondition: 4
       laenge_km: 6.4
@@ -3155,7 +3176,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b11-plattenloipe-bichlbach-heiterwang-am-see
     addressbase_24034:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1322
       kondition: 2
       laenge_km: 2.6
@@ -3166,7 +3187,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a20-moosloipe-berwang
     addressbase_24035:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 990
       kondition: 2
       laenge_km: 1.7
@@ -3179,7 +3200,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a16-seeloipe-heiterwang-am-see
     addressbase_24036:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1362
       kondition: 1
       laenge_km: 1.4
@@ -3190,7 +3211,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a23-kelmerfeld-loipe-namlos
     addressbase_24037:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1114
       kondition: 2
       laenge_km: 3.7
@@ -3203,7 +3224,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c10-maehbergloipe-bichlbach
     addressbase_24038:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1396
       kondition: 3
       laenge_km: 5.8
@@ -3216,7 +3237,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b13-wiesenloipe-berwang-rinnen
     addressbase_24039:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 5.1
       merkmale:
       - einkehr
@@ -3225,7 +3246,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a1-tummebichlloipe-variante-rot
     addressbase_24040:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1002
       kondition: 2
       laenge_km: 2.7
@@ -3238,21 +3259,21 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a14-grundbachloipe-heiterwang-am-see
     addressbase_24041:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 4.6
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a2-via-claudia-loipe-einstieg-sporthotel-zugspitze
     addressbase_24042:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.2
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a7-rossmoosloipe-ehrwald
     addressbase_24043:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1091
       kondition: 1
       laenge_km: 1.2
@@ -3265,14 +3286,14 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a18-oberfeldloipe-bichlbach
     addressbase_24044:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 4.6
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a2-via-claudia-loipe-biberwier-lermoos
     addressbase_24045:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1042
       kondition: 3
       laenge_km: 3.0
@@ -3285,7 +3306,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a13-rauthloipe-heiterwang-am-see
     addressbase_24046:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 988
       kondition: 2
       laenge_km: 4.1
@@ -3298,7 +3319,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a15-moosloipe-heiterwanger-see
     addressbase_24047:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1086
       kondition: 2
       laenge_km: 5.1
@@ -3311,7 +3332,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a11-zunftwanderloipe-bichlbach
     addressbase_24048:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 3
       laenge_km: 3.8
       merkmale:
@@ -3324,7 +3345,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/golf-rundloipe-ehrwald-lermoos
     addressbase_24049:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1074
       kondition: 2
       laenge_km: 1.7
@@ -3336,7 +3357,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a12-muehlbachloipe-bichlbach
     addressbase_24050:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.0
       merkmale:
       - einkehr
@@ -3345,7 +3366,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a17-dorfloipe-heiterwang
     addressbase_24284:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1119
       kondition: 2
       laenge_km: 1.8
@@ -3356,7 +3377,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/steeger-dorfrunde
     addressbase_24286:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1096
       kondition: 3
       laenge_km: 4.1
@@ -3367,7 +3388,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/holzgau-schoenau-runde
     addressbase_24287:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1068
       kondition: 3
       laenge_km: 4.4
@@ -3378,7 +3399,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bacher-feldrunde
     addressbase_24289:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1039
       kondition: 2
       laenge_km: 2.5
@@ -3389,7 +3410,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elbigenalp-dorf-koeglen-runde
     addressbase_24295:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1275
       kondition: 2
       laenge_km: 2.3
@@ -3400,7 +3421,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/panoramaloipe-gehrwald-hinterhornbach
     addressbase_24296:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1094
       kondition: 2
       laenge_km: 1.9
@@ -3411,7 +3432,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/holzgau-langerfeld-runde
     addressbase_24299:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1020
       kondition: 2
       laenge_km: 2.6
@@ -3422,7 +3443,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/haeselgehr-luxnach-runde
     addressbase_24301:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1115
       kondition: 2
       laenge_km: 2.0
@@ -3433,7 +3454,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/steeg-dickenau-runde
     addressbase_24302:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 977
       laenge_km: 2.6
       nachtloipe: false
@@ -3442,7 +3463,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elmen-obere-feldrunde
     addressbase_24303:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1015
       kondition: 3
       laenge_km: 5.1
@@ -3453,7 +3474,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/haeselgehr-auweg-runde
     addressbase_24305:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1353
       kondition: 3
       laenge_km: 3.4
@@ -3464,7 +3485,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/gramaiser-rundloipe
     addressbase_24309:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1043
       laenge_km: 1.1
       nachtloipe: false
@@ -3473,7 +3494,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elbigenalp-gruenauer-runde
     addressbase_24310:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 964
       kondition: 2
       laenge_km: 1.9
@@ -3484,7 +3505,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/stanzach-rauth-runde
     addressbase_24311:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 2
       laenge_km: 2.9
       nachtloipe: false
@@ -3494,7 +3515,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elbigenalp-gibler-feldrunde
     addressbase_24312:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 966
       kondition: 1
       laenge_km: 1.4
@@ -3505,7 +3526,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/vorderhornbach-kleine-feldrunde
     addressbase_24333:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1099
       kondition: 2
       laenge_km: 2.9
@@ -3516,7 +3537,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bach-kramadach-runde
     addressbase_24397:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1335
       kondition: 2
       laenge_km: 2.9
@@ -3529,7 +3550,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b3-wildmoos-see
     addressbase_24416:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1340
       kondition: 1
       laenge_km: 0.4
@@ -3540,7 +3561,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b8-interalpen-zubringer-west
     addressbase_24418:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1330
       kondition: 3
       laenge_km: 3.5
@@ -3553,7 +3574,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c11-lottensee
     addressbase_24430:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1111
       kondition: 1
       laenge_km: 1.9
@@ -3564,7 +3585,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/holzgau-duernau-runde
     addressbase_24432:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1055
       kondition: 2
       laenge_km: 2.1
@@ -3575,7 +3596,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bach-obergiblen-runde
     addressbase_24433:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 945
       laenge_km: 3.4
       nachtloipe: false
@@ -3584,7 +3605,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/stanzach-oberau-runde
     addressbase_24435:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1171
       kondition: 4
       laenge_km: 6.3
@@ -3595,7 +3616,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hinterhornbach-grosse-draehuetten-runde
     addressbase_24437:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1348
       laenge_km: 1.3
       nachtloipe: false
@@ -3604,7 +3625,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/boden-angerletal-loipe
     addressbase_24544:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 4.0
       nachtloipe: false
       rundkurs: true
@@ -3612,7 +3633,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-schmirn-kasern
     addressbase_24550:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1680
       kondition: 3
       laenge_km: 4.0
@@ -3625,7 +3646,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-bergeralm-noesslachhuette
     addressbase_24556:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1520
       kondition: 3
       laenge_km: 6.0
@@ -3636,7 +3657,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-schmirn-toldern
     addressbase_24557:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1544
       laenge_km: 2.2
       nachtloipe: false
@@ -3645,7 +3666,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wildlahner-schmirn
     addressbase_24559:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1280
       kondition: 2
       laenge_km: 7.1
@@ -3657,7 +3678,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/6-skating-loipe-gschnitz
     addressbase_24560:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1252
       kondition: 1
       laenge_km: 2.6
@@ -3670,7 +3691,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-stauden
     addressbase_24573:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1285
       kondition: 1
       laenge_km: 2.0
@@ -3683,7 +3704,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/4-sonnen-und-uebungsloipe-gschnitz
     addressbase_24617:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 889
       laenge_km: 0.7
       nachtloipe: false
@@ -3691,14 +3712,14 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberperfuss-kammerland
     addressbase_24640:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1199
       nachtloipe: false
       rundkurs: true
       schwierigkeit: schwer
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/euroloppet-ganghoferlauf-skating-22-km
     addressbase_24651:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1392
       laenge_km: 6.6
       nachtloipe: false
@@ -3707,7 +3728,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-fiolrunde
     addressbase_24652:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1393
       laenge_km: 7.8
       nachtloipe: false
@@ -3716,7 +3737,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-gailrunde
     addressbase_24657:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1412
       laenge_km: 4.1
       merkmale:
@@ -3727,7 +3748,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schwalenrunde
     addressbase_24658:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1494
       laenge_km: 7.6
       nachtloipe: false
@@ -3736,7 +3757,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-leitertalrunde
     addressbase_24725:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1426
       kondition: 3
       laenge_km: 5.0
@@ -3746,7 +3767,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-dorfrunde
     addressbase_24726:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.8
       merkmale:
       - kunstschnee
@@ -3756,7 +3777,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-aufwaermrunde
     addressbase_24886:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 898
       laenge_km: 2.8
       merkmale:
@@ -3766,7 +3787,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/13-verbindungsloipe-weissenbach-hoefen
     addressbase_25015:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1190
       laenge_km: 2.0
       nachtloipe: false
@@ -3774,7 +3795,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wellnesspark-pettneu-mit-nachtlanglauf
     addressbase_25042:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1552
       laenge_km: 6.9
       nachtloipe: false
@@ -3783,7 +3804,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kartitsch-schoentalrunde
     addressbase_25044:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1540
       laenge_km: 2.8
       nachtloipe: false
@@ -3801,7 +3822,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obertilliach-kartitscher-sattel-runde
     addressbase_25077:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 900
       laenge_km: 5.7
       nachtloipe: false
@@ -3810,7 +3831,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/streinalm-runde
     addressbase_25447:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1380
       laenge_km: 20.5
       merkmale:
@@ -3821,7 +3842,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/katzenkopf-runde
     addressbase_25448:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1340
       laenge_km: 60.0
       merkmale:
@@ -3832,7 +3853,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaiser-max-runde-klassisch-skating
     addressbase_25451:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1325
       kondition: 3
       laenge_km: 2.5
@@ -3845,7 +3866,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b10-moeserer-see
     addressbase_25453:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 6
       laenge_km: 53.3
       merkmale:
@@ -3857,7 +3878,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/adventure-run-klassisch-skating
     addressbase_25496:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 838
       laenge_km: 0.4
       nachtloipe: false
@@ -3865,7 +3886,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/2-verbindungsloipe-vils-musau
     addressbase_25498:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 870
       laenge_km: 2.7
       nachtloipe: false
@@ -3873,7 +3894,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/8-pfannenrunde
     addressbase_25500:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 922
       laenge_km: 2.8
       merkmale:
@@ -3883,7 +3904,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/15-verbindungsloipe-hoefen-waengle
     addressbase_25503:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 876
       laenge_km: 2.7
       merkmale:
@@ -3893,7 +3914,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/16-rundkurs-waengler-feld
     addressbase_25504:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 867
       laenge_km: 2.7
       nachtloipe: false
@@ -3901,7 +3922,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/17-loipe-rundkurs-lechaschauer-feld
     addressbase_25510:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 595
       kondition: 2
       laenge_km: 1.1
@@ -3914,7 +3935,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sc3a-beleuchtete-beschneite-ganzer-runde
     addressbase_25519:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 5.9
       nachtloipe: false
       rundkurs: true
@@ -3938,7 +3959,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenwies-loipe
     addressbase_25561:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 869
       laenge_km: 2.8
       merkmale:
@@ -3956,7 +3977,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/imsterau-loipe
     addressbase_25640:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 983
       kondition: 6
       laenge_km: 6.0
@@ -3969,7 +3990,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-fuchs-brand
     addressbase_25641:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 999
       kondition: 4
       laenge_km: 7.0
@@ -3983,7 +4004,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/seeloipe-oberautal
     addressbase_25644:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 951
       laenge_km: 3.0
       merkmale:
@@ -3994,7 +4015,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/m3-loipe-laerchenwiese
     addressbase_25667:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 552
       laenge_km: 9.6
       nachtloipe: false
@@ -4002,7 +4023,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-stumm
     addressbase_25968:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1523
       kondition: 2
       laenge_km: 23.0
@@ -4013,7 +4034,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/grenzlandloipe
     addressbase_25980:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 805
       laenge_km: 1.0
       merkmale:
@@ -4023,7 +4044,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-oberperfuss-huebe
     addressbase_26005:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1430
       kondition: 3
       laenge_km: 3.1
@@ -4036,7 +4057,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kapellen-runde
     addressbase_26006:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1410
       kondition: 3
       laenge_km: 1.0
@@ -4050,7 +4071,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nachtloipe-stillebach
     addressbase_26020:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.0
       nachtloipe: false
       rundkurs: true
@@ -4058,7 +4079,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l81-bodenfeld-loipe-fieberbrunn
     addressbase_26046:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 950
       laenge_km: 0.5
       merkmale:
@@ -4069,7 +4090,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/m6-uebungsloipe-maurach
     addressbase_26047:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 962
       kondition: 4
       laenge_km: 3.5
@@ -4083,7 +4104,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/panoramaloipe-maurach-pertisau
     addressbase_26049:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 974
       kondition: 2
       laenge_km: 3.5
@@ -4097,7 +4118,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-pertisau
     addressbase_26050:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1097
       laenge_km: 4.5
       merkmale:
@@ -4108,7 +4129,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s4-panoramarunde
     addressbase_26052:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1090
       laenge_km: 7.0
       merkmale:
@@ -4119,7 +4140,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s2-guffertloipe
     addressbase_26053:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1150
       kondition: 4
       laenge_km: 7.0
@@ -4132,7 +4153,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/p5-loipe-tristenau
     addressbase_26054:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1076
       laenge_km: 3.0
       nachtloipe: false
@@ -4141,7 +4162,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s3-loipe-pulverer-mahd
     addressbase_26056:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1076
       kondition: 5
       laenge_km: 6.5
@@ -4152,7 +4173,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s5-pulverer-mahd-runde
     addressbase_26057:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1165
       kondition: 5
       laenge_km: 10.0
@@ -4166,7 +4187,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/p4-gerntal
     addressbase_26058:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 572
       laenge_km: 3.0
       merkmale:
@@ -4177,7 +4198,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/w1-loipe-buchbergl
     addressbase_26128:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1300
       kondition: 3
       laenge_km: 0.8
@@ -4187,7 +4208,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenachtal-loipe-l-25
     addressbase_26523:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2618
       kondition: 2
       laenge_km: 2.0
@@ -4200,7 +4221,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-gamsgarten-am-stubaier-gletscher
     addressbase_26605:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 977
       kondition: 2
       laenge_km: 2.9
@@ -4211,7 +4232,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/moosrunde-9
     addressbase_26626:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1240
       kondition: 4
       laenge_km: 3.4
@@ -4224,7 +4245,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-falbeson-mittelschwierig-7
     addressbase_26648:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1211
       kondition: 2
       laenge_km: 2.2
@@ -4265,7 +4286,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/talloipe-neustift-doadleralm-und-zurueck-1
     addressbase_26667:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 916
       kondition: 2
       laenge_km: 1.9
@@ -4276,7 +4297,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-medrazer-runde-2
     addressbase_26754:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.4
       nachtloipe: false
       rundkurs: true
@@ -4284,14 +4305,14 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/peternhof-uebungsrunde
     addressbase_26757:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 5.0
       nachtloipe: false
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/zwei-laender-loipe
     addressbase_26758:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 844
       laenge_km: 5.9
       merkmale:
@@ -4301,7 +4322,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l61-weissachloipe-fieberbrunn-leicht
     addressbase_26760:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 837
       laenge_km: 4.6
       nachtloipe: false
@@ -4309,7 +4330,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l101-dandlerloipe-leicht-fieberbrunn
     addressbase_26765:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 862
       kondition: 4
       laenge_km: 5.9
@@ -4320,7 +4341,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ursprung-runde
     addressbase_26779:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 869
       laenge_km: 2.8
       merkmale:
@@ -4330,7 +4351,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-wildermieming-sk5
     addressbase_26806:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 927
       kondition: 3
       laenge_km: 4.2
@@ -4341,7 +4362,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kurzer-grund
     addressbase_26816:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1667
       laenge_km: 5.5
       merkmale:
@@ -4353,7 +4374,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l5-galtuer-wirl-loipe
     addressbase_26902:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1396
       kondition: 2
       laenge_km: 5.0
@@ -4366,7 +4387,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l1-ischgl-loipe
     addressbase_26903:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1470
       laenge_km: 5.5
       nachtloipe: false
@@ -4375,7 +4396,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l2-mathon-loipe
     addressbase_26904:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1551
       kondition: 3
       laenge_km: 5.0
@@ -4386,7 +4407,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l3-wald-loipe
     addressbase_26905:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1566
       laenge_km: 2.1
       nachtloipe: false
@@ -4395,7 +4416,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tschafein-loipe
     addressbase_26912:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1761
       laenge_km: 9.5
       nachtloipe: false
@@ -4404,7 +4425,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l8-loipe-sedlsee
     addressbase_26917:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1854
       laenge_km: 11.5
       merkmale:
@@ -4415,7 +4436,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/zeinis-kops-loipe
     addressbase_27001:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 687
       kondition: 1
       laenge_km: 1.2
@@ -4426,7 +4447,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfrunde-oberndorf
     addressbase_27010:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 741
       kondition: 5
       laenge_km: 1.2
@@ -4439,7 +4460,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainingsloipe-reitham
     addressbase_27021:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1014
       kondition: 2
       laenge_km: 2.0
@@ -4450,14 +4471,14 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/haeselgehr-feldrunde
     addressbase_27023:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 12.0
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-stanzertal-skating
     addressbase_27024:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 971
       kondition: 1
       laenge_km: 0.7
@@ -4468,7 +4489,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elmen-klimm-runde
     addressbase_27025:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2077
       laenge_km: 2.0
       merkmale:
@@ -4479,7 +4500,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dammloipe-silvretta-bielerhoehe
     addressbase_27026:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1993
       laenge_km: 0.9
       merkmale:
@@ -4490,7 +4511,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s-b5-madlenerhaus-loipe-klein
     addressbase_27027:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2056
       laenge_km: 2.1
       merkmale:
@@ -4501,7 +4522,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s-b3-silvretta-hoehenloipe-mittel
     addressbase_27028:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2056
       laenge_km: 4.0
       merkmale:
@@ -4512,7 +4533,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/silvretta-hoehenloipe-s-b4
     addressbase_27029:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2037
       laenge_km: 0.6
       merkmale:
@@ -4523,7 +4544,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s-b2-silvretta-hoehenloipe-klein
     addressbase_27030:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1992
       laenge_km: 1.1
       merkmale:
@@ -4534,7 +4555,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s-b6-madlenerhaus-loipe-mittel
     addressbase_27031:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1992
       laenge_km: 2.0
       merkmale:
@@ -4545,7 +4566,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s-b7-madlenerhaus-loipe-gross
     addressbase_27034:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 960
       laenge_km: 4.2
       nachtloipe: false
@@ -4554,7 +4575,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/martinauer-runde
     addressbase_27035:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 966
       kondition: 4
       laenge_km: 5.7
@@ -4565,7 +4586,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/vorderhornbach-grosse-feldrunde
     addressbase_27036:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1744
       kondition: 4
       laenge_km: 5.7
@@ -4576,7 +4597,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/warth-falkenkopf-koerbersee-runde
     addressbase_27037:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1676
       kondition: 3
       laenge_km: 3.3
@@ -4587,7 +4608,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/warth-simmel-runde
     addressbase_27038:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 640
       laenge_km: 0.8
       merkmale:
@@ -4600,7 +4621,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-angerberg-uebungsloipe
     addressbase_27039:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 640
       laenge_km: 1.1
       merkmale:
@@ -4613,7 +4634,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-angerberg-trainingsloipe-leicht
     addressbase_27040:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 640
       laenge_km: 0.5
       merkmale:
@@ -4625,7 +4646,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-angerberg-schleife-felderer
     addressbase_27041:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 650
       laenge_km: 1.3
       merkmale:
@@ -4638,7 +4659,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-angerberg-trainingsloipe-schwer
     addressbase_27042:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 650
       laenge_km: 0.6
       merkmale:
@@ -4649,7 +4670,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipenzentrum-angerberg-schleife-schmulch
     addressbase_27043:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1663
       kondition: 1
       laenge_km: 1.5
@@ -4660,7 +4681,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/warth-kalbelesee-runde
     addressbase_27044:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1604
       kondition: 1
       laenge_km: 1.0
@@ -4671,7 +4692,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/warth-jaegeralpe-runde
     addressbase_27045:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1140
       kondition: 1
       laenge_km: 1.4
@@ -4682,21 +4703,21 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hinterhornbach-kleine-draehuetten-runde
     addressbase_27058:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.5
       nachtloipe: false
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufroute-thaina-i-nauders
     addressbase_27059:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.0
       nachtloipe: false
       schwierigkeit: schwer
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufroute-norbertshoehe-i-nauders
     addressbase_27060:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 3.0
       merkmale:
       - einkehr
@@ -4705,7 +4726,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/libaneresloipe-i-nauders
     addressbase_27070:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 1
       laenge_km: 1.2
       merkmale:
@@ -4716,14 +4737,14 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a3-golf-rundloipe-kleine-runde
     addressbase_27078:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 1.0
       nachtloipe: false
       schwierigkeit: mittel
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-oberdorf-i-nauders
     addressbase_27293:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 687
       kondition: 1
       laenge_km: 3.4
@@ -4736,7 +4757,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/ortsloipe-reith-im-alpbachtal
     addressbase_27294:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1133
       kondition: 6
       laenge_km: 5.2
@@ -4749,7 +4770,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/luegergrabenloipe-inneralpbach
     addressbase_27302:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 573
       kondition: 4
       laenge_km: 4.1
@@ -4762,7 +4783,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/reintalerseenloipe-kramsach
     addressbase_27304:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 532
       kondition: 2
       laenge_km: 7.1
@@ -4773,7 +4794,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/gruensbachloipe-muenster
     addressbase_27305:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 918
       kondition: 1
       laenge_km: 1.2
@@ -4786,7 +4807,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dorfloipe-brandenberg
     addressbase_27306:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 919
       kondition: 4
       laenge_km: 5.3
@@ -4799,7 +4820,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/audoerflloipe-brandenberg
     addressbase_27307:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 618
       kondition: 3
       laenge_km: 14.6
@@ -4810,7 +4831,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenauer-loipe-breitenbach
     addressbase_27308:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 951
       kondition: 3
       laenge_km: 2.7
@@ -4836,7 +4857,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/greitergrabenloipe-inneralpbach
     addressbase_27310:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 917
       kondition: 2
       laenge_km: 2.9
@@ -4849,7 +4870,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenauloipe-brandenberg
     addressbase_27325:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 968
       kondition: 3
       laenge_km: 5.4
@@ -4862,7 +4883,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/obergruendlloipe-brandenberg
     addressbase_27550:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 2.0
       nachtloipe: false
       rundkurs: true
@@ -4870,7 +4891,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s7-uebungsloipe-steinberg
     addressbase_27553:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1080
       kondition: 3
       laenge_km: 3.5
@@ -4881,7 +4902,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/s6-saugrabenrunde
     addressbase_27566:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1624
       laenge_km: 1.3
       merkmale:
@@ -4892,7 +4913,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l61-fis-sprintloipe
     addressbase_27571:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1633
       laenge_km: 3.7
       merkmale:
@@ -4903,7 +4924,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l6-fis-rennloipe
     addressbase_27572:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1624
       laenge_km: 3.2
       merkmale:
@@ -4914,7 +4935,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l63-fis-guggermuehlloipe
     addressbase_27573:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1624
       laenge_km: 2.5
       merkmale:
@@ -4925,7 +4946,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l62-fis-panoramaloipe-galtuer
     addressbase_27633:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 844
       kondition: 3
       laenge_km: 3.9
@@ -4949,7 +4970,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wolfseggloipe
     addressbase_27639:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1495
       kondition: 1
       laenge_km: 1.5
@@ -4960,7 +4981,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-hintertux
     addressbase_27672:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 783
       kondition: 1
       laenge_km: 1.0
@@ -4984,7 +5005,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-blattlloipe-schwendterloipe
     addressbase_27710:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1491
       kondition: 2
       laenge_km: 3.3
@@ -4995,7 +5016,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/skatingloipe-schmirn-toldern
     addressbase_27729:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1715
       kondition: 3
       laenge_km: 5.0
@@ -5008,7 +5029,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/matreier-ochsenalm-hoehenloipe
     addressbase_27733:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1878
       kondition: 1
       laenge_km: 0.5
@@ -5021,7 +5042,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-obergurgl-nr-3
     addressbase_27755:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1806
       kondition: 3
       laenge_km: 2.4
@@ -5031,7 +5052,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obergurgl-abschnitt-1-obergurgl-pill-angern-nr-3
     addressbase_27775:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1530
       kondition: 4
       laenge_km: 5.5
@@ -5042,7 +5063,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlaufloipe-zwieselstein-soelden
     addressbase_27826:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2288
       kondition: 2
       laenge_km: 2.1
@@ -5054,7 +5075,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-hochgurgl
     addressbase_27840:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1173
       kondition: 3
       laenge_km: 5.2
@@ -5067,7 +5088,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nachtloipe-laengenfeld
     addressbase_27842:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1613
       kondition: 3
       laenge_km: 3.3
@@ -5080,7 +5101,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/horlachtalloipe
     addressbase_27875:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1664
       kondition: 6
       laenge_km: 2.3
@@ -5093,7 +5114,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tauferbergloipe
     addressbase_27916:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1174
       kondition: 2
       laenge_km: 3.8
@@ -5106,7 +5127,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/1-nordloipe-laengenfeld
     addressbase_27919:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1181
       kondition: 4
       laenge_km: 0.46
@@ -5117,7 +5138,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/41-nachtloipe-variante-laengenfeld
     addressbase_27999:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1568
       kondition: 2
       laenge_km: 3.0
@@ -5130,7 +5151,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sonnenplateauloipe-umhausen-niederthai
     addressbase_28049:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1192
       kondition: 1
       laenge_km: 1.7
@@ -5142,7 +5163,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-huben
     addressbase_28053:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1564
       kondition: 2
       laenge_km: 1.8
@@ -5155,7 +5176,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/tellerboden-nachtloipe-umhausen-niederthai
     addressbase_28083:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1840
       kondition: 4
       laenge_km: 1.8
@@ -5166,7 +5187,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obergurgl-abschnitt-3-isse-nr-3
     addressbase_28090:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1564
       kondition: 2
       laenge_km: 0.66
@@ -5177,7 +5198,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lehen-loipe-umhausen-niederthai
     addressbase_28100:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1537
       kondition: 3
       laenge_km: 2.1
@@ -5190,7 +5211,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/matau-loipe-umhausen-niederthai
     addressbase_28102:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1576
       kondition: 1
       laenge_km: 1.1
@@ -5201,7 +5222,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/biathlon-loipe-umhausen-niederthai
     addressbase_28176:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1173
       kondition: 3
       laenge_km: 6.2
@@ -5214,7 +5235,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/3-oberrieder-schleife-laengenfeld
     addressbase_28193:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1610
       kondition: 5
       laenge_km: 4.9
@@ -5227,7 +5248,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-ochsengarten
     addressbase_28199:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1192
       kondition: 3
       laenge_km: 11.2
@@ -5240,7 +5261,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/2-suedloipe-laengenfeld
     addressbase_28212:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1888
       kondition: 2
       laenge_km: 0.97
@@ -5250,7 +5271,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-bergsteigerdorf-vent
     addressbase_28284:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 2295
       kondition: 2
       laenge_km: 0.5
@@ -5261,7 +5282,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-fernau-am-stubaier-gletscher-11
     addressbase_28296:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1190
       kondition: 2
       laenge_km: 3.1
@@ -5275,7 +5296,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/seekirchl-loipe-a1
     addressbase_28393:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1829
       kondition: 3
       laenge_km: 0.9
@@ -5285,7 +5306,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obergurgl-abschnitt-2-koenigsrain-ost-nr-3
     addressbase_48841:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1528
       kondition: 3
       laenge_km: 3.5
@@ -5298,13 +5319,13 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wohlgemuthloipe
     addressbase_49845:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 3.1
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nachtloipe-in-seefeld-fuer-schlittenlanglauf-a1
     addressbase_51188:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1730
       kondition: 6
       laenge_km: 21.3
@@ -5315,7 +5336,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/talloipe
     addressbase_51189:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1276
       kondition: 3
       laenge_km: 5.4
@@ -5328,7 +5349,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kitzgartenloipe
     addressbase_51190:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1410
       kondition: 3
       laenge_km: 3.6
@@ -5341,7 +5362,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wasserfall-runde
     addressbase_51191:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1170
       kondition: 3
       laenge_km: 5.3
@@ -5354,7 +5375,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obern-a5
     addressbase_51193:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1185
       kondition: 3
       laenge_km: 2.7
@@ -5367,7 +5388,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b11-waldloipe
     addressbase_51197:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1330
       kondition: 4
       laenge_km: 5.2
@@ -5380,7 +5401,7 @@ quellen:
       technik_note: 6
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c3-neuleutasch
     addressbase_51198:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1823
       laenge_km: 2.2
       nachtloipe: false
@@ -5389,7 +5410,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/waldloipe-l5
     addressbase_51199:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1404
       laenge_km: 3.0
       nachtloipe: false
@@ -5407,7 +5428,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/grosse-wolfseeloipe-l7
     addressbase_51237:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1024
       laenge_km: 6.4
       nachtloipe: false
@@ -5415,7 +5436,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-gschwent-nr-2
     addressbase_51238:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1025
       laenge_km: 2.0
       nachtloipe: false
@@ -5424,7 +5445,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-uebungsloipe-nr-1
     addressbase_51239:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1163
       laenge_km: 13.0
       merkmale:
@@ -5434,7 +5455,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-obsteig-arzkasten-nr-3
     addressbase_51240:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 869
       laenge_km: 4.6
       merkmale:
@@ -5445,7 +5466,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mieming-obermiemingaffenhausen-nr-1
     addressbase_51251:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1296
       kondition: 3
       laenge_km: 8.3
@@ -5456,7 +5477,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kaunertal-runde
     addressbase_51256:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1230
       laenge_km: 3.0
       nachtloipe: false
@@ -5464,7 +5485,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-ganderau
     addressbase_51257:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1520
       laenge_km: 10.3
       merkmale:
@@ -5474,10 +5495,10 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-verwall
     addressbase_51261:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1235
       kondition: 4
-      laenge_km: 5.9
+      laenge_km: 6.0
       merkmale:
       - kunstschnee
       - einkehr
@@ -5488,7 +5509,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b1-moesern
     addressbase_51262:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1250
       kondition: 5
       laenge_km: 14.3
@@ -5502,7 +5523,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wm-loipe-2019-c1-in-seefeld
     addressbase_51274:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1075
       laenge_km: 7.0
       nachtloipe: false
@@ -5510,7 +5531,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/teilwiesen-loipe
     addressbase_51277:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 935
       laenge_km: 6.0
       merkmale:
@@ -5521,7 +5542,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-mieming-mieminggschwent-nr-2
     addressbase_51309:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1350
       laenge_km: 17.0
       merkmale:
@@ -5532,7 +5553,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/wildmoos-runde-klassisch-skating
     addressbase_52986:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 843
       laenge_km: 17.8
       nachtloipe: false
@@ -5540,7 +5561,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/stadtloipe-kitzbuehel-aurach-jochberg
     addressbase_52996:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 861
       laenge_km: 5.9
       merkmale:
@@ -5550,7 +5571,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-bichlach
     addressbase_52997:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 800
       laenge_km: 3.5
       merkmale:
@@ -5560,7 +5581,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/markus-gandler-loipe
     addressbase_53055:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 794
       laenge_km: 2.4
       merkmale:
@@ -5569,7 +5590,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nachtloipe-beim-golfclub-kitzbuehel-schwarzsee-reith
     addressbase_53062:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 793
       laenge_km: 8.9
       nachtloipe: false
@@ -5577,7 +5598,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-oberndorf-loipe
     addressbase_53063:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 783
       laenge_km: 2.4
       nachtloipe: false
@@ -5585,7 +5606,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/golfplatz-runde
     addressbase_53064:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 801
       laenge_km: 2.1
       nachtloipe: false
@@ -5593,7 +5614,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-kirchberg
     addressbase_53065:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 782
       laenge_km: 9.9
       merkmale:
@@ -5603,7 +5624,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/genuss-loipe
     addressbase_53066:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 783
       laenge_km: 0.7
       merkmale:
@@ -5613,7 +5634,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-075-km
     addressbase_53067:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 784
       laenge_km: 1.2
       merkmale:
@@ -5623,7 +5644,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-12-km
     addressbase_53068:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 786
       laenge_km: 2.2
       merkmale:
@@ -5633,7 +5654,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-22-km
     addressbase_53069:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 794
       laenge_km: 2.4
       merkmale:
@@ -5643,7 +5664,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-24-km
     addressbase_53070:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 811
       laenge_km: 11.5
       merkmale:
@@ -5653,7 +5674,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lisa-hauser-loipe
     addressbase_53071:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 825
       laenge_km: 3.7
       nachtloipe: false
@@ -5661,7 +5682,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-37-km
     addressbase_53072:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 825
       laenge_km: 5.8
       merkmale:
@@ -5671,13 +5692,13 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/sportloipe-57-km
     addressbase_53198:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 18.9
       nachtloipe: false
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hochmoor-loipe
     addressbase_53250:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 879
       laenge_km: 1.5
       nachtloipe: false
@@ -5686,7 +5707,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-schiestlhof
     addressbase_53253:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 878
       laenge_km: 2.5
       nachtloipe: false
@@ -5695,7 +5716,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schiestlhofloipe
     addressbase_53932:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 963
       laenge_km: 1.7
       merkmale:
@@ -5707,7 +5728,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l131-beleuchtete-dorfloipe-hochfilzen
     addressbase_54140:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 652
       laenge_km: 3.7
       merkmale:
@@ -5719,16 +5740,16 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/golfrunde
     addressbase_54141:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       schwierigkeit: mittel
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/moosrunde-variante
     addressbase_54490:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/dolomitenrunde-nur-fuer-track
     addressbase_54491:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 1
       laenge_km: 0.5
       merkmale:
@@ -5740,8 +5761,14 @@ quellen:
       technik: beides
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsplatz-lavant
+    addressbase_55072:
+      geprueft_am: '2026-12-10'
+      laenge_km: 4.9
+      schwierigkeit: schwer
+      technik: beides
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l4-fis-rennstrecke-geiselbuehelloipe-st-ulrich-am-pillersee
     addressbase_55239:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1150
       kondition: 2
       laenge_km: 2.8
@@ -5755,7 +5782,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a2-snowfarmingloipe-leutasch
     addressbase_55304:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1160
       kondition: 4
       laenge_km: 3.0
@@ -5769,12 +5796,12 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/b14-waldloipe-alpenbad
     addressbase_55406:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       schwierigkeit: leicht
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindung-rabland-und-strassen
     addressbase_55779:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 888
       kondition: 6
       laenge_km: 6.4
@@ -5784,7 +5811,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlauf-loipe-gnadenwald-skatingspur
     addressbase_55802:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 877
       kondition: 2
       laenge_km: 15.7
@@ -5794,7 +5821,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlauf-loipe-gnadenwald
     addressbase_55890:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1001
       kondition: 6
       laenge_km: 6.7
@@ -5805,7 +5832,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/langlauf-loipe-rinn-golfloipe
     addressbase_55993:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       merkmale:
       - kunstschnee
       nachtloipe: false
@@ -5813,7 +5840,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsplatz-kals-spoettlingfeld
     addressbase_56074:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 900
       laenge_km: 9.6
       nachtloipe: false
@@ -5821,11 +5848,11 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/10-verbindungsloipe-weissenbach-rieden-ehenbichl
     addressbase_56990:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/cross-park-pillersee
     addressbase_57851:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1087
       kondition: 1
       laenge_km: 1.4
@@ -5836,7 +5863,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bach-sulzlbacher-runde
     addressbase_57852:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1114
       kondition: 6
       laenge_km: 42.0
@@ -5847,12 +5874,12 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lechtal-loipe
     addressbase_57858:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       rundkurs: true
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/galtuer-nordic-volumes-cross-country-climb-hard
     addressbase_57866:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1207
       laenge_km: 3.9
       merkmale:
@@ -5863,7 +5890,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/3-skatingloipe-trins
     addressbase_57867:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 3.1
       merkmale:
       - nachtloipe
@@ -5874,7 +5901,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/beleuchtete-runde-lavant
     addressbase_57869:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       kondition: 3
       laenge_km: 4.6
       nachtloipe: false
@@ -5883,12 +5910,12 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a17a-anschluss-klausenwald-waldrastloipe
     addressbase_57930:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       rundkurs: true
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/galtuer-nordic-volumes-cross-country-climb-light
     addressbase_57932:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1207
       laenge_km: 5.0
       merkmale:
@@ -5899,7 +5926,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/2-uebungsloipe-trins
     addressbase_58022:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 882
       kondition: 3
       laenge_km: 3.9
@@ -5909,7 +5936,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-niederau
     addressbase_58024:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 832
       kondition: 3
       laenge_km: 5.1
@@ -5919,11 +5946,11 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-roggenboden-und-loipe-penningberg
     addressbase_58929:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/pitz-nordics-2025-20-km
     addressbase_58930:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       nachtloipe: false
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/pitz-nordics-2025-30-km
     addressbase_73046:
@@ -5936,7 +5963,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l8-loipe-vorderes-vermunt
     addressbase_75340:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1754
       kondition: 3
       laenge_km: 10.3
@@ -5948,7 +5975,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/opening-loipe-sedlsee-medium
     addressbase_75495:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1240
       kondition: 5
       laenge_km: 3.3
@@ -5961,7 +5988,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/elite-loipe-8
     addressbase_75528:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1117
       kondition: 3
       laenge_km: 4.0
@@ -5974,7 +6001,7 @@ quellen:
       technik_note: 4
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schattseitenloipe-sillian
     addressbase_75529:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1083
       laenge_km: 0.6
       merkmale:
@@ -5985,7 +6012,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsloipe-klaneggele
     addressbase_76141:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1240
       kondition: 3
       laenge_km: 2.4
@@ -5999,7 +6026,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/nachtloipe-falbeson
     addressbase_76780:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 769
       kondition: 1
       laenge_km: 1.2
@@ -6012,7 +6039,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kramerhofloipe-einstieg-hautz
     addressbase_76781:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 709
       kondition: 2
       laenge_km: 7.5
@@ -6023,7 +6050,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/zubringerloipe-oberndorf
     addressbase_78486:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 651
       kondition: 1
       laenge_km: 9.5
@@ -6033,7 +6060,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-kirchdorf-erpfendorf
     addressbase_78487:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 651
       kondition: 1
       laenge_km: 9.5
@@ -6043,7 +6070,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-koasastadion-kirchdorf-sportflugplatz-st-johann-in-tirol
     addressbase_78783:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1211
       kondition: 2
       laenge_km: 2.2
@@ -6056,7 +6083,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schlittenloipe-bei-der-doadleralm
     addressbase_78784:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1212
       kondition: 3
       laenge_km: 2.4
@@ -6070,7 +6097,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/beleuchtete-schlittenloipe-doadleralm
     addressbase_78856:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1478
       kondition: 1
       laenge_km: 1.9
@@ -6083,7 +6110,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-markbachjoch
     addressbase_79163:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1147
       kondition: 2
       laenge_km: 2.3
@@ -6095,7 +6122,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/holzgau-runde-1
     addressbase_79164:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1270
       kondition: 1
       laenge_km: 1.3
@@ -6108,7 +6135,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/schoenachtal-loipe-beleuchtet-und-beschneit
     addressbase_79247:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1149
       kondition: 2
       laenge_km: 1.4
@@ -6120,7 +6147,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/holzgau-runde-2
     addressbase_79248:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1313
       kondition: 2
       laenge_km: 2.9
@@ -6134,7 +6161,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/7-loipe-biathlon-gschnitz
     addressbase_79626:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1451
       laenge_km: 1.6
       merkmale:
@@ -6145,7 +6172,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/beschneite-reschenloipe-small-i-nauders
     addressbase_79758:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 836
       laenge_km: 1.8
       merkmale:
@@ -6155,7 +6182,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/l-62-nachtloipe-fieberbrunn
     addressbase_79915:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1343
       laenge_km: 3.3
       nachtloipe: false
@@ -6212,7 +6239,7 @@ quellen:
       schwierigkeit: mittel
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-schattwald
     addressbase_80771:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 916
       kondition: 4
       laenge_km: 5.2
@@ -6235,7 +6262,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/c2-wildmoos-copy
     addressbase_94961:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1190
       laenge_km: 3.1
       merkmale:
@@ -6258,7 +6285,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a10-weidach-barrierefrei
     addressbase_94970:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1168
       laenge_km: 3.4
       nachtloipe: false
@@ -6267,7 +6294,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a5-obern-barrierefrei
     addressbase_94973:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1160
       laenge_km: 3.3
       nachtloipe: false
@@ -6276,7 +6303,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a6-alpenbad-barrierefrei
     addressbase_94976:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1086
       laenge_km: 12.9
       merkmale:
@@ -6287,7 +6314,7 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a9-unterleutasch-barrierefrei
     addressbase_94979:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1124
       laenge_km: 5.5
       nachtloipe: false
@@ -6296,14 +6323,14 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/a7-gasse-barrierefrei
     addressbase_96167:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 15.8
       nachtloipe: false
       schwierigkeit: leicht
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/gnadenwald-wiesenhof
     addressbase_97203:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1753
       kondition: 3
       laenge_km: 1.8
@@ -6315,7 +6342,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/opening-loipe-sedlsee-small
     addressbase_97563:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1150
       kondition: 6
       laenge_km: 16.4
@@ -6325,7 +6352,7 @@ quellen:
       technik_note: 3
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rennstrecke-schlittenhunderennen-unterjoch-schattwald-wm-2027
     addressbase_97764:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1121
       kondition: 3
       laenge_km: 6.5
@@ -6336,7 +6363,7 @@ quellen:
       technik_note: 2
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-tannheim
     addressbase_98007:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1090
       kondition: 2
       laenge_km: 3.6
@@ -6345,7 +6372,7 @@ quellen:
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/rundloipe-fischteich
     addressbase_98244:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1312
       kondition: 1
       laenge_km: 0.5
@@ -6356,7 +6383,7 @@ quellen:
       technik_note: 1
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/uebungsrunde-peterer-feld
     addressbase_98247:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1312
       kondition: 3
       laenge_km: 1.9
@@ -6367,7 +6394,7 @@ quellen:
       technik_note: 5
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/verbindungsloipe-dorf-gries
     addressbase_98496:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1400
       laenge_km: 1.4
       merkmale:
@@ -6378,14 +6405,14 @@ quellen:
       technik: beides
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/trainingsrunde-stjakob-id
     addressbase_98595:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1580
       laenge_km: 1.4
       nachtloipe: false
       technik: klassisch
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/beleuchtete-dorf-loipe-galtuer
     addressbase_99663:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       laenge_km: 0.4
       nachtloipe: false
       rundkurs: true
@@ -6398,7 +6425,7 @@ quellen:
       rundkurs: true
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/1-km-ibu-rennstrecke-copy
     addressbase_99771:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1203
       laenge_km: 2.0
       nachtloipe: false
@@ -6406,7 +6433,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/2-km-ibu-rennstrecke
     addressbase_99774:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1218
       laenge_km: 2.5
       nachtloipe: false
@@ -6414,7 +6441,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/25-km-ibu-rennstrecke
     addressbase_99777:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1218
       laenge_km: 3.0
       nachtloipe: false
@@ -6422,7 +6449,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/3-km-ibu-rennstrecke
     addressbase_99780:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1218
       laenge_km: 3.3
       nachtloipe: false
@@ -6430,7 +6457,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/33-km-ibu-rennstrecke
     addressbase_99783:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1226
       laenge_km: 4.0
       nachtloipe: false
@@ -6438,7 +6465,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/4-km-ibu-rennstrecke
     addressbase_99786:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1203
       laenge_km: 1.5
       nachtloipe: false
@@ -6446,7 +6473,7 @@ quellen:
       technik: skating
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/15-km-ibu-rennstrecke
     addressbase_99789:
-      geprueft_am: '2026-12-09'
+      geprueft_am: '2026-12-10'
       hoechster_punkt_m: 1203
       laenge_km: 1.0
       nachtloipe: false

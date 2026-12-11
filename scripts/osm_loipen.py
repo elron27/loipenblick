@@ -7,6 +7,8 @@ Schnappschuessen (Datenbank gefuellt):
 
 1. Geofabrik-Auszug laden (wie scripts/osm_auszug.py), auf piste:type=nordic filtern (osmium tags-filter).
 2. Benannte Wege/Routen lesen (loipen/osmloipen.py) und den Loipen zuordnen, bei denen noch ein Kernfeld fehlt.
+   Was danach fehlt (Technik, Schwierigkeit, Flutlicht), kommt aus allen nordischen Wegen nahe am Start der Loipe,
+   auch unbenannten, gekennzeichnet "laut OpenStreetMap, Wege in der Naehe" (Plan Datenluecken Stufe 2; --ohne-umgebung).
 3. config/stammdaten/osm-loipen.yaml schreiben (Herkunft "osm"; Handangaben und Quellen gehen vor).
 """
 
@@ -29,7 +31,7 @@ from sqlalchemy import select  # noqa: E402
 from loipen import osm  # noqa: E402
 from loipen.db import session_scope  # noqa: E402
 from loipen.models import Loipe  # noqa: E402
-from loipen.osmloipen import lies_nordisch, zuordnen  # noqa: E402
+from loipen.osmloipen import lies_nordisch, umgebung_werte, zuordnen  # noqa: E402
 from loipen.wetter import gebiet_position  # noqa: E402
 
 ZIEL = ROOT / "config" / "stammdaten" / "osm-loipen.yaml"
@@ -48,6 +50,7 @@ def main() -> int:
     ap.add_argument("--auszug", action="append", default=None, help="Geofabrik-Auszug (Schluessel aus osm_auszug.AUSZUEGE), Standard: austria")
     ap.add_argument("--arbeitsordner", type=Path, default=Path(".osm-loipen"))
     ap.add_argument("--nordisch", type=Path, help="schon gefilterte Datei verwenden (Test)")
+    ap.add_argument("--ohne-umgebung", action="store_true", help="keine Werte aus unbenannten Wegen in der Naehe")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 
@@ -60,14 +63,15 @@ def main() -> int:
         pbf = osm_auszug.lade_auszuege(args.arbeitsordner)
         nordisch = args.arbeitsordner / "nordisch.pbf"
         osm_auszug.sh("osmium", "tags-filter", "--overwrite", "-o", str(nordisch), str(pbf), "nwr/piste:type=nordic")
-    kandidaten = lies_nordisch(str(nordisch))
-    log.info("%d benannte nordische Wege und Routen gelesen", len(kandidaten))
+    alle_wege: list = []
+    kandidaten = lies_nordisch(str(nordisch), None if args.ohne_umgebung else alle_wege)
+    log.info("%d benannte nordische Wege und Routen gelesen, %d Wege fuer die Umgebung", len(kandidaten), len(alle_wege))
     for k in kandidaten:
         k["mitte"] = k["linien"][0][len(k["linien"][0]) // 2]
 
     heute = date.today().isoformat()
     neu: dict[str, dict[str, dict]] = {}
-    gepruefte = zugeordnet = 0
+    gepruefte = zugeordnet = umgebung = 0
     with session_scope() as session:
         for l in session.scalars(select(Loipe).where(Loipe.active)):
             g = l.gebiet
@@ -82,12 +86,26 @@ def main() -> int:
             gepruefte += 1
             nah = [k for k in kandidaten if osm.km(start, tuple(k["mitte"])) <= UMKREIS_KM + k["laenge_km"] / 2]
             werte = zuordnen({"name": l.name, "lat": l.lat, "lon": l.lon, "laenge_km": l.laenge_km},
-                             {"name": g.name, "lat": pos[0] if pos else None, "lon": pos[1] if pos else None}, nah)
+                             {"name": g.name, "lat": pos[0] if pos else None, "lon": pos[1] if pos else None}, nah) or {}
+            zugeordnet += bool(werte)
+            if alle_wege and l.lat is not None:
+                # nur mit eigenem Startpunkt der Loipe, nie mit der Gebietsmitte
+                offen = {"technik": l.technik == "unbekannt", "schwierigkeit": l.schwierigkeit == "unbekannt",
+                         "nachtloipe": l.nachtloipe is None}
+                naehe = {k: v for k, v in umgebung_werte((l.lat, l.lon), alle_wege).items()
+                         if k in ("url", "hinweise") or (offen.get(k) and k not in werte)}
+                naehe["hinweise"] = {k: v for k, v in (naehe.get("hinweise") or {}).items() if k in naehe}
+                if naehe["hinweise"]:
+                    umgebung += 1
+                    hinweise = {**(werte.get("hinweise") or {}), **naehe.pop("hinweise")}
+                    url = naehe.pop("url")
+                    werte = {**naehe, **werte, "hinweise": hinweise}
+                    werte.setdefault("url", url)
             if not werte:
                 continue
-            zugeordnet += 1
             neu.setdefault(l.quelle.key, {})[str(l.source_key)] = {**werte, "geprueft_am": heute}
-    log.info("%d Loipen mit Luecken geprueft, %d zugeordnet", gepruefte, zugeordnet)
+    log.info("%d Loipen mit Luecken geprueft, %d ueber den Namen zugeordnet, %d mit Werten aus Wegen in der Naehe",
+             gepruefte, zugeordnet, umgebung)
 
     alt = yaml.safe_load(ZIEL.read_text(encoding="utf-8")) if ZIEL.exists() else {}
     quellen = (alt or {}).get("quellen") or {}
@@ -98,7 +116,7 @@ def main() -> int:
             "# Nur Fakten, ODbL 1.0, © OpenStreetMap-Mitwirkende. Nicht von Hand aendern (Handangaben: config/stammdaten/hand.yaml).\n")
     ZIEL.write_text(kopf + yaml.safe_dump({"herkunft": "osm", "quellen": {q: dict(sorted(v.items())) for q, v in sorted(quellen.items())}},
                                           allow_unicode=True, sort_keys=False), encoding="utf-8")
-    print(f"{gepruefte} Loipen geprüft, {zugeordnet} zugeordnet -> {ZIEL}")
+    print(f"{gepruefte} Loipen geprüft, {zugeordnet} über den Namen zugeordnet, {umgebung} mit Wegen in der Nähe -> {ZIEL}")
     return 0
 
 

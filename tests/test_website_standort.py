@@ -213,8 +213,8 @@ def test_u36_karte_zeigt_strecken_auch_fern_vom_standort(seite):
 
 @pytest.mark.req("U36", ak=2)
 def test_u36_tiroler_loipe_ohne_strecke_nennt_den_grund(seite):
-    seite.open("#/gebiet/ellmau")
-    aktion(seite, lambda: seite.locator(".lp").first.click())
+    seite.open("#/gebiet/thiersee")   # tirol.at-Loipen ohne Polylinie auf der Detailseite (Stand 10.12.2026)
+    aktion(seite, lambda: seite.locator(".lp", has_text="HT4 Sonnseit").first.click())
     seite.wait_for_selector("#ohne-strecke")
     assert "robots.txt" in seite.locator("#ohne-strecke").inner_text()
 

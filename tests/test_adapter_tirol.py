@@ -209,3 +209,48 @@ def test_p18_unbekanntes_wort_landet_in_der_quellenmeldung():
 ])
 def test_p12_italienische_zustandswoerter(wort, status):
     assert normiere_zustand(wort) == (status, True)
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_verlauf_aus_der_karte_der_detailseite():
+    """Plan Datenluecken Stufe 2: Die Detailseite traegt die Strecke als Polylinie (data-marker), Fixture vom 13.11.2026."""
+    from pathlib import Path
+
+    from loipen import ableitung
+
+    seite = (Path(__file__).parent / "fixtures" / "tirol" / "2026-11-13" / "snowfactory-loipe-seefeld.html").read_text(encoding="utf-8")
+    v = parse_detail(seite)["verlauf"]
+    assert len(v) == 46 and v[0] == (47.32202, 11.1757)
+    assert round(ableitung.laenge_km(ableitung.linien(v)), 1) == 1.0   # Seite nennt 1,0 km
+    lang = (Path(__file__).parent / "fixtures" / "tirol" / "2026-11-20" / "bichlachrunde.html").read_text(encoding="utf-8")
+    assert len(parse_detail(lang)["verlauf"]) == 120   # 913 Punkte, ausgeduennt
+    assert "verlauf" not in parse_detail("<html></html>")
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_gespeicherter_verlauf_gilt_ohne_detailabruf(tmp_path):
+    import json
+
+    from loipen.adapters import tirolat
+
+    datei = tmp_path / "verlauf.json"
+    ergebnis, _ = lauf(details_pro_lauf=0, verlauf_datei=None)
+    ident = ergebnis.loipen[0].source_key
+    assert ergebnis.loipen[0].verlauf is None
+    datei.write_text(json.dumps({"verlaeufe": {ident: [[47.0, 11.0], [47.01, 11.0], [47.0, 11.01]]}}), encoding="utf-8")
+    tirolat.gespeicherte_verlaeufe.cache_clear()
+    ergebnis, _ = lauf(details_pro_lauf=0, verlauf_datei=str(datei))
+    d = next(d for d in ergebnis.loipen if d.source_key == ident)
+    assert d.verlauf == [(47.0, 11.0), (47.01, 11.0), (47.0, 11.01)]
+
+
+@pytest.mark.req("D28", ak=[2])
+def test_gespeicherte_tirol_verlaeufe_passen_zur_liste():
+    """config/stammdaten/tirolat-verlauf.json (Stammdaten-Lauf 19, 10.12.2026): je Loipe eine Linie [lat, lon] in Tirol."""
+    from loipen.adapters.tirolat import gespeicherte_verlaeufe
+
+    v = gespeicherte_verlaeufe(Q["config"]["verlauf_datei"])
+    assert len(v) >= 500 and all(k.startswith("addressbase_") for k in v)
+    for linie in v.values():
+        assert 2 <= len(linie) <= 120
+        assert all(46.0 < lat < 48.5 and 9.5 < lon < 13.5 for lat, lon in linie)

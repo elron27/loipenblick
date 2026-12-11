@@ -10,7 +10,11 @@ Befund der Schnappschuesse vom 12.11.2026 (tests/fixtures/tirol/2026-11-12/):
   Detailseite. Je Lauf werden hoechstens config["details_pro_lauf"] Detailseiten im Wechsel
   abgerufen; Stammdaten bleiben in der Datenbank, bis eine neue Seite sie aendert.
 - Die GPX-Strecken liegen auf tirol.mapservices.eu und sind dort per robots.txt gesperrt (P17):
-  Tiroler Loipen haben nur einen Startpunkt, keinen Streckenverlauf.
+  Die Detailseite selbst traegt den Verlauf aber als Polylinie im Attribut data-marker der Karte
+  (Befund 10.12.2026, tests/fixtures/tirol/2026-11-13/snowfactory-loipe-seefeld.html). Den liest
+  parse_detail; scripts/tirolat_details.py legt die Verlaeufe aller Loipen in
+  config/stammdaten/tirolat-verlauf.json ab (config["verlauf_datei"]), damit Rundkurs, Laenge und Strecke
+  auch fuer Loipen ohne Detailabruf im Lauf bekannt sind (Plan Datenluecken, Stufe 2).
 
 Welche Loipen uebernommen werden, steht in sources.yaml: Jede Loipe gehoert zum naechsten Gebiet
 aus config["gebiete"] (Koordinaten aus gebiete.yaml, hier als config["gebiet_punkte"]), wenn es
@@ -32,6 +36,8 @@ import logging
 import math
 import re
 import time
+from functools import lru_cache
+from pathlib import Path
 
 from loipen.details import merkmale_aus
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
@@ -141,6 +147,32 @@ def _ort(text: str) -> str:
     return re.sub(r"[^a-z0-9äöüß]+", "", text.lower())
 
 
+VERLAUF_MAX_PUNKTE = 120
+
+
+def verlauf_aus_karte(seite: str) -> list[tuple[float, float]] | None:
+    """Streckenverlauf aus der Karte der Detailseite (data-marker, "polylines"), ausgeduennt; None ohne genau eine Linie."""
+    from loipen.adapters.tourinfra import _vereinfache
+
+    for roh in re.findall(r'data-marker="([^"]*polylines[^"]*)"', seite):
+        try:
+            m = json.loads(htmllib.unescape(roh))
+        except ValueError:
+            continue
+        linien = [l for l in (m.get("polylines") or []) if isinstance(l, list) and len(l) >= 2] if isinstance(m, dict) else []
+        if len(linien) == 1:
+            return _vereinfache(linien[0], VERLAUF_MAX_PUNKTE)
+    return None
+
+
+@lru_cache(maxsize=2)
+def gespeicherte_verlaeufe(pfad: str) -> dict[str, list]:
+    p = Path(pfad)
+    if not p.is_absolute():
+        p = Path(__file__).resolve().parent.parent.parent / p
+    return json.loads(p.read_text(encoding="utf-8")).get("verlaeufe", {}) if p.exists() else {}
+
+
 def parse_detail(seite: str) -> dict:
     """Felder einer Detailseite. Fehlt ein Feld, fehlt der Schluessel."""
     d: dict = {}
@@ -178,6 +210,8 @@ def parse_detail(seite: str) -> dict:
                 d["url"] = ld["url"]
         except (ValueError, TypeError):
             pass
+    if verlauf := verlauf_aus_karte(seite):
+        d["verlauf"] = verlauf
     return d
 
 
@@ -279,6 +313,8 @@ class TirolAtAdapter:
             d.status = Status.OFFEN if ist_offen else Status.GESCHLOSSEN
             d.status_rohtext = "tirol.at: geöffnet" if ist_offen else "tirol.at: nicht als geöffnet gemeldet"
             self._liste(d, aus_liste.get(m["ident"]))
+            if config.get("verlauf_datei") and (v := gespeicherte_verlaeufe(config["verlauf_datei"]).get(m["ident"])):
+                d.verlauf = [tuple(p) for p in v]
             if i in details:
                 try:
                     if not self._detail(d, fetcher.get(url), ergebnis):
@@ -345,6 +381,8 @@ class TirolAtAdapter:
                 d.rundkurs = _ort(f["endpunkt"]) == _ort(f["startpunkt"])
         if "lat" in f:
             d.lat, d.lon = f["lat"], f["lon"]
+        if f.get("verlauf"):
+            d.verlauf = f["verlauf"]
         if f.get("url"):
             d.source_url = f["url"]
         d.rohtext = json.dumps({k: f.get(k) for k in ("status", "verband", "merkmale")}, ensure_ascii=False)
