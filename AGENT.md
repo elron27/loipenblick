@@ -109,3 +109,15 @@ Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
 1. Neue Quellen werden zuerst eingebunden, auch mit Status, wenn robots.txt und Nutzungsbedingungen den Abruf zulassen. Sie laufen auf `erlaubnis: nur_test`, also nur auf der Testseite, nicht öffentlich.
 2. Danach werden die Betreiber um Erlaubnis gefragt. Der Thread bereitet die Erlaubnismail nur vor (Entwurf unter `/mnt/project-files/livegang/vorbereitung/`, Eintrag in `docs/kontaktliste.md` und im Projektplan); **Stefan versendet sie**.
 3. Ausnahmen bleiben: bei robots-Sperre oder ausdrücklicher Ablehnung wird nicht eingebunden (dokumentieren), und öffentlich geschaltet wird nur mit `liegt_vor`.
+4. **Mails als Entwurf im Postfach (Stefan 11.12.2026):** Jede Mail, die Stefan versenden soll (Erlaubnis-, Rückfrage-, Antwortmails), legt der Thread zusätzlich zur Datei als **Entwurf** im Postfach `service@loipen-blick.de` ab (Mail-Connector `create_draft`, Ordner Drafts), **nie senden**. Stefan prüft und sendet selbst. Fehlt eine Adresse, steht der Entwurf erst nach ihrer Klärung dort; im Projektplan steht dann „Adresse fehlt“. Nach dem Versand hakt der Koordinator ab.
+
+## 9. Kein "offen" ohne Beleg (Münsingen, 11.12.2026)
+
+*(Stefans Auftrag vom 11.12.2026: So etwas wie Münsingen darf nicht mehr vorkommen.)*
+
+Münsingen zeigte Loipen grün, obwohl kein Schnee lag: Das toubiz-Feld `status` ist von Hand gesetzt und hat keinen Zeitstempel; `currentInformation` nannte „Schneehöhe: 0 cm, Stand: 07.01.2025“.
+
+1. **Jede Quelle erklärt in `sources.yaml` unter `config.offen_beleg`, wie sie „offen“ belegt:** `pflicht` (offen zählt nur mit eigenem Stand der letzten 7 Tage, gespurten Kilometern oder Schneehöhe > 0, sonst speichert der Abruf „unbekannt“; `loipen/ablauf.py`) oder `quelle_belegt` (die Quelle nennt je Loipe Stand oder Messwert, durch Fixture-Test belegt).
+2. **Neue Quellen starten mit `pflicht`.** `quelle_belegt` setzt man nur, wenn der Fixture-Test zeigt, dass Stand oder Messwert je Loipe mitkommt.
+3. **Automatische Prüfung:** `tests/test_offen_beleg.py` schlägt fehl, wenn eine Quelle die Angabe fehlt. Der Altbestand (`tests/offen_beleg_altbestand.txt`, 66 Quellen) ist noch ungeprüft; die Liste darf nur kleiner werden. Wer eine Quelle anfasst, prüft sie auf Beleg und streicht sie aus der Liste.
+4. Der Stand der Quelle muss im Adapter gelesen werden (`quelle_aktualisiert_at`), sonst greift auch die Plausibilitätsprüfung (D19) nicht.

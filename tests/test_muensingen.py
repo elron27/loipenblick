@@ -60,3 +60,35 @@ def test_p53_quelle_nur_test_gebiete_und_host():
     for slug in ("hohenstein", "gomadingen"):
         assert ort[slug]["region"] == "schwaebische-alb" and ort[slug]["lat"] and ort[slug]["hoehe_m"]
     assert "www.muensingen.com" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]
+
+
+# --- 11.12.2026: Muensingen zeigte "offen" ohne Beleg (toubiz-Status ohne Zeitstempel, Stand der Quelle 07.01.2025) ---
+from datetime import datetime, timezone
+
+from loipen.ablauf import wende_beleg_pflicht_an
+from loipen.adapters.base import LoipenDaten
+
+
+@pytest.mark.req("P53", ak=4)
+def test_p53_stand_der_quelle_wird_gelesen_und_nicht_als_aktuell_gewertet():
+    r = lauf("muensingen", MuensingenAdapter())
+    heutal = next(d for d in r.loipen if "Heutal" in d.name)
+    assert heutal.status == Status.OFFEN  # Rohwert der Quelle bleibt im Adapter
+    assert heutal.quelle_aktualisiert_at == datetime(2025, 1, 7, 12, tzinfo=timezone.utc)
+    assert heutal.schneehoehe_cm is None  # 0 cm von vor knapp zwei Jahren wird nicht uebernommen
+
+
+@pytest.mark.req("P53", ak=4)
+def test_p53_offen_ohne_beleg_wird_unbekannt_mit_beleg_bleibt_offen():
+    assert quelle("muensingen")["config"]["offen_beleg"] == "pflicht"
+    jetzt = datetime(2026, 12, 11, 9, tzinfo=timezone.utc)
+    alt = LoipenDaten("a", "A", "u", "g", status=Status.OFFEN, quelle_aktualisiert_at=datetime(2025, 1, 7, tzinfo=timezone.utc))
+    assert wende_beleg_pflicht_an(alt, jetzt) and alt.status == Status.UNBEKANNT and "belegt es aber nicht" in alt.hinweis
+    ohne = LoipenDaten("b", "B", "u", "g", status=Status.OFFEN)
+    assert wende_beleg_pflicht_an(ohne, jetzt) and ohne.status == Status.UNBEKANNT
+    frisch = LoipenDaten("c", "C", "u", "g", status=Status.OFFEN, quelle_aktualisiert_at=datetime(2026, 12, 10, tzinfo=timezone.utc))
+    assert not wende_beleg_pflicht_an(frisch, jetzt) and frisch.status == Status.OFFEN
+    schnee = LoipenDaten("d", "D", "u", "g", status=Status.OFFEN, schneehoehe_cm=12)
+    assert not wende_beleg_pflicht_an(schnee, jetzt)
+    zu = LoipenDaten("e", "E", "u", "g", status=Status.GESCHLOSSEN)
+    assert not wende_beleg_pflicht_an(zu, jetzt) and zu.status == Status.GESCHLOSSEN

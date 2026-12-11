@@ -1,0 +1,11 @@
+# Pflichtfelder von Hand, Gebiet osm-altglashutte (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Parkplatz aus der OpenStreetMap-API (api.openstreetmap.org, 11.12.2026): naechster oeffentlicher Parkplatz bis 1 km, ohne private/Kunden-/Betreiber-Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-altglashutte:
+      parken:
+      - {name: Parkplatz Silberhütte, lat: 49.758477, lon: 12.389761, gebuehr_text: gebührenpflichtig}
+      url: https://www.openstreetmap.org/way/151541139
+      geprueft_am: '2026-12-11'
+      hinweis: 'OpenStreetMap way/151541139, 350 m vom Netzmittelpunkt; Tags: access=yes, fee=yes, name=Parkplatz Silberhütte, parking=surface'

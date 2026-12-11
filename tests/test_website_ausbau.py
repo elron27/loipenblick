@@ -33,7 +33,7 @@ def text(page) -> str:
 
 @pytest.mark.req("D16", ak=2)
 def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
-    seite.open("#/loipen")
+    seite.open("#/loipen?sort=region")
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Österreich · Kärnten", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",

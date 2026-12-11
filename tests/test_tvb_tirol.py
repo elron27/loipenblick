@@ -90,6 +90,27 @@ def test_p22_kaiserwinkl_loipenbericht():
     assert next(l for l in r.loipen if l.name == "Bichlachrunde").gebiet_slug == "schwendt"
 
 
+@pytest.mark.req("P22", ak=1)
+def test_p22_kaiserwinkl_nach_umbau_auf_next_js_2026_12_11():
+    """Regression: Seit 10.12.2026 steht die Liste nicht mehr als HTML, sondern als JSON (allFacilities) im Next.js-Seitencode."""
+    from tests.helpers import FIXTURES
+    from tests.test_lokale_quellen import quelle
+    q = quelle("kaiserwinkl")
+    html = (FIXTURES / "kaiserwinkl/2026-12-11/geoeffnete-loipen.html").read_text(encoding="utf-8")
+    assert "State_state" not in html  # alter Seitenaufbau ist weg
+
+    class F:
+        def get(self, url):
+            return html
+    r = KaiserwinklAdapter().run(q["base_url"], q["config"], F())
+    assert r.warnungen == [] and len(r.loipen) == 23
+    assert {l.status for l in r.loipen} == {Status.GESCHLOSSEN}
+    assert not [l for l in r.loipen if l.unbekannte_begriffe]
+    hochau = next(l for l in r.loipen if l.name == "Hochauloipe - Kössen Nr. 2")
+    assert hochau.laenge_km == 9.0 and hochau.gebiet_slug == "koessen"
+    assert hochau.quelle_aktualisiert_at == datetime(2026, 12, 11, 8, 20, tzinfo=BERLIN)
+
+
 def test_parse_datum_mit_komma():
     assert parse_datum("Zuletzt aktualisiert am 13.11.2026, 09:15 Uhr") == datetime(2026, 11, 13, 9, 15, tzinfo=BERLIN)
 

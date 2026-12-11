@@ -308,3 +308,6 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .formular .zaehl{font-weight:400;justify-self:end}
 .formular .lm-bean summary{min-height:44px;padding:0;font-weight:500}
 .formular .lm-bean summary::after{content:none}
+
+/* U51 AK 2: Suchvorschlaege am Handy so breit wie der Bildschirm */
+@media(max-width:600px){.suche ul{position:fixed;left:12px;right:12px;top:64px;max-height:60vh}}

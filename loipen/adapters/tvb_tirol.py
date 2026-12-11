@@ -24,7 +24,10 @@ Alle drei nennen kein Praeparierdatum und keine Koordinaten. Der Zeitstempel ist
 Meldung (quelle_aktualisiert_at); die Lage uebernimmt der Generator von der passenden tirol.at-Loipe.
 """
 
+import json
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from parsel import Selector
 
@@ -150,11 +153,63 @@ class SkidataAdapter:
         return ergebnis
 
 
+# Zustandsnummern der Seite (Texte aus dem Seitencode, liftState/pistState): 0 kein Status, 1 geoeffnet, 2 geschlossen,
+# 3 gesperrt, 4 teilgeoeffnet, 5 bedingt benutzbar, 6 in Bau, 7 Stoerung
+KAISERWINKL_STATUS = {0: "kein Status", 1: "geöffnet", 2: "geschlossen", 3: "gesperrt", 4: "teilgeöffnet",
+                      5: "bedingt benutzbar", 6: "in Bau", 7: "Störung"}
+
+
+def _next_daten(html: str) -> str:
+    """Setzt die Next.js-Datenhaeppchen (self.__next_f.push) einer Seite zu einem Text zusammen."""
+    teile = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html)
+    return "".join(json.loads(t) for t in teile)
+
+
+def _kaiserwinkl_next(html: str, url: str, config: dict) -> list[LoipenDaten]:
+    """Seit dem Umbau auf Next.js (Dezember 2026) steht die Liste als JSON (allFacilities, lastUpdate) im Seitencode."""
+    text = _next_daten(html)
+    start = text.find('"allFacilities":[')
+    if start < 0:
+        return []
+    try:
+        liste, ende = json.JSONDecoder().raw_decode(text, start + len('"allFacilities":'))
+    except ValueError:
+        return []
+    m = re.search(r'"lastUpdate":"([^"]+)"', text[ende:ende + 600])
+    stand = None
+    if m:
+        try:
+            stand = datetime.fromisoformat(m.group(1)).replace(second=0, microsecond=0, tzinfo=ZoneInfo("Europe/Berlin"))
+        except ValueError:
+            pass
+    loipen = []
+    for f in liste:
+        name = (f.get("title") or "").strip()
+        if not name or f.get("typename") != "Langlaufloipe":
+            continue
+        d = LoipenDaten(source_key=_schluessel(name), name=name, source_url=url, gebiet_slug=_gebiet(name, None, config))
+        code = f.get("status")
+        roh = KAISERWINKL_STATUS.get(code, f"status{code}")
+        _status(d, roh)
+        laenge = f.get("length")
+        if isinstance(laenge, (int, float)) and laenge > 0:
+            d.laenge_km = round(laenge / 1000, 1)
+        d.quelle_aktualisiert_at = stand
+        d.nachtloipe = True if f.get("hasLighting") or "nacht" in name.lower() else None
+        d.rohtext = f"{roh}; {laenge} m"
+        loipen.append(d)
+    return loipen
+
+
 class KaiserwinklAdapter:
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
         url = base_url.rstrip("/") + config.get("pfad", "/de/langlaufen-tirol/geoeffnete-loipen.html")
-        sel = Selector(fetcher.get(url))
+        html = fetcher.get(url)
+        ergebnis.loipen.extend(_kaiserwinkl_next(html, url, config))
+        if ergebnis.loipen:
+            return ergebnis
+        sel = Selector(html)  # alter Seitenaufbau (bis Dezember 2026)
         stand = parse_datum(" ".join(sel.xpath("//div[starts-with(@class, 'Footer_footer')]//text()").getall()))
         for st in sel.xpath("//div[starts-with(@class, 'State_state')]"):
             folgen = st.xpath("following-sibling::div[position() <= 4]")

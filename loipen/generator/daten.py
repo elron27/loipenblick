@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen.adapters.normalisierung import bereinige_text
 from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
@@ -48,7 +49,7 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
     fehler = quelle.last_status == "fehler"
     return {
         "id": loipe.id,
-        "name": loipe.name,
+        "name": bereinige_text(loipe.name),
         "laenge_km": loipe.laenge_km,
         "schwierigkeit": loipe.schwierigkeit,
         "technik": loipe.technik,
