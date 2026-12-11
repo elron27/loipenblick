@@ -149,7 +149,8 @@ class LenggriesAdapter:
             km = None
             for zeile in li.xpath(".//tr[contains(@class, 'tourDetail__row')]"):
                 if _text(zeile.xpath("./td[1]")) == "Streckenlänge":
-                    km = parse_zahl(_text(zeile.xpath("./td[2]")))
+                    m_km = re.search(r"\d+(?:\.\d+)?", _text(zeile.xpath("./td[2]")))
+                    km = float(m_km.group(0)) if m_km else None  # Punkt als Dezimalzeichen ("9.31 km")
             schw = _text(li.xpath(".//span[contains(@class, 'difficulty')]"))
             d = je_name.get(name)
             if d is None:
