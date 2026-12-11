@@ -19,7 +19,7 @@ from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
 from loipen.adapters.nordschwarzwald import FreudenstadtLoipenAdapter, LoipenportalNordschwarzwaldAdapter
 from loipen.adapters.loipenportal import LoipenportalAdapter
-from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdapter
+from loipen.adapters.oberland import AlpenweltKarwendelAdapter, LenggriesAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
 from loipen.adapters.seefeld import SeefeldAdapter
@@ -63,7 +63,7 @@ ADAPTERS: dict[str, Adapter] = {
     # Allgaeu-Nachtrag 30.11.2026: Staedte Kempten und Leutkirch (nur Test)
     "kempten": KemptenAdapter(), "leutkirch": LeutkirchAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
-    "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
+    "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(), "lenggries": LenggriesAdapter(),
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
     "alb_sphaere": SphaereAlbAdapter(), "muensingen": MuensingenAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),

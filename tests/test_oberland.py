@@ -104,3 +104,42 @@ def test_p45_quellen_nur_test_gebiete_und_hosts_vollstaendig():
     for x in neu:
         assert 47.3 < x["lat"] < 47.8 and 10.9 < x["lon"] < 11.5
         assert regionen[x["region"]]["land"] == "DE" and regionen[x["region"]]["bundesland"] == "Bayern"
+
+
+# Lenggries/Jachenau (11.12.2026). Schnappschuss tests/fixtures/lenggries/2026-12-11 (echter Abruf, Loipen noch zu).
+@pytest.mark.req("P45", ak=5)
+def test_lenggries_schneebericht_liste_und_gesamtstatus():
+    from loipen.adapters.oberland import LenggriesAdapter
+    r = lauf("lenggries", LenggriesAdapter())
+    assert not r.warnungen
+    namen = {d.name for d in r.loipen}
+    assert len(r.loipen) == 8, namen  # klassisch + Skating derselben Strecke sind eine Loipe
+    assert {d.gebiet_slug for d in r.loipen} == {"lenggries"}
+    assert {d.status for d in r.loipen} == {Status.GESCHLOSSEN}
+    assert all(d.quelle_aktualisiert_at and d.quelle_aktualisiert_at.date().isoformat() == "2026-12-11" for d in r.loipen)
+    nacht = next(d for d in r.loipen if "Gilgenhöfe" in d.name)
+    assert nacht.technik == Technik.BEIDES and nacht.nachtloipe is True and nacht.laenge_km == 2.13
+    assert next(d for d in r.loipen if d.name == "Lenggries - Schlegldorf").laenge_km == 9.31
+    assert not [d for d in r.loipen if "rodel" in d.name.lower()]
+
+
+@pytest.mark.req("P45", ak=5)
+def test_lenggries_ohne_gesamtsatz_bleibt_unbekannt_nie_offen():
+    from loipen.adapters.oberland import LenggriesAdapter
+    pfad = "aktiv/winter/schneebericht"
+    html = FixtureFetcher("lenggries", quelle("lenggries")["base_url"], seiten=SEITEN_QUELLEN["lenggries"]).get(
+        "https://www.lenggries.de/" + pfad)
+    assert "Die Loipen sind aktuell noch nicht geöffnet" in html
+    r = lauf("lenggries", LenggriesAdapter(), ersetze={pfad: html.replace("Die Loipen sind aktuell noch nicht geöffnet", "Die Loipen sind offen")})
+    assert r.loipen and {d.status for d in r.loipen} == {Status.UNBEKANNT}
+    assert any("Gesamtstatus" in w for w in r.warnungen)
+
+
+@pytest.mark.req("P45", ak=6)
+def test_jachenau_handloipe_ohne_zustand():
+    from loipen.adapters.handloipen import HandloipenAdapter
+    q = quelle("jachenau")
+    r = HandloipenAdapter().run(q["base_url"], q["config"], None)
+    assert [d.name for d in r.loipen] == ["Jachental-Loipe (Jachenau)"]
+    assert r.loipen[0].gebiet_slug == "jachenau" and r.loipen[0].status == Status.UNBEKANNT
+    assert quelle("lenggries")["nutzung"]["erlaubnis"] == quelle("jachenau")["nutzung"]["erlaubnis"] == "nur_test"

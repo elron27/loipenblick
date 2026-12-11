@@ -77,11 +77,11 @@ def test_u51_statistik_rangliste_ohne_sonderloipen(seite):
     seite.open("#/statistik?demo=1")
     seite.wait_for_selector("#s-loipen")
     erste = int(seite.locator("#s-loipen tbody th a").first.get_attribute("href").rsplit("/", 1)[1])
-    name = seite.locator("#s-loipen tbody th a").first.inner_text()
     seite.evaluate("id => { LB.S.loipen.filter(l => l.id === id)[0].sonder = {art: 'gruppen', kurz: 'Nur für Gruppen', text: 'x'}; }", erste)
     seite.evaluate("location.hash = '#/statistik?demo=1&neu=1'")
     seite.wait_for_selector("#s-loipen")
-    assert name not in seite.locator("#s-loipen").inner_text()
+    # nach Id pruefen: derselbe Name kann in zwei Gebieten vorkommen (z. B. "Herzloipe Isel")
+    assert seite.locator(f'#s-loipen tbody th a[href$="/{erste}"]').count() == 0
 
 
 @pytest.mark.req("U51", ak=6)

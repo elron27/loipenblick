@@ -48,6 +48,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "engadin": 108, "davos-klosters": 36, "goms": 39, "gastein": 15, "ramsau": 42, "seefeld-tourinfra": 42,
            "bayerischer-wald": 253, "fichtelgebirge": 75,  # P44
            "ammergauer-alpen": 27, "alpenwelt-karwendel": 15, "zwei-seen-land": 2,  # P45
+           "lenggries": 8, "jachenau": 1,  # 11.12.2026
            "oberaudorf": 6, "kiefersfelden-tourismus": 2,  # Handloipen 30.11.
            "fraenkische-schweiz": 7, "osm-lage-bayern": 42, "passauer-land": 2, "frankenwald-tourismus": 49,  # P46, P47, 09.12.
            "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P49

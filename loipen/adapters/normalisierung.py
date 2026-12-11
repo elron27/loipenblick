@@ -95,6 +95,7 @@ ZUSTAND: dict[str, Status] = {
 # Farben der Loipenkarte und Worte der Listen -> Schwierigkeit
 SCHWIERIGKEIT: dict[str, Schwierigkeit] = {
     "leicht": Schwierigkeit.LEICHT,
+    "einfach": Schwierigkeit.LEICHT,
     "blau": Schwierigkeit.LEICHT,
     "mittel": Schwierigkeit.MITTEL,
     "mittelschwierig": Schwierigkeit.MITTEL,
