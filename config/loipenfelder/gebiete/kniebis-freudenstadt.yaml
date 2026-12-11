@@ -8,3 +8,14 @@ gebiet:
   url: https://www.freudenstadt-loipen.de/
   geprueft_am: '2026-12-09'
   hinweis: Seite des Loipenfördervereins Freudenstadt
+quellen:
+  # Handrecherche 11.12.2026: Loipenkarten des Loipenfördervereins (PDF je Loipe auf freudenstadt-loipen.de). Rundspur = Rundkurs laut Name und Karte.
+  freudenstadt-loipen:
+    freudenstadt-Nachtloipe: {nachtloipe: true, hinweis: 'Name und Karte: Nachtloipe 2,3 km', url: 'https://www.freudenstadt-loipen.de/loipen/nachtloipe.pdf', geprueft_am: '2026-12-11'}
+    freudenstadt-Rundspur Igelsberg: {rundkurs: true, hinweis: 'Name und Karte: Rundspur Igelsberg', url: 'https://www.freudenstadt-loipen.de/loipen/igelsberg_25.pdf', geprueft_am: '2026-12-11'}
+    freudenstadt-Rundspur Musbach: {rundkurs: true, hinweis: 'Name und Karte: Rundspur Musbach', url: 'https://www.freudenstadt-loipen.de/loipen/musbach.pdf', geprueft_am: '2026-12-11'}
+  loipenportal-nordschwarzwald:
+    loipenportal-11431: {nachtloipe: true, hinweis: 'Name: Nachtloipe (Loipenförderverein Freudenstadt, 2,3 km)', url: 'https://www.freudenstadt-loipen.de/loipen/nachtloipe.pdf', geprueft_am: '2026-12-11'}
+    loipenportal-11451: {rundkurs: true, hinweis: 'Streckenkarte des Loipenfördervereins: Übungsrunde 0,7 km am Skistadion Kniebis', url: 'https://www.freudenstadt-loipen.de/loipen/zollstock.pdf', geprueft_am: '2026-12-11'}
+    loipenportal-11562: {rundkurs: false, hinweis: 'Skifernwanderweg Freudenstadt - Herrenwies, 49,3 km, Strecke von A nach B', url: 'https://www.freudenstadt-loipen.de/', geprueft_am: '2026-12-11'}
+    loipenportal-11558: {rundkurs: false, hinweis: 'Skifernwanderweg Herrenwies - Freudenstadt, 49,3 km, Strecke von A nach B', url: 'https://www.freudenstadt-loipen.de/', geprueft_am: '2026-12-11'}
