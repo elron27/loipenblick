@@ -74,6 +74,8 @@ hosts:
   # P47 (2.12.2026): Schwaebische Alb
   - www.biosphaere-alb.com
   - www.muensingen.com
+  # P54 (11.12.2026): Kaunertal
+  - www.kaunertal.com
   # P48 (2.12.2026): Hochschwarzwald
   - www.hochschwarzwald.de
   # P52 (9.12.2026): REO-Cloud Landkreis Miesbach; datahub ist die GraphQL-Schnittstelle des Widgets

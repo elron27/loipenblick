@@ -55,6 +55,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            # alb-sphaere (P50) abgelehnt am 10.12.2026 (B30), nie abgerufen
            "hochschwarzwald": 140,  # P51
            "muensingen": 22,  # P53
+           "kaunertal": 9,  # P54
            "regionalentwicklung-oberland": 75,  # P52
            "loipenportal": 58,  # P48
            "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
