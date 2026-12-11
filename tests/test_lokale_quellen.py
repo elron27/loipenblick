@@ -130,6 +130,35 @@ def test_d18_doppeleintraege_einer_quelle_erscheinen_einmal():
     assert not gleich(e(5, "KU1 Weissach I", "tirol", 3, 47.58, 12.17), e(6, "KU2 Weissach II", "tirol", 3, 47.58, 12.17))
 
 
+@pytest.mark.req("D18", ak=3)
+def test_d18_ortsseiten_derselben_quelle_ohne_koordinate_erscheinen_einmal_frischere_fuehrt():
+    # Schweiz Tourismus: Andermatt/Sedrun steht auf zwei Ortsseiten mit denselben Loipen (Live-Fund 11.12.2026)
+    def s(i, name, km, technik, stand):
+        return Eintrag(i, name, "myswitzerland", 3, "andermatt-sedrun", "Andermatt und Sedrun", None, None,
+                       "zentralschweiz", km, technik, stand)
+    alt = [s(1, "Andermatt Runde 1 klassisch", 2.0, "klassisch", 100.0), s(2, "Andermatt Runde 1 skating", 2.0, "skating", 100.0)]
+    neu = [s(3, "Andermatt Runde 1 klassisch", 2.0, "klassisch", 200.0), s(4, "Andermatt Runde 1 skating", 2.0, "skating", 200.0)]
+    # frischere Ortsseite fuehrt, auch wenn ihre id groesser ist
+    assert finde_dubletten([*alt, *neu]) == {1: 3, 2: 4}
+    # gleicher Name, aber andere Laenge: verschiedene Einstiege (Sonthofen "Einstieg Sonnenloipe"), bleiben getrennt
+    a = s(5, "Einstieg Sonnenloipe", 1.25, "beides", 1.0)
+    b = s(6, "Einstieg Sonnenloipe", 0.91, "beides", 1.0)
+    c = s(7, "Einstieg Sonnenloipe", 0.56, "beides", 1.0)
+    assert finde_dubletten([a, b, c]) == {}
+
+
+@pytest.mark.req("D18", ak=4)
+def test_d18_start_und_ende_derselben_loipe_in_einer_quelle_erscheinen_einmal():
+    # Wildschoenau: "Loipe Oberau - Roggenboden" zweimal bei tirol.at, 2,2 km auseinander (Live-Fund 11.12.2026)
+    a = Eintrag(181, "Loipe Oberau - Roggenboden", "tirol", 3, "wildschoenau", "Wildschönau", 47.44373, 12.04991, "kufsteinerland")
+    b = Eintrag(198, "Loipe Oberau - Roggenboden", "tirol", 3, "wildschoenau", "Wildschönau", 47.42392, 12.03531, "kufsteinerland")
+    assert finde_dubletten([a, b]) == {198: 181}
+    weit = Eintrag(199, "Loipe Oberau - Roggenboden", "tirol", 3, "wildschoenau", "Wildschönau", 47.50, 12.20, "kufsteinerland")
+    assert finde_dubletten([a, weit]) == {}  # ueber 3 km: getrennt
+    anderes_gebiet = Eintrag(200, "Loipe Oberau - Roggenboden", "tirol", 3, "kundl", "Kundl", 47.4300, 12.0400, "kufsteinerland")
+    assert finde_dubletten([a, anderes_gebiet]) == {}
+
+
 @pytest.mark.req("P21", ak=3)
 def test_p21_verbandsbericht_fuehrt_vor_tirol_at():
     verband = e(1, "Nr.1 Rundlopie Ski-Trail", "tannheimer", 2, 47.496625, 10.51383)
