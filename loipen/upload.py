@@ -285,6 +285,7 @@ class FtpsZiel:
         self.ftp.login(benutzer, passwort or "")
         self.ftp.prot_p()
         self.pfad = pfad.rstrip("/") or "."
+        self._ordner: set[str] = set()  # schon angelegte Ordner: spart je Datei einen Rundlauf pro Ebene
 
     def _abs(self, rel):
         return posixpath.join(self.pfad, rel)
@@ -312,10 +313,13 @@ class FtpsZiel:
         aktuell = self.pfad
         for t in [t for t in posixpath.dirname(rel).split("/") if t]:
             aktuell = posixpath.join(aktuell, t)
+            if aktuell in self._ordner:
+                continue
             try:
                 self.ftp.mkd(aktuell)
             except ftplib.error_perm:
                 pass
+            self._ordner.add(aktuell)
         self.ftp.storbinary("STOR " + self._abs(rel), io.BytesIO(inhalt))
 
     def benenne(self, von, nach):

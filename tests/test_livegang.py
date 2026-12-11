@@ -317,3 +317,23 @@ def test_b6_ohne_impressum_kein_upload(tmp_path, monkeypatch):
     assert gerufen == [] and "Impressum unvollständig" in text
     s.impressum_name, s.impressum_anschrift, s.impressum_email = "Erika Muster", "Musterweg 1", "a@example.org"
     assert worker.hochladen(s)[0] == "Loipenblick: Upload wieder in Ordnung" and gerufen == [1]
+
+
+def test_b8_ftps_legt_jeden_ordner_nur_einmal_an(monkeypatch):
+    """Betrieb 11.12.: je Datei ein MKD-Rundlauf pro Ebene machte den Upload auf netcup langsam."""
+    from loipen.upload import FtpsZiel
+
+    class FakeFtp:
+        def __init__(self, *a, **k): self.mkd_aufrufe, self.stor = [], []
+        def connect(self, *a): pass
+        def login(self, *a): pass
+        def prot_p(self): pass
+        def mkd(self, p): self.mkd_aufrufe.append(p)
+        def storbinary(self, cmd, f): self.stor.append(cmd)
+
+    monkeypatch.setattr("loipen.upload.ftplib.FTP_TLS", FakeFtp)
+    z = FtpsZiel("h", 21, "u", "/web", "pw")
+    for n in ("a", "b", "c"):
+        z.schreibe(f"daten/{n}.json", b"x")
+    assert z.ftp.mkd_aufrufe == ["/web/daten"]
+    assert len(z.ftp.stor) == 3
