@@ -14,6 +14,12 @@ Befund des Schnappschusses vom 19.11.2026 (tests/fixtures/osttirol/2026-11-19/al
   Loipe auffaellt.
 - Der Loipenzustandsbericht von Osttirol liegt bei Intermaps (sdds4.intermaps.com). Intermaps wird nach P17
   nicht abgerufen; diese Seite ist die eigene Seite des Tourismusverbands.
+
+Umbau vom 10.12.2026 (Schnappschuss tests/fixtures/osttirol/2026-12-11/alle-loipen.html): Die Liste ist weg. Die Seite
+fuehrt nur noch 59 Kartenpunkte als span in div#otMapsListIds: data-id (== altes data-gsid, Schluessel bleibt), data-uid
+(Detailseite /detail/tour-<uid>/), data-name, data-lat/-lng, data-status (1 offen, 0 geschlossen, -1 ohne Angabe),
+data-closed, data-diversion (Umleitung), data-soon. Laenge und Schwierigkeit gibt es dort nicht mehr. Die alte
+Listenform wird weiter gelesen, falls sie zurueckkommt.
 """
 
 import re
@@ -59,12 +65,47 @@ def gebiet_fuer(name: str, key: str, config: dict) -> str | None:
 
 
 class OsttirolAdapter:
+    @staticmethod
+    def _kartenpunkte(sel, url: str, config: dict, ergebnis: AdapterErgebnis, gesehen: set[str]) -> None:
+        basis = sel.css("#otMapsListIds").attrib.get("data-show-base") if sel.css("#otMapsListIds") else None
+        for punkt in sel.css("#otMapsListIds > span[data-status]"):
+            name = re.sub(r"\s+", " ", punkt.attrib.get("data-name", "")).strip()
+            key = punkt.attrib.get("data-id")
+            if not name or not key or key in gesehen:
+                continue
+            gesehen.add(key)
+            gebiet = gebiet_fuer(name, key, config)
+            if gebiet is None:
+                gebiet = config["default_gebiet"]
+                ergebnis.warnungen.append(f"Loipe {name!r} ({key}) ohne Gebiet, Standardgebiet {gebiet}")
+            uid = punkt.attrib.get("data-uid")
+            detail = f"{(basis or PFAD.replace('alle-loipen', 'detail')).rstrip('/')}/tour-{uid}/" if uid else url
+            d = LoipenDaten(source_key=key, name=name, source_url=urljoin(url, detail), gebiet_slug=gebiet)
+            roh = punkt.attrib.get("data-status")
+            wort = "geschlossen" if punkt.attrib.get("data-closed") == "1" else {"1": "geöffnet", "0": "geschlossen"}.get(roh)
+            if wort:
+                d.status, _ = normiere_zustand(wort)
+                d.status_rohtext = wort
+            elif roh != "-1":
+                d.unbekannte_begriffe.append(("status", f"data-status={roh}"))
+            try:
+                d.lat, d.lon = float(punkt.attrib["data-lat"]), float(punkt.attrib["data-lng"])
+            except (KeyError, ValueError):
+                pass
+            d.nachtloipe = True if re.search(r"beleuchtet|nachtloipe", name, re.IGNORECASE) else None
+            hinweise = [t for a, t in (("data-diversion", "Umleitung"), ("data-soon", "bald")) if punkt.attrib.get(a) == "1"]
+            if hinweise:
+                d.hinweis = ", ".join(hinweise)
+            d.rohtext = f"data-status={roh}; data-closed={punkt.attrib.get('data-closed')}"
+            ergebnis.loipen.append(d)
+
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
         url = base_url.rstrip("/") + config.get("pfad", PFAD)
         html = fetcher.get(url)
         sel = Selector(html)
         gesehen: set[str] = set()
+        self._kartenpunkte(sel, url, config, ergebnis, gesehen)
         for item in sel.css("div.gsmap-list-item"):
             link = item.css(".gsmap-list-item-title a")[:1]
             name = _text(link)
@@ -102,6 +143,6 @@ class OsttirolAdapter:
             titel = _text(sel.css("title"))[:80]
             ergebnis.warnungen.append(
                 f"Keine Loipen in der Liste gefunden, Seitenaufbau geaendert? "
-                f"(Titel '{titel}', {len(html)} Zeichen, gsmap-Treffer {html.count('gsmap-list-item')})"
+                f"(Titel '{titel}', {len(html)} Zeichen, gsmap-Treffer {html.count('gsmap-list-item')}, Kartenpunkte {html.count('data-status=')})"
             )
         return ergebnis

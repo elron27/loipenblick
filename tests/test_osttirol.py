@@ -25,24 +25,48 @@ def lauf(config: dict | None = None, ersetze: dict | None = None):
     return ADAPTERS[q["adapter"]].run(q["base_url"], config or q["config"], fetcher), fetcher
 
 
+ALTE_LISTE = CONFIG_DIR.parent / "tests" / "fixtures" / "osttirol" / "2026-11-19" / "alle-loipen.html"
+
+
 @pytest.mark.req("P33", ak=1)
-def test_p33_alle_loipen_mit_status_laenge_und_schwierigkeit():
+def test_p33_kartenpunkte_nach_seitenumbau_vom_10_12_2026():
+    """Schnappschuss 11.12.2026: Die Liste (div.gsmap-list-item) ist weg, die Seite fuehrt nur noch 59 Kartenpunkte
+    (span mit data-id, data-name, data-status 1=offen, 0=geschlossen, -1=ohne Angabe, data-lat/lng, data-closed)."""
     erg, fetcher = lauf()
     assert erg.warnungen == []
     assert fetcher.abgerufen == ["https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/alle-loipen"]
     assert len(erg.loipen) == 59 and len({d.source_key for d in erg.loipen}) == 59
     status = {s: sum(1 for d in erg.loipen if d.status == s) for s in Status if any(d.status == s for d in erg.loipen)}
-    assert status == {Status.GESCHLOSSEN: 58, Status.UNBEKANNT: 1}
+    assert status == {Status.OFFEN: 10, Status.GESCHLOSSEN: 48, Status.UNBEKANNT: 1}
     assert all(not d.unbekannte_begriffe for d in erg.loipen)
-    sillian = next(d for d in erg.loipen if d.name == "Sonnenloipe Sillian")
-    assert (sillian.source_key, sillian.gebiet_slug, sillian.laenge_km, sillian.schwierigkeit) == (
-        "1765418", "hochpustertal", 0.6, Schwierigkeit.LEICHT)
-    assert sillian.status_rohtext == "geschlossen" and sillian.quelle_aktualisiert_at is None
-    assert sillian.source_url == ("https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/detail/"
-                                  "sonnenloipe-sillian")
+    dolo = next(d for d in erg.loipen if d.name == "Dolomitenrunde")
+    assert (dolo.source_key, dolo.gebiet_slug, dolo.status, dolo.status_rohtext) == (
+        "1768849", "osttirol-lienz", Status.OFFEN, "geöffnet")
+    assert (dolo.lat, dolo.lon) == pytest.approx((46.8, 12.8), abs=0.5)
+    assert dolo.source_url == ("https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/detail/tour-4453/")
+    assert dolo.laenge_km is None and dolo.quelle_aktualisiert_at is None
     ohne = next(d for d in erg.loipen if d.name == "Verbindung Promenadenloipe und Talblickloipe Kals")
     assert ohne.status == Status.UNBEKANNT and ohne.status_rohtext is None
     assert next(d for d in erg.loipen if d.name == "Beleuchtete Runde Lavant").nachtloipe is True
+    # Schluessel bleiben die der alten Liste (data-gsid == data-id), damit die Historie weiterlaeuft
+    import re as _re
+    alt = set(_re.findall(r'data-gsid="(\d+)"', ALTE_LISTE.read_text(encoding="utf-8")))
+    assert {d.source_key for d in erg.loipen} == alt
+
+
+@pytest.mark.req("P33", ak=1)
+def test_p33_geschlossen_flag_schlaegt_status_und_alte_liste_geht_noch():
+    seite = (FixtureFetcher("osttirol", "https://www.osttirol.com", seiten=SEITEN_QUELLEN["osttirol"])
+             .get("https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/alle-loipen"))
+    seite = seite.replace('data-status="1" data-closed="0"', 'data-status="1" data-closed="1"', 1)
+    erg, _ = lauf(ersetze={"aktiv-outdoor/langlaufen-und-biathlon/alle-loipen": seite})
+    assert sum(1 for d in erg.loipen if d.status == Status.OFFEN) == 9
+    # alte Listenform (19.11.2026) bleibt lesbar: 59 Loipen, Laenge und Schwierigkeit
+    erg, _ = lauf(ersetze={"aktiv-outdoor/langlaufen-und-biathlon/alle-loipen": ALTE_LISTE.read_text(encoding="utf-8")})
+    assert erg.warnungen == [] and len(erg.loipen) == 59
+    sillian = next(d for d in erg.loipen if d.name == "Sonnenloipe Sillian")
+    assert (sillian.source_key, sillian.laenge_km, sillian.schwierigkeit, sillian.status) == (
+        "1765418", 0.6, Schwierigkeit.LEICHT, Status.GESCHLOSSEN)
 
 
 @pytest.mark.req("P33", ak=2)
