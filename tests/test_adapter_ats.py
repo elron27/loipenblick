@@ -261,3 +261,23 @@ def test_statusseite_variante_mit_zustand_statt_loipenzustand():
     assert seite["infos"]["Loipenzustand"] == "nicht befahrbar"
     assert seite["infos"]["Loipenlänge gesamt"] == "3,5 km"
     assert seite["infos"]["Schwierigkeitsgrad"] == "blau"
+
+
+def test_tegernsee_relaunch_uebersicht_liefert_status_und_schluessel():
+    """B: tegernsee.com am 11.12.2026 (echter Schnappschuss der Uebersicht /schneebericht, 10.12. 07:59):
+    'nicht befahrbar' kam als 'unbekannt' an, weil die alten Seiten (/a-..., /langlaufen) umgezogen sind.
+    Die Uebersicht nennt 27 Langlauf-Loipen; bestehende Loipen behalten ihren source_key."""
+    q = QUELLEN["tegernsee"]
+    fetcher = FixtureFetcher("tegernsee", q["base_url"], seiten={"schneebericht": "2026-12-11/schneebericht.html"})
+    e = AtsAdapter().run(q["base_url"], q["config"], fetcher)
+    loipen = nach_key(e)
+    assert len(e.loipen) == 27 and e.warnungen == []
+    assert all(l.status == Status.GESCHLOSSEN for l in e.loipen)  # alle 'Zustand: nicht befahrbar'
+    ell = loipen["a-ellmaurunde"]  # alter Schluessel (Loipe 7 auf der Seite)
+    assert (ell.name, ell.gebiet_slug, ell.laenge_km) == ("Ellmaurunde", "rottach-egern", 5.0)
+    assert ell.schwierigkeit == Schwierigkeit.LEICHT
+    assert ell.source_url == "https://www.tegernsee.com/pois/ellmaurunde-1"
+    assert ell.quelle_aktualisiert_at == datetime(2026, 12, 10, 7, 59, tzinfo=BERLIN)
+    assert loipen["a-sportplatzrunde-17-km-schneebericht"].nachtloipe is True
+    assert "skitty-world-langlauf-parcours-kreuth-hirschberglift" in loipen  # neue Loipe, neuer Schluessel
+    assert not [b for l in e.loipen for b in l.unbekannte_begriffe]
