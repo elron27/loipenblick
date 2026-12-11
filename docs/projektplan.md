@@ -13,6 +13,7 @@ Stand: 10.12.2026.
 - **Wer:** `Stefan` = nur du kannst es tun. `Claude` = ein Thread macht es. `beide` = Claude bereitet vor, du entscheidest oder klickst.
 - Jeder Thread hakt hier ab, was er erledigt hat, und trägt neue Aufgaben ein, die aus deinen Nachrichten entstehen. Du kannst auch selbst abhaken, im Browser auf GitHub mit dem Stift-Symbol.
 - **Neue Punkte, bei denen Stefan gebraucht wird, und neue Kontaktanfragen** trägt jeder Thread (auch der Koordinator) sofort ein: unter „Offen bei Stefan“ bzw. in Abschnitt 3, mit Thread-Link (Format `https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=<Thread-Id>`, Titel als Linktext; ohne bekannte Id Titel und PR-Link).
+- **Mails, die Stefan versenden soll** (Stefan 11.12.2026): liegen immer als Entwurf im Postfach `service@loipen-blick.de` (Ordner Drafts), nicht nur als Datei; Stefan sendet selbst ([AGENT.md](../AGENT.md) Abschnitt 8 Nr. 4).
 - Hintergrund steht in [livegang.md](livegang.md) und Schritt für Schritt in [livegang-checkliste-stefan.md](livegang-checkliste-stefan.md). Diese Datei verweist nur darauf.
 
 ---
@@ -23,7 +24,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Entscheidungen
 
-- [ ] **Mail an die Stadt Münsingen prüfen und absenden** (P53): Entwurf `erlaubnis-mails-muensingen.md` im Projektordner `livegang/vorbereitung/`, an touristinfo@muensingen.de. Die Quelle läuft bis zur Antwort nur als `nur_test`. Wer: `Stefan`. [Thread „Prüfe Münsingen als Loipenquelle“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyU6xHtSHPmFXfNAZVQoHvPU).
+- [x] **Mail an die Stadt Münsingen** (P53): von Stefan am 11.12. versendet (an touristinfo@muensingen.de, kein Nachfassen). Auf Antwort warten; die Quelle bleibt bis dahin `ausstehend`/`nur_test`. Wer: `Claude` trägt die Antwort ein. [Thread „Prüfe Münsingen als Loipenquelle“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyU6xHtSHPmFXfNAZVQoHvPU).
 - [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
 - [ ] **Mail an das Loipenportal (SIS) prüfen und absenden**: Entwurf `erlaubnis-mails-sis.md` im Projektordner `livegang/vorbereitung/`. Anbindung zuerst als `nur_test`, öffentlich erst nach Zustimmung. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
 - [ ] **Host `www.loipenportal.de` in der Cloud-Umgebung „loipenblick“ ergänzen** (P48): Einstellung der Umgebung; neue Loipenportal-Schnappschüsse brauchen den Host. Kein neuer `.env`-Name. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
@@ -353,3 +354,5 @@ Neueste oben. Vor dem 19.11. nur die großen Schritte.
 - [x] 12.11. Ausbaustufe 1: Tirol, Kitzbühel, Salzburger Umland, Berchtesgaden – PR #8, #10
 - [x] 11.–12.11. Zusammenarbeitsregeln, Tests für alle V1-Anforderungen, Testumgebung ohne NAS – PR #5, #6, #7
 - [x] 9.11. Gerüst, Anforderungen als ReqSeq, erste Seite – PR #1–#4
+
+- [x] 11.12. Mail an Stadt Münsingen und Mail an den Schwäbische-Alb-Tourismusverband (info@schwaebischealb.de) von Stefan versendet; Antwort abwarten, kein Nachfassen – dieser PR
