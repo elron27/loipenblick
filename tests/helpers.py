@@ -166,7 +166,8 @@ SEITEN_QUELLEN = {
                    **{f"tour/{f.stem}": f"2026-12-10/touren/{f.name}"
                       for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-10" / "touren").glob("*.html"))}},
     # P48 (02.12.2026): Loipenportal
-    "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html"},
+    "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html",
+                    "schwarzwald": "2026-12-12/schwarzwald.html"},  # 12.12.2026 Suedschwarzwald
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

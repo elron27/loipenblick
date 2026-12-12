@@ -106,6 +106,7 @@ def test_n2_abo_erst_nach_bestaetigung_aktiv(ws):
     assert r.status_code == 200 and r.json()["titel"] == "Fast geschafft"
     mail = ws.mail_liste()[0]
     assert "To: ski@example.org" in mail
+    assert "Abmeldelink" in mail  # N2: Abmeldeweg steht schon in der Bestätigungsmail
     assert "Ringseeloipe (Tegernsee)" in mail and "Alle Loipen im Gebiet Tegernsee" in mail
     assert "öffnet, frisch gespurt" in mail
     # N7: Vor der Bestaetigung liegt nichts auf dem Webspace, auch die Adresse nicht im Link
