@@ -4989,6 +4989,22 @@ gebiete:
   lat: 47.9
   lon: 8.1
   tourist_url: https://www.hochschwarzwald.de/erleben/winter-aktivitaeten/langlauf
+- slug: ferienland-schwarzwald
+  name: Ferienland Schwarzwald (Schonach, Schönwald, Triberg, Furtwangen)
+  hoehe_m: 900
+  region: hochschwarzwald
+  # Ortsmitte Schonach ungefaehr (12.12.2026, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.14
+  lon: 8.2
+  tourist_url: https://www.loipenportal.de/schwarzwald
+- slug: suedschwarzwald
+  name: Südschwarzwald (Hotzenwald, St. Blasien, Höchenschwand)
+  hoehe_m: 900
+  region: hochschwarzwald
+  # Mitte zwischen St. Blasien und Todtmoos ungefaehr (12.12.2026, gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 47.78
+  lon: 8.1
+  tourist_url: https://www.loipenportal.de/schwarzwald
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
   name: Roth (Loipennetz aus OpenStreetMap)

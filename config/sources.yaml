@@ -1687,10 +1687,40 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Anfrage an info@stiftung.ski vorbereitet (erlaubnis-mails-sis.md), noch nicht versendet. Allgaeu steht dort ueberall auf unbekannt."}
     config:
-      seiten: [tegernsee-schliersee, allgaeu]
+      seiten: [tegernsee-schliersee, allgaeu, schwarzwald]
       default_gebiet: schliersee
       # Nur Orte ohne bessere eigene Quelle (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf fehlen mit Absicht)
+      # Seite schwarzwald (12.12.2026, Hochschwarzwald-Thread): Suedschwarzwald mit 194 Loipen; Orte ausserhalb der drei
+      # Gebiete (Waldkirch-Kandel, Hohtann-Belchen u. a.) fehlen mit Absicht, sie haben keine eigene Gebietszuordnung.
       gebiet_map:
+        Titisee-Neustadt: hochschwarzwald
+        Bernau: hochschwarzwald
+        Notschrei: hochschwarzwald
+        St. Märgen - Thurner: hochschwarzwald
+        Hinterzarten: hochschwarzwald
+        Schluchsee: hochschwarzwald
+        Feldberg: hochschwarzwald
+        Breitnau: hochschwarzwald
+        Lenzkirch: hochschwarzwald
+        Todtnau: hochschwarzwald
+        Häusern: hochschwarzwald
+        St. Peter: hochschwarzwald
+        Schonach: ferienland-schwarzwald
+        Schönwald: ferienland-schwarzwald
+        Triberg: ferienland-schwarzwald
+        Furtwangen: ferienland-schwarzwald
+        Eisenbach: ferienland-schwarzwald
+        Fernskiwanderweg Schonach-Belchen: ferienland-schwarzwald
+        St. Georgen: ferienland-schwarzwald
+        Königsfeld: ferienland-schwarzwald
+        Donaueschingen: ferienland-schwarzwald
+        Hotzenwald: suedschwarzwald
+        Todtmoos: suedschwarzwald
+        St. Blasien: suedschwarzwald
+        Höchenschwand: suedschwarzwald
+        Ibach: suedschwarzwald
+        Rothauser Land: suedschwarzwald
+        Lipple-Kreuzweg: suedschwarzwald
         Schliersee: schliersee
         Immenstadt: immenstadt
         Sonthofen: sonthofen
