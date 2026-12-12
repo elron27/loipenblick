@@ -20,7 +20,7 @@ from parsel import Selector
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_datum, parse_zahl
 from loipen.fetcher import HttpFehler
-from loipen.models import Technik
+from loipen.models import Status, Technik
 
 
 def _text(sel) -> str:
@@ -112,4 +112,69 @@ class ZweiSeenLandAdapter:
             ergebnis.loipen.append(d)
         if not ergebnis.loipen and not ergebnis.warnungen:
             ergebnis.warnungen.append("Keine Loipenseiten konfiguriert")
+        return ergebnis
+
+
+class LenggriesAdapter:
+    """Lenggries (11.12.2026): lenggries.de/aktiv/winter/schneebericht.
+
+    Die Seite fuehrt die Loipen als Liste (Titel "Skating Loipe: Name (km)", Schwierigkeit, Laenge). Der Status je
+    Loipe wird erst im Browser nachgeladen (Schnittstelle mit eingebettetem Zugangsschluessel, die rufen wir nicht
+    ab). Im Text steht aber ein Gesamtstatus: "Die Loipen sind aktuell noch nicht geoeffnet" mit "Stand: TT.MM.JJJJ".
+    Nur dieser Satz wird als geschlossen gelesen; sonst bleibt der Status unbekannt (nie "offen" ohne Beleg).
+    Klassisch und Skating derselben Strecke stehen als zwei Eintraege und werden zu einer Loipe mit beiden Techniken.
+    """
+
+    def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
+        ergebnis = AdapterErgebnis()
+        url = base_url.rstrip("/") + config.get("pfad", "/aktiv/winter/schneebericht")
+        sel = Selector(fetcher.get(url))
+        seite = _text(sel)
+        stand = None
+        m = re.search(r"Stand:\s*(\d{1,2})\.(\d{1,2})\.+(\d{4})", seite)  # Quelle schreibt teils "11.12..2026"
+        if m:
+            stand = parse_datum(f"{m.group(1)}.{m.group(2)}.{m.group(3)}")
+        satz = re.search(r"Die Loipen sind aktuell noch nicht ge[öo]ffnet", seite)
+        gesamt = Status.GESCHLOSSEN if satz else Status.UNBEKANNT
+        gebiet_map = config.get("gebiet_map", {})
+        je_name: dict[str, LoipenDaten] = {}
+        for li in sel.xpath("//li[contains(@class, 'listItem')]"):
+            titel = _text(li.xpath(".//h2[contains(@class, 'listItem__title__title')]"))
+            href = li.xpath(".//a[contains(@class, 'listItem__title__link')]/@href").get()
+            if "loipe" not in titel.lower() or not href:
+                continue
+            typ, _, rest = titel.partition(":")
+            name = re.sub(r"\s*\(\s*[\d.,]+\s*km\s*\)", "", rest).strip()
+            technik = _technik(typ)
+            km = None
+            for zeile in li.xpath(".//tr[contains(@class, 'tourDetail__row')]"):
+                if _text(zeile.xpath("./td[1]")) == "Streckenlänge":
+                    m_km = re.search(r"\d+(?:\.\d+)?", _text(zeile.xpath("./td[2]")))
+                    km = float(m_km.group(0)) if m_km else None  # Punkt als Dezimalzeichen ("9.31 km")
+            schw = _text(li.xpath(".//span[contains(@class, 'difficulty')]"))
+            d = je_name.get(name)
+            if d is None:
+                d = LoipenDaten(source_key=re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), name=name,
+                                source_url=urljoin(url, href), gebiet_slug=_gebiet(name, gebiet_map, config["default_gebiet"]))
+                d.status = gesamt
+                d.status_rohtext = satz.group(0) if satz else "Quelle meldet keinen Zustand"
+                d.quelle_aktualisiert_at = stand
+                d.nachtloipe = True if "nachtloipe" in name.lower() else None
+                je_name[name] = d
+                ergebnis.loipen.append(d)
+            else:
+                d.technik = Technik.BEIDES if d.technik != technik and Technik.UNBEKANNT not in (d.technik, technik) else d.technik
+            if d.technik == Technik.UNBEKANNT:
+                d.technik = technik
+            if km and (d.laenge_km is None or km > d.laenge_km):
+                d.laenge_km = km
+            if schw and d.schwierigkeit.value == "unbekannt":
+                d.schwierigkeit, ok = normiere_schwierigkeit(schw)
+                if not ok:
+                    d.unbekannte_begriffe.append(("schwierigkeit", schw))
+            d.rohtext = f"{d.status_rohtext}; {titel}"
+        if not ergebnis.loipen:
+            ergebnis.warnungen.append("Keine Loipen gefunden, Seitenaufbau geaendert?")
+        if gesamt == Status.UNBEKANNT and ergebnis.loipen:
+            ergebnis.warnungen.append("Kein Gesamtstatus im Text, Status bleibt unbekannt")
         return ergebnis

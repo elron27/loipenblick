@@ -33,7 +33,7 @@ def text(page) -> str:
 
 @pytest.mark.req("D16", ak=2)
 def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
-    seite.open("#/loipen")
+    seite.open("#/loipen?sort=region")
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Österreich · Kärnten", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
@@ -61,7 +61,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
 def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
     seite.open("#/loipen?region=wilder-kaiser")  # nur tirol.at (Kufsteinerland meldet seit P22 mit Stand)
     for d in seite.locator(".lp .d").all_inner_texts():
-        assert re.search(r"Status ohne Datum · Stand vor \d+ (Min\.|Std\.|Tagen)", d), d
+        assert re.search(r"Quelle nennt kein Datum · geprüft vor \d+ (Min\.|Std\.|Tagen)", d), d
         assert "veraltet" not in d
     seite.locator(".lp").first.click()
     seite.wait_for_selector(".hist")
@@ -73,7 +73,7 @@ def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
 @pytest.mark.req("U30", ak=1)
 def test_u30_ohne_datum_steht_bei_letzter_praeparierung_hinten(seite):
     seite.open("#/loipen?demo=1&sort=praeparierung")
-    ohne = ["Status ohne Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
+    ohne = ["Quelle nennt kein Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
     assert any(ohne) and not all(ohne)
     erste = ohne.index(True)
     assert all(ohne[erste:])  # danach nur noch Loipen ohne Datum
@@ -120,7 +120,7 @@ def test_p13_abdeckung_je_region(seite):
     zeilen = seite.locator("table.tab tbody tr").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
-    assert len(zeilen) == 77  # Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
+    assert len(zeilen) == 78  # Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land")).split("\t")
     assert berchtesgaden[1:] == ["5", "0", "0", "5", "0"]
     assert "Tirol Werbung (tirol.at)" in text(seite)

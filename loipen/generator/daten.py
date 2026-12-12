@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen.adapters.normalisierung import bereinige_text
 from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
@@ -48,7 +49,7 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
     fehler = quelle.last_status == "fehler"
     return {
         "id": loipe.id,
-        "name": loipe.name,
+        "name": bereinige_text(loipe.name),
         "laenge_km": loipe.laenge_km,
         "schwierigkeit": loipe.schwierigkeit,
         "technik": loipe.technik,
@@ -122,6 +123,15 @@ def _netz(rohtext: str | None) -> dict | None:
 
 KERN_FELDER = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe", "lat", "lon")
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
+
+
+def _stand_zeit(zs: list[Zustand] | None) -> float:
+    """D18 AK 3: Zeitstempel des letzten Zustands (Stand laut Quelle, sonst Abruf); 0 ohne Zustand."""
+    if not zs:
+        return 0.0
+    z = zs[-1]
+    t = z.quelle_aktualisiert_at or z.zuletzt_bestaetigt_at
+    return t.timestamp() if t else 0.0
 
 
 def _eigene_lage(l: Loipe) -> tuple[float | None, float | None]:
@@ -233,7 +243,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
               if gezeigt(l)]
     verdeckt = finde_dubletten([
         Eintrag(l.id, l.name, l.quelle.key, int((l.quelle.config or {}).get("rang", 10)), l.gebiet.slug, l.gebiet.name,
-                *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "")
+                *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "",
+                l.laenge_km, str(getattr(l.technik, "value", l.technik) or ""), _stand_zeit(zustaende.get(l.id)))
         for l in aktive])
     auch_bei: dict[int, list[dict]] = {}
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden

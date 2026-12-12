@@ -77,3 +77,22 @@ Status, Länge, Schwierigkeit, Technik, Rundkurs und Flutlicht kommen aus dem Fe
 Die Detailseiten nennen nur „Hauptstartort: Ort / Straße beim Skilift“ und „Kostenfrei“ (Loipe), keinen Parkplatz mit Gebührenangabe.
 Nächster Schritt: Auftrag `osm --region frankenwald` (OSM-Parkplätze am Start), sobald Geofabrik vom Runner erreichbar ist, danach Handangaben mit Beleg.
 Die Stammdaten-Läufe vom 10.12. scheiterten an den Geofabrik-Aufträgen anderer Threads in `scripts/stammdaten.txt`, die Frankenwald-Detailseiten wurden trotzdem gelesen.
+
+## Stand 11.12.2026: Gruppe nordbayern ohne unbekannte Pflichtfelder
+
+Prüfskript, Fixture-Seite, 410 Loipen (361 + 49 Frankenwald): **0 unbekannte Felder**. Wie die letzten Lücken geschlossen wurden:
+
+- **Frankenwald (49):** Detailseiten von `frankenwald-tourismus` einzeln gelesen (5 s Abstand, robots.txt). 16 Loipen nennen einen Parkplatz wörtlich
+  (Wanderparkplatz Silberstein, Parkplatz am Sportheim/Skizentrum Döbraberg, Wanderparkplatz Geroldsreuth, Frankenhalle Naila,
+  Freizeitzentrum Steinbach, Radspitzalm, Wanderparkplatz Ziegelhütte); Lage = Loipenstart (geschätzt). Die anderen 33 nennen nur einen
+  Startort (Sportplatz, Schützenhaus, …): „Quelle nennt keine Angabe“ mit Detailseite und Datum. Eine Parkgebühr nennt keine Seite.
+  Dateien: `config/loipenfelder/gebiete/<ort>.yaml` (15 Orte).
+- **OSM-Netze (24):** Parkplätze direkt aus der OpenStreetMap-API (`api.openstreetmap.org`, Umkreis 2 km, Auswahl: nächster öffentlicher
+  Parkplatz bis 1 km, ohne private, Kunden- oder Betreiberparkplätze). 16 Netze haben einen Parkplatz mit Beleg-URL (OSM-Objekt); Gebühr
+  aus dem OSM-Tag `fee` (Leinburg, Roth, Habichsthal kostenlos, Altglashütte gebührenpflichtig), sonst „Quelle nennt keine Angabe“.
+  8 Netze (Oberhochstatt, Reichenbach, Schwarzenbach am Wald, Letzau, Richt, Traunfeld, Oberwildflecken, Waldzell) haben bis 1 km keinen
+  öffentlichen Parkplatz in OSM: „Quelle nennt keine Angabe“; echte Klärung nur vor Ort oder bei der Gemeinde.
+- **Wichtig:** „Quelle nennt keine Angabe“ zählt im Prüfskript als beantwortet, ist aber kein echter Wert. Ehrliche Zahl: 32 Loipen haben
+  einen belegten Parkplatz neu bekommen (16 Frankenwald, 16 OSM-Netze); bei 41 bleibt der Parkplatz eine Leerangabe, und eine Gebühr
+  ist nur bei 5 Parkplätzen belegt.
+- Geofabrik und Overpass sind weiter nicht erreichbar; die OSM-API (`/api/0.6/map`, kleine Ausschnitte) geht und ist für Nachträge brauchbar.

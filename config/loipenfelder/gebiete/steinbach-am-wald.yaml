@@ -1,0 +1,35 @@
+# Pflichtfelder von Hand, Gebiet steinbach-am-wald (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '97270':
+      parken:
+      - {name: Parkplatz am Freizeitzentrum Steinbach am Wald}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97270
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Freizeitzentrum, Badstr. 2, 96361 Steinbach a. Wald"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97270
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97344':
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97344
+      geprueft_am: '2026-12-11'
+      keine_angabe:
+      - felder: [parkplatz, parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97344
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt nur den Startort, keinen Parkplatz und keine Parkgebühr
+    '97672':
+      parken:
+      - {name: Wanderparkplatz Ziegelhütte}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97672
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Hauptstartort: Steinbach am Wald / Wanderparkplatz Ziegelhütte"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97672
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr

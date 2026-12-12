@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from loipen.adapters import ADAPTERS
 from loipen.adapters.base import Fetcher, LoipenDaten
+from loipen.adapters.normalisierung import bereinige_text
 from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik, utcnow
 from loipen.ereignisse import Ereignis, ereignis_fuer
 from loipen.details import uebernimm_stammdaten, wende_gepflegte_an
@@ -42,7 +43,7 @@ class QuellenLauf:
 
 def _stammdaten(loipe: Loipe, d: LoipenDaten) -> None:
     """Uebernimmt, was die Quelle liefert. Ein leerer Wert ueberschreibt nie einen bekannten."""
-    loipe.name = d.name
+    loipe.name = bereinige_text(d.name)
     loipe.source_url = d.source_url
     von_quelle: set[str] = set()
     for feld in ("laenge_km", "lat", "lon", "nachtloipe", "rundkurs", "hund_erlaubt", "kunstschnee",
@@ -66,6 +67,28 @@ def _stammdaten(loipe: Loipe, d: LoipenDaten) -> None:
         # GeoJSON LineString, Koordinaten als [lon, lat]
         loipe.verlauf = {"type": "LineString", "coordinates": [[lon, lat] for lat, lon in d.verlauf]}
     loipe.active = True
+
+
+BELEG_STAND_TAGE = 7  # wie plausibel.STAND_MAX_TAGE
+BEFAHRBAR = (Status.OFFEN, Status.EINGESCHRAENKT)
+
+
+def hat_beleg(d: LoipenDaten, jetzt: datetime) -> bool:
+    """Belegt die Quelle ein "offen" selbst? Eigener Stand der letzten Tage, gespurte Kilometer oder Schneehoehe > 0."""
+    if d.quelle_aktualisiert_at is not None and jetzt - _aware(d.quelle_aktualisiert_at) <= timedelta(days=BELEG_STAND_TAGE):
+        return True
+    return any((km or 0) > 0 for km in (d.gespurt_gesamt_km, d.gespurt_klassisch_km, d.gespurt_skating_km)) or (d.schneehoehe_cm or 0) > 0
+
+
+def wende_beleg_pflicht_an(d: LoipenDaten, jetzt: datetime) -> bool:
+    """Schutz gegen "gruen ohne Beleg" (Muensingen, 11.12.2026): Quellen mit config.offen_beleg == "pflicht" zeigen
+    "offen" nur mit Beleg, sonst "unbekannt". Der Wortlaut der Quelle bleibt in status_rohtext/hinweis."""
+    if d.status not in BEFAHRBAR or hat_beleg(d, jetzt):
+        return False
+    d.hinweis = d.hinweis or "Die Quelle meldet offen, belegt es aber nicht (kein aktueller Stand, keine Schneehöhe)"
+    d.status = Status.UNBEKANNT
+    d.status_klassisch = d.status_skating = None
+    return True
 
 
 def rufe_quelle_ab(
@@ -96,8 +119,11 @@ def rufe_quelle_ab(
     lauf.warnungen = list(ergebnis.warnungen)
     gebiete = {g.slug: g for g in session.scalars(select(Gebiet))}
     gesehen: set[str] = set()
+    beleg_pflicht = (quelle.config or {}).get("offen_beleg") == "pflicht"
     for d in ergebnis.loipen:
         gesehen.add(d.source_key)
+        if beleg_pflicht:
+            wende_beleg_pflicht_an(d, jetzt)
         gebiet = gebiete.get(d.gebiet_slug)
         if gebiet is None:
             lauf.warnungen.append(f"{d.name}: unbekanntes Gebiet {d.gebiet_slug}")
@@ -107,7 +133,7 @@ def rufe_quelle_ab(
             select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
         )
         if loipe is None:
-            loipe = Loipe(quelle=quelle, source_key=d.source_key, name=d.name, source_url=d.source_url)
+            loipe = Loipe(quelle=quelle, source_key=d.source_key, name=bereinige_text(d.name), source_url=d.source_url)
             session.add(loipe)
         loipe.gebiet = gebiet
         _stammdaten(loipe, d)

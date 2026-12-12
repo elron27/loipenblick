@@ -8,16 +8,18 @@ from loipen.adapters.ats import AtsAdapter
 from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
+from loipen.adapters.inntal import InntalAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
 from loipen.adapters.muensingen import MuensingenAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
+from loipen.adapters.kaunertal import KaunertalAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
 from loipen.adapters.nordschwarzwald import FreudenstadtLoipenAdapter, LoipenportalNordschwarzwaldAdapter
 from loipen.adapters.loipenportal import LoipenportalAdapter
-from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdapter
+from loipen.adapters.oberland import AlpenweltKarwendelAdapter, LenggriesAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
 from loipen.adapters.seefeld import SeefeldAdapter
@@ -41,7 +43,7 @@ from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 ADAPTERS: dict[str, Adapter] = {
     "ats": AtsAdapter(), "aschau": AschauAdapter(),
     "tourinfra": TourinfraAdapter(), "tirolat": TirolAtAdapter(),
-    "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(),
+    "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(), "inntal": InntalAdapter(),
     "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(),
     "achensee": AchenseeAdapter(), "skidata": SkidataAdapter(), "kaiserwinkl": KaiserwinklAdapter(),
     "stanton": StAntonAdapter(), "nlw": NlwBerichtAdapter(),
@@ -61,7 +63,7 @@ ADAPTERS: dict[str, Adapter] = {
     # Allgaeu-Nachtrag 30.11.2026: Staedte Kempten und Leutkirch (nur Test)
     "kempten": KemptenAdapter(), "leutkirch": LeutkirchAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
-    "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(),
+    "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(), "lenggries": LenggriesAdapter(),
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)
     "alb_sphaere": SphaereAlbAdapter(), "muensingen": MuensingenAdapter(), "hochschwarzwald": HochschwarzwaldListeAdapter(),
     "freudenstadt": FreudenstadtLoipenAdapter(), "loipenportal_nordschwarzwald": LoipenportalNordschwarzwaldAdapter(),
@@ -69,4 +71,6 @@ ADAPTERS: dict[str, Adapter] = {
     "reo_cloud": ReoCloudAdapter(),
     # P48: Loipenportal (SIS/DSV), nur Test
     "loipenportal": LoipenportalAdapter(),
+    # 11.12.2026: Kaunertal, Loipenliste und Detailseiten von kaunertal.com (nur Test)
+    "kaunertal": KaunertalAdapter(),
 }

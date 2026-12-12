@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet marktrodach (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '97406':
+      parken:
+      - {name: Parkplatz an der Radspitzalm}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97406
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz an der Radspitzalm, Mittelberg 7, Marktrodach-Seibelsdorf"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97406
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr

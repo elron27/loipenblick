@@ -50,7 +50,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
     assert {r["slug"] for r in index["regionen"]} == {
         "tegernseer-tal", "leitzachtal", "priental", "chiemgau", "berchtesgadener-land",
         "bayerischer-wald", "fichtelgebirge", "frankenwald",  # P44, 10.12.
-        "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land",  # P45
+        "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land", "isarwinkel",  # P45
         "nordschwarzwald", "schwaebische-alb", "hochschwarzwald",  # P49-P51
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
@@ -148,11 +148,12 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
     assert {q["key"] for q in lies(site, "daten.json")["quellen"]} == {
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau",
         "bayerischer-wald", "fichtelgebirge",  # P44
-        "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land",  # P45
+        "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land", "lenggries", "jachenau",  # P45
         "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal", "passauer-land", "frankenwald-tourismus",  # P46, P47, 09.12.  # Handloipen 30.11.
         "freudenstadt-loipen", "loipenportal-nordschwarzwald", "hochschwarzwald",  # P49-P51; alb-sphaere abgelehnt (B30, 10.12.)
         "regionalentwicklung-oberland",  # P52
         "muensingen",  # P53
+        "kaunertal",  # P54
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",
         "engadin", "davos-klosters", "goms", "gastein", "ramsau", "seefeld-tourinfra", "myswitzerland",

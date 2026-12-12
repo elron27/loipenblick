@@ -220,7 +220,7 @@ def baue_testseite(session, settings) -> None:
     try:
         generator.erzeuge(session, settings.test_site_dir, config_dir=settings.config_dir,
                           stale_days=settings.stale_days, rechtliches=rechtliches(settings),
-                          oeffentlich=False, abo_dateien=abo_dateien(session, settings),
+                          oeffentlich=False, abo_dateien={},  # Abo nur auf der Hauptseite (Links zeigen auf deren Adresse)
                           version=settings.version, push=PushKonfig.aus_settings(settings).fuer_seite(),
                           zaehler_dateien=zaehler_vorlage.dateien(
                               session, settings.zaehler_passwort, oeffentlich=False, seite=settings.test_url or "",

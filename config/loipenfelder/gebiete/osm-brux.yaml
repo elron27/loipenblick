@@ -1,0 +1,16 @@
+# Pflichtfelder von Hand, Gebiet osm-brux (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Parkplatz aus der OpenStreetMap-API (api.openstreetmap.org, 11.12.2026): naechster oeffentlicher Parkplatz bis 1 km, ohne private/Kunden-/Betreiber-Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  osm-lage-bayern:
+    osm-brux:
+      parken:
+      - {name: Parkplatz, lat: 50.340291, lon: 11.057747}
+      url: https://www.openstreetmap.org/way/464863429
+      geprueft_am: '2026-12-11'
+      hinweis: 'OpenStreetMap way/464863429, 230 m vom Netzmittelpunkt; Tags: parking=surface'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://www.openstreetmap.org/way/464863429
+        geprueft_am: '2026-12-11'
+        hinweis: OpenStreetMap-Eintrag hat kein fee-Tag

@@ -1,0 +1,82 @@
+# Pflichtfelder von Hand, Gebiet schwarzenbach-am-wald (eine Datei je Gebiet, Plan Datenluecken 10.12.2026; loipen/loipenfelder.py).
+# Quelle: tourinfra-Detailseiten frankenwald-tourismus (Hauptstartort, Start, Anfahrt), geprueft 11.12.2026. Nur woertlich belegte Parkplaetze.
+# Offene Luecken: docs/pflichtfelder-nordbayern-2026-12-09.md
+quellen:
+  frankenwald-tourismus:
+    '97651':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97651
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97651
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97652':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97652
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97652
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97650':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97650
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97650
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97637':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97637
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97637
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97653':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97653
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97653
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '150399':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150399
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150399
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr
+    '97654':
+      parken:
+      - {name: 'Parkplatz am Sportheim, Skizentrum Döbraberg (Döbra)'}
+      url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97654
+      geprueft_am: '2026-12-11'
+      hinweis: 'Detailseite: "Start: Parkplatz am Sportheim, Skizentrum Döbraberg, OT Döbra, Rodecker Str. 16"; Lage = Loipenstart (geschätzt)'
+      keine_angabe:
+      - felder: [parkgebuehr]
+        url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97654
+        geprueft_am: '2026-12-11'
+        hinweis: Detailseite nennt keine Parkgebühr

@@ -158,6 +158,6 @@ def test_u43_loipennetz_zaehlt_mit_allen_loipen(seite):
     t = seite.locator("#rahmen").inner_text()
     assert re.search(r"LOIPEN OFFEN\s+0 von 9", t, re.IGNORECASE), t  # Wintersportbericht: "Hermagor 0 / 9"
     assert "nur als Zahl" in seite.locator("#nurgezaehlt").inner_text()
-    seite.open("#/loipen?region=nassfeld-gailtal")
+    seite.open("#/loipen?region=nassfeld-gailtal&sort=region")
     rahmen = seite.locator(".rahmen").all_inner_texts()
     assert rahmen and re.search(r"Region gesamt: 0 von \d{2,} Loipen offen", rahmen[0]), rahmen

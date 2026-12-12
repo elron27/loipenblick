@@ -5,6 +5,7 @@ if-Kette in einen Adapter. Unbekannte Woerter werden nie verschluckt, der Aufruf
 sie zurueck und protokolliert sie mit Quelle und Rohtext.
 """
 
+import html
 import re
 import unicodedata
 from datetime import datetime
@@ -13,6 +14,18 @@ from zoneinfo import ZoneInfo
 from loipen.models import Schwierigkeit, Status
 
 BERLIN = ZoneInfo("Europe/Berlin")
+
+
+def bereinige_text(text: str | None) -> str | None:
+    """Entfernt HTML-Entitaeten aus Quelltext, auch mehrfach escapte (&amp;amp;): U51 AK 4."""
+    if not text:
+        return text
+    for _ in range(5):
+        neu = html.unescape(text)
+        if neu == text:
+            break
+        text = neu
+    return text.strip()
 
 # Quelltext (klein geschrieben, ohne "Loipenzustand:") -> normierter Status
 ZUSTAND: dict[str, Status] = {
@@ -82,6 +95,7 @@ ZUSTAND: dict[str, Status] = {
 # Farben der Loipenkarte und Worte der Listen -> Schwierigkeit
 SCHWIERIGKEIT: dict[str, Schwierigkeit] = {
     "leicht": Schwierigkeit.LEICHT,
+    "einfach": Schwierigkeit.LEICHT,
     "blau": Schwierigkeit.LEICHT,
     "mittel": Schwierigkeit.MITTEL,
     "mittelschwierig": Schwierigkeit.MITTEL,

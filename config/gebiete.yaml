@@ -311,6 +311,10 @@ regionen:
   name: Zwei-Seen-Land (Kochelsee, Walchensee)
   land: DE
   bundesland: Bayern
+- slug: isarwinkel
+  name: Isarwinkel (Lenggries, Jachenau)
+  land: DE
+  bundesland: Bayern
 
 - slug: frankenwald
   name: Frankenwald
@@ -4766,6 +4770,30 @@ gebiete:
   lat: 47.655
   lon: 11.37
   tourist_url: https://www.zwei-seen-land.de
+- slug: lenggries
+  name: Lenggries
+  hoehe_m: 680
+  region: isarwinkel
+  lat: 47.68
+  lon: 11.57
+  tourist_url: https://www.lenggries.de
+  loipengebuehr:
+    eur: 4.0
+    text: 'freiwilliger Loipenpflegebeitrag 4 € (Kinder bis 17 Jahre 2 €), Saisonkarte 40 €, mit Lenggrieser Gästekarte kostenlos'
+    url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+    geprueft_am: 2026-12-11
+- slug: jachenau
+  name: Jachenau
+  hoehe_m: 800
+  region: isarwinkel
+  lat: 47.617
+  lon: 11.417
+  tourist_url: https://www.jachenau.de
+  loipengebuehr:
+    eur: 5.0
+    text: 'Tagesticket 5 € (Verkaufsstellen Parkplatz Tannern, Niggeln, Laich, Dorf), Saisonkarte 60 € in der Gästeinformation'
+    url: https://www.jachenau.de/unser-langlaufparadies-1
+    geprueft_am: 2026-12-11
 - slug: schliersee
   name: Schliersee (Spitzingsee, Valepper)
   hoehe_m: 780

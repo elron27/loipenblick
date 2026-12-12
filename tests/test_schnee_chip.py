@@ -53,7 +53,13 @@ def _welt(s: Session, mayrhofen_cm: float | None) -> None:
     l = Loipe(quelle=tirol, gebiet=mayrhofen, source_key="ginzling", name="Langlaufen: Ginzling Loipe",
               source_url="https://www.tirol.at/ginzling", lat=47.0994, lon=11.80993)
     s.add(l)
+    # Fischbachau braucht eine Loipe: Gebiete ohne Loipen blendet die Seite aus (U51 AK 7)
+    f = Loipe(quelle=tirol, gebiet=fischbachau, source_key="fischbachau-runde", name="Fischbachau Runde",
+              source_url="https://example.org/runde", lat=47.716, lon=11.951)
+    s.add(f)
     s.flush()
+    s.add(Zustand(loipe_id=f.id, status="geschlossen", abgerufen_at=JETZT - timedelta(minutes=40),
+                  zuletzt_bestaetigt_at=JETZT - timedelta(minutes=40)))
     s.add(Zustand(loipe_id=l.id, status="offen", abgerufen_at=JETZT - timedelta(minutes=40),
                   zuletzt_bestaetigt_at=JETZT - timedelta(minutes=40)))
     s.flush()
