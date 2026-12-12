@@ -200,7 +200,7 @@ def test_p48_fehlende_seite_macht_den_lauf_unvollstaendig():
 
 @pytest.mark.req("P51", ak=3)
 def test_p48_quelle_nur_test_und_gebiet_mit_lage():
-    assert quelle("hochschwarzwald")["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend")
+    assert quelle("hochschwarzwald")["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend", "liegt_vor")  # liegt_vor seit 11.12.2026 (Beleg docs/erlaubnisse/)
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     assert {r["slug"]: r for r in gebiete["regionen"]}["hochschwarzwald"]["bundesland"] == "Baden-Württemberg"
     ort = {g["slug"]: g for g in gebiete["gebiete"]}["hochschwarzwald"]

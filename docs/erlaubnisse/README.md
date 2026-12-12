@@ -16,3 +16,4 @@ bleibt in Stefans Postfach.
 | `tannheimer` (TVB Tannheimer Tal, tourinfra-Loipenbericht) | [tannheimer-tal-2026-11-19.md](tannheimer-tal-2026-11-19.md) | bis auf Widerruf, Quellenangabe; Verband bittet um den Link, sobald die Seite online ist |
 | `langlaufdorf` (TV Fuschlseeregion, Ortsbüro Faistenau) | [langlaufdorf-faistenau-2026-11-19.md](langlaufdorf-faistenau-2026-11-19.md) | Quellenangabe; Info an das Ortsbüro, sobald die Seite online ist |
 | `hochschwarzwald` (Hochschwarzwald Tourismus, Loipenliste) | [hochschwarzwald-2026-12-11.md](hochschwarzwald-2026-12-11.md) | nur Loipenliste, Quelle nennen; Schnittstelle zum Schneebericht (toubiz) ausdrücklich nicht freigegeben |
+| `sachrang` (Tourist Info Sachrang, Schneebericht auf aschau.de) | [sachrang-2026-12-09.md](sachrang-2026-12-09.md) | Quellenangabe; Antwort „Gerne werfen wir einen Blick auf ihre Website“ von Stefan als Zustimmung gewertet (12.12.) |

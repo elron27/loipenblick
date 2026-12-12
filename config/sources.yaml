@@ -188,7 +188,9 @@ quellen:
     art: ortsseite
     schliesst: [sachrang]
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/sachrang-2026-12-09.md,
+              bedingung: "Quellenangabe (Name und Link); Antwort 09.12. von Stefan als Zustimmung gewertet"}
     config:
       report_path: /schneebericht-sachrang
       default_gebiet: sachrang
