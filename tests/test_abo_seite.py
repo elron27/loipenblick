@@ -90,3 +90,8 @@ def test_worker_baut_abo_nur_mit_vollstaendiger_konfiguration(session):
                     abo_absender="abo@loipen.example", impressum_email="kontakt@loipen.example")
     d = worker.abo_dateien(session, voll)
     assert "'meldungen_an' => 'kontakt@loipen.example'" in d["abo/einstellungen.php"].decode()
+
+
+def test_meldungen_gehen_standardmaessig_an_service():
+    """Meldungen falscher Angaben (N9): Standardempfaenger ist service@, nicht die Impressum-Adresse."""
+    assert Settings(_env_file=None).abo_meldungen_an == "service@loipen-blick.de"
