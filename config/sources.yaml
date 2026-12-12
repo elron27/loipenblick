@@ -144,6 +144,9 @@ quellen:
     art: ortsseite
     schliesst: [bayrischzell]
     rang: 2
+    # Hauptseite (12.12.2026, Stefan): bayrischzell.de ist die einzig massgebliche Quelle fuer Bayrischzell und
+    # uebersteuert Dubletten, Querpruefung, Plausibilitaetspruefung und Rangfolge anderer Quellen
+    hauptseite: [bayrischzell]
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28}
     config:
       # Schneebericht-Seiten mit dem Loipenzustand (aus der alten App uebernommen). Sie sind von der

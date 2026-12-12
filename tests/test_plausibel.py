@@ -32,10 +32,10 @@ class Welt:
         session.add(self.region)
         self.quellen: dict[str, Quelle] = {}
 
-    def quelle(self, key: str, rang: int) -> Quelle:
+    def quelle(self, key: str, rang: int, hauptseite: list[str] | None = None) -> Quelle:
         if key not in self.quellen:
             q = Quelle(key=key, adapter="test", name=f"Quelle {key}", base_url=f"https://{key}.example",
-                       config={"rang": rang}, last_status="ok")
+                       config={"rang": rang, "hauptseite": hauptseite or []}, last_status="ok")
             self.s.add(q)
             self.quellen[key] = q
         return self.quellen[key]
@@ -56,8 +56,9 @@ class Welt:
         return g
 
     def loipe(self, gebiet: Gebiet, name: str, quelle: str = "tirol", rang: int = 3, status: str = "offen",
-              stand: datetime | None = None, km: float | None = None, lat: float = 47.0994) -> Loipe:
-        l = Loipe(quelle=self.quelle(quelle, rang), gebiet=gebiet, source_key=f"{quelle}-{name}", name=name,
+              stand: datetime | None = None, km: float | None = None, lat: float = 47.0994,
+              hauptseite: list[str] | None = None) -> Loipe:
+        l = Loipe(quelle=self.quelle(quelle, rang, hauptseite), gebiet=gebiet, source_key=f"{quelle}-{name}", name=name,
                   source_url=f"https://{quelle}.example/{name}", lat=lat, lon=11.80993)
         self.s.add(l)
         self.s.flush()
@@ -210,3 +211,25 @@ def test_d19_ortsseite_ohne_querpruefung_mit_rang_4_widerspricht_nicht(session):
     w.loipe(g, "Zillergrund", lat=47.05)
     w.loipe(g, "Zillergrund", "kitzalps", 4, status="geschlossen", lat=47.05)
     assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Zillergrund"]["status"] == Status.OFFEN.value
+
+
+@pytest.mark.req("D19", ak=3)
+def test_hauptseite_der_region_uebersteuert_widerspruch_und_schneeregel(session):
+    """12.12.2026 (Stefan): Klo-Ascher-Runde ist laut bayrischzell.de offen, die einzig massgebliche Quelle."""
+    w = Welt(session)
+    g = w.gebiet("bayrischzell", schnee_cm=0.0)  # Station misst 0 cm, ohne Hauptseite waere die Loipe unplausibel
+    w.loipe(g, "Kloo-Ascher Runde", "bayrischzell", 2, hauptseite=["bayrischzell"])  # offen, ohne Beleg
+    w.loipe(g, "Kloo-Ascher Runde", "tegernsee", 1, status="geschlossen", stand=JETZT - timedelta(hours=1))
+    l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Kloo-Ascher Runde"]
+    assert l["status"] == Status.OFFEN.value
+    assert "unplausibel" not in l
+    assert l["auch_bei"][0]["status"] == Status.GESCHLOSSEN.value  # Abweichung bleibt als Hinweis sichtbar
+
+
+@pytest.mark.req("D19", ak=3)
+def test_hauptseite_gilt_nur_in_ihrem_gebiet_und_ohne_sie_gilt_der_widerspruch(session):
+    w = Welt(session)
+    g = w.gebiet("bayrischzell", schnee_cm=0.0)
+    w.loipe(g, "Kloo-Ascher Runde", "bayrischzell", 2)  # keine Hauptseite
+    w.loipe(g, "Kloo-Ascher Runde", "tegernsee", 1, status="geschlossen", stand=JETZT - timedelta(hours=1))
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Kloo-Ascher Runde"]["status"] == Status.GESCHLOSSEN.value

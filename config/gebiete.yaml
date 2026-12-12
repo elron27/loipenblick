@@ -548,6 +548,10 @@ gebiete:
   - name: Wendelstein
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
+  # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
+  - name: 'Bayrischzell Rathaus, Stocker (Loipenparkplatz) und Loipenhütte (offizielle Webcam-Seite)'
+    url: https://www.bayrischzell.de/webcam-bayrischzell
+    geprueft_am: 2026-12-12
   parkplaetze:
   - name: Parkplatz Stocker
     lat: 47.638704239463
