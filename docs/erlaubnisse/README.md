@@ -13,3 +13,6 @@ bleibt in Stefans Postfach.
 | `seefeld` (Tourismusverband Seefeld, Loipenbericht auf seefeld.com) | [seefeld-2026-11-27.md](seefeld-2026-11-27.md) | Quellangabe und Link auf seefeld.com; deckt nicht den tourinfra-Loipenmanager (`seefeld-tourinfra` bleibt `ausstehend`) |
 | `opendatahub` (Open Data Hub Südtirol) | [opendatahub-cc0.md](opendatahub-cc0.md) | keine (CC0) |
 | `chiemgau` (Chiemgau GmbH, tourinfra-Loipenmanager) | [chiemgau-2026-12-08.md](chiemgau-2026-12-08.md) | nur nicht kommerziell; Datenexport über Greensolutions abstimmen statt bisheriger Abfrage. Bleibt `nur_test`, bis der Abrufweg geklärt ist |
+| `tannheimer` (TVB Tannheimer Tal, tourinfra-Loipenbericht) | [tannheimer-tal-2026-11-19.md](tannheimer-tal-2026-11-19.md) | bis auf Widerruf, Quellenangabe; Verband bittet um den Link, sobald die Seite online ist |
+| `langlaufdorf` (TV Fuschlseeregion, Ortsbüro Faistenau) | [langlaufdorf-faistenau-2026-11-19.md](langlaufdorf-faistenau-2026-11-19.md) | Quellenangabe; Info an das Ortsbüro, sobald die Seite online ist |
+| `hochschwarzwald` (Hochschwarzwald Tourismus, Loipenliste) | [hochschwarzwald-2026-12-11.md](hochschwarzwald-2026-12-11.md) | nur Loipenliste, Quelle nennen; Schnittstelle zum Schneebericht (toubiz) ausdrücklich nicht freigegeben |
