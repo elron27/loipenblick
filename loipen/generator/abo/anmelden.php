@@ -58,6 +58,7 @@ $text = "Hallo,\n\n"
     . 'Benachrichtigen, wenn eine Loipe: ' . abo_arten_text($arten) . "\n\n"
     . "Zum Bestätigen bitte diesen Link öffnen (48 Stunden gültig):\n{$link}\n\n"
     . "Warst du das nicht? Dann ignoriere diese Mail einfach. Ohne Bestätigung speichern wir deine Adresse nicht.\n\n"
+    . "Abmelden kannst du dich jederzeit: Jede Benachrichtigung enthält unten einen Abmeldelink, ein Klick genügt.\n\n"
     . "Datenschutz: " . rtrim($e['seite_url'], '/') . '/' . ($e['datenschutz'] ?? 'datenschutz.html') . "\n";
 
 if (!abo_mail($email, "{$e['seitenname']}: Bitte E-Mail-Abo bestätigen", $text)) {
