@@ -58,7 +58,7 @@ def webspace(engine, tmp_path_factory):
         generator.erzeuge(s, site, JETZT, rechtliches={"name": "Erika Muster", "anschrift": "Weg 1|83700 Ort",
                                                       "email": "kontakt@example.org"},
                           abo_dateien=abo_vorlage.dateien(s, cfg, meldungen_an="kontakt@example.org",
-                                                          meldungen=abo_vorlage.MeldungenKonfig(aktiv=True)))
+                                                          meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, vorab=False)))
         s.close()
         trans.rollback()
     sendmail = tmp / "sendmail.sh"

@@ -7,7 +7,7 @@
  * signiertem Loeschlink (M5). Meldungen aendern nie den Status der Loipe (M4).
  *
  * Gespeichert wird in einer Datei im Datenordner (wie die Warteschlange, mit Sperre und
- * "<?php exit; ?>"-Kopf). Nach meldungen_stunden (Standard 72) loescht der Webspace die Meldung
+ * "<?php exit; ?>"-Kopf). Nach meldungen_stunden (Standard 168 = 7 Tage) loescht der Webspace die Meldung
  * samt Text (M7). Ans NAS gehen nur die festen Felder, nie der Text (M8).
  */
 declare(strict_types=1);
@@ -19,6 +19,7 @@ const MELDUNG_SCHNEE = [
     'griffig' => 'griffig', 'pulvrig' => 'pulvrig', 'eisig' => 'eisig',
     'sulzig' => 'sulzig', 'abgefahren' => 'abgefahren', 'steine' => 'Steine/Erde',
 ];
+const MELDUNG_TECHNIK = ['klassisch' => 'klassisch', 'skating' => 'Skating', 'beides' => 'klassisch und Skating'];
 const MELDUNG_GRUENDE = [
     'falsch' => 'Stimmt nicht / Falschmeldung', 'person' => 'Nennt eine Person oder persönliche Daten',
     'beleidigung' => 'Beleidigend oder hetzerisch', 'werbung' => 'Werbung oder Spam', 'sonstiges' => 'Sonstiges',
@@ -45,13 +46,14 @@ function meldungen_aktiv(): bool
 
 function meldungen_stunden(): int
 {
-    $h = (int)(abo_einstellungen()['meldungen_stunden'] ?? 72);
-    return $h > 0 ? min($h, 24 * 14) : 72;
+    $h = (int)(abo_einstellungen()['meldungen_stunden'] ?? 168);
+    return $h > 0 ? min($h, 24 * 14) : 168;
 }
 
+/** Freitext erst nach Freigabe zeigen (Standard). Die festen Auswahlfelder sind immer sofort sichtbar. */
 function meldungen_vorab(): bool
 {
-    return (abo_einstellungen()['meldungen_vorab'] ?? '') === '1';
+    return (abo_einstellungen()['meldungen_vorab'] ?? '1') === '1';
 }
 
 /** Ziel -> Gebiet (z. B. "l:12" -> "kreuth", "g:kreuth" -> "kreuth"), erzeugt vom NAS. */
@@ -148,9 +150,6 @@ function meldung_sichtbar(array $m): bool
     if (!empty($m['weg'])) {
         return false;
     }
-    if (meldungen_vorab() && empty($m['frei'])) {
-        return false;
-    }
     $anschluesse = array_unique(array_map(fn($b) => $b['a'] ?? '', $m['b'] ?? []));
     return count($anschluesse) < BEANSTANDUNG_AUSBLENDEN || !empty($m['frei']);
 }
@@ -158,9 +157,12 @@ function meldung_sichtbar(array $m): bool
 /** Oeffentliche Form einer Meldung, ohne Anschluss und Beanstandungen. */
 function meldung_oeffentlich(array $m): array
 {
+    $text = (string)($m['text'] ?? '');
+    $gezeigt = $text !== '' && (!meldungen_vorab() || !empty($m['frei']));
     return [
         'id' => $m['id'], 'ziel' => $m['ziel'], 'zeit' => gmdate('c', (int)$m['t']),
-        'wann' => $m['wann'], 'spur' => $m['spur'], 'schnee' => $m['schnee'], 'text' => $m['text'] ?? '',
+        'wann' => $m['wann'], 'spur' => $m['spur'], 'schnee' => $m['schnee'], 'technik' => $m['technik'] ?? '',
+        'text' => $gezeigt ? $text : '', 'text_offen' => $text !== '' && !$gezeigt,  // Freitext erst nach Pruefung
     ];
 }
 
@@ -184,7 +186,7 @@ function meldung_beschreibung(array $m): string
 {
     $name = abo_ziele()[$m['ziel']] ?? $m['ziel'];
     return $name . ': ' . (MELDUNG_SPUR[$m['spur']] ?? '?') . ', ' . (MELDUNG_SCHNEE[$m['schnee']] ?? '?')
-        . ' (' . (MELDUNG_WANN[$m['wann']] ?? '?') . ')' . (($m['text'] ?? '') !== '' ? "\n„" . $m['text'] . '“' : '');
+        . (($m['technik'] ?? '') !== '' ? ', ' . (MELDUNG_TECHNIK[$m['technik']] ?? '') : '') . ' (' . (MELDUNG_WANN[$m['wann']] ?? '?') . ')' . (($m['text'] ?? '') !== '' ? "\n„" . $m['text'] . '“' : '');
 }
 
 /**

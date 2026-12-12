@@ -59,8 +59,8 @@ class Settings(BaseSettings):
     # Auf der oeffentlichen Seite (oeffentlich=True) nur zusaetzlich mit meldungen_oeffentlich (M9 AK 3).
     meldungen_aktiv: bool = False
     meldungen_oeffentlich: bool = False
-    meldungen_vorab_freigabe: bool = False  # True = erst nach Freigabe im Push sichtbar (M9 AK 2)
-    meldungen_stunden: int = 72  # so lange sichtbar, danach am Webspace geloescht (M7)
+    meldungen_vorab_freigabe: bool = True  # True = Freitext erst nach Freigabe sichtbar, Auswahlfelder sofort (M9 AK 2)
+    meldungen_stunden: int = 168  # 7 Tage; so lange sichtbar, danach am Webspace geloescht (M7)
     seitenname: str = "Loipenblick"
     # B13/E-42: Besucherzaehler ohne Cookies (PHP im Ordner zaehler/). Leer = aus. Mindestens 12 Zeichen.
     # Auf dem Webspace liegt nur ein PBKDF2-Wert; das Passwort oeffnet zaehler/auswertung.php.
