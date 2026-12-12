@@ -53,7 +53,7 @@ class Settings(BaseSettings):
     # gesetzt sind. Der Schluessel steht nur hier; auf dem Webspace liegt sein SHA-256.
     abo_schluessel: str | None = None
     abo_absender: str | None = None  # z. B. abo@loipenblick.de, Postfach beim Webhoster
-    abo_meldungen_an: str | None = None  # Meldungen falscher Angaben (N9); leer = impressum_email
+    abo_meldungen_an: str | None = "service@loipen-blick.de"  # Meldungen falscher Angaben (N9); leer = impressum_email
     abo_datenordner: str = ""  # leer = abo/daten auf dem Webspace; besser ausserhalb des Web-Ordners
     # E-46: Langlaeufer-Meldungen zum Loipenzustand (M1-M10), braucht das Abo oben. Standard aus (M9 AK 1).
     # Auf der oeffentlichen Seite (oeffentlich=True) nur zusaetzlich mit meldungen_oeffentlich (M9 AK 3).
