@@ -9,7 +9,7 @@ umfang: meldungen
 rationale: "Speicherbegrenzung (DSGVO Art. 5) und E-46: Zustand von gestern ist nach drei Tagen wertlos."
 requirement-type: functional
 acceptance-criteria:
-  - Nach LOIPEN_MELDUNGEN_STUNDEN (Standard 72) ist eine Meldung nicht mehr sichtbar und wird beim nächsten Schreib- oder Lesezugriff aus der Datei gelöscht.
+  - Nach LOIPEN_MELDUNGEN_STUNDEN (Standard 168, also 7 Tage; höchstens 336) ist eine Meldung nicht mehr sichtbar und wird beim nächsten Schreib- oder Lesezugriff aus der Datei gelöscht.
   - Die Hashes der Anschlüsse für Sperren werden nach 24 Stunden gelöscht.
   - Der Upload bringt die Meldungs-Skripte auf den Webspace, aber nie Dateien aus abo/daten/, und überschreibt keine gespeicherten Meldungen.
 packages:
