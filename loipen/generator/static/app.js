@@ -702,7 +702,7 @@ function zeichneLoipe(l) {
       '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>Hinweis des Betreibers:</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
-      lmPlatz("l:" + l.id) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
+      lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
       '<h2 class="sec">Quelle und Stand</h2><ul class="plain"><li class="glass"><span>Quelle</span><a href="' + esc(safeUrl(l.quelle.url)) + '" rel="noopener">' + esc(l.quelle.name) + "</a></li><li class=\"glass\"><span>Stand laut Quelle</span><b>" + esc(l.ohne_zustand ? "Quelle meldet keinen Zustand" : l.quelle_stand ? datum(l.quelle_stand) : l.ohne_datum ? "Quelle nennt nur den Status, kein Präparierdatum" : "nicht angegeben") + '</b></li><li class="glass"><span>Zuletzt von uns geprüft</span><b>' + esc(l.abgerufen ? datum(l.abgerufen) + " (" + alter(l.abgerufen) + ")" : "noch nie") + "</b></li>" +
       (l.auch_bei && l.auch_bei.length ? '<li class="glass"><span>Auch gemeldet von</span><span>' + l.auch_bei.map(function (a) {
         /* D18: weicht die verdeckte Quelle ab, steht ihr Status dabei; es zaehlt die oben gezeigte, genauere Quelle */
@@ -1122,6 +1122,7 @@ var LM = {
   wann: [["jetzt", "gerade eben"], ["heute", "heute früher"], ["gestern", "gestern"]],
   spur: [["frisch", "frisch gespurt"], ["aelter", "gespurt, älter"], ["keine", "nicht gespurt"]],
   schnee: [["griffig", "griffig"], ["pulvrig", "pulvrig"], ["eisig", "eisig"], ["sulzig", "sulzig"], ["abgefahren", "abgefahren"], ["steine", "Steine/Erde"]],
+  technik: [["klassisch", "klassisch"], ["skating", "Skating"], ["beides", "klassisch und Skating"]],
   gruende: [["falsch", "Stimmt nicht"], ["person", "Nennt eine Person"], ["beleidigung", "Beleidigend"], ["werbung", "Werbung oder Spam"], ["sonstiges", "Sonstiges"]],
   icon: {
     griffig: '<path d="M3 15h18M6 12l2-4M11 12l2-4M16 12l2-4"/>',
@@ -1131,22 +1132,26 @@ var LM = {
     abgefahren: '<path d="M3 17h18M5 13h4M11 13h3M16 13h3"/>',
     steine: '<path d="M3 18h18"/><ellipse cx="8" cy="15" rx="3" ry="2"/><ellipse cx="15" cy="15.5" rx="2.4" ry="1.5"/>'
   },
-  ziel: null, liste: [], stunden: 72
+  ziel: null, liste: [], stunden: 168, status: ""
 };
 function lmWort(art, wert) { var t = LM[art].filter(function (x) { return x[0] === wert; })[0]; return t ? t[1] : ""; }
 function lmIcon(w, gr) { return '<svg viewBox="0 0 24 24" width="' + gr + '" height="' + gr + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LM.icon[w] || "") + "</svg>"; }
+function lmTag(iso) {
+  var d = Math.floor((jetztMs() - new Date(iso).getTime()) / 86400000);
+  return d <= 1 ? "gestern" : "vor " + d + " Tagen";
+}
 function lmUhr(iso) { return new Date(iso).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}); }
-function lmPlatz(ziel) { return S.idx.meldungen ? '<div id="lm" data-ziel="' + esc(ziel) + '"></div>' : ""; }
+function lmPlatz(ziel, status) { return S.idx.meldungen ? '<div id="lm" data-ziel="' + esc(ziel) + '"' + (status ? ' data-status="' + esc(status) + '"' : "") + "></div>" : ""; }
 function lmLaden() {
   var el = document.getElementById("lm");
   if (!el || !window.fetch) return;
   var ziel = el.dataset.ziel;
-  LM.ziel = ziel; LM.liste = [];
+  LM.ziel = ziel; LM.liste = []; LM.status = el.dataset.status || "";
   fetch("abo/meldungen.php?ziel=" + encodeURIComponent(ziel), {headers: {Accept: "application/json"}})
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       if (LM.ziel !== ziel || document.getElementById("lm") !== el) return;
-      LM.liste = d.meldungen || []; LM.stunden = d.stunden || 72;
+      LM.liste = d.meldungen || []; LM.stunden = d.stunden || 168;
       el.innerHTML = lmListeHtml() + lmFormular(ziel);
     })
     .catch(function () { /* M3 AK 6: Webspace nicht erreichbar oder Ziel unbekannt, dann fehlt der Bereich still */ });
@@ -1157,16 +1162,20 @@ function lmListeHtml() {
   var gebiet = LM.ziel.indexOf("g:") === 0;
   var items = l.map(function (m) {
     var wo = gebiet ? (m.name || "") : m.ziel.indexOf("g:") === 0 ? "zum ganzen Gebiet" : "";
-    return '<li data-id="' + esc(m.id) + '"><div class="lm-uhr">' + esc(lmUhr(m.zeit)) + "<small>" + esc(alter(m.zeit)) + "</small></div><div>" +
+    var neu = jetztMs() - new Date(m.zeit).getTime() < 86400000;
+    return '<li data-id="' + esc(m.id) + '"' + (neu ? ' class="lm-frisch"' : "") + '><div class="lm-uhr">' + esc(lmUhr(m.zeit)) + "<small>" + esc(neu ? alter(m.zeit) : lmTag(m.zeit)) + "</small></div><div>" +
+      (neu ? '<p class="lm-neu">Frisch, letzte 24 Stunden</p>' : "") +
       (wo ? '<p class="lm-wo">' + esc(wo) + "</p>" : "") +
       '<div class="lm-tags"><span class="lm-tag s">' + esc(lmWort("spur", m.spur)) + '</span><span class="lm-tag">' + lmIcon(m.schnee, 16) + esc(lmWort("schnee", m.schnee)) + "</span>" +
+      (m.technik ? '<span class="lm-tag">' + esc(lmWort("technik", m.technik)) + "</span>" : "") +
       (m.wann !== "jetzt" ? '<span class="lm-tag w">war ' + esc(lmWort("wann", m.wann)) + " dort</span>" : "") + "</div>" +
-      (m.text ? '<p class="lm-tx">' + esc(m.text) + "</p>" : "") + lmBeanstanden(m) + "</div></li>";
+      (m.text ? '<p class="lm-tx">' + esc(m.text) + "</p>" : m.text_offen ? '<p class="fine">Ein Text dazu wird noch geprüft.</p>' : "") + lmBeanstanden(m) + "</div></li>";
   }).join("");
   return '<details class="glass formular lm" id="lm-liste"><summary><span><span class="lm-titel">Von Langläufern gemeldet, nicht geprüft</span>' +
     '<span class="lm-kurz">' + n + (n === 1 ? " Meldung" : " Meldungen") + " · zuletzt " + esc(lmUhr(l[0].zeit) + " Uhr: " + lmWort("spur", l[0].spur) + ", " + lmWort("schnee", l[0].schnee)) + "</span></span></summary>" +
-    '<div class="inhalt"><p class="fine">Eigene Beobachtungen von Besuchern, ' + LM.stunden + ' Stunden sichtbar. Der Status oben kommt weiter nur von der Quelle.</p><ol class="lm-zeit">' + items + "</ol></div></details>";
+    '<div class="inhalt"><p class="fine">Eigene Beobachtungen von Besuchern, ' + lmDauer() + ' sichtbar, frische Meldungen (letzte 24 Stunden) sind hervorgehoben. Der Status oben kommt weiter nur von der Quelle.</p><ol class="lm-zeit">' + items + "</ol></div></details>";
 }
+function lmDauer() { return LM.stunden % 24 === 0 ? (LM.stunden / 24 === 1 ? "1 Tag" : LM.stunden / 24 + " Tage") : LM.stunden + " Stunden"; }
 function lmBeanstanden(m) {
   return '<details class="lm-bean"><summary>beanstanden</summary><form method="post" action="abo/beanstanden.php" data-formular="beanstanden">' +
     '<input type="hidden" name="id" value="' + esc(m.id) + '"><p class="fine">Was verstößt gegen die <a href="hinweise.html#regeln-meldungen">Regeln</a>?</p>' +
@@ -1175,15 +1184,16 @@ function lmBeanstanden(m) {
     '<button class="btn" type="submit">Beanstandung senden</button><p class="antwort" role="status" aria-live="polite"></p></form></details>';
 }
 function lmFormular(ziel) {
-  var seg = function (name, titel, werte) {
-    return '<fieldset class="lm-seg"><legend>' + titel + "</legend>" + werte.map(function (w) { return '<label><input type="radio" name="' + name + '" value="' + w[0] + '" required><span>' + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>";
+  var seg = function (name, titel, werte, frei) {
+    return '<fieldset class="lm-seg"><legend>' + titel + "</legend>" + werte.map(function (w) { return '<label><input type="radio" name="' + name + '" value="' + w[0] + '"' + (frei ? "" : " required") + "><span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>";
   };
   return '<details class="glass formular" id="lm-melden"><summary>Ich war heute da: Zustand melden</summary>' +
+    (LM.status && LM.status !== "offen" && LM.status !== "eingeschraenkt" ? '<p class="fine">Die Quelle meldet diese Loipe als „' + esc(WORT[LM.status] || LM.status).toLowerCase() + '“. Warst du dort und es sieht anders aus, melde es trotzdem. Der Status oben ändert sich dadurch nicht, deine Meldung steht aber sichtbar dabei.</p>' : "") +
     '<form method="post" action="abo/meldung.php" data-formular="langlauf" data-start="' + Date.now() + '"><input type="hidden" name="ziel" value="' + esc(ziel) + '"><input type="hidden" name="dauer" value="0">' +
-    seg("wann", "Wann warst du da?", LM.wann) + seg("spur", "Spur", LM.spur) +
+    seg("wann", "Wann warst du da?", LM.wann) + seg("spur", "Spur", LM.spur) + seg("technik", "Technik (freiwillig)", LM.technik, true) +
     '<fieldset class="lm-kach"><legend>Schnee</legend>' + LM.schnee.map(function (w) { return '<label><input type="radio" name="schnee" value="' + w[0] + '" required>' + lmIcon(w[0], 22) + "<span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>" +
     '<label class="feld">Was noch? (freiwillig)<textarea name="text" maxlength="200" rows="2" placeholder="z. B. oben Neuschnee, Abfahrt nach der Brücke eisig"></textarea><span class="fine zaehl">200 Zeichen übrig</span></label>' + HONIG +
-    '<p class="fine">Ohne Name und Mailadresse. Sofort für alle sichtbar, ' + LM.stunden + ' Stunden lang. Bitte keine Personen nennen. <a href="hinweise.html#regeln-meldungen">Regeln</a> · <a href="datenschutz.html#langlaeufer-meldungen">Datenschutz</a></p>' +
+    '<p class="fine">Ohne Name und Mailadresse. Deine Auswahl ist sofort für alle sichtbar, ' + lmDauer() + ' lang. Ein Text erscheint erst, nachdem wir ihn geprüft haben. Bitte keine Personen nennen. <a href="hinweise.html#regeln-meldungen">Regeln</a> · <a href="datenschutz.html#langlaeufer-meldungen">Datenschutz</a></p>' +
     '<button class="btn prim" type="submit">Meldung senden</button><p class="antwort" role="status" aria-live="polite"></p></form></details>';
 }
 function lmNeu(m) {

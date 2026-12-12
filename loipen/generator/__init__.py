@@ -160,10 +160,10 @@ def erzeuge(
     index["abo"] = bool(abo_dateien)  # N5: Formulare nur, wenn der Webspace sie annimmt
     meldungen = bool(abo_dateien) and "abo/meldung.php" in abo_dateien
     index["meldungen"] = meldungen  # M9 AK 1: Knopf "Ich war heute da" nur mit den Skripten
-    meldungen_stunden = 72
+    meldungen_stunden = 168
     if meldungen:
         m = re.search(rb"'meldungen_stunden' => '(\d+)'", abo_dateien.get("abo/einstellungen.php", b""))
-        meldungen_stunden = int(m.group(1)) if m else 72
+        meldungen_stunden = int(m.group(1)) if m else 168
     index["push"] = push or None  # N10: ntfy-Themen je Loipe und Gebiet
     index["zaehler"] = bool(zaehler_dateien)  # B13: die App meldet Aufrufe nur, wenn der Webspace sie zaehlt
     if version:  # B4: Stand des Images in der Fusszeile, damit ein Update am NAS pruefbar ist
