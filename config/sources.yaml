@@ -1620,8 +1620,8 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Die Seite von Lenggries nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Erlaubnis-Mail als Entwurf im Postfach"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Seit 12.12.2026 oeffentlich (Regel 10.12.: ohne Widerspruch kommt die Quelle mit Quellenhinweis dazu); Erlaubnis-Mail als Entwurf im Postfach"}
     config:
       pfad: /aktiv/winter/schneebericht
       default_gebiet: lenggries
@@ -1633,8 +1633,8 @@ quellen:
     base_url: https://www.jachenau.de
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Seit 12.12.2026 oeffentlich (Regel 10.12.: ohne Widerspruch kommt die Quelle mit Quellenhinweis dazu); Erlaubnis-Mail als Entwurf im Postfach"}
     config:
       default_gebiet: jachenau
       offen_beleg: pflicht
