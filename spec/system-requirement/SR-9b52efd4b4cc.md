@@ -10,6 +10,7 @@ rationale: "E-46: Melden in unter einer Minute (N-45). Feste Knöpfe machen Meld
 requirement-type: functional
 acceptance-criteria:
   - "Das Formular hat drei Pflichtauswahlen mit festen Knöpfen: wann (gerade eben, heute früher, gestern), Spur (frisch gespurt, gespurt älter, nicht gespurt) und Zustand (griffig, pulvrig, eisig, sulzig, abgefahren, Steine oder Erde)."
+  - Freiwillig ist die Technik zum Anklicken (klassisch, Skating, klassisch und Skating). Das Formular steht bei jeder Loipe, auch wenn die Quelle geschlossen oder unbekannt meldet; ein Hinweis sagt, dass der Status trotzdem von der Quelle kommt.
   - Ein Freitext ist freiwillig und auf 200 Zeichen begrenzt; ein Zähler zeigt die verbleibenden Zeichen.
   - Das Formular fragt weder Name noch Mailadresse noch Foto ab und verweist auf die Regeln für Meldungen und die Datenschutzerklärung.
   - Am Handy (390 px breit) passt das Formular ohne seitliches Scrollen, alle Knöpfe sind mindestens 44 px hoch.
