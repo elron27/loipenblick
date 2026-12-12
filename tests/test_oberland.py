@@ -142,4 +142,5 @@ def test_jachenau_handloipe_ohne_zustand():
     r = HandloipenAdapter().run(q["base_url"], q["config"], None)
     assert [d.name for d in r.loipen] == ["Jachental-Loipe (Jachenau)"]
     assert r.loipen[0].gebiet_slug == "jachenau" and r.loipen[0].status == Status.UNBEKANNT
-    assert quelle("lenggries")["nutzung"]["erlaubnis"] == quelle("jachenau")["nutzung"]["erlaubnis"] == "ausstehend"
+    assert quelle("lenggries")["nutzung"]["erlaubnis"] == "ausstehend"
+    assert quelle("jachenau")["nutzung"]["erlaubnis"] == "nur_test"  # Backlog (Stefan 12.12.)
