@@ -464,3 +464,15 @@ def test_d26_parkinfo_je_gebiet_in_konfig_und_saisonpruefung():
     parken = [a for a in saison.lade(CONFIG_DIR) if a.art == "Parken"]
     assert {a.gebiet for a in parken} >= {"Tannheimer Tal", "Oberstdorf"}
     assert all(a.url and str(a.geprueft_am) >= "2026-11-28" for a in parken)
+
+
+@pytest.mark.req("U31", ak=[1])
+def test_loipenticket_tannheimer_tal_stimmt_mit_schnappschuss_vom_12_12_2026():
+    """Preise gegen echten Schnappschuss von tannheimertal.com/…/loipenticket-preise (Saison 2026/27)."""
+    html = (Path(__file__).parent / "fixtures/tannheimer/2026-12-12/loipenticket-preise.html").read_text(encoding="utf8")
+    assert "Preis: € 10,00" in html and "Preis: € 120,00" in html
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    for slug in ("tannheimer-tal", "jungholz"):
+        gb = gebiete[slug]["loipengebuehr"]
+        assert gb["eur"] == 10.0 and "120 €" in gb["text"]
+        assert gb["url"].endswith("/loipenticket-preise") and str(gb["geprueft_am"]) == "2026-12-12"
