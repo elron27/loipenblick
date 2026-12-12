@@ -89,6 +89,10 @@ def test_worker_baut_abo_nur_mit_vollstaendiger_konfiguration(session):
     voll = Settings(_env_file=None, oeffentliche_url="https://loipen.example", abo_schluessel="k",
                     abo_absender="abo@loipen.example", impressum_email="kontakt@loipen.example")
     d = worker.abo_dateien(session, voll)
+    assert "'meldungen_an' => 'service@loipen-blick.de'" in d["abo/einstellungen.php"].decode()
+    # leer gesetzt = Impressum-Adresse als Rueckfall
+    leer_an = voll.model_copy(update={"abo_meldungen_an": None})
+    d = worker.abo_dateien(session, leer_an)
     assert "'meldungen_an' => 'kontakt@loipen.example'" in d["abo/einstellungen.php"].decode()
 
 
