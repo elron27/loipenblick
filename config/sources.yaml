@@ -188,7 +188,9 @@ quellen:
     art: ortsseite
     schliesst: [sachrang]
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/sachrang-2026-12-09.md,
+              bedingung: "Quellenangabe (Name und Link); Antwort 09.12. von Stefan als Zustimmung gewertet"}
     config:
       report_path: /schneebericht-sachrang
       default_gebiet: sachrang
@@ -238,6 +240,8 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-13, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/tannheimer-tal-2026-11-19.md,
+              bedingung: "bis auf Widerruf, Quellenangabe (Name und Link)",
               hinweis: "Loipenbericht von tannheimertal.com/de/erleben/winter/langlaufen/geoeffnete-loipen"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -434,7 +438,9 @@ quellen:
     art: ortsseite
     schliesst: [faistenau, hintersee]
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-12, nutzungsbedingungen_geprueft: 2026-11-28}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-12, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/langlaufdorf-faistenau-2026-11-19.md,
+              bedingung: "Quellenangabe (Name und Link auf langlaufdorf.at)"}
     config:
       pfad: /
       default_gebiet: faistenau
@@ -1941,7 +1947,8 @@ quellen:
 
   # Hochschwarzwald (P51, 2.12.2026): 140 Loipen der toubiz-Liste auf hochschwarzwald.de, nur Stammdaten (Laenge,
   # Schwierigkeit); den Zustand liefert nur das Skript des Schneeberichts (toubiz-Schnittstelle), die ohne Zustimmung
-  # nicht abgerufen wird. Erlaubnis nicht angefragt.
+  # nicht abgerufen wird. Erlaubnis der Loipenliste am 11.12.2026 (docs/erlaubnisse/hochschwarzwald-2026-12-11.md),
+  # die Schnittstelle zum Schneebericht ist ausdruecklich NICHT freigegeben.
   - key: hochschwarzwald
     adapter: hochschwarzwald
     name: Hochschwarzwald Tourismus (Loipenliste)
@@ -1949,8 +1956,9 @@ quellen:
     art: portal
     rang: 9
     strecke_hinweis: "Die Loipenliste des Hochschwarzwalds nennt keinen Streckenverlauf; die Detailseiten enthalten ihn, werden aber nicht abgerufen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, nicht abgerufen; Erlaubnis noch nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-11, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/hochschwarzwald-2026-12-11.md, bedingung: "nur Loipenliste, Quelle nennen; keine Schnittstelle zum Schneebericht",
+              hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, von Hochschwarzwald Tourismus am 11.12.2026 nicht freigegeben, nicht abgerufen"}
     config:
       pfad: /planen-buchen/touren-finden/langlauf-loipen
       seiten: 12
