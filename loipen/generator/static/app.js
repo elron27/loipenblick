@@ -188,6 +188,15 @@ function filtere(q) {
   });
   return liste;
 }
+/* B17: Loipen und Gebiete haben echte Adressen (seiten.py). Der Link traegt die echte Adresse, damit Suchmaschinen,
+   "Link kopieren" und Mittelklick sie finden; ein normaler Klick bleibt in der App (data-h = Hash-Route). */
+function lk(l) { return (l.pfad ? 'href="' + esc(l.pfad) + '" data-h="#/loipe/' + l.id + '"' : '' + lk(l) + ''); }
+function gk(g) { return (g.pfad ? 'href="' + esc(g.pfad) + '" data-h="#/gebiet/' + esc(g.slug) + '"' : 'href="#/gebiet/' + esc(g.slug) + '"'); }
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[data-h]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault(); location.hash = a.dataset.h;
+});
 function go(q, basis) { location.hash = "#" + (basis || "/loipen") + queryStr(q); }
 
 /* ---------- Bausteine ---------- */
@@ -197,7 +206,7 @@ function loipeKarte(l, mitGebiet) {
   var frisch = l.veraltet ? '<span class="badge">veraltet</span> ' : "";
   // U30, P16: Quelle ohne Praeparierdatum oder ganz ohne Zustand
   var stand = !l.abgerufen ? "noch kein Abruf" : (l.ohne_zustand ? "Quelle meldet keinen Zustand · geprüft " : l.ohne_datum ? "Quelle nennt kein Datum · geprüft " : "Stand ") + alter(l.abgerufen);
-  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" href="#/loipe/' + l.id + '"><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status) +
+  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" ' + lk(l) + '><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status) +
     '<span class="d">' + esc(teile.filter(Boolean).join(" · ")) + " · " + frisch + esc(stand) + (l.quelle_fehler ? " · letzter Abruf fehlgeschlagen" : "") + "</span></a>";
 }
 // DWD-Quellenhinweis (DWDG § 7): neben dem Messwert steht "Deutscher Wetterdienst", nicht nur die Abkuerzung.
@@ -351,7 +360,7 @@ function talprofil(gebiete, schnee) {
     var y = py[i], X = px[i], b = lage[i];
     var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
-    s += '<a href="#/gebiet/' + esc(g.slug) + '"><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
+    s += '<a ' + gk(g) + '><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
       '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + "/>" +
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
       '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
@@ -397,7 +406,7 @@ function seiteHeute(q) {
     (reco ? esc(reco.gebiet.name) + " · " + WORT[reco.status] + (reco.entf != null ? " · " + zahl(reco.entf, 0) + " km entfernt" : "") : "Wir sagen es dir hier, sobald etwas gespurt ist.") + '</p><div class="facts">' +
     /* U48: die Schneehoehe gehoert zur empfohlenen Loipe, nicht zum Gebiet am Standort */
     schneeChip(reco ? reco.gebiet : nah[0]) +
-    (reco ? '<a class="btn prim" href="#/loipe/' + reco.id + '">Zur Loipe</a>' : "") + "</div></div>" +
+    (reco ? '<a class="btn prim" ' + lk(reco) + '>Zur Loipe</a>' : "") + "</div></div>" +
     /* U34: die Kennzahlen fuehren direkt zur passend gefilterten Liste */
     '<div class="stats"><a class="stat glass" id="k-offen" href="#/loipen?offen=1&amp;sort=entfernung"><b>' + offene.length + '</b><span>befahrbar</span>' + (sonderOffen ? '<small class="sz">+' + sonderOffen + " Sonder&shy;loipe" + (sonderOffen > 1 ? "n" : "") + "</small>" : "") + '</a><a class="stat glass" href="#/loipen"><b>' + kz.loipen + '</b><span>Loipen im Blick</span></a><a class="stat glass" href="#/abdeckung"><b>' + inOrdnung + "/" + S.idx.quellen.length + "</b><span>Quellen in Ordnung</span></a></div></div>";
   if (nah[0] && nah[0].vorhersage.length) h += '<h2 class="sec">Ausblick für ' + esc(nah[0].name) + "</h2>" + vorhersageHtml(nah[0]);
@@ -405,9 +414,9 @@ function seiteHeute(q) {
     var best = g.loipen.slice().sort(function (a, b) { return rang(a) - rang(b); }).slice(0, 3);
     var d = dist(o, g), z = kmZahlen(g.loipen);
     /* Kopf fuehrt zum Gebiet, jede Zeile direkt zur Loipe */
-    return '<div class="gc glass"><a class="gk" href="#/gebiet/' + esc(g.slug) + '"><h3>' + esc(g.name) + neuschneeBadge(g) + "</h3><p>" + (d != null ? zahl(d, 0) + " km entfernt · " : "") + g.loipen.length + " Loipen · " + esc(kmKurz(z)) + "</p></a>" +
-      best.map(function (l) { return '<a class="r" href="#/loipe/' + l.id + '"><span>' + esc(l.name) + sonderBadge(l) + "</span>" + chip(l.status) + "</a>"; }).join("") +
-      (g.loipen.length > best.length ? '<a class="mehr fine" href="#/gebiet/' + esc(g.slug) + '">alle ' + g.loipen.length + " Loipen</a>" : "") + "</div>";
+    return '<div class="gc glass"><a class="gk" ' + gk(g) + '><h3>' + esc(g.name) + neuschneeBadge(g) + "</h3><p>" + (d != null ? zahl(d, 0) + " km entfernt · " : "") + g.loipen.length + " Loipen · " + esc(kmKurz(z)) + "</p></a>" +
+      best.map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + sonderBadge(l) + "</span>" + chip(l.status) + "</a>"; }).join("") +
+      (g.loipen.length > best.length ? '<a class="mehr fine" ' + gk(g) + '>alle ' + g.loipen.length + " Loipen</a>" : "") + "</div>";
   }).join("") + '</div><p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p>";
   view.innerHTML = h;
 }
@@ -696,7 +705,7 @@ function zeichneLoipe(l) {
   (function () {
     var g = l.gebiet;
     var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
-    view.innerHTML = '<p><a href="#/gebiet/' + esc(g.slug) + '">← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
+    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + (l.pfad ? ' <a class="fine" id="teilen-adresse" href="' + esc(l.pfad) + '">Eigene Adresse dieser Loipe</a>' : "") + "</p>" +
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber unplausibel.</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb geschlossen, bis die Quelle es belegt.</p>" : "") +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
       '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
@@ -749,7 +758,7 @@ function seiteKarte(q) {
         sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
       } else if (gewaehlt) {
         var l = gewaehlt;
-        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + km(l.laenge_km) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" href="#/loipe/' + l.id + '">Details</a>';
+        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + km(l.laenge_km) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" ' + lk(l) + '>Details</a>';
       } else if (speicher("karte_hinweis_zu") !== true) {
         sel.innerHTML = ZU.replace("%L", "Hinweis schließen").replace("%", "hinweis") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
       } else { sel.innerHTML = ""; sel.hidden = true; return; }
@@ -1003,7 +1012,7 @@ function meineKurz() {
   var m = meineLoipen();
   if (!m.length) return "";
   return '<section class="meine glass" id="meine-kurz"><div class="kopf"><h2>Meine Loipen</h2><a class="fine" href="#/meine">Alle ' + m.length + " ansehen und benachrichtigen</a></div>" +
-    m.slice(0, 6).map(function (l) { return '<a class="r" href="#/loipe/' + l.id + '"><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status) + "</a>"; }).join("") + "</section>";
+    m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status) + "</a>"; }).join("") + "</section>";
 }
 function seiteMeine() {
   var m = meineLoipen();
