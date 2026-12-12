@@ -241,9 +241,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 and (l.gebiet.slug, l.name) not in loipen_aus)
     aktive = [l for l in session.scalars(select(Loipe).join(Quelle).where(Loipe.active, Quelle.enabled))
               if gezeigt(l)]
+    def hauptseite(l: Loipe) -> bool:
+        """Hauptseite der Region (sources.yaml hauptseite): ihre Angabe gilt immer, sie uebersteuert jede andere Quelle."""
+        return l.gebiet.slug in ((l.quelle.config or {}).get("hauptseite") or [])
     verdeckt = finde_dubletten([
-        Eintrag(l.id, l.name, l.quelle.key, int((l.quelle.config or {}).get("rang", 10)), l.gebiet.slug, l.gebiet.name,
-                *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "",
+        Eintrag(l.id, l.name, l.quelle.key, 0 if hauptseite(l) else int((l.quelle.config or {}).get("rang", 10)),
+                l.gebiet.slug, l.gebiet.name, *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "",
                 l.laenge_km, str(getattr(l.technik, "value", l.technik) or ""), _stand_zeit(zustaende.get(l.id)))
         for l in aktive])
     auch_bei: dict[int, list[dict]] = {}
@@ -357,9 +360,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         d["status"] = Status.UNBEKANNT.value
                 # D19, E-23: offensichtliche Fehlmeldungen erscheinen geschlossen, mit Grund
                 zl = zustaende.get(l.id) or []
-                if d["status"] in plausibel.BEFAHRBAR and plausibel.anwenden(d, plausibel.gruende(
+                if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
-                        tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []))):
+                        tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, [])))):
                     unplausibel.append(l.id)
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
