@@ -399,7 +399,7 @@ function seiteHeute(q) {
   var inOrdnung = S.idx.quellen.filter(function (x) { return x.status === "ok"; }).length;  // U51 AK 6
   var h = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
     '<section class="sky"><div class="herotxt"><div class="eyebrow">' + esc(new Date().toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long"})) + " · <span class=\"nw\">" + esc(o ? ortKurz(o.name) : "") + "</span></div><h1>" +
-    (reco ? 'Heute lohnt sich <a class="akz" id="reco-link" href="' + (nameOk(lesName(reco.name)) ? "#/loipe/" + reco.id : "#/gebiet/" + esc(reco.gebiet.slug)) + '">' + esc(nameOk(lesName(reco.name)) ? lesName(reco.name) : reco.gebiet.name) + "</a>" : 'Heute keine <span class="akz">offene Loipe</span>') + "</h1><p>" +
+    (reco ? 'Heute lohnt sich <a class="akz" id="reco-link" ' + (nameOk(lesName(reco.name)) ? lk(reco) : gk(reco.gebiet)) + '>' + esc(nameOk(lesName(reco.name)) ? lesName(reco.name) : reco.gebiet.name) + "</a>" : 'Heute keine <span class="akz">offene Loipe</span>') + "</h1><p>" +
     (reco ? esc(km(reco.laenge_km) + (reco.entf != null ? ", " + zahl(reco.entf, 0) + " km von " + vonOrt(o) : "") + ", Stand " + alter(reco.abgerufen)) : "Alle Quellen melden die Loipen als geschlossen oder ohne Angabe. Wir prüfen in der Saison dreimal täglich.") +
     "</p></div>" + talprofil(zeig) + "</section>" + meineKurz() +
     '<div class="cols" style="margin-top:14px"><div class="reco glass"><h2>' + (reco && reco.entf != null && reco.entf > NAH_KM ? "Nächste offene Loipe" : "Heute in deiner Nähe") + "</h2>" + '<div class="big">' + (reco ? esc(reco.name) : "Heute keine offene Loipe") + "</div><p>" +
