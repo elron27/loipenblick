@@ -2322,10 +2322,10 @@ gebiete:
     geprueft_am: 2026-11-28
   # Handrecherche 28.11.2026, Parken und Gebuehren (Quelle je Eintrag, eur = Tageskarte Erwachsene ohne Gaestekarte)
   loipengebuehr:
-    eur: 0.0
-    text: 'keine: kostenfreie Loipennutzung; nur die beschneite Loipe Grän/Haldensee kostet vor dem Saisonstart 5 € (frei mit Gästekarte und bis 15)'
-    url: https://www.tirol.at/aktivitaeten/sport/langlaufen/orte-zum-langlaufen/langlaufen-tannheimer-tal
-    geprueft_am: 2026-11-28
+    eur: 10.0
+    text: 'Loipenticket Saison 2026/27 (ab 16 Jahren, ohne Tannheimer Tal Gästekarte): Tagesticket 10 € (ermäßigt 7 € ab 60 % Invalidität), Saisonkarte 120 € (1.12.2026 bis 28.3.2027), Gruppen ab 10 Personen 8,50 € pro Person, Kombikarte Ski + Loipe Jugend 40 € / Erwachsene 53 €; Kinder und Jugendliche unter 16 sowie Übernachtungsgäste mit Gästekarte frei; Loipen täglich 9 bis 17 Uhr'
+    url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/loipenticket-preise
+    geprueft_am: 2026-12-12
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '11410'
@@ -2338,6 +2338,12 @@ gebiete:
   lat: 47.565
   lon: 10.438
   tourist_url: https://www.tirol.at
+  # 12.12.2026: Schattwald und Jungholz zählt der Tourismusverband Tannheimer Tal zu seinen Orten; das Loipenticket gilt für sein Loipennetz
+  loipengebuehr:
+    eur: 10.0
+    text: 'Loipenticket des Tannheimer Tals (Saison 2026/27, ab 16 Jahren, ohne Gästekarte): Tagesticket 10 €, Saisonkarte 120 €; Kinder unter 16 und Übernachtungsgäste mit Gästekarte frei. Die Seite nennt Schattwald und Jungholz unter den Orten des Tals, trennt das Ticket aber nicht nach Ort.'
+    url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/loipenticket-preise
+    geprueft_am: 2026-12-12
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '11410'
