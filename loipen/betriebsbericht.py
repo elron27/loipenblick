@@ -19,6 +19,7 @@ import csv
 import io
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 MAX_ALTER_H = 3
 EINBRUCH = 0.5
@@ -69,6 +70,19 @@ def vortag_status(verlauf_csv: str, tag: date) -> dict[str, str]:
         return {}
     letzter = max(r["datum"] for r in zeilen)
     return {r["quelle"]: r["status"] for r in zeilen if r["datum"] == letzter}
+
+
+BEKANNTE_STOERUNGEN = Path(__file__).resolve().parent.parent / "config" / "bekannte-stoerungen.yaml"
+
+
+def lade_bekannte(pfad: Path = BEKANNTE_STOERUNGEN) -> list[dict]:
+    """Bekannte Stoerungen (Prueferplan 13.12.2026, Schritt 1): jeder Eintrag hat quelle, muster, grund, bis.
+    Gemeinsam fuer Live-Pruefung und Betriebsbericht; braucht nur pyyaml."""
+    import yaml
+
+    if not pfad.exists():
+        return []
+    return list((yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}).get("stoerungen") or [])
 
 
 def pruefe(haupt: dict, jetzt: datetime, verlauf_csv: str = "", laeufe: dict | None = None,
