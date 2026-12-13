@@ -22,6 +22,8 @@ def _upload(status_datei: Path) -> dict | None:
         roh = json.loads(status_datei.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    if not isinstance(roh, dict):
+        return None
     zeit = roh.get("zeit")
     return {
         "ok": bool(roh.get("ok")),

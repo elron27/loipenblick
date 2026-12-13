@@ -114,3 +114,23 @@ def test_hand_parkplaetze_gleicher_abstand_stabil_sortiert():
     a = _parken(d, None, SimpleNamespace(parkplaetze=[p("P2"), p("P1")]), [], None)
     b = _parken(d, None, SimpleNamespace(parkplaetze=[p("P1"), p("P2")]), [], None)
     assert [x["name"] for x in a] == [x["name"] for x in b] == ["P1", "P2"]
+
+
+def test_bericht_entschaerft_erwaehnungen():
+    haupt = {"erzeugt": "2026-12-13T09:05+01:00",
+             "quellen": [{"key": "x", "status": "fehler", "anzahl": 0, "fehler": "kontakt @jemand"}]}
+    text = bb.als_markdown(bb.pruefe(haupt, datetime(2026, 12, 13, 9, 30)))
+    assert "@jemand" not in text and "@​jemand" in text
+
+
+def test_betrieb_json_upload_status_kein_objekt(tmp_path):
+    import json
+    from datetime import timezone
+
+    from loipen import betriebsstatus
+
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "upload-status.json").write_text("[1]")
+    t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    betriebsstatus.schreibe(tmp_path / "site", tmp_path / "s", t, t, 0)
+    assert json.loads((tmp_path / "site" / "betrieb.json").read_text())["upload_vorher"] is None

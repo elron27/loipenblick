@@ -29,6 +29,7 @@ jobs:
         id: audit
         run: |
           set +e
+          touch audit.txt
           pip-audit -r requirements.txt -r requirements-dev.txt --progress-spinner off --desc off > audit.txt 2>&1
           code=$?
           cat audit.txt

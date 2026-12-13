@@ -182,4 +182,5 @@ def als_markdown(b: Bericht) -> str:
             z += ["", f"**{titel}:**"] + [f"- {t}" for t in teil]
     if not b.befunde:
         z += ["", "Keine Auffälligkeiten."]
-    return "\n".join(z) + "\n"
+    # Fehlertexte stammen aus gescrapten Quellen: ein "@name" darin wuerde im Issue jemanden benachrichtigen
+    return "\n".join(z).replace("@", "@\u200b") + "\n"
