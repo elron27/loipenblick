@@ -145,6 +145,14 @@ def erzeuge(
         _schreibe(site / rel, inhalt)
         geschrieben.append(site / rel)
 
+    # B17: echte Adressen auch in den App-Daten, damit die App auf /<gebiet>/<loipe>/ statt auf "#/loipe/<id>" verlinkt
+    g_pfad, l_pfad = seiten_mod.adressen(daten["regionen"])
+    for reg in daten["regionen"].values():
+        for g in reg["gebiete"]:
+            g["pfad"] = g_pfad.get(g["slug"])
+            for l in g["loipen"]:
+                l["pfad"] = l_pfad.get(l["id"])
+
     # B21: zuerst die Daten mit Inhalts-Hash, der Index (daten.json) verweist erst danach auf sie
     index = daten["index"]
     for eintrag in index["regionen"]:

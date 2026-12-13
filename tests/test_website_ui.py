@@ -258,7 +258,7 @@ def test_u1_marker_oeffnet_detail(seite):
         seite.locator("#map .mkc").first.click()
         seite.wait_for_timeout(600)
     seite.locator("#map .mk").first.click()
-    assert seite.locator("#sel a.btn").get_attribute("href").startswith("#/loipe/")
+    assert seite.locator("#sel a.btn").get_attribute("data-h").startswith("#/loipe/")
     assert re.search("Offen|Eingeschränkt", seite.locator("#sel").inner_text())
 
 

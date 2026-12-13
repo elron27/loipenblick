@@ -116,14 +116,14 @@ def test_u44_sonderloipen_am_namen_erkannt(name, art):
 # ---------- Oberflaeche ----------
 
 def _hrefs(seite) -> list[str]:
-    return seite.locator("#view a[href^='#/loipe/']").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    return seite.locator("#view a[data-h^='#/loipe/']").evaluate_all("els => els.map(e => e.getAttribute('data-h'))")
 
 
 @pytest.mark.req("U42", ak=1)
 def test_u42_jeder_loipenlink_zeigt_auf_eine_loipe(seite):
     seite.open("#/loipen")
     hrefs = _hrefs(seite)
-    ids = seite.evaluate("() => { const ids = new Set(); document.querySelectorAll('.lp').forEach(a => ids.add(a.getAttribute('href'))); return ids.size; }")
+    ids = seite.evaluate("() => { const ids = new Set(); document.querySelectorAll('.lp').forEach(a => ids.add(a.getAttribute('data-h'))); return ids.size; }")
     gesamt = int(re.search(r"von (\d+) Loipen", seite.locator("#view .fine").first.inner_text()).group(1))
     assert len(hrefs) == gesamt == ids  # jede Loipe genau einmal, jede mit Link
 
@@ -151,9 +151,9 @@ def test_u42_klick_und_tippen_oeffnen_die_loipe(browser, basis, handy):
     # Startseite: jede genannte Loipe fuehrt direkt zur Loipe, der Kopf zum Gebiet
     p.goto(f"{basis}/#/?ort=Seefeld")
     p.wait_for_selector(".gc .r")
-    assert p.locator(".gc a.gk").first.get_attribute("href").startswith("#/gebiet/")
+    assert p.locator(".gc a.gk").first.get_attribute("data-h").startswith("#/gebiet/")
     r = p.locator(".gc a.r").first
-    ziel = r.get_attribute("href")
+    ziel = r.get_attribute("data-h")
     assert ziel.startswith("#/loipe/")
     (r.tap if handy else r.click)()
     p.wait_for_function("h => location.hash === h && document.querySelector('#view h1')", arg=ziel)
@@ -270,7 +270,7 @@ def test_u42_handy_tipp_auf_marker_zeigt_details_ueber_der_tab_leiste(browser, b
     p.wait_for_selector("#sel .btn.prim")
     knopf = p.locator("#sel .btn.prim")
     b = knopf.bounding_box()
-    oben = p.evaluate("([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('a') && e.closest('a').getAttribute('href'); }",
+    oben = p.evaluate("([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('a') && e.closest('a').getAttribute('data-h'); }",
                       [b["x"] + b["width"] / 2, b["y"] + b["height"] / 2])
     assert oben and oben.startswith("#/loipe/"), "Details-Knopf verdeckt oder ausserhalb des Bildschirms"
     knopf.tap()
