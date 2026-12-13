@@ -10,8 +10,8 @@ def test_ueberschrift_loipenname_ist_link_zur_loipe(seite):
     seite.open("#/")
     link = seite.locator("h1 a.akz")
     assert link.count() == 1
-    ziel = seite.locator(".reco a.btn.prim").get_attribute("href")
-    assert link.get_attribute("href") == ziel
+    ziel = seite.locator(".reco a.btn.prim").get_attribute("data-h")
+    assert link.get_attribute("data-h") == ziel
     assert link.inner_text() == seite.locator(".reco .big").inner_text()
     box = link.bounding_box()
     assert box["height"] >= 44  # Tippflaeche

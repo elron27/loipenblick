@@ -255,3 +255,21 @@ def test_b34_kaputte_einzelseite_stoppt_den_lauf_nicht(live, monkeypatch, caplog
     generator.erzeuge(session, site, JETZT + timedelta(hours=1), rechtliches=RECHT, oeffentlich=True, basis_url=BASIS)
     assert html(site, pfad) == vorher  # alte Fassung bleibt stehen
     assert (site / "daten.json").exists() and "Einzelseiten nicht erzeugt" in caplog.text
+
+
+@pytest.mark.req("B17", ak=[2])
+def test_b17_app_daten_tragen_echte_adressen_fuer_links(live):
+    """Die App verlinkt Loipen und Gebiete auf ihre echten Adressen (Hash-Route bleibt als data-h)."""
+    _, site = live
+    regionen = daten(site)
+    g_pfad, l_pfad = seiten.adressen({r["region"]["slug"]: r for r in regionen})
+    n = 0
+    for r in regionen:
+        for g in r["gebiete"]:
+            assert g["pfad"] == g_pfad[g["slug"]]
+            for l in g["loipen"]:
+                assert l["pfad"] == l_pfad[l["id"]]
+                n += 1
+    assert n > 0
+    js = (site / "app.js").read_text(encoding="utf-8")
+    assert "data-h=" in js
