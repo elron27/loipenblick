@@ -20,6 +20,8 @@ Stand: 10.12.2026.
 
 ## Offen bei Stefan
 
+- [ ] **Postfach service@loipen-blick.de in Anymail neu verbinden** (13.12.): Der Mail-Zugang meldet „IMAP server host not found“, deshalb konnten keine Entwürfe abgelegt werden (Suche und `create_draft` scheitern, Tageslimit war frei). Bitte auf https://anymailmcp.com/account das Postfach trennen und mit frischen Zugangsdaten (IMAP-Host des netcup-Postfachs) neu hinzufügen. Danach legt ein Thread diese Entwürfe ab: Stiftung Sicherheit im Skisport (info@stiftung.ski, Text in [erlaubnis-mails-schwarzwald-2026-12-12.md](erlaubnis-mails-schwarzwald-2026-12-12.md)), Mail an Lampl/Greensolutions (`livegang/vorbereitung/mail-lampl-greensolutions.md`, Stand im Postfach unklar) und die weiteren nur als Datei vorhandenen Mails (REO, P44, P46, Kaunertal, Münsingen, BW; ob im Postfach schon vorhanden, ließ sich ohne Zugang nicht prüfen). Wer: `Stefan` verbindet, `Claude` legt ab. Thread „Lege fehlende Mail-Entwürfe im Postfach ab“
+
 Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im netcup-Panel, Freigaben, Mails. Kontaktanfragen an Dritte stehen gesammelt in Abschnitt 3. Hinter jedem Punkt steht der Thread, in dem du nachfragen kannst (Links öffnen den Thread im Projekt). Wer neuen Stefan-Bedarf entdeckt, trägt ihn hier sofort ein ([AGENT.md](../AGENT.md) Abschnitt 7). Ist ein Punkt erledigt, wird er hier und, wo er auch steht, in Abschnitt 1 abgehakt.
 
 ### Entscheidungen
