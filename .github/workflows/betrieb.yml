@@ -1,0 +1,71 @@
+name: Betriebspruefung
+
+# Prueferplan 13.12.2026, Schritt 3: taeglicher Betriebsbericht ohne NAS-Zugang und ohne Claude-Token.
+# Liest daten.json der Live-Seite (Quellenstatus, Alter der Seite, Image) und die letzten Laeufe auf main,
+# vergleicht mit dem Vortag und legt bericht.md, betrieb-<Datum>.md und verlauf.csv auf den Branch `pruefberichte`
+# (im Browser: github.com/elron27/loipenblick/tree/pruefberichte). Bei Gelb oder Rot schreibt er einen Kommentar
+# in das offene Sammel-Issue mit Label `betrieb` (legt es an, falls keins offen ist). Ruft keine Quelle ab.
+on:
+  schedule:
+    - cron: "0 7 * * *"  # 8 Uhr deutscher Winterzeit
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+  issues: write
+
+concurrency:
+  group: betrieb
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Branch pruefberichte holen
+        run: |
+          if git ls-remote --exit-code --heads origin pruefberichte >/dev/null; then
+            git fetch --depth 1 origin pruefberichte
+            git worktree add .pb FETCH_HEAD
+            git -C .pb switch -c pruefberichte
+          else
+            git worktree add --detach .pb
+            git -C .pb switch --orphan pruefberichte
+          fi
+      - name: Bericht erzeugen
+        id: bericht
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/betriebsbericht.py --verlauf .pb/verlauf.csv --ausgabe .pb --repo "$GITHUB_REPOSITORY" || true
+          cat .pb/bericht.md >> "$GITHUB_STEP_SUMMARY"
+          echo "ampel=$(cat .pb/ampel.txt)" >> "$GITHUB_OUTPUT"
+      - name: Auf den Branch legen
+        run: |
+          cd .pb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bericht.md betrieb-*.md verlauf.csv ampel.txt
+          if git diff --cached --quiet; then echo "Keine Aenderung."; exit 0; fi
+          git commit -q -m "$(head -1 bericht.md | sed 's/^# //')"
+          for i in 1 2 3 4; do git push origin HEAD:pruefberichte && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Sammel-Issue fortschreiben
+        if: steps.bericht.outputs.ampel != 'gruen'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nr=$(gh api "repos/${GITHUB_REPOSITORY}/issues?labels=betrieb&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ -z "$nr" ]; then
+            nr=$(gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Betrieb: Auffälligkeiten der täglichen Prüfung" \
+              -f body="Sammel-Issue des Betriebsprüfers (Prüferplan 13.12.2026). Jeder gelbe oder rote Tag steht als Kommentar darunter; Berichte auf dem Branch pruefberichte. Schließen, wenn alles erledigt ist; der nächste auffällige Tag legt ein neues an." \
+              -f 'labels[]=betrieb' --jq .number)
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/issues/$nr/comments" -F body=@.pb/bericht.md --jq .html_url

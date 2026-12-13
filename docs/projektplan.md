@@ -18,6 +18,16 @@ Stand: 13.12.2026.
 
 ---
 
+## Stand heute
+
+> Kurzüberblick, höchstens zehn Zeilen. Pflegt der Betriebsprüfer montags aus dem Bericht auf dem Branch [`pruefberichte`](https://github.com/elron27/loipenblick/tree/pruefberichte), der Koordinator bei großen Änderungen (Prüferplan 13.12.2026, Schritt 5).
+
+- **Stand:** 13.12.2026, 14 Uhr. Live seit 10.12. auf loipen-blick.de, Image `6c1fb0c`.
+- **Betrieb:** Gelb. 63 Quellen, 57 ok, 4 mit Warnung, 2 mit Fehler (Chiemgau HTTP 410 bekannt bis 15.01.2027, Hall-Wattens Zeitüberschreitung).
+- **Daten:** 2.671 Loipen in 390 Gebieten, 381 offen, 498 unbekannt, 73 veraltet. Datenprüfung 13.12.: 17 von 17 prüfbaren Zuständen stimmen, 3 Quell-Links fehlerhaft ([Bericht](pruefberichte/daten-2026-12-13.md)).
+- **Wartet auf Stefan:** Branch-Schutz für `main` setzen, Image-Update, Postfach in Anymail neu verbinden, SMTP in die NAS-`.env`, Image-Update (Details unten).
+- **Prüfer:** eingerichtet 13.12. (Daten Di+Fr, Betrieb täglich, Rechte/Sicherheit/Retro monatlich), Rücksicherung geprobt ([Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R)).
+
 ## Offen bei Stefan
 
 - [ ] **Postfach service@loipen-blick.de in Anymail neu verbinden** (13.12.): Der Mail-Zugang meldet „IMAP server host not found“, deshalb konnten keine Entwürfe abgelegt werden (Suche und `create_draft` scheitern, Tageslimit war frei). Bitte auf https://anymailmcp.com/account das Postfach trennen und mit frischen Zugangsdaten (IMAP-Host des netcup-Postfachs) neu hinzufügen. Danach legt ein Thread diese Entwürfe ab: Stiftung Sicherheit im Skisport (info@stiftung.ski, Text in [erlaubnis-mails-schwarzwald-2026-12-12.md](erlaubnis-mails-schwarzwald-2026-12-12.md)), Mail an Lampl/Greensolutions (`livegang/vorbereitung/mail-lampl-greensolutions.md`, Stand im Postfach unklar) und die weiteren nur als Datei vorhandenen Mails (REO, P44, P46, Kaunertal, Münsingen, BW; ob im Postfach schon vorhanden, ließ sich ohne Zugang nicht prüfen). Wer: `Stefan` verbindet, `Claude` legt ab. Thread „Lege fehlende Mail-Entwürfe im Postfach ab“
@@ -26,7 +36,9 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Entscheidungen
 
-- [ ] **Prüfer-Rollen statt Multi-Agent-Setup freigeben** (13.12.): Abgleich des Setup-Docs mit dem Repo und Plan für unabhängige Prüfer (Datenprüfer mit Stichproben gegen Quellseiten, Betriebsprüfer aus `daten.json`/Workflows, Rechte-Prüfer, Retro), Reihenfolge mit Aufwand in [Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R). Offen: Freigabe Schritte 1–6, Rhythmus (Token), Meldeweg Issues oder Projektplan, Branch-Schutz für `main` (selbst setzen oder per Thread), `betrieb.json` vom NAS ja/nein. Kein neuer `.env`-Name. Wer: `Stefan` entscheidet, `Claude` baut. [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
+- [x] **Prüfer-Rollen statt Multi-Agent-Setup freigeben** (13.12.): Stefan gab am 13.12. alle zehn Schritte frei, dazu kam Schritt 11 Sicherheitsprüfer. Umgesetzt im PR „Prüfer-Rollen“ (Rollen in [AGENT.md](../AGENT.md) Abschnitt 10, Berichte unter [pruefberichte/](pruefberichte/)). [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
+- [ ] **Image-Update am NAS nach dem PR „Prüfer-Rollen“** (13.12.): bringt jinja2 3.1.6, pypdf 6.21.4 und paramiko 5.1.0 (bekannte Sicherheitslücken geschlossen) und die neue Datei `betrieb.json` (Lauf- und Uploaddauer für den Betriebsprüfer, ohne Pfade oder Zugangsdaten). Kein neuer `.env`-Name. Wer: `Stefan`. [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
+- [ ] **GitHub Secret Scanning und Push Protection einschalten** (13.12., optional, 2 Minuten): Repo → Settings → Code security → „Secret Protection“ aktivieren. Verhindert, dass versehentlich ein Passwort ins Repo gelangt. Wer: `Stefan`. [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
 - [x] **Mail an die Stadt Münsingen** (P53): von Stefan am 11.12. versendet (an touristinfo@muensingen.de, kein Nachfassen). Auf Antwort warten; die Quelle bleibt bis dahin `ausstehend`/`nur_test`. Wer: `Claude` trägt die Antwort ein. [Thread „Prüfe Münsingen als Loipenquelle“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyU6xHtSHPmFXfNAZVQoHvPU).
 - [ ] **Allgäu: Widget-Betreiber ansprechen?** Mehr Orte (Oberstaufen, Alpsee-Grünten, Bad Hindelang, Scheidegg, Schwangau, Nesselwang, Oy-Mittelberg) gibt es nur, wenn OYA media, green-solutions oder eberl online eine Statusliste liefern. Ja oder lassen? Siehe [recherche-allgaeu-restgebiete-2026-11-30.md](recherche-allgaeu-restgebiete-2026-11-30.md). [Thread „Binde restliche Allgäu-Gebiete an“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGtSFWdn4mLvJmx1gsifUhA), PR #76.
 - [ ] **Mail an das Loipenportal (SIS) prüfen und absenden**: Entwurf `erlaubnis-mails-sis.md` im Projektordner `livegang/vorbereitung/`. Anbindung zuerst als `nur_test`, öffentlich erst nach Zustimmung. [Thread „Finde Loipen-Lücken über loipe.it“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy59u2utZQ3rqCCamSzVboab).
@@ -65,6 +77,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Im netcup-Panel und bei Dienstleistern
 
+- [ ] **GitHub: Branch-Schutz für `main` einschalten** (13.12., ca. 3 Min, Prüferplan Schritt 4; per API aus der Cloud gesperrt): github.com/elron27/loipenblick → Settings → Branches → „Add branch ruleset“ oder „Add classic branch protection rule“ für `main`: „Require a pull request before merging“ an, aber **„Require approvals“ aus** (sonst können Threads nicht selbst mergen); „Require status checks to pass“ mit `pytest` und `stack`; „Do not allow bypassing the above settings“ an; Force-Push und Löschen verboten. Threads mergen danach weiter selbst, nur eben erst bei grünen Tests. Wer: `Stefan`. [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
 - [ ] **netcup: echte Log-Frist** im CCP nachsehen (Standard 7 Tage, `LOIPEN_LOG_TAGE`) und **PHP-Version von test.loipen-blick.de** prüfen (Mail-Abo und Meldungen laufen in PHP). [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh), [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Let's Encrypt für die Hauptadresse**, „HTTP auf HTTPS“, kontakt@/service@-Weiterleitung prüfen. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Google Search Console jetzt schon anmelden** (Domain-Property, DNS-TXT im netcup-CCP, ca. 20 Min). Gefahrlos, Google nimmt dadurch nichts auf; die Sitemap folgt erst am Livegang-Tag. Checkliste 16a ohne den Sitemap-Schritt. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
@@ -319,12 +332,13 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 - [x] 02.12. Loipenportal (SIS) als `nur_test`-Quelle angebunden (P48, Schliersee + Allgäu: Immenstadt, Sonthofen, Blaichach, Oberstaufen), ReqSeq-Anforderung SR-e05530 angelegt – PR #82
 - [x] 09.12. Karte: unbekannter Status ohne Strichelung (Marker, Bündel, Strecken durchgezogen, Legende), Vorher/Nachher in `karte-ungestrichelt/` – PR folgt
 
-Neueste oben. Vor dem 19.11. nur die großen Schritte.
+Neueste oben. Erledigtes aus früheren Monaten steht im [Archiv](projektplan-archiv/) (November: [2026-11.md](projektplan-archiv/2026-11.md)); am Monatsende verschiebt die Retro den Vormonat dorthin.
 
+- [x] 13.12. Prüfer-Rollen (Plan-Doc SAqzgugAieC9F1WCV2268R, Schritte 1–11): Live-Prüfung mit `config/bekannte-stoerungen.yaml` (rot nur bei neuen Störungen, 0 Loipen nur wegen 403 = Warnung); Datenprüfer (`scripts/stichprobe.py`, erster Bericht 17/17, Issues #203–#205); Betriebsprüfer (Workflow „Betriebspruefung“ täglich 8 Uhr, Branch `pruefberichte`, Issue-Label `betrieb`); `betrieb.json` vom NAS (Lauf-/Uploaddauer, geschwärzt); Rechte-Prüfer (`scripts/rechtebericht.py`, Bericht Dezember grün, 17 Quellen ohne Erlaubnis-Eintrag); Sicherheitsprüfer (Workflow „Sicherheit“ mit pip-audit, jinja2 3.1.6, pypdf 6.21.4, paramiko 5.1.0, pytest 9.0.3, #206); Retro-Rolle; PR-Vorlage und CLAUDE.md-Regel 8a; Stand-Kopf, November archiviert; Rücksicherung geprobt, Parkplatz-Reihenfolge stabil gemacht ([Bericht](pruefberichte/ruecksicherung-2026-12-13.md)); geplante Läufe für Daten-, Rechte-, Sicherheitsprüfer und Retro – PR (dieser)
+- [x] 13.12. Projektplan-Eintrag Prüfer-Rollen, loipenportal wieder ok – PR #202
 - [x] 12.12. Langläufer-Meldungen: Technik (klassisch/Skating) zum Anklicken, Freitext erst nach Freigabe per Mail-/Push-Link, Meldungen 7 Tage sichtbar (`LOIPEN_MELDUNGEN_STUNDEN`, höchstens 336), frische Meldungen (24 h) hervorgehoben, Melden auch bei geschlossener/unbekannter Loipe; Meldung ändert nie den Quellstatus (M1, M3, M7, M9)
 - [x] 09.12. Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) als `nur_test`-Quelle angebunden (P52): 75 Loipen mit Status, neu Holzkirchen (10), Waakirchen, Valley, Warngau, Otterfing, Weyarn; Fetcher kann jetzt POST; Recherche [recherche-reo-oberland-2026-12-09.md](recherche-reo-oberland-2026-12-09.md) – dieser PR
 - [x] 09.12. Live-Pruefung: HTTP 403 einer Quelle (kleinwalsertal.com sperrt den Runner) ist nur noch eine Warnung im Bericht, der Lauf bleibt grün; Test in `test_testumgebung.py` – PR (dieser)
-- [x] 30.11. Allgäu-Restgebiete geprüft (Liste von loipen-allgaeu.de, 46 Seiten per Schnappschuss) und Kempten sowie Leutkirch als Ortsseiten `nur_test` angebunden – dieser PR
 - [x] 05.12. Langläufer-Meldungen Anzeige nach Design B (eingeklappt, von Stefan gewählt): Zeitleiste, Formular „Ich war heute da“, beanstanden, auf Loipen- und Gebietsseite; 6 Browser-Tests – PR #101
 - [x] 05.12. Stefan wählte Design B für die Langläufer-Meldungen, Wunsch: eingeklappt
 - [x] 05.12. Langläufer-Meldungen Webspace- und NAS-Teil gebaut (abgeschaltet): meldung/meldungen/beanstanden/moderation.php, Übernahme fester Felder, Migration 0014, Datenschutz und Regeln; 55 neue Tests grün – PR #101
@@ -335,58 +349,8 @@ Neueste oben. Vor dem 19.11. nur die großen Schritte.
 - [x] 07.12. Talprofil: Namen rücken zuerst nach oben statt zur Seite, damit die feine Verbindungslinie ("Streifen" bei Schönau a. Königssee) nicht mehr entsteht (U33); Vorher/Nachher im Projektordner `talsicht-streifen/`, Freigabe von Stefan steht aus – PR (diese)
 - [x] 03.12. Talprofil: kleine Striche unter den Ortsnamen entfernt ([Issue #94](https://github.com/elron27/loipenblick/issues/94)). Die Verbindungslinie zur Nadel gibt es nur noch, wenn der Name sonst einer anderen Nadel näher stünde (U33 AK 2); Stefan hat Vorher/Nachher am 03.12. freigegeben – PR (diese)
 - [x] 03.12. Testlauf beschleunigt ([Issue #93](https://github.com/elron27/loipenblick/issues/93)): die Beispieldaten werden einmal geladen und danach als Abzug zurückgespielt (21 s → 0,15 s je Test). Weitere Wege aus dem Issue (schnelleres `speichere_zustand`, `pytest-xdist`) bleiben offen, falls der CI-Lauf noch zu lang ist – PR (diese)
-- [x] 30.11. Frühstart verworfen (Stefan): kein Schalter für einen Livegang vor dem 11.12., PR #83 geschlossen. Livegang bleibt wie geplant nach der Antwortfrist – PR (diese)
-- [x] 30.11. Aufgabenseite für Stefan (abhakbar, nach Dauer, mit Abhängigkeiten und kritischem Pfad zum Livegang): https://claude.ai/artifact/De32XcMwwvhvkXQMtFxqia; Befund: die elf nie angefragten Quellen stehen auf `ausstehend` und wären beim Livegang öffentlich – PR (diese)
 - [x] 02.12. Bayern-Bestandsaufnahme und Inventur: OSM-Inventur Bayern/Baden-Württemberg (Workflow `Inventur`), tourinfra-Probe mit 84 Kürzeln (neu: Fränkische Schweiz, 7 Loipen, nur Testseite), 43 OSM-Lage-Gebiete ohne Status (P46, P47, nur Testseite) – PR #87
 - [x] 10.12. Sphäre-Online (Schwäbische Alb) lehnte ab: `alb-sphaere` auf `abgelehnt` und aus (B30), Albgebiete verlinken auf Gemeinde-Websites, Kontaktliste und Tests angepasst – PR #162
 - [x] 07.12. Baden-Württemberg angebunden (PR #85, `nur_test`, P49–P51): Nordschwarzwald 51 Loipen mit Status, Schwäbische Alb 42, Hochschwarzwald 140 ohne Status. Offene Restpunkte stehen in der Aufgabe „Baden-Württemberg anbinden“ und in den BW-Mails.
-- [x] 30.11. Oberland angebunden (P45, nur Testseite): Ammergauer Alpen (27 Loipen, tourinfra), Alpenwelt Karwendel (15 Loipen Mittenwald/Krün/Wallgau, neuer Adapter), Kochel am See und Walchensee (2 Loipen); sieben neue Gebiete, drei Regionen; Recherche aller Orte zwischen Tegernsee und Allgäu in [recherche-oberland-2026-11-30.md](recherche-oberland-2026-11-30.md) – PR #77
-- [x] 30.11. Oberaudorf und Kiefersfelden ergänzt (zwei neue Gebiete, Region Bayerisches Inntal): 6 Loipen Oberaudorf (zus. 10,5 km), Mühlau/Dörfl (8,2 km, am Café Dörfl) und Laiming (3 km) Kiefersfelden, von Hand aus den Tourismusseiten; kein Loipenbericht vorhanden, Status „unbekannt“, Mühlau und Laiming laut Betreiber „geschlossen bis Saison 2026/27“; nur Testseite (Adapter `handloipen`) – PR folgt
-- [x] 30.11. Projektplan: Abschnitte „Offen bei Stefan“ und „Kontaktanfragen (Status, Frist)“ mit Thread-Links angelegt, Regel in AGENT.md Abschnitt 7 und CLAUDE.md 13a – PR (diese)
-- [x] 29.11. Fischbachau „Kleine Runde Hundham“ zeigte „unbekannt“ statt „geschlossen“: ihre Schneebericht-Seite (`a-kleine-runde-hundham-1`) stand nicht in `statusseiten`. Eingetragen, Regressionstest mit echtem Schnappschuss; Bayrischzell und Tegernsee geprüft, dort fehlt keine Seite – PR (diese)
-- [x] 29.11. Modellwahl je Aufgabentyp ausgewertet (PRs #2–#72, alles lief auf Opus 5.5) und in AGENT.md festgehalten, CLAUDE.md Regel 2a; Stefan wählt Sonnet 5.5 als Standard, Koordinator hat die Projekteinstellung umgestellt – PR #73
-- [x] 29.11. Parkinfo je Gebiet ohne festen Parkplatz (D26, Stefans Ja vom 29.11.): neues Feld `parken_gebiet`, Anzeige unter Anreise auf Gebiets- und Loipenseite, Saisonprüfung; eingetragen Tannheimer Tal (Tannheimer Tal Ticket) und Oberstdorf (Mautstraße Rohrmoos) – PR #71
-- [x] 28.11. Karte und Talprofil: geschlossen auf der Karte rot mit Kreuz, im Talprofil sanft im Eis-Ton (Stefan 29.11.), ohne Angabe hell gestrichelt, Legende, Marker mit 44-px-Tippfläche (U50) – PR #63
-- [x] 28.11. Loipengebühren Tirol-Lücken und Kärnten (Etappe 4): Kitzbühel jetzt kostenlos, Wipptal kostenlos, Paznaun 9 €, Hall-Wattens (Rinn kostenlos), Weissensee 9 € – PR #69
-- [x] 28.11. Recherche neue Regionen; Bayerischer Wald (253 Loipen) und Fichtelgebirge (75 Loipen) angebunden, zuerst nur auf der Testseite (P44); Anbindung von Stefan am 28.11. freigegeben – PR #59, #65
-- [x] 28.11. Loipen-Recherche: Link-Prüfung aller 53 Webcam-/Verleih-Links (4 korrigiert, feratel-Player durch Ansichtsseiten ersetzt), Etappe 6 (Silberregion Karwendel, Hinterriß) und Etappe 7 (Pontresina, Samedan, Zernez, Davos, Klosters, Obergoms, Toblach) – PR #66
-- [x] 30.11. Bergerfeld (Sachrang) lag auf der Karte am Berg: alte Stammdaten-Koordinaten (2,6 km neben der OSM-Strecke) auf den Start der Strecke im Tal gesetzt, Regressionstest prüft alle Stammdaten-Koordinaten gegen OSM-Strecken – PR #78
-- [x] 28.11. Loipen-Recherche Etappe 5: acht Sachrang-Webcams (terra-hd, u. a. Blick über die Loipe), Webcams Ruhpolding und Bad Wiessee; Gebietsseite zeigt alle von Hand gepflegten Webcams; Verleih-Lücken Tegernsee bis Kufsteinerland weiter offen – PR #66
-- [x] 28.11. Loipengebühren Schweiz (Etappe 3): 21 Gebiete (Engadin, Davos-Klosters, Goms, Saastal, Adelboden, Kandersteg, Lenk, Jaunpass, Gstaad, Lenzerheide), Preise in CHF im Text – PR #68
-- [x] 28.11. Loipengebühren Südtirol (Etappe 2): Antholz, Gsies, Toblach, Niederdorf, Sexten, Seiser Alm – PR #67
-- [x] 28.11. Parken und Loipengebühren recherchiert: 26 Gebiete neu mit Loipengebühr (jetzt 40), u. a. Seefeld/Leutasch, Ötztal, Pitztal, Osttirol, Zugspitz Arena, Tannheimer Tal, Gastein, Ramsau, Tauplitz, Inzell, Chieming; Parkplatz Aschauerweiher; Saisonprüfung liest „Euro 12,00“ – PR #64
-- [x] 28.11. Nutzungsbedingungen aller öffentlich gezeigten Quellen geprüft (Tabelle mit Risiko und Empfehlung), Datenschutz-Vorlage mit dem Code abgeglichen: Online-Ortssuche (Photon) ergänzt und in der CSP freigegeben, Standort und Browser-Speicher präzisiert – [datenschutz-und-quellen.md](datenschutz-und-quellen.md), PR #62
-- [x] 27.11. Loipen-Recherche Etappe 4: St. Johann, Seefeld, Leutasch, Tux, Gerlos, Verleih Ruhpolding/Berchtesgaden, Webcams Pillerseetal – PR #61
-- [x] 27.11. Worker-Absturz behoben (Loipenseite scheiterte an OSM-Parkplätzen ohne Gebühr, Absturz bei jedem Start; kaputte Einzelseiten stoppen den Lauf nicht mehr). Log zusätzlich in `logs/worker.log` (rotierend), Mail mit Traceback und Log bei Absturz, hartem Abbruch und gesammelten Fehlern, Geheimnisse geschwärzt; ein Fehler im ersten Lauf beendet den Container nicht mehr (B34) – PR #60
-- [x] 27.11. Loipen näher recherchiert, Etappen 1–3 (Tegernsee bis Fuschlsee, Berchtesgaden, Kitzbüheler Alpen, Wilder Kaiser, Pillerseetal, Alpbachtal, Wildschönau): 36 Webcams, 10 Verleihe, Gebühren, Merkmale Einkehr/Familie; neue Felder Hunderegel und beleuchtete Loipen (D25) – PR #57
-- [x] 27.11. Besucherzähler zeigt Herkunft und Gerät – PR #52
-- [x] 27.11. Seefeld erlaubt Loipenstatus von seefeld.com – PR #55
-- [x] 26.11. Eigene Seiten je Gebiet und Loipe, Sitemap, robots.txt, IndexNow (SEO Phase 1+2) – PR #53
-- [x] 25.11. Achensee endgültig abgelehnt, nur noch auf der Testseite – PR #51
-- [x] 25.11. Besucherzähler ohne Cookies – PR #50
-- [x] 25.11. Design-Prüfung: Kontrast, Tippflächen, Feldränder – PR #49
-- [x] 24.11. Kaiserwinkl erlaubt – PR #48
-- [x] 24.11. Mehr Daten je Loipe: tourinfra-Stammdaten, OSM-Routen, Webcams Bayrischzell, Saisonprüfung – PR #47
-- [x] 23.11. Schneekarte: Sammel-Job, Datenmodell, ERA5-Land – PR #43, #45
-- [x] 23.11. Tirol Werbung erlaubt tirol.at – PR #44
-- [x] 21.11. Antwort an Chiemgau GmbH verschickt – PR #42
-- [x] 20.11. Worker robuster (Wiederholungen, tote Seiten) – PR #40
-- [x] 20.11. Achensee abgeschaltet nach Absage – PR #41
-- [x] 20.11. Chiemgau nur Testseite – PR #39
-- [x] 20.11. Benachrichtigung je Loipe, Push ohne Konto – PR #38
-- [x] 20.11. Allgäu über Ortsseiten – PR #37
-- [x] 20.11. Strecken und Parkplätze aus OpenStreetMap – PR #35
-- [x] 20.11. Spendenlink eingebaut – PR #34
-- [x] 19.11. Testseite test.loipen-blick.de läuft (FTPS-Upload, Let's Encrypt für test., UptimeRobot, Healthchecks)
-- [x] 19.11. 15 Erlaubnis-Mails verschickt
-- [x] 19.11. netcup Webhosting 1000 bestellt, Domain loipen-blick.de, AVV abgeschlossen – PR #24
-- [x] 19.11. Plausibilitätsprüfung und Erlaubnis-Status je Quelle – PR #26, #27
-- [x] 19.–20.11. Ortsseiten Tirol zur Querprüfung – PR #28, #29, #31, #32
-- [x] 14.11. Schweiz, Liechtenstein, St. Anton, Kärnten, Steiermark – PR #20, #22, #23
-- [x] 13.11. Livegang Teil 1: Upload, Impressum, Datenschutz, Hinweise – PR #13, #14
-- [x] 13.11. Mail-Abo, Statistik, Handy-App, Südtirol, Standort und Talprofil – PR #11, #15–#18
-- [x] 12.11. Ausbaustufe 1: Tirol, Kitzbühel, Salzburger Umland, Berchtesgaden – PR #8, #10
-- [x] 11.–12.11. Zusammenarbeitsregeln, Tests für alle V1-Anforderungen, Testumgebung ohne NAS – PR #5, #6, #7
-- [x] 9.11. Gerüst, Anforderungen als ReqSeq, erste Seite – PR #1–#4
 
 - [x] 11.12. Mail an Stadt Münsingen und Mail an den Schwäbische-Alb-Tourismusverband (info@schwaebischealb.de) von Stefan versendet; Antwort abwarten, kein Nachfassen – dieser PR

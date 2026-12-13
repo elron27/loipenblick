@@ -1,0 +1,12 @@
+# Bekannte Stoerungen fuer die Live-Pruefung (Prueferplan 13.12.2026, Schritt 1).
+# Ein Eintrag macht aus einem bekannten Fehler eine Warnung, damit die Live-Pruefung nur bei NEUEM rot wird.
+# Jeder Eintrag braucht ein Ablaufdatum `bis`. Danach zaehlt die Stoerung wieder als Problem (Lauf rot).
+# Felder: quelle (Schluessel aus sources.yaml), muster (Text, der in der Meldung vorkommt), grund, seit, bis, beleg.
+# Der Betriebspruefer prueft taeglich, ob Eintraege noch noetig sind; erledigte Eintraege werden geloescht.
+stoerungen:
+  - quelle: chiemgau
+    muster: "HTTP 410"
+    grund: "tourinfra-Loipenmanager abgeschaltet, Datenexport ueber Greensolutions (Mail an R. Lampl am 13.12. versendet)"
+    seit: 2026-12-11
+    bis: 2027-01-15
+    beleg: docs/projektplan.md (Am NAS, Chiemgau HTTP 410)

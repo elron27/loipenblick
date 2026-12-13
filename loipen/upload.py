@@ -445,7 +445,8 @@ def _ping(url: str) -> None:
     httpx.get(url, timeout=15).raise_for_status()
 
 
-def upload_meldung(status_datei: Path, ok: bool, fehler: str | None) -> tuple[str, str] | None:
+def upload_meldung(status_datei: Path, ok: bool, fehler: str | None,
+                   dauer_s: float | None = None) -> tuple[str, str] | None:
     """Push nur beim Wechsel zwischen ok und Fehler, wie bei den Quellen (B2)."""
     vorher = None
     if status_datei.exists():
@@ -454,7 +455,7 @@ def upload_meldung(status_datei: Path, ok: bool, fehler: str | None) -> tuple[st
         except ValueError:
             vorher = None
     status_datei.parent.mkdir(parents=True, exist_ok=True)
-    status_datei.write_text(json.dumps({"ok": ok, "fehler": fehler, "zeit": time.time()}), encoding="utf-8")
+    status_datei.write_text(json.dumps({"ok": ok, "fehler": fehler, "zeit": time.time(), "dauer_s": dauer_s}), encoding="utf-8")
     if not ok and vorher is not False:
         return ("Loipenblick: Upload fehlgeschlagen", f"Die öffentliche Seite zeigt weiter den alten Stand. {fehler}")
     if ok and vorher is False:

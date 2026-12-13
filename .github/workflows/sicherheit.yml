@@ -1,0 +1,50 @@
+name: Sicherheit
+
+# Prueferplan 13.12.2026, Schritt 11: bekannte Luecken in den Python-Abhaengigkeiten (pip-audit).
+# Bei jedem PR, der requirements*.txt aendert, und woechentlich montags. Bei Funden im geplanten Lauf ein Issue mit
+# Label `sicherheit` (eins offen halten, Kommentar je Lauf). Der Sicherheitspruefer (.claude/agents/sicherheitspruefer.md)
+# wertet monatlich aus.
+on:
+  pull_request:
+    paths: ["requirements*.txt", ".github/workflows/sicherheit.yml"]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - name: Abhaengigkeiten pruefen
+        id: audit
+        run: |
+          set +e
+          touch audit.txt
+          pip-audit -r requirements.txt -r requirements-dev.txt --progress-spinner off --desc off > audit.txt 2>&1
+          code=$?
+          cat audit.txt
+          { echo '## pip-audit'; echo; echo '```'; cat audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Issue fortschreiben
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "pip-audit vom $(date +%d.%m.%Y) meldet bekannte Lücken:"; echo; echo '```'; cat audit.txt; echo '```'; } > body.md
+          nr=$(gh api "repos/${GITHUB_REPOSITORY}/issues?labels=sicherheit&state=open&per_page=100" --jq '[.[] | select(.title | startswith("Sicherheit: Abhängigkeiten"))][0].number // empty')
+          if [ -z "$nr" ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/issues" -f title="Sicherheit: Abhängigkeiten mit bekannten Lücken" -F body=@body.md -f 'labels[]=sicherheit' --jq .html_url
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/issues/$nr/comments" -F body=@body.md --jq .html_url
+          fi

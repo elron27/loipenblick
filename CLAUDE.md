@@ -20,6 +20,7 @@
 ## 3. Fertig heißt geprüft
 
 8. „Fertig“ wird erst gemeldet, wenn laufende Tests, Hintergrundjobs und Subagenten beendet sind und ihr Ergebnis vorliegt. Ein Abschlusstext allein ist kein Nachweis. *(Seite: background command still running)*
+8a. **Zweiter Blick bei Risiko:** PRs, die einen neuen Parser, `loipen/ablauf.py`, `loipen/plausibel.py`, den Erlaubnis-Filter (`nutzung.erlaubnis`, öffentlich/`nur_test`), eine Migration, PHP unter `loipen/generator/abo/` oder den Upload ändern, bekommen vor dem Merge `/code-review` (Aufwand medium) mit einem anderen Modell als der Autor, mindestens Sonnet 5.5. Echte Funde werden behoben, das Ergebnis steht im PR-Text (PR-Vorlage). *(Prüferplan 13.12.2026, Schritt 8)*
 9. Jeder Abschluss nennt die **Testausgabe** (Anzahl grün/rot) und die abgedeckten Req-IDs. Was nur mit Mock getestet ist, wird ausdrücklich so genannt (z. B. Wetter). *(Seite: measure on your own evals; Testkonzept)*
 10. Jeder neue oder geänderte Parser bekommt einen **Fixture-Regressionstest** mit echtem HTML-Schnappschuss (`fixtures-JJJJ-MM-TT/`). Bricht eine Quelle, kommt zuerst der Test, dann die Reparatur. *(eigene Ableitung aus „eigene Evals“)*
 

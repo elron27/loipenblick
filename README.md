@@ -112,7 +112,8 @@ docker compose up -d worker
 
 Der Ablauf Dump, Restore in eine frische Datenbank und Vergleich der Daten ist als Test
 (`test_b14_wiederherstellung_aus_dump`) und im Teststack mit dem echten Container automatisch geprüft;
-ob der Backup-Ordner im NAS-Backup liegt, bleibt eine Handprüfung.
+ob der Backup-Ordner im NAS-Backup liegt, bleibt eine Handprüfung. Probe mit vollem Datenbestand und
+Vergleich der erzeugten Seite: [`docs/pruefberichte/ruecksicherung-2026-12-13.md`](docs/pruefberichte/ruecksicherung-2026-12-13.md).
 
 **Kosten (B9).** `config/kosten.yaml` listet die Posten, die Summe darf 60 € im Jahr nicht übersteigen
 (ein Test prüft das). V1 auf dem NAS kostet nichts extra; Webspace und Domain kommen erst mit der Veröffentlichung.
