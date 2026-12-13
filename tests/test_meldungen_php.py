@@ -239,7 +239,7 @@ def test_m3_liste_fuer_loipe_und_gebiet_ohne_interna(ws):
     assert {m["text"] for m in gebiet} == {"Loipe eins", "Ganzes Gebiet", "Loipe zwei"}
     assert {m["name"] for m in gebiet} >= {"Ringseeloipe (Tegernsee)"}
     for m in gebiet:
-        assert set(m) == {"id", "ziel", "zeit", "wann", "spur", "schnee", "text", "name"}
+        assert set(m) == {"id", "ziel", "zeit", "wann", "spur", "schnee", "technik", "text", "text_offen", "name"}
     assert ws.liste("l:999").status_code == 400
 
 
@@ -361,11 +361,29 @@ def test_m9_ausgeschaltet_nimmt_nichts_an(tmp_path):
 
 @pytest.mark.req("M9", ak=2)
 def test_m9_vorab_freigabe(tmp_path):
+    """Auswahlfelder sofort sichtbar, Freitext erst nach Freigabe per Link (Mail und Push)."""
     with webspace_starten(tmp_path, vorab=True) as ws:
-        r = ws.melden()
-        assert r.status_code == 200 and r.json()["meldung"] is None and "freigegeben" in r.json()["text"]
-        assert ws.liste().json()["meldungen"] == []
-        frei = _link(ws.ntfy[0], "Freigeben")
+        r = ws.melden(technik="skating")
+        assert r.status_code == 200 and "geprüft" in r.json()["text"]
+        assert r.json()["meldung"]["text"] == "" and r.json()["meldung"]["text_offen"] is True
+        m = ws.liste().json()["meldungen"]
+        assert len(m) == 1 and m[0]["text"] == "" and m[0]["technik"] == "skating" and m[0]["schnee"] == "griffig"
+        frei = _link(ws.ntfy[0], "Text freigeben")
         q = {k: v[0] for k, v in parse_qs(urlparse(frei).query).items()}
         assert ws.client().post("/abo/moderation.php", data=q).status_code == 200
-        assert len(ws.liste().json()["meldungen"]) == 1
+        m = ws.liste().json()["meldungen"]
+        assert len(m) == 1 and m[0]["text"] == "Klassisch top" and m[0]["text_offen"] is False
+
+
+def test_technik_nur_bekannte_werte(ws):
+    assert ws.melden(technik="rollski").status_code == 400
+    assert ws.melden(technik="").status_code == 200
+
+
+def test_m9_freitext_mail_mit_beiden_links(tmp_path):
+    with webspace_starten(tmp_path, vorab=True) as ws:
+        ws.melden()
+        mail = ws.mail_liste()[-1]
+        assert "To: kontakt@loipen.example" in mail and "Klassisch top" in mail
+        assert "moderation.php?a=freigeben" in mail.replace("=\n", "") or "a=freigeben" in mail
+        assert "a=loeschen" in mail

@@ -84,6 +84,9 @@ def pruefe(sources: dict, gebiete: dict) -> list[str]:
         # P20: eine Ortsseite nur, wenn sie ein Gebiet ohne andere Quelle schliesst
         if q.get("art") == "ortsseite" and not q.get("schliesst"):
             fehler.append(f"Quelle {q['key']}: Ortsseite ohne Angabe, welches Gebiet sie schliesst")
+        for slug in q.get("hauptseite") or []:
+            if slug not in slugs:
+                fehler.append(f"Quelle {q['key']}: hauptseite nennt unbekanntes Gebiet {slug}")
         for slug in q.get("schliesst") or []:
             if slug not in slugs:
                 fehler.append(f"Quelle {q['key']}: schliesst unbekanntes Gebiet {slug}")
@@ -187,6 +190,8 @@ def abgleichen(session: Session, sources: dict, gebiete: dict, config_dir: Path 
         config["erlaubnis"] = (q.get("nutzung") or {}).get("erlaubnis", ERLAUBNIS_STANDARD)
         # E-24: Ortsseite nur zur Querpruefung (Schneehoehe, Status) der fuehrenden Quelle
         config["querpruefung"] = bool(q.get("querpruefung", False))
+        # Hauptseite einer Region: Gebiete, in denen diese Quelle jede andere uebersteuert (12.12.2026)
+        config["hauptseite"] = list(q.get("hauptseite") or [])
         # U36: warum Loipen dieser Quelle keinen Streckenverlauf haben (steht auf der Loipenseite)
         if q.get("strecke_hinweis"):
             config["strecke_hinweis"] = q["strecke_hinweis"]

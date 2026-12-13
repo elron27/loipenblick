@@ -10,7 +10,7 @@ rationale: "E-46 und Livegang: zuerst nur auf der Testseite, öffentlich erst au
 requirement-type: functional
 acceptance-criteria:
   - Ohne LOIPEN_MELDUNGEN_AKTIV=true gibt es weder Knopf noch Meldungs-Skripte auf der Seite; der Standard ist aus.
-  - Mit LOIPEN_MELDUNGEN_VORAB_FREIGABE=true erscheint eine Meldung erst, nachdem Stefan sie über einen signierten Link im Push freigegeben hat.
+  - Die festen Auswahlfelder sind immer sofort sichtbar. Mit LOIPEN_MELDUNGEN_VORAB_FREIGABE=true (Standard) erscheint der Freitext erst, nachdem Stefan ihn über einen signierten Link in Mail oder Push freigegeben hat; false zeigt auch den Text sofort.
   - Die Testseite kann Meldungen zeigen, ohne dass die öffentliche Seite sie zeigt.
 packages:
   - { id: a1e07cef-f067-4f3b-a290-7b0bc167bcfa, version: n2:22b0303ec030d854, title: Betrieb }

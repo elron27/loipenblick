@@ -32,7 +32,8 @@ def test_p48_nur_luecken_orte_und_alle_zugeordnet():
     nach = {}
     for d in e.loipen:
         nach.setdefault(d.gebiet_slug, []).append(d)
-    assert set(nach) == {"schliersee", "immenstadt", "sonthofen", "blaichach", "oberstaufen"}
+    assert set(nach) == {"schliersee", "immenstadt", "sonthofen", "blaichach", "oberstaufen",
+                         "hochschwarzwald", "ferienland-schwarzwald", "suedschwarzwald"}  # Schwarzwald: 12.12.2026
     assert (len(nach["schliersee"]), len(nach["immenstadt"]), len(nach["sonthofen"]),
             len(nach["blaichach"]), len(nach["oberstaufen"])) == (6, 18, 17, 4, 13)
     gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
@@ -41,7 +42,7 @@ def test_p48_nur_luecken_orte_und_alle_zugeordnet():
 
 @pytest.mark.req("P48", ak=2)
 def test_p48_status_unbekannt_bleibt_unbekannt_und_nie_offen():
-    e = lauf()
+    e = lauf(ersetze={"schwarzwald": "<html></html>"})  # Schwarzwald hat eigenen Test (ak 6)
     assert {d.status for d in e.loipen} == {Status.UNBEKANNT}
     assert all(d.quelle_aktualisiert_at is None for d in e.loipen)
     assert not any(d.unbekannte_begriffe for d in e.loipen)
@@ -86,5 +87,26 @@ def test_p48_quelle_nur_test_und_niedrigster_rang():
 
 @pytest.mark.req("P48", ak=5)
 def test_p48_seitenaufbau_geaendert_gibt_warnung():
-    e = lauf(ersetze={"tegernsee-schliersee": "<html></html>", "allgaeu": "<html></html>"})
-    assert not e.loipen and len(e.warnungen) == 2
+    e = lauf(ersetze={"tegernsee-schliersee": "<html></html>", "allgaeu": "<html></html>",
+                       "schwarzwald": "<html></html>"})
+    assert not e.loipen and len(e.warnungen) == 3
+
+
+@pytest.mark.req("P48", ak=6)
+def test_p48_suedschwarzwald_ohne_erfundenen_zustand():
+    """Seite /schwarzwald (Schnappschuss 12.12.2026, 194 Loipen, 184 davon in drei Gebieten zugeordnet).
+
+    Mock: keine. Nur 'geschlossen' mit Stand und 'unbekannt'; kein Block meldet 'offen', also darf auch keine Loipe
+    offen werden (Schutzregel gegen den Muensingen-Fehler: offen nur mit belegtem, aktuellem Stand).
+    """
+    e = lauf()
+    sw = [d for d in e.loipen if d.gebiet_slug in ("hochschwarzwald", "ferienland-schwarzwald", "suedschwarzwald")]
+    assert (len(sw), len({d.source_key for d in sw})) == (184, 184)
+    assert {d.status for d in sw} == {Status.UNBEKANNT, Status.GESCHLOSSEN}
+    assert all(d.quelle_aktualisiert_at is not None for d in sw if d.status == Status.GESCHLOSSEN)
+    assert all(d.quelle_aktualisiert_at is None for d in sw if d.status == Status.UNBEKANNT)
+    assert not any(d.unbekannte_begriffe for d in sw)
+    notschrei = next(d for d in sw if d.name == "1,7 km Trainingsstrecke")
+    assert notschrei.gebiet_slug == "hochschwarzwald" and notschrei.laenge_km == 1.73
+    gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert {"ferienland-schwarzwald", "suedschwarzwald"} <= gebiete

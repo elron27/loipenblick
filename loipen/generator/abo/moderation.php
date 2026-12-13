@@ -38,9 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         . '<form method="post"><input type="hidden" name="a" value="' . abo_h($aktion) . '">'
         . '<input type="hidden" name="id" value="' . abo_h($id) . '"><input type="hidden" name="s" value="' . abo_h($sig) . '">'
         . '<button type="submit">Meldung ' . abo_h($wort) . '</button></form>';
-    abo_antwort(200, 'Meldung ' . $wort . '?', $aktion === 'loeschen'
+    abo_antwort(200, ($aktion === 'loeschen' ? 'Meldung entfernen?' : 'Text freigeben?'), $aktion === 'loeschen'
         ? 'Die Meldung verschwindet sofort für alle Besucher.'
-        : 'Die Meldung wird für alle Besucher sichtbar, Beanstandungen werden zurückgesetzt.', $formular);
+        : 'Der Text wird für alle Besucher sichtbar, Beanstandungen werden zurückgesetzt.', $formular);
 }
 
 $gefunden = meldungen_bearbeiten(function (array $liste) use ($id, $aktion) {
@@ -65,4 +65,4 @@ if ($aktion === 'loeschen') {
     abo_warteschlange_anhaengen(['typ' => 'langlauf_meldung_entfernt', 'id' => $id, 'zeit' => gmdate('c')]);
     abo_antwort(200, 'Meldung entfernt', 'Sie ist für niemanden mehr sichtbar.');
 }
-abo_antwort(200, 'Meldung freigegeben', 'Sie ist jetzt für alle sichtbar.');
+abo_antwort(200, 'Text freigegeben', 'Er ist jetzt für alle sichtbar.');

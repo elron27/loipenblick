@@ -548,6 +548,10 @@ gebiete:
   - name: Wendelstein
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
+  # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
+  - name: 'Bayrischzell Rathaus, Stocker (Loipenparkplatz) und Loipenhütte (offizielle Webcam-Seite)'
+    url: https://www.bayrischzell.de/webcam-bayrischzell
+    geprueft_am: 2026-12-12
   parkplaetze:
   - name: Parkplatz Stocker
     lat: 47.638704239463
@@ -2322,10 +2326,10 @@ gebiete:
     geprueft_am: 2026-11-28
   # Handrecherche 28.11.2026, Parken und Gebuehren (Quelle je Eintrag, eur = Tageskarte Erwachsene ohne Gaestekarte)
   loipengebuehr:
-    eur: 0.0
-    text: 'keine: kostenfreie Loipennutzung; nur die beschneite Loipe Grän/Haldensee kostet vor dem Saisonstart 5 € (frei mit Gästekarte und bis 15)'
-    url: https://www.tirol.at/aktivitaeten/sport/langlaufen/orte-zum-langlaufen/langlaufen-tannheimer-tal
-    geprueft_am: 2026-11-28
+    eur: 10.0
+    text: 'Loipenticket 2026/27 ab 16 Jahren: Tag 10 € (ermäßigt 7 €), Saison 120 € (1.12.–28.3.), Gruppe ab 10 Pers. 8,50 €, Kombi Ski+Loipe 40/53 €; frei: unter 16 und Übernachtungsgäste mit Gästekarte; täglich 9–17 Uhr'
+    url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/loipenticket-preise
+    geprueft_am: 2026-12-12
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '11410'
@@ -2338,6 +2342,12 @@ gebiete:
   lat: 47.565
   lon: 10.438
   tourist_url: https://www.tirol.at
+  # 12.12.2026: Schattwald und Jungholz zählt der Tourismusverband Tannheimer Tal zu seinen Orten; das Loipenticket gilt für sein Loipennetz
+  loipengebuehr:
+    eur: 10.0
+    text: 'Loipenticket des Tannheimer Tals 2026/27 (ab 16 Jahren, ohne Gästekarte): Tag 10 €, Saison 120 €; frei: unter 16 und Übernachtungsgäste mit Gästekarte. Die Seite nennt Schattwald und Jungholz unter den Orten des Tals, trennt das Ticket nicht nach Ort.'
+    url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/loipenticket-preise
+    geprueft_am: 2026-12-12
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '11410'
@@ -4989,6 +4999,22 @@ gebiete:
   lat: 47.9
   lon: 8.1
   tourist_url: https://www.hochschwarzwald.de/erleben/winter-aktivitaeten/langlauf
+- slug: ferienland-schwarzwald
+  name: Ferienland Schwarzwald (Schonach, Schönwald, Triberg, Furtwangen)
+  hoehe_m: 900
+  region: hochschwarzwald
+  # Ortsmitte Schonach ungefaehr (12.12.2026, aus Kartenwissen gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 48.14
+  lon: 8.2
+  tourist_url: https://www.loipenportal.de/schwarzwald
+- slug: suedschwarzwald
+  name: Südschwarzwald (Hotzenwald, St. Blasien, Höchenschwand)
+  hoehe_m: 900
+  region: hochschwarzwald
+  # Mitte zwischen St. Blasien und Todtmoos ungefaehr (12.12.2026, gerundet, nicht gegen OSM geprueft), damit Wetter und Talprofil nicht vom Abruf abhaengen (B28)
+  lat: 47.78
+  lon: 8.1
+  tourist_url: https://www.loipenportal.de/schwarzwald
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
   name: Roth (Loipennetz aus OpenStreetMap)

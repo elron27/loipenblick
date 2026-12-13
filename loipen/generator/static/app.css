@@ -289,6 +289,8 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .lm-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--unk-bg);color:var(--ink);white-space:nowrap}
 .lm-tag.s{background:color-mix(in srgb,var(--cy) 16%,transparent)}
 .lm-tag.w{background:transparent;border:1px solid var(--line);font-weight:600}
+.lm-neu{margin:0 0 4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--cy)}
+.lm-frisch .lm-uhr{color:var(--cy)}
 .lm-tx{margin:0;overflow-wrap:anywhere}
 .lm-bean summary{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:13px;text-decoration:underline;cursor:pointer;list-style:none}
 .lm-bean summary::-webkit-details-marker{display:none}

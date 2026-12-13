@@ -144,6 +144,9 @@ quellen:
     art: ortsseite
     schliesst: [bayrischzell]
     rang: 2
+    # Hauptseite (12.12.2026, Stefan): bayrischzell.de ist die einzig massgebliche Quelle fuer Bayrischzell und
+    # uebersteuert Dubletten, Querpruefung, Plausibilitaetspruefung und Rangfolge anderer Quellen
+    hauptseite: [bayrischzell]
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28}
     config:
       # Schneebericht-Seiten mit dem Loipenzustand (aus der alten App uebernommen). Sie sind von der
@@ -188,7 +191,9 @@ quellen:
     art: ortsseite
     schliesst: [sachrang]
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/sachrang-2026-12-09.md,
+              bedingung: "Quellenangabe (Name und Link); Antwort 09.12. von Stefan als Zustimmung gewertet"}
     config:
       report_path: /schneebericht-sachrang
       default_gebiet: sachrang
@@ -238,6 +243,8 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-13, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/tannheimer-tal-2026-11-19.md,
+              bedingung: "bis auf Widerruf, Quellenangabe (Name und Link)",
               hinweis: "Loipenbericht von tannheimertal.com/de/erleben/winter/langlaufen/geoeffnete-loipen"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
@@ -434,7 +441,9 @@ quellen:
     art: ortsseite
     schliesst: [faistenau, hintersee]
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-12, nutzungsbedingungen_geprueft: 2026-11-28}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-12, nutzungsbedingungen_geprueft: 2026-11-28,
+              erlaubnis: liegt_vor, beleg: docs/erlaubnisse/langlaufdorf-faistenau-2026-11-19.md,
+              bedingung: "Quellenangabe (Name und Link auf langlaufdorf.at)"}
     config:
       pfad: /
       default_gebiet: faistenau
@@ -1620,8 +1629,8 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Die Seite von Lenggries nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Erlaubnis-Mail als Entwurf im Postfach"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Seit 12.12.2026 oeffentlich (Regel 10.12.: ohne Widerspruch kommt die Quelle mit Quellenhinweis dazu); Erlaubnis-Mail als Entwurf im Postfach"}
     config:
       pfad: /aktiv/winter/schneebericht
       default_gebiet: lenggries
@@ -1634,7 +1643,7 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Backlog (Stefan 12.12.): bleibt nur_test, jachenau.de/loipenbericht ist Freitext ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
     config:
       default_gebiet: jachenau
       offen_beleg: pflicht
@@ -1687,10 +1696,40 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Anfrage an info@stiftung.ski vorbereitet (erlaubnis-mails-sis.md), noch nicht versendet. Allgaeu steht dort ueberall auf unbekannt."}
     config:
-      seiten: [tegernsee-schliersee, allgaeu]
+      seiten: [tegernsee-schliersee, allgaeu, schwarzwald]
       default_gebiet: schliersee
       # Nur Orte ohne bessere eigene Quelle (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf fehlen mit Absicht)
+      # Seite schwarzwald (12.12.2026, Hochschwarzwald-Thread): Suedschwarzwald mit 194 Loipen; Orte ausserhalb der drei
+      # Gebiete (Waldkirch-Kandel, Hohtann-Belchen u. a.) fehlen mit Absicht, sie haben keine eigene Gebietszuordnung.
       gebiet_map:
+        Titisee-Neustadt: hochschwarzwald
+        Bernau: hochschwarzwald
+        Notschrei: hochschwarzwald
+        St. Märgen - Thurner: hochschwarzwald
+        Hinterzarten: hochschwarzwald
+        Schluchsee: hochschwarzwald
+        Feldberg: hochschwarzwald
+        Breitnau: hochschwarzwald
+        Lenzkirch: hochschwarzwald
+        Todtnau: hochschwarzwald
+        Häusern: hochschwarzwald
+        St. Peter: hochschwarzwald
+        Schonach: ferienland-schwarzwald
+        Schönwald: ferienland-schwarzwald
+        Triberg: ferienland-schwarzwald
+        Furtwangen: ferienland-schwarzwald
+        Eisenbach: ferienland-schwarzwald
+        Fernskiwanderweg Schonach-Belchen: ferienland-schwarzwald
+        St. Georgen: ferienland-schwarzwald
+        Königsfeld: ferienland-schwarzwald
+        Donaueschingen: ferienland-schwarzwald
+        Hotzenwald: suedschwarzwald
+        Todtmoos: suedschwarzwald
+        St. Blasien: suedschwarzwald
+        Höchenschwand: suedschwarzwald
+        Ibach: suedschwarzwald
+        Rothauser Land: suedschwarzwald
+        Lipple-Kreuzweg: suedschwarzwald
         Schliersee: schliersee
         Immenstadt: immenstadt
         Sonthofen: sonthofen
@@ -1941,7 +1980,8 @@ quellen:
 
   # Hochschwarzwald (P51, 2.12.2026): 140 Loipen der toubiz-Liste auf hochschwarzwald.de, nur Stammdaten (Laenge,
   # Schwierigkeit); den Zustand liefert nur das Skript des Schneeberichts (toubiz-Schnittstelle), die ohne Zustimmung
-  # nicht abgerufen wird. Erlaubnis nicht angefragt.
+  # nicht abgerufen wird. Erlaubnis der Loipenliste am 11.12.2026 (docs/erlaubnisse/hochschwarzwald-2026-12-11.md),
+  # die Schnittstelle zum Schneebericht ist ausdruecklich NICHT freigegeben.
   - key: hochschwarzwald
     adapter: hochschwarzwald
     name: Hochschwarzwald Tourismus (Loipenliste)
@@ -1949,8 +1989,9 @@ quellen:
     art: portal
     rang: 9
     strecke_hinweis: "Die Loipenliste des Hochschwarzwalds nennt keinen Streckenverlauf; die Detailseiten enthalten ihn, werden aber nicht abgerufen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, nicht abgerufen; Erlaubnis noch nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-11, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/hochschwarzwald-2026-12-11.md, bedingung: "nur Loipenliste, Quelle nennen; keine Schnittstelle zum Schneebericht",
+              hinweis: "robots.txt erlaubt Langlauf-Pfade (nur /neos/, clipboard, cart gesperrt); Zustand nur ueber die toubiz-Schnittstelle des Schneeberichts, von Hochschwarzwald Tourismus am 11.12.2026 nicht freigegeben, nicht abgerufen"}
     config:
       pfad: /planen-buchen/touren-finden/langlauf-loipen
       seiten: 12

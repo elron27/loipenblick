@@ -27,15 +27,15 @@ class MeldungenKonfig:
     """Langlaeufer-Meldungen (E-46). ntfy_url ist Stefans Betriebsthema fuer den Sofort-Push mit Loeschlink (M5)."""
 
     aktiv: bool = False
-    vorab: bool = False
-    stunden: int = 72
+    vorab: bool = True
+    stunden: int = 168
     ntfy_url: str | None = None
     ntfy_token: str | None = None
 
     @classmethod
     def aus_settings(cls, s) -> "MeldungenKonfig":
         aktiv = bool(s.meldungen_aktiv) and (not s.oeffentlich or bool(s.meldungen_oeffentlich))
-        return cls(aktiv=aktiv, vorab=bool(s.meldungen_vorab_freigabe), stunden=int(s.meldungen_stunden or 72),
+        return cls(aktiv=aktiv, vorab=bool(s.meldungen_vorab_freigabe), stunden=int(s.meldungen_stunden or 168),
                    ntfy_url=s.ntfy_url, ntfy_token=None)
 
 

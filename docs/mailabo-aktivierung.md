@@ -18,7 +18,7 @@ Ohne SMTP kommen Bestätigungsmails trotzdem an (die sendet der Webspace), aber 
    - `LOIPEN_ABO_SCHLUESSEL` (aus Schritt 2)
    - `LOIPEN_ABO_ABSENDER=abo@loipen-blick.de`
    - `LOIPEN_SMTP_HOST` (bei netcup meist `mx….netcup.net`, genau im CCP beim Postfach nachsehen), `LOIPEN_SMTP_PORT=465`, `LOIPEN_SMTP_BENUTZER=abo@loipen-blick.de`, `LOIPEN_SMTP_PASSWORT`, `LOIPEN_SMTP_STARTTLS=false` (bei Port 587: `true`)
-   - optional `LOIPEN_ABO_MELDUNGEN_AN` (leer = Impressum-Adresse)
+   - optional `LOIPEN_ABO_MELDUNGEN_AN` (Standard `service@loipen-blick.de`; steht dort ein anderer Wert, ersetzt er den Standard; leer = Impressum-Adresse)
 4. **Container neu erstellen** (Container Manager, Projekt neu erstellen; nicht nur neu starten, siehe nas-update.md). Nach dem nächsten Lauf (bis 60 Minuten, oder Lauf von Hand) liegt `abo/` auf dem Webspace.
 5. **PHP prüfen**: im netcup-CCP für loipen-blick.de PHP ab 8.1 einstellen; `https://loipen-blick.de/abo/ziele.php` soll leer (nicht der Code) erscheinen.
 6. **Selbsttest**: bei einer Loipe „Per E-Mail benachrichtigen“ mit eigener Adresse. Bestätigungsmail abwarten (Spam prüfen), Link anklicken, „Bestätigen“ drücken. Danach im NAS-Log nach dem nächsten Lauf: „Abgleich: 1 neu“.

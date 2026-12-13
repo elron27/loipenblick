@@ -193,3 +193,17 @@ def test_b31_seefeld_loipen_oeffentlich_mit_quellangabe_und_link(session, tmp_pa
     assert all(q["url"].startswith("https://www.seefeld.com/") for q in fuehrend + auch)
     hinweise = (tmp_path / "hinweise.html").read_text(encoding="utf-8")
     assert name in hinweise and 'href="https://www.seefeld.com"' in hinweise
+
+
+@pytest.mark.req("B31", ak=2)
+def test_b31_tannheimer_faistenau_hochschwarzwald_belegt_ohne_telefonnummern():
+    """Antworten vom 19.11. (Tannheimer Tal, Faistenau) und 11.12.2026 (Hochschwarzwald Tourismus)."""
+    quellen = {q["key"]: q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
+    for key in ("tannheimer", "langlaufdorf", "hochschwarzwald", "sachrang"):
+        assert quellen[key]["nutzung"]["erlaubnis"] == "liegt_vor", key
+        beleg = (CONFIG_DIR.parent / quellen[key]["nutzung"]["beleg"]).read_text(encoding="utf-8")
+        assert not re.search(r"\+\d{2}[\d ]{6,}", beleg), f"keine Telefonnummern im Beleg {key}"
+    hs = (CONFIG_DIR.parent / quellen["hochschwarzwald"]["nutzung"]["beleg"]).read_text(encoding="utf-8")
+    assert "Schnittstelle zu unserem Schneebericht" in hs
+    adapter = (CONFIG_DIR.parent / "loipen/adapters/hochschwarzwald.py").read_text(encoding="utf-8")
+    assert "mein.toubiz.de" not in adapter.split('"""', 2)[2], "der Zustand wird nicht abgerufen"

@@ -26,7 +26,7 @@ Gebiete mit Loipengebühr: **40 statt 14** (von 267). Neu:
 | Pitztal, Pitztaler Gletscher | Tageskarte 12 €, Saison 70 €, mit Guest Card inklusive, Kinder unter 10 frei | pitztal.com/de/loipentickets |
 | Zugspitz Arena, Berwang, Namlos | kostenlos | Pressetext Tiroler Zugspitz Arena Winter 26/27 |
 | Serfaus-Fiss-Ladis | kostenlos (Bergbahn zu Höhenloipen kostet) | serfaus-fiss-ladis.at |
-| Tannheimer Tal | kostenlos; nur beschneite Loipe Grän/Haldensee vor Saisonstart 5 € | tirol.at, tannheimertal.com |
+| Tannheimer Tal | **korrigiert 12.12.2026:** Loipenticket 10 €/Tag, Saison 120 € (vorher fälschlich „kostenlos“ nach tirol.at) | tannheimertal.com/…/loipenticket-preise |
 | Lienz, Hochpustertal, Defereggental, Matrei, Kals | Tageskarte 12 € (beim Kontrolleur 17 €), Kinder bis 13 frei (2026/27) | osttirol.com |
 
 Parkplätze: Bischofswiesen neu mit **Parkplatz Aschauerweiher, kostenlos** (berchtesgaden.de; Koordinate vom

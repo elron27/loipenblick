@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $danke_titel = 'Danke für deine Meldung';
 $danke_text = meldungen_vorab()
-    ? 'Sie erscheint, sobald wir sie freigegeben haben.'
+    ? 'Deine Angaben sind jetzt sichtbar. Ein Text erscheint, sobald wir ihn geprüft haben.'
     : 'Sie ist jetzt für alle sichtbar, ' . meldungen_stunden() . ' Stunden lang.';
 $dauer = (int)($_POST['dauer'] ?? 0);
 if (trim((string)($_POST['webseite'] ?? '')) !== '' || $dauer < MELDUNG_MIN_DAUER_MS) {
@@ -36,6 +36,10 @@ $schnee = (string)($_POST['schnee'] ?? '');
 if (!isset(MELDUNG_WANN[$wann], MELDUNG_SPUR[$spur], MELDUNG_SCHNEE[$schnee])) {
     abo_antwort(400, 'Bitte alles auswählen', 'Bitte wähle aus, wann du da warst, wie die Spur und wie der Schnee war.');
 }
+$technik = (string)($_POST['technik'] ?? '');
+if ($technik !== '' && !isset(MELDUNG_TECHNIK[$technik])) {
+    abo_antwort(400, 'Technik unbekannt', 'Bitte wähle klassisch, Skating oder beides.');
+}
 $text = meldung_text_saeubern((string)($_POST['text'] ?? ''));
 if (mb_strlen($text) > MELDUNG_TEXT_MAX) {
     abo_antwort(400, 'Text zu lang', 'Bitte höchstens ' . MELDUNG_TEXT_MAX . ' Zeichen.');
@@ -50,7 +54,7 @@ if (!abo_limit('meldung', gmdate('Y-m-d') . ($_SERVER['REMOTE_ADDR'] ?? ''), MEL
 
 $m = [
     'id' => bin2hex(random_bytes(8)), 'ziel' => $ziel, 'gebiet' => $gebiete[$ziel], 't' => time(),
-    'wann' => $wann, 'spur' => $spur, 'schnee' => $schnee, 'text' => $text,
+    'wann' => $wann, 'spur' => $spur, 'schnee' => $schnee, 'technik' => $technik, 'text' => $text,
     'a' => meldung_anschluss(), 'b' => [], 'frei' => !meldungen_vorab(),
 ];
 meldungen_bearbeiten(function (array $liste) use ($m) {
@@ -60,21 +64,29 @@ meldungen_bearbeiten(function (array $liste) use ($m) {
 
 // M5: Push mit Loeschlink sofort vom Webspace; bei Vorab-Freigabe zusaetzlich ein Freigabe-Knopf
 $knoepfe = [['Entfernen', meldung_moderationslink('loeschen', $m['id'])]];
-if (meldungen_vorab()) {
-    array_unshift($knoepfe, ['Freigeben', meldung_moderationslink('freigeben', $m['id'])]);
+$text_pruefen = meldungen_vorab() && $text !== '';
+if ($text_pruefen) {
+    array_unshift($knoepfe, ['Text freigeben', meldung_moderationslink('freigeben', $m['id'])]);
 }
 $titel = (abo_einstellungen()['seitenname'] ?? 'Loipenblick') . ': neue Langläufer-Meldung';
 $beschreibung = meldung_beschreibung($m);
-$gepusht = meldung_push($titel, $beschreibung . (meldungen_vorab() ? "\nWartet auf Freigabe." : "\nIst schon sichtbar."), $knoepfe);
+$gepusht = meldung_push($titel, $beschreibung . ($text_pruefen ? "\nText wartet auf Freigabe." : "\nIst schon sichtbar."), $knoepfe);
+
+// Freitext: zusaetzlich Mail mit beiden Links, damit nichts an einem verpassten Push haengt
+$gemailt = false;
+if ($text_pruefen) {
+    $gemailt = abo_mail((string)(abo_einstellungen()['meldungen_an'] ?? ''), 'Meldung mit Text prüfen: ' . (abo_ziele()[$ziel] ?? $ziel),
+        $beschreibung . "\n\nText freigeben:\n" . $knoepfe[0][1] . "\n\nMeldung entfernen:\n" . $knoepfe[1][1] . "\n");
+}
 
 // M8: Ans NAS nur die festen Felder. Ging der Push nicht durch, meldet das NAS sie mit dem Link (M5 AK 4).
 $eintrag = ['typ' => 'langlauf_meldung', 'id' => $m['id'], 'ziel' => $ziel, 'gebiet' => $m['gebiet'],
             'zeit' => gmdate('c', $m['t']), 'wann' => $wann, 'spur' => $spur, 'schnee' => $schnee,
             'mit_text' => $text !== ''];
-if (!$gepusht) {
+if (!$gepusht && !$gemailt) {
     $eintrag['name'] = abo_ziele()[$ziel];
     $eintrag['loeschlink'] = $knoepfe[count($knoepfe) - 1][1];
-    if (meldungen_vorab()) {
+    if ($text_pruefen) {
         $eintrag['freigabelink'] = $knoepfe[0][1];
     }
 }
@@ -85,7 +97,7 @@ if (abo_will_json()) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     echo json_encode(['ok' => true, 'titel' => $danke_titel, 'text' => $danke_text,
-                      'meldung' => meldungen_vorab() ? null : meldung_oeffentlich($m)], JSON_UNESCAPED_UNICODE);
+                      'meldung' => meldung_oeffentlich($m)], JSON_UNESCAPED_UNICODE);
     exit;
 }
 abo_antwort(200, $danke_titel, $danke_text);

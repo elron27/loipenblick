@@ -57,7 +57,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "muensingen": 22,  # P53
            "kaunertal": 9,  # P54
            "regionalentwicklung-oberland": 75,  # P52
-           "loipenportal": 58,  # P48
+           "loipenportal": 242,  # P48
            "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
            "alpbachtal": 7, "wildschoenau": 6, "wilderkaiser": 10,
            # P31: Ortsseiten Oetztal bis Paznaun (Oetztal: 6 von 22 Detailseiten im Schnappschuss)
