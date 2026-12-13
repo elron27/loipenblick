@@ -141,6 +141,8 @@ SEITEN_QUELLEN = {
     "tiroler-oberland": {"de/Aktuelles/Geoeffnete-Einrichtungen": "2026-11-19/geoeffnete-einrichtungen.html"},
     "nauders": {"de/Aktuelles/Einrichtungen-Nauders": "2026-11-19/einrichtungen.html"},
     # 11.12.2026: Kaunertal, Liste und 9 Detailseiten (gekuerzt: ohne Skripte und Bilder)
+    # 13.12.2026: Waldsportpark Ebersberg (Moder-Plan), gekuerzte Seite
+    "waldsportpark-ebersberg": {"index.php/sportangebot/skilanglauf": "2026-12-13/skilanglauf.html"},
     "kaunertal": {"de/Ihr-Kaunertal/im-Winter/Langlaufen": "2026-12-11/loipen.html",
                   **{f"de/Ihr-Kaunertal/im-Winter/Langlaufen/{n}": f"2026-12-11/details/{n.rsplit('_t-', 1)[1]}.html"
                      for n in KAUNERTAL_TOUREN}},

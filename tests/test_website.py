@@ -154,6 +154,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "regionalentwicklung-oberland",  # P52
         "muensingen",  # P53
         "kaunertal",  # P54
+        "waldsportpark-ebersberg", "tsv-oberpframmern", "chiemsee-alpenland-zellerreit",  # P55
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",
         "engadin", "davos-klosters", "goms", "gastein", "ramsau", "seefeld-tourinfra", "myswitzerland",

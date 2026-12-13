@@ -76,6 +76,11 @@ hosts:
   - www.muensingen.com
   # P54 (11.12.2026): Kaunertal
   - www.kaunertal.com
+  # 13.12.2026: Ebersberger Land (Moder-Plan); Oberpframmern und Zellerreit: nichts wird abgerufen, die Hosts stehen nur fuer die Quellenangabe
+  - waldsportpark-ebersberg.de
+  - www.tsv-oberpframmern.de
+  - www.chiemsee-alpenland.de
+  - www.ebersberg.de
   # P48 (2.12.2026): Hochschwarzwald
   - www.hochschwarzwald.de
   # P52 (9.12.2026): REO-Cloud Landkreis Miesbach; datahub ist die GraphQL-Schnittstelle des Widgets
