@@ -10,8 +10,8 @@ Rest nur Mustersuche. Die vollständige Prüfung der Angriffsfläche (`.claude/a
 | --- | --- | --- | --- |
 | hoch | pypdf 6.17.0 mit 25 bekannten Lücken; pypdf liest fremde PDFs aus Quellen | `requirements.txt`, `loipen/adapters/kaernten.py` | behoben: 6.21.4 |
 | mittel | jinja2 3.1.4 mit 3 bekannten Lücken (Vorlagen der erzeugten Seite) | `requirements.txt` | behoben: 3.1.6 |
-| mittel | paramiko 3.5.0 (PYSEC-2026-2858) | `loipen/upload.py` | offen, [#206](https://github.com/elron27/loipenblick/issues/206) |
-| niedrig | pytest 8.3.4 (PYSEC-2026-1845), nur CI | `requirements-dev.txt` | offen, [#206](https://github.com/elron27/loipenblick/issues/206) |
+| mittel | paramiko 3.5.0 (PYSEC-2026-2858) | `loipen/upload.py` | behoben: 5.1.0 (API von SftpZiel unverändert), [#206](https://github.com/elron27/loipenblick/issues/206) |
+| niedrig | pytest 8.3.4 (PYSEC-2026-1845), nur CI | `requirements-dev.txt` | behoben: 9.0.3, [#206](https://github.com/elron27/loipenblick/issues/206) |
 | – | `main` ohne Branch-Schutz; Merge ohne grüne Tests technisch möglich | GitHub-Einstellungen | Stefan-Punkt im Projektplan |
 
 ## Geprüft und in Ordnung
