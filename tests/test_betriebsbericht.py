@@ -134,3 +134,17 @@ def test_betrieb_json_upload_status_kein_objekt(tmp_path):
     t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
     betriebsstatus.schreibe(tmp_path / "site", tmp_path / "s", t, t, 0)
     assert json.loads((tmp_path / "site" / "betrieb.json").read_text())["upload_vorher"] is None
+
+
+def test_betriebsbericht_skript_laeuft_ohne_datenbank_pakete():
+    """Workflow betrieb.yml installiert nur pyyaml: das Skript darf sqlalchemy & Co. nicht importieren
+    (erster Lauf am 13.12.2026 brach daran ab)."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    wurzel = Path(__file__).resolve().parent.parent
+    code = ("import sys; [sys.modules.__setitem__(m, None) for m in ('sqlalchemy', 'psycopg', 'httpx')]; "
+            "sys.argv=['x','--help']; import runpy; runpy.run_path('scripts/betriebsbericht.py', run_name='__main__')")
+    r = subprocess.run([sys.executable, "-c", code], cwd=wurzel, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr

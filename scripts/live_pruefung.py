@@ -111,16 +111,12 @@ def ist_sperre(fehler: str | None, gefunden: int | None = None, warnungen: list[
     return gefunden == 0 and bool(warnungen) and all("HTTP 403" in w for w in warnungen)
 
 
-BEKANNTE_STOERUNGEN = Path(__file__).resolve().parent.parent / "config" / "bekannte-stoerungen.yaml"
+from loipen import betriebsbericht  # noqa: E402
+
+BEKANNTE_STOERUNGEN = betriebsbericht.BEKANNTE_STOERUNGEN
 
 
-def lade_bekannte(pfad: Path = BEKANNTE_STOERUNGEN) -> list[dict]:
-    """Bekannte Stoerungen (Prueferplan 13.12.2026, Schritt 1): jeder Eintrag hat quelle, muster, grund, bis."""
-    import yaml
-
-    if not pfad.exists():
-        return []
-    return list((yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}).get("stoerungen") or [])
+lade_bekannte = betriebsbericht.lade_bekannte  # liegt dort, damit der Betriebsbericht ohne Datenbank-Pakete laeuft
 
 
 def bekannte_stoerung(quelle: str, text: str, bekannte: list[dict], heute: date) -> tuple[dict | None, bool]:

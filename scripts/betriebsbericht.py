@@ -65,7 +65,6 @@ def main() -> int:
     ap.add_argument("--ausgabe", type=Path)
     ap.add_argument("--repo", default="elron27/loipenblick")
     a = ap.parse_args()
-    import live_pruefung  # bekannte Stoerungen aus derselben Datei wie die Live-Pruefung
 
     haupt = _lies(a.seite, "daten.json", "LoipenblickPruefer/1.0")
     jetzt = datetime.now(ZoneInfo("Europe/Berlin")).replace(tzinfo=None)
@@ -74,7 +73,7 @@ def main() -> int:
     main_sha = main_c["sha"][:7] if main_c else None
     main_datum = date.fromisoformat(main_c["commit"]["committer"]["date"][:10]) if main_c else None
     b = bb.pruefe(haupt, jetzt, verlauf, laeufe(a.repo), main_sha, main_datum,
-                  commit_datum(a.repo, haupt.get("image")), live_pruefung.lade_bekannte(), betrieb_json(a.seite))
+                  commit_datum(a.repo, haupt.get("image")), bb.lade_bekannte(), betrieb_json(a.seite))
     text = bb.als_markdown(b)
     print(text)
     if a.ausgabe:
