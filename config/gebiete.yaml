@@ -342,6 +342,10 @@ regionen:
   name: Oberpfalz
   land: DE
   bundesland: Bayern
+- slug: pfaffenwinkel
+  name: Pfaffenwinkel
+  land: DE
+  bundesland: Bayern
 - slug: osm-miesbacher-land
   name: Miesbacher Land
   land: DE
@@ -2186,6 +2190,94 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+- slug: ingenried
+  name: Ingenried
+  hoehe_m: 810
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.815
+  lon: 10.783
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-ingenried
+- slug: penzberg
+  name: Penzberg
+  hoehe_m: 610
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.752
+  lon: 11.376
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-penzberg
+- slug: bernbeuren
+  name: Bernbeuren
+  hoehe_m: 773
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.738
+  lon: 10.777
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-bernbeuren
+- slug: hohenfurch
+  name: Hohenfurch
+  hoehe_m: 699
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.849
+  lon: 10.898
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-hohenfurch
+- slug: hohenpeissenberg
+  name: Hohenpeißenberg
+  hoehe_m: 750
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.794
+  lon: 11.006
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-hohenpeissenberg
+- slug: steingaden
+  name: Steingaden
+  hoehe_m: 763
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.702
+  lon: 10.86
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-steingaden
+- slug: altenstadt
+  name: Altenstadt
+  hoehe_m: 725
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.824
+  lon: 10.873
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-altenstadt
+- slug: wildsteig
+  name: Wildsteig
+  hoehe_m: 870
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.701
+  lon: 10.936
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-wildsteig
+- slug: boebing
+  name: Böbing
+  hoehe_m: 744
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.755
+  lon: 10.988
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-boebing
+- slug: peiting
+  name: Peiting
+  hoehe_m: 800
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.796
+  lon: 10.923
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-peiting
+- slug: rottenbuch
+  name: Rottenbuch
+  hoehe_m: 763
+  region: pfaffenwinkel
+  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28)
+  lat: 47.733
+  lon: 10.965
+  tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-rottenbuch
 - slug: ebersberg
   name: Ebersberg (Waldsportpark)
   hoehe_m: 560

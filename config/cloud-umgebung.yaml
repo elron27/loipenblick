@@ -81,6 +81,8 @@ hosts:
   - www.tsv-oberpframmern.de
   - www.chiemsee-alpenland.de
   - www.ebersberg.de
+  # 13.12.2026: Pfaffenwinkel (Moder-Plan Oberland)
+  - www.pfaffen-winkel.de
   # P48 (2.12.2026): Hochschwarzwald
   - www.hochschwarzwald.de
   # P52 (9.12.2026): REO-Cloud Landkreis Miesbach; datahub ist die GraphQL-Schnittstelle des Widgets

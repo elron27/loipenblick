@@ -1139,6 +1139,37 @@ quellen:
            hinweis: "Gespurt je nach Witterung und Schneelage. Zustand nur telefonisch beim WSV Zellerreit (08039/5126). Straßenübergänge beachten. Länge 15,28 km laut Chiemsee-Alpenland (13.12.2026).",
            url: https://www.chiemsee-alpenland.de/entdecken/tourenportal/zellerreiter-loipen-zellerreit-38aae63145}
 
+  # Pfaffenwinkel (13.12.2026, Moder-Plan Oberland): Tourismusverband Pfaffenwinkel listet je Gemeinde die Loipen mit Laenge
+  # und Schwierigkeit und nennt oben einen Satz "Aktuell sind keine Loipen gespurt in: ... (Stand: ...)". Am 13.12.2026
+  # stand dort nur Rottenbuch mit Stand 28.11.2025; alle anderen Gemeinden ohne Angabe. Bad Bayersoien laeuft ueber die
+  # Ammergauer Alpen und bleibt aussen vor.
+  - key: pfaffenwinkel
+    adapter: pfaffenwinkel
+    name: Tourismusverband Pfaffenwinkel (Langlaufen)
+    base_url: https://www.pfaffen-winkel.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Detailseiten bieten GPX-Tracks; der Verlauf wird nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "pfaffen-winkel.de hat keine robots.txt (HTTP 404); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-pfaffenwinkel.md"}
+    config:
+      offen_beleg: pflicht   # Gespurt-Satz hat einen Stand je Satz, nicht je Gemeinde; offen nur mit Stand der letzten 7 Tage
+      pfad: /winter/langlaufen
+      mindestens: 5
+      default_gebiet: peiting
+      gemeinden:
+        ingenried: {gebiet: ingenried, name: Ingenried}
+        penzberg: {gebiet: penzberg, name: Penzberg}
+        bernbeuren: {gebiet: bernbeuren, name: Bernbeuren}
+        hohenfurch: {gebiet: hohenfurch, name: Hohenfurch}
+        hohenpeissenberg: {gebiet: hohenpeissenberg, name: Hohenpeißenberg}
+        steingaden: {gebiet: steingaden, name: Steingaden}
+        altenstadt: {gebiet: altenstadt, name: Altenstadt}
+        wildsteig: {gebiet: wildsteig, name: Wildsteig}
+        boebing: {gebiet: boebing, name: Böbing}
+        peiting: {gebiet: peiting, name: Peiting}
+        rottenbuch: {gebiet: rottenbuch, name: Rottenbuch}
+
   - key: nauders
     adapter: tiroler_oberland
     name: TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen)

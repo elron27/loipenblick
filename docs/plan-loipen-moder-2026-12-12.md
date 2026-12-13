@@ -145,20 +145,20 @@ Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Mod
 | Oberammergau/Graswangtal | – | – | – | Parkplatz Schloss Linderhof (im östlichen Teil, zwischen Ettaler Mühle und westlich von Graswang, gi | ja | ja | offen |
 | Unterammergau, Saulgrub, Bad Bayersoien, Bad Kohlgrub | – | – | – | – | – | ja | offen |
 | Schongau | – | – | – | – | – | ja | offen |
-| Peiting | klassisch und skating | 30 km | ja | – | – | ja | offen |
-| Altenstadt | klassisch und skating | – | – | – | – | nein | offen |
-| Ingenried/Erbenschwang | klassisch, skating nur auf einem kleinen Teil | 10 km | – | – | – | nein | offen |
+| Peiting | klassisch und skating | 30 km | ja | – | – | ja | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Altenstadt | klassisch und skating | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Ingenried/Erbenschwang | klassisch, skating nur auf einem kleinen Teil | 10 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Schwabsoien | klassisch und skating | 2.2 km | – | – | – | nein | offen |
-| Hohenfurch | – | – | – | – | – | nein | offen |
-| Hohenpeißenberg | – | – | – | – | – | nein | offen |
-| Wildsteig | klassisch und skating | 15 km | – | – | – | nein | offen |
-| Steingaden | – | – | – | – | – | nein | offen |
+| Hohenfurch | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Hohenpeißenberg | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Wildsteig | klassisch und skating | 15 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Steingaden | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Prem | – | – | – | – | – | ja | offen |
 | Burggen | – | – | – | – | – | nein | offen |
-| Bernbeuren | – | – | – | – | – | nein | offen |
+| Bernbeuren | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Weilheim/Deutenhausen | – | 5 km | – | – | – | ja | offen |
-| Rottenbuch | – | – | – | – | – | nein | offen |
-| Böbing | klassisch und skating | 6 km | – | – | – | nein | offen |
+| Rottenbuch | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Böbing | klassisch und skating | 6 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 
 ### Werdenfelser Land und Außerfern (21)
 
@@ -177,7 +177,7 @@ Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Mod
 | Leutasch, Seefeld:</a><a name="loipe_20100123"> | – | – | – | – | ja | ja | offen |
 | Walchensee | – | – | – | – | – | ja | offen |
 | Iffeldorf | – | – | – | – | – | nein | offen |
-| Penzberg | – | – | – | – | – | nein | offen |
+| Penzberg | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Obersöchering/Hohenkasten/Eberfing | – | – | – | – | – | nein | offen |
 | Riegsee | klassisch | 8.5 km | – | – | – | nein | offen |
 | Schlehdorf | – | 15 km | – | – | – | nein | offen |

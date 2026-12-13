@@ -38,6 +38,7 @@ from loipen.adapters.tiroler_oberland import TirolerOberlandAdapter
 from loipen.adapters.tourismus_mco import TourismusMcoAdapter
 from loipen.adapters.tramino_wsb import TraminoWsbAdapter
 from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, SkidataAdapter, StAntonAdapter
+from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 
@@ -76,4 +77,6 @@ ADAPTERS: dict[str, Adapter] = {
     "kaunertal": KaunertalAdapter(),
     # 13.12.2026: Waldsportpark Ebersberg (Moder-Plan), nur Test
     "waldsportpark": WaldsportparkAdapter(),
+    # 13.12.2026: Pfaffenwinkel (Moder-Plan Oberland), nur Test
+    "pfaffenwinkel": PfaffenwinkelAdapter(),
 }

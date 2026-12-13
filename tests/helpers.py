@@ -143,6 +143,8 @@ SEITEN_QUELLEN = {
     # 11.12.2026: Kaunertal, Liste und 9 Detailseiten (gekuerzt: ohne Skripte und Bilder)
     # 13.12.2026: Waldsportpark Ebersberg (Moder-Plan), gekuerzte Seite
     "waldsportpark-ebersberg": {"index.php/sportangebot/skilanglauf": "2026-12-13/skilanglauf.html"},
+    # 13.12.2026: Pfaffenwinkel (Moder-Plan Oberland), Uebersicht und 12 Gemeindeseiten (gekuerzt)
+    "pfaffenwinkel": {"winter/langlaufen": "2026-12-13/langlaufen.html", "winter/langlaufen/loipen-ingenried": "2026-12-13/loipen-ingenried.html", "winter/langlaufen/loipen-penzberg": "2026-12-13/loipen-penzberg.html", "winter/langlaufen/loipen-bernbeuren": "2026-12-13/loipen-bernbeuren.html", "winter/langlaufen/loipen-hohenfurch": "2026-12-13/loipen-hohenfurch.html", "winter/langlaufen/loipen-hohenpeissenberg": "2026-12-13/loipen-hohenpeissenberg.html", "winter/langlaufen/loipen-steingaden": "2026-12-13/loipen-steingaden.html", "winter/langlaufen/loipen-altenstadt": "2026-12-13/loipen-altenstadt.html", "winter/langlaufen/loipen-wildsteig": "2026-12-13/loipen-wildsteig.html", "winter/langlaufen/loipen-boebing": "2026-12-13/loipen-boebing.html", "winter/langlaufen/loipen-peiting": "2026-12-13/loipen-peiting.html", "winter/langlaufen/loipen-rottenbuch": "2026-12-13/loipen-rottenbuch.html", "winter/langlaufen/loipen-bad-bayersoien": "2026-12-13/loipen-bad-bayersoien.html"},
     "kaunertal": {"de/Ihr-Kaunertal/im-Winter/Langlaufen": "2026-12-11/loipen.html",
                   **{f"de/Ihr-Kaunertal/im-Winter/Langlaufen/{n}": f"2026-12-11/details/{n.rsplit('_t-', 1)[1]}.html"
                      for n in KAUNERTAL_TOUREN}},
