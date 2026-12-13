@@ -1108,12 +1108,12 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
               hinweis: "Von Hand gepflegt, nichts wird abgerufen. tsv-oberpframmern.de/skilanglauf nennt Loipen und Parken, aber keinen Zustand (Wix-Seite); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md"}
     config:
-      default_gebiet: oberpframmern
+      default_gebiet: osm-niederpframmern   # dasselbe Netz wie die OSM-Lage (Relationen Loipe Tal, Loipe Esterndorf), eine Nadel statt zwei
       offen_beleg: pflicht
       loipen:
         - {key: sportloipe-tal, name: Sportloipe Tal (Oberpframmern), laenge_km: 3.0, technik: beides,
            startpunkt: "Parkplatz rechts am Vereinsheim des TSV Oberpframmern",
-           hinweis: "Klassisch und Skating gespurt (TSV, Stand 13.12.2026). Zustand nennt die Seite nicht. Keine Pflichtgebühr, Spenden für den Loipenunterhalt erbeten.",
+           hinweis: "Klassisch und Skating gespurt (TSV, Stand 13.12.2026). Zustand nennt die Seite nicht. Keine Pflichtgebühr (Mitgliedschaft nicht nötig), Spenden für den Loipenunterhalt erbeten (TSV, Stand 13.12.2026).",
            url: https://www.tsv-oberpframmern.de/skilanglauf}
         - {key: loipe-esterndorf, name: Loipe Esterndorf (Oberpframmern), laenge_km: 6.0, technik: beides,
            startpunkt: "Parkplatz rechts am Vereinsheim des TSV Oberpframmern",

@@ -2291,19 +2291,6 @@ gebiete:
     text: 'kostenlos (ehrenamtliche Pflege durch den Förderverein Waldsportpark, Spende erwünscht)'
     url: https://www.ebersberg.de/kultur-freizeit-tourismus/freizeitvergnuegen-sport/wintersport-in-ebersberg
     geprueft_am: 2026-12-13
-- slug: oberpframmern
-  name: Oberpframmern
-  hoehe_m: 600
-  region: osm-voralpenland
-  # Ortsmitte (OpenStreetMap, gerundet), damit Wetter und Talprofil nicht vom Abruf der Quelle abhaengen (B28); Hoehe gerundet
-  lat: 48.022
-  lon: 11.814
-  tourist_url: https://www.tsv-oberpframmern.de/skilanglauf
-  loipengebuehr:
-    eur: 0.0
-    text: 'keine Pflichtgebühr (Mitgliedschaft nicht nötig, Spenden für den Loipenunterhalt erbeten)'
-    url: https://www.tsv-oberpframmern.de/skilanglauf
-    geprueft_am: 2026-12-13
 - slug: zellerreit
   name: Zellerreit (Ramerberg)
   hoehe_m: 540

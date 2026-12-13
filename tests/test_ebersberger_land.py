@@ -63,7 +63,7 @@ def test_p55_alter_stand_zeigt_nie_offen():
 
 @pytest.mark.req("P55", ak=4)
 def test_p55_handloipen_oberpframmern_und_zellerreit():
-    for key, anzahl, gebiet in (("tsv-oberpframmern", 2, "oberpframmern"), ("chiemsee-alpenland-zellerreit", 1, "zellerreit")):
+    for key, anzahl, gebiet in (("tsv-oberpframmern", 2, "osm-niederpframmern"), ("chiemsee-alpenland-zellerreit", 1, "zellerreit")):
         q = quelle(key)
         r = HandloipenAdapter().run(q["base_url"], q["config"], None)
         assert len(r.loipen) == anzahl and {d.gebiet_slug for d in r.loipen} == {gebiet}
