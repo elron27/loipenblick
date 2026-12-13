@@ -11,6 +11,14 @@ Hintergrund und Bewertung: [recherche-christoph-moder-2026-12-12.md](recherche-c
 3. Streckenverlauf aus OSM; ein GPX der Moder-Seite dient nur als Anhaltspunkt für die Lage (Rechte liegen bei den Spendern), wir kopieren es nicht.
 4. Anbinden nach der Regel „erst einbinden, dann fragen“ (`nur_test`, Mail-Entwurf).
 
+## Stand München und Ebersberger Land (13.12.2026)
+
+Bearbeitet nach der Regel „Moder nur Anhaltspunkt“ ([Thread „Setze Moder-Plan München und Ebersberg um“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyX7gU3V8XAVcUhJqsgzR8nC)). Ausführlich: [recherche-moder-muenchen-ebersberg-2026-12-13.md](recherche-moder-muenchen-ebersberg-2026-12-13.md).
+
+- **München Stadt (10):** keine belastbare Quelle. Die Stadt veröffentlicht keine Loipenliste und keinen Spurstatus (spurt nur selten, bei Schneelage, Zuständigkeit Baureferat Gartenbau); in OpenStreetMap sind die Stadtloipen nicht als `piste:type=nordic` getaggt (Abfrage 13.12.: 0 Treffer). Es gibt nur Drittseiten (in-muenchen.de, mux.de, Moder). Nicht angebunden, bis eine Stadtquelle oder OSM-Daten existieren.
+- **Ebersberger Land:** Waldsportpark Ebersberg (2 Loipen mit Zustand und Stand, Parser) und TSV Oberpframmern (2 Loipen, von Hand) angebunden; Glonn, Niederpframmern, Höhenkirchen-Siegertsbrunn und Sauerlach bleiben bei OSM-Lage. Grafing, Harthausen/Grasbrunn, Brunnthal: nichts Belegbares gefunden.
+- **Zellerreit** (Ramerberg, Landkreis Rosenheim, bei Moder unter „Östliche Umgebung“): von Hand aus dem Tourenportal Chiemsee-Alpenland, Zustand nur telefonisch beim WSV.
+
 ## Liste (209 Einträge; 106 davon grob ohne Treffer in unserer Konfiguration)
 
 Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Moder-Seite. GPX = die Seite hat einen Track. Bei uns = Ortsname kommt in `gebiete.yaml`/`sources.yaml`/`orte.yaml` vor (grober Namensabgleich). Status = Stand der Bearbeitung.
@@ -19,30 +27,30 @@ Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Mod
 
 | Ort / Loipe | Stil | Länge | Flutlicht | Parkhinweis | GPX | Bei uns | Status |
 |---|---|---|---|---|---|---|---|
-| Nymphenburg | klassisch | 4 km | – | – | ja | nein | offen |
-| Westpark | klassisch | 4,5 km | – | – | ja | nein | offen |
-| Isarauen | – | – | – | – | – | nein | offen |
-| Ostpark | – | 5 km | – | – | ja | nein | offen |
-| Pasing/Gräfelfing | – | 2 km | – | – | ja | nein | offen |
-| Englischer Garten | – | – | – | – | ja | ja | offen |
-| Perlacher Forst | klassisch | – | – | – | ja | nein | offen |
-| Riem | klassisch Anreise: U2 bis Messestadt West oder Messestadt Ost | – | – | Parkplatz südlich vom De-Gasperi-Bogen) | – | nein | offen |
-| Aschheim | – | 3.5 km | – | Parkplatz aus links Richtung Loch 1. | – | nein | offen |
-| Oberschleißheim | – | – | – | – | – | nein | offen |
+| Nymphenburg | klassisch | 4 km | – | – | ja | nein | keine Quelle |
+| Westpark | klassisch | 4,5 km | – | – | ja | nein | keine Quelle |
+| Isarauen | – | – | – | – | – | nein | keine Quelle |
+| Ostpark | – | 5 km | – | – | ja | nein | keine Quelle |
+| Pasing/Gräfelfing | – | 2 km | – | – | ja | nein | keine Quelle |
+| Englischer Garten | – | – | – | – | ja | ja | keine Quelle |
+| Perlacher Forst | klassisch | – | – | – | ja | nein | keine Quelle |
+| Riem | klassisch Anreise: U2 bis Messestadt West oder Messestadt Ost | – | – | Parkplatz südlich vom De-Gasperi-Bogen) | – | nein | keine Quelle |
+| Aschheim | – | 3.5 km | – | Parkplatz aus links Richtung Loch 1. | – | nein | keine Quelle |
+| Oberschleißheim | – | – | – | – | – | nein | keine Quelle |
 
 ### Östliche Umgebung von München und Oberland (32)
 
 | Ort / Loipe | Stil | Länge | Flutlicht | Parkhinweis | GPX | Bei uns | Status |
 |---|---|---|---|---|---|---|---|
-| Ebersberg | klassisch | – | – | – | – | ja | offen |
-| Zellerreit | klassisch und skating | 10 km | – | – | – | nein | offen |
-| Grafing | klassisch | – | – | – | ja | nein | offen |
-| Glonn | klassisch | – | – | – | ja | ja | offen |
-| Oberpframmern | klassisch und skating | 6 km | – | – | ja | nein | offen |
-| Höhenkirchen/Siegertsbrunn | – | – | – | – | ja | ja | offen |
-| Harthausen/Grasbrunn | – | – | – | – | ja | nein | offen |
-| Brunnthal/Kirchstockach | klassisch und skating | 3 km | – | Parkplatz | – | nein | offen |
-| Sauerlach/Deisenhofen | klassisch | – | – | – | ja | ja | offen |
+| Ebersberg | klassisch | – | – | – | – | ja | angebunden (nur_test, 13.12.) |
+| Zellerreit | klassisch und skating | 10 km | – | – | – | nein | angebunden (nur_test, 13.12.) |
+| Grafing | klassisch | – | – | – | ja | nein | keine Quelle |
+| Glonn | klassisch | – | – | – | ja | ja | nur OSM-Lage |
+| Oberpframmern | klassisch und skating | 6 km | – | – | ja | nein | angebunden (nur_test, 13.12.) |
+| Höhenkirchen/Siegertsbrunn | – | – | – | – | ja | ja | nur OSM-Lage |
+| Harthausen/Grasbrunn | – | – | – | – | ja | nein | keine Quelle |
+| Brunnthal/Kirchstockach | klassisch und skating | 3 km | – | Parkplatz | – | nein | keine Quelle |
+| Sauerlach/Deisenhofen | klassisch | – | – | – | ja | ja | nur OSM-Lage |
 | Großeichenhausen/Geilertshausen | klassisch | – | – | – | – | nein | offen |
 | Moosham/Feldkirchen/Dietramszell | klassisch und skating | – | – | – | ja | nein | offen |
 | Otterfing | klassisch und skating | – | – | – | – | ja | offen |
@@ -137,20 +145,20 @@ Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Mod
 | Oberammergau/Graswangtal | – | – | – | Parkplatz Schloss Linderhof (im östlichen Teil, zwischen Ettaler Mühle und westlich von Graswang, gi | ja | ja | offen |
 | Unterammergau, Saulgrub, Bad Bayersoien, Bad Kohlgrub | – | – | – | – | – | ja | offen |
 | Schongau | – | – | – | – | – | ja | offen |
-| Peiting | klassisch und skating | 30 km | ja | – | – | ja | offen |
-| Altenstadt | klassisch und skating | – | – | – | – | nein | offen |
-| Ingenried/Erbenschwang | klassisch, skating nur auf einem kleinen Teil | 10 km | – | – | – | nein | offen |
+| Peiting | klassisch und skating | 30 km | ja | – | – | ja | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Altenstadt | klassisch und skating | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Ingenried/Erbenschwang | klassisch, skating nur auf einem kleinen Teil | 10 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Schwabsoien | klassisch und skating | 2.2 km | – | – | – | nein | offen |
-| Hohenfurch | – | – | – | – | – | nein | offen |
-| Hohenpeißenberg | – | – | – | – | – | nein | offen |
-| Wildsteig | klassisch und skating | 15 km | – | – | – | nein | offen |
-| Steingaden | – | – | – | – | – | nein | offen |
+| Hohenfurch | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Hohenpeißenberg | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Wildsteig | klassisch und skating | 15 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Steingaden | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Prem | – | – | – | – | – | ja | offen |
 | Burggen | – | – | – | – | – | nein | offen |
-| Bernbeuren | – | – | – | – | – | nein | offen |
+| Bernbeuren | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Weilheim/Deutenhausen | – | 5 km | – | – | – | ja | offen |
-| Rottenbuch | – | – | – | – | – | nein | offen |
-| Böbing | klassisch und skating | 6 km | – | – | – | nein | offen |
+| Rottenbuch | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
+| Böbing | klassisch und skating | 6 km | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 
 ### Werdenfelser Land und Außerfern (21)
 
@@ -169,7 +177,7 @@ Stil, Länge (Fließtext, grob), Flutlicht und Parkhinweis stehen so auf der Mod
 | Leutasch, Seefeld:</a><a name="loipe_20100123"> | – | – | – | – | ja | ja | offen |
 | Walchensee | – | – | – | – | – | ja | offen |
 | Iffeldorf | – | – | – | – | – | nein | offen |
-| Penzberg | – | – | – | – | – | nein | offen |
+| Penzberg | – | – | – | – | – | nein | angebunden über Pfaffenwinkel (nur_test, 13.12.) |
 | Obersöchering/Hohenkasten/Eberfing | – | – | – | – | – | nein | offen |
 | Riegsee | klassisch | 8.5 km | – | – | – | nein | offen |
 | Schlehdorf | – | 15 km | – | – | – | nein | offen |

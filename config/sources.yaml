@@ -1077,6 +1077,99 @@ quellen:
       mindestens: 5
       default_gebiet: kaunertal
 
+  # Ebersberger Land / Moder-Plan (13.12.2026, Stefan: Moder-Seite ist nur Anhaltspunkt, Daten kommen von den Betreibern).
+  # Waldsportpark Ebersberg: zwei Loipen (4,5 und 9,5 km) mit "Loipenzustand: ... (Stand: ...)" von Hand gepflegt.
+  # Am 13.12.2026 stand dort noch "nicht gespurt (Stand: 18.01.24)": der alte Stand zaehlt nie als Beleg fuer offen.
+  - key: waldsportpark-ebersberg
+    adapter: waldsportpark
+    name: Förderverein Waldsportpark Ebersberg (Skilanglauf)
+    base_url: https://waldsportpark-ebersberg.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Die Seite verweist auf eine Google-Karte; der Verlauf wird nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt (Yoast) ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md"}
+    config:
+      offen_beleg: pflicht   # Zustand von Hand mit Stand; offen nur mit Stand der letzten 7 Tage
+      pfad: /index.php/sportangebot/skilanglauf/
+      mindestens: 2
+      default_gebiet: ebersberg
+      loipen:
+        loipe-ludwigshoehe: {lat: 48.0887, lon: 11.9617}   # Lage der Ebersberger Alm (Start Parkplatz Ebersberger Alm, OSM)
+
+  # TSV Oberpframmern: Sportloipe Tal (3 km) und Loipe Esterndorf (6 km), klassisch und Skating, Waldloipe nach Wetter.
+  # Der TSV nennt keinen Zustand auf der Seite; von Hand gepflegt, nichts wird abgerufen.
+  - key: tsv-oberpframmern
+    adapter: handloipen
+    name: TSV Oberpframmern (Skilanglauf)
+    base_url: https://www.tsv-oberpframmern.de
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. tsv-oberpframmern.de/skilanglauf nennt Loipen und Parken, aber keinen Zustand (Wix-Seite); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md"}
+    config:
+      default_gebiet: osm-niederpframmern   # dasselbe Netz wie die OSM-Lage (Relationen Loipe Tal, Loipe Esterndorf), eine Nadel statt zwei
+      offen_beleg: pflicht
+      loipen:
+        - {key: sportloipe-tal, name: Sportloipe Tal (Oberpframmern), laenge_km: 3.0, technik: beides,
+           startpunkt: "Parkplatz rechts am Vereinsheim des TSV Oberpframmern",
+           hinweis: "Klassisch und Skating gespurt (TSV, Stand 13.12.2026). Zustand nennt die Seite nicht. Keine Pflichtgebühr (Mitgliedschaft nicht nötig), Spenden für den Loipenunterhalt erbeten (TSV, Stand 13.12.2026).",
+           url: https://www.tsv-oberpframmern.de/skilanglauf}
+        - {key: loipe-esterndorf, name: Loipe Esterndorf (Oberpframmern), laenge_km: 6.0, technik: beides,
+           startpunkt: "Parkplatz rechts am Vereinsheim des TSV Oberpframmern",
+           hinweis: "Klassisch und Skating gespurt (TSV, Stand 13.12.2026). Zusätzlich zieht der TSV bei passendem Wetter eine Waldloipe, nach dem Spuren nur bis 16:30 Uhr nutzen (Wildtierfütterung). Zustand nennt die Seite nicht.",
+           url: https://www.tsv-oberpframmern.de/skilanglauf}
+
+  # Zellerreiter Loipen (WSV Zellerreit, Gemeinde Ramerberg, Landkreis Rosenheim) laut Tourenportal Chiemsee-Alpenland:
+  # 15,28 km, gespurt je nach Witterung, Zustand nur telefonisch beim WSV. Nichts wird abgerufen.
+  - key: chiemsee-alpenland-zellerreit
+    adapter: handloipen
+    name: Chiemsee-Alpenland Tourismus (Zellerreiter Loipen)
+    base_url: https://www.chiemsee-alpenland.de
+    art: portal
+    rang: 4
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Das Tourenportal nennt die Zellerreiter Loipen des WSV (15,28 km) ohne Zustand: 'Den aktuellen Zustand können Sie beim WSV erfragen'. robots.txt sperrt nur /neos/ und Warenkorb; Erlaubnis noch nicht angefragt"}
+    config:
+      default_gebiet: zellerreit
+      offen_beleg: pflicht
+      loipen:
+        - {key: zellerreiter-loipen, name: Zellerreiter Loipen (WSV), laenge_km: 15.28, technik: unbekannt,
+           startpunkt: "Tennisheim Zellerreit (Ramerberg), Parken am Tennisheim",
+           hinweis: "Gespurt je nach Witterung und Schneelage. Zustand nur telefonisch beim WSV Zellerreit (08039/5126). Straßenübergänge beachten. Länge 15,28 km laut Chiemsee-Alpenland (13.12.2026).",
+           url: https://www.chiemsee-alpenland.de/entdecken/tourenportal/zellerreiter-loipen-zellerreit-38aae63145}
+
+  # Pfaffenwinkel (13.12.2026, Moder-Plan Oberland): Tourismusverband Pfaffenwinkel listet je Gemeinde die Loipen mit Laenge
+  # und Schwierigkeit und nennt oben einen Satz "Aktuell sind keine Loipen gespurt in: ... (Stand: ...)". Am 13.12.2026
+  # stand dort nur Rottenbuch mit Stand 28.11.2025; alle anderen Gemeinden ohne Angabe. Bad Bayersoien laeuft ueber die
+  # Ammergauer Alpen und bleibt aussen vor.
+  - key: pfaffenwinkel
+    adapter: pfaffenwinkel
+    name: Tourismusverband Pfaffenwinkel (Langlaufen)
+    base_url: https://www.pfaffen-winkel.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Detailseiten bieten GPX-Tracks; der Verlauf wird nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "pfaffen-winkel.de hat keine robots.txt (HTTP 404); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-pfaffenwinkel.md"}
+    config:
+      offen_beleg: pflicht   # Gespurt-Satz hat einen Stand je Satz, nicht je Gemeinde; offen nur mit Stand der letzten 7 Tage
+      pfad: /winter/langlaufen
+      mindestens: 5
+      default_gebiet: peiting
+      gemeinden:
+        ingenried: {gebiet: ingenried, name: Ingenried}
+        penzberg: {gebiet: penzberg, name: Penzberg}
+        bernbeuren: {gebiet: bernbeuren, name: Bernbeuren}
+        hohenfurch: {gebiet: hohenfurch, name: Hohenfurch}
+        hohenpeissenberg: {gebiet: hohenpeissenberg, name: Hohenpeißenberg}
+        steingaden: {gebiet: steingaden, name: Steingaden}
+        altenstadt: {gebiet: altenstadt, name: Altenstadt}
+        wildsteig: {gebiet: wildsteig, name: Wildsteig}
+        boebing: {gebiet: boebing, name: Böbing}
+        peiting: {gebiet: peiting, name: Peiting}
+        rottenbuch: {gebiet: rottenbuch, name: Rottenbuch}
+
   - key: nauders
     adapter: tiroler_oberland
     name: TVB Tiroler Oberland, Erlebnisraum Nauders (Einrichtungen)

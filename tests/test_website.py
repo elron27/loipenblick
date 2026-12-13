@@ -54,7 +54,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "nordschwarzwald", "schwaebische-alb", "hochschwarzwald",  # P49-P51
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
-        "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland",
+        "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland", "pfaffenwinkel",  # P56
         "schlierseer-land",  # P48
         "kufsteinerland", "kaiserwinkl", "wilder-kaiser", "kitzbueheler-alpen", "fuschlseeregion",
         "alpbachtal-wildschoenau", "zillertal", "achensee-karwendel", "innsbruck-umgebung", "seefeld-mieming",
@@ -154,6 +154,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "regionalentwicklung-oberland",  # P52
         "muensingen",  # P53
         "kaunertal",  # P54
+        "waldsportpark-ebersberg", "tsv-oberpframmern", "chiemsee-alpenland-zellerreit",  # P55
+        "pfaffenwinkel",  # P56
         "tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden", "tannheimer", "seefeld", "kufsteinerland", "kaiserwinkl",  # achensee abgelehnt (B30)
         "dolomiti-nordicski", "opendatahub",
         "engadin", "davos-klosters", "goms", "gastein", "ramsau", "seefeld-tourinfra", "myswitzerland",

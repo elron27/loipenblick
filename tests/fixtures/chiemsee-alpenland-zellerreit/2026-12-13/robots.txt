@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /neos/
+Disallow: /chiemsee/clipboard*
+Disallow: /gruppen/clipboard*
+Disallow: /chiemsee/shoppingcart*
+Disallow: /chiemsee/contact
+
+Sitemap: https://www.chiemsee-alpenland.de/sitemap.xml
