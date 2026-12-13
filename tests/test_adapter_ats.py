@@ -281,3 +281,10 @@ def test_tegernsee_relaunch_uebersicht_liefert_status_und_schluessel():
     assert loipen["a-sportplatzrunde-17-km-schneebericht"].nachtloipe is True
     assert "skitty-world-langlauf-parcours-kreuth-hirschberglift" in loipen  # neue Loipe, neuer Schluessel
     assert not [b for l in e.loipen for b in l.unbekannte_begriffe]
+
+
+@pytest.mark.req("P1", ak=1)
+def test_quell_link_fuehrt_auf_die_statusseite_des_zustands(ergebnisse):
+    """13.12.2026 (Stefan): Kloo-Ascher-Runde: Status stammt von ...-1, der Link muss dorthin zeigen."""
+    kloo = next(l for l in ergebnisse["bayrischzell"].loipen if "kloo" in l.name.lower())
+    assert kloo.source_url == "https://www.bayrischzell.de/a-kloo-ascher-runde-1"

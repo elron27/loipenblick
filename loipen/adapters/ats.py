@@ -314,6 +314,7 @@ class AtsAdapter:
             if seite is None:
                 ergebnis.warnungen.append(f"Schneebericht-Seite {slug}: kein Loipenzustand gefunden")
                 continue
+            seite["url"] = f"{base_url}/{slug}"
             gelesen[slug] = seite
         return gelesen
 
@@ -339,6 +340,11 @@ class AtsAdapter:
                 d.unbekannte_begriffe.append(("schwierigkeit", tour["schwierigkeit"] or ""))
         if seite is None:
             return d  # Status bleibt unbekannt
+
+        # 13.12.2026 (Stefan): Stammt der Status von einer Schneebericht-Seite, fuehrt der Quell-Link dorthin
+        # (Kloo-Ascher-Runde: Tourenseite sagt "Geoeffnet", Schneebericht "bedingt befahrbar").
+        if seite.get("url"):
+            d.source_url = seite["url"]
 
         infos = seite["infos"]
         d.status, bekannt = normiere_zustand(infos.get("Loipenzustand"))

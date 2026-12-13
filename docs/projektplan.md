@@ -217,6 +217,8 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 
 ### Erledigt, keine Anfrage mehr offen
 
+- [x] 2026-12-13: Quell-Link der Loipen folgt der Schneebericht-Seite, aus der der Status stammt (Kloo-Ascher-Runde: `…-1` statt Tourenseite; Stefan: „bedingt befahrbar passt“). PR folgt, `Claude`.
+
 - [x] 11.12.2026 (PR #170): **Mithilfe-Fenster auf jeder Loipenseite** (D28 AK 7/8): Wer unter `/mithilfe/` angemeldet ist, sieht auf jeder Loipenseite der Testversion das Mithilfe-Fenster, sonst nicht; GPX-Dateien lassen sich direkt hochladen. Doku: `docs/mithilfe-seite.md`.
 - Tirol Werbung: erlaubt 23.11. (E-37). Seefeld seefeld.com: erlaubt 27.11. (E-45). Kaiserwinkl: erlaubt 24.11. (E-41).
 - Achensee: abgelehnt 20.11., Quelle abgeschaltet (B30).
