@@ -160,7 +160,7 @@ def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[
                 "gebuehr_text": p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt,
                 "entfernung_m": int(round(abstand * 1000, -1)) if abstand is not None else None, "quelle": "hand"}))
     if hand:
-        return [p for _, p in sorted(hand, key=lambda x: x[0])]
+        return [p for _, p in sorted(hand, key=lambda x: (x[0], x[1]["name"] or ""))]  # Name: stabil auch nach Ruecksicherung
     bei = osm.parkplaetze_bei(start, osm_parkplaetze) if start else []
     if bei or not gebiet_osm:
         return bei

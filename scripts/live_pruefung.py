@@ -100,9 +100,38 @@ class Sammler(logging.Handler):
         self.meldungen.append(record.getMessage())
 
 
-def ist_sperre(fehler: str | None) -> bool:
-    """HTTP 403 der Quelle gegen den Runner ist nur eine Warnung (09.12.2026), kein Fehler der Pruefung."""
-    return bool(fehler) and fehler.rstrip().endswith("HTTP 403")
+def ist_sperre(fehler: str | None, gefunden: int | None = None, warnungen: list[str] | None = None) -> bool:
+    """HTTP 403 der Quelle gegen den Runner ist nur eine Warnung (09.12.2026), kein Fehler der Pruefung.
+
+    Auch 0 Loipen, wenn jede Seite mit HTTP 403 scheiterte (Hochschwarzwald seit 09.12.2026: der Adapter meldet keinen
+    Fehler, nur Warnungen "Seite n nicht gelesen: ... HTTP 403"; auf dem NAS liefert dieselbe Quelle 140 Loipen).
+    """
+    if fehler:
+        return fehler.rstrip().endswith("HTTP 403")
+    return gefunden == 0 and bool(warnungen) and all("HTTP 403" in w for w in warnungen)
+
+
+BEKANNTE_STOERUNGEN = Path(__file__).resolve().parent.parent / "config" / "bekannte-stoerungen.yaml"
+
+
+def lade_bekannte(pfad: Path = BEKANNTE_STOERUNGEN) -> list[dict]:
+    """Bekannte Stoerungen (Prueferplan 13.12.2026, Schritt 1): jeder Eintrag hat quelle, muster, grund, bis."""
+    import yaml
+
+    if not pfad.exists():
+        return []
+    return list((yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}).get("stoerungen") or [])
+
+
+def bekannte_stoerung(quelle: str, text: str, bekannte: list[dict], heute: date) -> tuple[dict | None, bool]:
+    """Sucht den passenden Eintrag. Rueckgabe (Eintrag, abgelaufen). Ein abgelaufener Eintrag zaehlt wieder als Problem,
+    damit keine Stoerung fuer immer still bleibt."""
+    for e in bekannte:
+        if e.get("quelle") == quelle and str(e.get("muster", "")) in text:
+            bis = e.get("bis")
+            bis = bis if isinstance(bis, date) else date.fromisoformat(str(bis))
+            return e, heute > bis
+    return None, False
 
 
 def main() -> int:
@@ -133,6 +162,8 @@ def main() -> int:
               "| Quelle | Loipen | Status | Fehler / Warnungen |", "| --- | ---: | --- | --- |"]
     probleme: list[str] = []
     warnungen403: list[str] = []
+    bekannt: list[str] = []
+    bekannte = lade_bekannte()
     with session_scope() as session:
         lade_und_abgleichen(session, Path(settings.config_dir))
         quellen = session.scalars(select(Quelle).where(Quelle.enabled).order_by(Quelle.key)).all()
@@ -142,11 +173,19 @@ def main() -> int:
             lauf = rufe_quelle_ab(session, q, fetcher)
             text = lauf.fehler or "; ".join(lauf.warnungen)[:300] or ""
             zeilen.append(f"| {q.key} | {lauf.gefunden} | {lauf.status} | {text} |")
-            if ist_sperre(lauf.fehler):
+            if ist_sperre(lauf.fehler, lauf.gefunden, lauf.warnungen):
                 # Quelle sperrt den Runner (z. B. kleinwalsertal.com, 09.12.2026): nur Warnung, Lauf bleibt gruen
                 warnungen403.append(f"Quelle {q.key}: HTTP 403 (Quelle sperrt den Abruf von diesem Runner)")
             elif lauf.fehler or lauf.gefunden == 0:
-                probleme.append(f"Quelle {q.key}: {lauf.fehler or '0 Loipen'}")
+                meldung = f"Quelle {q.key}: {lauf.fehler or '0 Loipen'}"
+                eintrag, abgelaufen = bekannte_stoerung(q.key, meldung, bekannte, date.today())
+                if eintrag and not abgelaufen:
+                    bekannt.append(f"{meldung} (bekannt bis {eintrag['bis']}: {eintrag.get('grund', '')})")
+                elif eintrag:
+                    probleme.append(f"{meldung} (Eintrag in config/bekannte-stoerungen.yaml seit {eintrag['bis']} "
+                                    "abgelaufen: Stoerung klaeren oder Eintrag verlaengern)")
+                else:
+                    probleme.append(meldung)
         if not args.ohne_wetter:
             wetter = aktualisiere_wetter(session, fetcher)
             zeilen += ["", f"**Wetter:** {wetter.messungen} DWD-Messwerte, {wetter.vorhersagen} Vorhersagewerte (Bright Sky)."]
@@ -191,8 +230,8 @@ def main() -> int:
                f"({g.strecke_osm} aus OpenStreetMap), {g.parken} mit Parkplatz ({g.parken_osm} aus OpenStreetMap); "
                "Tabelle in bestandsaufnahme.md."]
     zeilen += ["", f"{fetcher.anzahl} Antworten aufgezeichnet (Artefakt `live-aufnahme`), Seite im Artefakt `live-seite`."]
-    if warnungen403:
-        zeilen += ["", "**Warnungen (kein Fehler):**"] + [f"- {w}" for w in warnungen403]
+    if warnungen403 or bekannt:
+        zeilen += ["", "**Warnungen (kein Fehler):**"] + [f"- {w}" for w in warnungen403 + bekannt]
     zeilen += ["", "**Ergebnis:** " + ("alles in Ordnung" if not probleme else "Probleme:")] + [f"- {p}" for p in probleme]
 
     bericht = "\n".join(zeilen) + "\n"

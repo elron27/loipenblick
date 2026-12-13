@@ -125,3 +125,54 @@ def test_live_pruefung_403_der_quelle_ist_nur_warnung():
     assert live_pruefung.ist_sperre("HttpFehler: https://www.kleinwalsertal.com/x: HTTP 403")
     assert not live_pruefung.ist_sperre("HttpFehler: https://example.org/x: HTTP 500")
     assert not live_pruefung.ist_sperre(None)
+
+
+def test_live_pruefung_0_loipen_nur_wegen_403_ist_warnung():
+    """Hochschwarzwald 09.-12.12.2026: alle Seiten HTTP 403 vom Runner, keine Fehlermeldung, aber 0 Loipen."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+    w = ["Seite 1 nicht gelesen: https://www.hochschwarzwald.de/a: HTTP 403",
+         "Seite 2 nicht gelesen: https://www.hochschwarzwald.de/b: HTTP 403"]
+    assert live_pruefung.ist_sperre(None, 0, w)
+    assert not live_pruefung.ist_sperre(None, 5, w)
+    assert not live_pruefung.ist_sperre(None, 0, w + ["Seite 3 nicht gelesen: HTTP 500"])
+    assert not live_pruefung.ist_sperre(None, 0, [])
+
+
+def test_live_pruefung_bekannte_stoerung_mit_ablauf():
+    """Prueferplan 13.12.2026 Schritt 1: bekannte Stoerung = Warnung, nach Ablaufdatum wieder Problem."""
+    import sys
+    from datetime import date
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+    bekannte = [{"quelle": "chiemgau", "muster": "HTTP 410", "grund": "x", "bis": date(2027, 1, 15)}]
+    e, ab = live_pruefung.bekannte_stoerung("chiemgau", "Quelle chiemgau: HttpFehler: ...: HTTP 410", bekannte,
+                                            date(2026, 12, 13))
+    assert e and not ab
+    e, ab = live_pruefung.bekannte_stoerung("chiemgau", "Quelle chiemgau: HTTP 410", bekannte, date(2027, 1, 16))
+    assert e and ab
+    assert live_pruefung.bekannte_stoerung("tegernsee", "HTTP 410", bekannte, date(2026, 12, 13)) == (None, False)
+    assert live_pruefung.bekannte_stoerung("chiemgau", "0 Loipen", bekannte, date(2026, 12, 13)) == (None, False)
+
+
+def test_bekannte_stoerungen_datei_gueltig():
+    """Jeder Eintrag in config/bekannte-stoerungen.yaml hat Quelle aus sources.yaml, Muster, Grund und Ablaufdatum."""
+    import sys
+    from datetime import date
+    from pathlib import Path
+
+    import yaml
+
+    wurzel = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(wurzel / "scripts"))
+    import live_pruefung
+    quellen = {q["key"] for q in yaml.safe_load((wurzel / "config" / "sources.yaml").read_text(encoding="utf-8"))["quellen"]}
+    for e in live_pruefung.lade_bekannte():
+        assert e["quelle"] in quellen, e
+        assert e.get("muster") and e.get("grund"), e
+        assert isinstance(e["bis"], date), e

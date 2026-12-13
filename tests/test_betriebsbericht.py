@@ -1,0 +1,116 @@
+"""Betriebspruefer (Prueferplan 13.12.2026, Schritt 3): Ampel und Verlauf ohne Netz."""
+
+from datetime import date, datetime
+
+from loipen import betriebsbericht as bb
+
+JETZT = datetime(2026, 12, 13, 8, 0)
+
+
+def _haupt(erzeugt="2026-12-13T07:30+01:00", quellen=None):
+    return {"erzeugt": erzeugt, "image": "abc1234", "kennzahlen": {"loipen": 10, "offen": 2},
+            "quellen": quellen if quellen is not None else [{"key": "a", "status": "ok", "anzahl": 10, "fehler": None}]}
+
+
+def test_gruen_wenn_alles_normal():
+    b = bb.pruefe(_haupt(), JETZT, laeufe={"Tests": "success"})
+    assert b.ampel == "gruen" and "Grün" in bb.als_markdown(b)
+
+
+def test_alte_seite_ist_rot():
+    b = bb.pruefe(_haupt(erzeugt="2026-12-13T02:00+01:00"), JETZT)
+    assert b.ampel == "rot" and "nicht aktualisiert" in b.befunde[0].text
+
+
+def test_neue_stoerung_rot_weiter_gestoert_gelb_bekannt_info():
+    q = [{"key": "a", "status": "fehler", "anzahl": 0, "fehler": "HTTP 410"}]
+    assert bb.pruefe(_haupt(quellen=q), JETZT).ampel == "rot"
+    verlauf = "datum,quelle,anzahl,status\n2026-12-12,a,0,fehler\n"
+    assert bb.pruefe(_haupt(quellen=q), JETZT, verlauf).ampel == "gelb"
+    bekannte = [{"quelle": "a", "muster": "HTTP 410", "bis": date(2027, 1, 15)}]
+    b = bb.pruefe(_haupt(quellen=q), JETZT, bekannte=bekannte)
+    assert b.ampel == "gruen" and b.befunde[0].stufe == "info"
+    abgelaufen = [{"quelle": "a", "muster": "HTTP 410", "bis": date(2026, 12, 1)}]
+    assert bb.pruefe(_haupt(quellen=q), JETZT, bekannte=abgelaufen).ampel == "rot"
+
+
+def test_einbruch_und_neue_warnung_gelb():
+    verlauf = "datum,quelle,anzahl,status\n2026-12-12,a,100,ok\n"
+    q = [{"key": "a", "status": "ok", "anzahl": 40, "fehler": None}]
+    assert "Einbruch 100 → 40" in bb.pruefe(_haupt(quellen=q), JETZT, verlauf).befunde[0].text
+    q = [{"key": "a", "status": "warnung", "anzahl": 100, "fehler": "Seite 2 fehlt"}]
+    assert bb.pruefe(_haupt(quellen=q), JETZT, verlauf).ampel == "gelb"
+
+
+def test_tests_rot_und_altes_image():
+    b = bb.pruefe(_haupt(), JETZT, laeufe={"Tests": "failure", "Live-Pruefung": "success"},
+                  main_sha="def5678", main_datum=date(2026, 12, 13), image_datum=date(2026, 12, 5))
+    texte = [x.text for x in b.befunde]
+    assert b.ampel == "rot" and any("Tests auf main" in t for t in texte) and any("Image-Update" in t for t in texte)
+
+
+def test_verlauf_fortschreiben_ersetzt_tag_und_kuerzt():
+    b = bb.pruefe(_haupt(), JETZT)
+    alt = "datum,quelle,anzahl,status\n2026-09-01,a,5,ok\n2026-12-12,a,9,ok\n2026-12-13,a,1,ok\n"
+    neu = bb.fortschreiben(alt, b)
+    assert "2026-09-01" not in neu and "2026-12-12,a,9,ok" in neu and "2026-12-13,a,10,ok" in neu
+    assert "2026-12-13,a,1,ok" not in neu
+
+
+def test_betrieb_json_wird_geschrieben_und_geschwaerzt(tmp_path):
+    """Pruefer-Plan Schritt 7: nur Zahlen und Zeiten, kein Fehlertext aus upload-status.json."""
+    import json
+    from datetime import timedelta, timezone
+
+    from loipen import betriebsstatus
+    from loipen.upload import upload_meldung
+
+    sicherung, seite = tmp_path / "sicherung", tmp_path / "site"
+    upload_meldung(sicherung / "upload-status.json", False, "ftps://nutzer:geheim@host: 530", dauer_s=901.4)
+    beginn = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    betriebsstatus.schreibe(seite, sicherung, beginn, beginn + timedelta(minutes=12), 3, "a" * 40)
+    roh = (seite / "betrieb.json").read_text(encoding="utf-8")
+    assert "geheim" not in roh and "host" not in roh and "sicherung" not in roh
+    d = json.loads(roh)
+    assert d["lauf_dauer_s"] == 720 and d["quellen_mit_fehler"] == 3 and d["version"] == "aaaaaaa"
+    assert d["upload_vorher"]["ok"] is False and d["upload_vorher"]["dauer_s"] == 901
+
+
+def test_betrieb_json_ohne_upload_status(tmp_path):
+    import json
+    from datetime import timezone
+
+    from loipen import betriebsstatus
+
+    t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    betriebsstatus.schreibe(tmp_path / "site", tmp_path / "leer", t, t, 0)
+    assert json.loads((tmp_path / "site" / "betrieb.json").read_text())["upload_vorher"] is None
+
+
+def test_bericht_wertet_betrieb_json_aus():
+    haupt = {"erzeugt": "2026-12-13T09:05+01:00", "quellen": []}
+    jetzt = datetime(2026, 12, 13, 9, 30)
+    b = bb.pruefe(haupt, jetzt, betrieb={"lauf_dauer_s": 3300,
+                                          "upload_vorher": {"ok": False, "zeit": "x", "dauer_s": 1000}})
+    texte = [x.text for x in b.befunde if x.stufe == "gelb"]
+    assert len(texte) == 3 and b.ampel == "gelb"
+    assert "Lauf" in bb.als_markdown(b)
+    ohne = bb.pruefe(haupt, jetzt)
+    assert ohne.ampel == "gruen" and any("betrieb.json fehlt" in x.text for x in ohne.befunde)
+
+
+def test_hand_parkplaetze_gleicher_abstand_stabil_sortiert():
+    """Ruecksicherungsprobe 13.12.2026: gleich weit entfernte Parkplaetze kamen nach pg_restore in anderer
+    Reihenfolge (Datenbank-Reihenfolge), die Seite unterschied sich. Jetzt Name als zweiter Schluessel."""
+    from types import SimpleNamespace
+
+    from loipen.generator.daten import _parken
+
+    def p(name):
+        return SimpleNamespace(name=name, lat=46.5, lon=11.6, gebuehr_eur_tag=None, gebuehr_text=None,
+                               quelle_url=None, koordinate_geschaetzt=False)
+
+    d = {"lat": 46.5, "lon": 11.6}
+    a = _parken(d, None, SimpleNamespace(parkplaetze=[p("P2"), p("P1")]), [], None)
+    b = _parken(d, None, SimpleNamespace(parkplaetze=[p("P1"), p("P2")]), [], None)
+    assert [x["name"] for x in a] == [x["name"] for x in b] == ["P1", "P2"]

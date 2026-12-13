@@ -10,14 +10,15 @@
 import logging
 import signal
 import sys
-from datetime import datetime
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
-from loipen import generator, osm
+from loipen import betriebsstatus, generator, osm
 from loipen.ablauf import rufe_quelle_ab
 from loipen.benachrichtigung import PushKonfig, entprelle
 from loipen.betriebslog import Betriebslog, smtp_mailer
@@ -58,6 +59,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
     settings = get_settings()
     sender = sender or ntfy_sender(settings.ntfy_url)
     ereignisse, meldungen, waechter = [], [], []
+    beginn, quellen_fehler = datetime.now(timezone.utc), 0
     with session_scope() as session:
         # Konfiguration bei jedem Lauf neu lesen: neue Quellen ohne Neustart (P2)
         lade_und_abgleichen(session, Path(settings.config_dir))
@@ -70,6 +72,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
             log.info("Quelle %s wird abgerufen", quelle.key)
             ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
             ereignisse += ergebnis.ereignisse
+            quellen_fehler += 1 if ergebnis.fehler else 0
             if ergebnis.waechter:  # B26 statt der alten Meldung bei jedem Statuswechsel
                 waechter.append(ergebnis.waechter)
             log.info(
@@ -112,6 +115,8 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         # Versandfehler holt eine Nachricht nicht nach, sonst kaemen bei einer Stoerung spaeter Doppelte.
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
+    betriebsstatus.schreibe(settings.site_dir, settings.backup_dir, beginn, datetime.now(timezone.utc),
+                            quellen_fehler, settings.version)
     meldung = hochladen(settings)
     if meldung:
         meldungen.append(meldung)
@@ -178,8 +183,9 @@ def hochladen(settings, **kw) -> tuple[str, str] | None:
     try:
         if fehlt:  # B6 AK 3: ohne vollstaendiges Impressum geht nichts online
             raise UploadFehler("Impressum unvollständig, es fehlen: " + ", ".join(fehlt))
+        start = time.monotonic()
         veroeffentliche(settings, settings.site_dir, **kw)
-        return upload_meldung(status, True, None)
+        return upload_meldung(status, True, None, dauer_s=time.monotonic() - start)
     except Exception as e:
         log.error("Upload: %s", e)
         return upload_meldung(status, False, str(e))

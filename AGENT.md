@@ -121,3 +121,23 @@ Münsingen zeigte Loipen grün, obwohl kein Schnee lag: Das toubiz-Feld `status`
 2. **Neue Quellen starten mit `pflicht`.** `quelle_belegt` setzt man nur, wenn der Fixture-Test zeigt, dass Stand oder Messwert je Loipe mitkommt.
 3. **Automatische Prüfung:** `tests/test_offen_beleg.py` schlägt fehl, wenn eine Quelle die Angabe fehlt. Der Altbestand (`tests/offen_beleg_altbestand.txt`, 66 Quellen) ist noch ungeprüft; die Liste darf nur kleiner werden. Wer eine Quelle anfasst, prüft sie auf Beleg und streicht sie aus der Liste.
 4. Der Stand der Quelle muss im Adapter gelesen werden (`quelle_aktualisiert_at`), sonst greift auch die Plausibilitätsprüfung (D19) nicht.
+
+## 10. Unabhängige Prüfer (Prüferplan 13.12.2026)
+
+*(Stefan hat am 13.12.2026 alle zehn Schritte des [Plan-Docs](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R) freigegeben, dazu Schritt 11 Sicherheit.)*
+
+Prüfer lesen nur, ändern keinen Code und keine Daten, und verlassen sich nicht auf Aussagen von Threads. Sie melden über
+eine feste Datei und GitHub-Issues; Reparaturen macht ein neuer Thread mit Modellzeile nach Abschnitt 4.
+
+| Prüfer | Definition | Werkzeug | Ergebnis | Rhythmus, Modell |
+|---|---|---|---|---|
+| Datenprüfer | `.claude/agents/datenpruefer.md` | `scripts/stichprobe.py` | `docs/pruefberichte/daten-<Datum>.md`, Issues `datenfehler` | Di und Fr, Sonnet 5.5 |
+| Betriebsprüfer | `.claude/agents/betriebspruefer.md` | Workflow „Betriebspruefung“ (`scripts/betriebsbericht.py`, täglich 8 Uhr, ohne Token) | Branch `pruefberichte`, Sammel-Issue `betrieb` | Agent nur bei Gelb/Rot und montags, Haiku 5.5 |
+| Rechte-Prüfer | `.claude/agents/rechtepruefer.md` | `scripts/rechtebericht.py` | `docs/pruefberichte/rechte-<Monat>.md` | monatlich, Opus 5.5 |
+| Retro | `.claude/agents/retro.md` | Prüfberichte, PR-Texte | Issues `idee`, Archiv Projektplan | monatlich, Opus 5.5 |
+| Sicherheitsprüfer | `.claude/agents/sicherheitspruefer.md` | `/security-review`, `pip-audit` in der CI | `docs/pruefberichte/sicherheit-<Monat>.md`, Issues `sicherheit` | monatlich, Opus 5.5 |
+
+Ein Region-Thread gilt erst als fertig, wenn der Datenprüfer seine Region zweimal mit mindestens 95 % Trefferquote geprüft
+hat. Die Live-Prüfung wird nur bei **neuen** Störungen rot; bekannte stehen mit Ablaufdatum in
+`config/bekannte-stoerungen.yaml`.
+
