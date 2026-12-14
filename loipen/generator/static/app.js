@@ -329,7 +329,7 @@ window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
 /* Handy: schmale Zeichenflaeche mit wenigen Koepfen, damit nichts abgeschnitten wird und die Schrift lesbar bleibt */
 var TALW = 900, RAND = 60;
-function talBreite(schmal) { TALW = schmal ? 420 : 900; RAND = schmal ? 52 : 60; }
+function talBreite(schmal) { TALW = schmal ? 460 : 900; RAND = schmal ? 62 : 60; }
 function far(x) { return 190 - 45 * Math.sin(x / 95 + 2) - 24 * Math.sin(x / 37); }
 function talprofil(gebiete, schnee) {
   var sorted = gebiete.filter(function (g) { return g.lon != null; }).sort(function (a, b) { return a.lon - b.lon; });
