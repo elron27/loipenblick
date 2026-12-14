@@ -329,7 +329,7 @@ window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
 /* Handy: schmale Zeichenflaeche mit wenigen Koepfen, damit nichts abgeschnitten wird und die Schrift lesbar bleibt */
 var TALW = 900, RAND = 60;
-function talBreite(schmal) { TALW = schmal ? 460 : 900; RAND = schmal ? 62 : 60; }
+function talBreite(schmal) { TALW = schmal ? 460 : 900; RAND = schmal ? 76 : 60; }
 function far(x) { return 190 - 45 * Math.sin(x / 95 + 2) - 24 * Math.sin(x / 37); }
 function talprofil(gebiete, schnee) {
   var sorted = gebiete.filter(function (g) { return g.lon != null; }).sort(function (a, b) { return a.lon - b.lon; });
@@ -394,7 +394,7 @@ function seiteHeute(q) {
   /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
      Platz weg, solange es genug andere Gebiete gibt. */
   var ohneOsm = nah.filter(function (g) { return g.slug.indexOf("osm-") !== 0; });
-  var schmal = window.matchMedia && window.matchMedia("(max-width:600px)").matches, maxK = schmal ? 5 : 10;
+  var schmal = window.matchMedia && window.matchMedia("(max-width:600px)").matches, maxK = schmal ? 4 : 10;
   talBreite(schmal);
   var zeig = (ohneOsm.length >= maxK ? ohneOsm : nah).slice(0, maxK);
   var offene = S.loipen.filter(befahrbar), sonderOffen = S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;
