@@ -307,17 +307,17 @@ function beschriftung(punkte) {
     varianten(p.name).forEach(function (zeilen) {
       if (wahl) return;
       var w = Math.max.apply(null, zeilen.map(textBreite)), h = zeilen.length * ZEILE_PX, y0 = p.kopf - 18;
-      var x = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, p.x));
+      var x = Math.max(w / 2 + 2, Math.min(TALW - w / 2 - 2, p.x));
       [0].forEach(function (seite) {
         for (var y = y0; y - h + ZEILE_PX >= 10 && !wahl; y -= 6) {
-          var xx = Math.max(w / 2 + 2, Math.min(900 - w / 2 - 2, x + seite * w * 0.3));
+          var xx = Math.max(w / 2 + 2, Math.min(TALW - w / 2 - 2, x + seite * w * 0.3));
           var bx = {l: xx - w / 2, r: xx + w / 2, o: y - h + 4, u: y + 4};
           if (Math.abs(xx - p.x) <= 20 && frei(bx, i) && eigene(bx)) wahl = {x: xx, y: y, box: bx, zeilen: zeilen};
         }
       });
     });
     if (!wahl) {  // Notloesung: einzeilig ganz oben
-      var w1 = textBreite(p.name), x1 = Math.max(w1 / 2 + 2, Math.min(900 - w1 / 2 - 2, p.x));
+      var w1 = textBreite(p.name), x1 = Math.max(w1 / 2 + 2, Math.min(TALW - w1 / 2 - 2, p.x));
       wahl = {x: x1, y: 14, box: {l: x1 - w1 / 2, r: x1 + w1 / 2, o: 14 - ZEILE_PX + 4, u: 18}, zeilen: [p.name]};
     }
     wahl.hoch = true;
@@ -327,6 +327,9 @@ function beschriftung(punkte) {
 }
 window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
+/* Handy: schmale Zeichenflaeche mit wenigen Koepfen, damit nichts abgeschnitten wird und die Schrift lesbar bleibt */
+var TALW = 900, RAND = 60;
+function talBreite(schmal) { TALW = schmal ? 420 : 900; RAND = schmal ? 52 : 60; }
 function far(x) { return 190 - 45 * Math.sin(x / 95 + 2) - 24 * Math.sin(x / 37); }
 function talprofil(gebiete, schnee) {
   var sorted = gebiete.filter(function (g) { return g.lon != null; }).sort(function (a, b) { return a.lon - b.lon; });
@@ -337,7 +340,7 @@ function talprofil(gebiete, schnee) {
   var hmin = hs.length ? Math.min.apply(null, hs) : 0, hmax = hs.length ? Math.max.apply(null, hs) : 1, hspan = Math.max(hmax - hmin, 150);
   var mitte = hs.length ? (hmin + hmax) / 2 : 0;
   function hy(g) { var h = g.hoehe_m == null ? mitte : g.hoehe_m; return 250 - 95 * (h - hmin) / hspan; }
-  var px = sorted.map(function (g, i) { return n === 1 ? 450 : 60 + i * (780 / (n - 1)); });
+  var px = sorted.map(function (g, i) { return n === 1 ? TALW / 2 : RAND + i * ((TALW - 2 * RAND) / (n - 1)); });
   var py = sorted.map(hy);
   function grund(x) {
     if (n === 1) return py[0];
@@ -349,9 +352,9 @@ function talprofil(gebiete, schnee) {
   }
   function ridgeH(x) { var w = Math.sin(x / 31 + 1) * 7 + Math.sin(x / 13 + 2) * 4, nahe = 1; for (var i = 0; i < n; i++) nahe = Math.min(nahe, Math.abs(x - px[i]) / 25); return grund(x) + w * Math.min(nahe, 1); }
   s += '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ridge1)"/><stop offset="1" stop-color="var(--ridge2)"/></linearGradient></defs>';
-  var f = "M0 340"; for (var x = 0; x <= 900; x += 10) f += "L" + x + " " + (far(x) - 20 + (hy({hoehe_m: mitte}) - 250) * 0.3); s += '<path class="s-far" d="' + f + 'L900 340Z" opacity=".85"/>';
-  var q = "M0 340", rim = "M0 " + ridgeH(0); for (x = 0; x <= 900; x += 6) { q += "L" + x + " " + ridgeH(x); rim += "L" + x + " " + ridgeH(x); }
-  s += '<path class="s-ridge" d="' + q + 'L900 340Z"/><path class="s-rim" d="' + rim + '"/>';
+  var f = "M0 340"; for (var x = 0; x <= TALW; x += 10) f += "L" + x + " " + (far(x) - 20 + (hy({hoehe_m: mitte}) - 250) * 0.3); s += '<path class="s-far" d="' + f + 'L' + TALW + ' 340Z" opacity=".85"/>';
+  var q = "M0 340", rim = "M0 " + ridgeH(0); for (x = 0; x <= TALW; x += 6) { q += "L" + x + " " + ridgeH(x); rim += "L" + x + " " + ridgeH(x); }
+  s += '<path class="s-ridge" d="' + q + 'L' + TALW + ' 340Z"/><path class="s-rim" d="' + rim + '"/>';
   /* Namen so tief wie moeglich direkt ueber der Nadel. Kollision wird zweidimensional geprueft (Breite
      und Hoehe des Textes, Nadelkoepfe), weil die Nadeln je nach Ortshoehe verschieden hoch stehen. Wer
      ausweichen muss, rueckt nach oben und nie eine Linie (U33, Stefan 08.12.). */
@@ -365,7 +368,7 @@ function talprofil(gebiete, schnee) {
       /* Stefan 29.11.: im Talprofil keine Zeichen in den Koepfen, nur Farbe, Groesse und Rand */
       '<text class="s-t" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : 0) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("").replace('dy="0"', 'dy="' + (-(b.zeilen.length - 1) * ZEILE_PX) + '"') + "</text><title>" + esc(g.name) + hoehe + ": " + WORT[best] + "</title></a>";
   });
-  return '<div class="scr"><svg viewBox="0 0 900 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
+  return '<div class="scr"><svg viewBox="0 0 ' + TALW + ' 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte">' + s + "</svg></div>" + legende(true);
 }
 
 /* U48: Schneehoehe mit dem Namen der Messstation des Gebiets. Fehlt die Messung, sagt der Chip das fuer genau
@@ -391,7 +394,9 @@ function seiteHeute(q) {
   /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
      Platz weg, solange es genug andere Gebiete gibt. */
   var ohneOsm = nah.filter(function (g) { return g.slug.indexOf("osm-") !== 0; });
-  var zeig = (ohneOsm.length >= 10 ? ohneOsm : nah).slice(0, 10);
+  var schmal = window.matchMedia && window.matchMedia("(max-width:600px)").matches, maxK = schmal ? 5 : 10;
+  talBreite(schmal);
+  var zeig = (ohneOsm.length >= maxK ? ohneOsm : nah).slice(0, maxK);
   var offene = S.loipen.filter(befahrbar), sonderOffen = S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;
   offene.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
   offene.sort(function (a, b) { return RANG[a.status] - RANG[b.status] || (a.entf || 1e9) - (b.entf || 1e9); });
