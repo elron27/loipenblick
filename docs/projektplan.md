@@ -1,7 +1,7 @@
 # Projektplan Loipenblick
 
 Eine Datei für den Überblick: was ansteht, wer etwas tun muss, was schon erledigt ist.
-Stand: 13.12.2026.
+Stand: 14.12.2026.
 
 > **Livegang (Stefan, 10.12.2026):** voller Livegang wie geplant nach der Antwortfrist am 11.12., **keine** verkleinerte Vorschau (B35/PR #157 entfällt als Plan, `LOIPEN_VORSCHAU*` nicht setzen). Quellen ohne Rückmeldung kommen mit Quellenhinweis dazu; nur ausdrücklich Abgelehnte (Achensee, Sphäre/Schwäbische Alb) bleiben draußen. Chiemgau ist dabei: Stefan bleibt dabei, dass die Seite trotz Spendenlink nicht kommerziell ist, und trägt die Verantwortung. Die genauen Schritte mit Dauer stehen in [livegang-schritte-stefan.md](livegang-schritte-stefan.md), Thread „Aktualisiere Livegang-Checkliste für Stefan“. Schritte 1–3 (Let's Encrypt, kontakt@, Log-Frist/PHP) hat Stefan am 10.12. erledigt. **Stefan 10.12. 18:58: Livegang heute Abend, nicht erst am 11.12.**
 
@@ -22,8 +22,8 @@ Stand: 13.12.2026.
 
 > Kurzüberblick, höchstens zehn Zeilen. Pflegt der Betriebsprüfer montags aus dem Bericht auf dem Branch [`pruefberichte`](https://github.com/elron27/loipenblick/tree/pruefberichte), der Koordinator bei großen Änderungen (Prüferplan 13.12.2026, Schritt 5).
 
-- **Stand:** 13.12.2026, 14 Uhr. Live seit 10.12. auf loipen-blick.de, Image `6c1fb0c`.
-- **Betrieb:** Gelb. 63 Quellen, 57 ok, 4 mit Warnung, 2 mit Fehler (Chiemgau HTTP 410 bekannt bis 15.01.2027, Hall-Wattens Zeitüberschreitung).
+- **Stand:** 14.12.2026, 10 Uhr. Live seit 10.12. auf loipen-blick.de, Image `6c1fb0c` (Seite 14.12. 09:34 erzeugt).
+- **Betrieb (Wochenblick 14.12.):** Rot, einziger Bericht der Woche ist der 13.12. 63 Quellen, 57 ok, 4 Warnungen, 2 Fehler: Chiemgau HTTP 410 (bekannt bis 15.01.2027) und Hall-Wattens, Zeitüberschreitung seit mindestens 13.12., am 14.12. unverändert, noch nicht gelöst. Workflow „Live-Pruefung“ zuletzt fehlgeschlagen. Sammel-Issue #209.
 - **Daten:** 2.671 Loipen in 390 Gebieten, 381 offen, 498 unbekannt, 73 veraltet. Datenprüfung 13.12.: 17 von 17 prüfbaren Zuständen stimmen, 3 Quell-Links fehlerhaft ([Bericht](pruefberichte/daten-2026-12-13.md)).
 - **Wartet auf Stefan:** Branch-Schutz für `main` setzen, Image-Update, Postfach in Anymail neu verbinden, SMTP in die NAS-`.env`, Image-Update (Details unten).
 - **Prüfer:** eingerichtet 13.12. (Daten Di+Fr, Betrieb täglich, Rechte/Sicherheit/Retro monatlich), Rücksicherung geprobt ([Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R)).
