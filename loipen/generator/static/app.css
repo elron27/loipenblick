@@ -27,7 +27,15 @@ header .in{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7fd6ff,#7af0d0);display:grid;place-items:center}
 .logo svg{width:19px;height:19px;stroke:#04202e}
-@media (max-width:420px){.logo span{display:none}}
+/* Handy: Kopfleiste in zwei Zeilen (Name, Ort, Herz / Suche), nichts wird abgeschnitten */
+@media (max-width:979px){
+header.top{position:static}
+header .in{flex-wrap:wrap;row-gap:8px;padding-top:10px;padding-bottom:10px;min-height:0}
+.logo{order:1;flex:0 0 auto}
+.ort{order:2;margin-left:auto;max-width:none;flex:0 1 auto}
+.spenden-kopf{order:3}
+.suche{order:4;flex:1 0 100%;max-width:none;margin-left:0;min-width:0}
+}
 .tabs{display:flex;gap:4px;margin-left:8px}
 .tabs a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);font-weight:600;text-decoration:none}
 .tabs a[aria-current="page"]{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
@@ -80,7 +88,8 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .btn.prim{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
 /* Talprofil */
 .sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
-.sky .scr{overflow-x:auto}.sky svg{display:block;width:100%;height:auto;min-width:760px}
+.sky .scr{overflow-x:auto}.sky svg{display:block;width:100%;height:auto}
+@media(min-width:601px){.sky svg{min-width:760px}}
 .herotxt{padding:26px 24px 0}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-cy);font-weight:700;hyphens:none;overflow-wrap:normal}.eyebrow .nw{white-space:nowrap}
 .herotxt h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(34px,6.5vw,72px);line-height:1.02;margin:10px 0 8px;max-width:16ch}
 .herotxt h1 .akz{color:var(--sky-mi)}
@@ -314,3 +323,11 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 
 /* U51 AK 2: Suchvorschlaege am Handy so breit wie der Bildschirm */
 @media(max-width:600px){.suche ul{position:fixed;left:12px;right:12px;top:64px;max-height:60vh}}
+
+/* Handy: Startkarte ruhiger (kleinere Ueberschrift, duenne Linie nur unter dem Loipennamen) */
+@media(max-width:600px){
+.herotxt{padding:20px 18px 0}
+.herotxt h1{font-size:clamp(26px,8vw,34px);line-height:1.1;max-width:none}
+.herotxt h1 a.akz{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.18em;font-weight:500}
+.sky .scr{padding:0 4px}
+}
