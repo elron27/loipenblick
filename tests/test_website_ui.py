@@ -604,11 +604,17 @@ def test_u52_kostenfilter_wertet_unbekannt_nie_als_kostenlos(belegt):
     page, b = belegt
     i, g = b.ids, b.gebiet
     page.open("#/loipen?kosten=frei&sort=entfernung")
+    assert page.get_by_role("button", name="Nur kostenlose").get_attribute("aria-pressed") == "true"
     assert _liste_ids(page) == g[0] | {i[1]}  # 0-EUR-Gebiet und Merkmal "kostenlos"; alles ohne Angabe fehlt
     page.open("#/loipen?kosten=10&sort=entfernung")
     assert _liste_ids(page) == g[0] | {i[1]} | g[2]
     page.open("#/loipen?kosten=15&sort=entfernung")
     assert _liste_ids(page) == g[0] | {i[1]} | g[2] | g[3]
+    page.open("#/loipen?kosten=8&sort=entfernung")  # freier Preis: 8 EUR schliesst Gebiet 2 (8 EUR) ein, 12,5 EUR aus
+    assert _liste_ids(page) == g[0] | {i[1]} | g[2]
+    assert page.locator("#f-kosten").input_value() == "8"
+    page.open("#/loipen?kosten=7&sort=entfernung")
+    assert _liste_ids(page) == g[0] | {i[1]}
     hinweis = page.locator("details#erweitert .fine").inner_text()
     assert "Kosten" in hinweis and " von " in hinweis
 

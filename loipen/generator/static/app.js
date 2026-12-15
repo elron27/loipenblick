@@ -170,7 +170,7 @@ function kostenWert(l) {
   if (g && g.eur != null) return g.eur;
   return m && m.indexOf("kostenlos") >= 0 ? 0 : null;
 }
-function kostenPasst(l, k) { var e = kostenWert(l); return e != null && (k === "frei" ? e === 0 : e <= parseFloat(k)); }
+function kostenPasst(l, k) { var e = kostenWert(l), m = k === "frei" ? 0 : parseFloat(String(k).replace(",", ".")); return e != null && !isNaN(m) && e <= m; }
 function kostenText(l) { var e = kostenWert(l); return e == null ? null : e === 0 ? "kostenlos" : "Tageskarte " + zahl(e, e % 1 ? 2 : 0) + " €"; }
 function hmText(l) { var h = hmWert(l); return h == null ? null : zahl(h, 0) + " Höhenmeter"; }
 function filtere(q) {
@@ -455,10 +455,12 @@ function filterLeiste(q, basis) {
 function erweitertFilter(q) {
   var offen = !!(q.kosten || q.hm || q.schw || S.erwOffen), n = S.loipen.length, nk = 0, nh = 0;
   S.loipen.forEach(function (l) { if (kostenWert(l) != null) nk++; if (hmWert(l) != null) nh++; });
+  function tog(k, v, text) { var an = q[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
   function opt(w, t, a) { return '<option value="' + w + '"' + (a === w ? " selected" : "") + ">" + t + "</option>"; }
   return '<details class="erweitert" id="erweitert"' + (offen ? " open" : "") + '><summary>Erweiterte Filter</summary><div class="filter">' +
-    '<label class="vh" for="f-kosten">Kosten</label><select id="f-kosten">' + opt("", "Kosten: egal", q.kosten || "") + opt("frei", "Kosten: kostenlos", q.kosten) + [5, 10, 15].map(function (e) { return opt(String(e), "Kosten: bis " + e + " € pro Tag", q.kosten); }).join("") + "</select>" +
-    '<label class="vh" for="f-hm">Höhenmeter</label><input id="f-hm" type="number" inputmode="numeric" min="0" step="10" placeholder="max. Höhenmeter" value="' + esc(q.hm || "") + '">' +
+    tog("kosten", "frei", "Nur kostenlose") +
+    '<label class="fl" for="f-kosten">Preis bis <input id="f-kosten" type="number" inputmode="decimal" min="0" step="0.5" placeholder="z. B. 7" value="' + esc(q.kosten && q.kosten !== "frei" ? q.kosten : "") + '"> € pro Tag</label>' +
+    '<label class="fl" for="f-hm">Höhenmeter bis <input id="f-hm" type="number" inputmode="numeric" min="0" step="10" placeholder="z. B. 150" value="' + esc(q.hm || "") + '"> m</label>' +
     '<label class="vh" for="f-schw">Schwierigkeit</label><select id="f-schw">' + opt("", "Schwierigkeit: alle", schwQ(q)) + opt("leicht", "leicht", schwQ(q)) + opt("mittel", "mittel", schwQ(q)) + opt("schwer", "schwer", schwQ(q)) + "</select></div>" +
     '<p class="fine">Loipen ohne Angabe bleiben bei „Kosten“ und „Höhenmeter“ ausgeblendet. Angaben gibt es zu den Kosten für ' + nk + " von " + n + " Loipen, zu den Höhenmetern für " + nh + " von " + n + ".</p></details>";
 }
