@@ -343,3 +343,59 @@ def bericht(ergebnisse: list[dict], heute: date) -> str:
                  "Mitmach-Seite neu eintragen) und `scripts/mithilfe_nachpruefung.py --stand-aktualisieren` "
                  "ausführen, damit die Seite als geprüft gilt.")
     return "\n".join(z) + "\n"
+
+
+# ---------------------------------------------------------------- 4. GPX-Liste (Artifact) -> Eintraege
+
+MAX_GPX_BYTES = 1_500_000
+
+
+def gpx_liste_zu_eintraege(docs: list[dict], ziele_loipen: dict, heute: str | None = None,
+                           lade_url=None) -> tuple[list[dict], list[str]]:
+    """Eintraege der GPX-Liste (Artifact-Sammlung `gpx`) -> Eintraege im Format der Mitmach-Seite.
+
+    docs: [{"loipe_id", "name", "gpx_url", "gpx_text", "gpx_name", "quelle", "am"}]; ziele_loipen: {id: [quelle_key, source_key, name, gebiet, region]}.
+    Eine Datei wird nur uebernommen, wenn sie mindestens zwei Streckenpunkte hat; die Loipe muss unter derselben ID noch denselben Namen
+    tragen. lade_url(url) -> Text|None holt bei Bedarf die GPX hinter einem Link (--laden), der Link bleibt als Beleg.
+    Rueckgabe: (Eintraege, Meldungen); Meldungen nennen alles, was nicht uebernommen wurde."""
+    from loipen.gpx import lies_gpx
+
+    heute = heute or date.today().isoformat()
+    eintraege, meldungen = [], []
+    for d in docs:
+        lid, name = str(d.get("loipe_id")), d.get("name")
+        z = ziele_loipen.get(lid)
+        if not z:
+            meldungen.append(f"{name} (ID {lid}): Loipe nicht mehr auf der Seite")
+            continue
+        if z[2] != name:
+            meldungen.append(f"{name} (ID {lid}): heisst jetzt {z[2]!r}, bitte pruefen")
+            continue
+        quelle = str(d.get("quelle") or "").strip()
+        if len(quelle) < 3:
+            meldungen.append(f"{name}: Quelle fehlt")
+            continue
+        url, text = d.get("gpx_url") or None, d.get("gpx_text") or None
+        if not text and url and lade_url:
+            text = lade_url(url)
+            if not text:
+                meldungen.append(f"{name}: Link liefert keine GPX-Datei, nur als Link gemerkt")
+        if not (text or url):
+            continue
+        basis = {"art": "loipe", "gebiet": z[3], "loipe_id": int(lid), "quelle_key": z[0], "source_key": z[1],
+                 "loipe_name": z[2], "quelle": quelle, "geprueft_am": str(d.get("am") or heute)[:10],
+                 "erfasst": str(d.get("am") or heute)[:10]}
+        if url:
+            basis["quelle_url"] = url
+        if text:
+            roh = text.encode("utf-8")
+            if len(roh) > MAX_GPX_BYTES or len(lies_gpx(text)) < 2:
+                meldungen.append(f"{name}: keine brauchbare GPX (weniger als 2 Punkte oder zu gross)")
+                text = None
+            else:
+                eintraege.append({**basis, "id": f"gpx-{lid}-datei", "feld": "gpx_datei",
+                                  "wert": {"name": str(d.get("gpx_name") or f"{lid}.gpx")[:80],
+                                           "daten": base64.b64encode(roh).decode()}})
+        if url and not text:
+            eintraege.append({**basis, "id": f"gpx-{lid}-link", "feld": "gpx_url", "wert": url})
+    return eintraege, meldungen

@@ -8,6 +8,7 @@
  *   speichern {eintraege: [...]}   -> {gespeichert, fehler: [...]}
  *   loeschen {id}                  -> {geloescht}
  *   export                         -> {eintraege: [...]}   (fuer scripts/mithilfe_uebernehmen.py)
+ *   ziele                          -> {loipen: {id: [quelle_key, source_key, name, gebiet, region]}, gebiete}   (fuer scripts/gpx_liste_uebernehmen.py)
  */
 declare(strict_types=1);
 require __DIR__ . '/_kern.php';
@@ -141,6 +142,10 @@ switch ($in['aktion'] ?? '') {
             return 1;
         });
         m_antwort(200, ['geloescht' => $weg]);
+
+    case 'ziele':
+        // {"loipen": {id: [quelle_key, source_key, name, gebiet, region]}, ...} fuer scripts/gpx_liste_uebernehmen.py
+        m_antwort(200, m_ziele());
 
     case 'export':
         m_antwort(200, ['version' => 1, 'exportiert' => gmdate('c'), 'eintraege' => array_values(m_eintraege())]);
