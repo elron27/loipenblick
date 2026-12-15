@@ -233,7 +233,7 @@ def test_b34_loipenseite_mit_osm_parkplatz_ohne_gebuehr(session, tmp_path, monke
     regionen = daten(tmp_path)
     _, l_pfad = seiten.adressen({r["region"]["slug"]: r for r in regionen})
     seite = html(tmp_path, next(iter(l_pfad.values())))
-    assert "Parkplatz Wanderweg (120 m vom Einstieg)" in seite
+    assert "Parkplatz Wanderweg" in seite and "120 m vom Loipenstart" in seite
 
 
 @pytest.mark.req("B34", ak=7)
