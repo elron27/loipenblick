@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from loipen.mithilfe import HAND_DATEI, MAX_GPX_BYTES, gpx_liste_zu_eintraegen, uebernehmen  # noqa: E402
+from loipen.mithilfe import HAND_DATEI, MAX_GPX_BYTES, gpx_liste_zu_eintraege, uebernehmen  # noqa: E402
 
 UA = "LoipenBot/0.1 (+https://loipen-blick.de)"
 
@@ -63,9 +63,13 @@ def main() -> int:
         passwort = os.environ.get("LOIPEN_MITHILFE_PASSWORT")
         if not passwort:
             ap.error("LOIPEN_MITHILFE_PASSWORT fehlt in der Umgebung")
-        ziele = ziele_holen(a.abholen, passwort)
+        try:
+            ziele = ziele_holen(a.abholen, passwort)
+        except Exception as e:  # falsches Passwort, Netz, alte Version ohne Aktion `ziele`
+            print(f"Ziele konnten nicht geholt werden: {e}")
+            return 1
     docs = json.loads(a.datei.read_text(encoding="utf-8"))
-    eintraege, meldungen = gpx_liste_zu_eintraegen(docs, ziele.get("loipen", ziele), lade_url=lade_url if a.laden else None)
+    eintraege, meldungen = gpx_liste_zu_eintraege(docs, ziele.get("loipen", ziele), lade_url=lade_url if a.laden else None)
     erg = uebernehmen(eintraege, a.ziel)
     print(f"{erg['uebernommen']} Eintraege uebernommen nach {a.ziel}")
     for m in meldungen:

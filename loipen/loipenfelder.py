@@ -117,7 +117,7 @@ def hand_verlauf(h: dict | None, config_dir: Path) -> tuple[list[list[float]], s
 
     Nur mit Beleg (Quelle oder Link), sonst None. Fehlende oder unlesbare Datei: None, die Seite baut dann weiter ohne Strecke."""
     rel = (h or {}).get("gpx_datei")
-    if not rel or ".." in str(rel):
+    if not rel or ".." in str(rel) or Path(str(rel)).is_absolute():
         return None
     beleg = ((h.get("belege") or {}).get("gpx_datei")) or {}
     herkunft = beleg.get("hinweis") or beleg.get("url")
@@ -126,7 +126,10 @@ def hand_verlauf(h: dict | None, config_dir: Path) -> tuple[list[list[float]], s
         return None
     from loipen.gpx import lies_gpx
 
-    punkte = lies_gpx(pfad.read_text(encoding="utf-8", errors="replace"))
+    try:
+        punkte = lies_gpx(pfad.read_text(encoding="utf-8", errors="replace"))
+    except (OSError, ValueError):
+        return None
     if len(punkte) < 2:
         return None
     return punkte, f"Hand-Eintrag (Quelle: {herkunft}, geprüft am {beleg.get('geprueft_am', '?')})"
