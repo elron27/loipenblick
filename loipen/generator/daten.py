@@ -14,7 +14,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, loipenfelder, osm, osmauszug, plausibel
+from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -327,6 +327,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
     handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
+    osm_strecken = osmstrecke.lade(config_dir)  # GPX-Plan C: OSM-Strecken ohne Namen, nach Lage und Laenge
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
                          key=lambda r: (LAND_REIHENFOLGE.get(r.land, 9), r.bundesland or "", r.name)):
@@ -414,6 +415,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         if d["lat"] is None:
                             d["lat"], d["lon"] = linien[0][0]
                             d["lage_von"] = osm.QUELLE
+                    elif (os_ := osm_strecken.get((l.quelle.key, str(l.source_key)))):
+                        linien = osm.linien_fuer_seite(os_["linien"])
+                        verlaeufe[str(l.id)] = linien[0] if len(linien) == 1 else linien
+                        d["strecke_von"], d["strecke_hinweis"] = osm.QUELLE, None
+                        d["strecke_osm"] = {"name": osmstrecke.HINWEIS, "url": f"https://www.openstreetmap.org/{os_['osm'][0]}",
+                                            "laenge_km": os_["laenge_km"]}
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)

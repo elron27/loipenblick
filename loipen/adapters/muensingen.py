@@ -21,7 +21,6 @@ from parsel import Selector
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit
 from loipen.fetcher import HttpFehler
-from loipen.gpx import lies_gpx
 from loipen.models import Status, Technik
 
 STATUS = {"open": Status.OFFEN, "closed": Status.GESCHLOSSEN, "none": Status.UNBEKANNT}
@@ -140,6 +139,7 @@ class MuensingenAdapter:
                 if det.get("gpx_url"):
                     # Stand 15.12.2026: die Seite bietet je Loipe die GPX-Datei zum Download an (robots.txt sperrt nur /storage/)
                     try:
+                        from loipen.gpx import lies_gpx  # lokal: loipen.gpx zieht loipen.osm und damit die Adapter
                         punkte = lies_gpx(fetcher.get_bytes(det["gpx_url"]).decode("utf-8", "replace"))
                         d.verlauf = [(p[0], p[1]) for p in punkte] if len(punkte) >= 2 else None
                     except HttpFehler as e:

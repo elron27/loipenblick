@@ -20,7 +20,6 @@ from parsel import Selector
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_datum, parse_zahl
 from loipen.fetcher import HttpFehler
-from loipen.gpx import lies_gpx
 from loipen.models import Status, Technik
 
 
@@ -113,6 +112,7 @@ class ZweiSeenLandAdapter:
             gpx = sel.xpath("//a[contains(@class, 'fileDownload') and substring(@href, string-length(@href) - 3) = '.gpx']/@href").get()
             if gpx:  # 15.12.2026: GPX-Download der Tourenseite, robots.txt der Seite erlaubt den Abruf
                 try:
+                    from loipen.gpx import lies_gpx  # lokal: loipen.gpx zieht loipen.osm und damit die Adapter
                     punkte = lies_gpx(fetcher.get_bytes(gpx).decode("utf-8", "replace"))
                     d.verlauf = [(p[0], p[1]) for p in punkte] if len(punkte) >= 2 else None
                 except HttpFehler as e:
