@@ -161,13 +161,27 @@ function parseQuery(h) {
 function pfad(h) { var p = h.replace(/^#/, ""); var i = p.indexOf("?"); return i < 0 ? p : p.slice(0, i); }
 function queryStr(q) { var t = []; Object.keys(q).forEach(function (k) { if (q[k] !== "" && q[k] != null) t.push(encodeURIComponent(k) + "=" + encodeURIComponent(q[k])); }); return t.length ? "?" + t.join("&") : ""; }
 function ortFuer(q) { return ortAusName(q.ort) || S.ort; }
+/* U52: erweiterte Filter. Fehlende Angaben gelten nie als kostenlos oder flach (D8). */
+function schwQ(q) { return q.schw || (q.leicht === "1" ? "leicht" : ""); }
+function hmWert(l) { var d = l.details; return d && d.hoehenmeter != null ? d.hoehenmeter : null; }
+/* Tageskarte in EUR: 0 = kostenlos belegt, null = unbekannt. Loipengebuehr des Gebiets, sonst Merkmal "kostenlos" der Loipe */
+function kostenWert(l) {
+  var m = l.details && l.details.merkmale, g = l.gebiet && l.gebiet.loipengebuehr;
+  if (g && g.eur != null) return g.eur;
+  return m && m.indexOf("kostenlos") >= 0 ? 0 : null;
+}
+function kostenPasst(l, k) { var e = kostenWert(l), m = k === "frei" ? 0 : parseFloat(String(k).replace(",", ".")); return e != null && !isNaN(m) && e <= m; }
+function kostenText(l) { var e = kostenWert(l); return e == null ? null : e === 0 ? "kostenlos" : "Tageskarte " + zahl(e, e % 1 ? 2 : 0) + " €"; }
+function hmText(l) { var h = hmWert(l); return h == null ? null : zahl(h, 0) + " Höhenmeter"; }
 function filtere(q) {
-  var o = ortFuer(q), max = q.max ? parseFloat(q.max.replace(",", ".")) : null, r = q.r ? parseFloat(q.r) : null;
+  var o = ortFuer(q), max = q.max ? parseFloat(q.max.replace(",", ".")) : null, r = q.r ? parseFloat(q.r) : null, hm = q.hm ? parseFloat(q.hm.replace(",", ".")) : null;
   var liste = S.loipen.filter(function (l) {
     if (q.offen === "1" && !(l.status === "offen" || l.status === "eingeschraenkt")) return false;
     if (q.technik === "klassisch" && l.technik === "skating") return false;
     if (q.technik === "skating" && l.technik === "klassisch") return false;
-    if (q.leicht === "1" && l.schwierigkeit !== "leicht") return false;
+    if (schwQ(q) && l.schwierigkeit !== schwQ(q)) return false;
+    if (q.kosten && !kostenPasst(l, q.kosten)) return false;
+    if (hm != null && !(hmWert(l) != null && hmWert(l) <= hm)) return false;
     if (q.rund === "1" && l.rundkurs !== true) return false;
     if (q.nacht === "1" && l.nachtloipe !== true) return false;
     if (max != null && !(l.laenge_km != null && l.laenge_km <= max)) return false;
@@ -201,7 +215,7 @@ function go(q, basis) { location.hash = "#" + (basis || "/loipen") + queryStr(q)
 
 /* ---------- Bausteine ---------- */
 function loipeKarte(l, mitGebiet) {
-  var teile = [km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, l.technik === "beides" ? "klassisch und Skating" : (l.technik !== "unbekannt" ? l.technik : null), l.nachtloipe ? "Flutlicht" : null, l.gespurt_km != null && l.gespurt_km > 0 ? "gespurt " + zahl(l.gespurt_km) + " km" : null];
+  var teile = [km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, l.technik === "beides" ? "klassisch und Skating" : (l.technik !== "unbekannt" ? l.technik : null), l.nachtloipe ? "Flutlicht" : null, hmText(l), kostenText(l), l.gespurt_km != null && l.gespurt_km > 0 ? "gespurt " + zahl(l.gespurt_km) + " km" : null];
   if (l.entf != null) teile.unshift(zahl(l.entf, 0) + " km entfernt");
   var frisch = l.veraltet ? '<span class="badge">veraltet</span> ' : "";
   // U30, P16: Quelle ohne Praeparierdatum oder ganz ohne Zustand
@@ -427,14 +441,28 @@ function seiteHeute(q) {
 }
 
 function filterLeiste(q, basis) {
-  function tog(k, v, text) { var an = q[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
+  var qq = Object.assign({}, q); qq.leicht = schwQ(q) === "leicht" ? "1" : "";
+  function tog(k, v, text) { var an = qq[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
   var regs = gruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
   return '<div class="filter" role="group" aria-label="Filter">' + tog("offen", "1", "Nur offene") + tog("technik", "klassisch", "Klassisch") + tog("technik", "skating", "Skating") + tog("leicht", "1", "Leicht") + tog("rund", "1", "Rundkurs") + tog("nacht", "1", "Nachtloipe") +
     '<label class="vh" for="f-max">Höchstlänge in km</label><input id="f-max" type="number" inputmode="decimal" min="0" step="0.5" placeholder="max. km" value="' + esc(q.max || "") + '">' +
     '<label class="vh" for="f-r">Umkreis</label><select id="f-r"><option value="">Umkreis: alle</option>' + [10, 25, 50, 100].map(function (r) { return '<option value="' + r + '"' + (q.r == r ? " selected" : "") + ">bis " + r + " km</option>"; }).join("") + "</select>" +
     '<label class="vh" for="f-reg">Region</label><select id="f-reg"><option value="">Alle Regionen</option>' + regs + "</select>" +
     '<label class="vh" for="f-sort">Sortierung</label><select id="f-sort">' + [["region", "Land und Region"], ["status", "Status"], ["entfernung", "Entfernung"], ["gespurt", "Gespurte km"], ["praeparierung", "Letzte Präparierung"], ["neuschnee", "Neuschnee 48 h"]].map(function (s) { return '<option value="' + s[0] + '"' + ((q.sort || "region") === s[0] ? " selected" : "") + ">Sortiert nach " + s[1] + "</option>"; }).join("") + "</select>" +
-    '<button type="button" class="btn" id="teilen">Teilen</button></div>';
+    '<button type="button" class="btn" id="teilen">Teilen</button></div>' + erweitertFilter(q);
+}
+/* U52: eingeklappt, damit die Leiste ruhig bleibt; offen, wenn einer der Filter aktiv ist */
+function erweitertFilter(q) {
+  var offen = !!(q.kosten || q.hm || q.schw || S.erwOffen), n = S.loipen.length, nk = 0, nh = 0;
+  S.loipen.forEach(function (l) { if (kostenWert(l) != null) nk++; if (hmWert(l) != null) nh++; });
+  function tog(k, v, text) { var an = q[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
+  function opt(w, t, a) { return '<option value="' + w + '"' + (a === w ? " selected" : "") + ">" + t + "</option>"; }
+  return '<details class="erweitert" id="erweitert"' + (offen ? " open" : "") + '><summary>Erweiterte Filter</summary><div class="filter">' +
+    tog("kosten", "frei", "Nur kostenlose") +
+    '<label class="fl" for="f-kosten">Preis bis <input id="f-kosten" type="number" inputmode="decimal" min="0" step="0.5" placeholder="z. B. 7" value="' + esc(q.kosten && q.kosten !== "frei" ? q.kosten : "") + '"> € pro Tag</label>' +
+    '<label class="fl" for="f-hm">Höhenmeter bis <input id="f-hm" type="number" inputmode="numeric" min="0" step="10" placeholder="z. B. 150" value="' + esc(q.hm || "") + '"> m</label>' +
+    '<label class="vh" for="f-schw">Schwierigkeit</label><select id="f-schw">' + opt("", "Schwierigkeit: alle", schwQ(q)) + opt("leicht", "leicht", schwQ(q)) + opt("mittel", "mittel", schwQ(q)) + opt("schwer", "schwer", schwQ(q)) + "</select></div>" +
+    '<p class="fine">Loipen ohne Angabe bleiben bei „Kosten“ und „Höhenmeter“ ausgeblendet. Angaben gibt es zu den Kosten für ' + nk + " von " + n + " Loipen, zu den Höhenmetern für " + nh + " von " + n + ".</p></details>";
 }
 function gruppen() {
   var g = [], akt = null;
@@ -442,9 +470,17 @@ function gruppen() {
   return g;
 }
 function filterBinden(q, basis) {
-  view.querySelectorAll(".tog").forEach(function (b) { b.addEventListener("click", function () { var n = Object.assign({}, q); n[b.dataset.k] = b.dataset.v; go(n, basis); }); });
+  view.querySelectorAll(".tog").forEach(function (b) { b.addEventListener("click", function () {
+    var n = Object.assign({}, q); n[b.dataset.k] = b.dataset.v;
+    if (b.dataset.k === "leicht") { delete n.schw; if (!b.dataset.v) delete n.leicht; }  // U52: Schalter und Auswahl "Schwierigkeit" sind ein Zustand
+    go(n, basis);
+  }); });
   function sel(id, k) { var e = document.getElementById(id); if (e) e.addEventListener("change", function () { var n = Object.assign({}, q); n[k] = e.value; go(n, basis); }); }
-  sel("f-max", "max"); sel("f-r", "r"); sel("f-reg", "region"); sel("f-sort", "sort");
+  sel("f-max", "max"); sel("f-kosten", "kosten"); sel("f-hm", "hm"); sel("f-r", "r");
+  var ew = document.getElementById("erweitert");
+  if (ew) ew.addEventListener("toggle", function () { S.erwOffen = ew.open; });
+  var fs = document.getElementById("f-schw");
+  if (fs) fs.addEventListener("change", function () { var n = Object.assign({}, q); delete n.leicht; n.schw = fs.value; go(n, basis); }); sel("f-reg", "region"); sel("f-sort", "sort");
   var t = document.getElementById("teilen");
   if (t) t.addEventListener("click", function () {
     var url = location.href;
@@ -763,7 +799,7 @@ function seiteKarte(q) {
         sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
       } else if (gewaehlt) {
         var l = gewaehlt;
-        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + km(l.laenge_km) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" ' + lk(l) + '>Details</a>';
+        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + esc([km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, hmText(l), kostenText(l)].filter(Boolean).join(" · ")) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" ' + lk(l) + '>Details</a>';
       } else if (speicher("karte_hinweis_zu") !== true) {
         sel.innerHTML = ZU.replace("%L", "Hinweis schließen").replace("%", "hinweis") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
       } else { sel.innerHTML = ""; sel.hidden = true; return; }

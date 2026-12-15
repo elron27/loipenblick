@@ -297,6 +297,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
+- [x] 15.12. Erweiterte Loipenfilter (U52): eingeklappter Bereich „Erweiterte Filter“ auf Loipen und Karte mit Kosten (kostenlos, bis 5/10/15 €), max. Höhenmeter und Schwierigkeit (leicht/mittel/schwer); Schwierigkeit, Kosten und Höhenmeter in Listenzeile und Kartenauswahl. Angaben gibt es bei 865 (Kosten) und 788 (Höhenmeter) von 2.675 Loipen, fehlende zählen nie als kostenlos. Vorher/Nachher im Projektordner `erweiterte-filter/`; Merge erst nach Stefans Freigabe (Thread „Erweitere Loipenfilter um Kosten und Höhendifferenz“)
 - [x] 15.12. Diepolz/Knottenried als Anhaltspunkt aufgenommen (von Stefan von Hand aus loipen-allgaeu.de kopiert, 5 Loipen): [anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md](anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md). Alle fünf sind über das Loipenportal (Gebiet Immenstadt, `nur_test`) schon vorhanden; Länge, Höhe und Starthöhe brauchen noch eine lokale Quelle (Loipenflyer Immenstadt). Regel: nichts von loipen-allgaeu.de automatisch abrufen. Thread „Nimm Diepolz-Loipendaten als Anhaltspunkt auf“.
 
 - [x] 15.12. BayernCloud-Doku (5 von Stefan gespeicherte Seiten) ausgewertet: Loipen nur als Tour/Track mit Verlauf und Länge, kein Zustand/Stand, Zugang mit Konto, CC BY 4.0; angepasste Mailfragen in `docs/erlaubnis-mails-bayerncloud-2026-12-15.md` – PR (diese)
