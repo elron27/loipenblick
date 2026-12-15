@@ -227,6 +227,8 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - Achensee: abgelehnt 20.11., Quelle abgeschaltet (B30).
 - Ortsseiten der Querprüfung (Zillertal, Innsbruck, Allgäu u. a.): stehen als `nur_test`, siehe Kontaktliste.
 
+- Regel loipen-allgaeu.de (Stefan 15.12.2026): robots-gesperrter Sammeldienst, **nie automatisiert abrufen**. Nur was Stefan von Hand schickt, kommt als Anhaltspunkt in eine Datei wie [anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md](anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md); „nicht gespurt“ ist kein Status; Werte belegt erst die lokale Quelle. Ganze Übersichten zu übernehmen ist wegen Datenbankschutz heikel.
+
 ---
 
 ## 4. Backlog (später)
@@ -293,6 +295,8 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 ---
 
 ## 5. Erledigt
+
+- [x] 15.12. Diepolz/Knottenried als Anhaltspunkt aufgenommen (von Stefan von Hand aus loipen-allgaeu.de kopiert, 5 Loipen): [anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md](anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md). Alle fünf sind über das Loipenportal (Gebiet Immenstadt, `nur_test`) schon vorhanden; Länge, Höhe und Starthöhe brauchen noch eine lokale Quelle (Loipenflyer Immenstadt). Regel: nichts von loipen-allgaeu.de automatisch abrufen. Thread „Nimm Diepolz-Loipendaten als Anhaltspunkt auf“.
 
 - [x] 15.12. BayernCloud-Doku (5 von Stefan gespeicherte Seiten) ausgewertet: Loipen nur als Tour/Track mit Verlauf und Länge, kein Zustand/Stand, Zugang mit Konto, CC BY 4.0; angepasste Mailfragen in `docs/erlaubnis-mails-bayerncloud-2026-12-15.md` – PR (diese)
 - [x] 15.12. Branch-Schutz für `main` auf GitHub von Stefan eingerichtet (Pflichtchecks `pytest` und `stack`, keine Force-Pushes) – Thread „Hake SMTP-Eintrag im Projektplan ab“
