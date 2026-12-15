@@ -225,6 +225,8 @@ Erlaubnis-Mails verschickt am 19.11.2026. **Frist: 11.12.2026.** Bei Schweigen z
 - Achensee: abgelehnt 20.11., Quelle abgeschaltet (B30).
 - Ortsseiten der Querprüfung (Zillertal, Innsbruck, Allgäu u. a.): stehen als `nur_test`, siehe Kontaktliste.
 
+- Regel loipen-allgaeu.de (Stefan 15.12.2026): robots-gesperrter Sammeldienst, **nie automatisiert abrufen**. Nur was Stefan von Hand schickt, kommt als Anhaltspunkt in eine Datei wie [anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md](anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md); „nicht gespurt“ ist kein Status; Werte belegt erst die lokale Quelle. Ganze Übersichten zu übernehmen ist wegen Datenbankschutz heikel.
+
 ---
 
 ## 4. Backlog (später)
@@ -290,6 +292,8 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 ---
 
 ## 5. Erledigt
+
+- [x] 15.12. Diepolz/Knottenried als Anhaltspunkt aufgenommen (von Stefan von Hand aus loipen-allgaeu.de kopiert, 5 Loipen): [anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md](anhaltspunkt-loipen-allgaeu-de-diepolz-2026-12-15.md). Alle fünf sind über das Loipenportal (Gebiet Immenstadt, `nur_test`) schon vorhanden; Länge, Höhe und Starthöhe brauchen noch eine lokale Quelle (Loipenflyer Immenstadt). Regel: nichts von loipen-allgaeu.de automatisch abrufen. Thread „Nimm Diepolz-Loipendaten als Anhaltspunkt auf“.
 
 - [x] 13.12. Moder-Plan Oberland/Pfaffenwinkel (P56): Isarwinkel, Mangfallgebirge und Werdenfels waren schon angebunden. Neu: pfaffen-winkel.de als `nur_test`-Quelle (Parser `pfaffenwinkel`, 11 Gemeinden, 22 Loipen mit Länge und Schwierigkeit, Gespurt-Satz mit Stand 28.11.2025, `offen_beleg: pflicht`), Fixture-Test `tests/test_pfaffenwinkel.py`, Host in `config/cloud-umgebung.yaml`. Offen: Bad Heilbrunn (Handloipe), Technik/Parken/Gebühr aus den Detailseiten. [Recherche](recherche-moder-oberland-pfaffenwinkel-2026-12-13.md) – [Thread „Setze Moder-Plan München und Ebersberg um“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyX7gU3V8XAVcUhJqsgzR8nC)
 - [x] 13.12. Moder-Plan München und Ebersberger Land (P55): München Stadt ohne belastbare Quelle (keine Stadtliste, keine OSM-Loipen), nicht angebunden. Waldsportpark Ebersberg (Parser, 2 Loipen mit Zustand und Stand; Seite stand noch auf „nicht gespurt, 18.01.24“, daher nie „offen“), TSV Oberpframmern (2 Loipen) und Zellerreiter Loipen (WSV, Landkreis Rosenheim) als `nur_test`-Quellen angebunden, Fixture-Test `tests/test_ebersberger_land.py`, Hosts in `config/cloud-umgebung.yaml`, Erlaubnis-Mailentwurf als Datei. [Recherche](recherche-moder-muenchen-ebersberg-2026-12-13.md) – [Thread „Setze Moder-Plan München und Ebersberg um"](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyX7gU3V8XAVcUhJqsgzR8nC)
