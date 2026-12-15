@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd http://www.outdooractive.com/GPX/Extensions/1 https://www.outdooractive.com/schema/gpx_extensions.xsd">
+  <metadata>
+    <name>Schonach-Vogte-Loipe</name>
+    <author>
+      <name>Tourist Information Schönwald - Hochschwarzwald</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/813115773"/>
+    <time>2026-12-12T01:07:49.050Z</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Schonach-Vogte-Loipe</name>
+    <desc>Die rund 2 km lange Trainingsloipe am Blindensee eignet sich ideal für Einsteiger und zum Üben der Langlauftechnik. Die leichte Rundstrecke verläuft über die Freiflächen entlang des Sees.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.127869" lon="8.172753">
+        <ele>992.82577</ele>
+        <name>Schonach-Vogte-Loipe</name>
+        <desc>Autor: Schonach</desc>
+      </trkpt>
+      <trkpt lat="48.128398" lon="8.172775">
+        <ele>985.87374</ele>
+      </trkpt>
+      <trkpt lat="48.128638" lon="8.173692">
+        <ele>987.34879</ele>
+      </trkpt>
+      <trkpt lat="48.128726" lon="8.174625">
+        <ele>990.47437</ele>
+      </trkpt>
+      <trkpt lat="48.128693" lon="8.175247">
+        <ele>993.41443</ele>
+      </trkpt>
+      <trkpt lat="48.128332" lon="8.175411">
+        <ele>996.39205</ele>
+      </trkpt>
+      <trkpt lat="48.127687" lon="8.173872">
+        <ele>999.05744</ele>
+      </trkpt>
+      <trkpt lat="48.127054" lon="8.173201">
+        <ele>1000.07963</ele>
+      </trkpt>
+      <trkpt lat="48.12577" lon="8.173644">
+        <ele>998.52017</ele>
+      </trkpt>
+      <trkpt lat="48.125447" lon="8.173552">
+        <ele>1000.03878</ele>
+      </trkpt>
+      <trkpt lat="48.125109" lon="8.173229">
+        <ele>1001.51918</ele>
+      </trkpt>
+      <trkpt lat="48.124748" lon="8.172746">
+        <ele>1001.91273</ele>
+      </trkpt>
+      <trkpt lat="48.124394" lon="8.172412">
+        <ele>1002.17119</ele>
+      </trkpt>
+      <trkpt lat="48.124018" lon="8.172043">
+        <ele>1002.692</ele>
+      </trkpt>
+      <trkpt lat="48.123672" lon="8.171456">
+        <ele>1002.8938</ele>
+      </trkpt>
+      <trkpt lat="48.123336" lon="8.17081">
+        <ele>1002.50644</ele>
+      </trkpt>
+      <trkpt lat="48.122982" lon="8.170546">
+        <ele>1000.61363</ele>
+      </trkpt>
+      <trkpt lat="48.122513" lon="8.170442">
+        <ele>997.82851</ele>
+      </trkpt>
+      <trkpt lat="48.122183" lon="8.170074">
+        <ele>997.12015</ele>
+      </trkpt>
+      <trkpt lat="48.12206" lon="8.169578">
+        <ele>998.61588</ele>
+      </trkpt>
+      <trkpt lat="48.122206" lon="8.169164">
+        <ele>1000.72213</ele>
+      </trkpt>
+      <trkpt lat="48.122804" lon="8.168848">
+        <ele>1010.08152</ele>
+      </trkpt>
+      <trkpt lat="48.123241" lon="8.169519">
+        <ele>1012.25335</ele>
+      </trkpt>
+      <trkpt lat="48.123634" lon="8.170322">
+        <ele>1013.26932</ele>
+      </trkpt>
+      <trkpt lat="48.123919" lon="8.170911">
+        <ele>1012.90657</ele>
+      </trkpt>
+      <trkpt lat="48.124367" lon="8.171435">
+        <ele>1009.61882</ele>
+      </trkpt>
+      <trkpt lat="48.124848" lon="8.171861">
+        <ele>1007.18104</ele>
+      </trkpt>
+      <trkpt lat="48.125339" lon="8.172335">
+        <ele>1005.85131</ele>
+      </trkpt>
+      <trkpt lat="48.126301" lon="8.173285">
+        <ele>1001.87731</ele>
+      </trkpt>
+      <trkpt lat="48.126712" lon="8.173286">
+        <ele>1001.89319</ele>
+      </trkpt>
+      <trkpt lat="48.127847" lon="8.172753">
+        <ele>993.04138</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
