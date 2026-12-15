@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>St. Johann: Im Täle</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig / - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344230"/>
+    <time>2021-10-06T11:43:27.152</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>St. Johann: Im Täle</name>
+    <desc>Die Loipe Im Täle ist perfekt für etwas Action im Schnee! Die kurze knackige Runde zwischen den beiden Ortschaften Bleichstetten und Lonsingen ist durch ihre Aufstiege und Abfahrten für trainierte Langläufer geeignet.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.458815" lon="9.365049">
+        <ele>769.20795</ele>
+      </trkpt>
+      <trkpt lat="48.45756" lon="9.362894">
+        <ele>768.68311</ele>
+      </trkpt>
+      <trkpt lat="48.45756" lon="9.362894">
+        <ele>768.68311</ele>
+      </trkpt>
+      <trkpt lat="48.455394" lon="9.360769">
+        <ele>731.27291</ele>
+      </trkpt>
+      <trkpt lat="48.455394" lon="9.360769">
+        <ele>731.27291</ele>
+      </trkpt>
+      <trkpt lat="48.454821" lon="9.361545">
+        <ele>736.47817</ele>
+      </trkpt>
+      <trkpt lat="48.454821" lon="9.361545">
+        <ele>736.47817</ele>
+      </trkpt>
+      <trkpt lat="48.453939" lon="9.363589">
+        <ele>774.76755</ele>
+      </trkpt>
+      <trkpt lat="48.453939" lon="9.363589">
+        <ele>774.76755</ele>
+      </trkpt>
+      <trkpt lat="48.448001" lon="9.365464">
+        <ele>730.76074</ele>
+      </trkpt>
+      <trkpt lat="48.448001" lon="9.365464">
+        <ele>730.76074</ele>
+      </trkpt>
+      <trkpt lat="48.447735" lon="9.367334">
+        <ele>734.81247</ele>
+      </trkpt>
+      <trkpt lat="48.447735" lon="9.367334">
+        <ele>734.81247</ele>
+      </trkpt>
+      <trkpt lat="48.448918" lon="9.367352">
+        <ele>754.42673</ele>
+      </trkpt>
+      <trkpt lat="48.448918" lon="9.367352">
+        <ele>754.42673</ele>
+      </trkpt>
+      <trkpt lat="48.450581" lon="9.366871">
+        <ele>770.0279</ele>
+      </trkpt>
+      <trkpt lat="48.450581" lon="9.366871">
+        <ele>770.0279</ele>
+      </trkpt>
+      <trkpt lat="48.454395" lon="9.364983">
+        <ele>787.88998</ele>
+      </trkpt>
+      <trkpt lat="48.454395" lon="9.364983">
+        <ele>787.88998</ele>
+      </trkpt>
+      <trkpt lat="48.455218" lon="9.367165">
+        <ele>789.49434</ele>
+      </trkpt>
+      <trkpt lat="48.455218" lon="9.367165">
+        <ele>789.49434</ele>
+      </trkpt>
+      <trkpt lat="48.457384" lon="9.367089">
+        <ele>775.99485</ele>
+      </trkpt>
+      <trkpt lat="48.458807" lon="9.365029">
+        <ele>769.23365</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

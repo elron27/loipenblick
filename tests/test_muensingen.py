@@ -92,3 +92,12 @@ def test_p53_offen_ohne_beleg_wird_unbekannt_mit_beleg_bleibt_offen():
     assert not wende_beleg_pflicht_an(schnee, jetzt)
     zu = LoipenDaten("e", "E", "u", "g", status=Status.GESCHLOSSEN)
     assert not wende_beleg_pflicht_an(zu, jetzt) and zu.status == Status.GESCHLOSSEN
+
+
+@pytest.mark.req("P53", ak=None)
+def test_p53_gpx_der_detailseiten_liefert_den_streckenverlauf():
+    """Schnappschuss der 21 GPX-Dateien vom 15.12.2026 (echt, kein Mock): 21 von 22 Loipen haben eine Strecke."""
+    r = lauf("muensingen", MuensingenAdapter())
+    mit = [d for d in r.loipen if d.verlauf]
+    assert len(mit) == 21 and len(r.loipen) == 22
+    assert all(len(d.verlauf) >= 2 and 48.0 < d.verlauf[0][0] < 48.8 and 9.0 < d.verlauf[0][1] < 9.8 for d in mit)

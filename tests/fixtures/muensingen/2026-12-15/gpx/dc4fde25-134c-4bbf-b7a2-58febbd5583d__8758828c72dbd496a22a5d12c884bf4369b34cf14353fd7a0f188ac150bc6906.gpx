@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>Hohenstein: Ödenwaldstetten - Loipe 3</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig / - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344715"/>
+    <time>2021-10-08T12:34:13.880</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Hohenstein: Ödenwaldstetten - Loipe 3</name>
+    <desc>Die klassische Langlaufloipe führt über weite Felder. Sie ist perfekt um die weite Albhochfläche als Winterlandschaft zu genießen.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.354768" lon="9.394004">
+        <ele>720.90923</ele>
+        <name>48.354768,9.394004</name>
+        <extensions>
+          <oa:mapZoom>17</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.354141" lon="9.393339">
+        <ele>722.9538</ele>
+      </trkpt>
+      <trkpt lat="48.353065" lon="9.374971">
+        <ele>742.29425</ele>
+      </trkpt>
+      <trkpt lat="48.353628" lon="9.374059">
+        <ele>743.80859</ele>
+      </trkpt>
+      <trkpt lat="48.354982" lon="9.373995">
+        <ele>742.53741</ele>
+      </trkpt>
+      <trkpt lat="48.357968" lon="9.374885">
+        <ele>729.54518</ele>
+      </trkpt>
+      <trkpt lat="48.361032" lon="9.38276">
+        <ele>728.13997</ele>
+      </trkpt>
+      <trkpt lat="48.363683" lon="9.385121">
+        <ele>730.65705</ele>
+      </trkpt>
+      <trkpt lat="48.364538" lon="9.385775">
+        <ele>730.35795</ele>
+      </trkpt>
+      <trkpt lat="48.364916" lon="9.387653">
+        <ele>728.88448</ele>
+      </trkpt>
+      <trkpt lat="48.364781" lon="9.38953">
+        <ele>728.77683</ele>
+      </trkpt>
+      <trkpt lat="48.362757" lon="9.391472">
+        <ele>729.36518</ele>
+      </trkpt>
+      <trkpt lat="48.360092" lon="9.392813">
+        <ele>734.63536</ele>
+      </trkpt>
+      <trkpt lat="48.359871" lon="9.390317">
+        <ele>734.25353</ele>
+      </trkpt>
+      <trkpt lat="48.358403" lon="9.390614">
+        <ele>744.19696</ele>
+      </trkpt>
+      <trkpt lat="48.358118" lon="9.391526">
+        <ele>744.66406</ele>
+      </trkpt>
+      <trkpt lat="48.357291" lon="9.391805">
+        <ele>742.15619</ele>
+      </trkpt>
+      <trkpt lat="48.356001" lon="9.391193">
+        <ele>732.82294</ele>
+      </trkpt>
+      <trkpt lat="48.354766" lon="9.394029">
+        <ele>720.90811</ele>
+        <name>48.354766,9.394029</name>
+        <extensions>
+          <oa:mapZoom>17</oa:mapZoom>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

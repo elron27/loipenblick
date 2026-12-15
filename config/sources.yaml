@@ -1706,7 +1706,7 @@ quellen:
     base_url: https://www.zwei-seen-land.de
     art: portal
     rang: 2
-    strecke_hinweis: "Die Seite des Zwei-Seen-Lands nennt keinen Streckenverlauf."
+    strecke_hinweis: "Streckenverlauf aus dem GPX-Download der Tourenseite (Tourist Information Kochel)."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-30, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "Tourenseiten der Tourist Information Kochel; Erlaubnis noch nicht angefragt"}
     config:

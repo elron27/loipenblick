@@ -68,6 +68,10 @@ class FixtureFetcher:
         self.abgerufen.append(url)
         # http und https gleich behandeln (loipenportal.de und biosphaere-alb.com laufen ueber http, die Attrappe ruft https)
         pfad = url.split("://", 1)[-1][len(self.base_url.split("://", 1)[-1]):].strip("/")
+        if "psmanaged.com/" in url:  # GPX-Dateien des Zwei-Seen-Lands liegen im Speicher des Seitenbetreibers
+            pfad = url.split("psmanaged.com/", 1)[1]
+        if url.startswith("https://mein.toubiz.de/"):  # GPX-Dateien von muensingen.com liegen beim toubiz-Dienst
+            pfad = url.split("mein.toubiz.de/", 1)[1]
         if pfad in self.ersetze:
             return self.ersetze[pfad]
         if pfad in self.seiten:
@@ -156,7 +160,9 @@ SEITEN_QUELLEN = {
     # 11.12.2026: Lenggries/Jachenau
     "lenggries": {"aktiv/winter/schneebericht": "2026-12-11/schneebericht.html"},
     "zwei-seen-land": {"a-loipe-kochel-a-see": "2026-11-30/a-loipe-kochel-a-see.html",
-                       "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
+                       "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html",
+                          "media/gpx_addressbase_194.gpx": "2026-11-30/gpx_addressbase_194.gpx",
+                          "media/gpx_addressbase_195.gpx": "2026-11-30/gpx_addressbase_195.gpx"},
     # P49 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
     "freudenstadt-loipen": {"": "2026-12-02/index.html"},
     "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html",
@@ -169,7 +175,10 @@ SEITEN_QUELLEN = {
     "muensingen": {"aktivitaeten/winter/langlaufloipen-1": "2026-12-10/langlaufloipen.html",
                    "aktivitaeten/winter/langlaufloipen-1?page=2": "2026-12-10/langlaufloipen-p2.html",
                    **{f"tour/{f.stem}": f"2026-12-10/touren/{f.name}"
-                      for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-10" / "touren").glob("*.html"))}},
+                      for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-10" / "touren").glob("*.html"))},
+                    # 15.12.2026: GPX-Dateien der Detailseiten (Dateiname = Kennung__Pruefsumme)
+                    **{f"api/v1/file/{f.stem.replace('__', '/')}/view": f"2026-12-15/gpx/{f.name}"
+                       for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-15" / "gpx").glob("*.gpx"))}},
     # P48 (02.12.2026): Loipenportal
     "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html",
                     "schwarzwald": "2026-12-12/schwarzwald.html",  # 12.12.2026 Suedschwarzwald

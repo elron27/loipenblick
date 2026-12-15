@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>Hohenstein: Ödenwaldstetten - Loipe 1</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig / - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344632"/>
+    <time>2021-10-08T12:08:42.201</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Hohenstein: Ödenwaldstetten - Loipe 1</name>
+    <desc>Die klassische Langlaufloipe führt über den Erdbeer-, den Linsen- und den Geißberg. Es geht entlang am Waldrand oder auf freien Feldern.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.347915" lon="9.379188">
+        <ele>745.0114</ele>
+        <name>48.347915,9.379188</name>
+        <extensions>
+          <oa:mapZoom>18</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.348242" lon="9.382428">
+        <ele>750.67057</ele>
+      </trkpt>
+      <trkpt lat="48.348192" lon="9.383382">
+        <ele>755.16649</ele>
+      </trkpt>
+      <trkpt lat="48.349568" lon="9.385389">
+        <ele>748.77495</ele>
+      </trkpt>
+      <trkpt lat="48.349447" lon="9.387697">
+        <ele>749.37598</ele>
+      </trkpt>
+      <trkpt lat="48.349412" lon="9.390771">
+        <ele>740.84891</ele>
+      </trkpt>
+      <trkpt lat="48.350203" lon="9.394768">
+        <ele>732.87648</ele>
+      </trkpt>
+      <trkpt lat="48.350192" lon="9.397718">
+        <ele>750.56502</ele>
+      </trkpt>
+      <trkpt lat="48.350556" lon="9.406038">
+        <ele>766.56124</ele>
+      </trkpt>
+      <trkpt lat="48.34629" lon="9.410335">
+        <ele>788.20737</ele>
+      </trkpt>
+      <trkpt lat="48.345652" lon="9.411891">
+        <ele>788.43406</ele>
+      </trkpt>
+      <trkpt lat="48.343334" lon="9.414021">
+        <ele>792.41259</ele>
+      </trkpt>
+      <trkpt lat="48.341548" lon="9.414493">
+        <ele>786.97958</ele>
+      </trkpt>
+      <trkpt lat="48.341138" lon="9.414552">
+        <ele>790.81252</ele>
+      </trkpt>
+      <trkpt lat="48.332918" lon="9.404971">
+        <ele>775.22777</ele>
+      </trkpt>
+      <trkpt lat="48.333239" lon="9.401334">
+        <ele>763.50997</ele>
+      </trkpt>
+      <trkpt lat="48.334804" lon="9.399864">
+        <ele>770.85253</ele>
+      </trkpt>
+      <trkpt lat="48.335663" lon="9.398287">
+        <ele>766.90896</ele>
+      </trkpt>
+      <trkpt lat="48.336633" lon="9.395926">
+        <ele>761.82398</ele>
+      </trkpt>
+      <trkpt lat="48.336996" lon="9.395369">
+        <ele>758.32936</ele>
+      </trkpt>
+      <trkpt lat="48.337613" lon="9.395358">
+        <ele>756.76461</ele>
+      </trkpt>
+      <trkpt lat="48.338401" lon="9.395272">
+        <ele>757.09268</ele>
+      </trkpt>
+      <trkpt lat="48.338622" lon="9.393791">
+        <ele>755.42773</ele>
+      </trkpt>
+      <trkpt lat="48.343266" lon="9.386051">
+        <ele>762.25793</ele>
+      </trkpt>
+      <trkpt lat="48.344781" lon="9.384785">
+        <ele>772.28048</ele>
+      </trkpt>
+      <trkpt lat="48.348196" lon="9.383392">
+        <ele>755.20978</ele>
+      </trkpt>
+      <trkpt lat="48.348196" lon="9.383392">
+        <ele>755.20978</ele>
+        <name>48.348196,9.383392</name>
+        <extensions>
+          <oa:mapZoom>18</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.348235" lon="9.382421">
+        <ele>750.62587</ele>
+      </trkpt>
+      <trkpt lat="48.348235" lon="9.382421">
+        <ele>750.62587</ele>
+        <name>48.348235,9.382421</name>
+        <extensions>
+          <oa:mapZoom>18</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.347921" lon="9.379197">
+        <ele>745.00907</ele>
+        <name>48.347921,9.379197</name>
+        <extensions>
+          <oa:mapZoom>18</oa:mapZoom>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

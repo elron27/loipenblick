@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>St. Johann: Auental-Loipe</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344297"/>
+    <time>2021-10-06T12:52:09.100</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>St. Johann: Auental-Loipe</name>
+    <desc>Die klassische Langlauf-Loipe führt durch das bekannte Auental im Upfinger Ried. Hier können Sie nicht nur im Sommer die schöne Alblandschaft bewundern, im Winter verwandelt sich das Tal in ein wahres Wunderland. Auf der Auental-Loipe können Sie einfach nur genießen.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.448555" lon="9.400516">
+        <ele>704.97644</ele>
+        <name>48.448555,9.400516</name>
+        <extensions>
+          <oa:mapZoom>19</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.448484" lon="9.401529">
+        <ele>706.75198</ele>
+      </trkpt>
+      <trkpt lat="48.449116" lon="9.401509">
+        <ele>706.57256</ele>
+      </trkpt>
+      <trkpt lat="48.450163" lon="9.40149">
+        <ele>707.76345</ele>
+      </trkpt>
+      <trkpt lat="48.450786" lon="9.401785">
+        <ele>709.78736</ele>
+      </trkpt>
+      <trkpt lat="48.451657" lon="9.402204">
+        <ele>711.02398</ele>
+      </trkpt>
+      <trkpt lat="48.452581" lon="9.402655">
+        <ele>712.34002</ele>
+      </trkpt>
+      <trkpt lat="48.453949" lon="9.403336">
+        <ele>714.74006</ele>
+      </trkpt>
+      <trkpt lat="48.454351" lon="9.404798">
+        <ele>717.54807</ele>
+      </trkpt>
+      <trkpt lat="48.453967" lon="9.405844">
+        <ele>723.00888</ele>
+      </trkpt>
+      <trkpt lat="48.452831" lon="9.406828">
+        <ele>726.12569</ele>
+      </trkpt>
+      <trkpt lat="48.450967" lon="9.406211">
+        <ele>732.49644</ele>
+      </trkpt>
+      <trkpt lat="48.450108" lon="9.405999">
+        <ele>731.11943</ele>
+      </trkpt>
+      <trkpt lat="48.448943" lon="9.406477">
+        <ele>728.59626</ele>
+      </trkpt>
+      <trkpt lat="48.448002" lon="9.408494">
+        <ele>727.58079</ele>
+      </trkpt>
+      <trkpt lat="48.447008" lon="9.410124">
+        <ele>731.42459</ele>
+      </trkpt>
+      <trkpt lat="48.446154" lon="9.411189">
+        <ele>732.9459</ele>
+      </trkpt>
+      <trkpt lat="48.444962" lon="9.411448">
+        <ele>728.10732</ele>
+      </trkpt>
+      <trkpt lat="48.443711" lon="9.411281">
+        <ele>723.32405</ele>
+      </trkpt>
+      <trkpt lat="48.440324" lon="9.409958">
+        <ele>737.3272</ele>
+      </trkpt>
+      <trkpt lat="48.439606" lon="9.40883">
+        <ele>739.07473</ele>
+      </trkpt>
+      <trkpt lat="48.439155" lon="9.40767">
+        <ele>740.73048</ele>
+      </trkpt>
+      <trkpt lat="48.439539" lon="9.406927">
+        <ele>744.95603</ele>
+      </trkpt>
+      <trkpt lat="48.440014" lon="9.40726">
+        <ele>740.38993</ele>
+      </trkpt>
+      <trkpt lat="48.440387" lon="9.407439">
+        <ele>738.71605</ele>
+      </trkpt>
+      <trkpt lat="48.441084" lon="9.407662">
+        <ele>736.32966</ele>
+      </trkpt>
+      <trkpt lat="48.441913" lon="9.408003">
+        <ele>735.18905</ele>
+      </trkpt>
+      <trkpt lat="48.442105" lon="9.408056">
+        <ele>734.49047</ele>
+      </trkpt>
+      <trkpt lat="48.442726" lon="9.408024">
+        <ele>735.24967</ele>
+      </trkpt>
+      <trkpt lat="48.442943" lon="9.40811">
+        <ele>734.60368</ele>
+      </trkpt>
+      <trkpt lat="48.4434" lon="9.408402">
+        <ele>730.94494</ele>
+      </trkpt>
+      <trkpt lat="48.443728" lon="9.408545">
+        <ele>728.43657</ele>
+      </trkpt>
+      <trkpt lat="48.444443" lon="9.408668">
+        <ele>723.1342</ele>
+      </trkpt>
+      <trkpt lat="48.445161" lon="9.408805">
+        <ele>719.21129</ele>
+      </trkpt>
+      <trkpt lat="48.445307" lon="9.408791">
+        <ele>718.62128</ele>
+      </trkpt>
+      <trkpt lat="48.446223" lon="9.407985">
+        <ele>716.43181</ele>
+      </trkpt>
+      <trkpt lat="48.446881" lon="9.407343">
+        <ele>714.84871</ele>
+      </trkpt>
+      <trkpt lat="48.447055" lon="9.407147">
+        <ele>714.51258</ele>
+      </trkpt>
+      <trkpt lat="48.44723" lon="9.406882">
+        <ele>714.04241</ele>
+      </trkpt>
+      <trkpt lat="48.447477" lon="9.406506">
+        <ele>713.53489</ele>
+      </trkpt>
+      <trkpt lat="48.447571" lon="9.40627">
+        <ele>713.58247</ele>
+      </trkpt>
+      <trkpt lat="48.447917" lon="9.404841">
+        <ele>710.95352</ele>
+      </trkpt>
+      <trkpt lat="48.448196" lon="9.40365">
+        <ele>709.70072</ele>
+      </trkpt>
+      <trkpt lat="48.448307" lon="9.403049">
+        <ele>708.83758</ele>
+      </trkpt>
+      <trkpt lat="48.448482" lon="9.401529">
+        <ele>706.75398</ele>
+      </trkpt>
+      <trkpt lat="48.448482" lon="9.401529">
+        <ele>706.75398</ele>
+        <name>48.448482,9.401529</name>
+        <extensions>
+          <oa:mapZoom>19</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.448555" lon="9.400523">
+        <ele>704.98689</ele>
+        <name>48.448555,9.400523</name>
+        <extensions>
+          <oa:mapZoom>19</oa:mapZoom>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

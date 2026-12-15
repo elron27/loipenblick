@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>Münsingen: Ziegelhäuser-Loipe</name>
+    <author>
+      <name>Touristik Information Münsingen - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/8982894"/>
+    <time>2021-10-08T16:34:05.673</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Münsingen: Ziegelhäuser-Loipe</name>
+    <desc>Die Ziegelhäuser-Loipe in Münsingen ist knapp einen Kilometer lang, ohne Steigung und damit ideal für Skater, die gezielt trainieren wollen oder ihre Technik verbessern möchten.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.400275" lon="9.494923">
+        <ele>723.2943</ele>
+      </trkpt>
+      <trkpt lat="48.40207" lon="9.493132">
+        <ele>717.89455</ele>
+      </trkpt>
+      <trkpt lat="48.40207" lon="9.493132">
+        <ele>717.89455</ele>
+      </trkpt>
+      <trkpt lat="48.401528" lon="9.491007">
+        <ele>721.70105</ele>
+      </trkpt>
+      <trkpt lat="48.401528" lon="9.491007">
+        <ele>721.70105</ele>
+      </trkpt>
+      <trkpt lat="48.399456" lon="9.493572">
+        <ele>725.76487</ele>
+      </trkpt>
+      <trkpt lat="48.399456" lon="9.493572">
+        <ele>725.76487</ele>
+      </trkpt>
+      <trkpt lat="48.400275" lon="9.494923">
+        <ele>723.2943</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
