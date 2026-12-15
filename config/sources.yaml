@@ -2060,7 +2060,7 @@ quellen:
     base_url: https://www.muensingen.com
     art: portal
     rang: 3
-    strecke_hinweis: "Die Loipenseiten von muensingen.com bieten einen GPX-Download, der Verlauf wird nicht uebernommen."
+    strecke_hinweis: "Streckenverlauf aus dem GPX-Download der Loipenseite auf muensingen.com."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-10, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /neos/; Status je Loipe auf der Detailseite (toubiz); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-muensingen.md"}
     config:
