@@ -193,7 +193,7 @@ quellen:
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28,
               erlaubnis: liegt_vor, beleg: docs/erlaubnisse/sachrang-2026-12-09.md,
-              bedingung: "Quellenangabe (Name und Link); Antwort 09.12. von Stefan als Zustimmung gewertet"}
+              bedingung: "Quellenangabe (Name und Link); ausdrückliche Zustimmung 14.12. bis auf weiteres"}
     config:
       report_path: /schneebericht-sachrang
       default_gebiet: sachrang
@@ -1602,7 +1602,7 @@ quellen:
     art: portal
     rang: 2
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Erlaubnis-Mail noch nicht verschickt"}
+              hinweis: "Antwort 14.12.2026 (M. Helldoerfer, Tourismuszentrale Fraenkische Schweiz): KEINE Absage: nutzen den tourinfra-Loipenbericht nicht (sehr wenige Schneetage), haben also keine eigenen Daten und keine Schnittstelle. Eigene Funde von uns duerfen genutzt werden (Stefan 15.12.). Quelle bleibt nur_test, weil der tourinfra-Abruf kein Betreiberbericht ist"}
     config:
       json_path: /inc/ajax.php?ajaxtype=getLoipenmanager
       default_gebiet: graefenberg

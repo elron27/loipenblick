@@ -25,6 +25,7 @@ from xml.sax.saxutils import escape as xml_escape
 from zoneinfo import ZoneInfo
 
 from loipen.details import MERKMALE
+from loipen.generator import ansicht
 
 BERLIN = ZoneInfo("Europe/Berlin")
 LAND = {"DE": "Deutschland", "AT": "Österreich", "IT": "Italien", "CH": "Schweiz", "LI": "Liechtenstein"}
@@ -281,7 +282,12 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                                        "dazu Parken und Strecke."),
                     "werte": {
                         "l": l, "g": g, "gpfad": gp, "region": region, "wort": WORT.get(l["status"], l["status"]),
-                        "stand": stand_text(l), "fakten": fk, "merkmale": merkmale(l), "app": f"#/loipe/{l['id']}",
+                        "app": f"#/loipe/{l['id']}",
+                        "symbol": ansicht.SYMBOL.get(l["status"], ""), "kacheln": ansicht.kacheln(l),
+                        "status_quelle": WORT.get(l.get("status_laut_quelle"), ""), "hinweis": ansicht.hinweis(l),
+                        "details": ansicht.details(l, MERKMALE), "anreise": ansicht.anreise(l, g),
+                        "quelle_stand": ansicht.quelle_stand(l),
+                        "navi": lambda lat, lon: f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}",
                         "geschwister": [{"name": x["name"], "pfad": l_pfad[x["id"]],
                                          "wort": WORT.get(x["status"], x["status"]), "status": x["status"]}
                                         for x in loipen if x["id"] != l["id"]][:12],
