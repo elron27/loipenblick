@@ -63,6 +63,20 @@ def test_b28_verbindungsabbruch_wird_mit_wartezeit_wiederholt():
 
 
 @pytest.mark.req("B28", ak=1)
+def test_b28_read_timeout_wird_wiederholt_hall_wattens_13_12():
+    """Betriebspruefer 13.12.2026: Hall-Wattens lief einmal in ReadTimeout (danach wieder ok). Ein Aussetzer wird wiederholt."""
+    def handler(request, n):
+        if n == 1:
+            raise httpx.ReadTimeout("The read operation timed out", request=request)
+        return httpx.Response(200, text="ok")
+
+    f, uhr, anfragen = fetcher_mit(handler)
+    assert f.get("https://www.hall-wattens.at/de/langlaufen.html") == "ok"
+    assert anfragen.count("/de/langlaufen.html") == 2
+    assert max(uhr.pausen) >= 1
+
+
+@pytest.mark.req("B28", ak=1)
 def test_b28_nach_drei_versuchen_kommt_der_fehler_zum_aufrufer():
     def handler(request, n):
         raise httpx.ConnectError("Verbindung abgelehnt", request=request)
