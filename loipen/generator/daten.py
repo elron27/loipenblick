@@ -41,6 +41,10 @@ def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
     return verlauf
 
 
+HINWEIS_BETREIBER = "Hinweis des Betreibers"
+HINWEIS_OHNE_ZUSTAND = "Hinweis der Quelle, ohne aktuellen Zustand (Status deshalb unbekannt)"
+
+
 def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: datetime, stale_days: int) -> dict:
     z = zustaende[-1] if zustaende else None
     alter_h = (jetzt - z.zuletzt_bestaetigt_at).total_seconds() / 3600 if z else None
@@ -80,6 +84,10 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
         # P41: Hinweis und Sperrgrund des Betreibers, Schneehoehe am Berg
         "hinweis": z.hinweis if z and not zu_alt else None,
         "sperrgrund": z.sperrgrund if z and not zu_alt else None,
+        # Ein Hinweis ohne aktuellen Zustand ("geschlossen bis Saison 2026/27", Stand Maerz) widerspricht sonst dem
+        # Status "Unbekannt": die Ueberschrift sagt, dass er nicht fuer heute gilt (Anzeige in App und statischer Seite)
+        "hinweis_titel": HINWEIS_OHNE_ZUSTAND if z and not zu_alt and z.status == Status.UNBEKANNT.value
+                         and (z.hinweis or z.sperrgrund) else HINWEIS_BETREIBER,
         "schneehoehe_berg_cm": z.schneehoehe_berg_cm if z and not zu_alt else None,
         # U49, D21: Stammdaten mit Herkunft
         "details": _details(loipe),
