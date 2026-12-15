@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd http://www.outdooractive.com/GPX/Extensions/1 https://www.outdooractive.com/schema/gpx_extensions.xsd">
+  <metadata>
+    <name>Schonach-Weltcuploipe</name>
+    <author>
+      <name>Tourist Information Schönwald - Hochschwarzwald</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/801403575"/>
+    <time>2026-12-11T22:54:40.196Z</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Schonach-Weltcuploipe</name>
+    <desc>Eine höchst anspruchsvolle Runde, die auch den Nordischen Kombinierer:innen beim Schwarzwaldpokal alles abverlangt.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.131969" lon="8.194406">
+        <ele>983.62011</ele>
+        <name>Schonach-Weltcuploipe</name>
+        <desc>Autor: Schonach</desc>
+      </trkpt>
+      <trkpt lat="48.131933" lon="8.194073">
+        <ele>983.92744</ele>
+      </trkpt>
+      <trkpt lat="48.131919" lon="8.193709">
+        <ele>984.03972</ele>
+      </trkpt>
+      <trkpt lat="48.131896" lon="8.193246">
+        <ele>983.71554</ele>
+      </trkpt>
+      <trkpt lat="48.131881" lon="8.192924">
+        <ele>983.06254</ele>
+      </trkpt>
+      <trkpt lat="48.131826" lon="8.192582">
+        <ele>982.51485</ele>
+      </trkpt>
+      <trkpt lat="48.131762" lon="8.192239">
+        <ele>982.19576</ele>
+      </trkpt>
+      <trkpt lat="48.131633" lon="8.192121">
+        <ele>981.58993</ele>
+      </trkpt>
+      <trkpt lat="48.131325" lon="8.1924">
+        <ele>979.02815</ele>
+      </trkpt>
+      <trkpt lat="48.130967" lon="8.192722">
+        <ele>974.87966</ele>
+      </trkpt>
+      <trkpt lat="48.130473" lon="8.193011">
+        <ele>969.63705</ele>
+      </trkpt>
+      <trkpt lat="48.130344" lon="8.193279">
+        <ele>968.69992</ele>
+      </trkpt>
+      <trkpt lat="48.130251" lon="8.193623">
+        <ele>967.73386</ele>
+      </trkpt>
+      <trkpt lat="48.130236" lon="8.193869">
+        <ele>967.05962</ele>
+      </trkpt>
+      <trkpt lat="48.130222" lon="8.194105">
+        <ele>966.18876</ele>
+      </trkpt>
+      <trkpt lat="48.130215" lon="8.194331">
+        <ele>965.81494</ele>
+      </trkpt>
+      <trkpt lat="48.130129" lon="8.194492">
+        <ele>965.82195</ele>
+      </trkpt>
+      <trkpt lat="48.129971" lon="8.194577">
+        <ele>965.20394</ele>
+      </trkpt>
+      <trkpt lat="48.129857" lon="8.194653">
+        <ele>965.76975</ele>
+      </trkpt>
+      <trkpt lat="48.129728" lon="8.19491">
+        <ele>965.51502</ele>
+      </trkpt>
+      <trkpt lat="48.129592" lon="8.19491">
+        <ele>967.43905</ele>
+      </trkpt>
+      <trkpt lat="48.129449" lon="8.194846">
+        <ele>969.23869</ele>
+      </trkpt>
+      <trkpt lat="48.129335" lon="8.194793">
+        <ele>969.73105</ele>
+      </trkpt>
+      <trkpt lat="48.129031" lon="8.194619">
+        <ele>971.92753</ele>
+      </trkpt>
+      <trkpt lat="48.12873" lon="8.194297">
+        <ele>976.18644</ele>
+      </trkpt>
+      <trkpt lat="48.128544" lon="8.194169">
+        <ele>979.12396</ele>
+      </trkpt>
+      <trkpt lat="48.128372" lon="8.193997">
+        <ele>983.02964</ele>
+      </trkpt>
+      <trkpt lat="48.128358" lon="8.19346">
+        <ele>990.14747</ele>
+      </trkpt>
+      <trkpt lat="48.12863" lon="8.193096">
+        <ele>986.94767</ele>
+      </trkpt>
+      <trkpt lat="48.128974" lon="8.193289">
+        <ele>979.62407</ele>
+      </trkpt>
+      <trkpt lat="48.129174" lon="8.193418">
+        <ele>975.74031</ele>
+      </trkpt>
+      <trkpt lat="48.129461" lon="8.193632">
+        <ele>971.81933</ele>
+      </trkpt>
+      <trkpt lat="48.129819" lon="8.194276">
+        <ele>966.66064</ele>
+      </trkpt>
+      <trkpt lat="48.130079" lon="8.193902">
+        <ele>967.17368</ele>
+      </trkpt>
+      <trkpt lat="48.130036" lon="8.19329">
+        <ele>970.37813</ele>
+      </trkpt>
+      <trkpt lat="48.129549" lon="8.192775">
+        <ele>974.42417</ele>
+      </trkpt>
+      <trkpt lat="48.129019" lon="8.192067">
+        <ele>983.94683</ele>
+      </trkpt>
+      <trkpt lat="48.128783" lon="8.191745">
+        <ele>989.45799</ele>
+      </trkpt>
+      <trkpt lat="48.128403" lon="8.19137">
+        <ele>1001.21713</ele>
+      </trkpt>
+      <trkpt lat="48.128475" lon="8.191166">
+        <ele>1001.06438</ele>
+      </trkpt>
+      <trkpt lat="48.12869" lon="8.191144">
+        <ele>995.90724</ele>
+      </trkpt>
+      <trkpt lat="48.129112" lon="8.190394">
+        <ele>995.12993</ele>
+      </trkpt>
+      <trkpt lat="48.129399" lon="8.189943">
+        <ele>993.89013</ele>
+      </trkpt>
+      <trkpt lat="48.129692" lon="8.189728">
+        <ele>991.98586</ele>
+      </trkpt>
+      <trkpt lat="48.129871" lon="8.189943">
+        <ele>989.11342</ele>
+      </trkpt>
+      <trkpt lat="48.129871" lon="8.190211">
+        <ele>987.0258</ele>
+      </trkpt>
+      <trkpt lat="48.129821" lon="8.190565">
+        <ele>985.95608</ele>
+      </trkpt>
+      <trkpt lat="48.129742" lon="8.191026">
+        <ele>984.46663</ele>
+      </trkpt>
+      <trkpt lat="48.129728" lon="8.191338">
+        <ele>982.76898</ele>
+      </trkpt>
+      <trkpt lat="48.130036" lon="8.191595">
+        <ele>977.4475</ele>
+      </trkpt>
+      <trkpt lat="48.130215" lon="8.191552">
+        <ele>976.14412</ele>
+      </trkpt>
+      <trkpt lat="48.130279" lon="8.191327">
+        <ele>978.36334</ele>
+      </trkpt>
+      <trkpt lat="48.130272" lon="8.190887">
+        <ele>982.19726</ele>
+      </trkpt>
+      <trkpt lat="48.130215" lon="8.190286">
+        <ele>987.87288</ele>
+      </trkpt>
+      <trkpt lat="48.130387" lon="8.190147">
+        <ele>989.60792</ele>
+      </trkpt>
+      <trkpt lat="48.130551" lon="8.190361">
+        <ele>988.19599</ele>
+      </trkpt>
+      <trkpt lat="48.130602" lon="8.190844">
+        <ele>984.7627</ele>
+      </trkpt>
+      <trkpt lat="48.130537" lon="8.191391">
+        <ele>978.9183</ele>
+      </trkpt>
+      <trkpt lat="48.130108" lon="8.191831">
+        <ele>975.79091</ele>
+      </trkpt>
+      <trkpt lat="48.129621" lon="8.191938">
+        <ele>980.52795</ele>
+      </trkpt>
+      <trkpt lat="48.129499" lon="8.192228">
+        <ele>978.54423</ele>
+      </trkpt>
+      <trkpt lat="48.129477" lon="8.192411">
+        <ele>977.89857</ele>
+      </trkpt>
+      <trkpt lat="48.129635" lon="8.192657">
+        <ele>975.59264</ele>
+      </trkpt>
+      <trkpt lat="48.129785" lon="8.192797">
+        <ele>975.28731</ele>
+      </trkpt>
+      <trkpt lat="48.130014" lon="8.192915">
+        <ele>973.37426</ele>
+      </trkpt>
+      <trkpt lat="48.130279" lon="8.192925">
+        <ele>971.0495</ele>
+      </trkpt>
+      <trkpt lat="48.130645" lon="8.192797">
+        <ele>970.9853</ele>
+      </trkpt>
+      <trkpt lat="48.131754" lon="8.191863">
+        <ele>982.44469</ele>
+      </trkpt>
+      <trkpt lat="48.131912" lon="8.192196">
+        <ele>982.86856</ele>
+      </trkpt>
+      <trkpt lat="48.132005" lon="8.194427">
+        <ele>983.7206</ele>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

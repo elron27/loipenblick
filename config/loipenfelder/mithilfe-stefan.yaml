@@ -1,0 +1,34 @@
+# Handschicht der Mitmach-Seite (E-47): Angaben, die Stefan von Hand ergaenzt hat. Jede Angabe nennt Quelle
+# (url oder hinweis) und Pruefdatum je Feld (belege). Erzeugt von scripts/mithilfe_uebernehmen.py, nicht von Hand
+# aendern; die Quellen prueft scripts/mithilfe_nachpruefung.py regelmaessig. Fuellt nur Luecken
+# (loipen/loipenfelder.py), was die Quelle selbst liefert, gilt weiter.
+quellen:
+  hochschwarzwald:
+    fernskiwanderweg-schonach-belchen-6d9f93d0ac:
+      belege:
+        gpx_datei:
+          geprueft_am: '2026-12-15'
+          hinweis: Outdooractive 805936724, Hochschwarzwald Tourismus (Betreiber)
+          url: https://www.outdooractive.com/r/805936724
+      gpx_datei: gpx/hochschwarzwald-fernskiwanderweg-schonach-belchen-6d9f93d0ac.gpx
+    schonach-vogte-loipe-1d183b3256:
+      belege:
+        gpx_datei:
+          geprueft_am: '2026-12-15'
+          hinweis: Outdooractive 813115773, Tourist Information Schönwald - Hochschwarzwald (Betreiber)
+          url: https://www.outdooractive.com/r/813115773
+      gpx_datei: gpx/hochschwarzwald-schonach-vogte-loipe-1d183b3256.gpx
+    schonach-weltcuploipe-80e902d000:
+      belege:
+        gpx_datei:
+          geprueft_am: '2026-12-15'
+          hinweis: Outdooractive 801403575, Tourist Information Schönwald - Hochschwarzwald (Betreiber)
+          url: https://www.outdooractive.com/r/801403575
+      gpx_datei: gpx/hochschwarzwald-schonach-weltcuploipe-80e902d000.gpx
+    trimmstrecke-20734665ce:
+      belege:
+        gpx_datei:
+          geprueft_am: '2026-12-15'
+          hinweis: Outdooractive 801403590, Tourist Information Schönwald - Hochschwarzwald (Betreiber), Autor Furtwangen
+          url: https://www.outdooractive.com/r/801403590
+      gpx_datei: gpx/hochschwarzwald-trimmstrecke-20734665ce.gpx
