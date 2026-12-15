@@ -135,6 +135,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] 5. Kurz melden „Bing ist eingerichtet“. Dann hakt der Koordinator ab. Neue und geänderte Seiten meldet das NAS danach selbst über IndexNow.
 
 **B. Nach etwa einer Woche (ab 17.12.), je 10 Min**
+**Search Console am 15.12. (Claude gelesen):** Sitemap „Erfolgreich“, 2.316 erkannte Seiten, zuletzt gelesen 15.12. Indexierung: 0 indexiert, 47 nicht indexiert (44 „Gecrawlt – zurzeit nicht indexiert“, je 1 noindex, Duplikat, Weiterleitung). 3 Klicks aus der Websuche (9.–13.12.). Für eine neue Domain nach 3 Tagen normal; Wiederholung ab 22.12.
 - [ ] 6. Search Console › „Seiten“: Wie viele Seiten sind aufgenommen? Ziel etwa 600; der Rest hat bewusst `noindex`, weil zu wenig Angaben. Zahl und Auffälligkeiten (Fehler, „Gefunden, zurzeit nicht indexiert“) in den Thread schreiben.
 - [ ] 7. Search Console › Sitemaps: Status „Erfolgreich“? Sonst Meldung in den Thread.
 - [ ] 8. Bing Webmaster › Sitemaps und „Gefundene URLs“ ansehen, gleiche Zahl in den Thread.
