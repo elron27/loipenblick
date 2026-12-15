@@ -31,10 +31,10 @@
 # (erledigt) osm --region drei-zinnen --region eggental --region eisacktal-wipptal --region groeden-seiser-alm --region pustertal --region vinschgau-meran --region cortina-comelico --region basel-jura --region berner-oberland --region freiburg --region davos-klosters --region engadin --region graubuenden --region jura-drei-seen-land --region ostschweiz --region tessin --region waadtlaender-alpen --region goms --region wallis --region zentralschweiz --region zuercher-oberland --region liechtenstein
 
 # Lauf 20 (15.12.2026, GPX-Plan C): OSM-Strecken ohne Namen nach Lage und Laenge (loipen/osmstrecke.py), je Auszug ein eigener Arbeitsordner
-osm-strecken --auszug austria --arbeitsordner .osm-strecken-at
-osm-strecken --auszug bayern --arbeitsordner .osm-strecken-by
-osm-strecken --auszug baden-wuerttemberg --arbeitsordner .osm-strecken-bw
-osm-strecken --auszug switzerland --auszug liechtenstein --auszug italien-nordost --arbeitsordner .osm-strecken-ch
+# (erledigt, 30 Treffer von 727) osm-strecken --auszug austria --arbeitsordner .osm-strecken-at
+# (offen, Geofabrik-Download vom Runner am 15.12. verweigert) osm-strecken --auszug bayern --arbeitsordner .osm-strecken-by
+# (offen, Geofabrik-Download vom Runner am 15.12. verweigert) osm-strecken --auszug baden-wuerttemberg --arbeitsordner .osm-strecken-bw
+# (offen, Geofabrik-Download vom Runner am 15.12. verweigert) osm-strecken --auszug switzerland --auszug liechtenstein --auszug italien-nordost --arbeitsordner .osm-strecken-ch
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
 # Lauf 14 (09.12.2026, D28, Nordbayern): OSM-Wege den Loipen zuordnen (Laenge, Technik, Schwierigkeit, Flutlicht, Rundkurs)
 # (erledigt) osm-loipen --auszug bayern --region bayerischer-wald --region fichtelgebirge --region fraenkische-schweiz
