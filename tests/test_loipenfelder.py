@@ -60,14 +60,19 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
         for r in h.get("keine_angabe") or []:   # ehrliche Leer-Antwort: Beleg, Datum, Felder
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("felder"), schluessel
-        if not set(h) <= {"parkgebuehr", "keine_angabe", "parkplatz_quelle"}:
+        for feld in ("gpx_datei", "gpx_url"):   # Mitmach-Handschicht: Strecke nur mit Beleg (Quelle oder Link, Datum)
+            if h.get(feld):
+                b = (h.get("belege") or {}).get(feld) or {}
+                assert (b.get("hinweis") or b.get("url")) and b.get("geprueft_am"), (schluessel, feld)
+        if not set(h) <= {"parkgebuehr", "keine_angabe", "parkplatz_quelle", "gpx_datei", "gpx_url", "belege", "notizen"}:
             assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
             assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis", "ersetze_im_gebiet"}, schluessel
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis", "ersetze_im_gebiet",
+                      "gpx_datei", "gpx_url", "belege", "notizen"}, schluessel
 
 
 @pytest.mark.req("D27", ak=[1])
