@@ -526,3 +526,134 @@ def test_d26_parkinfo_je_gebiet_auf_gebiets_und_loipenseite(seite, basis):
     assert tannheim
     seite.open(f"#/loipe/{tannheim[0]}")
     assert "Tannheimer Tal Ticket" in seite.locator("#anreise").inner_text()
+
+
+# ---------- U52: erweiterte Filter (Kosten, Hoehenmeter, Schwierigkeit) ----------
+
+class _Belege:
+    """Setzt in den ausgelieferten Regionsdateien feste Angaben fuer sechs Loipen aus sechs verschiedenen Gebieten.
+
+    rolle[i] = Loipen-ID; gebiet[i] = alle IDs des Gebiets (Gebuehren gelten je Gebiet), Rest ohne Angabe.
+    """
+
+    def __init__(self):
+        self.ids: list[int] = []
+        self.gebiet: list[set[int]] = []
+
+    def patch(self, d: dict) -> dict:
+        for g in d["gebiete"]:
+            g["loipengebuehr"] = {"eur": None, "text": None, "url": None}
+            for l in g["loipen"]:
+                l["details"] = None
+                l["schwierigkeit"] = "leicht"
+        for g in d["gebiete"]:
+            if len(self.ids) >= 6 or not g["loipen"]:
+                continue
+            i = len(self.ids)
+            l = g["loipen"][0]
+            if i == 0: g["loipengebuehr"] = {"eur": 0, "text": None, "url": None}; l["details"] = {"hoehenmeter": 40}
+            if i == 1: l["details"] = {"merkmale": ["kostenlos"], "hoehenmeter": 300}; l["schwierigkeit"] = "mittel"
+            if i == 2: g["loipengebuehr"] = {"eur": 8, "text": None, "url": None}; l["details"] = {"hoehenmeter": 120}
+            if i == 3: g["loipengebuehr"] = {"eur": 12.5, "text": None, "url": None}
+            if i == 4: l["details"] = {"hoehenmeter": 80}
+            if i == 5: l["schwierigkeit"] = "schwer"
+            self.ids.append(l["id"])
+            self.gebiet.append({x["id"] for x in g["loipen"]})
+        return d
+
+
+@pytest.fixture
+def belegt(browser, basis):
+    b = _Belege()
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE", service_workers="block")
+
+    def route(r):
+        resp = r.fetch()
+        try:
+            d = json.loads(resp.text())
+        except ValueError:
+            return r.fulfill(response=resp)
+        if isinstance(d, dict) and "gebiete" in d and "region" in d:
+            return r.fulfill(response=resp, body=json.dumps(b.patch(d)))
+        r.fulfill(response=resp)
+
+    ctx.route("**/*.json", route)
+    page = ctx.new_page()
+    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
+    yield page, b
+    ctx.close()
+
+
+def _liste_ids(page) -> set[int]:
+    return set(page.locator(".lp").evaluate_all("els => els.map(e => +e.dataset.h.split('/').pop())"))
+
+
+@pytest.mark.req("U52", ak=1)
+def test_u52_erweiterte_filter_sind_eingeklappt_und_oeffnen_bei_aktivem_filter(seite):
+    seite.open("#/loipen")
+    assert seite.locator("details#erweitert").count() == 1
+    assert seite.locator("details#erweitert").get_attribute("open") is None
+    seite.open("#/loipen?kosten=frei")
+    assert seite.locator("details#erweitert").get_attribute("open") is not None
+    seite.open("#/karte?hm=100")
+    assert seite.locator("details#erweitert").get_attribute("open") is not None
+
+
+@pytest.mark.req("U52", ak=2)
+def test_u52_kostenfilter_wertet_unbekannt_nie_als_kostenlos(belegt):
+    page, b = belegt
+    i, g = b.ids, b.gebiet
+    page.open("#/loipen?kosten=frei&sort=entfernung")
+    assert _liste_ids(page) == g[0] | {i[1]}  # 0-EUR-Gebiet und Merkmal "kostenlos"; alles ohne Angabe fehlt
+    page.open("#/loipen?kosten=10&sort=entfernung")
+    assert _liste_ids(page) == g[0] | {i[1]} | g[2]
+    page.open("#/loipen?kosten=15&sort=entfernung")
+    assert _liste_ids(page) == g[0] | {i[1]} | g[2] | g[3]
+    hinweis = page.locator("details#erweitert .fine").inner_text()
+    assert "Kosten" in hinweis and " von " in hinweis
+
+
+@pytest.mark.req("U52", ak=3)
+def test_u52_hoehenmeterfilter_blendet_loipen_ohne_angabe_aus(belegt):
+    page, b = belegt
+    ids = b.ids
+    page.open("#/loipen?hm=100&sort=entfernung")
+    treffer = _liste_ids(page)
+    assert treffer == {ids[0], ids[4]}  # 40 und 80 m; 120/300 zu hoch, alle ohne Angabe raus
+    page.open("#/loipen?hm=500&sort=entfernung")
+    assert _liste_ids(page) == {ids[0], ids[1], ids[2], ids[4]}
+
+
+@pytest.mark.req("U52", ak=4)
+def test_u52_schwierigkeit_filter_und_leicht_schalter_sind_ein_zustand(belegt):
+    page, b = belegt
+    ids = b.ids
+    page.open("#/loipen?schw=schwer&sort=entfernung")
+    assert _liste_ids(page) == {ids[5]}
+    page.open("#/loipen?schw=mittel&sort=entfernung")
+    assert _liste_ids(page) == {ids[1]}
+    page.open("#/loipen?schw=leicht")
+    assert page.get_by_role("button", name="Leicht").get_attribute("aria-pressed") == "true"
+    assert page.locator("#f-schw").input_value() == "leicht"
+    page.open("#/loipen?leicht=1")
+    assert page.locator("#f-schw").input_value() == "leicht"
+    aktion(page, lambda: page.locator("#f-schw").select_option("schwer"))
+    assert "schw=schwer" in page.url and "leicht" not in page.url
+    aktion(page, lambda: page.get_by_role("button", name="Leicht").click())
+    assert "leicht=1" in page.url and "schw=" not in page.url
+    aktion(page, lambda: page.get_by_role("button", name="Leicht").click())
+    assert "leicht" not in page.url and "schw=" not in page.url
+
+
+@pytest.mark.req("U52", ak=5)
+def test_u52_schwierigkeit_kosten_hoehenmeter_in_zeile_und_kartenauswahl(belegt):
+    page, b = belegt
+    page.open("#/loipen?kosten=15&sort=entfernung")
+    text = " ".join(page.locator(".lp .d").all_inner_texts())
+    assert "kostenlos" in text and "Tageskarte 8 €" in text and "120 Höhenmeter" in text and "mittel" in text
+    page.open("#/karte?kosten=15")
+    page.wait_for_selector(".leaflet-interactive, .leaflet-marker-icon")
+    page.evaluate("""() => { const m = [...document.querySelectorAll('.leaflet-marker-icon')].find(e => e.title); if (m) m.click(); }""")
+    if page.locator("#sel b").count():
+        auswahl = page.locator("#sel").inner_text()
+        assert any(w in auswahl for w in ("leicht", "mittel", "schwer")) and ("kostenlos" in auswahl or "Tageskarte" in auswahl)
