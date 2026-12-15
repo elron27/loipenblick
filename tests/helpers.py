@@ -159,7 +159,8 @@ SEITEN_QUELLEN = {
                        "a-loipe-walchensee": "2026-11-30/a-loipe-walchensee.html"},
     # P49 (2.12.2026): Nordschwarzwald; Kopien der Schnappschuesse aus recherche-2026-12-02/bw
     "freudenstadt-loipen": {"": "2026-12-02/index.html"},
-    "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html"},
+    "loipenportal-nordschwarzwald": {"nordschwarzwald": "2026-12-02/nordschwarzwald.html",
+                                    "data/nsw/loipen_data.js": "2026-12-15/nsw-loipen_data.js"},
     "hochschwarzwald": {"planen-buchen/touren-finden/langlauf-loipen": "2026-12-02/langlauf-loipen.html",  # P51
                         **{f"planen-buchen/touren-finden/langlauf-loipen?page={n}": f"2026-12-02/langlauf-loipen-p{n}.html"
                            for n in range(2, 13)}},
@@ -171,7 +172,10 @@ SEITEN_QUELLEN = {
                       for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-10" / "touren").glob("*.html"))}},
     # P48 (02.12.2026): Loipenportal
     "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html",
-                    "schwarzwald": "2026-12-12/schwarzwald.html"},  # 12.12.2026 Suedschwarzwald
+                    "schwarzwald": "2026-12-12/schwarzwald.html",  # 12.12.2026 Suedschwarzwald
+                    # 15.12.2026: Streckenskripte der Regionsseiten (Linienzuege, codiert)
+                    "data/sch/loipen_data.js": "2026-12-15/sch-loipen_data.js", "data/alg/loipen_data.js": "2026-12-15/alg-loipen_data.js",
+                    "data/ats/loipen_data.js": "2026-12-15/ats-loipen_data.js"},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }
