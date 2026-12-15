@@ -394,6 +394,13 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     verlauf, von = strecke[l.id]
                     verlaeufe[str(l.id)] = [[lat, lon] for lon, lat in verlauf["coordinates"]]
                     d["strecke_von"], d["strecke_hinweis"] = von, None
+                elif (hand_gpx := loipenfelder.hand_verlauf(handfelder.get((l.quelle.key, str(l.source_key))), config_dir)):
+                    # Von Stefan gelieferte GPX (GPX-Liste), mit Quelle und Datum; geht vor der OSM-Zuordnung
+                    verlaeufe[str(l.id)] = hand_gpx[0]
+                    d["strecke_von"], d["strecke_hinweis"] = hand_gpx[1], None
+                    if d["lat"] is None:
+                        d["lat"], d["lon"] = hand_gpx[0][0]
+                        d["lage_von"] = "Hand-Eintrag"
                 else:
                     # P40 AK 2: benannte OSM-Loipe, die nach Name, Lage und Laenge passt; mehrteilig als Liste von Linien
                     o = osm.strecke_fuer(d, {"name": g.name, "lat": pos[0] if pos else None,

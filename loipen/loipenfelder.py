@@ -112,6 +112,29 @@ def _namen_ohne_koordinate(pfad: str, _stand: float) -> dict:
             for p in g.get("parkplaetze_ohne_koordinate") or [] if isinstance(p, dict) and p.get("name")}
 
 
+def hand_verlauf(h: dict | None, config_dir: Path) -> tuple[list[list[float]], str] | None:
+    """Streckenverlauf aus einer von Hand gelieferten GPX-Datei (gpx/<datei> neben der Handschicht): ([[lat, lon], ...], Herkunftstext).
+
+    Nur mit Beleg (Quelle oder Link), sonst None. Fehlende oder unlesbare Datei: None, die Seite baut dann weiter ohne Strecke."""
+    rel = (h or {}).get("gpx_datei")
+    if not rel or ".." in str(rel) or Path(str(rel)).is_absolute():
+        return None
+    beleg = ((h.get("belege") or {}).get("gpx_datei")) or {}
+    herkunft = beleg.get("hinweis") or beleg.get("url")
+    pfad = Path(config_dir) / "loipenfelder" / str(rel)
+    if not herkunft or not pfad.is_file():
+        return None
+    from loipen.gpx import lies_gpx
+
+    try:
+        punkte = lies_gpx(pfad.read_text(encoding="utf-8", errors="replace"))
+    except (OSError, ValueError):
+        return None
+    if len(punkte) < 2:
+        return None
+    return punkte, f"Hand-Eintrag (Quelle: {herkunft}, geprüft am {beleg.get('geprueft_am', '?')})"
+
+
 def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, hand: dict,
              gebiet_slug: str | None = None) -> None:
     """Fuellt Luecken in d (Loipe der Seite) und vermerkt die Herkunft in d["felder_von"].

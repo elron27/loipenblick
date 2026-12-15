@@ -92,6 +92,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ## 1. Offene Aufgaben nach Priorität
 
+- [ ] **GPX-Liste abarbeiten** (15.12.2026, Stefan): In der [GPX-Liste](https://claude.ai/artifact/UAU7av8RJwiPsccQUfgfD1) stehen 1047 Loipen ohne Strecke. Stefan trägt GPX-Link oder Datei mit Quelle ein, Claude holt die Einträge aus der Sammlung `gpx`, speichert sie als JSON und führt `python scripts/gpx_liste_uebernehmen.py --datei <json> --abholen https://test.loipen-blick.de [--laden]` aus (braucht die Aktion `ziele` auf dem Webspace, also NAS-Update und Upload). Die Seite zeigt die Strecke als „Hand-Eintrag (Quelle …)“. Kein neuer `.env`-Name. Wer: `Stefan` liefert, `Claude` übernimmt. [Thread „Baue GPX-Eintragsliste“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyKSJvnLBx9dLEiu3Dgr6Dw7).
 ### Priorität 1: bis zum Livegang am 11.12.
 
 - [ ] **Plan Datenlücken umsetzen** (freigegeben von Stefan am 10.12.2026, [Plan-Doc](https://claude.ai/artifact/RvDLDRmAgnPxzLvyAVWCWc), [Kurzfassung](plan-datenluecken-2026-12-10.md)): Stufe 0 offene D28-PRs abschließen, Region-Threads bleiben pausiert (`Claude`, Koordinator). Stufe 1 erledigt (PR #152, siehe Erledigt); Stufe 2 erledigt (PR #159, siehe Erledigt). Stufe 3 Gebietsregeln nach Arbeitsliste, ein Lauf am Tag (`Claude`). Kein neuer `.env`-Name.
