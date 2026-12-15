@@ -81,8 +81,9 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [x] **GitHub: Branch-Schutz für `main` einschalten** (15.12. von Stefan eingerichtet: Pflichtchecks `pytest` und `stack`, keine Force-Pushes; ursprünglich 13.12., ca. 3 Min, Prüferplan Schritt 4; per API aus der Cloud gesperrt): github.com/elron27/loipenblick → Settings → Branches → „Add branch ruleset“ oder „Add classic branch protection rule“ für `main`: „Require a pull request before merging“ an, aber **„Require approvals“ aus** (sonst können Threads nicht selbst mergen); „Require status checks to pass“ mit `pytest` und `stack`; „Do not allow bypassing the above settings“ an; Force-Push und Löschen verboten. Threads mergen danach weiter selbst, nur eben erst bei grünen Tests. Wer: `Stefan`. [Thread „Prüfe Agenten-Struktur und Projektlücken“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy6PKMpqokPG5xW2iKZjavdZ).
 - [ ] **netcup: echte Log-Frist** im CCP nachsehen (Standard 7 Tage, `LOIPEN_LOG_TAGE`) und **PHP-Version von test.loipen-blick.de** prüfen (Mail-Abo und Meldungen laufen in PHP). [Thread „Bereite Datenschutz und Quellen-Bedingungen vor“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyThzi3MudFDrWewttLRbQyh), [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Let's Encrypt für die Hauptadresse**, „HTTP auf HTTPS“, kontakt@/service@-Weiterleitung prüfen. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
-- [ ] **Google Search Console jetzt schon anmelden** (Domain-Property, DNS-TXT im netcup-CCP, ca. 20 Min). Gefahrlos, Google nimmt dadurch nichts auf; die Sitemap folgt erst am Livegang-Tag. Checkliste 16a ohne den Sitemap-Schritt. [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
-- [ ] **Am Livegang-Tag**: Sitemap in der Search Console senden, Bing Webmaster, UptimeRobot und Healthchecks auf die Hauptadresse. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
+- [x] **Google Search Console** eingerichtet und Sitemap `sitemap.xml` gesendet (Stefan, 15.12.). [Thread „Plane Auffindbarkeit und Reichweite (SEO)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy1DksA1r9A9Qgjk81QYcwjZ).
+- [ ] **Bing Webmaster einrichten** (ca. 15 Min, Schritte unten in „SEO-Abhakliste für Stefan“). [Thread „Erstelle SEO-Abhakliste für Stefan“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyVfQasR4L3467nKUXt15b63).
+- [ ] **UptimeRobot und Healthchecks auf `https://loipen-blick.de/` umstellen.** [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **Spendenlink** (PayPal.Me), **Mail-Abo-Postfach**, **Push-Präfix**, **Rechnungsbeträge** in `config/kosten.yaml`: Schritte in Abschnitt 1 Priorität 2. [Thread „Plane Livegang der Loipen-Website“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5MRCcyBmjyEh5uYXPNmoqA).
 - [ ] **GitHub, ein Klick**: Workflow „Live-Prüfung“ unter „Actions“ einmal von Hand starten. [Thread „Prüfe Stand Livegang und Anforderungen“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyHWPTghzUXDTjC1N2szXckW).
 
@@ -119,7 +120,34 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 - [ ] **Datenschutz zu klären** ([datenschutz-und-quellen.md](datenschutz-und-quellen.md) Abschnitt 1): echte Log-Frist bei netcup im CCP nachsehen (`LOIPEN_LOG_TAGE`, Standard 7), Impressum von steiermark.com und kitzbueheler-alpen.com im Browser suchen. Wer: `Stefan`.
 - [ ] **Vor dem Umstellen auf die Hauptadresse: Testseite behalten** (B36, [Checkliste](livegang-checkliste-stefan.md) Schritt 15b). In der NAS-`.env` die bisherigen Upload-Werte der Testseite (FTP-Konto `loipentest`, Basis `/test.loipen-blick.de`) in `LOIPEN_TEST_UPLOAD_URL`, `LOIPEN_TEST_UPLOAD_PASSWORT` und `LOIPEN_TEST_URL` eintragen, erst danach `LOIPEN_UPLOAD_URL`/`LOIPEN_UPLOAD_PASSWORT` auf die Hauptadresse ändern. Image-Update vorher. Wer: `Stefan`. [Thread „Baue zweites Upload-Ziel für Testseite“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyBUveRUfAaRJ8aHc7kphyR8).
 - [ ] **Livegang freigeben** (Hauptadresse statt test., Suchmaschinen an). Nicht umkehrbar, nur auf dein Wort. Checkliste Schritt 16. Wer: `Stefan`.
-- [ ] **Am Livegang-Tag:** Google Search Console und Bing Webmaster anmelden, UptimeRobot auf Hauptadresse umstellen. Checkliste 16a–16c. Wer: `Stefan`.
+- [ ] **Suchmaschinen:** Google erledigt (15.12.), Bing offen, siehe Abhakliste unten. UptimeRobot auf Hauptadresse umstellen. Wer: `Stefan`.
+
+
+### SEO-Abhakliste für Stefan (Stand 15.12.2026)
+
+[Thread „Erstelle SEO-Abhakliste für Stefan“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyVfQasR4L3467nKUXt15b63). Geprüft am 15.12.: `loipen-blick.de` liefert `sitemap.xml` (rund 2.300 Adressen), `robots.txt` (Suchbots erlaubt, KI-Training-Bots gesperrt), die Weiterleitung entfallener Loipen (301 auf die Gebietsseite) und den IndexNow-Schlüssel. Du musst dafür nichts mehr am Webspace tun.
+
+**A. Bing Webmaster (ca. 15 Min, einmalig)**
+- [ ] 1. `https://www.bing.com/webmasters` öffnen und mit demselben Google-Konto anmelden wie bei der Search Console („Mit Google anmelden“).
+- [ ] 2. Auf der Startseite „Aus Google Search Console importieren“ wählen und Bing den Zugriff auf die Search Console erlauben.
+- [ ] 3. `loipen-blick.de` ankreuzen und „Importieren“ klicken. Die Sitemap kommt mit.
+- [ ] 4. Ausweichweg, falls der Import hängt: „Website manuell hinzufügen“, Adresse `https://loipen-blick.de/`, Bestätigung per **DNS-TXT**: Bing zeigt einen Wert, im netcup-CCP unter Domains › DNS einen Eintrag Typ `TXT`, Host `@`, Wert einfügen, speichern, in Bing „Überprüfen“ (kann bis 60 Min dauern). Den Wert nicht in den Chat schreiben. Danach links „Sitemaps“ › `https://loipen-blick.de/sitemap.xml` senden.
+- [ ] 5. Kurz melden „Bing ist eingerichtet“. Dann hakt der Koordinator ab. Neue und geänderte Seiten meldet das NAS danach selbst über IndexNow.
+
+**B. Nach etwa einer Woche (ab 17.12.), je 10 Min**
+**Search Console am 15.12. (Claude gelesen):** Sitemap „Erfolgreich“, 2.316 erkannte Seiten, zuletzt gelesen 15.12. Indexierung: 0 indexiert, 47 nicht indexiert (44 „Gecrawlt – zurzeit nicht indexiert“, je 1 noindex, Duplikat, Weiterleitung). 3 Klicks aus der Websuche (9.–13.12.). Für eine neue Domain nach 3 Tagen normal; Wiederholung ab 22.12.
+- [ ] 6. Search Console › „Seiten“: Wie viele Seiten sind aufgenommen? Ziel etwa 600; der Rest hat bewusst `noindex`, weil zu wenig Angaben. Zahl und Auffälligkeiten (Fehler, „Gefunden, zurzeit nicht indexiert“) in den Thread schreiben.
+- [ ] 7. Search Console › Sitemaps: Status „Erfolgreich“? Sonst Meldung in den Thread.
+- [ ] 8. Bing Webmaster › Sitemaps und „Gefundene URLs“ ansehen, gleiche Zahl in den Thread.
+
+**C. Beim ersten großen Schneefall**
+- [ ] 9. Entscheiden, ob Outreach (Vereine, Lokalpresse, Foren, Dankesmails mit Link-Bitte) starten soll: SEO Phasen 3–5 freigeben oder zurückstellen.
+
+**Noch in der Entwicklung offen (nichts für Stefan zu tun, nur Stand)**
+- SEO Phasen 3–5 (Themenseiten und Schneesicherheit, Outreach beim ersten Schnee, Messen mit Rückkehr-Hebeln): nicht freigegeben, Spec B17/E-44 deckt nur Phase 1 und 2 ab.
+- Issue #54 „Mehr Angaben je Loipe“: Start Januar 2027 nach den ersten Search-Console-Daten; hebt die rund 1.290 `noindex`-Loipenseiten schrittweise in den Index.
+- Statische Loipenseiten an die App-Ansicht angleichen: wartet auf deine Freigabe (Eintrag oben).
+- Der Besucherzähler zählt die statischen Seiten nicht (kein JS); für Besuche aus Google gilt die Search Console als Quelle.
 
 ### Priorität 2: bald, aber kein Livegang-Hindernis
 
