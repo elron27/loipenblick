@@ -206,3 +206,12 @@ def test_p48_quelle_nur_test_und_gebiet_mit_lage():
     ort = {g["slug"]: g for g in gebiete["gebiete"]}["hochschwarzwald"]
     assert ort["region"] == "hochschwarzwald" and ort["lat"] and ort["hoehe_m"]
     assert "www.hochschwarzwald.de" in lade_yaml(CONFIG_DIR / "cloud-umgebung.yaml")["hosts"]
+
+
+@pytest.mark.req("P48", ak=7)
+def test_p48_nordschwarzwald_strecken_aus_dem_streckenskript():
+    """Schnappschuss des Skripts /data/nsw/loipen_data.js vom 15.12.2026, echt (kein Mock)."""
+    e = lauf("loipenportal-nordschwarzwald", LoipenportalNordschwarzwaldAdapter())
+    assert not e.warnungen
+    mit = [d for d in e.loipen if d.verlauf]
+    assert len(mit) == len(e.loipen) and len(mit) >= 39  # 60 Eintraege, Verbindungsstuecke ausgelassen

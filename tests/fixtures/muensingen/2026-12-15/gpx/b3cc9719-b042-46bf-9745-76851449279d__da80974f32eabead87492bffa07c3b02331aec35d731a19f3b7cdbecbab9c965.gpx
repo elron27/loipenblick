@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>Gomadingen: Holzwiesen-Loipe</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344458"/>
+    <time>2021-10-08T11:12:13.911</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Gomadingen: Holzwiesen-Loipe</name>
+    <desc>Die Holzwiesen-Loipe ist eine abwechslunsgreiche Tour, die entlang an Waldrändern, über Felder und über den Eichberg führt. Sie ist sowohl für klassische Langläufer als auch für Skater geeignet.</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.389091" lon="9.368746">
+        <ele>734.8479</ele>
+        <name>48.389091,9.368746</name>
+        <extensions>
+          <oa:mapZoom>19</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.388861" lon="9.368775">
+        <ele>736.4568</ele>
+      </trkpt>
+      <trkpt lat="48.388003" lon="9.368469">
+        <ele>741.10211</ele>
+      </trkpt>
+      <trkpt lat="48.387191" lon="9.368437">
+        <ele>746.68701</ele>
+      </trkpt>
+      <trkpt lat="48.387026" lon="9.368473">
+        <ele>748.05949</ele>
+      </trkpt>
+      <trkpt lat="48.386861" lon="9.368585">
+        <ele>749.85218</ele>
+      </trkpt>
+      <trkpt lat="48.386699" lon="9.368816">
+        <ele>752.27201</ele>
+      </trkpt>
+      <trkpt lat="48.386564" lon="9.369096">
+        <ele>754.57738</ele>
+      </trkpt>
+      <trkpt lat="48.386277" lon="9.369805">
+        <ele>758.59791</ele>
+      </trkpt>
+      <trkpt lat="48.384713" lon="9.374151">
+        <ele>765.39148</ele>
+      </trkpt>
+      <trkpt lat="48.383861" lon="9.373609">
+        <ele>764.10903</ele>
+      </trkpt>
+      <trkpt lat="48.383664" lon="9.374285">
+        <ele>762.38337</ele>
+      </trkpt>
+      <trkpt lat="48.383883" lon="9.375366">
+        <ele>759.91488</ele>
+      </trkpt>
+      <trkpt lat="48.383603" lon="9.376221">
+        <ele>759.12362</ele>
+      </trkpt>
+      <trkpt lat="48.383179" lon="9.376508">
+        <ele>758.17162</ele>
+      </trkpt>
+      <trkpt lat="48.382295" lon="9.376221">
+        <ele>754.41921</ele>
+      </trkpt>
+      <trkpt lat="48.381524" lon="9.375787">
+        <ele>751.66081</ele>
+      </trkpt>
+      <trkpt lat="48.380805" lon="9.374538">
+        <ele>748.63361</ele>
+      </trkpt>
+      <trkpt lat="48.379645" lon="9.372273">
+        <ele>740.54316</ele>
+      </trkpt>
+      <trkpt lat="48.379337" lon="9.372147">
+        <ele>737.19196</ele>
+      </trkpt>
+      <trkpt lat="48.379149" lon="9.372093">
+        <ele>736.84083</ele>
+      </trkpt>
+      <trkpt lat="48.37818" lon="9.372085">
+        <ele>733.75443</ele>
+      </trkpt>
+      <trkpt lat="48.378132" lon="9.37234">
+        <ele>733.9044</ele>
+      </trkpt>
+      <trkpt lat="48.377249" lon="9.372048">
+        <ele>732.6763</ele>
+      </trkpt>
+      <trkpt lat="48.376768" lon="9.370688">
+        <ele>731.30494</ele>
+      </trkpt>
+      <trkpt lat="48.376223" lon="9.369143">
+        <ele>724.99323</ele>
+      </trkpt>
+      <trkpt lat="48.375936" lon="9.368019">
+        <ele>722.98964</ele>
+      </trkpt>
+      <trkpt lat="48.375222" lon="9.367373">
+        <ele>725.46404</ele>
+      </trkpt>
+      <trkpt lat="48.375076" lon="9.365149">
+        <ele>727.60883</ele>
+      </trkpt>
+      <trkpt lat="48.375225" lon="9.36417">
+        <ele>726.31495</ele>
+      </trkpt>
+      <trkpt lat="48.375284" lon="9.363178">
+        <ele>723.68138</ele>
+      </trkpt>
+      <trkpt lat="48.375986" lon="9.363601">
+        <ele>729.67597</ele>
+      </trkpt>
+      <trkpt lat="48.376786" lon="9.363036">
+        <ele>730.67994</ele>
+      </trkpt>
+      <trkpt lat="48.377135" lon="9.362783">
+        <ele>730.36923</ele>
+      </trkpt>
+      <trkpt lat="48.378071" lon="9.362824">
+        <ele>734.59908</ele>
+      </trkpt>
+      <trkpt lat="48.378815" lon="9.361705">
+        <ele>743.03056</ele>
+      </trkpt>
+      <trkpt lat="48.379015" lon="9.360554">
+        <ele>746.98316</ele>
+      </trkpt>
+      <trkpt lat="48.379681" lon="9.359361">
+        <ele>755.16346</ele>
+      </trkpt>
+      <trkpt lat="48.38019" lon="9.360702">
+        <ele>754.79285</ele>
+      </trkpt>
+      <trkpt lat="48.381123" lon="9.362606">
+        <ele>753.26847</ele>
+      </trkpt>
+      <trkpt lat="48.381435" lon="9.363253">
+        <ele>751.78528</ele>
+      </trkpt>
+      <trkpt lat="48.381512" lon="9.363454">
+        <ele>751.28633</ele>
+      </trkpt>
+      <trkpt lat="48.381708" lon="9.363819">
+        <ele>750.36492</ele>
+      </trkpt>
+      <trkpt lat="48.3824" lon="9.364637">
+        <ele>750.45225</ele>
+      </trkpt>
+      <trkpt lat="48.382509" lon="9.364825">
+        <ele>750.47116</ele>
+      </trkpt>
+      <trkpt lat="48.38281" lon="9.365036">
+        <ele>750.48927</ele>
+      </trkpt>
+      <trkpt lat="48.383123" lon="9.365374">
+        <ele>750.03144</ele>
+      </trkpt>
+      <trkpt lat="48.383476" lon="9.365887">
+        <ele>749.11174</ele>
+      </trkpt>
+      <trkpt lat="48.38369" lon="9.366343">
+        <ele>748.78251</ele>
+      </trkpt>
+      <trkpt lat="48.384728" lon="9.365737">
+        <ele>744.05607</ele>
+      </trkpt>
+      <trkpt lat="48.385882" lon="9.365063">
+        <ele>735.64341</ele>
+      </trkpt>
+      <trkpt lat="48.386514" lon="9.363347">
+        <ele>733.11854</ele>
+      </trkpt>
+      <trkpt lat="48.387748" lon="9.363183">
+        <ele>726.40785</ele>
+      </trkpt>
+      <trkpt lat="48.388341" lon="9.364428">
+        <ele>726.83193</ele>
+      </trkpt>
+      <trkpt lat="48.388957" lon="9.365747">
+        <ele>726.28097</ele>
+      </trkpt>
+      <trkpt lat="48.38956" lon="9.365785">
+        <ele>725.39509</ele>
+      </trkpt>
+      <trkpt lat="48.39007" lon="9.364328">
+        <ele>726.9586</ele>
+      </trkpt>
+      <trkpt lat="48.3905" lon="9.363819">
+        <ele>727.29937</ele>
+      </trkpt>
+      <trkpt lat="48.391157" lon="9.363816">
+        <ele>727.8172</ele>
+      </trkpt>
+      <trkpt lat="48.39157" lon="9.36513">
+        <ele>724.57488</ele>
+      </trkpt>
+      <trkpt lat="48.39209" lon="9.366777">
+        <ele>723.31789</ele>
+      </trkpt>
+      <trkpt lat="48.391583" lon="9.367418">
+        <ele>728.69666</ele>
+      </trkpt>
+      <trkpt lat="48.391122" lon="9.367555">
+        <ele>729.06672</ele>
+      </trkpt>
+      <trkpt lat="48.389386" lon="9.367982">
+        <ele>730.90115</ele>
+      </trkpt>
+      <trkpt lat="48.38922" lon="9.368604">
+        <ele>733.56385</ele>
+      </trkpt>
+      <trkpt lat="48.389092" lon="9.368742">
+        <ele>734.82577</ele>
+        <name>48.389092,9.368742</name>
+        <extensions>
+          <oa:mapZoom>19</oa:mapZoom>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -11,7 +11,7 @@ import pytest
 from loipen.adapters.loipenportal import LoipenportalAdapter
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Status, Technik
-from tests.helpers import FixtureFetcher, SEITEN_QUELLEN
+from tests.helpers import FIXTURES, FixtureFetcher, SEITEN_QUELLEN
 
 
 def quelle() -> dict:
@@ -110,3 +110,31 @@ def test_p48_suedschwarzwald_ohne_erfundenen_zustand():
     assert notschrei.gebiet_slug == "hochschwarzwald" and notschrei.laenge_km == 1.73
     gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert {"ferienland-schwarzwald", "suedschwarzwald"} <= gebiete
+
+
+def _km(verlauf) -> float:
+    import math
+    return sum(math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * math.cos(math.radians(a[0])))
+               for a, b in zip(verlauf, verlauf[1:]))
+
+
+@pytest.mark.req("P48", ak=7)
+def test_p48_strecken_aus_dem_streckenskript():
+    """Fixture-Schnappschuss der Skripte vom 15.12.2026 (echt, kein Mock). Jede Loipe der Seiten hat eine Strecke,
+    und ihre Laenge liegt bei der Mehrheit nahe an der Laenge, die die Quelle selbst nennt."""
+    e = lauf()
+    assert e.vollstaendig and not e.warnungen
+    assert all(d.verlauf and len(d.verlauf) >= 2 for d in e.loipen)
+    mit_laenge = [d for d in e.loipen if d.laenge_km and d.laenge_km >= 1]
+    passend = [d for d in mit_laenge if 0.6 <= _km(d.verlauf) / d.laenge_km <= 1.6]
+    assert len(passend) >= 0.85 * len(mit_laenge)
+    assert all(47.0 < la < 49.0 and 7.0 < lo < 12.5 for d in e.loipen for la, lo in d.verlauf)
+
+
+@pytest.mark.req("P48", ak=7)
+def test_p48_fehlendes_streckenskript_gibt_warnung_loipen_bleiben():
+    html = (FIXTURES / "loipenportal" / "2026-12-12" / "schwarzwald.html").read_text(encoding="utf-8")
+    e = lauf(ersetze={"schwarzwald": html.replace("loipen_data.js", "anders.js")})
+    sw = [d for d in e.loipen if d.gebiet_slug == "hochschwarzwald"]
+    assert sw and all(d.verlauf is None for d in sw)
+    assert any("Streckenskript" in w for w in e.warnungen)

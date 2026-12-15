@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<gpx version="1.1" creator="outdooractive - http://www.outdooractive.com" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" xmlns:oa="http://www.outdooractive.com/GPX/Extensions/1">
+  <metadata>
+    <name>Münsingen: Magolsheimer Loipe 2</name>
+    <author>
+      <name>Pro-cyCL / Professional cycling Christian Ludewig / - Touristik Information Münsingen</name>
+    </author>
+    <link href="https://www.outdooractive.com/r/21344855"/>
+    <time>2021-10-08T14:16:05.841</time>
+    <extensions>
+      <oa:oaCategory>skitrailCrosscountry</oa:oaCategory>
+    </extensions>
+  </metadata>
+  <trk>
+    <name>Münsingen: Magolsheimer Loipe 2</name>
+    <desc>Die klassische Loipe führt über Felder, an Wald- und Ortsrändern vorbei. Hier erleben Sie eine abweschlungsreiche Winterlandschaft. /</desc>
+    <type>skitrailCrosscountry</type>
+    <trkseg>
+      <trkpt lat="48.406232" lon="9.609339">
+        <ele>762.56596</ele>
+        <name>48.406232,9.609338</name>
+        <extensions>
+          <oa:mapZoom>17</oa:mapZoom>
+        </extensions>
+      </trkpt>
+      <trkpt lat="48.406223" lon="9.61048">
+        <ele>761.03466</ele>
+      </trkpt>
+      <trkpt lat="48.406935" lon="9.612239">
+        <ele>751.51315</ele>
+      </trkpt>
+      <trkpt lat="48.407697" lon="9.612132">
+        <ele>752.11209</ele>
+      </trkpt>
+      <trkpt lat="48.408551" lon="9.612679">
+        <ele>761.85134</ele>
+      </trkpt>
+      <trkpt lat="48.409085" lon="9.613548">
+        <ele>763.7923</ele>
+      </trkpt>
+      <trkpt lat="48.409869" lon="9.614246">
+        <ele>767.58477</ele>
+      </trkpt>
+      <trkpt lat="48.409669" lon="9.615758">
+        <ele>769.76737</ele>
+      </trkpt>
+      <trkpt lat="48.410296" lon="9.616209">
+        <ele>773.00479</ele>
+      </trkpt>
+      <trkpt lat="48.41115" lon="9.617572">
+        <ele>779.14811</ele>
+      </trkpt>
+      <trkpt lat="48.411193" lon="9.618913">
+        <ele>779.62398</ele>
+      </trkpt>
+      <trkpt lat="48.411292" lon="9.619664">
+        <ele>779.02572</ele>
+      </trkpt>
+      <trkpt lat="48.410602" lon="9.619996">
+        <ele>776.56903</ele>
+      </trkpt>
+      <trkpt lat="48.410808" lon="9.621144">
+        <ele>776.39733</ele>
+      </trkpt>
+      <trkpt lat="48.410168" lon="9.621809">
+        <ele>770.09084</ele>
+      </trkpt>
+      <trkpt lat="48.410395" lon="9.628912">
+        <ele>775.1083</ele>
+      </trkpt>
+      <trkpt lat="48.409092" lon="9.629549">
+        <ele>783.16632</ele>
+      </trkpt>
+      <trkpt lat="48.409712" lon="9.630042">
+        <ele>777.21832</ele>
+      </trkpt>
+      <trkpt lat="48.409505" lon="9.63153">
+        <ele>770.29757</ele>
+      </trkpt>
+      <trkpt lat="48.407704" lon="9.63257">
+        <ele>763.10085</ele>
+      </trkpt>
+      <trkpt lat="48.406906" lon="9.633594">
+        <ele>758.14366</ele>
+      </trkpt>
+      <trkpt lat="48.406473" lon="9.634373">
+        <ele>757.65569</ele>
+      </trkpt>
+      <trkpt lat="48.4067" lon="9.635017">
+        <ele>757.33867</ele>
+      </trkpt>
+      <trkpt lat="48.406444" lon="9.63595">
+        <ele>754.9039</ele>
+      </trkpt>
+      <trkpt lat="48.406373" lon="9.637527">
+        <ele>752.64184</ele>
+      </trkpt>
+      <trkpt lat="48.407078" lon="9.639287">
+        <ele>749.15358</ele>
+      </trkpt>
+      <trkpt lat="48.407605" lon="9.639716">
+        <ele>749.73476</ele>
+      </trkpt>
+      <trkpt lat="48.406706" lon="9.64105">
+        <ele>767.68941</ele>
+      </trkpt>
+      <trkpt lat="48.403831" lon="9.640842">
+        <ele>776.84862</ele>
+      </trkpt>
+      <trkpt lat="48.401894" lon="9.637731">
+        <ele>776.23215</ele>
+      </trkpt>
+      <trkpt lat="48.39577" lon="9.637141">
+        <ele>761.40482</ele>
+      </trkpt>
+      <trkpt lat="48.395521" lon="9.634158">
+        <ele>764.01451</ele>
+      </trkpt>
+      <trkpt lat="48.395998" lon="9.621734">
+        <ele>772.76127</ele>
+      </trkpt>
+      <trkpt lat="48.396549" lon="9.617425">
+        <ele>765.71443</ele>
+      </trkpt>
+      <trkpt lat="48.396689" lon="9.616531">
+        <ele>765.72568</ele>
+      </trkpt>
+      <trkpt lat="48.396789" lon="9.614922">
+        <ele>764.51867</ele>
+      </trkpt>
+      <trkpt lat="48.397131" lon="9.61431">
+        <ele>766.76062</ele>
+      </trkpt>
+      <trkpt lat="48.397536" lon="9.612218">
+        <ele>766.01731</ele>
+      </trkpt>
+      <trkpt lat="48.398249" lon="9.611896">
+        <ele>766.95649</ele>
+      </trkpt>
+      <trkpt lat="48.398277" lon="9.61034">
+        <ele>753.36779</ele>
+      </trkpt>
+      <trkpt lat="48.398505" lon="9.60989">
+        <ele>740.25927</ele>
+      </trkpt>
+      <trkpt lat="48.400107" lon="9.610963">
+        <ele>728.70549</ele>
+      </trkpt>
+      <trkpt lat="48.400662" lon="9.611649">
+        <ele>731.41408</ele>
+      </trkpt>
+      <trkpt lat="48.401196" lon="9.612508">
+        <ele>733.21446</ele>
+      </trkpt>
+      <trkpt lat="48.401588" lon="9.614535">
+        <ele>736.21585</ele>
+      </trkpt>
+      <trkpt lat="48.402084" lon="9.615419">
+        <ele>739.23476</ele>
+      </trkpt>
+      <trkpt lat="48.402322" lon="9.616499">
+        <ele>742.08154</ele>
+      </trkpt>
+      <trkpt lat="48.402661" lon="9.616749">
+        <ele>741.24062</ele>
+      </trkpt>
+      <trkpt lat="48.403233" lon="9.615179">
+        <ele>756.05694</ele>
+      </trkpt>
+      <trkpt lat="48.404935" lon="9.612143">
+        <ele>759.71957</ele>
+      </trkpt>
+      <trkpt lat="48.406222" lon="9.609346">
+        <ele>762.56093</ele>
+        <name>48.406222,9.609346</name>
+        <extensions>
+          <oa:mapZoom>17</oa:mapZoom>
+        </extensions>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

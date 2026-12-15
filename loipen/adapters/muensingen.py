@@ -6,6 +6,8 @@ Name "Ort: Loipe", Schwierigkeit, Laenge). Den Zustand zeigt nur die Detailseite
 `"status":"open"|"closed"|"none"` (auf der Seite als Schild "Aktuell gesperrt"/"Offen"), ausserdem Lage, Laenge in Metern und
 der hoechste Punkt. Einen Zeitstempel fuer den Zustand gibt es nicht, `quelle_aktualisiert_at` bleibt leer.
 Die Seite hat je Loipe eine eigene Detailseite, also 22 Abrufe je Lauf (mit Pause im Fetcher); robots.txt sperrt nur /neos/.
+GPX (15.12.2026): 21 der 22 Detailseiten nennen im eingebetteten JSON eine GPX-Datei (mein.toubiz.de/api/v1/file/.../view,
+robots.txt sperrt dort nur /storage/); sie liefert den Streckenverlauf, Quelle bleibt muensingen.com (nur_test).
 """
 
 import html as htmllib
@@ -26,6 +28,7 @@ STATUS_FELD = re.compile(r'"status":"(\w+)"')
 LAGE = re.compile(r'"(?:longitude|latitude)":(-?[\d.]+),"(?:longitude|latitude)":(-?[\d.]+)')
 LAGE_LON_ZUERST = re.compile(r'"longitude":(-?[\d.]+),"latitude":(-?[\d.]+)')
 DISTANZ = re.compile(r'"trackInformation":\{"distance":(\d+)')
+GPX_DATEI = re.compile(r'"trackInformation":\{.*?"file":\{"id":"[^"]+","name":"[^"]*\.gpx","description":"[^"]*","url":"([^"]+)"', re.S)
 HOECHSTER = re.compile(r'"highestPoint":(\d+)')
 # 11.12.2026: `status` ist in toubiz ein von Hand gesetztes Feld ohne Zeitstempel und stand bei Muensingen auf "open",
 # waehrend `currentInformation` "Schneehoehe: 0 cm Stand: 07.01.2025" nannte. Dieser Stand ist der einzige Beleg.
@@ -55,6 +58,9 @@ def parse_detail(seite: str) -> dict:
     m = DISTANZ.search(seite)
     if m:
         d["laenge_m"] = int(m.group(1))
+    m = GPX_DATEI.search(seite)
+    if m:
+        d["gpx_url"] = json.loads('"' + m.group(1) + '"')
     m = HOECHSTER.search(seite)
     if m:
         d["hoechster_punkt_m"] = int(m.group(1))
@@ -130,6 +136,14 @@ class MuensingenAdapter:
                         d.schneehoehe_cm = det["schnee_cm"]
                 if "lat" in det:
                     d.lat, d.lon = det["lat"], det["lon"]
+                if det.get("gpx_url"):
+                    # Stand 15.12.2026: die Seite bietet je Loipe die GPX-Datei zum Download an (robots.txt sperrt nur /storage/)
+                    try:
+                        from loipen.gpx import lies_gpx  # lokal: loipen.gpx zieht loipen.osm und damit die Adapter
+                        punkte = lies_gpx(fetcher.get_bytes(det["gpx_url"]).decode("utf-8", "replace"))
+                        d.verlauf = [(p[0], p[1]) for p in punkte] if len(punkte) >= 2 else None
+                    except HttpFehler as e:
+                        ergebnis.warnungen.append(f"GPX {name} nicht gelesen: {e}")
                 if "hoechster_punkt_m" in det:
                     d.stammdaten["hoechster_punkt_m"] = det["hoechster_punkt_m"]
                 ergebnis.loipen.append(d)

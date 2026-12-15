@@ -8,7 +8,8 @@ Befund der Schnappschuesse vom 02.12.2026 (tests/fixtures/loipenportal/2026-12-0
 - robots.txt liefert 404 (nichts verboten). Keine Nutzungsbedingungen, keine Lizenz: nur nur_test (CLAUDE.md Regel 20).
 - Es werden nur Orte uebernommen, die in config["gebiet_map"] stehen. Orte, die wir aus besseren Quellen haben
   (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf), stehen nicht darin und werden uebersprungen.
-Koordinaten und Streckenverlauf gibt die Seite nicht her.
+Koordinaten gibt die Seite nicht her. Den Streckenverlauf liefert das Skript /data/<kuerzel>/loipen_data.js der
+Regionsseite (Stand 15.12.2026, siehe loipenportal_strecke.py).
 """
 
 import re
@@ -16,6 +17,7 @@ import re
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
+from loipen.adapters.loipenportal_strecke import hole_strecken
 from loipen.adapters.normalisierung import parse_datum
 from loipen.fetcher import HttpFehler
 from loipen.models import Status, Technik
@@ -36,7 +38,8 @@ class LoipenportalAdapter:
         for pfad in config["seiten"]:
             url = base_url.rstrip("/") + "/" + pfad.lstrip("/")
             try:
-                sel = Selector(fetcher.get(url))
+                html = fetcher.get(url)
+                sel = Selector(html)
             except HttpFehler as e:
                 ergebnis.warnungen.append(f"{pfad}: HTTP {e.status}")
                 ergebnis.vollstaendig = False
@@ -45,6 +48,9 @@ class LoipenportalAdapter:
             if not bloecke:
                 ergebnis.warnungen.append(f"{pfad}: keine Loipen gefunden, Seitenaufbau geaendert?")
                 continue
+            strecken, warnung = hole_strecken(fetcher, url, html)
+            if warnung:
+                ergebnis.warnungen.append(f"{pfad}: {warnung}")
             for b in bloecke:
                 sid = b.xpath("@data-sid").get()
                 ort = _text(b.xpath(".//h5[contains(@class, 'th5')]"))
@@ -73,5 +79,6 @@ class LoipenportalAdapter:
                 d.schneehoehe_cm = int(schnee.group(1)) if schnee else None
                 d.nachtloipe = True if "nachtloipe" in name.lower() or "flutlicht" in name.lower() else None
                 d.rohtext = status_text or None
+                d.verlauf = strecken.get(sid)
                 ergebnis.loipen.append(d)
         return ergebnis

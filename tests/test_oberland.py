@@ -144,3 +144,11 @@ def test_jachenau_handloipe_ohne_zustand():
     assert r.loipen[0].gebiet_slug == "jachenau" and r.loipen[0].status == Status.UNBEKANNT
     assert quelle("lenggries")["nutzung"]["erlaubnis"] == "ausstehend"
     assert quelle("jachenau")["nutzung"]["erlaubnis"] == "nur_test"  # Backlog (Stefan 12.12.)
+
+
+@pytest.mark.req("P45", ak=None)
+def test_zwei_seen_land_gpx_der_tourenseiten_liefert_den_verlauf():
+    """Zwei GPX-Dateien vom 15.12.2026 (echt, kein Mock): beide Loipen haben eine Strecke bei Kochel/Walchensee."""
+    e = lauf("zwei-seen-land", ZweiSeenLandAdapter())
+    assert len(e.loipen) == 2 and all(d.verlauf and len(d.verlauf) >= 10 for d in e.loipen)
+    assert all(47.5 < d.verlauf[0][0] < 47.7 and 11.2 < d.verlauf[0][1] < 11.4 for d in e.loipen)

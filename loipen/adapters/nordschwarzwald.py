@@ -21,6 +21,7 @@ from urllib.parse import urljoin
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
+from loipen.adapters.loipenportal_strecke import hole_strecken
 from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_datum, parse_zahl
 from loipen.models import Status, Technik
 
@@ -39,7 +40,11 @@ class LoipenportalNordschwarzwaldAdapter:
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
         url = base_url.rstrip("/") + config["pfad"]
-        sel = Selector(fetcher.get(url))
+        html = fetcher.get(url)
+        sel = Selector(html)
+        strecken, warnung = hole_strecken(fetcher, url, html)
+        if warnung:
+            ergebnis.warnungen.append(warnung)
         gebiet_map = config.get("gebiet_map", {})
         ueberspringen = tuple(config.get("ueberspringen", []))
         for el in sel.css("div.track"):
@@ -73,6 +78,7 @@ class LoipenportalNordschwarzwaldAdapter:
             if d.status != Status.UNBEKANNT and a.get("data-lastset"):
                 d.quelle_aktualisiert_at = parse_datum(a["data-lastset"])
             d.rohtext = f"{roh}; {klasse}"
+            d.verlauf = strecken.get(a.get("data-sid"))
             ergebnis.loipen.append(d)
         if not ergebnis.loipen:
             ergebnis.warnungen.append("Keine Loipen gefunden, Seitenaufbau geaendert?")
