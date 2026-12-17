@@ -5814,6 +5814,10 @@ gebiete:
   lon: 10.09
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-gaschurn
   name: Gaschurn und Partenen
   hoehe_m: 1000
@@ -5822,6 +5826,10 @@ gebiete:
   lon: 10.04
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-st-gallenkirch
   name: St. Gallenkirch und Gortipohl
   hoehe_m: 900
@@ -5830,6 +5838,10 @@ gebiete:
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-silbertal
   name: Silbertal und Kristberg
   hoehe_m: 890
@@ -5838,6 +5850,10 @@ gebiete:
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-tschagguns
   name: Tschagguns
   hoehe_m: 690
@@ -5846,6 +5862,10 @@ gebiete:
   lon: 9.9
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-schruns
   name: Schruns
   hoehe_m: 690
@@ -5854,6 +5874,10 @@ gebiete:
   lon: 9.92
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
 - slug: montafon-vandans
   name: Vandans und St. Anton im Montafon
   hoehe_m: 650
@@ -5862,6 +5886,10 @@ gebiete:
   lon: 9.86
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14115'
+    name: Brand
+    dienst: geosphere
 # Damuels-Mellau (P63, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
 - slug: damuels
   name: Damüls
@@ -5871,6 +5899,10 @@ gebiete:
   lon: 9.89
   tourist_url: https://www.damuels.at
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11116'
+    name: Laterns-Gapfohl
+    dienst: geosphere
 - slug: mellau
   name: Mellau
   hoehe_m: 690
@@ -5879,3 +5911,7 @@ gebiete:
   lon: 9.88
   tourist_url: https://www.damuels.at
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
