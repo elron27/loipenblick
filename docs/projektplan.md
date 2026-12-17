@@ -340,6 +340,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
+- [x] 17.12. Kufsteinerland-Quelle repariert (Thread „Prüfe Kufsteinerland-Loipenquelle“): kufstein.com leitet `/de/schneebericht.html` auf eine Pistenstatus-Seite ohne Loipen um, der Skidata-Block war weg (die Quelle lieferte 0 Loipen). Der Status steht jetzt je Loipe auf `/de/tours/<slug>.html`. Neuer Adapter `kufstein_tours` liest 21 Tourenseiten (Kufstein, Schwoich, Bad Häring, Ebbs, Niederndorf, Thiersee; Bayrischzell/Walchsee decken andere Quellen ab); kein Zeitstempel mehr auf der Seite. Am 17.12. ist SC3a Schwoich als einzige Loipe offen. Fixtures `tests/fixtures/kufsteinerland/2026-12-17/`. Die Übersichtsseite `langlaufen-im-kufsteinerland.html` zeigt nur 6 Karten und wird nicht gelesen.
 - [x] 17.12. Links auf fremde Seiten öffnen in neuem Tab (`target=_blank`, `rel=noopener noreferrer`, per Beobachter für alle dynamisch gebauten Links); Wechsel zur Loipenansicht scrollt nach oben statt ans Seitenende. Tests in `tests/test_website_ui.py`. Thread „Behebe Externe Links und Scroll-Position“.
 
 - [x] 17.12. Achensee, Steinberg am Rofan und „W1 - Loipe Buchbergl“ öffentlich über tirol.at (Stefan, E-48): `nur_test` in `config/gebiete.yaml` geleert, Abo/Push wieder eingeschlossen, achensee.com bleibt `abgelehnt` und wird nie abgerufen; bei Beschwerde Einträge zurücksetzen. Tests in `tests/test_abgelehnt.py`. `Claude`
