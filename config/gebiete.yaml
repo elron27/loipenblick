@@ -277,6 +277,10 @@ regionen:
   name: Schwäbische Alb
   land: DE
   bundesland: Baden-Württemberg
+- slug: erzgebirge
+  name: Erzgebirge
+  land: DE
+  bundesland: Sachsen
 - slug: thueringer-wald
   name: Thüringer Wald
   land: DE
@@ -5785,3 +5789,11 @@ gebiete:
   lat: 51.086
   lon: 8.217
   tourist_url: https://www.loipenportal.de/sauerland
+# Erzgebirge (P61, 17.12.2026): Ortsmitte Oberwiesenthal aus Kartenwissen gerundet, Hoehe Naeherung.
+- slug: oberwiesenthal
+  name: Kurort Oberwiesenthal (Fichtelberg)
+  hoehe_m: 914
+  region: erzgebirge
+  lat: 50.42
+  lon: 12.97
+  tourist_url: https://www.oberwiesenthal.de/langlauf/

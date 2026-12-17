@@ -69,6 +69,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            "osttirol": 59, "zugspitzarena": 21,
            "berchtesgaden-schneebericht": 27,  # P59
            "loipenportal-mittelgebirge": 249,  # P60
+           "oberwiesenthal": 12,  # P61
            # P38: Allgaeu ueber Ortsseiten
            "oberstdorf": 14, "wertach": 3, "pfronten": 10, "kleinwalsertal": 19, "fuessen": 3, "isny": 12,
            "hoernerdoerfer": 26, "kempten": 6, "leutkirch": 26}

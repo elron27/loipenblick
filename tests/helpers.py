@@ -195,6 +195,7 @@ SEITEN_QUELLEN = {
     "loipenportal-mittelgebirge": {"thueringerwald": "2026-12-17/thueringerwald.html", "sauerland": "2026-12-17/sauerland.html",
                                    "data/thw/loipen_data.js": "2026-12-17/thw-loipen_data.js",
                                    "data/sau/loipen_data.js": "2026-12-17/sau-loipen_data.js"},
+    "oberwiesenthal": {"langlauf": "2026-12-17/langlauf.html"},  # P61
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

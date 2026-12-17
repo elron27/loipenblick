@@ -36,6 +36,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     seite.open("#/loipen?sort=region")
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
+                       "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
                        "Österreich · Kärnten", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
                        "Österreich · Vorarlberg",
                        "Italien · Südtirol", "Italien · Venetien",
@@ -83,10 +84,13 @@ def test_u30_ohne_datum_steht_bei_letzter_praeparierung_hinten(seite):
 def test_p16_berchtesgaden_unbekannt_mit_hinweis(seite):
     seite.open("#/loipen?region=berchtesgadener-land")
     assert seite.locator(".lp").count() >= 5
-    assert set(seite.locator(".lp .st").all_inner_texts()) == {"Unbekannt"}
-    assert all("Quelle meldet keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts())
+    # Seit P59 (17.12.2026) meldet der Intermaps-Bericht den Zustand; Loipen nur aus den Stammdaten bleiben unbekannt
+    stati = seite.locator(".lp .st").all_inner_texts()
+    assert set(stati) == {"Offen", "Geschlossen", "Unbekannt"}
+    details = seite.locator(".lp .d").all_inner_texts()
+    assert all("Quelle meldet keinen Zustand" in d for s, d in zip(stati, details) if s == "Unbekannt")
     seite.open("#/gebiet/ramsau")
-    assert "meldet keinen Loipenzustand" in text(seite)
+    assert "Quelle meldet keinen Zustand" in text(seite)
 
 
 @pytest.mark.req("U31", ak=1)
@@ -120,9 +124,9 @@ def test_p13_abdeckung_je_region(seite):
     zeilen = seite.locator("table.tab tbody tr").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
-    assert len(zeilen) == 79  # Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
+    assert len(zeilen) == 82  # P60 Thueringer Wald, Sauerland, P61 Erzgebirge (17.12.);  Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land")).split("\t")
-    assert berchtesgaden[1:] == ["5", "0", "0", "5", "0"]
+    assert berchtesgaden[1:] == ["5", "5", "1", "0", "0"]  # seit P59 mit Zustand (nur Testversion)
     assert "Tirol Werbung (tirol.at)" in text(seite)
 
 

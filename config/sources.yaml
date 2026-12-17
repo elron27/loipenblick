@@ -524,6 +524,7 @@ quellen:
               p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Bergerlebnis Berchtesgaden"}
     config:
       pfad: /Berchtesgaden/Berchtesgaden.aspx?lang=de
+      offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage oder gespurten km
       default_gebiet: berchtesgaden
       gebiet_map:
         Loipen Auerdörfl Oberau: berchtesgaden
@@ -2063,6 +2064,7 @@ quellen:
               hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Vereine und Orte. Anfrage an die Stiftung Sicherheit im Skisport steht im Doc Mail-Ausgang (gilt fuer alle Loipenportal-Regionen)."}
     config:
       seiten: [thueringerwald, sauerland]
+      offen_beleg: pflicht   # Stand je Loipe nur bei gemeldetem Status; offen nur mit Stand der letzten 7 Tage
       default_gebiet: tw-oberhof-schneekopf
       gebiet_map:
         Schmiedefeld a.R. / Suhl: tw-schmiedefeld-suhl
@@ -2094,6 +2096,24 @@ quellen:
         Neuastenberg / Lenneplätze: sl-neuastenberg
         Rothaarloipe: sl-rothaarloipe
         Rhein-Weser-Turm: sl-rhein-weser-turm
+
+  # Kurort Oberwiesenthal (P61, 17.12.2026, Quellen-Durchgang Jonny): oberwiesenthal.de/langlauf zeigt unter
+  # "Status der Loipen" 12 Loipen und Skiwanderwege mit geoeffnet/geschlossen (feratel-Shortcode, serverseitig).
+  # Kein Stand und keine gespurten km: wegen offen_beleg pflicht zeigt die Seite "offen" als unbekannt, "geschlossen" bleibt.
+  - key: oberwiesenthal
+    adapter: feratel_liste
+    name: Kurort Oberwiesenthal (Status der Loipen)
+    base_url: https://www.oberwiesenthal.de
+    art: ortsseite
+    schliesst: [oberwiesenthal]
+    rang: 2
+    strecke_hinweis: "Die Statusliste von oberwiesenthal.de nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nichts (Yoast, Disallow leer); Impressum (Stadt Kurort Oberwiesenthal) nur mit Haftungsausschluss, keine Nutzungsbedingungen. Erlaubnisanfrage steht im Doc Mail-Ausgang."}
+    config:
+      pfad: /langlauf/
+      default_gebiet: oberwiesenthal
+      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
