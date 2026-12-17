@@ -70,6 +70,7 @@ def test_b27_livegang_liste_nennt_nur_test_quellen():
 def test_b27_chiemgau_nur_nicht_kommerziell_mit_beleg():
     """Chiemgau GmbH 08.12.2026: nur nicht kommerziell; Stefan 10.12.2026: gezeigt, er traegt die Verantwortung."""
     q = {x["key"]: x for x in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}["chiemgau"]
+    assert q["enabled"] is False  # 17.12.2026: tourinfra-Abruf liefert HTTP 410, ersetzt durch chiemgau-web
     assert q["nutzung"]["erlaubnis"] == "liegt_vor" and "nicht kommerziell" in q["nutzung"]["bedingung"]
     assert "chiemgau" not in nur_test_quellen(lade_yaml(CONFIG_DIR / "sources.yaml"))
 

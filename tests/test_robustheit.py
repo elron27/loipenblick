@@ -219,9 +219,9 @@ def test_b28_tegernsee_bekommt_vorhersage_ohne_eine_einzige_loipe(db):
 @pytest.mark.req("B28", ak=4)
 def test_b28_null_loipen_trotz_http_200_ist_eine_warnung(db):
     q = _quelle(db, "kufsteinerland")
-    leer = "<html><body><div class='skidataCrossCountry'><h3>Kufstein</h3></div></body></html>"
+    leer = "<html><body><main><h1>Wartung</h1></main></body></html>"
     lauf = rufe_quelle_ab(db, q, FixtureFetcher("kufsteinerland", q.base_url,
-                                                ersetze={"de/schneebericht.html": leer}), T0)
+                                                ersetze={f"de/tours/{s}.html": leer for s in q.config["touren"]}), T0)
     assert lauf.fehler is None and lauf.gefunden == 0
     assert lauf.status == "warnung"
     assert q.last_error == "Quelle lieferte 0 Loipen"
