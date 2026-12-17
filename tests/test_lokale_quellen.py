@@ -30,7 +30,7 @@ def quelle(key: str) -> dict:
 
 def lauf(key: str, adapter):
     q = quelle(key)
-    return adapter.run(q["base_url"], q["config"], FixtureFetcher(key, q["base_url"], seiten=SEITEN_QUELLEN[key]))
+    return adapter.run(q["base_url"], q["config"], FixtureFetcher(key, q["base_url"], seiten=SEITEN_QUELLEN.get(key)))
 
 
 # ---------- Tannheimer Tal (tourinfra) ----------

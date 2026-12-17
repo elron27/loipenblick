@@ -8,7 +8,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 # Quellen mit Schnappschuss-Ordner nach Datum (B19, CLAUDE.md Regel 10)
-STAND_QUELLEN = {"regionalentwicklung-oberland": "2026-12-09", "tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "langlaufdorf": "2026-11-12",
+STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland": "2026-12-09", "tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "langlaufdorf": "2026-11-12",
                  "berchtesgaden": "2026-11-12", "myswitzerland": "2026-11-13",
                  # P34 (E-24)
                  "alpbachtal": "2026-11-19", "wildschoenau": "2026-11-19", "wilderkaiser": "2026-11-19",
@@ -120,7 +120,6 @@ SEITEN_QUELLEN = {
     "frankenwald-tourismus": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-12-10/loipenmanager.json"},  # 10.12.
     "seefeld": {"de/loipenbericht.html": "2026-11-13/loipenbericht.html"},
     "achensee": {"de/live/schneebericht": "2026-11-13/schneebericht.html"},
-    "kufsteinerland": {"de/schneebericht.html": "2026-11-13/schneebericht.html"},
     "st-anton": {"de/service/aktueller-loipenzustand": "2026-11-13/aktueller-loipenzustand.html"},
     "nassfeld-nlw": {"sportbericht/print/wintersportbericht-nps.pdf": "2026-11-13/wintersportbericht-nps.pdf"},
     "zugspitzarena": {"zugspitzarena/snowreport_zugspitzarena.aspx?lang=de": "2026-11-19/snowreport.html"},

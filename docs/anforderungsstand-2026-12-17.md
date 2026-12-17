@@ -35,7 +35,7 @@ Auffällig bei Funktionen, die schon laufen:
 
 ## 3. Veraltetes und Widersprüche
 
-- **E-43 (Achensee nur Testseite) ist durch E-48 abgelöst** (Stefan 17.12.), steht aber noch auf `draft` und ist von B30 und B31 weiter als Grundlage genannt. E-30 ist schon durch E-37 und E-43 überholt. Vorschlag an Stefan: E-30 und E-43 auf `obsolete` setzen. Ich setze den Status nicht.
+- **E-43 (Achensee nur Testseite) ist durch E-48 abgelöst** (Stefan 17.12.), steht aber noch auf `draft` und ist von B30 und B31 weiter als Grundlage genannt. E-30 ist schon durch E-37 und E-43 überholt. Stefan hat am 17.12. erlaubt, den Status zu setzen: E-30 und E-43 stehen jetzt auf `obsolete`.
 - **E-48 hatte keine Verknüpfung**; erledigt: `based-on` von B30 und B31.
 - **E-39 und E-44** sind von keiner SR als Grundlage genannt (kein Nachweis, wo sie wirken). Offen.
 - **P53 AK 3** sagt noch „Erlaubnis nur_test“, die Quelle ist seit 10.12. freigeschaltet. Der Test lässt beides durch. Text anpassen, sobald Stefan es bestätigt.

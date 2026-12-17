@@ -153,6 +153,57 @@ class SkidataAdapter:
         return ergebnis
 
 
+class KufsteinToursAdapter:
+    """Kufsteinerland seit dem Umbau von kufstein.com (Dezember 2026, P22).
+
+    /de/schneebericht.html leitet auf eine Pistenstatus-Seite ohne Loipen um; der Skidata-Block ist weg. Der Status steht
+    jetzt je Loipe auf der Tourenseite /de/tours/<slug>.html: <p data-state="open|closed"> neben der h1, dazu Laenge
+    ("1,10 km") und Attribute ("Frisch gespurt", "Skating", "Klassisch"). Die Uebersicht /de/aktivitaeten/langlaufen-im-
+    kufsteinerland.html zeigt nur sechs Karten; darum nennt config["touren"] die Seiten (slug -> Ort) und der Adapter
+    ruft sie einzeln ab. Ein Zeitstempel fehlt auf der Seite.
+    """
+
+    STATUS = {"open": "geöffnet", "closed": "geschlossen"}
+
+    def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
+        ergebnis = AdapterErgebnis()
+        for slug, ort in config.get("touren", {}).items():
+            url = f"{base_url.rstrip('/')}/de/tours/{slug}.html"
+            try:
+                html = fetcher.get(url)
+            except Exception as exc:  # eine Seite darf den Lauf nicht kippen (B28)
+                ergebnis.warnungen.append(f"{slug}: {exc}")
+                ergebnis.vollstaendig = False
+                continue
+            sel = Selector(html)
+            name = _text(sel.css("h1")[0]) if sel.css("h1") else ""
+            zustand = sel.css("main p[data-state]::attr(data-state)").get()
+            if not name or zustand is None:
+                ergebnis.warnungen.append(f"{slug}: Seitenaufbau geaendert (Name oder Status fehlt)")
+                ergebnis.vollstaendig = False
+                continue
+            d = LoipenDaten(source_key=_schluessel(f"{ort}-{name}"), name=name, source_url=url,
+                            gebiet_slug=_gebiet(name, ort, config))
+            _status(d, self.STATUS.get(zustand, zustand))
+            # Kopfbereich der Tour (ab h1, ohne die Hash-Klassen der CSS-Module): Laenge und Attribute der eigenen Tour
+            haupt = _text(sel.css("main")[0]) if sel.css("main") else ""
+            kopf = haupt[haupt.find(name):].split("Auf Karte anzeigen")[0][:2500] if name in haupt else ""
+            km = re.search(r"(\d[\d.,]*)\s*(km|m)\b", kopf)
+            d.laenge_km = (round((parse_zahl(km.group(1)) or 0) / (1000 if km.group(2) == "m" else 1), 3)
+                           if km and parse_zahl(km.group(1)) is not None else None)
+            if not km:
+                ergebnis.warnungen.append(f"{slug}: keine Laenge gefunden")
+            k, sk = "Klassisch" in kopf, "Skating" in kopf
+            d.technik = Technik.BEIDES if k and sk else Technik.KLASSISCH if k else Technik.SKATING if sk else Technik.UNBEKANNT
+            attribute = {w for w in ("Klassisch", "Skating", "Beleuchtet", "Frisch gespurt", "Beschneit") if w in kopf}
+            d.nachtloipe = True if "beleuchtet" in name.lower() else None
+            d.rohtext = f"{ort}: {zustand}; {', '.join(sorted(attribute)) or '-'}"
+            ergebnis.loipen.append(d)
+        if not ergebnis.loipen:
+            ergebnis.warnungen.append("Keine Loipenzeilen gefunden, Seitenaufbau geaendert?")
+        return ergebnis
+
+
 # Zustandsnummern der Seite (Texte aus dem Seitencode, liftState/pistState): 0 kein Status, 1 geoeffnet, 2 geschlossen,
 # 3 gesperrt, 4 teilgeoeffnet, 5 bedingt benutzbar, 6 in Bau, 7 Stoerung
 KAISERWINKL_STATUS = {0: "kein Status", 1: "geöffnet", 2: "geschlossen", 3: "gesperrt", 4: "teilgeöffnet",
