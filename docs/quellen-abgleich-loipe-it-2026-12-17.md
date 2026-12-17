@@ -28,3 +28,16 @@ Aus loipe.it ist nichts zu holen: Die Gebietsseiten nennen als Ursprung das Loip
 4. loipe.it weiter nicht anbinden (siehe PR #234).
 
 Nicht gespeichert: Nutzerberichte, Texte, Bilder. Gelesen wurden nur öffentliche Seiten, je Seite ein Abruf.
+
+## 4. Nachtrag: Tölzer Land Tourismus (toelzer-land.de), Hinweis Stefan 17.12.
+
+Anlass: Stefan fand die Jachental-Loipe (`toelzer-land.de/a-jachental-loipe`) auf loipe.it. Wir führen sie bisher nur als Handloipe ohne Status (`jachenau`, Backlog 12.12.).
+
+- **Befund:** Die Seite ist normales HTML, robots.txt sperrt nur `/admin/`, `/ServiceInterface/`, `/data/` (Sitemaps erlaubt). Je Loipenseite steht im Kopf „Ski-Langlauf, Winter | Schwierigkeit: leicht | **Geschlossen**“, dazu Strecke (27,27 km), Auf-/Abstieg und GPX-Link. Heute stehen alle geprüften Seiten auf „Geschlossen“; ein Datum nennt die Seite nicht.
+- **Umfang:** Die Sitemap `data/_toelzerland/sitemaps/de/tour.xml` führt rund 25 Loipenseiten: Jachental, Bad Heilbrunn, Kochel, Walchensee, Geretsried, Ellbach, Gaißach, Benediktbeuern–Bichl, Königsdorf–Wiesen, Reichersbeuern, Sachsenkam–Reutberg, Schlehdorf (2), Lenggries (Schlegldorf 10 und 15 km, Skating 5 und 8 km, Schwarzenbachtal), Gilgenhöfe-Nachtloipe, Hinterriß, Vorderriß–Wallgau. Die Seiten „Loipenbericht“ (`a-loipenbericht`, `a-loipenbericht-lenggries`) sind JavaScript und haben im HTML keinen Inhalt.
+- **Wert:** Neu ist vor allem Jachenau (bisher ohne Status), außerdem Bad Tölz/Isarwinkel-Randgebiete. Lenggries, Kochel/Walchensee und der Landkreis Miesbach haben wir schon über eigene Quellen.
+- **Empfehlung:** Parser `toelzerland` (eine Seite je Loipe, nur die Jachenau-Seite sofort, weitere nach Bedarf), `nur_test`, Fixture-Test mit Schnappschuss, Erlaubnismail an Tölzer Land Tourismus als Eintrag im Doc „Loipenblick Mail-Ausgang“. Zuerst klären, ob „Geschlossen“ ein gepflegter Status ist oder nur ein Standardwert (Gegenprobe im Januar bei geöffneter Loipe).
+
+## 5. Grenze dieses Abgleichs
+
+Geprüft wurden nur Gebiete, die schon als Lücke bekannt waren (Abschnitt 2). **Nicht geprüft:** alle Orte, für die wir einen Status haben, der aber nicht der beste ist (z. B. Handloipen wie Jachenau, Oberaudorf, Kiefersfelden) und alle Tourismusseiten, die loipe.it nennt. Das ist ein eigener Durchgang (siehe Projektplan).
