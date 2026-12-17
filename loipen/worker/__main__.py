@@ -116,7 +116,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
     betriebsstatus.schreibe(settings.site_dir, settings.backup_dir, beginn, datetime.now(timezone.utc),
-                            quellen_fehler, settings.version)
+                            quellen_fehler, settings.version, log_dir=settings.log_dir)
     meldung = hochladen(settings)
     if meldung:
         meldungen.append(meldung)
