@@ -248,6 +248,7 @@ quellen:
               beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Quellenangabe (Name und Link)",
               hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell; Stefan 17.12.2026: Website-Abruf voll anbinden, Stefan traegt die Verantwortung; Abstimmung mit Greensolutions offen"}
     config:
+      offen_beleg: pflicht   # Status ohne Zeitstempel (Handpflege der Tourist-Info); offen nur mit Stand der letzten 7 Tage, gespurten km oder Schneehoehe
       pfad: /alle-loipen
       seiten: 8
       mindestens: 40
