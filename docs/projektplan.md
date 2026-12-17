@@ -197,6 +197,7 @@ Jetzt:
 - [ ] `LOIPEN_ZAEHLER_PASSWORT` – eigenes Passwort, mindestens 12 Zeichen (Besucherzähler).
 - [x] (15.12. eingetragen, Neustart des Containers steht aus) `LOIPEN_SMTP_HOST`, `LOIPEN_SMTP_PORT`, `LOIPEN_SMTP_BENUTZER`, `LOIPEN_SMTP_PASSWORT` – jetzt schon nötig für die Absturz-Mails des Workers (B34), später auch fürs Mail-Abo.
 - [ ] `LOIPEN_FEHLER_MAIL` (optional) – Empfänger der Absturz- und Fehler-Mails; leer = `LOIPEN_WAECHTER_MAIL`, sonst Impressum-Adresse.
+- [ ] `LOIPEN_UPLOAD_PARALLEL` (optional, Standard 4, 1 = nacheinander) – gleichzeitige Verbindungen beim Upload (17.12.); nur ändern, falls netcup Verbindungen abweist.
 - [ ] `LOIPEN_FEHLER_MAIL_STUNDEN` (optional, Standard 6) – Fehler-Mails höchstens so oft, 0 = nur bei Absturz.
 - [ ] `LOIPEN_USER_AGENT` – Kontaktadresse statt Platzhalter (z. B. `service@loipen-blick.de`), damit Quellbetreiber uns erreichen.
 - [ ] `CDSAPI_KEY` und `CDSAPI_URL` – Copernicus-Schlüssel für die Schneekarte (laut Stand 24.11. schon eingetragen, beim Neustart nur prüfen).
