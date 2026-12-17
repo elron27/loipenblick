@@ -84,6 +84,9 @@ ZUSTAND: dict[str, Status] = {
     "end of season": Status.GESCHLOSSEN,
     "no report": Status.UNBEKANNT,
     "nicht befahrbar": Status.GESCHLOSSEN,
+    # chiemsee-chiemgau.info (17.12.2026)
+    "nicht präpariert": Status.GESCHLOSSEN,
+    "bedingt nutzbar": Status.EINGESCHRAENKT,
     "geschlossen": Status.GESCHLOSSEN,
     "gesperrt": Status.GESCHLOSSEN,
     # bekannt, aber ohne Aussage

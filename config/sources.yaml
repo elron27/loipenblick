@@ -233,6 +233,38 @@ quellen:
         Siegsdorf: siegsdorf
         Chieming: chieming
 
+  # Chiemgau ueber die Website von Chiemgau Tourismus (17.12.2026, P57): 79 Loipen als normales HTML auf
+  # chiemsee-chiemgau.info/alle-loipen, Status fest im HTML (kein Nachladeaufruf), robots.txt sperrt nur Technikpfade.
+  # Ersetzt den seit 11.12.2026 mit 410 antwortenden Loipenmanager-Abruf (Quelle chiemgau) im Betrieb. Stefan am
+  # 17.12.2026: voll anbinden, gestuetzt auf die Zustimmung der Chiemgau GmbH vom 08.12.2026 (nur nicht kommerziell);
+  # Stefan traegt die Verantwortung. Offen: Greensolutions-Abstimmung (Lampl, Preisanfrage 17.12.2026).
+  - key: chiemgau-web
+    adapter: chiemgau_web
+    name: Chiemgau Tourismus (chiemsee-chiemgau.info, Loipen)
+    base_url: https://www.chiemsee-chiemgau.info
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Quellenangabe (Name und Link)",
+              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell; Stefan 17.12.2026: Website-Abruf voll anbinden, Stefan traegt die Verantwortung; Abstimmung mit Greensolutions offen"}
+    config:
+      pfad: /alle-loipen
+      seiten: 8
+      mindestens: 40
+      default_gebiet: chieming
+      gebiet_map:
+        Ruhpolding: ruhpolding
+        Reit im Winkl: reit-im-winkl
+        Inzell: inzell
+        Schleching: schleching
+        Unterwössen: unterwoessen
+        Marquartstein: marquartstein-grassau
+        Grassau: marquartstein-grassau
+        Grassau/Rottau: marquartstein-grassau
+        Bergen: bergen
+        Siegsdorf: siegsdorf
+        Chieming: chieming
+
   # Tannheimer Tal (D18): derselbe tourinfra-Loipenmanager wie Chiemgau. Genauer als tirol.at: Status je
   # Technik, Praepariertdatum, gespurte km und Streckenverlauf; tirol.at fuehrt hier alte Doppeleintraege,
   # die noch als geoeffnet gelten. Rang 2 vor tirol.at (3), damit bei Dubletten diese Quelle zaehlt.
