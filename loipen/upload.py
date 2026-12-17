@@ -23,6 +23,7 @@ import logging
 import posixpath
 import re
 import ssl
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -42,7 +43,6 @@ ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfol
 SEITE = re.compile(r"^(?!abo/|zaehler/|mithilfe/)[a-z0-9-]+/(?:[a-z0-9-]+/)?index\.html$")
 INDEXNOW = "https://api.indexnow.org/indexnow"
 LANGSAM_S = 300  # B17 AK 9: ein Upload ueber 5 Minuten gibt eine Warnung
-PARALLEL = 4  # B17 AK 9: so viele Verbindungen schreiben gleichzeitig (netcup erlaubt mehrere je Konto)
 
 
 class UploadFehler(Exception):
@@ -118,11 +118,17 @@ def _schreibe_alle(ziel: Ziel, auftraege: list[tuple[str, bytes, bool]], paralle
             schreibe(ziel, rel, inhalt, atomar)
         return
 
-    def arbeite(teil: list[tuple[str, bytes, bool]]) -> None:
-        z = ziel.klon()
+    abbruch = threading.Event()  # nach einem Fehler schreibt keine Verbindung weiter
+
+    def arbeite(z: Ziel, teil: list[tuple[str, bytes, bool]]) -> None:
         try:
             for rel, inhalt, atomar in teil:
+                if abbruch.is_set():
+                    return
                 schreibe(z, rel, inhalt, atomar)
+        except BaseException:
+            abbruch.set()
+            raise
         finally:
             if z is not ziel:
                 try:
@@ -130,8 +136,11 @@ def _schreibe_alle(ziel: Ziel, auftraege: list[tuple[str, bytes, bool]], paralle
                 except Exception:
                     pass
 
+    # n Verbindungen insgesamt: die offene und n-1 weitere
+    zusaetzlich = [ziel.klon() for _ in range(n - 1)]
+    teile = [auftraege[i::n] for i in range(n)]
     with ThreadPoolExecutor(max_workers=n) as pool:
-        for f in [pool.submit(arbeite, auftraege[i::n]) for i in range(n)]:
+        for f in [pool.submit(arbeite, z, t) for z, t in zip([ziel] + zusaetzlich, teile)]:
             f.result()
 
 

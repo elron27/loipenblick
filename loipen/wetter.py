@@ -11,7 +11,7 @@ import json
 import logging
 import zipfile
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from statistics import mean
 
 from sqlalchemy import func, select
@@ -276,10 +276,10 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
 
     def stand(g: Gebiet) -> datetime:
         at = letzte.get(g.id)
-        return at if at is None or at.tzinfo else at.replace(tzinfo=jetzt.tzinfo)
+        return at if at is None or at.tzinfo else at.replace(tzinfo=timezone.utc)
 
     grenze = jetzt - timedelta(hours=VORHERSAGE_FRISCH_H)
-    faellig = sorted((g for g in gebiete if stand(g) is None or stand(g) <= grenze),
+    faellig = sorted((g for g in gebiete if gebiet_position(g) and (stand(g) is None or stand(g) <= grenze)),
                      key=lambda g: (stand(g) is not None, stand(g) or jetzt, g.slug))
     dran = {g.id for g in faellig[:VORHERSAGE_MAX_JE_LAUF]}
     if len(faellig) > len(dran):

@@ -60,7 +60,7 @@ def test_paralleler_upload_laedt_alles_und_der_einstieg_kommt_zuletzt(tmp_path):
     _seite(tmp_path / "site")
     ziel = Aufzeichnung(tmp_path / "ziel")
     erg = lade_hoch(tmp_path / "site", ziel, parallel=4)
-    assert len(ziel.verbindungen) == 5  # das Ziel selbst und vier weitere Verbindungen
+    assert len(ziel.verbindungen) == 4  # das Ziel selbst und drei weitere, nie mehr als eingestellt
     for rel in [p.relative_to(tmp_path / "site").as_posix() for p in (tmp_path / "site").rglob("*") if p.is_file()]:
         assert (tmp_path / "ziel" / rel).read_bytes() == (tmp_path / "site" / rel).read_bytes()
     assert ziel.log[-4:-1] == ["daten.json", "sw.js", "index.html"]  # alle Seiten sind vorher durch; zuletzt der Stand
@@ -125,28 +125,34 @@ def _abfrage_urls(f):
 
 @pytest.mark.req("D13")
 def test_vorhersage_nur_fuer_faellige_gebiete_aelteste_zuerst_mit_obergrenze(session):
+    from loipen.wetter import gebiet_position
     lade_und_abgleichen(session)
     f = WetterFetcher(dwd_zip([]), json.dumps({"weather": []}))
-    gebiete = session.scalars(select(Gebiet)).all()
-    assert len(gebiete) > VORHERSAGE_MAX_JE_LAUF
-    # Lauf 1: nichts bekannt -> hoechstens die Obergrenze (leere Antworten legen keine Zeilen an)
+    gebiete = [g for g in session.scalars(select(Gebiet)).all() if gebiet_position(g)]
+    assert len(gebiete) > VORHERSAGE_MAX_JE_LAUF + 2
+
+    def abgefragt(fetcher, g):
+        pos = gebiet_position(g)
+        return any(f"lat={pos[0]}&lon={pos[1]}&" in u for u in _abfrage_urls(fetcher))
+
+    # Lauf 1: nichts bekannt -> genau die Obergrenze, Gebiete ohne Position verbrauchen keinen Platz
     aktualisiere_wetter(session, f, JETZT)
     assert len(_abfrage_urls(f)) == VORHERSAGE_MAX_JE_LAUF
 
-    # Zeilen fuer ein frisches und ein altes Gebiet anlegen
-    frisch, alt = gebiete[0], gebiete[1]
+    # ein frisches und ein altes Gebiet; alle anderen bekommen eine ganz alte Zeile
+    frisch, alt, *rest = gebiete
+    for g in rest:
+        session.add(Wetter(gebiet_id=g.id, datum=JETZT.date(), art="vorhersage", quelle="t",
+                           abgerufen_at=JETZT - timedelta(hours=40)))
     for g, stunden in ((frisch, 1), (alt, VORHERSAGE_FRISCH_H + 5)):
         session.add(Wetter(gebiet_id=g.id, datum=JETZT.date(), art="vorhersage", quelle="t",
                            abgerufen_at=JETZT - timedelta(hours=stunden)))
     session.flush()
     f2 = WetterFetcher(dwd_zip([]), json.dumps({"weather": []}))
     aktualisiere_wetter(session, f2, JETZT)
-    urls = _abfrage_urls(f2)
-    from loipen.wetter import gebiet_position
-    pos_frisch = gebiet_position(frisch)
-    assert pos_frisch is None or not any(f"lat={pos_frisch[0]}&lon={pos_frisch[1]}" in u for u in urls)
-    # "alt" hat schon eine Zeile, die anderen gar keine: die ohne Stand kommen vor dem alten
-    assert len(urls) <= VORHERSAGE_MAX_JE_LAUF
+    assert len(_abfrage_urls(f2)) == VORHERSAGE_MAX_JE_LAUF
+    assert not abgefragt(f2, frisch)  # vor 1 h geholt
+    assert not abgefragt(f2, alt)  # vor 8 h, aber die ganz alten (40 h) sind vorher dran
 
 
 @pytest.mark.req("D13")
