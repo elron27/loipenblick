@@ -82,3 +82,16 @@ Auftrag: alles einbinden, was geht (nur_test), danach fragen. Ergebnis der Quell
 | Bodental, Wörthersee-Rosental u. a. Kärnten | nein | kaernten.at/service/wetter/loipenberichte: Status im HTML, aber laut Seite **Daten von bergfex** | bergfex ist robots-gesperrt, die Seite wäre eine Umgehung. Entscheidung bei Stefan (gehört zur offenen Frage „Lungau/Kärnten-Rest nur bergfex“) |
 
 Nächster Schritt: salzkammergut.at mit dem Browser-Schnappschuss (Netzwerk-Log) untersuchen, wenn der Mac wieder verbunden ist. Für alles andere gibt es heute keine Quelle, die wir sauber anbinden könnten.
+
+## Nachtrag 17.12.2026: Prüfung als Querprüfung-Quelle (Befund, kein Parser)
+
+Anlass: Stefan sah, dass die robots.txt nichts verbietet. Live gelesen am 17.12.:
+
+- **robots.txt** (loipe.it und api.loipe.it): `User-agent: *`, `Allow: /`. Verbietet nichts.
+- **Impressum** (`/de/impressum`): Andrei Schmidt, München, „privates, nichtkommerzielles Projekt“. Keine Nutzungsbedingungen, keine Lizenz, kein Hinweis zu Speichern oder Weiterverwenden. `/de/legal` führt nur zu Impressum, Datenschutz, Community-Regeln, Löschung; die Unterseiten Datenschutz und Community-Regeln waren nicht abrufbar (404 bzw. nur per App-Link).
+- **Technik hat sich seit November geändert**: loipe.it ist jetzt eine JavaScript-App (Karte, Mapbox) mit undokumentierter Schnittstelle `api.loipe.it`. Das HTML enthält keine Loipenstatus mehr, die Trail-Seite zeigte im Browser einen Fehler. Ein Parser hieße, eine private API nachzubauen, ohne dass sie freigegeben oder stabil wäre.
+- **Inhalt**: laut Startseite „offizielle Trail-Updates und Berichte von Langläufern“. Die offiziellen Stände sind nach unseren Stichproben (30.11.) Weiterverwendung von Loipenportal u. a.; die Berichte sind Nutzerinhalte mit Urhebern und Personenbezug.
+
+Bewertung: Rechtlich verbietet nichts den Abruf, erlaubt wird aber auch nichts ausdrücklich. Für eine Querprüfung bringt die Quelle wenig, weil sie dieselben Primärquellen zeigt, die wir bereits haben, und die zusätzlichen Nutzerberichte dürften wir nicht speichern oder anzeigen. Die Mechanik B27 (`querpruefung`) verlangt außerdem einen unabhängigen Stand je Loipe, den loipe.it nicht bietet.
+
+Entscheidung: **nicht anbinden** (kein Parser, kein Fixture). Ohne Anbindung ist auch keine Erlaubnismail nötig. Wiedervorlage: Falls Stefan loipe.it trotzdem als Abgleich nutzen will, wäre der saubere Weg eine Anfrage an den Betreiber (support@loipe.it) nach einer freigegebenen API oder einem Feed, passend zur dortigen Partnerseite.
