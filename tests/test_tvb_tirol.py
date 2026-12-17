@@ -16,7 +16,7 @@ from sqlalchemy import select
 
 from loipen import generator
 from loipen.adapters.normalisierung import parse_datum
-from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, SkidataAdapter, _zustaende_aus_css
+from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, KufsteinToursAdapter, SkidataAdapter, _zustaende_aus_css
 from loipen.dubletten import gleich, kennungen
 from loipen.models import Loipe, Quelle, Schwierigkeit, Status, Technik, Zustand
 from tests.helpers import lade_alle_fixtures
@@ -45,16 +45,32 @@ def test_p22_achensee_schneebericht_mit_km_je_technik_und_stand():
 
 
 @pytest.mark.req("P22", ak=1)
-def test_p22_kufsteinerland_status_aus_dem_css_der_seite():
-    r = lauf("kufsteinerland", SkidataAdapter())
-    assert r.warnungen == []
-    assert len(r.loipen) == 22
-    assert not any("Bayrischzell" in l.rohtext for l in r.loipen)  # meldet bayrischzell.de selbst
-    ku1 = next(l for l in r.loipen if l.name == "KU1 Weissach I")
-    assert ku1.status == Status.GESCHLOSSEN and ku1.laenge_km == 2.5 and ku1.gebiet_slug == "kufstein"
-    assert ku1.quelle_aktualisiert_at == datetime(2026, 11, 11, 14, 8, tzinfo=BERLIN)
-    assert {l.gebiet_slug for l in r.loipen} == {"kufstein", "thiersee", "langkampfen", "bad-haering", "schwoich",
-                                                  "ebbs", "niederndorf"}
+def test_p22_kufsteinerland_status_von_den_tourenseiten_nach_umbau_2026_12_17():
+    """Regression: /de/schneebericht.html leitet seit Dezember 2026 auf eine Pistenstatus-Seite ohne Loipen um (Skidata-Block
+    weg). Der Status steht je Loipe auf /de/tours/<slug>.html (Schnappschuss vom 17.12.2026, 21 Seiten)."""
+    r = lauf("kufsteinerland", KufsteinToursAdapter())
+    assert r.warnungen == [] and r.vollstaendig
+    assert len(r.loipen) == 21
+    ku3 = next(l for l in r.loipen if l.name == "KU3 Sparchen I")
+    assert ku3.status == Status.GESCHLOSSEN and ku3.laenge_km == 1.1 and ku3.gebiet_slug == "kufstein"
+    assert ku3.source_url == "https://www.kufstein.com/de/tours/ku3-sparchen-i.html"
+    sc3a = next(l for l in r.loipen if l.name.startswith("SC3a"))
+    assert sc3a.status == Status.OFFEN and sc3a.laenge_km == 1.1 and sc3a.gebiet_slug == "schwoich"  # einzige offene Loipe am 17.12.
+    assert sc3a.technik == Technik.BEIDES and sc3a.nachtloipe is True
+    assert sum(l.status == Status.OFFEN for l in r.loipen) == 1
+    assert {l.gebiet_slug for l in r.loipen} == {"kufstein", "thiersee", "bad-haering", "schwoich", "ebbs", "niederndorf"}
+    assert all(not l.unbekannte_begriffe for l in r.loipen)
+
+
+def test_kufstein_tours_seite_fehlt_ist_teilergebnis():
+    class F:
+        def get(self, url):
+            if "ku1" in url:
+                raise OSError("404")
+            return open("tests/fixtures/kufsteinerland/2026-12-17/ku3-sparchen-i.html", encoding="utf-8").read()
+    r = KufsteinToursAdapter().run("https://www.kufstein.com", {"touren": {"ku1": "Kufstein", "ku3": "Kufstein"},
+                                                                 "default_gebiet": "kufstein"}, F())
+    assert len(r.loipen) == 1 and r.vollstaendig is False and any("ku1" in w for w in r.warnungen)
 
 
 def test_skidata_zustaende_stehen_im_css():
@@ -115,7 +131,7 @@ def test_parse_datum_mit_komma():
     assert parse_datum("Zuletzt aktualisiert am 13.11.2026, 09:15 Uhr") == datetime(2026, 11, 13, 9, 15, tzinfo=BERLIN)
 
 
-@pytest.mark.parametrize("adapter, key", [(AchenseeAdapter(), "achensee"), (SkidataAdapter(), "kufsteinerland"),
+@pytest.mark.parametrize("adapter, key", [(AchenseeAdapter(), "achensee"), (KufsteinToursAdapter(), "kufsteinerland"),
                                           (KaiserwinklAdapter(), "kaiserwinkl")])
 def test_p22_geaenderter_aufbau_gibt_warnung(adapter, key):
     class Leer:
@@ -166,8 +182,8 @@ def test_p22_verbandsbericht_fuehrt_vor_tirol_at(site):
     assert [l["name"] for l in kufstein] == [f"KU{i} {n}" for i, n in enumerate(
         ["Weissach I", "Weissach II", "Sparchen I", "Sparchen II", "Endach", "Morsbach I", "Morsbach II"], 1)]
     ku1 = kufstein[0]
-    assert ku1["quelle"]["name"] == "Kufsteinerland (Schneebericht)"
-    assert ku1["quelle_stand"].startswith("2026-11-11T14:08")
+    assert ku1["quelle"]["name"] == "Kufsteinerland (Loipenstatus)"
+    assert ku1["quelle_stand"] is None  # die neue Tourenseite nennt keinen Zeitstempel (Stand 17.12.2026)
     assert ku1["auch_bei"][0]["quelle"] == "Tirol Werbung (tirol.at)"
     assert ku1["lat"] is not None  # Lage von tirol.at
     # Achensee: Quelle abgelehnt (B30), das Gebiet zeigt seit E-37 nur die Loipen von tirol.at
@@ -179,7 +195,7 @@ def test_p22_verbandsbericht_fuehrt_vor_tirol_at(site):
 def test_p22_offen_nur_bei_tirol_at_gilt_als_unbestaetigt(site):
     ht1 = next(l for l in gebiet(site, "thiersee")["loipen"] if l["name"] == "HT1 Übungs-Loipe")
     assert ht1["status"] == "unbekannt" and ht1["status_laut_quelle"] == "offen"
-    assert ht1["nicht_im_bericht"] == "Kufsteinerland (Schneebericht)"
+    assert ht1["nicht_im_bericht"] == "Kufsteinerland (Loipenstatus)"
     # in Gebieten ohne eigenen Bericht bleibt tirol.at massgeblich
     ellmau = gebiet(site, "ellmau")["loipen"]
     assert all(l["nicht_im_bericht"] is None for l in ellmau)

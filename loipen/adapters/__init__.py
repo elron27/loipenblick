@@ -37,7 +37,7 @@ from loipen.adapters.serfaus import SerfausAdapter
 from loipen.adapters.tiroler_oberland import TirolerOberlandAdapter
 from loipen.adapters.tourismus_mco import TourismusMcoAdapter
 from loipen.adapters.tramino_wsb import TraminoWsbAdapter
-from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, SkidataAdapter, StAntonAdapter
+from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, KufsteinToursAdapter, SkidataAdapter, StAntonAdapter
 from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
@@ -47,7 +47,7 @@ ADAPTERS: dict[str, Adapter] = {
     "tourinfra": TourinfraAdapter(), "tirolat": TirolAtAdapter(),
     "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(), "inntal": InntalAdapter(),
     "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(),
-    "achensee": AchenseeAdapter(), "skidata": SkidataAdapter(), "kaiserwinkl": KaiserwinklAdapter(),
+    "achensee": AchenseeAdapter(), "skidata": SkidataAdapter(), "kufstein_tours": KufsteinToursAdapter(), "kaiserwinkl": KaiserwinklAdapter(),
     "stanton": StAntonAdapter(), "nlw": NlwBerichtAdapter(),
     "dolomiti": DolomitiNordicSkiAdapter(), "opendatahub": OpenDataHubAdapter(),
     "myswitzerland": MySwitzerlandAdapter(), "steiermark": SteiermarkLoipenberichtAdapter(),
