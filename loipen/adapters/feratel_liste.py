@@ -5,7 +5,7 @@ Erste Quelle: oberwiesenthal.de/langlauf (Kurort Oberwiesenthal, Erzgebirge). Di
 
 Befund des Schnappschusses vom 17.12.2026 (tests/fixtures/oberwiesenthal/2026-12-17/langlauf.html):
 - div.liste > div.fer_row je Loipe: span.fer_name "L2 Aussichtsloipe 6,8 km mittelschwer" (Kuerzel, Name, Laenge,
-  Schwierigkeit in einem Text), span.fer_type "Langlaufloipe" oder "Wanderweg" (Skiwanderweg),
+  Schwierigkeit in einem Text), span.fer_type "Langlaufloipe" oder "Wanderweg" (Skiwanderweg, nur im Rohtext),
   div.fer_anz mit Klasse "status open" (geoeffnet) oder "status closed" (geschlossen).
 - Kein Stand und keine Uhrzeit: quelle_aktualisiert_at bleibt leer, die Seite zeigt dann die Abrufzeit (B6).
 - Keine Technik, keine Koordinaten.
@@ -74,6 +74,6 @@ class FeratelListeAdapter:
                 d.unbekannte_begriffe.append(("status", " ".join(klassen) or anzeige))
             d.status_rohtext = anzeige or None
             d.rohtext = f"{roh} · {art} · {anzeige}".strip(" ·")
-            d.hinweis = art if art and art != "Langlaufloipe" else None
+            # Die Art (Skiwanderweg) steht nur im Rohtext: hinweis bleibt frei fuer den Beleg-Hinweis (offen_beleg pflicht)
             ergebnis.loipen.append(d)
         return ergebnis

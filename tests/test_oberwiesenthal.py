@@ -37,7 +37,8 @@ def test_p61_loipen_mit_status_laenge_und_schwierigkeit():
     l2 = nach["L2 Aussichtsloipe"]
     assert (l2.status, l2.laenge_km, l2.schwierigkeit) == (Status.OFFEN, 6.8, Schwierigkeit.MITTEL)
     assert nach["L1 Kreuzbrückfelsenloipe"].status == Status.GESCHLOSSEN
-    assert nach["S2 Tellerhäuser Skiwanderweg"].hinweis == "Skiwanderweg"
+    assert "Skiwanderweg" in nach["S2 Tellerhäuser Skiwanderweg"].rohtext
+    assert all(d.hinweis is None for d in e.loipen)  # frei fuer den Beleg-Hinweis (offen_beleg pflicht)
     assert nach["L6 Zubringer zur Skiarena"].laenge_km == 2.3  # "2,3km" ohne Leerzeichen
     assert all(d.gebiet_slug == "oberwiesenthal" and d.quelle_aktualisiert_at is None for d in e.loipen)
     gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
