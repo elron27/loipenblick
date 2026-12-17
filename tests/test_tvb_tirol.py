@@ -19,7 +19,7 @@ from loipen.adapters.normalisierung import parse_datum
 from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, KufsteinToursAdapter, SkidataAdapter, _zustaende_aus_css
 from loipen.dubletten import gleich, kennungen
 from loipen.models import Loipe, Quelle, Schwierigkeit, Status, Technik, Zustand
-from tests.helpers import lade_alle_fixtures
+from tests.helpers import FIXTURES, lade_alle_fixtures
 from tests.test_lokale_quellen import e, gebiet, lauf
 
 JETZT = datetime(2026, 11, 13, 12, 0, tzinfo=ZoneInfo("Europe/Berlin"))
@@ -62,12 +62,13 @@ def test_p22_kufsteinerland_status_von_den_tourenseiten_nach_umbau_2026_12_17():
     assert all(not l.unbekannte_begriffe for l in r.loipen)
 
 
+@pytest.mark.req("B28", ak=1)
 def test_kufstein_tours_seite_fehlt_ist_teilergebnis():
     class F:
         def get(self, url):
             if "ku1" in url:
                 raise OSError("404")
-            return open("tests/fixtures/kufsteinerland/2026-12-17/ku3-sparchen-i.html", encoding="utf-8").read()
+            return (FIXTURES / "kufsteinerland/2026-12-17/ku3-sparchen-i.html").read_text(encoding="utf-8")
     r = KufsteinToursAdapter().run("https://www.kufstein.com", {"touren": {"ku1": "Kufstein", "ku3": "Kufstein"},
                                                                  "default_gebiet": "kufstein"}, F())
     assert len(r.loipen) == 1 and r.vollstaendig is False and any("ku1" in w for w in r.warnungen)

@@ -185,12 +185,17 @@ class KufsteinToursAdapter:
             d = LoipenDaten(source_key=_schluessel(f"{ort}-{name}"), name=name, source_url=url,
                             gebiet_slug=_gebiet(name, ort, config))
             _status(d, self.STATUS.get(zustand, zustand))
-            km = re.search(r"([\d.,]+)\s*km", _text(sel.css(".l7uxLG_tourInformation")[0]) if sel.css(".l7uxLG_tourInformation") else "")
-            d.laenge_km = _km(km.group(1) + " km") if km else None
-            attribute = set(re.findall(r'\\"attributes\\":\[([^\]]*)\]', html)[0].replace('\\"', "").split(",")) \
-                if re.search(r'\\"attributes\\":\[', html) else set()
-            k, sk = "Klassisch" in attribute, "Skating" in attribute
+            # Kopfbereich der Tour (ab h1, ohne die Hash-Klassen der CSS-Module): Laenge und Attribute der eigenen Tour
+            haupt = _text(sel.css("main")[0]) if sel.css("main") else ""
+            kopf = haupt[haupt.find(name):].split("Auf Karte anzeigen")[0][:2500] if name in haupt else ""
+            km = re.search(r"(\d[\d.,]*)\s*(km|m)\b", kopf)
+            d.laenge_km = (round((parse_zahl(km.group(1)) or 0) / (1000 if km.group(2) == "m" else 1), 3)
+                           if km and parse_zahl(km.group(1)) is not None else None)
+            if not km:
+                ergebnis.warnungen.append(f"{slug}: keine Laenge gefunden")
+            k, sk = "Klassisch" in kopf, "Skating" in kopf
             d.technik = Technik.BEIDES if k and sk else Technik.KLASSISCH if k else Technik.SKATING if sk else Technik.UNBEKANNT
+            attribute = {w for w in ("Klassisch", "Skating", "Beleuchtet", "Frisch gespurt", "Beschneit") if w in kopf}
             d.nachtloipe = True if "beleuchtet" in name.lower() else None
             d.rohtext = f"{ort}: {zustand}; {', '.join(sorted(attribute)) or '-'}"
             ergebnis.loipen.append(d)
