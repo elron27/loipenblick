@@ -214,6 +214,7 @@ quellen:
     name: Chiemgau Tourismus (tourinfra Loipenmanager)
     base_url: https://module.tourinfra.com/chiemgau
     art: portal
+    enabled: false  # 17.12.2026: Abruf seit 11.12. HTTP 410 (Greensolutions), ersetzt durch chiemgau-web; kein Ersatzweg
     rang: 3  # 17.12.2026: seit 11.12. HTTP 410, nur noch alte Werte; chiemgau-web (Rang 2) fuehrt bei Dubletten
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: liegt_vor,
               beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
