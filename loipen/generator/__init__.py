@@ -34,7 +34,7 @@ from loipen.statistik import baue_statistik, beispiel_statistik
 STATIC = Path(__file__).parent / "static"
 VORLAGEN = Path(__file__).parent / "vorlagen"
 OSM_KACHELN = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-OSM_ATTRIBUTION = '© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>'
+OSM_ATTRIBUTION = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a>'
 HASH_LAENGE = 12
 log = logging.getLogger(__name__)
 HINWEIS = "Alle Angaben ohne Gewähr. Quelle und Stand stehen bei jedem Wert."

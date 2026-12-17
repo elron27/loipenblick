@@ -214,7 +214,7 @@ quellen:
     name: Chiemgau Tourismus (tourinfra Loipenmanager)
     base_url: https://module.tourinfra.com/chiemgau
     art: portal
-    rang: 2
+    rang: 3  # 17.12.2026: seit 11.12. HTTP 410, nur noch alte Werte; chiemgau-web (Rang 2) fuehrt bei Dubletten
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: liegt_vor,
               beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
               hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; Stefan 10.12.2026: gezeigt, Seite gilt als nicht kommerziell, Stefan traegt die Verantwortung"}
@@ -229,6 +229,39 @@ quellen:
         Unterwössen: unterwoessen
         Marquartstein: marquartstein-grassau
         Grassau: marquartstein-grassau
+        Bergen: bergen
+        Siegsdorf: siegsdorf
+        Chieming: chieming
+
+  # Chiemgau ueber die Website von Chiemgau Tourismus (17.12.2026, P57): 79 Loipen als normales HTML auf
+  # chiemsee-chiemgau.info/alle-loipen, Status fest im HTML (kein Nachladeaufruf), robots.txt sperrt nur Technikpfade.
+  # Ersetzt den seit 11.12.2026 mit 410 antwortenden Loipenmanager-Abruf (Quelle chiemgau) im Betrieb. Stefan am
+  # 17.12.2026: voll anbinden, gestuetzt auf die Zustimmung der Chiemgau GmbH vom 08.12.2026 (nur nicht kommerziell);
+  # Stefan traegt die Verantwortung. Offen: Greensolutions-Abstimmung (Lampl, Preisanfrage 17.12.2026).
+  - key: chiemgau-web
+    adapter: chiemgau_web
+    name: Chiemgau Tourismus (chiemsee-chiemgau.info, Loipen)
+    base_url: https://www.chiemsee-chiemgau.info
+    art: portal
+    rang: 2
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Quellenangabe (Name und Link)",
+              hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell; Stefan 17.12.2026: Website-Abruf voll anbinden, Stefan traegt die Verantwortung; Abstimmung mit Greensolutions offen"}
+    config:
+      offen_beleg: pflicht   # Status ohne Zeitstempel (Handpflege der Tourist-Info); offen nur mit Stand der letzten 7 Tage, gespurten km oder Schneehoehe
+      pfad: /alle-loipen
+      seiten: 8
+      mindestens: 40
+      default_gebiet: chieming
+      gebiet_map:
+        Ruhpolding: ruhpolding
+        Reit im Winkl: reit-im-winkl
+        Inzell: inzell
+        Schleching: schleching
+        Unterwössen: unterwoessen
+        Marquartstein: marquartstein-grassau
+        Grassau: marquartstein-grassau
+        Grassau/Rottau: marquartstein-grassau
         Bergen: bergen
         Siegsdorf: siegsdorf
         Chieming: chieming

@@ -55,6 +55,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, 
            # alb-sphaere (P50) abgelehnt am 10.12.2026 (B30), nie abgerufen
            "hochschwarzwald": 140,  # P51
            "muensingen": 22,  # P53
+           "chiemgau-web": 79,  # P57
            "kaunertal": 9,  # P54
            "waldsportpark-ebersberg": 2, "tsv-oberpframmern": 2, "chiemsee-alpenland-zellerreit": 1,  # P55
            "pfaffenwinkel": 22,  # P56
