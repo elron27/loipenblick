@@ -41,7 +41,7 @@ VORSCHAU = f"http://localhost:{ENV['VORSCHAU_PORT']}"
 ATTRAPPE = f"http://localhost:{ENV['ATTRAPPE_PORT']}"
 NTFY = f"http://localhost:{ENV['NTFY_PORT']}"
 THEMA = ENV["LOIPEN_NTFY_URL"].rstrip("/").rsplit("/", 1)[-1]
-QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4, "chiemgau": 69,
+QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "tirol": 701, "kitzbueheler-alpen": 71, "langlaufdorf": 5, "berchtesgaden": 6,
            "tannheimer": 21, "seefeld": 49, "kufsteinerland": 21, "kaiserwinkl": 23,
            "dolomiti-nordicski": 118, "opendatahub": 190,

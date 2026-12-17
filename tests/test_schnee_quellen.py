@@ -112,13 +112,13 @@ class _Fetcher:
 def test_s4_lauf_speichert_fassung_einmal_und_404_ist_kein_fehler(session, tmp_path):
     q = QUELLEN["lawinen-warnung-eu"]
     jetzt = datetime(2026, 1, 10, 11, 0, tzinfo=timezone.utc)
-    f = _Fetcher({"https://static.lawinen-warnung.eu/bulletins/2026-01-10/2026-01-10_AT-05_de_CAAMLv6.json":
+    f = _Fetcher({"https://static.at-05.lawinen-warnung.eu/bulletins/2026-01-10/2026-01-10_AT-05_de_CAAMLv6.json":
                   "salzburg-caaml/2026-01-10_AT-05_de_CAAMLv6.json",
-                  "https://static.lawinen-warnung.eu/bulletins/2026-01-10/2026-01-10_DE-BY_de_CAAMLv6.json":
+                  "https://static.de-by.lawinen-warnung.eu/bulletins/2026-01-10/2026-01-10_DE-BY_de_CAAMLv6.json":
                   "bayern-caaml/2026-01-10_DE-BY_de_CAAMLv6.json"})
     lauf = sammle_quelle(session, q, f, tmp_path, jetzt)
     assert lauf.fehler is None and lauf.neu > 0
-    assert "https://static.lawinen-warnung.eu/bulletins/2026-01-11/2026-01-11_DE-BY_de_CAAMLv6.json" in f.abgerufen
+    assert "https://static.de-by.lawinen-warnung.eu/bulletins/2026-01-11/2026-01-11_DE-BY_de_CAAMLv6.json" in f.abgerufen
     zweiter = sammle_quelle(session, q, f, tmp_path, jetzt)
     assert zweiter.neu == 0 and zweiter.werte == lauf.werte
     regionen = {r for (r,) in session.execute(select(LageberichtRegion.warnregion))}
@@ -297,3 +297,12 @@ def test_s1_katalog_und_werte_einer_quelle_im_lauf(session, tmp_path):
     assert session.scalar(select(func.count()).select_from(SchneeStation)) == 20
     assert session.scalar(select(func.count()).select_from(SchneeMesswert)) == 114  # 38 Stundenwerte x 3 Groessen
     assert lauf.fehler is not None
+
+
+def test_lawinen_warnung_eu_nutzt_host_je_region():
+    """lawinen-warnung.eu leitet static.* auf den AT-08-Host um (404 fuer alle anderen); jede Region hat seit
+    12/2026 einen eigenen Host static.<region>.lawinen-warnung.eu."""
+    from loipen.schnee.adapter.caaml_url import _urls
+    urls = dict(_urls(QUELLEN["lawinen-warnung-eu"], None, datetime(2026, 12, 17, 8, tzinfo=timezone.utc)))
+    assert urls["DE-BY"] == "https://static.de-by.lawinen-warnung.eu/bulletins/latest/DE-BY_de_CAAMLv6.json"
+    assert urls["SI"].startswith("https://static.si.lawinen-warnung.eu/")

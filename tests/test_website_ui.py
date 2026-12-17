@@ -70,6 +70,8 @@ def seite(browser, basis):
     page.on("pageerror", lambda e: fehler.append(str(e)))
     page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
     yield page
+    # laufende Route-Handler (z. B. Streckendateien) duerfen beim Schliessen keinen Fehler in den naechsten Test tragen
+    page.unroute_all(behavior="ignoreErrors")
     assert fehler == []  # kein JavaScript-Fehler in keinem Test
     ctx.close()
 
@@ -581,6 +583,7 @@ def belegt(browser, basis):
     page = ctx.new_page()
     page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
     yield page, b
+    ctx.unroute_all(behavior="ignoreErrors")
     ctx.close()
 
 

@@ -32,6 +32,7 @@ log = logging.getLogger("loipen.betrieb")
 
 DATEI = "worker.log"
 MARKE = "worker.laeuft"
+NEUSTARTS = "neustarts.json"
 STATUS = "mailstatus.json"
 ZEILEN = 200
 DATEI_GROESSE = 1_000_000
@@ -175,6 +176,7 @@ class Betriebslog:
                         datei_fehler)
         if voriger_lauf is not None:
             log.warning("Der vorige Worker-Lauf endete ohne Abmeldung (hart beendet)")
+            self._merke_neustart(voriger_lauf)
             self._melde_absturz("Worker wurde hart beendet",
                                 "Der vorige Lauf des Workers endete ohne Python-Fehlermeldung. Haeufige Ursachen: "
                                 "Arbeitsspeicher des NAS voll, Stromausfall oder Neustart des NAS ohne sauberes "
@@ -186,6 +188,20 @@ class Betriebslog:
             except OSError:
                 log.warning("Marke %s nicht schreibbar", self.ordner / MARKE)
         return self
+
+    def _merke_neustart(self, voriger_lauf) -> None:
+        """Haelt harte Abbrueche in neustarts.json fest (nur Zeiten, letzte 10); betrieb.json zeigt sie an."""
+        try:
+            datei = self.ordner / NEUSTARTS
+            try:
+                alt = json.loads(datei.read_text(encoding="utf-8"))
+                alt = alt if isinstance(alt, list) else []
+            except (OSError, ValueError):
+                alt = []
+            alt.append(datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            datei.write_text(json.dumps(alt[-10:]), encoding="utf-8")
+        except OSError:
+            log.warning("neustarts.json nicht schreibbar")
 
     def schliesse(self) -> None:
         """Sauberes Ende (auch nach einem Absturz, wenn die Mail raus ist): Marke weg, Handler ab."""
