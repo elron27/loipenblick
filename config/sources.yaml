@@ -2164,6 +2164,26 @@ quellen:
         - {muster: "Schrun|Gauenstein|Landschrofen|Gantschier", gebiet: montafon-schruns}
         - {muster: 'Vandans|St\. Anton', gebiet: montafon-vandans}
 
+  # Damuels-Mellau (P63, 17.12.2026): Schneebericht von Damuels Faschina Tourismus bei Intermaps (Layout srm). Intermaps ist
+  # nach E-15/P17 ausgeschlossen; Ausnahme wie Innsbruck/Zugspitz Arena/Berchtesgaden nur fuer die Testversion.
+  - key: damuels-mellau
+    adapter: intermaps_srm
+    name: Damüls Faschina Tourismus (Schneebericht Damüls-Mellau, Intermaps)
+    base_url: https://srm.intermaps.com
+    art: ortsseite
+    schliesst: [damuels, mellau]
+    rang: 2
+    strecke_hinweis: "Der Schneebericht Damüls-Mellau nennt Loipe, Länge und Status, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt bei srm.intermaps.com fehlt (404) = keine Sperre; damuels.at erlaubt alles. Erlaubnisanfrage an Damüls Faschina Tourismus steht im Doc Mail-Ausgang",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Damüls Faschina Tourismus"}
+    config:
+      pfad: /reports/damuels/snowreport_damuels.aspx?lang=de
+      offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage
+      default_gebiet: damuels
+      gebiet_map:
+        Langlaufloipen Mellau: mellau
+
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
   # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser

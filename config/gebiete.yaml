@@ -281,6 +281,10 @@ regionen:
   name: Montafon
   land: AT
   bundesland: Vorarlberg
+- slug: bregenzerwald
+  name: Bregenzerwald
+  land: AT
+  bundesland: Vorarlberg
 - slug: erzgebirge
   name: Erzgebirge
   land: DE
@@ -5809,6 +5813,7 @@ gebiete:
   lat: 46.92
   lon: 10.09
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-gaschurn
   name: Gaschurn und Partenen
   hoehe_m: 1000
@@ -5816,6 +5821,7 @@ gebiete:
   lat: 46.985
   lon: 10.04
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-st-gallenkirch
   name: St. Gallenkirch und Gortipohl
   hoehe_m: 900
@@ -5823,6 +5829,7 @@ gebiete:
   lat: 47.02
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-silbertal
   name: Silbertal und Kristberg
   hoehe_m: 890
@@ -5830,6 +5837,7 @@ gebiete:
   lat: 47.09
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-tschagguns
   name: Tschagguns
   hoehe_m: 690
@@ -5837,6 +5845,7 @@ gebiete:
   lat: 47.08
   lon: 9.9
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-schruns
   name: Schruns
   hoehe_m: 690
@@ -5844,6 +5853,7 @@ gebiete:
   lat: 47.08
   lon: 9.92
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
 - slug: montafon-vandans
   name: Vandans und St. Anton im Montafon
   hoehe_m: 650
@@ -5851,3 +5861,21 @@ gebiete:
   lat: 47.1
   lon: 9.86
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+# Damuels-Mellau (P63, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
+- slug: damuels
+  name: Damüls
+  hoehe_m: 1430
+  region: bregenzerwald
+  lat: 47.28
+  lon: 9.89
+  tourist_url: https://www.damuels.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+- slug: mellau
+  name: Mellau
+  hoehe_m: 690
+  region: bregenzerwald
+  lat: 47.35
+  lon: 9.88
+  tourist_url: https://www.damuels.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
