@@ -15,8 +15,9 @@ from loipen.fetcher import HttpFehler
 
 _SKRIPT = re.compile(r'src="(/data/[A-Za-z0-9_-]+/loipen_data\.js)')
 _EINTRAG = re.compile(r'\{zid:"(\d+)",sid:"(\d+)",points:"((?:[^"\\]|\\.)*)"')
-# Region des Portals: Schwarzwald/Allgaeu liegen weit auseinander, die Grenzen filtern kaputte Linienzuege aus
-_BBOX = (45.5, 5.5, 51.0, 15.5)
+# Regionen des Portals reichen vom Allgaeu bis Harz und Sauerland (17.12.2026, P60); die Grenzen (grob Deutschland)
+# filtern kaputte Linienzuege aus
+_BBOX = (45.5, 5.5, 55.1, 15.5)
 
 
 def dekodiere(text: str) -> list[tuple[float, float]]:

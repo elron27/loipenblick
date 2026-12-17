@@ -473,6 +473,33 @@ quellen:
         - {pfad: /touren/langlaufloipen-oberau-bei-berchtesgaden, gebiet: berchtesgaden}
         - {pfad: /touren/langlaufloipen-scheffau-schellenberg, gebiet: marktschellenberg}
 
+  # Berchtesgadener Land mit Zustand (P59, 17.12.2026, Jonny): berchtesgaden.de/schneebericht bettet den Intermaps-
+  # Wintersportbericht ein (Layout basic_report): 27 Loipen in 6 Loipengebieten mit Status-Symbol, gespurten km/Laenge,
+  # Schwierigkeit und "letzte Aktualisierung". Intermaps ist Bezahldienst (P17); wie Innsbruck, Zugspitz Arena und
+  # Hoernerdoerfer nur Testversion (erlaubnis nur_test) nach Stefans Regel "erst einbinden, dann fragen" (02.12.2026).
+  # Die Stammdaten-Quelle berchtesgaden (Lage der Loipengebiete) bleibt.
+  - key: berchtesgaden-schneebericht
+    adapter: intermaps_bericht
+    name: Bergerlebnis Berchtesgaden (Wintersportbericht, Intermaps)
+    base_url: https://sdds4.intermaps.com
+    art: ortsseite
+    schliesst: [berchtesgaden, bischofswiesen, marktschellenberg, ramsau, schoenau-am-koenigssee]
+    rang: 2
+    strecke_hinweis: "Der Wintersportbericht von Berchtesgaden nennt Loipengebiet, Status und gespurte Kilometer, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Eingebettet auf berchtesgaden.de/schneebericht; robots.txt bei Intermaps fehlt (404) = keine Sperre; robots.txt von berchtesgaden.de sperrt die Seite nicht. Erlaubnis noch nicht angefragt (Mail-Ausgang)",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Bergerlebnis Berchtesgaden"}
+    config:
+      pfad: /Berchtesgaden/Berchtesgaden.aspx?lang=de
+      default_gebiet: berchtesgaden
+      gebiet_map:
+        Loipen Auerdörfl Oberau: berchtesgaden
+        Loipen Scharitzkehl: berchtesgaden
+        Höhenloipen Taubensee: ramsau
+        Langlaufzentrum Aschauerweiher: bischofswiesen
+        Loipengebiet Marktschellenberg Scheffau: marktschellenberg
+        Schönau a. Königssee: schoenau-am-koenigssee
+
   # Suedtirol (E-18, 13.11.2026). Dolomiti NordicSki meldet den Status je Loipe in fuenf Stufen (Rang 2),
   # aber ohne Datum und ohne Lage; der Open Data Hub liefert ganz Suedtirol mit Startpunkt und
   # offen/geschlossen (Rang 3). Bei derselben Loipe fuehrt Dolomiti NordicSki, die Lage kommt vom ODH.
@@ -1988,6 +2015,52 @@ quellen:
         Baiersbronn / Seebach: baiersbronn-seebach
         Forbach: forbach-herrenwies
         Unterstmatt: unterstmatt
+
+  # Thueringer Wald und Sauerland (P60, 17.12.2026, Quellen-Durchgang Jonny): gleiche Regionsseiten des Loipenportals wie
+  # oben, eigene Quelle, weil die neuen Gebiete nur in der Testversion erscheinen sollen (erst einbinden, dann fragen).
+  # Harz (62 Loipen) und Rhoen (26) stehen im Portal derzeit ohne jeden Status und ohne Stand und fehlen deshalb mit Absicht.
+  - key: loipenportal-mittelgebirge
+    adapter: loipenportal
+    name: Loipenportal Thüringer Wald und Sauerland (Stiftung Sicherheit im Skisport, DSV)
+    base_url: https://www.loipenportal.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Streckenverlauf laut Loipenportal (Streckenskript der Regionsseite, Stiftung Sicherheit im Skisport)."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Vereine und Orte. Anfrage an die Stiftung Sicherheit im Skisport steht im Doc Mail-Ausgang (gilt fuer alle Loipenportal-Regionen)."}
+    config:
+      seiten: [thueringerwald, sauerland]
+      default_gebiet: tw-oberhof-schneekopf
+      gebiet_map:
+        Schmiedefeld a.R. / Suhl: tw-schmiedefeld-suhl
+        Rennsteig: tw-schmiedefeld-suhl
+        Ferienregion Oberhof / Schneekopf: tw-oberhof-schneekopf
+        Neue Ausspanne: tw-neue-ausspanne
+        Hämmerer Ebene / Silbersattel: tw-haemmerer-ebene-silbersattel
+        Ruppberg / Knüllfeld: tw-ruppberg-knuellfeld
+        Mitte - Rennsteig - Region: tw-rennsteig-mitte
+        Großer Inselsberg: tw-grosser-inselsberg
+        Schiefergebirge: tw-schiefergebirge
+        Friedrichroda / Tabarz: tw-friedrichroda-tabarz
+        Masserberg / Schleusegrund: tw-masserberg-schleusegrund
+        Dreiherrenstein: tw-dreiherrenstein
+        Neuhaus a.Rwg. / Oberland a.R.: tw-neuhaus-oberland
+        Alte Ruhl - Glasbach: tw-alte-ruhl-glasbach
+        Westfeld/Ohlenbach: sl-westfeld-ohlenbach
+        Hunau: sl-hunau
+        Girkhausen: sl-girkhausen
+        Hohe Bracht: sl-hohe-bracht
+        Brilon: sl-brilon
+        Altastenberg: sl-altastenberg
+        Winterberg: sl-winterberg
+        Langewiese: sl-langewiese
+        Pastorenwiese: sl-pastorenwiese
+        Medebach: sl-medebach
+        Willingen: sl-willingen
+        Niedersfeld: sl-niedersfeld
+        Neuastenberg / Lenneplätze: sl-neuastenberg
+        Rothaarloipe: sl-rothaarloipe
+        Rhein-Weser-Turm: sl-rhein-weser-turm
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).

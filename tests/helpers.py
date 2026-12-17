@@ -124,6 +124,7 @@ SEITEN_QUELLEN = {
     "st-anton": {"de/service/aktueller-loipenzustand": "2026-11-13/aktueller-loipenzustand.html"},
     "nassfeld-nlw": {"sportbericht/print/wintersportbericht-nps.pdf": "2026-11-13/wintersportbericht-nps.pdf"},
     "zugspitzarena": {"zugspitzarena/snowreport_zugspitzarena.aspx?lang=de": "2026-11-19/snowreport.html"},
+    "berchtesgaden-schneebericht": {"Berchtesgaden/Berchtesgaden.aspx?lang=de": "2026-12-17/Berchtesgaden.html"},  # P58
     "osttirol": {"aktiv-outdoor/langlaufen-und-biathlon/alle-loipen": "2026-12-11/alle-loipen.html"},  # Umbau 10.12.
     "kaiserwinkl": {"de/langlaufen-tirol/geoeffnete-loipen.html": "2026-11-13/geoeffnete-loipen.html"},
     # Listen vom 13.11. (mit Laenge, Stil je Eintrag; 12 offene Loipen), Detailseiten vom 12.11.
@@ -185,6 +186,10 @@ SEITEN_QUELLEN = {
                     # 15.12.2026: Streckenskripte der Regionsseiten (Linienzuege, codiert)
                     "data/sch/loipen_data.js": "2026-12-15/sch-loipen_data.js", "data/alg/loipen_data.js": "2026-12-15/alg-loipen_data.js",
                     "data/ats/loipen_data.js": "2026-12-15/ats-loipen_data.js"},
+    # P60 (17.12.2026): Loipenportal Thueringer Wald und Sauerland
+    "loipenportal-mittelgebirge": {"thueringerwald": "2026-12-17/thueringerwald.html", "sauerland": "2026-12-17/sauerland.html",
+                                   "data/thw/loipen_data.js": "2026-12-17/thw-loipen_data.js",
+                                   "data/sau/loipen_data.js": "2026-12-17/sau-loipen_data.js"},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

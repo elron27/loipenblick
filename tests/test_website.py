@@ -52,6 +52,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "bayerischer-wald", "fichtelgebirge", "frankenwald",  # P44, 10.12.
         "alpenwelt-karwendel", "ammergauer-alpen", "zwei-seen-land", "isarwinkel",  # P45
         "nordschwarzwald", "schwaebische-alb", "hochschwarzwald",  # P49-P51
+        "thueringer-wald", "sauerland",  # P60
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
         "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland", "pfaffenwinkel",  # P56
@@ -164,6 +165,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "oetztal", "pitztal", "tiroler-oberland", "nauders", "serfaus-fiss-ladis", "paznaun",
         "innsbruck", "hall-wattens", "silberregion-karwendel",  # P32
         "osttirol", "zugspitzarena",  # P33
+        "berchtesgaden-schneebericht",  # P59
+        "loipenportal-mittelgebirge",  # P60
         "oberstdorf", "wertach", "pfronten", "kleinwalsertal", "fuessen", "isny", "hoernerdoerfer",
         "kempten", "leutkirch"}  # P38
 

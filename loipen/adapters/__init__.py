@@ -11,6 +11,7 @@ from loipen.adapters.handloipen import HandloipenAdapter
 from loipen.adapters.inntal import InntalAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
+from loipen.adapters.intermaps_bericht import IntermapsBerichtAdapter
 from loipen.adapters.muensingen import MuensingenAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
@@ -59,6 +60,8 @@ ADAPTERS: dict[str, Adapter] = {
     "intermaps": IntermapsAdapter(), "tourismus_mco": TourismusMcoAdapter(),
     # P33: Osttirol, Zugspitz Arena (E-24)
     "osttirol": OsttirolAdapter(), "intermaps_schneebericht": IntermapsSchneeberichtAdapter(),
+    # P59 (17.12.2026): Intermaps-Bericht im Layout basic_report (Berchtesgaden), nur Test
+    "intermaps_bericht": IntermapsBerichtAdapter(),
     # P38: Allgaeu ueber Gemeinde- und Tourismusseiten (nur Test)
     "tramino_wsb": TraminoWsbAdapter(), "tramino_box": TraminoBoxAdapter(), "eopoi": EoPoiAdapter(),
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),
