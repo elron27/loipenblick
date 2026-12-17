@@ -43,7 +43,7 @@ def test_p57_status_nicht_praepariert_ist_geschlossen_bedingt_nutzbar_eingeschra
 
 
 @pytest.mark.req("P57", ak=2)
-def test_p57_fehlende_seiten_gelten_als_unvollstaendig_und_ohne_ort_bleibt_das_standardgebiet():
+def test_p57_fehlende_seiten_gelten_als_unvollstaendig_und_ohne_ort_wird_die_loipe_uebersprungen():
     q = quelle("chiemgau-web")
 
     class OhneDetail(FixtureFetcher):
@@ -58,6 +58,7 @@ def test_p57_fehlende_seiten_gelten_als_unvollstaendig_und_ohne_ort_bleibt_das_s
     r = ChiemgauWebAdapter().run(q["base_url"], q["config"], f)
     assert not r.vollstaendig and any("Seite 3" in w for w in r.warnungen) and any("Sonnen-Loipe" in w for w in r.warnungen)
     assert len(r.loipen) < 79
+    assert "Sonnen-Loipe" not in [d.name for d in r.loipen]  # ohne Ort nicht ins Standardgebiet schieben
     assert parse_detail("<html></html>") == {}
 
 
@@ -67,3 +68,13 @@ def test_p57_quelle_hat_beleg_bedingung_und_rang():
     n = q["nutzung"]
     assert n["erlaubnis"] == "liegt_vor" and n["beleg"] == "docs/erlaubnisse/chiemgau-2026-12-08.md"
     assert "nicht kommerziell" in n["bedingung"] and q["rang"] == 2 and q["adapter"] == "chiemgau_web"
+
+
+@pytest.mark.req("P57", ak=2)
+def test_p57_mehr_seiten_als_erwartet_werden_gelesen_und_gemeldet():
+    q = quelle("chiemgau-web")
+    seiten = dict(SEITEN_QUELLEN["chiemgau-web"])
+    f0 = FixtureFetcher("chiemgau-web", q["base_url"], seiten=seiten)
+    # Die Konfiguration kennt nur 7 Seiten, die Quelle hat 8: Seite 8 wird trotzdem gelesen und gemeldet
+    r = ChiemgauWebAdapter().run(q["base_url"], {**q["config"], "seiten": 7}, f0)
+    assert len(r.loipen) == 79 and any("Mehr Seiten als erwartet" in w for w in r.warnungen)

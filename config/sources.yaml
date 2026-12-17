@@ -214,7 +214,7 @@ quellen:
     name: Chiemgau Tourismus (tourinfra Loipenmanager)
     base_url: https://module.tourinfra.com/chiemgau
     art: portal
-    rang: 2
+    rang: 3  # 17.12.2026: seit 11.12. HTTP 410, nur noch alte Werte; chiemgau-web (Rang 2) fuehrt bei Dubletten
     nutzung: {robots: erlaubt, robots_geprueft: 2026-11-09, nutzungsbedingungen_geprueft: 2026-11-28, erlaubnis: liegt_vor,
               beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Abruf ueber Greensolutions abstimmen",
               hinweis: "Chiemgau GmbH 08.12.2026: Nutzung nur nicht kommerziell, Datenexport ueber Greensolutions statt bisheriger Abfrage; Stefan 10.12.2026: gezeigt, Seite gilt als nicht kommerziell, Stefan traegt die Verantwortung"}

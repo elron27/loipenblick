@@ -51,19 +51,25 @@ class ChiemgauWebAdapter:
         basis = base_url.rstrip("/") + config["pfad"]
         orte = config["gebiet_map"]
         gesehen: set[str] = set()
-        for n in range(1, int(config.get("seiten", 8)) + 2):  # eine Seite mehr lesen: leer = Ende
+        hoechstens = int(config.get("seiten", 8)) + 12  # Sicherung gegen Endlosschleifen; gelesen wird bis zur ersten leeren Seite
+        for n in range(1, hoechstens + 1):
             url = basis if n == 1 else f"{basis}?page={n}"
             try:
                 sel = Selector(text=fetcher.get(url))
             except HttpFehler as e:
                 if n > int(config.get("seiten", 8)):
-                    break  # die Zusatzseite darf fehlen
+                    break  # hinter den bekannten Seiten darf eine Seite fehlen
                 ergebnis.warnungen.append(f"Seite {n} nicht gelesen: {e}")
                 ergebnis.vollstaendig = False
                 continue
             artikel = sel.css("article.listItem-tour")
             if not artikel:
                 break
+            if n == hoechstens:
+                ergebnis.warnungen.append(f"Seite {n} hat noch Loipen, weitere Seiten werden nicht gelesen")
+                ergebnis.vollstaendig = False
+            elif n > int(config.get("seiten", 8)):
+                ergebnis.warnungen.append(f"Mehr Seiten als erwartet (Seite {n}), Konfiguration 'seiten' anpassen")
             for a in artikel:
                 href = a.css("a.buttonstyle__fakelink::attr(href)").get() or ""
                 name = re.sub(r"\s*\|.*$", "", _text(a.css("h3")))
@@ -96,12 +102,14 @@ class ChiemgauWebAdapter:
                     felder = {}
                 roh_status = roh_status or felder.get("Status", "")
                 ort = felder.get("Ort")
-                if ort is not None:
-                    gebiet = orte.get(ort)
-                    if gebiet is None:
-                        ergebnis.warnungen.append(f"Ort '{ort}' ({name}) ohne Gebiet in der Konfiguration, Standardgebiet verwendet")
-                    else:
-                        d.gebiet_slug = gebiet
+                gebiet = orte.get(ort) if ort else None
+                if gebiet is None:
+                    # Ohne gelesenen Ort wuerde die Loipe ins Standardgebiet wandern (ablauf.py setzt das Gebiet je Lauf neu)
+                    grund = f"Ort '{ort}' ohne Gebiet in der Konfiguration" if ort else "Ort auf der Detailseite nicht gefunden"
+                    ergebnis.warnungen.append(f"{name}: {grund}, uebersprungen")
+                    ergebnis.vollstaendig = False
+                    continue
+                d.gebiet_slug = gebiet
                 d.startpunkt = felder.get("Startpunkt")
                 if roh_status:
                     d.status, bekannt = normiere_zustand(roh_status)
