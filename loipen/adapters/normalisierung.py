@@ -62,6 +62,7 @@ ZUSTAND: dict[str, Status] = {
     # Statuscodes von Dolomiti NordicSki (P23): td[data-status]
     "open": Status.OFFEN,
     "partially_open": Status.EINGESCHRAENKT,
+    "partiallyopen": Status.EINGESCHRAENKT,  # Intermaps (isny)
     "open_not_prepared": Status.EINGESCHRAENKT,
     "closed": Status.GESCHLOSSEN,
     "unknown": Status.UNBEKANNT,
