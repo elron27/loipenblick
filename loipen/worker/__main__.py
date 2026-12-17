@@ -65,7 +65,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         lade_und_abgleichen(session, Path(settings.config_dir))
         quellen = session.scalars(select(Quelle).where(Quelle.enabled)).all()
         for quelle in quellen:
-            if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan")):
+            if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at):
                 continue
             if quelle.config.get("erlaubnis") == "abgelehnt":  # B30: doppelt abgesichert, enabled ist schon aus
                 continue
