@@ -14,6 +14,7 @@ from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
 from loipen.adapters.intermaps_bericht import IntermapsBerichtAdapter
 from loipen.adapters.feratel_liste import FeratelListeAdapter
+from loipen.adapters.montafon import MontafonAdapter
 from loipen.adapters.muensingen import MuensingenAdapter
 from loipen.adapters.intermaps_schneebericht import IntermapsSchneeberichtAdapter
 from loipen.adapters.kaernten import NlwBerichtAdapter
@@ -66,6 +67,8 @@ ADAPTERS: dict[str, Adapter] = {
     "intermaps_bericht": IntermapsBerichtAdapter(),
     # P61 (17.12.2026): Statusliste einer Ortsseite mit feratel-Shortcode (Oberwiesenthal), nur Test
     "feratel_liste": FeratelListeAdapter(),
+    # P62 (17.12.2026): Oeffnungsstatus von montafon.at, nur Test
+    "montafon": MontafonAdapter(),
     # P38: Allgaeu ueber Gemeinde- und Tourismusseiten (nur Test)
     "tramino_wsb": TraminoWsbAdapter(), "tramino_box": TraminoBoxAdapter(), "eopoi": EoPoiAdapter(),
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),

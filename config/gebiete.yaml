@@ -277,6 +277,10 @@ regionen:
   name: Schwäbische Alb
   land: DE
   bundesland: Baden-Württemberg
+- slug: montafon
+  name: Montafon
+  land: AT
+  bundesland: Vorarlberg
 - slug: erzgebirge
   name: Erzgebirge
   land: DE
@@ -5797,3 +5801,53 @@ gebiete:
   lat: 50.42
   lon: 12.97
   tourist_url: https://www.oberwiesenthal.de/langlauf/
+# Montafon (P62, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
+- slug: montafon-silvretta
+  name: Silvretta-Bielerhöhe und Madlenerhaus
+  hoehe_m: 2030
+  region: montafon
+  lat: 46.92
+  lon: 10.09
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-gaschurn
+  name: Gaschurn und Partenen
+  hoehe_m: 1000
+  region: montafon
+  lat: 46.985
+  lon: 10.04
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-st-gallenkirch
+  name: St. Gallenkirch und Gortipohl
+  hoehe_m: 900
+  region: montafon
+  lat: 47.02
+  lon: 9.98
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-silbertal
+  name: Silbertal und Kristberg
+  hoehe_m: 890
+  region: montafon
+  lat: 47.09
+  lon: 9.98
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-tschagguns
+  name: Tschagguns
+  hoehe_m: 690
+  region: montafon
+  lat: 47.08
+  lon: 9.9
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-schruns
+  name: Schruns
+  hoehe_m: 690
+  region: montafon
+  lat: 47.08
+  lon: 9.92
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+- slug: montafon-vandans
+  name: Vandans und St. Anton im Montafon
+  hoehe_m: 650
+  region: montafon
+  lat: 47.1
+  lon: 9.86
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen

@@ -1,0 +1,72 @@
+"""P62: Montafon ueber den Oeffnungsstatus von montafon.at (Adapter montafon), nur Testversion.
+
+Fixture-Regressionstest (CLAUDE.md Regel 10) mit dem Schnappschuss vom 17.12.2026:
+tests/fixtures/montafon/2026-12-17/langlaufen.html, 37 Loipen, 9 geoeffnet, 28 geschlossen. Kein Stand. Mock: keiner.
+"""
+
+import pytest
+
+from loipen.adapters import ADAPTERS
+from loipen.konfig import CONFIG_DIR, lade_yaml
+from loipen.models import Status, Technik
+from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
+
+KEY = "montafon"
+PFAD = "de/weitere-erlebnisse/langlaufen"
+
+
+def quelle() -> dict:
+    return next(q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if q["key"] == KEY)
+
+
+def lauf(ersetze: dict | None = None):
+    q = quelle()
+    fetcher = FixtureFetcher(KEY, q["base_url"], seiten=SEITEN_QUELLEN[KEY], ersetze=ersetze)
+    return ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], fetcher)
+
+
+@pytest.mark.req("P62", ak=1)
+def test_p62_loipen_mit_status_technik_und_gebiet():
+    e = lauf()
+    assert e.vollstaendig and e.warnungen == []
+    assert len(e.loipen) == 37 and len({d.source_key for d in e.loipen}) == 37
+    assert sum(d.status == Status.OFFEN for d in e.loipen) == 9
+    assert sum(d.status == Status.GESCHLOSSEN for d in e.loipen) == 28
+    nach = {d.name: d for d in e.loipen}
+    lifinar = nach["Nr. 10: Große Lifinar Runde (klassisch & skating)"]
+    assert (lifinar.status, lifinar.technik, lifinar.gebiet_slug) == (Status.OFFEN, Technik.BEIDES, "montafon-gaschurn")
+    assert nach["Nr. 9: Dorfrunde Partenen (klassisch)"].technik == Technik.KLASSISCH  # "Nr. 9" ohne Doppelpunkt
+    assert nach["Nr. 1: Loipe Bielerhöhe-Galtür"].gebiet_slug == "montafon-silvretta"
+    assert nach["Nr. 25: Dorfloipe Silbertal (klassisch)"].gebiet_slug == "montafon-silbertal"
+    assert nach["Verbindungsloipe Tschagguns-Vandans"].gebiet_slug == "montafon-tschagguns"
+    assert nach["Nr. 41: Große St. Anton Runde (klassisch & skating)"].gebiet_slug == "montafon-vandans"
+    assert all(d.quelle_aktualisiert_at is None for d in e.loipen)
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert {d.gebiet_slug for d in e.loipen} == set(quelle()["schliesst"])
+    assert all(gebiete[d.gebiet_slug]["region"] == "montafon" for d in e.loipen)
+
+
+@pytest.mark.req("P62", ak=1)
+def test_p62_unbekannter_status_und_fehlende_regel():
+    html = (FIXTURES / KEY / "2026-12-17" / "langlaufen.html").read_text(encoding="utf-8")
+    html = html.replace("item--status item--status--closed", "item--status item--status--prepared", 1)
+    html = html.replace("Nr. 40: Dorfrunde Vandans", "Nr. 40: Dorfrunde Bludenz", 1)
+    e = lauf(ersetze={PFAD: html})
+    erste = e.loipen[0]
+    assert erste.status == Status.UNBEKANNT and erste.unbekannte_begriffe == [("status", "item--status item--status--prepared")]
+    bludenz = next(d for d in e.loipen if "Bludenz" in d.name)
+    assert bludenz.gebiet_slug == "montafon-schruns" and e.warnungen == ["Loipe ohne Gebietsregel: Nr. 40: Dorfrunde Bludenz (klassisch)"]
+
+
+@pytest.mark.req("P62", ak=2)
+def test_p62_leere_seite_ist_warnung():
+    e = lauf(ersetze={PFAD: "<html><body><summary>Öffnungsstatus</summary></body></html>"})
+    assert e.loipen == [] and not e.vollstaendig and len(e.warnungen) == 1
+
+
+@pytest.mark.req("P62", ak=3)
+def test_p62_nur_test_offen_beleg_und_kontaktliste():
+    q = quelle()
+    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht"
+    assert "web2print_pdf" in (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8")
+    assert "P62" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")

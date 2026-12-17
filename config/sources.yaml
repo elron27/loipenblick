@@ -2137,6 +2137,33 @@ quellen:
       default_gebiet: oberwiesenthal
       offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
 
+  # Montafon (P62, 17.12.2026, Quellen-Durchgang Jonny): montafon.at zeigt im Akkordeon "Oeffnungsstatus" 37 Loipen mit
+  # geoeffnet/geschlossen im HTML. vorarlberg.travel und bregenzerwald.at liefern Loipen nur ueber Outdooractive bzw. ein
+  # Widget (E-40, nicht anbindbar). Kein Stand: offen_beleg pflicht, "offen" erscheint als unbekannt.
+  - key: montafon
+    adapter: montafon
+    name: Montafon Tourismus (Öffnungsstatus Loipen)
+    base_url: https://www.montafon.at
+    art: ortsseite
+    schliesst: [montafon-silvretta, montafon-gaschurn, montafon-st-gallenkirch, montafon-silbertal, montafon-tschagguns, montafon-schruns, montafon-vandans]
+    rang: 2
+    strecke_hinweis: "Der Öffnungsstatus von montafon.at nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /*/web2print_pdf/. Erlaubnisanfrage an Montafon Tourismus steht im Doc Mail-Ausgang."}
+    config:
+      pfad: /de/weitere-erlebnisse/langlaufen
+      default_gebiet: montafon-schruns
+      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+      # Erste passende Regel gilt (Reihenfolge wichtig: Verbindungsloipen nach dem ersten Ort)
+      gebiet_regeln:
+        - {muster: "Bielerh|Silvretta|Madlener", gebiet: montafon-silvretta}
+        - {muster: "Partenen|Lifinar|Rifa|Trantrauas|Mountain Beach|Gaschurn", gebiet: montafon-gaschurn}
+        - {muster: "Außerbach|Gortipohl|Galgenul|Gallenkirch", gebiet: montafon-st-gallenkirch}
+        - {muster: "Silbertal|Kristberg", gebiet: montafon-silbertal}
+        - {muster: "Zelfen|Schanze|Tschagguns", gebiet: montafon-tschagguns}
+        - {muster: "Schrun|Gauenstein|Landschrofen|Gantschier", gebiet: montafon-schruns}
+        - {muster: 'Vandans|St\. Anton', gebiet: montafon-vandans}
+
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
   # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser
