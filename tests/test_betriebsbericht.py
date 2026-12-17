@@ -148,3 +148,21 @@ def test_betriebsbericht_skript_laeuft_ohne_datenbank_pakete():
             "sys.argv=['x','--help']; import runpy; runpy.run_path('scripts/betriebsbericht.py', run_name='__main__')")
     r = subprocess.run([sys.executable, "-c", code], cwd=wurzel, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_hart_beendet_in_betrieb_json_und_bericht(tmp_path):
+    """Harte Abbrueche (neustarts.json) erscheinen als Zeiten in betrieb.json und als gelber Befund."""
+    import json
+    from datetime import timezone
+
+    from loipen import betriebsstatus
+
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    (logs / "neustarts.json").write_text(json.dumps(["2026-12-14T21:38:00+00:00"]))
+    t = datetime(2026, 12, 14, 10, 0, tzinfo=timezone.utc)
+    betriebsstatus.schreibe(tmp_path / "site", tmp_path, t, t, 0, log_dir=logs)
+    d = json.loads((tmp_path / "site" / "betrieb.json").read_text())
+    assert d["hart_beendet"] == ["2026-12-14T21:38:00+00:00"]
+    b = bb.pruefe({"erzeugt": "2026-12-14T09:05+01:00", "quellen": []}, datetime(2026, 12, 14, 9, 30), betrieb=d)
+    assert any("hart beendet" in x.text for x in b.befunde)

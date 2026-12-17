@@ -5,6 +5,7 @@ Optionen in config/schnee.yaml:
   sprache:   de (Standard)
   url_neu:   Muster fuer den neuesten Bericht, {region} {sprache}; optional
   url_tag:   Muster fuer einen Tag, {datum} {region} {sprache}
+  {regionklein}: Region in Kleinbuchstaben (lawinen-warnung.eu: eigener Host je Region, seit 12/2026)
   tage:      welche Tage bei jedem Lauf geholt werden, relativ zu heute (Standard [0, 1]: heute und morgen)
 Abendbericht und Morgen-Aktualisierung ueberschreiben bei manchen Diensten die Datei des Tages. Deshalb holt der
 Job mehrmals am Tag; jede neue Fassung (andere Ausgabezeit) wird gespeichert, gleiche Dateien nur einmal.
@@ -28,9 +29,11 @@ def _urls(q, tag: date | None, jetzt: datetime | None = None) -> list[tuple[str,
         if tag is None:
             if o.get("url_neu"):
                 zeit = (jetzt or datetime.now(UTC)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-                out.append((region, o["url_neu"].format(region=region, sprache=sprache, jetzt=zeit)))
+                out.append((region, o["url_neu"].format(region=region, regionklein=region.lower(), sprache=sprache,
+                                                        jetzt=zeit)))
         else:
-            out.append((region, o["url_tag"].format(datum=tag.isoformat(), region=region, sprache=sprache)))
+            out.append((region, o["url_tag"].format(datum=tag.isoformat(), region=region,
+                                                    regionklein=region.lower(), sprache=sprache)))
     return out
 
 

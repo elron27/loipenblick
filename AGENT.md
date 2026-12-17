@@ -129,13 +129,15 @@ Münsingen zeigte Loipen grün, obwohl kein Schnee lag: Das toubiz-Feld `status`
 Prüfer lesen nur, ändern keinen Code und keine Daten, und verlassen sich nicht auf Aussagen von Threads. Sie melden über
 eine feste Datei und GitHub-Issues; Reparaturen macht ein neuer Thread mit Modellzeile nach Abschnitt 4.
 
-| Prüfer | Definition | Werkzeug | Ergebnis | Rhythmus, Modell |
-|---|---|---|---|---|
-| Datenprüfer | `.claude/agents/datenpruefer.md` | `scripts/stichprobe.py` | `docs/pruefberichte/daten-<Datum>.md`, Issues `datenfehler` | Di und Fr, Sonnet 5.5 |
-| Betriebsprüfer | `.claude/agents/betriebspruefer.md` | Workflow „Betriebspruefung“ (`scripts/betriebsbericht.py`, täglich 8 Uhr, ohne Token) | Branch `pruefberichte`, Sammel-Issue `betrieb` | Agent nur bei Gelb/Rot und montags, Haiku 5.5 |
-| Rechte-Prüfer | `.claude/agents/rechtepruefer.md` | `scripts/rechtebericht.py` | `docs/pruefberichte/rechte-<Monat>.md` | monatlich, Opus 5.5 |
-| Retro | `.claude/agents/retro.md` | Prüfberichte, PR-Texte | Issues `idee`, Archiv Projektplan | monatlich, Opus 5.5 |
-| Sicherheitsprüfer | `.claude/agents/sicherheitspruefer.md` | `/security-review`, `pip-audit` in der CI | `docs/pruefberichte/sicherheit-<Monat>.md`, Issues `sicherheit` | monatlich, Opus 5.5 |
+| Name | Prüfer | Definition | Werkzeug | Ergebnis | Rhythmus, Modell |
+|---|---|---|---|---|---|
+| Anna | Datenprüfer | `.claude/agents/datenpruefer.md` | `scripts/stichprobe.py` | `docs/pruefberichte/daten-<Datum>.md`, Issues `datenfehler` | Di und Fr, Sonnet 5.5 |
+| Markus | Betriebsprüfer | `.claude/agents/betriebspruefer.md` | Workflow „Betriebspruefung“ (`scripts/betriebsbericht.py`, täglich 8 Uhr, ohne Token) | Branch `pruefberichte`, Sammel-Issue `betrieb` | Agent nur bei Gelb/Rot und montags, Haiku 5.5 |
+| Lena | Rechte-Prüfer | `.claude/agents/rechtepruefer.md` | `scripts/rechtebericht.py` | `docs/pruefberichte/rechte-<Monat>.md` | monatlich, Opus 5.5 |
+| Sabine | Retro | `.claude/agents/retro.md` | Prüfberichte, PR-Texte | Issues `idee`, Archiv Projektplan | monatlich, Opus 5.5 |
+| Jonas | Sicherheitsprüfer | `.claude/agents/sicherheitspruefer.md` | `/security-review`, `pip-audit` in der CI | `docs/pruefberichte/sicherheit-<Monat>.md`, Issues `sicherheit` | monatlich, Opus 5.5 |
+
+**Namensregel (Stefan, 17.12.2026):** Agenten haben menschliche Vornamen, je zur Hälfte weiblich und männlich. Der Koordinator heißt Klaus. Die wiederkehrenden Prüfer behalten ihren festen Vornamen (Tabelle oben, auch in `.claude/agents/*.md`) und unterschreiben Berichte damit. Neue Threads stellen sich mit einem Vornamen vor und behalten ihn; Thread-Titel bleiben beschreibend. Die geplanten Läufe (Trigger) heißen unverändert.
 
 Ein Region-Thread gilt erst als fertig, wenn der Datenprüfer seine Region zweimal mit mindestens 95 % Trefferquote geprüft
 hat. Die Live-Prüfung wird nur bei **neuen** Störungen rot; bekannte stehen mit Ablaufdatum in

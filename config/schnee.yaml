@@ -24,8 +24,8 @@ quellen:
     archiv_ab: 2024-12-01
     uhrzeiten: [8, 12, 18]
     regionen: [DE-BY, AT-05, AT-08, AT-06, AT-04, AT-03, SI]
-    url_neu: https://static.lawinen-warnung.eu/bulletins/latest/{region}_{sprache}_CAAMLv6.json
-    url_tag: https://static.lawinen-warnung.eu/bulletins/{datum}/{datum}_{region}_{sprache}_CAAMLv6.json
+    url_neu: https://static.{regionklein}.lawinen-warnung.eu/bulletins/latest/{region}_{sprache}_CAAMLv6.json
+    url_tag: https://static.{regionklein}.lawinen-warnung.eu/bulletins/{datum}/{datum}_{region}_{sprache}_CAAMLv6.json
     link: https://lawinen-warnung.eu/bulletin/{datum}
 
   - key: euregio
