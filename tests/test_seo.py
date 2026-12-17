@@ -157,7 +157,7 @@ def test_b17_testversion_ohne_index_und_ohne_gesperrte_quellen(session, tmp_path
     seite = next(p for p in test.glob("*/index.html") if p.parent.name != "gebiete")
     assert '<meta name="robots" content="noindex, nofollow">' in seite.read_text(encoding="utf-8")
     assert not list(test.glob("*.txt")) or {p.name for p in test.glob("*.txt")} == {"robots.txt"}  # kein IndexNow
-    # nur_test-Gebiete (Achensee, E-43) gibt es auf der oeffentlichen Seite nicht, auch nicht in der Sitemap
+    # nur_test-Gebiete (seit E-47 keine mehr) gibt es auf der oeffentlichen Seite nicht, auch nicht in der Sitemap
     test_gebiete = {g["slug"] for r in daten(test) for g in r["gebiete"] if g.get("nur_test")}
     live_gebiete = {g["slug"] for r in daten(live) for g in r["gebiete"]}
     karte = (live / "sitemap.xml").read_text(encoding="utf-8")
