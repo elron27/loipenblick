@@ -1411,9 +1411,9 @@ function route() {
   if (p === "/" && (installAngebot || istIos()) && !alsApp()) { var ih = installHinweis(false); if (ih) view.insertAdjacentHTML("afterbegin", ih); }
   /* Wechsel zu einer anderen Ansicht (auch zur Loipenansicht) beginnt oben, damit man die Daten sieht;
      nur ein erneutes Zeichnen derselben Loipe oder Karte behaelt die Position. */
-  var neueAnsicht = p !== letzterPfad;
+  var neueLoipe = p.indexOf("/loipe/") === 0 && p !== letzterPfad;
   letzterPfad = p;
-  if (neueAnsicht || (p.indexOf("/loipe/") !== 0 && p !== "/karte")) window.scrollTo(0, 0);
+  if (neueLoipe || (p.indexOf("/loipe/") !== 0 && p !== "/karte")) window.scrollTo(0, 0);
   titelSetzen(p);
   zaehlen(p);
 }
