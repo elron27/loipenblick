@@ -69,6 +69,7 @@ Alles, wofür Claude dich braucht: Entscheidungen, Schritte am NAS, PC und im ne
 
 ### Am NAS
 
+- [ ] **Image-Update auch für den Tempo-Fix (17.12.)**: Mit dem Update geht der Stundenlauf von über 60 min auf deutlich darunter (siehe Erledigt 17.12.). Ein einziges Update reicht für beide Fixes. Kein neuer `.env`-Name nötig (`LOIPEN_UPLOAD_PARALLEL` ist optional, Standard 4). Thread „Prüfe Worker-Mails im service-Postfach“.
 - [ ] **Image-Update für den Abruf-Fix (17.12.)**: Ohne das Update fallen weiter Abrufe aus, wenn der Stundenlauf länger als 60 min dauert (Kloo-Ascher-Runde zeigte „zu“, obwohl bayrischzell.de „sehr gut“ meldet). Nach dem Merge Image-Update wie in [nas-update.md](nas-update.md); danach holt der nächste Stundenlauf den ausgefallenen Abruf nach. Thread „Behebe falschen Status Klo-Ascher-Runde“.
 - [ ] **Image-Update** (Projekt stoppen, Bereinigen, Image `ghcr.io/elron27/loipenblick` löschen, neu erstellen, [nas-update.md](nas-update.md)). Nötig nach jedem Merge, der etwas Sichtbares ändert; zuletzt für die Zähler-Korrektur und die neuen Gebiete (Fußzeile muss neuer sein als a008d60). [Thread „Baue Besucherzähler für Release“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy2LyF7tsoG9qCfjqY52c5uN).
 - [ ] **`.env` ergänzen** (nur Namen, siehe Abschnitt 2): `LOIPEN_ZAEHLER_PASSWORT`, `LOIPEN_SMTP_*`, `LOIPEN_USER_AGENT`, `LOIPEN_OEFFENTLICHE_URL`; danach Container neu erstellen und das Zähler-Passwort einmal am PC und Handy eintragen. [Thread „Baue Besucherzähler für Release“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy2LyF7tsoG9qCfjqY52c5uN), [Thread „Sichere Worker-Log bei Absturz per Mail und Datei“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyMVoGrayYTnV9hz3FUdnGdn).
@@ -204,6 +205,7 @@ Jetzt:
 - [ ] `LOIPEN_ZAEHLER_PASSWORT` – eigenes Passwort, mindestens 12 Zeichen (Besucherzähler).
 - [x] (15.12. eingetragen, Neustart des Containers steht aus) `LOIPEN_SMTP_HOST`, `LOIPEN_SMTP_PORT`, `LOIPEN_SMTP_BENUTZER`, `LOIPEN_SMTP_PASSWORT` – jetzt schon nötig für die Absturz-Mails des Workers (B34), später auch fürs Mail-Abo.
 - [ ] `LOIPEN_FEHLER_MAIL` (optional) – Empfänger der Absturz- und Fehler-Mails; leer = `LOIPEN_WAECHTER_MAIL`, sonst Impressum-Adresse.
+- [ ] `LOIPEN_UPLOAD_PARALLEL` (optional, Standard 4, 1 = nacheinander) – gleichzeitige Verbindungen beim Upload (17.12.); nur ändern, falls netcup Verbindungen abweist.
 - [ ] `LOIPEN_FEHLER_MAIL_STUNDEN` (optional, Standard 6) – Fehler-Mails höchstens so oft, 0 = nur bei Absturz.
 - [ ] `LOIPEN_USER_AGENT` – Kontaktadresse statt Platzhalter (z. B. `service@loipen-blick.de`), damit Quellbetreiber uns erreichen.
 - [ ] `CDSAPI_KEY` und `CDSAPI_URL` – Copernicus-Schlüssel für die Schneekarte (laut Stand 24.11. schon eingetragen, beim Neustart nur prüfen).
@@ -339,6 +341,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
+- [x] 17.12. Stundenlauf beschleunigt (B21): Upload mit 4 Verbindungen gleichzeitig (`LOIPEN_UPLOAD_PARALLEL`, Standard 4, 1 = nacheinander; Einstieg `daten.json`/`sw.js`/`index.html` bleibt zuletzt), „zuletzt von uns geprüft“ in den Datendateien auf volle 3 Stunden abgerundet (dadurch bekommen unveränderte Gebiete denselben Hash und gehen nicht jede Stunde neu hoch), Bright-Sky-Vorhersage je Lauf nur für höchstens 80 fällige Gebiete (älter als 3 Stunden, älteste zuerst). Ursache war der Lauf von über einer Stunde (Upload 2 × 25 min, Wetter 25 min), siehe Worker-Mails vom 16.12. Braucht Image-Update am NAS. Test: `tests/test_upload_tempo.py`. Thread „Prüfe Worker-Mails im service-Postfach“
 - [x] 17.12. Volle Seitenbreite am Desktop (U53, Thread „Nutze volle Seitenbreite am Desktop (Julia)“): Ursache war `.wrap{max-width:1240px}`; ab 1400 px jetzt bis 1920 px, Loipenliste 3 bzw. 4 Spalten ab 2000 px, Fließtext bleibt 760 px, Handy unverändert. Tests `tests/test_volle_breite_ui.py` (7 grün), Vorher/Nachher im Projektordner `volle-breite/`. Nach dem Merge NAS-Image-Update nötig (Klaus sagt Bescheid, erst nach Toms Upload-Fix).
 - [x] 17.12. E-30 und E-43 auf `obsolete` gesetzt (Stefan erlaubte es am 17.12., durch E-37/E-48 überholt).
 - [x] 17.12. Anforderungsstand geprüft ([docs/anforderungsstand-2026-12-17.md](anforderungsstand-2026-12-17.md)): E-47 angelegt, E-48 mit B30/B31 verknüpft, P53 AK 4/5 ergänzt, README-Zählung korrigiert (Thread „Prüfe Anforderungsstand und Lücken (Mia)“)
