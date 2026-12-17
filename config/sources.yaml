@@ -347,18 +347,39 @@ quellen:
         Wiesing: achensee
 
   - key: kufsteinerland
-    adapter: skidata
-    name: Kufsteinerland (Schneebericht)
+    adapter: kufstein_tours
+    name: Kufsteinerland (Loipenstatus)
     base_url: https://www.kufstein.com
     art: portal
     rang: 2
-    strecke_hinweis: "Der Schneebericht Kufsteinerland nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-13, nutzungsbedingungen_geprueft: 2026-11-28}
+    strecke_hinweis: "Der Loipenstatus Kufsteinerland nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-11-28}
     config:
-      pfad: /de/schneebericht.html
-      regionen: [kufsteinerland]
-      # Bayrischzell meldet die eigene Seite genauer (Quelle bayrischzell)
-      orte_auslassen: [Bayrischzell]
+      # Seit dem Umbau von kufstein.com (Dezember 2026) steht der Status je Loipe auf der Tourenseite /de/tours/<slug>.html;
+      # /de/schneebericht.html leitet auf eine Pistenstatus-Seite ohne Loipen um. Bayrischzell- und Walchsee-Runden
+      # meldet die eigene Quelle bzw. der Kaiserwinkl, darum stehen sie hier nicht.
+      touren:
+        ku1-weissach-i: Kufstein
+        ku2-weissach-ii: Kufstein
+        ku3-sparchen-i: Kufstein
+        ku4-sparchen-ii: Kufstein
+        ku5-endach: Kufstein
+        ku6-morsbach-i: Kufstein
+        ku7-morsbach-ii: Kufstein
+        sc1-stoeffl-runde: Schwoich
+        sc2-dorf-runde: Schwoich
+        sc3-ganzer-runde: Schwoich
+        sc3a-beleuchtete-beschneite-ganzer-runde: Schwoich
+        sc4-lift-runde: Schwoich
+        sc5-schwoich-runde: Schwoich
+        bh3-sprint-loipe-1: Bad Häring
+        bh4-panorama-loipe-1: Bad Häring
+        eb1-dorf-loipe: Ebbs
+        eb2-hoehenloipe-aschinger-alm: Ebbs
+        ni1-sebi-loipe: Niederndorf
+        ni2-jennbach-runde: Niederndorf
+        ursprung-runde: Thiersee
+        ts1-loipe-schneeberglifte: Thiersee
       default_gebiet: kufstein
       gebiet_map:
         Kufstein: kufstein
