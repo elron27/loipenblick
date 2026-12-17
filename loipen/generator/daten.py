@@ -30,6 +30,20 @@ def _iso(dt: datetime | None) -> str | None:
     return dt.astimezone(BERLIN).isoformat(timespec="minutes") if dt else None
 
 
+ABRUF_RASTER_H = 3
+
+
+def _abruf_iso(dt: datetime | None) -> str | None:
+    """B21: Abrufzeit auf volle 3 Stunden abgerundet. Sonst aendert sie sich bei jedem Lauf, damit jede
+    Datei einen neuen Hash bekommt und stuendlich komplett hochgeladen wird. Die Seite zeigt "geprueft vor
+    x Stunden", dadurch hoechstens 3 Stunden zu alt, nie zu frisch."""
+    if not dt:
+        return None
+    lokal = dt.astimezone(BERLIN)
+    return lokal.replace(hour=lokal.hour // ABRUF_RASTER_H * ABRUF_RASTER_H, minute=0, second=0,
+                         microsecond=0).isoformat(timespec="minutes")
+
+
 def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
     """Status am Ende jedes der letzten 14 Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
     verlauf = []
@@ -72,7 +86,7 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
         "ohne_datum": bool(z and z.quelle_aktualisiert_at is None),
         # P16: die Quelle fuehrt nur Stammdaten (Berchtesgaden)
         "ohne_zustand": bool(z and z.rohtext == KEIN_ZUSTAND),
-        "abgerufen": _iso(z.zuletzt_bestaetigt_at) if z else None,
+        "abgerufen": _abruf_iso(z.zuletzt_bestaetigt_at) if z else None,
         "veraltet": bool(z is None or fehler or (alter_h is not None and alter_h > VERALTET_STUNDEN)),
         "quelle_fehler": fehler,
         "quelle": {"name": quelle.name, "url": loipe.source_url},

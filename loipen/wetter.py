@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from statistics import mean
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from loipen.adapters.normalisierung import BERLIN
@@ -40,6 +40,11 @@ QUELLE_DWD = "DWD Klimadaten Tageswerte"
 QUELLE_VORHERSAGE = "Bright Sky (DWD MOSMIX)"
 VORHERSAGE_TAGE = 8  # mindestens 7, damit am Montag das folgende Wochenende drin ist (U18)
 MESSUNG_TAGE = 14
+# B21: Bright Sky wird mit 5 s Pause je Abruf gefragt, alle ~300 Gebiete brauchten rund 25 Minuten je Lauf. Die
+# 8-Tage-Vorhersage aendert sich aber nur wenige Male am Tag: ein Gebiet wird erst nach 3 Stunden wieder
+# gefragt, und je Lauf hoechstens VORHERSAGE_MAX_JE_LAUF Gebiete, die aeltesten zuerst (so verteilt sich die Last).
+VORHERSAGE_FRISCH_H = 3
+VORHERSAGE_MAX_JE_LAUF = 80
 
 
 @dataclass
@@ -265,10 +270,26 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
                     "neuschnee_cm": m.neuschnee_cm}, station, QUELLE_DWD, jetzt)
                 lauf.messungen += 1
 
+    letzte = {gid: at for gid, at in session.execute(
+        select(Wetter.gebiet_id, func.max(Wetter.abgerufen_at)).where(Wetter.art == WetterArt.VORHERSAGE.value)
+        .group_by(Wetter.gebiet_id))}
+
+    def stand(g: Gebiet) -> datetime:
+        at = letzte.get(g.id)
+        return at if at is None or at.tzinfo else at.replace(tzinfo=jetzt.tzinfo)
+
+    grenze = jetzt - timedelta(hours=VORHERSAGE_FRISCH_H)
+    faellig = sorted((g for g in gebiete if stand(g) is None or stand(g) <= grenze),
+                     key=lambda g: (stand(g) is not None, stand(g) or jetzt, g.slug))
+    dran = {g.id for g in faellig[:VORHERSAGE_MAX_JE_LAUF]}
+    if len(faellig) > len(dran):
+        log.info("Vorhersage: %d von %d Gebieten fällig, %d in diesem Lauf", len(faellig), len(gebiete), len(dran))
     for g in gebiete:
         pos = gebiet_position(g)
         if pos is None:
             lauf.warnungen.append(f"Gebiet {g.slug}: keine Position, keine Vorhersage")
+            continue
+        if g.id not in dran:
             continue
         url = BRIGHTSKY_URL.format(lat=pos[0], lon=pos[1], von=heute.isoformat(),
                                    bis=(heute + timedelta(days=VORHERSAGE_TAGE - 1)).isoformat())

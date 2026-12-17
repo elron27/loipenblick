@@ -24,6 +24,7 @@ import posixpath
 import re
 import ssl
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Protocol
@@ -41,6 +42,7 @@ ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfol
 SEITE = re.compile(r"^(?!abo/|zaehler/|mithilfe/)[a-z0-9-]+/(?:[a-z0-9-]+/)?index\.html$")
 INDEXNOW = "https://api.indexnow.org/indexnow"
 LANGSAM_S = 300  # B17 AK 9: ein Upload ueber 5 Minuten gibt eine Warnung
+PARALLEL = 4  # B17 AK 9: so viele Verbindungen schreiben gleichzeitig (netcup erlaubt mehrere je Konto)
 
 
 class UploadFehler(Exception):
@@ -96,7 +98,44 @@ def _verweise(index: dict) -> set[str]:
             | {v for v in (index.get("statistik") or {}).values() if v})
 
 
-def lade_hoch(site_dir: str | Path, ziel: Ziel) -> Ergebnis:
+def _schreibe_alle(ziel: Ziel, auftraege: list[tuple[str, bytes, bool]], parallel: int) -> None:
+    """Schreibt (rel, inhalt, atomar) auf das Ziel. atomar: unter temporaerem Namen, dann Umbenennen.
+    Mit parallel > 1 und einem Ziel mit klon() schreiben mehrere Verbindungen gleichzeitig; jede Datei
+    geht genau einmal raus, ein Fehler in einer Verbindung bricht den ganzen Upload ab."""
+
+    def schreibe(z: Ziel, rel: str, inhalt: bytes, atomar: bool) -> None:
+        if not atomar:
+            z.schreibe(rel, inhalt)
+            return
+        kopf, name = posixpath.split(rel)
+        tmp = posixpath.join(kopf, f".tmp-{name}")
+        z.schreibe(tmp, inhalt)
+        z.benenne(tmp, rel)
+
+    n = min(parallel, len(auftraege))
+    if n <= 1 or not hasattr(ziel, "klon"):
+        for rel, inhalt, atomar in auftraege:
+            schreibe(ziel, rel, inhalt, atomar)
+        return
+
+    def arbeite(teil: list[tuple[str, bytes, bool]]) -> None:
+        z = ziel.klon()
+        try:
+            for rel, inhalt, atomar in teil:
+                schreibe(z, rel, inhalt, atomar)
+        finally:
+            if z is not ziel:
+                try:
+                    z.schliesse()
+                except Exception:
+                    pass
+
+    with ThreadPoolExecutor(max_workers=n) as pool:
+        for f in [pool.submit(arbeite, auftraege[i::n]) for i in range(n)]:
+            f.result()
+
+
+def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
     """Laedt site_dir nach ziel. Wirft bei einem Fehler; der alte Stand bleibt dann vollstaendig."""
     site = Path(site_dir)
     erg = Ergebnis()
@@ -122,25 +161,30 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel) -> Ergebnis:
     auf_server = ziel.dateien()
 
     # Phase 1: Hash-Dateien, die es auf dem Server noch nicht gibt
+    neu = []
     for rel, inhalt in lokal.items():
         if HASH_DATEI.match(rel):
             if rel in auf_server:
                 erg.unveraendert += 1
                 continue
-            ziel.schreibe(rel, inhalt)
-            erg.hochgeladen.append(rel)
+            neu.append((rel, inhalt, False))
+    _schreibe_alle(ziel, neu, parallel)
+    erg.hochgeladen.extend(r for r, _, _ in neu)
 
     # Phase 2: alles andere per temporaerem Namen und Umbenennen, der Einstieg zuletzt
+    def geaendert(rel: str) -> bool:
+        return not (vorher["dateien"].get(rel) == _sha(lokal[rel]) and rel in auf_server)
+
     rest = [r for r in lokal if not HASH_DATEI.match(r) and r not in ZULETZT]
-    for rel in rest + [r for r in ZULETZT if r in lokal]:
-        inhalt = lokal[rel]
-        if vorher["dateien"].get(rel) == _sha(inhalt) and rel in auf_server:
+    erg.unveraendert += sum(1 for r in rest if not geaendert(r))
+    neu = [(r, lokal[r], True) for r in rest if geaendert(r)]
+    _schreibe_alle(ziel, neu, parallel)  # erst wenn alle fertig sind, folgt der Einstieg
+    erg.hochgeladen.extend(r for r, _, _ in neu)
+    for rel in [r for r in ZULETZT if r in lokal]:
+        if not geaendert(rel):
             erg.unveraendert += 1
             continue
-        kopf, name = posixpath.split(rel)
-        tmp = posixpath.join(kopf, f".tmp-{name}")
-        ziel.schreibe(tmp, inhalt)
-        ziel.benenne(tmp, rel)
+        _schreibe_alle(ziel, [(rel, lokal[rel], True)], 1)
         erg.hochgeladen.append(rel)
 
     # B17 AK 7: Seiten entfallener Gebiete und Loipen entfernen; die .htaccess leitet ihre Adresse weiter
@@ -204,6 +248,9 @@ class OrdnerZiel:
     def loesche(self, rel):
         (self.ordner / rel).unlink(missing_ok=True)
 
+    def klon(self):
+        return self
+
     def schliesse(self):
         pass
 
@@ -214,6 +261,7 @@ class SftpZiel:
     def __init__(self, host, port, benutzer, pfad, passwort=None, schluessel=None, known_hosts=None):
         import paramiko
 
+        self._args = (host, port, benutzer, pfad, passwort, schluessel, known_hosts)
         self.pfad = pfad.rstrip("/") or "."
         self.client = paramiko.SSHClient()
         if not known_hosts or not Path(known_hosts).exists():
@@ -258,7 +306,10 @@ class SftpZiel:
             try:
                 self.sftp.stat(aktuell)
             except FileNotFoundError:
-                self.sftp.mkdir(aktuell)
+                try:
+                    self.sftp.mkdir(aktuell)
+                except OSError:  # eine andere Verbindung war schneller
+                    self.sftp.stat(aktuell)
             self._ordner.add(aktuell)
 
     def schreibe(self, rel, inhalt):
@@ -271,6 +322,9 @@ class SftpZiel:
     def loesche(self, rel):
         self.sftp.remove(self._abs(rel))
 
+    def klon(self):
+        return SftpZiel(*self._args)
+
     def schliesse(self):
         self.client.close()
 
@@ -280,6 +334,7 @@ class FtpsZiel:
     darum wird das Ziel vorher geloescht; die Luecke ist eine einzelne Datei lang."""
 
     def __init__(self, host, port, benutzer, pfad, passwort):
+        self._args = (host, port, benutzer, pfad, passwort)
         self.ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=60)
         self.ftp.connect(host, port or 21)
         self.ftp.login(benutzer, passwort or "")
@@ -331,6 +386,9 @@ class FtpsZiel:
 
     def loesche(self, rel):
         self.ftp.delete(self._abs(rel))
+
+    def klon(self):
+        return FtpsZiel(*self._args)
 
     def schliesse(self):
         try:
@@ -405,7 +463,7 @@ def veroeffentliche(settings, site_dir, oeffne=oeffne_ziel, pruefe=pruefe_oeffen
             ziel = oeffne(settings.upload_url, settings.upload_passwort, settings.upload_schluessel,
                           settings.upload_known_hosts)
             beginn = uhr()
-            erg = lade_hoch(site_dir, ziel)
+            erg = lade_hoch(site_dir, ziel, getattr(settings, "upload_parallel", 1))
             dauer = uhr() - beginn
             if dauer > LANGSAM_S:
                 log.warning("Upload dauerte %d s für %d Dateien, länger als %d s", dauer, len(erg.hochgeladen),
