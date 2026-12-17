@@ -178,6 +178,11 @@ SEITEN_QUELLEN = {
                     # 15.12.2026: GPX-Dateien der Detailseiten (Dateiname = Kennung__Pruefsumme)
                     **{f"api/v1/file/{f.stem.replace('__', '/')}/view": f"2026-12-15/gpx/{f.name}"
                        for f in sorted((Path(__file__).parent / "fixtures" / "muensingen" / "2026-12-15" / "gpx").glob("*.gpx"))}},
+    # P57 (17.12.2026): Chiemgau Tourismus, 8 Listenseiten und 79 Detailseiten (gekuerzt)
+    "chiemgau-web": {"alle-loipen": "2026-12-17/alle-loipen.html",
+                     **{f"alle-loipen?page={n}": f"2026-12-17/alle-loipen-p{n}.html" for n in range(2, 9)},
+                     **{f.stem: f"2026-12-17/touren/{f.name}"
+                        for f in sorted((Path(__file__).parent / "fixtures" / "chiemgau-web" / "2026-12-17" / "touren").glob("*.html"))}},
     # P48 (02.12.2026): Loipenportal
     "loipenportal": {"tegernsee-schliersee": "2026-12-02/tegernsee-schliersee.html", "allgaeu": "2026-12-02/allgaeu.html",
                     "schwarzwald": "2026-12-12/schwarzwald.html",  # 12.12.2026 Suedschwarzwald

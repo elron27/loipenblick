@@ -4,6 +4,7 @@ from loipen.adapters.allgaeu_stadt import KemptenAdapter, LeutkirchAdapter
 from loipen.adapters.allgaeu_orte import FuessenAdapter, IntermapsListeAdapter, KleinwalsertalAdapter, TraminoBoxAdapter
 from loipen.adapters.alb import SphaereAlbAdapter
 from loipen.adapters.aschau import AschauAdapter
+from loipen.adapters.chiemgau_web import ChiemgauWebAdapter
 from loipen.adapters.ats import AtsAdapter
 from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
@@ -43,7 +44,7 @@ from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 
 ADAPTERS: dict[str, Adapter] = {
-    "ats": AtsAdapter(), "aschau": AschauAdapter(),
+    "ats": AtsAdapter(), "aschau": AschauAdapter(), "chiemgau_web": ChiemgauWebAdapter(),
     "tourinfra": TourinfraAdapter(), "tirolat": TirolAtAdapter(),
     "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(), "inntal": InntalAdapter(),
     "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(),

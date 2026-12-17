@@ -1390,6 +1390,7 @@ function zaehlen(p) {
   }
   try { navigator.sendBeacon("zaehler/z.php", d); } catch (e) {}
 }
+var letzterPfad = null;
 function route() {
   var q = parseQuery(location.hash), p = pfad(location.hash) || "/";
   var tab = p.indexOf("/karte") === 0 ? "karte" : p === "/statistik" ? "statistik" : p.indexOf("/loipen") === 0 || p === "/meine" || p.indexOf("/loipe/") === 0 || p.indexOf("/gebiet/") === 0 ? "loipen" : "heute";
@@ -1408,9 +1409,26 @@ function route() {
     else seiteHeute(q);
   } catch (e) { ansichtFehler(e); }
   if (p === "/" && (installAngebot || istIos()) && !alsApp()) { var ih = installHinweis(false); if (ih) view.insertAdjacentHTML("afterbegin", ih); }
-  if (p.indexOf("/loipe/") !== 0 && p !== "/karte") window.scrollTo(0, 0);
+  /* Wechsel zu einer anderen Ansicht (auch zur Loipenansicht) beginnt oben, damit man die Daten sieht;
+     nur ein erneutes Zeichnen derselben Loipe oder Karte behaelt die Position. */
+  var neueLoipe = p.indexOf("/loipe/") === 0 && p !== letzterPfad;
+  letzterPfad = p;
+  if (neueLoipe || (p.indexOf("/loipe/") !== 0 && p !== "/karte")) window.scrollTo(0, 0);
   titelSetzen(p);
   zaehlen(p);
+}
+/* Links auf fremde Seiten (Touristeninfo, Quellen, Webcams ...) oeffnen in neuem Tab; unsere Seite bleibt offen. */
+function externeLinks(wurzel) {
+  (wurzel.querySelectorAll ? wurzel.querySelectorAll('a[href^="http"]') : []).forEach(function (a) {
+    var h; try { h = new URL(a.href); } catch (e) { return; }
+    if (h.origin === location.origin) return;
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
+}
+function externeLinksBeobachten() {
+  externeLinks(document);
+  new MutationObserver(function (m) { m.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches && n.matches('a[href^="http"]')) externeLinks({querySelectorAll: function () { return [n]; }}); externeLinks(n); } }); }); })
+    .observe(document.body, {childList: true, subtree: true});
 }
 var TITEL_BASIS = document.title;
 function titelSetzen(p) {  // Tab- und Lesezeichentitel nennt die Ansicht
@@ -1429,6 +1447,7 @@ function start() {
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
     var kw = document.getElementById("karte-widerruf");
     if (kw) { widerrufZeigen(); kw.addEventListener("click", function () { try { localStorage.removeItem("karte_ok"); } catch (e) {} kw.hidden = true; route(); }); }
+    externeLinksBeobachten();
     window.addEventListener("hashchange", route);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) auffrischen(); });
     formulareBinden(); merkenBinden();
