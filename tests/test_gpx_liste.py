@@ -71,7 +71,8 @@ def test_link_wird_mit_laden_zur_datei_sonst_vermerk(tmp_path):
 def test_seite_zeigt_hand_gpx_als_strecke_mit_quelle(session, tmp_path):
     lade_alle_fixtures(session, JETZT, mit_wetter=False)
     sichtbar = {l["id"] for r in baue(session, JETZT, tmp_path)["regionen"].values() for g in r["gebiete"] for l in g["loipen"]}
-    ohne = next(l for l in session.scalars(select(Loipe)) if l.active and not l.verlauf and l.id in sichtbar)
+    ohne = next(l for l in session.scalars(select(Loipe)) if l.active and not l.verlauf and l.id in sichtbar
+               and l.quelle.key != "chiemgau")  # hat eine Dublette in chiemgau-web mit eigenem Streckenverlauf
     ziele = {str(ohne.id): [ohne.quelle.key, str(ohne.source_key), ohne.name, "x", "y"]}
     eintraege, meldungen = gpx_liste_zu_eintraege([doc(ohne.id, ohne.name, gpx_text=GPX, gpx_name="a.gpx")], ziele)
     assert meldungen == []
