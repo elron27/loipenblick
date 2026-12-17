@@ -6,7 +6,8 @@ auch nicht in der Testversion. Dieselben Loipen kommen ueber tirol.at; bis 23.11
 Achensee Tourismus deshalb ganz ausgeblendet. Seit der Freigabe der Tirol Werbung (23.11.2026) zeigt die Seite sie
 ueber tirol.at wieder (Stefans Entscheidung, E-37); der Block ausgeblendet in config/gebiete.yaml ist leer.
 Am 25.11.2026 hat Achensee Tourismus die Darstellung endgueltig abgelehnt. Seitdem zeigt nur die Testversion
-(LOIPEN_OEFFENTLICH=false) die Gebiete, mit sichtbarem Hinweis; die oeffentliche Seite laesst sie weg (B30 AK 5, E-43)."""
+(LOIPEN_OEFFENTLICH=false) die Gebiete, mit sichtbarem Hinweis; die oeffentliche Seite lieess sie weg (B30 AK 5, E-43).
+Seit 17.12.2026 (E-48) zeigt auch die oeffentliche Seite sie ueber tirol.at (Stefans Entscheidung); nur_test ist leer."""
 
 import json
 from datetime import timedelta
@@ -100,14 +101,13 @@ def test_b30_abgelehnte_quelle_fehlt_in_beiden_versionen(session, oeffentlich):
 
 @pytest.mark.req("B31", ak=4)
 @pytest.mark.req("B30", ak=5)
-def test_b30_achensee_nur_in_der_testversion():
-    """In keiner Version ausgeblendet ist nichts mehr; Achensee fehlt nur auf der oeffentlichen Seite (E-43)."""
+def test_b30_achensee_in_keiner_version_verborgen():
+    """Seit E-48 ist weder ausgeblendet noch nur_test belegt: Achensee kommt in beiden Versionen ueber tirol.at."""
     assert GEBIETE["ausgeblendet"] == {"gebiete": {}, "loipen": []}
-    gebiete, loipen = ausgeblendet(GEBIETE, oeffentlich=False)
-    assert gebiete == {} and loipen == set()
-    gebiete, loipen = ausgeblendet(GEBIETE, oeffentlich=True)
-    assert set(gebiete) == ACHENSEE_GEBIETE and loipen == {("alpbachtal", "W1 - Loipe Buchbergl")}
-    assert ausgeblendet(GEBIETE) == ausgeblendet(GEBIETE, oeffentlich=True)  # ohne Angabe die sichere Seite
+    assert GEBIETE["nur_test"] == {"gebiete": {}, "loipen": []}
+    for oeffentlich in (False, True):
+        gebiete, loipen = ausgeblendet(GEBIETE, oeffentlich=oeffentlich)
+        assert gebiete == {} and loipen == set()
     assert pruefe(SOURCES, GEBIETE) == []
 
 
@@ -216,24 +216,23 @@ def _alle_gebiete(ziel) -> list[dict]:
 @pytest.mark.req("B30", ak=2)
 @pytest.mark.req("B31", ak=4)
 @pytest.mark.req("B30", ak=5)
-def test_b30_testversion_zeigt_achensee_nur_ueber_tirol_at(site):
-    ziel, _ = site
+@pytest.mark.parametrize("version", [0, 1])
+def test_b30_achensee_in_beiden_versionen_nur_ueber_tirol_at(seiten, version):
+    ziel = seiten[version]
     index = json.loads((ziel / "daten.json").read_text(encoding="utf-8"))
     assert "achensee" not in {q["key"] for q in index["quellen"]}
-    alle = [g for r in index["regionen"] for g in json.loads((ziel / r["datei"]).read_text(encoding="utf-8"))["gebiete"]]
+    alle = _alle_gebiete(ziel)
     achensee = [g for g in alle if g["slug"] in ACHENSEE_GEBIETE]
     assert {g["slug"] for g in achensee} == ACHENSEE_GEBIETE
     loipen = [l for g in achensee for l in g["loipen"]]
+    # Quellenangabe tirol.at je Loipe (B31)
     assert loipen and all(l["quelle"]["name"] == "Tirol Werbung (tirol.at)" for l in loipen)
-    # Daten von achensee.com fehlen; nur der Hinweis nur_test nennt den Verband als Grund
-    ohne_grund = [{**g, "nur_test": None, "loipen": [{**l, "nur_test": None} for l in g["loipen"]]} for g in alle]
-    text = json.dumps(ohne_grund, ensure_ascii=False)
-    assert "Achensee Tourismus" not in text, "Achensee Tourismus steht ausserhalb des Hinweises"
-    assert "achensee.com" not in text, "achensee.com steht ausserhalb des Hinweises"
-    # B30 AK 5: sichtbarer Hinweis an Gebiet, Loipen und Seite
-    assert all(g["nur_test"] and "25.11.2026" in g["nur_test"] for g in achensee)
-    assert all(l["nur_test"] for l in loipen)
-    assert index["testversion"] is True
+    assert "W1 - Loipe Buchbergl" in {l["name"] for g in alle for l in g["loipen"]}
+    # Daten von achensee.com fehlen, die Seite nennt den Verband nirgends als Quelle
+    text = json.dumps(alle, ensure_ascii=False)
+    assert "achensee.com" not in text
+    assert all(g["nur_test"] is None and all(l["nur_test"] is None for l in g["loipen"]) for g in alle)
+    assert index["testversion"] is (version == 0)
 
 
 @pytest.mark.req("B30", ak=5)
@@ -247,35 +246,15 @@ def test_b30_testversion_traegt_hinweis_nur_test(seiten):
 
 
 @pytest.mark.req("B30", ak=5)
-def test_b30_oeffentliche_seite_laesst_achensee_weg(seiten):
-    _, oeff, _ = seiten
-    index = json.loads((oeff / "daten.json").read_text(encoding="utf-8"))
-    assert index["testversion"] is False
-    alle = _alle_gebiete(oeff)
-    slugs = {g["slug"] for g in alle}
-    assert not slugs & ACHENSEE_GEBIETE and "alpbachtal" in slugs and "hinterriss" in slugs
-    assert not any(n in ACHENSEE_GEBIETE for g in alle for n in g["nachbarn"])
-    namen = {l["name"] for g in alle for l in g["loipen"]}
-    assert "W1 - Loipe Buchbergl" not in namen
-    assert all(g["nur_test"] is None and all(l["nur_test"] is None for l in g["loipen"]) for g in alle)
-    # auch Strecken, Statistik und alle anderen Dateien nennen die Achensee-Gebiete nicht
-    for datei in oeff.rglob("*.json"):
-        text = datei.read_text(encoding="utf-8")
-        for slug in ACHENSEE_GEBIETE:
-            assert f'"{slug}"' not in text, f"{datei.name} nennt {slug}"
-        assert "W1 - Loipe Buchbergl" not in text, f"{datei.name} nennt W1 - Loipe Buchbergl"
-
-
-@pytest.mark.req("B30", ak=5)
-def test_b30_abo_und_push_ohne_achensee_auch_in_der_testversion(site):
-    """Mails und Push gehen nach aussen, deshalb gilt fuer sie immer die oeffentliche Seite."""
+def test_b30_abo_und_push_mit_achensee_ueber_tirol_at(site):
+    """Seit E-48 sind Achensee-Gebiete auch Abo-Ziele; Meldungen gehen nicht mehr verloren."""
     _, abo_ziele = site
-    assert "g:achensee" not in abo_ziele and "g:steinberg-rofan" not in abo_ziele and "g:hinterriss" in abo_ziele
-    assert not any(v.startswith("W1 - Loipe Buchbergl") for v in abo_ziele.values())
+    assert "g:achensee" in abo_ziele and "g:steinberg-rofan" in abo_ziele and "g:hinterriss" in abo_ziele
+    assert any(v.startswith("W1 - Loipe Buchbergl") for v in abo_ziele.values())
     e = [Ereignis("oeffnet", "Dorfloipe Pertisau", "achensee", "Achensee", "achensee-karwendel", "offen"),
          Ereignis("oeffnet", "W1 - Loipe Buchbergl", "alpbachtal", "Alpbachtal", "alpbachtal", "offen"),
          Ereignis("oeffnet", "Loipe Hinterriss", "hinterriss", "Hinterriß", "achensee-karwendel", "offen")]
-    assert [x.loipe for x in ohne_ausgeblendete(e, CONFIG_DIR)] == ["Loipe Hinterriss"]
+    assert [x.loipe for x in ohne_ausgeblendete(e, CONFIG_DIR)] == [x.loipe for x in e]
 
 
 # ---------- AK 4: Kontaktliste und Checkliste ----------
