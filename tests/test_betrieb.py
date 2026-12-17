@@ -2,7 +2,8 @@
 
 import re
 import subprocess
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 
 import pytest
 import yaml
@@ -159,6 +160,24 @@ def test_p8_saison_dreimal_taeglich():
     assert uhrzeiten(date(2027, 1, 15)) == [7, 12, 17]
     assert ist_faellig(datetime(2027, 1, 15, 12, 0))
     assert not ist_faellig(datetime(2027, 1, 15, 9, 0))
+
+
+@pytest.mark.req("P8", ak=1)
+def test_p8_ausgefallene_abrufzeit_wird_nachgeholt():
+    """16.12.2026: Der Lauf von 16 Uhr dauerte ueber eine Stunde, der 17-Uhr-Abruf fiel aus (Kloo-Ascher-Runde)."""
+    berlin = ZoneInfo("Europe/Berlin")
+    gestern_mittag = datetime(2026, 12, 16, 12, 10, tzinfo=berlin)
+    # 07 Uhr ausgefallen, 08 Uhr holt nach
+    assert ist_faellig(datetime(2026, 12, 17, 8, 0, tzinfo=berlin), None, gestern_mittag)
+    # ohne Hinweis auf den letzten Abruf bleibt es beim festen Plan
+    assert not ist_faellig(datetime(2026, 12, 17, 8, 0, tzinfo=berlin))
+    # heute schon um 07:10 abgerufen: nichts nachzuholen
+    assert not ist_faellig(datetime(2026, 12, 17, 8, 0, tzinfo=berlin), None, datetime(2026, 12, 17, 7, 10, tzinfo=berlin))
+    # vor der ersten Abrufzeit des Tages gibt es nichts nachzuholen
+    assert not ist_faellig(datetime(2026, 12, 17, 6, 0, tzinfo=berlin), None, gestern_mittag)
+    # UTC-Zeitstempel aus der Datenbank
+    assert ist_faellig(datetime(2026, 12, 16, 18, 0, tzinfo=berlin), None, datetime(2026, 12, 16, 11, 10, tzinfo=timezone.utc))
+    assert not ist_faellig(datetime(2026, 12, 16, 18, 0, tzinfo=berlin), None, datetime(2026, 12, 16, 16, 10, tzinfo=timezone.utc))
 
 
 @pytest.mark.req("P8", ak=2)

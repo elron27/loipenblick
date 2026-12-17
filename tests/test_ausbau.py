@@ -190,7 +190,7 @@ def test_p19_quelle_mit_eigenem_zeitplan_wird_danach_abgerufen(session):
     # Die Saisongrenze bleibt die gemeinsame, nur die Uhrzeiten weichen ab
     assert plan["berchtesgaden"]["saison"] == plan["tirol"]["saison"]
     worker = (ROOT / "loipen" / "worker" / "__main__.py").read_text(encoding="utf-8")
-    assert 'ist_faellig(nur_faellige, quelle.config.get("zeitplan"))' in worker
+    assert 'ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at)' in worker
 
 
 # ---------- P12, D16: Laender, Sprachen, Regionen ----------
