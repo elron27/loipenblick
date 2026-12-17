@@ -26,7 +26,7 @@ Stand: 14.12.2026.
 - **Betrieb (Wochenblick 14.12.):** Rot, einziger Bericht der Woche ist der 13.12. 63 Quellen, 57 ok, 4 Warnungen, 2 Fehler: Chiemgau HTTP 410 (bekannt bis 15.01.2027) und Hall-Wattens (einmaliger ReadTimeout am 13.12., seit dem Lauf vom 14.12. 22:57 wieder ok, 4 Loipen; im Bericht vom 15.12. kein Fehler mehr, Ursache war ein vorübergehender Aussetzer der Quelle, kein Fehler im Parser; Test ergänzt). Workflow „Live-Pruefung“ zuletzt fehlgeschlagen. Sammel-Issue #209.
 - **Daten:** 2.671 Loipen in 390 Gebieten, 381 offen, 498 unbekannt, 73 veraltet. Datenprüfung 13.12.: 17 von 17 prüfbaren Zuständen stimmen, 3 Quell-Links fehlerhaft ([Bericht](pruefberichte/daten-2026-12-13.md)).
 - **Wartet auf Stefan:** Image-Update, Postfach in Anymail neu verbinden, Image-Update samt Container-Neustart, damit die SMTP-Werte greifen (Details unten).
-- **Prüfer:** eingerichtet 13.12. (Daten Di+Fr, Betrieb täglich, Rechte/Sicherheit/Retro monatlich), Rücksicherung geprobt ([Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R)).
+- **Prüfer:** eingerichtet 13.12., Namen seit 17.12.: Klaus (Koordinator), Anna (Daten), Markus (Betrieb), Lena (Rechte), Jonas (Sicherheit), Sabine (Retro) (Daten Di+Fr, Betrieb täglich, Rechte/Sicherheit/Retro monatlich), Rücksicherung geprobt ([Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R)).
 
 ## Offen bei Stefan
 
@@ -385,6 +385,8 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 - [x] 09.12. Karte: unbekannter Status ohne Strichelung (Marker, Bündel, Strecken durchgezogen, Legende), Vorher/Nachher in `karte-ungestrichelt/` – PR folgt
 
 Neueste oben. Erledigtes aus früheren Monaten steht im [Archiv](projektplan-archiv/) (November: [2026-11.md](projektplan-archiv/2026-11.md)); am Monatsende verschiebt die Retro den Vormonat dorthin.
+
+- [x] 17.12. Agentennamen: Klaus (Koordinator), Anna (Datenprüfer), Markus (Betriebsprüfer), Lena (Rechte-Prüfer), Jonas (Sicherheitsprüfer), Sabine (Retro) in AGENT.md Abschnitt 10 und `.claude/agents/*.md`; Namensregel für neue Threads; Trigger unverändert – PR (dieser)
 
 - [x] 13.12. Prüfer-Rollen (Plan-Doc SAqzgugAieC9F1WCV2268R, Schritte 1–11): Live-Prüfung mit `config/bekannte-stoerungen.yaml` (rot nur bei neuen Störungen, 0 Loipen nur wegen 403 = Warnung); Datenprüfer (`scripts/stichprobe.py`, erster Bericht 17/17, Issues #203–#205); Betriebsprüfer (Workflow „Betriebspruefung“ täglich 8 Uhr, Branch `pruefberichte`, Issue-Label `betrieb`); `betrieb.json` vom NAS (Lauf-/Uploaddauer, geschwärzt); Rechte-Prüfer (`scripts/rechtebericht.py`, Bericht Dezember grün, 17 Quellen ohne Erlaubnis-Eintrag); Sicherheitsprüfer (Workflow „Sicherheit“ mit pip-audit, jinja2 3.1.6, pypdf 6.21.4, paramiko 5.1.0, pytest 9.0.3, #206); Retro-Rolle; PR-Vorlage und CLAUDE.md-Regel 8a; Stand-Kopf, November archiviert; Rücksicherung geprobt, Parkplatz-Reihenfolge stabil gemacht ([Bericht](pruefberichte/ruecksicherung-2026-12-13.md)); geplante Läufe für Daten-, Rechte-, Sicherheitsprüfer und Retro – PR (dieser)
 - [x] 13.12. Projektplan-Eintrag Prüfer-Rollen, loipenportal wieder ok – PR #202
