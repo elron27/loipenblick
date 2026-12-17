@@ -281,7 +281,11 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
     grenze = jetzt - timedelta(hours=VORHERSAGE_FRISCH_H)
     faellig = sorted((g for g in gebiete if gebiet_position(g) and (stand(g) is None or stand(g) <= grenze)),
                      key=lambda g: (stand(g) is not None, stand(g) or jetzt, g.slug))
-    dran = {g.id for g in faellig[:VORHERSAGE_MAX_JE_LAUF]}
+    # Gebiete ohne jede Vorhersage (frische Datenbank, neues Gebiet) kommen immer dran, damit die Seite nie leer
+    # startet; die Obergrenze gilt nur fuer die, die schon eine, aber eine alte Vorhersage haben
+    ohne = [g for g in faellig if stand(g) is None]
+    alt = [g for g in faellig if stand(g) is not None]
+    dran = {g.id for g in ohne} | {g.id for g in alt[:VORHERSAGE_MAX_JE_LAUF]}
     if len(faellig) > len(dran):
         log.info("Vorhersage: %d von %d Gebieten fällig, %d in diesem Lauf", len(faellig), len(gebiete), len(dran))
     for g in gebiete:

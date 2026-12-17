@@ -135,9 +135,9 @@ def test_vorhersage_nur_fuer_faellige_gebiete_aelteste_zuerst_mit_obergrenze(ses
         pos = gebiet_position(g)
         return any(f"lat={pos[0]}&lon={pos[1]}&" in u for u in _abfrage_urls(fetcher))
 
-    # Lauf 1: nichts bekannt -> genau die Obergrenze, Gebiete ohne Position verbrauchen keinen Platz
+    # Lauf 1: nichts bekannt -> alle Gebiete mit Position kommen dran, die Seite startet nie leer
     aktualisiere_wetter(session, f, JETZT)
-    assert len(_abfrage_urls(f)) == VORHERSAGE_MAX_JE_LAUF
+    assert len(_abfrage_urls(f)) == len(gebiete)
 
     # ein frisches und ein altes Gebiet; alle anderen bekommen eine ganz alte Zeile
     frisch, alt, *rest = gebiete
