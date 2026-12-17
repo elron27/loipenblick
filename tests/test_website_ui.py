@@ -663,3 +663,32 @@ def test_u52_schwierigkeit_kosten_hoehenmeter_in_zeile_und_kartenauswahl(belegt)
     if page.locator("#sel b").count():
         auswahl = page.locator("#sel").inner_text()
         assert any(w in auswahl for w in ("leicht", "mittel", "schwer")) and ("kostenlos" in auswahl or "Tageskarte" in auswahl)
+
+
+def test_externe_links_oeffnen_in_neuem_tab(seite):
+    """Links auf fremde Seiten (Touristeninfo, Quelle) verlassen unsere Seite nicht (17.12.2026)."""
+    seite.open("#/gebiet/kreuth")
+    seite.wait_for_selector("a[href^=http]")
+    externe = seite.evaluate("""() => [...document.querySelectorAll('a[href^=http]')]
+        .filter(a => new URL(a.href).origin !== location.origin)
+        .map(a => [a.target, a.rel])""")
+    assert externe
+    assert all(t == "_blank" and "noopener" in r and "noreferrer" in r for t, r in externe)
+    # interne Links bleiben im selben Tab
+    assert seite.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].every(a => a.target !== '_blank')")
+
+
+def test_wechsel_zur_loipenansicht_beginnt_oben(browser, basis):
+    ctx = browser.new_context(viewport={"width": 390, "height": 700}, is_mobile=True, locale="de-DE")
+    p = ctx.new_page()
+    p.goto(f"{basis}/#/gebiet/kreuth")
+    p.wait_for_selector("#view > *")
+    p.evaluate("document.body.style.minHeight='6000px'; window.scrollTo(0, 3000)")
+    assert p.evaluate("scrollY") > 1000
+    link = p.locator('#view a[data-h^="#/loipe/"]').first
+    r0 = int(p.locator("#view").get_attribute("data-r") or 0)
+    link.evaluate("a => { location.hash = a.dataset.h; }")
+    p.wait_for_function("n => +document.getElementById('view').dataset.r > n", arg=r0)
+    p.evaluate("document.body.style.minHeight='6000px'")
+    assert p.evaluate("scrollY") == 0
+    ctx.close()
