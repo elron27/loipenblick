@@ -151,9 +151,13 @@ def _betrieb(b: Bericht, betrieb: dict | None) -> None:
     if harte:
         b.befunde.append(Befund("gelb", f"Worker hart beendet (zuletzt {harte[-1]}, {len(harte)} in der Liste); "
                                         "Ursache im NAS-Log worker.log bzw. in der Absturz-Mail"))
+    for f in (betrieb.get("fehler") or [])[:10]:
+        b.befunde.append(Befund("info", f"Worker {f.get('stufe')}: {f.get('logger')} {f.get('klasse') or ''} "
+                                        f"{f.get('code') or ''} {f.get('stelle') or ''} (x{f.get('anzahl')})".replace("  ", " ")))
     up = betrieb.get("upload_vorher") or {}
     if up and up.get("ok") is False:
-        b.befunde.append(Befund("gelb", f"Upload am {up.get('zeit')} fehlgeschlagen (Text im NAS-Log)"))
+        ursache = " ".join(str(x) for x in (up.get("klasse"), up.get("code")) if x) or "Ursache nur im NAS-Log"
+        b.befunde.append(Befund("gelb", f"Upload am {up.get('zeit')} fehlgeschlagen ({ursache})"))
     if isinstance(up.get("dauer_s"), (int, float)) and up["dauer_s"] > MAX_UPLOAD_S:
         b.befunde.append(Befund("gelb", f"Upload dauerte {round(up['dauer_s'] / 60)} min (Grenze {MAX_UPLOAD_S // 60} min)"))
 

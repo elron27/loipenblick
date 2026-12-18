@@ -1,6 +1,6 @@
 # Konzept: lesbare Worker-Fehler für Agenten
 
-Stand 18.12.2026, Thread „Prüfe lesbare Worker-Logs und Fehlerkonzept (Felix)“. **Nur Konzept, nichts umgesetzt; wartet auf Stefans Freigabe.**
+Stand 18.12.2026 (von Stefan freigegeben, umgesetzt in PR #250), Thread „Prüfe lesbare Worker-Logs und Fehlerkonzept (Felix)“. **Freigabe: Stefan, 18.12.2026.**
 
 ## 1. Was ein Agent heute selbst lesen kann (geprüft am 18.12.)
 

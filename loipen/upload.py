@@ -31,6 +31,8 @@ from pathlib import Path
 from typing import Callable, Protocol
 from urllib.parse import unquote, urlparse
 
+from loipen.betriebsstatus import code_von, klasse_von
+
 log = logging.getLogger("loipen.upload")
 
 STAND_DATEI = ".loipen-upload.json"
@@ -513,7 +515,7 @@ def _ping(url: str) -> None:
 
 
 def upload_meldung(status_datei: Path, ok: bool, fehler: str | None,
-                   dauer_s: float | None = None) -> tuple[str, str] | None:
+                   dauer_s: float | None = None, ex: BaseException | None = None) -> tuple[str, str] | None:
     """Push nur beim Wechsel zwischen ok und Fehler, wie bei den Quellen (B2)."""
     vorher = None
     if status_datei.exists():
@@ -522,7 +524,8 @@ def upload_meldung(status_datei: Path, ok: bool, fehler: str | None,
         except ValueError:
             vorher = None
     status_datei.parent.mkdir(parents=True, exist_ok=True)
-    status_datei.write_text(json.dumps({"ok": ok, "fehler": fehler, "zeit": time.time(), "dauer_s": dauer_s}), encoding="utf-8")
+    status_datei.write_text(json.dumps({"ok": ok, "fehler": fehler, "zeit": time.time(), "dauer_s": dauer_s,
+                                        "klasse": klasse_von(ex), "code": code_von(ex)}), encoding="utf-8")
     if not ok and vorher is not False:
         return ("Loipenblick: Upload fehlgeschlagen", f"Die öffentliche Seite zeigt weiter den alten Stand. {fehler}")
     if ok and vorher is False:
