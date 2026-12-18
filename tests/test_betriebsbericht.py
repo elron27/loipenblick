@@ -166,3 +166,51 @@ def test_hart_beendet_in_betrieb_json_und_bericht(tmp_path):
     assert d["hart_beendet"] == ["2026-12-14T21:38:00+00:00"]
     b = bb.pruefe({"erzeugt": "2026-12-14T09:05+01:00", "quellen": []}, datetime(2026, 12, 14, 9, 30), betrieb=d)
     assert any("hart beendet" in x.text for x in b.befunde)
+
+
+def test_fehlersammler_nur_feste_felder(tmp_path):
+    """Konzept 18.12.: Fehlerliste ohne Meldungstext, Host, Pfad oder Zugangsdaten; gleiche Fehler zusammengefasst."""
+    import ftplib
+    import json
+    import logging
+    from datetime import timezone
+
+    from loipen import betriebsstatus
+
+    sammler = betriebsstatus.FehlerSammler()
+    lg = logging.getLogger("loipen.test_sammler")
+    lg.addHandler(sammler)
+    try:
+        for _ in range(3):
+            try:
+                raise ftplib.error_perm("530 Login incorrect fuer nutzer geheim@ftp.example.org /var/pfad")
+            except ftplib.error_perm:
+                lg.exception("Upload zu ftps://nutzer:geheim@ftp.example.org kaputt")
+        lg.warning("Wetter: Token geheim123 abgelehnt")
+        for i in range(40):
+            lg.warning("x", stacklevel=1) if i == 0 else None
+    finally:
+        lg.removeHandler(sammler)
+    sammler.phase("abruf")
+    t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    betriebsstatus.schreibe(tmp_path / "site", tmp_path / "leer", t, t, 0, sammler=sammler)
+    roh = (tmp_path / "site" / "betrieb.json").read_text(encoding="utf-8")
+    for tabu in ("geheim", "example.org", "pfad", "Login", "Token"):
+        assert tabu not in roh
+    d = json.loads(roh)
+    e = [x for x in d["fehler"] if x["klasse"] == "error_perm"]
+    assert len(e) == 1 and e[0]["anzahl"] == 3 and e[0]["code"] == 530
+    assert "abruf" in d["phasen_s"] and len(d["fehler"]) <= 20
+
+
+def test_upload_status_traegt_klasse_und_code(tmp_path):
+    import ftplib
+    import json
+
+    from loipen import betriebsstatus
+    from loipen.upload import upload_meldung
+
+    datei = tmp_path / "s" / "upload-status.json"
+    upload_meldung(datei, False, "ftps://nutzer:geheim@host: 530", ex=ftplib.error_perm("530 nein"))
+    d = betriebsstatus._upload(datei)
+    assert d["klasse"] == "error_perm" and d["code"] == 530 and "geheim" not in json.dumps(d)

@@ -56,6 +56,15 @@ def fetcher() -> HoeflicherFetcher:
 
 def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> None:
     """Ein Lauf. Mit nur_faellige werden nur Quellen abgerufen, deren Zeitplan passt."""
+    sammler = betriebsstatus.FehlerSammler()  # fuer betrieb.json: Phasenzeiten und Fehler ohne Text
+    logging.getLogger().addHandler(sammler)
+    try:
+        _lauf(nur_faellige, abrufer, sender, sammler)
+    finally:
+        logging.getLogger().removeHandler(sammler)
+
+
+def _lauf(nur_faellige, abrufer, sender, sammler) -> None:
     settings = get_settings()
     sender = sender or ntfy_sender(settings.ntfy_url)
     ereignisse, meldungen, waechter = [], [], []
@@ -80,6 +89,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                 quelle.key, ergebnis.gefunden, ergebnis.neu,
                 f", Fehler: {ergebnis.fehler}" if ergebnis.fehler else "",
             )
+        sammler.phase("abruf")
         try:
             wetter = aktualisiere_wetter(session, abrufer or fetcher())
             log.info("Wetter: %d Messwerte, %d Vorhersagewerte", wetter.messungen, wetter.vorhersagen)
@@ -99,6 +109,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                     log.info("OpenStreetMap: %d Regionen aktualisiert, %d Fehler", len(o.abgerufen), len(o.fehler))
             except Exception:
                 log.exception("OpenStreetMap-Aktualisierung fehlgeschlagen")
+        sammler.phase("wetter")
         unplausibel: set[int] = set()
         generator.erzeuge(session, settings.site_dir, config_dir=settings.config_dir, stale_days=settings.stale_days,
                           rechtliches=rechtliches(settings), oeffentlich=settings.oeffentlich,
@@ -109,6 +120,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
                           mithilfe={"passwort": settings.mithilfe_passwort, "datenordner": settings.mithilfe_datenordner})
         if test_aktiv(settings):
             baue_testseite(session, settings)
+        sammler.phase("erzeugen")
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein
@@ -116,7 +128,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> Non
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
     betriebsstatus.schreibe(settings.site_dir, settings.backup_dir, beginn, datetime.now(timezone.utc),
-                            quellen_fehler, settings.version, log_dir=settings.log_dir)
+                            quellen_fehler, settings.version, log_dir=settings.log_dir, sammler=sammler)
     meldung = hochladen(settings)
     if meldung:
         meldungen.append(meldung)
@@ -188,7 +200,7 @@ def hochladen(settings, **kw) -> tuple[str, str] | None:
         return upload_meldung(status, True, None, dauer_s=time.monotonic() - start)
     except Exception as e:
         log.error("Upload: %s", e)
-        return upload_meldung(status, False, str(e))
+        return upload_meldung(status, False, str(e), ex=e)
 
 
 class _Testziel:
