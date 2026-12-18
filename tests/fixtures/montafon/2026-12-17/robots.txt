@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /*/web2print_pdf/
+
+Sitemap: https://www.montafon.at/sitemap.xml

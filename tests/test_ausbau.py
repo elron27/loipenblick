@@ -307,7 +307,9 @@ def test_p13_uebersicht_zeigt_anbindungsstand_je_region(site):
         a = abdeckung[r["name"]]
         assert a["angebunden"] + a["nur_stammdaten"] + a["ohne_quelle"] == a["gebiete"] == r["gebiete"]
         assert a["land"] == r["land"] and a["bundesland"] == r["bundesland"]
-    assert abdeckung["Berchtesgadener Land"]["nur_stammdaten"] == abdeckung["Berchtesgadener Land"]["gebiete"]
+    # Seit P59 (17.12.2026) hat das Berchtesgadener Land einen Zustand ueber den Intermaps-Bericht (nur Testversion)
+    assert abdeckung["Berchtesgadener Land"]["angebunden"] == abdeckung["Berchtesgadener Land"]["gebiete"]
+    assert any(a["nur_stammdaten"] for a in abdeckung.values())  # z. B. OSM-Lagen ohne Status
     assert abdeckung["Kufsteinerland"]["angebunden"] == abdeckung["Kufsteinerland"]["gebiete"]
     assert abdeckung["Tegernseer Tal"]["ohne_quelle"] >= 1  # Gebiet Tegernsee selbst ohne eigene Loipe
 

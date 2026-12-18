@@ -76,6 +76,11 @@ hosts:
   - www.muensingen.com
   # P57 (17.12.2026): Chiemgau Tourismus, Loipenliste
   - www.chiemsee-chiemgau.info
+  # P61 (17.12.2026): Kurort Oberwiesenthal, Statusliste (nur Test)
+  - www.oberwiesenthal.de
+  # P62 (17.12.2026): Montafon, Oeffnungsstatus (nur Test)
+  - www.montafon.at
+  - srm.intermaps.com  # P63 (Damüls-Mellau, nur Test)
   # P54 (11.12.2026): Kaunertal
   - www.kaunertal.com
   # 13.12.2026: Ebersberger Land (Moder-Plan); Oberpframmern und Zellerreit: nichts wird abgerufen, die Hosts stehen nur fuer die Quellenangabe
