@@ -1,18 +1,13 @@
-# Betrieb 17.12.2026: Rot
+# Betrieb 18.12.2026: Rot
 
-Seite erzeugt 2026-12-17T13:15+01:00 (1.7 h alt), Image `78827b4`. 2659 Loipen: 407 offen, 36 eingeschränkt, 1633 geschlossen, 583 unbekannt, 98 veraltet, 45 unplausibel.
+Seite erzeugt 2026-12-18T14:16+01:00 (0.3 h alt), Image `ad270b0`. 2691 Loipen: 409 offen, 43 eingeschränkt, 1676 geschlossen, 563 unbekannt, 26 veraltet, 55 unplausibel.
 
-Lauf 4633 s, Upload vorher ok (1006 s).
+Lauf 1124 s, Upload vorher ok (1328 s).
 Quellen: 63, davon 57 ok, 5 mit Warnung, 1 mit Fehler.
 
 **Rot:**
-- Tests auf main: failure
+- muensingen: neu gestört (RobotsVerbot: robots.txt verbietet https://mein.toubiz.de/api/v1/file/1aa25388-adbd-4328-9de0-6dddcc5498ee/9344ee980829ebe00ee01e60d14185c8441c7464135153a33e0d2)
 
 **Gelb:**
-- kufsteinerland: weiter gestört seit Vortag (Quelle lieferte 0 Loipen)
 - Workflow Live-Pruefung: letzter Lauf failure
-- Lauf dauerte 77 min (Grenze 50 min)
-- Upload dauerte 17 min (Grenze 15 min)
-
-**Bekannt:**
-- chiemgau: bekannte Störung bis 2027-01-15 (HttpFehler: https://module.tourinfra.com/chiemgau/inc/ajax.php?ajaxtype=getLoipenmanager: HTTP 410)
+- Upload dauerte 22 min (Grenze 15 min)
