@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     upload_schluessel: str | None = None  # Pfad zum privaten SSH-Schluessel (statt Passwort)
     upload_known_hosts: str = "/app/geheim/known_hosts"  # Fingerabdruck des Servers (Pflicht bei SFTP)
     oeffentliche_url: str | None = None  # https://<domain>, zum Pruefen nach dem Upload
+    upload_parallel: int = 4  # gleichzeitige Verbindungen beim Upload (1 = nacheinander)
     upload_wartezeiten_s: str = "30,120,600"  # Pausen zwischen den drei Versuchen
     heartbeat_url: str | None = None  # B22, z. B. https://hc-ping.com/<uuid>
     oeffentlich: bool = False  # True erst nach Stefans Freigabe: Suchmaschinen erlaubt
