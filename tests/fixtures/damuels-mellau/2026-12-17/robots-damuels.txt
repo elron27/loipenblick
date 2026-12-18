@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Sitemap: https://www.damuels.at/sitemap.xml
+Sitemap: https://www.damuels.at/de/accommodations.xml
+Sitemap: https://www.damuels.at/de/events.xml
+Sitemap: https://www.damuels.at/de/infrastructure.xml
+Sitemap: https://www.damuels.at/de/tours.xml

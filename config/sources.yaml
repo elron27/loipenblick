@@ -528,6 +528,34 @@ quellen:
         - {pfad: /touren/langlaufloipen-oberau-bei-berchtesgaden, gebiet: berchtesgaden}
         - {pfad: /touren/langlaufloipen-scheffau-schellenberg, gebiet: marktschellenberg}
 
+  # Berchtesgadener Land mit Zustand (P59, 17.12.2026, Jonny): berchtesgaden.de/schneebericht bettet den Intermaps-
+  # Wintersportbericht ein (Layout basic_report): 27 Loipen in 6 Loipengebieten mit Status-Symbol, gespurten km/Laenge,
+  # Schwierigkeit und "letzte Aktualisierung". Intermaps ist Bezahldienst (P17); wie Innsbruck, Zugspitz Arena und
+  # Hoernerdoerfer nur Testversion (erlaubnis nur_test) nach Stefans Regel "erst einbinden, dann fragen" (02.12.2026).
+  # Die Stammdaten-Quelle berchtesgaden (Lage der Loipengebiete) bleibt.
+  - key: berchtesgaden-schneebericht
+    adapter: intermaps_bericht
+    name: Bergerlebnis Berchtesgaden (Wintersportbericht, Intermaps)
+    base_url: https://sdds4.intermaps.com
+    art: ortsseite
+    schliesst: [berchtesgaden, bischofswiesen, marktschellenberg, ramsau, schoenau-am-koenigssee]
+    rang: 2
+    strecke_hinweis: "Der Wintersportbericht von Berchtesgaden nennt Loipengebiet, Status und gespurte Kilometer, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "Eingebettet auf berchtesgaden.de/schneebericht; robots.txt bei Intermaps fehlt (404) = keine Sperre; robots.txt von berchtesgaden.de sperrt die Seite nicht. Erlaubnis noch nicht angefragt (Mail-Ausgang)",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Bergerlebnis Berchtesgaden"}
+    config:
+      pfad: /Berchtesgaden/Berchtesgaden.aspx?lang=de
+      offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage oder gespurten km
+      default_gebiet: berchtesgaden
+      gebiet_map:
+        Loipen Auerdörfl Oberau: berchtesgaden
+        Loipen Scharitzkehl: berchtesgaden
+        Höhenloipen Taubensee: ramsau
+        Langlaufzentrum Aschauerweiher: bischofswiesen
+        Loipengebiet Marktschellenberg Scheffau: marktschellenberg
+        Schönau a. Königssee: schoenau-am-koenigssee
+
   # Suedtirol (E-18, 13.11.2026). Dolomiti NordicSki meldet den Status je Loipe in fuenf Stufen (Rang 2),
   # aber ohne Datum und ohne Lage; der Open Data Hub liefert ganz Suedtirol mit Startpunkt und
   # offen/geschlossen (Rang 3). Bei derselben Loipe fuehrt Dolomiti NordicSki, die Lage kommt vom ODH.
@@ -2043,6 +2071,118 @@ quellen:
         Baiersbronn / Seebach: baiersbronn-seebach
         Forbach: forbach-herrenwies
         Unterstmatt: unterstmatt
+
+  # Thueringer Wald und Sauerland (P60, 17.12.2026, Quellen-Durchgang Jonny): gleiche Regionsseiten des Loipenportals wie
+  # oben, eigene Quelle, weil die neuen Gebiete nur in der Testversion erscheinen sollen (erst einbinden, dann fragen).
+  # Harz (62 Loipen) und Rhoen (26) stehen im Portal derzeit ohne jeden Status und ohne Stand und fehlen deshalb mit Absicht.
+  - key: loipenportal-mittelgebirge
+    adapter: loipenportal
+    name: Loipenportal Thüringer Wald und Sauerland (Stiftung Sicherheit im Skisport, DSV)
+    base_url: https://www.loipenportal.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Streckenverlauf laut Loipenportal (Streckenskript der Regionsseite, Stiftung Sicherheit im Skisport)."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Vereine und Orte. Anfrage an die Stiftung Sicherheit im Skisport steht im Doc Mail-Ausgang (gilt fuer alle Loipenportal-Regionen)."}
+    config:
+      seiten: [thueringerwald, sauerland]
+      offen_beleg: pflicht   # Stand je Loipe nur bei gemeldetem Status; offen nur mit Stand der letzten 7 Tage
+      default_gebiet: tw-oberhof-schneekopf
+      gebiet_map:
+        Schmiedefeld a.R. / Suhl: tw-schmiedefeld-suhl
+        Rennsteig: tw-schmiedefeld-suhl
+        Ferienregion Oberhof / Schneekopf: tw-oberhof-schneekopf
+        Neue Ausspanne: tw-neue-ausspanne
+        Hämmerer Ebene / Silbersattel: tw-haemmerer-ebene-silbersattel
+        Ruppberg / Knüllfeld: tw-ruppberg-knuellfeld
+        Mitte - Rennsteig - Region: tw-rennsteig-mitte
+        Großer Inselsberg: tw-grosser-inselsberg
+        Schiefergebirge: tw-schiefergebirge
+        Friedrichroda / Tabarz: tw-friedrichroda-tabarz
+        Masserberg / Schleusegrund: tw-masserberg-schleusegrund
+        Dreiherrenstein: tw-dreiherrenstein
+        Neuhaus a.Rwg. / Oberland a.R.: tw-neuhaus-oberland
+        Alte Ruhl - Glasbach: tw-alte-ruhl-glasbach
+        Westfeld/Ohlenbach: sl-westfeld-ohlenbach
+        Hunau: sl-hunau
+        Girkhausen: sl-girkhausen
+        Hohe Bracht: sl-hohe-bracht
+        Brilon: sl-brilon
+        Altastenberg: sl-altastenberg
+        Winterberg: sl-winterberg
+        Langewiese: sl-langewiese
+        Pastorenwiese: sl-pastorenwiese
+        Medebach: sl-medebach
+        Willingen: sl-willingen
+        Niedersfeld: sl-niedersfeld
+        Neuastenberg / Lenneplätze: sl-neuastenberg
+        Rothaarloipe: sl-rothaarloipe
+        Rhein-Weser-Turm: sl-rhein-weser-turm
+
+  # Kurort Oberwiesenthal (P61, 17.12.2026, Quellen-Durchgang Jonny): oberwiesenthal.de/langlauf zeigt unter
+  # "Status der Loipen" 12 Loipen und Skiwanderwege mit geoeffnet/geschlossen (feratel-Shortcode, serverseitig).
+  # Kein Stand und keine gespurten km: wegen offen_beleg pflicht zeigt die Seite "offen" als unbekannt, "geschlossen" bleibt.
+  - key: oberwiesenthal
+    adapter: feratel_liste
+    name: Kurort Oberwiesenthal (Status der Loipen)
+    base_url: https://www.oberwiesenthal.de
+    art: ortsseite
+    schliesst: [oberwiesenthal]
+    rang: 2
+    strecke_hinweis: "Die Statusliste von oberwiesenthal.de nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nichts (Yoast, Disallow leer); Impressum (Stadt Kurort Oberwiesenthal) nur mit Haftungsausschluss, keine Nutzungsbedingungen. Erlaubnisanfrage steht im Doc Mail-Ausgang."}
+    config:
+      pfad: /langlauf/
+      default_gebiet: oberwiesenthal
+      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+
+  # Montafon (P62, 17.12.2026, Quellen-Durchgang Jonny): montafon.at zeigt im Akkordeon "Oeffnungsstatus" 37 Loipen mit
+  # geoeffnet/geschlossen im HTML. vorarlberg.travel und bregenzerwald.at liefern Loipen nur ueber Outdooractive bzw. ein
+  # Widget (E-40, nicht anbindbar). Kein Stand: offen_beleg pflicht, "offen" erscheint als unbekannt.
+  - key: montafon
+    adapter: montafon
+    name: Montafon Tourismus (Öffnungsstatus Loipen)
+    base_url: https://www.montafon.at
+    art: ortsseite
+    schliesst: [montafon-silvretta, montafon-gaschurn, montafon-st-gallenkirch, montafon-silbertal, montafon-tschagguns, montafon-schruns, montafon-vandans]
+    rang: 2
+    strecke_hinweis: "Der Öffnungsstatus von montafon.at nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /*/web2print_pdf/. Erlaubnisanfrage an Montafon Tourismus steht im Doc Mail-Ausgang."}
+    config:
+      pfad: /de/weitere-erlebnisse/langlaufen
+      default_gebiet: montafon-schruns
+      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+      # Erste passende Regel gilt (Reihenfolge wichtig: Verbindungsloipen nach dem ersten Ort)
+      gebiet_regeln:
+        - {muster: "Bielerh|Silvretta|Madlener", gebiet: montafon-silvretta}
+        - {muster: "Partenen|Lifinar|Rifa|Trantrauas|Mountain Beach|Gaschurn", gebiet: montafon-gaschurn}
+        - {muster: "Außerbach|Gortipohl|Galgenul|Gallenkirch", gebiet: montafon-st-gallenkirch}
+        - {muster: "Silbertal|Kristberg", gebiet: montafon-silbertal}
+        - {muster: "Zelfen|Schanze|Tschagguns", gebiet: montafon-tschagguns}
+        - {muster: "Schrun|Gauenstein|Landschrofen|Gantschier", gebiet: montafon-schruns}
+        - {muster: 'Vandans|St\. Anton', gebiet: montafon-vandans}
+
+  # Damuels-Mellau (P63, 17.12.2026): Schneebericht von Damuels Faschina Tourismus bei Intermaps (Layout srm). Intermaps ist
+  # nach E-15/P17 ausgeschlossen; Ausnahme wie Innsbruck/Zugspitz Arena/Berchtesgaden nur fuer die Testversion.
+  - key: damuels-mellau
+    adapter: intermaps_srm
+    name: Damüls Faschina Tourismus (Schneebericht Damüls-Mellau, Intermaps)
+    base_url: https://srm.intermaps.com
+    art: ortsseite
+    schliesst: [damuels, mellau]
+    rang: 2
+    strecke_hinweis: "Der Schneebericht Damüls-Mellau nennt Loipe, Länge und Status, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt bei srm.intermaps.com fehlt (404) = keine Sperre; damuels.at erlaubt alles. Erlaubnisanfrage an Damüls Faschina Tourismus steht im Doc Mail-Ausgang",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Damüls Faschina Tourismus"}
+    config:
+      pfad: /reports/damuels/snowreport_damuels.aspx?lang=de
+      offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage
+      default_gebiet: damuels
+      gebiet_map:
+        Langlaufloipen Mellau: mellau
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).

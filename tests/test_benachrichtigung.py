@@ -81,7 +81,7 @@ def test_n11_frisch_gespurt_hoechstens_einmal_in_18_stunden_und_nicht_gleich_nac
 def test_n11_worker_entprellt_vor_allen_kanaelen():
     """Im Worker steht das Entprellen nach dem Plausibilitaetsfilter und vor _melde (Push, Mail, oeffentlicher Push)."""
     import inspect
-    quelltext = inspect.getsource(worker.lauf)
+    quelltext = inspect.getsource(worker._lauf)
     filter_pos = quelltext.index("ohne_unplausible(ereignisse")
     entprell_pos = quelltext.index("entprelle(session, ereignisse)")
     melde_pos = quelltext.index("_melde(settings, sender, ereignisse")

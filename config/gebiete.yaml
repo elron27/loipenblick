@@ -277,6 +277,26 @@ regionen:
   name: Schwäbische Alb
   land: DE
   bundesland: Baden-Württemberg
+- slug: montafon
+  name: Montafon
+  land: AT
+  bundesland: Vorarlberg
+- slug: bregenzerwald
+  name: Bregenzerwald
+  land: AT
+  bundesland: Vorarlberg
+- slug: erzgebirge
+  name: Erzgebirge
+  land: DE
+  bundesland: Sachsen
+- slug: thueringer-wald
+  name: Thüringer Wald
+  land: DE
+  bundesland: Thüringen
+- slug: sauerland
+  name: Sauerland (Winterberg, Willingen, Schmallenberg)
+  land: DE
+  bundesland: Nordrhein-Westfalen
 - slug: hochschwarzwald
   name: Hochschwarzwald
   land: DE
@@ -5579,3 +5599,319 @@ gebiete:
   lat: 50.231
   lon: 11.648
   tourist_url: https://www.frankenwald-tourismus.de
+# Thueringer Wald und Sauerland (P60, 17.12.2026): Gebiete = Orte des Loipenportals. Mitte = Median der Streckenpunkte
+# aus loipen_data.js des Portals, Hoehe aus Kartenwissen gerundet (Naeherung, nicht gegen OSM geprueft).
+- slug: tw-schmiedefeld-suhl
+  name: Schmiedefeld am Rennsteig / Suhl
+  hoehe_m: 750
+  region: thueringer-wald
+  lat: 50.633
+  lon: 10.768
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-oberhof-schneekopf
+  name: Oberhof / Schneekopf
+  hoehe_m: 820
+  region: thueringer-wald
+  lat: 50.703
+  lon: 10.699
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-neue-ausspanne
+  name: Neue Ausspanne (Brotterode, Floh-Seligenthal)
+  hoehe_m: 720
+  region: thueringer-wald
+  lat: 50.778
+  lon: 10.563
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-haemmerer-ebene-silbersattel
+  name: Hämmerer Ebene / Silbersattel (Steinach)
+  hoehe_m: 750
+  region: thueringer-wald
+  lat: 50.43
+  lon: 11.129
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-ruppberg-knuellfeld
+  name: Ruppberg / Knüllfeld (Zella-Mehlis)
+  hoehe_m: 750
+  region: thueringer-wald
+  lat: 50.688
+  lon: 10.631
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-rennsteig-mitte
+  name: Rennsteig-Region Mitte
+  hoehe_m: 800
+  region: thueringer-wald
+  lat: 50.581
+  lon: 10.938
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-grosser-inselsberg
+  name: Großer Inselsberg
+  hoehe_m: 800
+  region: thueringer-wald
+  lat: 50.829
+  lon: 10.457
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-schiefergebirge
+  name: Thüringer Schiefergebirge
+  hoehe_m: 700
+  region: thueringer-wald
+  lat: 50.412
+  lon: 11.521
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-friedrichroda-tabarz
+  name: Friedrichroda / Tabarz
+  hoehe_m: 600
+  region: thueringer-wald
+  lat: 50.843
+  lon: 10.517
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-masserberg-schleusegrund
+  name: Masserberg / Schleusegrund
+  hoehe_m: 800
+  region: thueringer-wald
+  lat: 50.508
+  lon: 10.963
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-dreiherrenstein
+  name: Dreiherrenstein
+  hoehe_m: 850
+  region: thueringer-wald
+  lat: 50.623
+  lon: 10.868
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-neuhaus-oberland
+  name: Neuhaus am Rennweg / Oberland am Rennsteig
+  hoehe_m: 800
+  region: thueringer-wald
+  lat: 50.492
+  lon: 11.128
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: tw-alte-ruhl-glasbach
+  name: Alte Ruhl / Glasbach (Ruhla)
+  hoehe_m: 650
+  region: thueringer-wald
+  lat: 50.871
+  lon: 10.383
+  tourist_url: https://www.loipenportal.de/thueringerwald
+- slug: sl-westfeld-ohlenbach
+  name: Westfeld / Ohlenbach (Schmallenberg)
+  hoehe_m: 650
+  region: sauerland
+  lat: 51.164
+  lon: 8.432
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-hunau
+  name: Hunau (Schmallenberg)
+  hoehe_m: 750
+  region: sauerland
+  lat: 51.212
+  lon: 8.381
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-girkhausen
+  name: Girkhausen (Bad Berleburg)
+  hoehe_m: 600
+  region: sauerland
+  lat: 51.13
+  lon: 8.444
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-hohe-bracht
+  name: Hohe Bracht (Lennestadt)
+  hoehe_m: 550
+  region: sauerland
+  lat: 51.079
+  lon: 8.037
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-brilon
+  name: Brilon
+  hoehe_m: 600
+  region: sauerland
+  lat: 51.36
+  lon: 8.563
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-altastenberg
+  name: Altastenberg (Winterberg)
+  hoehe_m: 780
+  region: sauerland
+  lat: 51.188
+  lon: 8.464
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-winterberg
+  name: Winterberg
+  hoehe_m: 700
+  region: sauerland
+  lat: 51.196
+  lon: 8.502
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-langewiese
+  name: Langewiese (Winterberg)
+  hoehe_m: 700
+  region: sauerland
+  lat: 51.156
+  lon: 8.459
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-pastorenwiese
+  name: Pastorenwiese (Winterberg)
+  hoehe_m: 700
+  region: sauerland
+  lat: 51.128
+  lon: 8.533
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-medebach
+  name: Medebach
+  hoehe_m: 500
+  region: sauerland
+  lat: 51.21
+  lon: 8.613
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-willingen
+  name: Willingen (Upland)
+  hoehe_m: 700
+  region: sauerland
+  lat: 51.267
+  lon: 8.598
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-niedersfeld
+  name: Niedersfeld (Winterberg)
+  hoehe_m: 650
+  region: sauerland
+  lat: 51.258
+  lon: 8.571
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-neuastenberg
+  name: Neuastenberg / Lenneplätze (Winterberg)
+  hoehe_m: 750
+  region: sauerland
+  lat: 51.173
+  lon: 8.482
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-rothaarloipe
+  name: Rothaarloipe
+  hoehe_m: 650
+  region: sauerland
+  lat: 51.104
+  lon: 8.353
+  tourist_url: https://www.loipenportal.de/sauerland
+- slug: sl-rhein-weser-turm
+  name: Rhein-Weser-Turm (Kirchhundem)
+  hoehe_m: 650
+  region: sauerland
+  lat: 51.086
+  lon: 8.217
+  tourist_url: https://www.loipenportal.de/sauerland
+# Erzgebirge (P61, 17.12.2026): Ortsmitte Oberwiesenthal aus Kartenwissen gerundet, Hoehe Naeherung.
+- slug: oberwiesenthal
+  name: Kurort Oberwiesenthal (Fichtelberg)
+  hoehe_m: 914
+  region: erzgebirge
+  lat: 50.42
+  lon: 12.97
+  tourist_url: https://www.oberwiesenthal.de/langlauf/
+# Montafon (P62, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
+- slug: montafon-silvretta
+  name: Silvretta-Bielerhöhe und Madlenerhaus
+  hoehe_m: 2030
+  region: montafon
+  lat: 46.92
+  lon: 10.09
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-gaschurn
+  name: Gaschurn und Partenen
+  hoehe_m: 1000
+  region: montafon
+  lat: 46.985
+  lon: 10.04
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-st-gallenkirch
+  name: St. Gallenkirch und Gortipohl
+  hoehe_m: 900
+  region: montafon
+  lat: 47.02
+  lon: 9.98
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-silbertal
+  name: Silbertal und Kristberg
+  hoehe_m: 890
+  region: montafon
+  lat: 47.09
+  lon: 9.98
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-tschagguns
+  name: Tschagguns
+  hoehe_m: 690
+  region: montafon
+  lat: 47.08
+  lon: 9.9
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-schruns
+  name: Schruns
+  hoehe_m: 690
+  region: montafon
+  lat: 47.08
+  lon: 9.92
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '16906'
+    name: Gaschurn
+    dienst: geosphere
+- slug: montafon-vandans
+  name: Vandans und St. Anton im Montafon
+  hoehe_m: 650
+  region: montafon
+  lat: 47.1
+  lon: 9.86
+  tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14115'
+    name: Brand
+    dienst: geosphere
+# Damuels-Mellau (P63, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
+- slug: damuels
+  name: Damüls
+  hoehe_m: 1430
+  region: bregenzerwald
+  lat: 47.28
+  lon: 9.89
+  tourist_url: https://www.damuels.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11116'
+    name: Laterns-Gapfohl
+    dienst: geosphere
+- slug: mellau
+  name: Mellau
+  hoehe_m: 690
+  region: bregenzerwald
+  lat: 47.35
+  lon: 9.88
+  tourist_url: https://www.damuels.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
