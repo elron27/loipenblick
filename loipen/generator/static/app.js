@@ -531,7 +531,7 @@ function seiteListe(q) {
     : '<details class="fkomp"' + (aktiveFilter(q) ? " open" : "") + "><summary>Filter" + (aktiveFilter(q) ? " (" + aktiveFilter(q) + " aktiv)" : "") + "</summary>" + filterLeiste(q, "/loipen", true) + "</details>";
   var h = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + "<h1>Loipen" + (q.r ? " im Umkreis von " + esc(q.r) + " km um " + esc(o ? o.name : "") : "") + '</h1><p class="fine">' + liste.length + " von " + S.loipen.length + " Loipen" + (o ? ", Entfernung von " + esc(o.name) : "") + "</p>" +
     (erlaubt.length > 1 ? ansichtTabs(q, v, erlaubt) : "") + filterKopf;
-  if (v === "tabelle") h += sortierFolge(q) + tabelleHtml(liste, q);
+  if (v === "tabelle") h += tabelleHtml(liste, q);
   else if (!liste.length) h += '<p class="leer glass">Keine Loipe passt zu diesen Filtern. Lockere einen Filter oder vergrößere den Umkreis.</p>';
   else if (v === "gebiete") h += gebieteHtml(liste, q);
   else if (v === "heute") h += heuteHtml(liste);
@@ -567,7 +567,7 @@ function spaltenFilter(q) {
     feld("Region", '<select id="f-reg"><option value="">Alle Regionen</option>' + regsOptionen(q) + "</select>") +
     '<button type="button" class="tog fstern" data-k="rund" data-v="' + (q.rund === "1" ? "" : "1") + '" aria-pressed="' + (q.rund === "1") + '"><span>Rundkurs</span></button>' +
     '<button type="button" class="tog fstern" data-k="gemerkt" data-v="' + (q.gemerkt === "1" ? "" : "1") + '" aria-pressed="' + (q.gemerkt === "1") + '">' + STERN + "<span>Nur gemerkte</span></button>" +
-    '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Zurücksetzen</a>' : "") + "</div>";
+    '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Zurücksetzen</a>' : "") + '<div class="fsort"><span class="fl2">Sortierung</span>' + sortierFolge(q) + "</div></div>";
 }
 
 /* ---------- Ansichten Tabelle, Gebiete, Heute fahrbar (U54) ---------- */
