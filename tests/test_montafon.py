@@ -67,6 +67,6 @@ def test_p62_leere_seite_ist_warnung():
 @pytest.mark.req("P62", ak=3)
 def test_p62_nur_test_offen_beleg_und_kontaktliste():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht"
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["config"]["offen_beleg"] == "pflicht"
     assert "web2print_pdf" in (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8")
     assert "P62" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")

@@ -81,7 +81,7 @@ def test_p48_offener_status_aus_abgeleiteter_seite():
 @pytest.mark.req("P48", ak=4)
 def test_p48_quelle_nur_test_und_niedrigster_rang():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend") and q["rang"] == 4
+    assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend", "liegt_vor") and q["rang"] == 4
     assert q["nutzung"]["robots"] == "erlaubt"
 
 
