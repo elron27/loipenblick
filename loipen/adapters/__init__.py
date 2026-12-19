@@ -44,6 +44,7 @@ from loipen.adapters.tourismus_mco import TourismusMcoAdapter
 from loipen.adapters.tramino_wsb import TraminoWsbAdapter
 from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, KufsteinToursAdapter, SkidataAdapter, StAntonAdapter
 from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
+from loipen.adapters.toelzerland import ToelzerlandAdapter
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 
@@ -92,4 +93,6 @@ ADAPTERS: dict[str, Adapter] = {
     "waldsportpark": WaldsportparkAdapter(),
     # 13.12.2026: Pfaffenwinkel (Moder-Plan Oberland), nur Test
     "pfaffenwinkel": PfaffenwinkelAdapter(),
+    # 19.12.2026: Tölzer Land Tourismus (Jachental-Loipe), nur Test
+    "toelzerland": ToelzerlandAdapter(),
 }
