@@ -398,11 +398,25 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
                         tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []),
-                        bestaetigt=bestaetigt.get(l.id), station_hoehe_m=stationshoehe.get(g.slug),
+                        bestaetigt=bestaetigt.get(l.id), station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"),
                         loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m,
                         # beschneit laut Namen oder Merkmal "kunstschnee" der Quelle (Kitzbuehel Golfclub, 19.12.2026)
-                        name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")))):
+                        name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")),
+                        vor_ort_geschlossen=bool(widerspruch.get(l.id)))):
                     unplausibel.append(l.id)
+                # D19 AK 9: keine Meldung der Quelle, das Wetter spricht klar dagegen -> geschlossen mit Grund
+                elif (d["status"] == Status.UNBEKANNT.value and not d.get("nicht_im_bericht") and not d["veraltet"]
+                        and not d.get("quelle_fehler") and not d.get("status_laut_quelle") and not hauptseite(l)):
+                    gruende_ohne = plausibel.ohne_meldung(
+                        schnee if schnee["messtag"] else None, tmax_heute, jetzt, sonder=d["sonder"],
+                        name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else ""),
+                        station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"), loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m)
+                    if gruende_ohne:
+                        d["status"] = Status.GESCHLOSSEN.value
+                        for feld in ("status_klassisch", "status_skating"):
+                            if d.get(feld) in (None, Status.UNBEKANNT.value):
+                                d[feld] = None  # ableitung setzt sie aus dem Gesamtstatus
+                        d["ohne_meldung"] = gruende_ohne
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None
