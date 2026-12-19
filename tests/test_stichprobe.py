@@ -81,6 +81,6 @@ def test_waehle_nimmt_von_der_plausibilitaetsregel_geschlossene_loipen_mit():
     loipen += [({"name": "R"}, {"name": "G"}, _loipe(f"u{i}", quelle=f"T{i}", status_laut_quelle="offen",
                                                      unplausibel=grund)) for i in range(5)]
     proben = sp.waehle(loipen, set(), {}, 20, date(2026, 12, 19))
-    u = [p for p in proben if p.grund == "von Plausibilitaetsregel geschlossen"]
+    u = [p for p in proben if p.grund == "von Plausibilitaetsregel fraglich oder geschlossen"]
     assert len(u) == sp.UNPLAUSIBEL_JE_PROBE
-    assert u[0].befunde == ["von der Plausibilitaetsregel geschlossen, Quelle meldet offen: " + grund[0]]
+    assert u[0].befunde == ["von der Plausibilitaetsregel fraglich oder geschlossen, Quelle meldet offen: " + grund[0]]

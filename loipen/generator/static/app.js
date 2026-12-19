@@ -192,7 +192,7 @@ function filtere(q) {
   var o = ortFuer(q), max = q.max ? parseFloat(q.max.replace(",", ".")) : null, r = q.r ? parseFloat(q.r) : null, hm = q.hm ? parseFloat(q.hm.replace(",", ".")) : null;
   var liste = S.loipen.filter(function (l) {
     if (q.offen === "1" && !(l.status === "offen" || l.status === "eingeschraenkt")) return false;
-    if (q.zustand && (q.zustand === "befahrbar" ? !offenGemeldet(l) : l.status !== q.zustand)) return false;
+    if (q.zustand && (q.zustand === "befahrbar" || q.zustand === "offen" ? !offenGemeldet(l) : l.status !== q.zustand)) return false;
     if (q.technik === "klassisch" && l.technik === "skating") return false;
     if (q.technik === "skating" && l.technik === "klassisch") return false;
     if (schwQ(q) && l.schwierigkeit !== schwQ(q)) return false;
@@ -566,7 +566,7 @@ function spaltenFilter(q) {
   function sel(k, label, opts, cur) { return '<select data-fk="' + k + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(cur || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>"; }
   function zahlF(k, ph) { return '<input type="number" inputmode="decimal" min="0" step="1" data-fk="' + k + '" placeholder="' + ph + '" value="' + esc(q[k] || "") + '">'; }
   var gebiete = S.gebiete.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "de"); }).map(function (g) { return [g.slug, g.name]; });
-  var zustand = q.zustand || (q.offen === "1" ? "befahrbar" : "");
+  var zustand = q.zustand === "offen" ? "befahrbar" : q.zustand || (q.offen === "1" ? "befahrbar" : "");  // alte Links mit zustand=offen
   return '<div class="fbar" role="group" aria-label="Filter">' +
     feld("Zustand", sel("zustand", "Zustand", [["", "Alle"], ["befahrbar", "Befahrbar"], ["eingeschraenkt", "Eingeschränkt"], ["geschlossen", "Geschlossen"], ["unbekannt", "Fraglich oder keine Meldung"]], zustand)) +
     feld("Loipe", '<input type="search" data-fk="text" placeholder="Name suchen" value="' + esc(q.text || "") + '">') +

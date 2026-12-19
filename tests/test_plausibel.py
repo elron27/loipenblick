@@ -344,3 +344,23 @@ def test_d19_keine_meldung_und_wetter_dagegen_ist_geschlossen(session, schnee_cm
     if erwartet == "geschlossen":
         assert l["ohne_meldung"] and l["gespurt_km"] == 0.0
 
+
+
+@pytest.mark.req("D19", ak=8)
+@pytest.mark.parametrize("feld, status, erwartet", [
+    ("unplausibel", "unbekannt", ["Fraglich", "als fraglich", "hinweise.html#zustand"]),
+    ("unplausibel", "geschlossen", ["Ein Bericht vor Ort meldet sie geschlossen"]),
+    ("ohne_meldung", "geschlossen", ["keine Meldung", "meldet für diese Loipe keinen Zustand", "Heute werden es bis +11 °C"]),
+])
+def test_d19_statische_loipenseite_wie_app(feld, status, erwartet):
+    """Zweitpruefung PR #262: die statische Loipenseite sagte weiter "geschlossen, bis die Quelle es belegt"."""
+    from jinja2 import ChainableUndefined, Environment, FileSystemLoader
+    from loipen.generator import VORLAGEN
+    env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=True, undefined=ChainableUndefined)
+    l = {"status": status, "quelle": {"name": "Q"}, "sonder": None, "veraltet": False,
+         feld: ["Heute werden es bis +11 °C"]}
+    html = env.get_template("loipe.html.j2").render(l=l, wort={"unbekannt": "Unbekannt"}.get(status, "Geschlossen"),
+                                                    status_quelle="Offen", symbol="", kacheln=[], g={"name": "G"})
+    for text in erwartet:
+        assert text in html
+    assert "bis die Quelle es belegt" not in html
