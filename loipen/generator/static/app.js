@@ -717,7 +717,13 @@ function seiteGebiet(slug) {
 
 /* ---------- Leaflet-Karten (Grundkarte OpenStreetMap) ---------- */
 var KARTEN = [];
-function kartenAbbauen() { KARTEN.forEach(function (m) { try { m.remove(); } catch (e) {} }); KARTEN = []; window.__map = null; }
+function kartenAbbauen() { KARTEN.forEach(function (m) { try { m.remove(); } catch (e) {} }); KARTEN = []; window.__map = null; KARTE_STANDORT = null; }
+/* U56: Der gesetzte Standort (Geraet oder gewaehlter Ort) als Punkt auf der Karte; ohne Standort keiner. Kein Rot, keine Statusfarbe. */
+var KARTE_STANDORT = null;
+function standortGesetzt(q) {
+  var o = q && q.ort ? ortAusName(q.ort) : (S.ort && S.ort.art ? S.ort : null);
+  return o && o.lat != null && o.lon != null ? o : null;
+}
 function grundkarte(el, opts) {
   var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, maxZoom: 18}, opts || {}));
   KARTEN.push(m); window.__map = m;
@@ -1056,16 +1062,38 @@ function seiteKarte(q) {
     cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
     m.addLayer(cluster);
     zeigeSel();
-    function passend() {
+    /* U56: Standortpunkt in eigener Ebene ueber den Loipen, aber ohne Mausfang (die Marker darunter bleiben antippbar) */
+    var standortMk = null;
+    m.createPane("standort"); m.getPane("standort").style.zIndex = 640; m.getPane("standort").style.pointerEvents = "none";
+    function standortAktualisieren() {
+      if (standortMk) { m.removeLayer(standortMk); standortMk = null; }
+      var o = standortGesetzt(q); if (!o) return;
+      var text = o.art === "gps" ? "Dein Standort" : o.name;
+      standortMk = L.marker([o.lat, o.lon], {pane: "standort", interactive: false, keyboard: false, icon: L.divIcon({className: "sto", iconSize: [24, 24], iconAnchor: [12, 12],
+        html: '<span class="sto-p" role="img" aria-label="' + esc("Dein Standort: " + o.name) + '"></span><span class="sto-t" aria-hidden="true">' + esc(text) + "</span>"})}).addTo(m);
+    }
+    KARTE_STANDORT = standortAktualisieren;
+    standortAktualisieren();
+    /* Mit Standort: Standort und die naechsten Loipen (bis 25 km, hoechstens 40) zeigen; ohne nahe Loipen alle wie bisher */
+    function standortAusschnitt() {
+      var o = standortGesetzt(q); if (!o || q.gebiet || q.region) return null;
+      var nah = liste.map(function (l) { return {l: l, d: dist(o, l)}; }).filter(function (x) { return x.d != null && x.d <= 25; })
+        .sort(function (a, b) { return a.d - b.d; }).slice(0, 40).map(function (x) { return [x.l.lat, x.l.lon]; });
+      return L.latLngBounds(nah.concat([[o.lat, o.lon]]));
+    }
+    function passend(mitStandort) {
       m.invalidateSize();
       /* Marker nicht unter dem Auswahlfeld unten verstecken: dort waeren sie nicht anklickbar */
       var mapEl = document.getElementById("map");
       var unten = Math.min(mapEl.offsetHeight * .6, (sel.hidden ? 0 : sel.offsetHeight + 28) + Math.max(0, unterTabs(mapEl)));
-      if (liste.length) m.fitBounds(L.latLngBounds(liste.map(function (l) { return [l.lat, l.lon]; })), {paddingTopLeft: [28, 28], paddingBottomRight: [28, unten], maxZoom: 13});
+      var opt = {paddingTopLeft: [28, 28], paddingBottomRight: [28, unten], maxZoom: 13};
+      var sb = mitStandort === true ? standortAusschnitt() : null;
+      if (sb) m.fitBounds(sb, Object.assign({}, opt, {maxZoom: 14}));
+      else if (liste.length) m.fitBounds(L.latLngBounds(liste.map(function (l) { return [l.lat, l.lon]; })), opt);
       else m.setView([47.7, 11.9], 9);
     }
-    setTimeout(passend, 0);
-    var Alles = L.Control.extend({onAdd: function () { var b = L.DomUtil.create("button", "alles leaflet-bar"); b.type = "button"; b.setAttribute("aria-label", "Alles zeigen"); b.textContent = "⌖"; L.DomEvent.disableClickPropagation(b); b.onclick = passend; return b; }});
+    setTimeout(function () { passend(true); }, 0);
+    var Alles = L.Control.extend({onAdd: function () { var b = L.DomUtil.create("button", "alles leaflet-bar"); b.type = "button"; b.setAttribute("aria-label", "Alles zeigen"); b.textContent = "⌖"; L.DomEvent.disableClickPropagation(b); b.onclick = function () { passend(false); }; return b; }});
     new Alles({position: "topright"}).addTo(m);
   })();
 }
@@ -1089,7 +1117,7 @@ function seiteAbdeckung() {
 
 /* ---------- Suche (U21) und Ort (U4, U35) ---------- */
 /* Ein Ort ist {name, lat, lon, art}; art "gps" = vom Geraet bestimmt, "ort" = gewaehlt oder gesucht. */
-function setzeOrt(o) { S.ort = o; speicher("ort", o); beschrifteOrt(); }
+function setzeOrt(o) { S.ort = o; speicher("ort", o); beschrifteOrt(); if (KARTE_STANDORT) KARTE_STANDORT(); }
 function nahName(lat, lon) {
   var p = {lat: lat, lon: lon}, best = null, bd = 1e9;
   S.orte.concat(S.gebiete).forEach(function (o) { var d = dist(p, o); if (d != null && d < bd) { bd = d; best = o; } });
