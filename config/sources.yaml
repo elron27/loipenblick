@@ -541,9 +541,9 @@ quellen:
     schliesst: [berchtesgaden, bischofswiesen, marktschellenberg, ramsau, schoenau-am-koenigssee]
     rang: 2
     strecke_hinweis: "Der Wintersportbericht von Berchtesgaden nennt Loipengebiet, Status und gespurte Kilometer, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Eingebettet auf berchtesgaden.de/schneebericht; robots.txt bei Intermaps fehlt (404) = keine Sperre; robots.txt von berchtesgaden.de sperrt die Seite nicht. Erlaubnis noch nicht angefragt (Mail-Ausgang)",
-              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Bergerlebnis Berchtesgaden"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/berchtesgaden-2026-12-19.md,
+              hinweis: "Eingebettet auf berchtesgaden.de/schneebericht; robots.txt bei Intermaps fehlt (404) = keine Sperre; robots.txt von berchtesgaden.de sperrt die Seite nicht. Betreiber hat zugestimmt (Stefan 19.12.2026)",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Bergerlebnis Berchtesgaden (liegt seit 19.12.2026 vor)"}
     config:
       pfad: /Berchtesgaden/Berchtesgaden.aspx?lang=de
       offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage oder gespurten km
@@ -1869,8 +1869,8 @@ quellen:
     art: portal
     rang: 4
     strecke_hinweis: "Streckenverlauf laut Loipenportal (Streckenskript der Regionsseite, Stiftung Sicherheit im Skisport)."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: ausstehend,
-              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Anfrage an info@stiftung.ski vorbereitet (erlaubnis-mails-sis.md), noch nicht versendet. Allgaeu steht dort ueberall auf unbekannt."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: 2026-12-02, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/stiftung-loipenportal-2026-12-19.md,
+              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Kommunen und Vereine. Stiftung Sicherheit im Skisport hat zugestimmt (Stefan 19.12.2026). Allgaeu steht dort ueberall auf unbekannt."}
     config:
       seiten: [tegernsee-schliersee, allgaeu, schwarzwald]
       default_gebiet: schliersee
@@ -2056,8 +2056,8 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Streckenverlauf laut Loipenportal Nordschwarzwald (Streckenskript der Regionsseite, Stiftung Sicherheit im Skisport)."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum nur mit Haftungsbeschraenkung; Erlaubnis noch nicht angefragt (info@stiftung.ski)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-02, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/stiftung-loipenportal-2026-12-19.md,
+              hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum nur mit Haftungsbeschraenkung; Stiftung Sicherheit im Skisport hat zugestimmt (Stefan 19.12.2026)"}
     config:
       pfad: /nordschwarzwald
       default_gebiet: kniebis-freudenstadt
@@ -2082,8 +2082,8 @@ quellen:
     art: portal
     rang: 4
     strecke_hinweis: "Streckenverlauf laut Loipenportal (Streckenskript der Regionsseite, Stiftung Sicherheit im Skisport)."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
-              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Vereine und Orte. Anfrage an die Stiftung Sicherheit im Skisport steht im Doc Mail-Ausgang (gilt fuer alle Loipenportal-Regionen)."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/stiftung-loipenportal-2026-12-19.md,
+              hinweis: "robots.txt liefert 404 (nichts verboten), keine Nutzungsbedingungen und keine Lizenz im Impressum; Inhalte pflegen Vereine und Orte. Stiftung Sicherheit im Skisport hat zugestimmt (Stefan 19.12.2026, gilt fuer alle Loipenportal-Regionen)."}
     config:
       seiten: [thueringerwald, sauerland]
       offen_beleg: pflicht   # Stand je Loipe nur bei gemeldetem Status; offen nur mit Stand der letzten 7 Tage
@@ -2130,8 +2130,8 @@ quellen:
     schliesst: [oberwiesenthal]
     rang: 2
     strecke_hinweis: "Die Statusliste von oberwiesenthal.de nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nichts (Yoast, Disallow leer); Impressum (Stadt Kurort Oberwiesenthal) nur mit Haftungsausschluss, keine Nutzungsbedingungen. Erlaubnisanfrage steht im Doc Mail-Ausgang."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: 2026-12-17, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/oberwiesenthal-2026-12-19.md,
+              hinweis: "robots.txt sperrt nichts (Yoast, Disallow leer); Impressum (Stadt Kurort Oberwiesenthal) nur mit Haftungsausschluss, keine Nutzungsbedingungen. Betreiber hat zugestimmt (Stefan 19.12.2026)."}
     config:
       pfad: /langlauf/
       default_gebiet: oberwiesenthal
@@ -2148,8 +2148,8 @@ quellen:
     schliesst: [montafon-silvretta, montafon-gaschurn, montafon-st-gallenkirch, montafon-silbertal, montafon-tschagguns, montafon-schruns, montafon-vandans]
     rang: 2
     strecke_hinweis: "Der Öffnungsstatus von montafon.at nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nur /*/web2print_pdf/. Erlaubnisanfrage an Montafon Tourismus steht im Doc Mail-Ausgang."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/montafon-2026-12-19.md,
+              hinweis: "robots.txt sperrt nur /*/web2print_pdf/. Betreiber hat zugestimmt (Stefan 19.12.2026)."}
     config:
       pfad: /de/weitere-erlebnisse/langlaufen
       default_gebiet: montafon-schruns
@@ -2174,9 +2174,9 @@ quellen:
     schliesst: [damuels, mellau]
     rang: 2
     strecke_hinweis: "Der Schneebericht Damüls-Mellau nennt Loipe, Länge und Status, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt bei srm.intermaps.com fehlt (404) = keine Sperre; damuels.at erlaubt alles. Erlaubnisanfrage an Damüls Faschina Tourismus steht im Doc Mail-Ausgang",
-              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Damüls Faschina Tourismus"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-17, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/damuels-2026-12-19.md,
+              hinweis: "robots.txt bei srm.intermaps.com fehlt (404) = keine Sperre; damuels.at erlaubt alles. Betreiber hat zugestimmt (Stefan 19.12.2026)",
+              p17_ausnahme: "Wie Innsbruck/Zugspitz Arena (Stefan 19.11.2026) und Regel erst einbinden (02.12.2026): nur Testversion, oeffentlich erst mit Zustimmung von Damüls Faschina Tourismus (liegt seit 19.12.2026 vor)"}
     config:
       pfad: /reports/damuels/snowreport_damuels.aspx?lang=de
       offen_beleg: pflicht   # Stand nur fuer den ganzen Bericht; offen zaehlt mit Stand der letzten 7 Tage

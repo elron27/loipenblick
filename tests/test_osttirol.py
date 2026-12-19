@@ -163,7 +163,7 @@ def test_p33_zugspitz_arena_unbekannter_ort_und_leerer_bericht_warnen():
 
 def ausnahme_p17(q: dict) -> bool:
     """Dieselbe Bedingung wie in tests/test_ausbau.py (P17): nur_test und eine Begruendung unter p17_ausnahme."""
-    return q["nutzung"].get("erlaubnis") == "nur_test" and bool(q["nutzung"].get("p17_ausnahme"))
+    return q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") and bool(q["nutzung"].get("p17_ausnahme"))
 
 
 @pytest.mark.req("P17", ak=3)

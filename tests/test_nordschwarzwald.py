@@ -93,7 +93,7 @@ def test_p46_loipenportal_unbekannter_ort_warnt():
 def test_p46_quellen_nur_test_mit_rang_und_gebiete_mit_lage():
     verein, portal = quelle("freudenstadt-loipen"), quelle("loipenportal-nordschwarzwald")
     for q in (verein, portal):
-        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend")
+        assert q["nutzung"]["erlaubnis"] in ("nur_test", "ausstehend", "liegt_vor")
     assert verein["rang"] < portal["rang"]
     gebiete = lade_yaml(CONFIG_DIR / "gebiete.yaml")
     regionen = {r["slug"]: r for r in gebiete["regionen"]}

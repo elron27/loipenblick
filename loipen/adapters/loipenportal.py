@@ -5,7 +5,7 @@ Befund der Schnappschuesse vom 02.12.2026 (tests/fixtures/loipenportal/2026-12-0
   Ort steht in der Ueberschrift h5, Status als data-status (-1 geschlossen, 0 unbekannt, 1 offen) und als
   Symbol-Titel, Stand als "(Stand: 2.12.26 07:58 Uhr)", Laenge in data-laenge (Meter), Technik als
   data-klassisch / data-skating, Schneehoehe und Spurlaengen im Freitext der Statusanzeige.
-- robots.txt liefert 404 (nichts verboten). Keine Nutzungsbedingungen, keine Lizenz: nur nur_test (CLAUDE.md Regel 20).
+- robots.txt liefert 404 (nichts verboten). Keine Nutzungsbedingungen, keine Lizenz: Stiftung Sicherheit im Skisport hat am 19.12.2026 zugestimmt (liegt_vor).
 - Es werden nur Orte uebernommen, die in config["gebiet_map"] stehen. Orte, die wir aus besseren Quellen haben
   (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf), stehen nicht darin und werden uebersprungen.
 Koordinaten gibt die Seite nicht her. Den Streckenverlauf liefert das Skript /data/<kuerzel>/loipen_data.js der

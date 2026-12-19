@@ -66,6 +66,6 @@ def test_p61_leere_liste_ist_warnung():
 @pytest.mark.req("P61", ak=3)
 def test_p61_nur_test_und_kontaktliste():
     nutzung = quelle()["nutzung"]
-    assert nutzung["erlaubnis"] == "nur_test" and nutzung["robots"] == "erlaubt"
+    assert nutzung["erlaubnis"] == "liegt_vor" and nutzung["robots"] == "erlaubt"
     assert "Disallow:\n" in (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8")
     assert "P61" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")

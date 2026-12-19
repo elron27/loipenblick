@@ -4,7 +4,7 @@ Befund 15.12.2026: Jede Regionsseite (/schwarzwald, /allgaeu, /tegernsee-schlier
 Skript /data/<kuerzel>/loipen_data.js ein. Es enthaelt je Loipe (sid = data-sid des Blocks, zid = Zentrum) die Strecke
 als codierten Linienzug (Google Polyline, Genauigkeit 5 Stellen). Die Seite selbst zeigt damit ihre Karte; wir lesen
 dieselbe Datei wie jeder Besucher, hoechstens einmal je Seite und mit dem Abstand des hoeflichen Fetchers.
-robots.txt liefert 404 (nichts verboten), Erlaubnis der Stiftung steht aus (Quelle bleibt nur_test).
+robots.txt liefert 404 (nichts verboten), Stiftung hat am 19.12.2026 zugestimmt (liegt_vor).
 """
 
 import re
