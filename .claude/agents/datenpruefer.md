@@ -19,6 +19,10 @@ auf Aussagen von Threads, PR-Texten, Projektplan oder Datenbank.
    - **Ergebnis:** `stimmt` (Zustand gleich, Abweichung beim Stand höchstens ein Abruf-Takt), `abweichend` (mit einem Satz,
      was anders ist) oder `nicht prüfbar` (Grund: Seite lädt per JavaScript, 403, Loipe nicht auffindbar).
    - Wo die Zeile eine Zweitquelle nennt (auch_bei) oder ein automatischer Befund steht, die Zweitquelle ebenfalls öffnen.
+   - Zeilen mit Grund „von Plausibilitaetsregel geschlossen“ (immer drei je Stichprobe, seit 19.12.2026): Die Seite zeigt
+     geschlossen, die Quelle meldet offen. Quellseite, Zweitquelle und, falls vorhanden, eine Webcam des Gebiets ansehen.
+     Spricht alles für offen (Schnee sichtbar, Ortsseite meldet offen oder gespurt), ist es ein **Fehlalarm der Regel**:
+     Ergebnis `abweichend`, Issue mit Titel „Fehlalarm D19: <Loipe>“ und Station, Stationshöhe und Loipenhöhe im Text.
 3. Zusätzlich drei Belege „Quelle nennt keine Angabe“ öffnen (Feld `keine_angabe` in `daten/*.json`): Steht die Angabe
    dort wirklich nicht? Ergebnis als eigene kleine Tabelle unter die Stichprobe.
 4. **Trefferquote** eintragen: stimmt / (stimmt + abweichend). Ziel ≥ 95 %. Darunter steht der Bericht oben mit „Rot“.

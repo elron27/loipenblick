@@ -274,6 +274,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     auch_bei: dict[int, list[dict]] = {}
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
     ohne_schnee: dict[int, list[str]] = {}  # E-24: Ortsseiten, die an der Loipe 0 cm Schnee melden
+    bestaetigt: dict[int, list[str]] = {}  # D19 AK 7: andere Quellen, die dieselbe Loipe aktuell offen melden
+    stationshoehe = {g.get("slug"): (g.get("wetterstation") or {}).get("hoehe_m")
+                     for g in (gebiete_yaml or {}).get("gebiete") or []}  # D19 AK 7
     lage: dict[int, tuple[float, float]] = {}
     laenge: dict[int, tuple[float, str]] = {}
     strecke: dict[int, tuple[dict, str]] = {}  # P40: Streckenverlauf einer verdeckten Quelle
@@ -310,6 +313,15 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if (quer and zv and zv[-1].schneehoehe_cm == 0
                 and v.quelle.name not in ohne_schnee.get(fuehrend, [])):
             ohne_schnee.setdefault(fuehrend, []).append(v.quelle.name)
+        # D19 AK 7: eine zweite Quelle bestaetigt die Offen-Meldung, wenn sie die Loipe noch fuehrt (frisch abgerufen)
+        # und ihre eigene Meldung nicht veraltet ist
+        # Eine Quelle, die selbst 0 cm an der Loipe meldet, bestaetigt nicht (Code-Review PR 254)
+        if (zv and zv[-1].status in plausibel.BEFAHRBAR and zv[-1].schneehoehe_cm != 0
+                and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
+                and (zv[-1].quelle_aktualisiert_at is None
+                     or jetzt - zv[-1].quelle_aktualisiert_at <= timedelta(days=plausibel.STAND_MAX_TAGE))
+                and v.quelle.name not in bestaetigt.get(fuehrend, [])):
+            bestaetigt.setdefault(fuehrend, []).append(v.quelle.name)
         liste = auch_bei.setdefault(fuehrend, [])
         # tirol.at-Doppeleintraege einer Loipe nur einmal nennen; ein "offen" zaehlt fuer die Abweichung
         gleich = next((a for a in liste if a["quelle"] == eintrag["quelle"] and a["name"] == eintrag["name"]), None)
@@ -385,7 +397,11 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 zl = zustaende.get(l.id) or []
                 if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
-                        tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, [])))):
+                        tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []),
+                        bestaetigt=bestaetigt.get(l.id), station_hoehe_m=stationshoehe.get(g.slug),
+                        loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m,
+                        # beschneit laut Namen oder Merkmal "kunstschnee" der Quelle (Kitzbuehel Golfclub, 19.12.2026)
+                        name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")))):
                     unplausibel.append(l.id)
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
