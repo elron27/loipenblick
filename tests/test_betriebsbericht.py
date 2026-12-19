@@ -224,3 +224,9 @@ def test_plausibilitaetsregel_schliesst_zu_viele_offen_meldungen_gelb():
     assert b.ampel == "gelb" and "Plausibilitätsregel D19 zeigt 59 von 558" in b.befunde[0].text
     h["kennzahlen"]["unplausibel"] = 20
     assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gruen"
+
+
+def test_plausibilitaetsanteil_zaehlt_erst_ab_100_offen_meldungen():
+    h = _haupt()
+    h["kennzahlen"] = {"loipen": 300, "offen": 27, "eingeschraenkt": 0, "unplausibel": 3}  # Saisonanfang
+    assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gruen"

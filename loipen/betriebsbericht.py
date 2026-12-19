@@ -26,6 +26,7 @@ from pathlib import Path
 MAX_ALTER_H = 3
 UNPLAUSIBEL_MAX = 30  # 19.12.2026: vor dem Fix 59 (davon 39 Fehlalarme), danach rund 20
 UNPLAUSIBEL_ANTEIL = 0.08  # Anteil an allen Offen-Meldungen (offen + eingeschraenkt + unplausibel)
+UNPLAUSIBEL_ANTEIL_AB = 100  # der Anteil zaehlt erst ab so vielen Offen-Meldungen (Saisonanfang)
 EINBRUCH = 0.5
 
 
@@ -144,7 +145,7 @@ def _plausibel(b: Bericht) -> None:
     k = b.kennzahlen
     n = k.get("unplausibel") or 0
     gemeldet = n + (k.get("offen") or 0) + (k.get("eingeschraenkt") or 0)
-    if n > UNPLAUSIBEL_MAX or (gemeldet and n / gemeldet > UNPLAUSIBEL_ANTEIL):
+    if n > UNPLAUSIBEL_MAX or (gemeldet >= UNPLAUSIBEL_ANTEIL_AB and n / gemeldet > UNPLAUSIBEL_ANTEIL):
         b.befunde.append(Befund("gelb", f"Plausibilitätsregel D19 zeigt {n} von {gemeldet} Offen-Meldungen geschlossen "
                                         f"(Grenze {UNPLAUSIBEL_MAX} bzw. {UNPLAUSIBEL_ANTEIL:.0%}): auf Fehlalarme prüfen"))
 

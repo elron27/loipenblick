@@ -287,3 +287,17 @@ def test_d19_alle_schneestationen_haben_eine_hoehe():
     gebiete = yaml.safe_load((CONFIG_DIR / "gebiete.yaml").read_text(encoding="utf-8"))["gebiete"]
     ohne = [g["slug"] for g in gebiete if g.get("wetterstation") and not g["wetterstation"].get("hoehe_m")]
     assert ohne == []
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_ortsseite_offen_mit_0_cm_bestaetigt_nicht(session):
+    """Code-Review PR 254: eine Querpruef-Ortsseite, die offen und 0 cm meldet, hebt ihre eigene Warnung nicht auf."""
+    w = Welt(session)
+    g = w.gebiet("mayrhofen", schnee_cm=None, messtag=None)
+    w.loipe(g, "Langlaufen: Ginzling Loipe")
+    orts = w.loipe(g, "Langlaufen: Ginzling Loipe", "zillertal", 4)
+    orts.zustaende[-1].schneehoehe_cm = 0
+    w.quellen["zillertal"].config = {**w.quellen["zillertal"].config, "querpruefung": True}
+    session.flush()
+    l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Langlaufen: Ginzling Loipe"]
+    assert l["unplausibel"] == ["Die Ortsseite (Quelle zillertal) meldet 0 cm Schnee an der Loipe"]

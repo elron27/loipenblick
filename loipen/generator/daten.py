@@ -315,7 +315,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             ohne_schnee.setdefault(fuehrend, []).append(v.quelle.name)
         # D19 AK 7: eine zweite Quelle bestaetigt die Offen-Meldung, wenn sie die Loipe noch fuehrt (frisch abgerufen)
         # und ihre eigene Meldung nicht veraltet ist
-        if (zv and zv[-1].status in plausibel.BEFAHRBAR
+        # Eine Quelle, die selbst 0 cm an der Loipe meldet, bestaetigt nicht (Code-Review PR 254)
+        if (zv and zv[-1].status in plausibel.BEFAHRBAR and zv[-1].schneehoehe_cm != 0
                 and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
                 and (zv[-1].quelle_aktualisiert_at is None
                      or jetzt - zv[-1].quelle_aktualisiert_at <= timedelta(days=plausibel.STAND_MAX_TAGE))
