@@ -10,6 +10,8 @@ Ampel:
   bekannte-stoerungen.yaml abgelaufen
 - gelb: Quelle liefert weniger als die Haelfte des Vortags, Image der Seite aelter als main um mehr als 3 Tage,
   Warnungen neu dazugekommen
+  Plausibilitaetsregel D19 schliesst mehr als UNPLAUSIBEL_MAX Loipen oder mehr als UNPLAUSIBEL_ANTEIL der Offen-Meldungen
+  (Fehlalarm-Waechter nach Sulztal Loipe Gries, 19.12.2026)
 - gruen: sonst
 """
 
@@ -22,6 +24,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 MAX_ALTER_H = 3
+UNPLAUSIBEL_MAX = 30  # 19.12.2026: vor dem Fix 59 (davon 39 Fehlalarme), danach rund 20
+UNPLAUSIBEL_ANTEIL = 0.08  # Anteil an allen Offen-Meldungen (offen + eingeschraenkt + unplausibel)
 EINBRUCH = 0.5
 
 
@@ -130,8 +134,19 @@ def pruefe(haupt: dict, jetzt: datetime, verlauf_csv: str = "", laeufe: dict | N
     if image_datum and main_datum and (main_datum - image_datum) > timedelta(days=3):
         b.befunde.append(Befund("gelb", f"NAS-Image {b.image} ist {(main_datum - image_datum).days} Tage älter als "
                                         f"main {main_sha or ''}: Image-Update am NAS nötig"))
+    _plausibel(b)
     _betrieb(b, betrieb)
     return b
+
+
+def _plausibel(b: Bericht) -> None:
+    """Fehlalarm-Waechter fuer D19: zu viele Offen-Meldungen, die die Regel geschlossen zeigt."""
+    k = b.kennzahlen
+    n = k.get("unplausibel") or 0
+    gemeldet = n + (k.get("offen") or 0) + (k.get("eingeschraenkt") or 0)
+    if n > UNPLAUSIBEL_MAX or (gemeldet and n / gemeldet > UNPLAUSIBEL_ANTEIL):
+        b.befunde.append(Befund("gelb", f"Plausibilitätsregel D19 zeigt {n} von {gemeldet} Offen-Meldungen geschlossen "
+                                        f"(Grenze {UNPLAUSIBEL_MAX} bzw. {UNPLAUSIBEL_ANTEIL:.0%}): auf Fehlalarme prüfen"))
 
 
 MAX_LAUF_S = 50 * 60  # stuendlicher Lauf muss vor dem naechsten fertig sein

@@ -214,3 +214,13 @@ def test_upload_status_traegt_klasse_und_code(tmp_path):
     upload_meldung(datei, False, "ftps://nutzer:geheim@host: 530", ex=ftplib.error_perm("530 nein"))
     d = betriebsstatus._upload(datei)
     assert d["klasse"] == "error_perm" and d["code"] == 530 and "geheim" not in json.dumps(d)
+
+
+def test_plausibilitaetsregel_schliesst_zu_viele_offen_meldungen_gelb():
+    """19.12.2026: 59 von 558 Offen-Meldungen geschlossen (Sulztal Loipe Gries), davon 39 Fehlalarme."""
+    h = _haupt()
+    h["kennzahlen"] = {"loipen": 2692, "offen": 438, "eingeschraenkt": 61, "unplausibel": 59}
+    b = bb.pruefe(h, JETZT, laeufe={"Tests": "success"})
+    assert b.ampel == "gelb" and "Plausibilitätsregel D19 zeigt 59 von 558" in b.befunde[0].text
+    h["kennzahlen"]["unplausibel"] = 20
+    assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gruen"

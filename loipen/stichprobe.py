@@ -77,6 +77,9 @@ def _zeit(text: str | None) -> datetime | None:
         return None
 
 
+UNPLAUSIBEL_JE_PROBE = 3
+
+
 def befunde(l: dict, g: dict, jetzt: datetime) -> list[str]:
     out = []
     status = l.get("status") or "unbekannt"
@@ -89,6 +92,9 @@ def befunde(l: dict, g: dict, jetzt: datetime) -> list[str]:
             out.append(f"offen, Stand der Quelle aelter als {ALTER_TAGE} Tage ({l['quelle_stand'][:10]})")
         if schnee == 0 and not l.get("sonder"):
             out.append("offen, Station misst 0 cm Schnee")
+    if l.get("unplausibel"):  # D19: die Regel hat eine Offen-Meldung geschlossen; Fehlalarm? (19.12.2026)
+        out.append(f"von der Plausibilitaetsregel geschlossen, Quelle meldet {l.get('status_laut_quelle')}: "
+                   + "; ".join(l["unplausibel"]))
     for z in l.get("auch_bei") or []:
         zs = z.get("status")
         if zs and status in {"offen", "eingeschraenkt", "geschlossen"} and zs in {"offen", "geschlossen"} \
@@ -124,6 +130,9 @@ def waehle(loipen: list[tuple[dict, dict, dict]], altbestand: set[str], quellnam
 
     offen = [t for t in loipen if (t[2].get("status") or "") in OFFEN]
     alt = [t for t in loipen if quellname_zu_key.get((t[2].get("quelle") or {}).get("name", "")) in altbestand]
+    # 19.12.2026 (Fehlalarm Sulztal Loipe Gries): jede Stichprobe prueft auch Loipen, die D19 geschlossen hat
+    unplausibel = [t for t in loipen if t[2].get("unplausibel")]
+    nimm(unplausibel, UNPLAUSIBEL_JE_PROBE, "von Plausibilitaetsregel geschlossen")
     nimm(offen, anzahl // 2, "offen")
     nimm(alt, anzahl // 4, "Altbestand ohne Offen-Beleg")
     nimm(loipen, anzahl - len(gewaehlt), "Zufall")

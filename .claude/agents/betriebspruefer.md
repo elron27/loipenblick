@@ -20,6 +20,11 @@ oder einmal je Woche zur Durchsicht.
      Das kann nur Stefan am NAS prüfen: Eintrag unter „Offen bei Stefan → Am NAS“ im Projektplan.
    - Tests auf main rot: Lauf und fehlschlagenden Test nennen, PR finden, der ihn brach.
    - NAS-Image alt: Stefan-Punkt „Image-Update“ im Projektplan aktualisieren.
+   - Plausibilitätsregel D19 schließt zu viele Offen-Meldungen (gelb, seit 19.12.2026): `daten/*.json` der Live-Seite laden,
+     alle Loipen mit `unplausibel` nach Grund und Station gruppieren. Fehlalarm-Verdacht, wenn eine Zweitquelle (`auch_bei`)
+     offen meldet, die Loipe (`details.hoechster_punkt_m`) deutlich über der Station liegt (Stationshöhe in
+     `config/gebiete.yaml`, `wetterstation.hoehe_m`) oder viele Loipen an einer Station hängen. Je Station ein Issue
+     „Fehlalarm D19: Station <Name>“ mit Liste und Zahlen.
 3. Neue Ursache = eigenes Issue mit Label `betrieb` (Titel „Betrieb: <Quelle oder Teil>: <Befund>“). Vorher nach offenen
    Issues suchen und dort ergänzen.
 4. Wird eine Störung absehbar länger dauern (Betreiber informiert, Antwort ausstehend), schlage einen Eintrag in
