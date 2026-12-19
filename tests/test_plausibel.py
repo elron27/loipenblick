@@ -233,3 +233,82 @@ def test_hauptseite_gilt_nur_in_ihrem_gebiet_und_ohne_sie_gilt_der_widerspruch(s
     w.loipe(g, "Kloo-Ascher Runde", "bayrischzell", 2)  # keine Hauptseite
     w.loipe(g, "Kloo-Ascher Runde", "tegernsee", 1, status="geschlossen", stand=JETZT - timedelta(hours=1))
     assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Kloo-Ascher Runde"]["status"] == Status.GESCHLOSSEN.value
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_zweite_quelle_offen_bestaetigt_die_meldung(session):
+    """19.12.2026: Sulztal Loipe Gries, tirol.at und Oetztal Tourismus offen, Station Umhausen 0 cm."""
+    w = Welt(session)
+    g = w.gebiet("gebiet", station="Umhausen")
+    w.loipe(g, "Sulztal Loipe Gries")
+    w.loipe(g, "Sulztal Loipe Gries", "oetztal-detail", 4)
+    l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Sulztal Loipe Gries"]
+    assert l["status"] == Status.OFFEN.value
+    assert "unplausibel" not in l
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_veraltete_zweite_quelle_bestaetigt_nicht(session):
+    w = Welt(session)
+    g = w.gebiet("gebiet", station="Umhausen")
+    w.loipe(g, "Sulztal Loipe Gries")
+    zweit = w.loipe(g, "Sulztal Loipe Gries", "oetztal-detail", 4)
+    zweit.zustaende[-1].zuletzt_bestaetigt_at = JETZT - timedelta(days=3)  # Quelle fuehrt die Loipe nicht mehr
+    session.flush()
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Sulztal Loipe Gries"]["status"] == Status.GESCHLOSSEN.value
+
+
+@pytest.mark.req("D19", ak=7)
+@pytest.mark.parametrize("hoechster_punkt, erwartet", [(1659, "offen"), (1200, "geschlossen"), (None, "geschlossen")])
+def test_d19_hochlage_ueber_der_station(session, hoechster_punkt, erwartet):
+    """Gebiet oetztal: Station Umhausen liegt laut config/gebiete.yaml auf 1035 m."""
+    w = Welt(session)
+    g = w.gebiet("oetztal", station="Umhausen")  # hoehe_m des Test-Gebiets: 630
+    l = w.loipe(g, "Sulztal Loipe Gries")
+    l.hoechster_punkt_m = hoechster_punkt
+    session.flush()
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Sulztal Loipe Gries"]["status"] == erwartet
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_beschneite_loipe_ist_ausgenommen(session):
+    w = Welt(session)
+    g = w.gebiet("gebiet")
+    w.loipe(g, "Schönachtal Loipe - Beleuchtet und Beschneit")
+    w.loipe(g, "Kurzer Grund")
+    loipen = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))
+    assert loipen["Schönachtal Loipe - Beleuchtet und Beschneit"]["status"] == Status.OFFEN.value
+    assert loipen["Kurzer Grund"]["status"] == Status.GESCHLOSSEN.value
+
+
+def test_d19_alle_schneestationen_haben_eine_hoehe():
+    """AK 7 braucht die Stationshoehe; ohne sie greift die Hoehenausnahme nie."""
+    import yaml
+    gebiete = yaml.safe_load((CONFIG_DIR / "gebiete.yaml").read_text(encoding="utf-8"))["gebiete"]
+    ohne = [g["slug"] for g in gebiete if g.get("wetterstation") and not g["wetterstation"].get("hoehe_m")]
+    assert ohne == []
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_ortsseite_offen_mit_0_cm_bestaetigt_nicht(session):
+    """Code-Review PR 254: eine Querpruef-Ortsseite, die offen und 0 cm meldet, hebt ihre eigene Warnung nicht auf."""
+    w = Welt(session)
+    g = w.gebiet("mayrhofen", schnee_cm=None, messtag=None)
+    w.loipe(g, "Langlaufen: Ginzling Loipe")
+    orts = w.loipe(g, "Langlaufen: Ginzling Loipe", "zillertal", 4)
+    orts.zustaende[-1].schneehoehe_cm = 0
+    w.quellen["zillertal"].config = {**w.quellen["zillertal"].config, "querpruefung": True}
+    session.flush()
+    l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Langlaufen: Ginzling Loipe"]
+    assert l["unplausibel"] == ["Die Ortsseite (Quelle zillertal) meldet 0 cm Schnee an der Loipe"]
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_merkmal_kunstschnee_ist_ausgenommen(session):
+    """19.12.2026: Nachtloipe beim Golfclub Kitzbuehel ist laut tirol.at beschneit (Merkmal), Station 0 cm."""
+    w = Welt(session)
+    g = w.gebiet("gebiet")
+    l = w.loipe(g, "Nachtloipe beim Golfclub Kitzbühel-Schwarzsee-Reith")
+    l.merkmale = ["kunstschnee"]
+    session.flush()
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))[l.name]["status"] == Status.OFFEN.value
