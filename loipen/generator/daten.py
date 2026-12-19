@@ -518,6 +518,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             q.key for q in session.scalars(select(Quelle).where(Quelle.enabled))
             if (q.config or {}).get("erlaubnis") == "nur_test"),
         "dubletten": len(verdeckt),
+        # U57 AK 2: gemerkte Nummern zusammengelegter Loipen laufen auf die fuehrende Loipe um
+        "ersetzt": {str(v): f for v, f in sorted(verdeckt.items())},
         # B30 AK 5: die Testversion traegt einen sichtbaren Hinweis "nur Test, nicht oeffentlich"
         "testversion": not oeffentlich,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
