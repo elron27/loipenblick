@@ -2,7 +2,7 @@
 id: a2bd1e3e-6e5c-4676-8fb0-d00ebaf6048e
 type: system-requirement
 status: draft
-title: Schweiz-Zweitweg: Engadin, Davos, Klosters und Goms über Schweiz Tourismus
+title: "Schweiz-Zweitweg: Engadin, Davos, Klosters und Goms über Schweiz Tourismus"
 kennung: P70
 prio: kann
 umfang: ausbau1
