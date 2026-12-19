@@ -8,30 +8,64 @@ from tests.test_website_ui import basis, browser  # noqa: F401  (Fixtures)
 BASIS = "/index.html#/loipen?demo=1"
 
 
+def _seite_ohne_reiter(browser, basis):
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True, locale="de-DE")
+    p = ctx.new_page()
+    fehler = []
+    p.on("pageerror", lambda e: fehler.append(str(e)))
+    p.goto(basis + BASIS)
+    p.wait_for_selector("#view .lg")
+    p.fehler = fehler
+    return ctx, p
+
+
 def _seite(browser, basis, w=1280, h=900, query="", handy=False):
     ctx = browser.new_context(viewport={"width": w, "height": h}, is_mobile=handy, has_touch=handy, locale="de-DE")
     p = ctx.new_page()
     fehler = []
     p.on("pageerror", lambda e: fehler.append(str(e)))
     p.goto(basis + BASIS + query)
-    p.wait_for_selector("#view .ansicht")
+    p.wait_for_selector("#view .ansicht, #view .lg")
     p.fehler = fehler
     return ctx, p
 
 
-def test_reiter_und_gemeinsame_filter(browser, basis):
+def test_reiter_je_fensterbreite(browser, basis):
+    # mittel (1280): vier Reiter, Liste zuerst, wie bisher
     ctx, p = _seite(browser, basis)
-    namen = p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)")
-    assert namen == ["Liste", "Tabelle", "Gebiete", "Heute fahrbar"]
-    filter_je_ansicht = {}
-    for v in ("", "&v=tabelle", "&v=gebiete", "&v=heute"):
-        p.goto(basis + BASIS + v)
-        p.wait_for_selector("#view .filter")
-        filter_je_ansicht[v] = p.eval_on_selector_all(".filter .tog", "els => els.map(e => e.textContent)")
+    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Liste", "Tabelle", "Gebiete", "Heute fahrbar"]
+    assert p.locator(".lg").count() == 1 and p.locator("table.ltab").count() == 0
     ctx.close()
-    ref = filter_je_ansicht[""]
-    assert "Gemerkte" in ref and "Nur offene" in ref
-    assert all(f == ref for f in filter_je_ansicht.values()), filter_je_ansicht
+    # breit (1920): keine Liste, Tabelle ist Standard mit Sortierfolge Zustand, Entfernung, Stand
+    ctx, p = _seite(browser, basis, w=1920, h=1080)
+    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Tabelle", "Gebiete", "Heute fahrbar"]
+    p.wait_for_selector("table.ltab tbody tr")
+    assert p.locator(".lg").count() == 0
+    assert [p.eval_on_selector("#sf%d" % i, "e => e.value") for i in range(3)] == ["status", "entfernung", "stand"]
+    ctx.close()
+    # schmal (Handy): keine Reiter, nur die Kachelliste
+    ctx, p = _seite_ohne_reiter(browser, basis)
+    assert p.locator(".ansicht").count() == 0 and p.locator(".lg .lp").count() > 0 and p.locator("table.ltab").count() == 0
+    ctx.close()
+    assert p.fehler == []
+
+
+def test_spaltenfilter_und_gemeinsamer_filterzustand(browser, basis):
+    ctx, p = _seite(browser, basis, w=1920, h=1080)
+    p.wait_for_selector("table.ltab tbody tr")
+    assert p.locator("tr.fz select[data-fk=zustand]").count() == 1
+    p.select_option("select[data-fk=zustand]", "geschlossen")
+    p.wait_for_function("location.hash.indexOf('zustand=geschlossen') >= 0")
+    p.wait_for_selector("table.ltab tbody tr")
+    st = set(p.eval_on_selector_all("table.ltab tbody tr td:first-child", "els => els.map(e => e.textContent.trim())"))
+    assert st == {"Geschlossen"}
+    # derselbe Filter gilt in Gebiete und steht dort im eingeklappten Feld "Filter"
+    p.click(".ansicht a:has-text('Gebiete')")
+    p.wait_for_selector(".gnav button")
+    assert "1 aktiv" in p.inner_text("details.fkomp > summary")
+    st2 = set(p.eval_on_selector_all(".gseite .bz .st", "els => els.map(e => e.textContent.trim())"))
+    ctx.close()
+    assert st2 == {"Geschlossen"}
     assert p.fehler == []
 
 
@@ -86,8 +120,9 @@ def test_heute_fahrbar_drei_spalten(browser, basis):
 
 @pytest.mark.parametrize("ansicht", ["tabelle", "gebiete", "heute"])
 def test_handy_ohne_waagerechtes_scrollen(browser, basis, ansicht):
-    ctx, p = _seite(browser, basis, w=390, h=800, query=f"&v={ansicht}", handy=True)
+    ctx, p = _seite(browser, basis, w=390, h=800, query=f"&v={ansicht}", handy=True)  # am Handy gilt immer die Liste
     p.wait_for_timeout(300)
+    assert p.locator(".ansicht").count() == 0
     r = p.evaluate("() => [document.documentElement.scrollWidth, innerWidth]")
     ctx.close()
     assert r[0] == r[1]
@@ -101,12 +136,12 @@ def test_screenshots(browser, basis):
     ziel.mkdir(parents=True, exist_ok=True)
     pre = os.environ.get("SCREENSHOT_PREFIX", "nachher")
     for schema in ("light", "dark"):
-        for v in ("", "tabelle", "gebiete", "heute"):
-            for name, (w, h, handy) in {"desk": (2560, 1440, False), "laptop": (1280, 800, False), "handy": (390, 800, True)}.items():
+        for v in ("tabelle", "gebiete", "heute"):
+            for name, (w, h, handy) in {"desk": (2560, 1440, False), "ultrawide": (3440, 1440, False), "handy": (390, 800, True)}.items():
                 ctx = browser.new_context(viewport={"width": w, "height": h}, color_scheme=schema, is_mobile=handy, has_touch=handy, locale="de-DE")
                 p = ctx.new_page()
                 p.goto(basis + BASIS + ("&v=" + v if v else ""))
-                p.wait_for_selector("#view .ansicht")
+                p.wait_for_selector("#view .ansicht, #view .lg")
                 p.wait_for_timeout(400)
                 p.screenshot(path=str(ziel / f"{pre}-{v or 'liste'}-{name}-{'hell' if schema == 'light' else 'dunkel'}.png"))
                 ctx.close()
