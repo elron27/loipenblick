@@ -392,3 +392,8 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .fkomp{margin:8px 0 12px}.fkomp>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:600;cursor:pointer}
 .fsort{flex-basis:100%;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.fsort .sfolge{margin:0}.fl2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .ltab thead th .rg{font-size:9px;margin-left:1px}.ltab thead th[data-s]:hover{color:var(--ink)}
+
+/* U56: Standortpunkt auf der Karte (blau mit weissem und dunklem Ring, Beschriftung darunter); nicht anklickbar */
+.sto{pointer-events:none}
+.sto-p{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#1b5fd6;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1.5px #0b2231,0 0 0 9px #1b5fd633}
+.sto-t{position:absolute;left:50%;top:30px;transform:translateX(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--solid);color:var(--ink);border:1px solid var(--ink);font:700 12px/1.4 system-ui,sans-serif}

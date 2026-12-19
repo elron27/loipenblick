@@ -229,3 +229,57 @@ def test_p21_loipenseite_zeigt_abweichende_meldung_von_tirol(seite):
     assert "Tourismusverband Tannheimer Tal" in t
     assert re.search(r"Auch gemeldet von\s+Tirol Werbung \(tirol\.at\) meldet Offen, abweichend", t)
     assert seite.locator("#minimap path.leaflet-interactive").count() == 1  # Streckenverlauf aus dem Loipenbericht
+
+
+# ---- U56: Standortpunkt auf der Karte ----
+STO = "const e = document.querySelector('.sto-p'); if (!e) return null; const r = e.getBoundingClientRect(), k = document.getElementById('map').getBoundingClientRect();"
+STO_JS = "() => {" + STO + """ return {x: r.x + r.width / 2, y: r.y + r.height / 2, in: r.x > k.x && r.right < k.right && r.y > k.y && r.bottom < k.bottom,
+  zoom: window.__map.getZoom(), pe: getComputedStyle(e.closest('.leaflet-pane')).pointerEvents, label: document.querySelector('.sto-t').textContent,
+  bg: getComputedStyle(e).backgroundColor, sichtbare: [...document.querySelectorAll('.leaflet-marker-pane .mk, .leaflet-marker-pane .mkc')].filter(m => { const b = m.getBoundingClientRect(); return b.x > k.x && b.right < k.right && b.y > k.y && b.bottom < k.bottom; }).length}; }"""
+
+
+@pytest.mark.req("U56", ak=1)
+def test_u56_ohne_gesetzten_standort_kein_punkt(browser, basis):  # noqa: F811
+    ctx, page = neue_seite(browser, basis)
+    page.goto(basis + "/#/karte")
+    page.wait_for_selector("#map .leaflet-marker-pane .mk, #map .leaflet-marker-pane .mkc", state="attached")
+    assert page.locator(".sto").count() == 0
+    ctx.close()
+
+
+@pytest.mark.req("U56", ak=[1, 2, 4])
+def test_u56_gps_standort_punkt_mit_beschriftung_und_passendem_ausschnitt(browser, basis):  # noqa: F811
+    ctx, page = neue_seite(browser, basis, permissions=["geolocation"], geolocation={"latitude": 47.708, "longitude": 11.757})
+    page.goto(basis + "/#/karte")
+    page.wait_for_selector(".sto-p", state="attached")
+    page.wait_for_timeout(600)
+    r = page.evaluate(STO_JS)
+    assert r["label"] == "Dein Standort"
+    assert r["in"] and r["pe"] == "none"
+    assert r["bg"] == "rgb(27, 95, 214)"  # blau, kein Statusrot
+    assert r["zoom"] >= 10 and r["sichtbare"] >= 1  # Standort und nahe Loipen im Ausschnitt
+    # "Alles zeigen" bleibt wie bisher: zoomt auf alle Loipen heraus
+    page.locator("button.alles").click()
+    page.wait_for_timeout(400)
+    assert page.evaluate("window.__map.getZoom()") <= r["zoom"]
+    assert page.fehler == []
+    ctx.close()
+
+
+@pytest.mark.req("U56", ak=[1, 3])
+def test_u56_gewaehlter_ort_und_aenderung_ohne_serveraufruf(browser, basis):  # noqa: F811
+    ctx, page = neue_seite(browser, basis)
+    page.add_init_script("localStorage.setItem('ort', JSON.stringify({name:'Holzkirchen', lat:47.885, lon:11.699, art:'ort'}))")
+    anfragen = []
+    page.on("request", lambda r: anfragen.append(r))
+    page.goto(basis + "/#/karte")
+    page.wait_for_selector(".sto-p", state="attached")
+    assert page.locator(".sto-t").inner_text() == "Holzkirchen"
+    page.locator("#ort").click()
+    page.locator("#ortq").fill("Kufstein")
+    page.locator("#ortliste button.o").first.click()
+    page.wait_for_function("document.querySelector('.sto-t') && document.querySelector('.sto-t').textContent.indexOf('Kufstein') >= 0")
+    assert page.locator(".sto").count() == 1
+    # Standort steckt in keiner Anfrage an den eigenen Server
+    assert not [r for r in anfragen if r.url.startswith(basis) and ("Kufstein" in r.url or "47.5" in r.url or r.method != "GET")]
+    ctx.close()
