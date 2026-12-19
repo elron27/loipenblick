@@ -76,7 +76,7 @@ def test_p60_kaputte_linie_ausserhalb_deutschlands_faellt_weg():
 @pytest.mark.req("P60", ak=3)
 def test_p60_nur_test_und_kontaktliste():
     nutzung = quelle()["nutzung"]
-    assert nutzung["erlaubnis"] == "nur_test" and nutzung["robots"] == "erlaubt"
+    assert nutzung["erlaubnis"] == "liegt_vor" and nutzung["robots"] == "erlaubt"
     assert (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8").find("404 Not Found") > 0
     kontakt = (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
     assert "P60" in kontakt
