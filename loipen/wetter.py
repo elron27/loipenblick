@@ -321,6 +321,14 @@ def schnee_uebersicht(session: Session, gebiet: Gebiet) -> dict:
     messungen = [Messung(z.datum, z.niederschlag_mm, z.schneehoehe_cm, z.neuschnee_cm) for z in zeilen]
     summen = neuschnee_summen(messungen)
     letzte = zeilen[0] if zeilen else None
+    if not any(z.schneehoehe_cm is not None for z in zeilen):
+        # Schneenetz: Gebiet ohne eigene DWD-/GeoSphere-Messung, naechste Station der Schneekarte (Schweiz, Suedtirol)
+        pos = gebiet_position(gebiet)
+        if pos is not None:
+            from loipen.schnee.netz import schnee_von_station
+            ersatz = schnee_von_station(session, pos[0], pos[1], gebiet.hoehe_m)
+            if ersatz is not None:
+                return ersatz
     return {
         "messtag": letzte.datum if letzte else None,
         "schneehoehe_cm": letzte.schneehoehe_cm if letzte else None,
