@@ -1,4 +1,4 @@
-"""Loipen-Ansichten (U54, 19.12.): Reiter Liste, Tabelle, Gebiete, Heute fahrbar mit gemeinsamer Filterleiste,
+"""Loipen-Ansichten (U55, 19.12.): Reiter Liste, Tabelle, Gebiete, Heute fahrbar mit gemeinsamer Filterleiste,
 Mehrfachsortierung und Merken-Stern in der Tabelle."""
 
 import pytest

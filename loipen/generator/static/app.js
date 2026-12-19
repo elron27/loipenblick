@@ -570,7 +570,7 @@ function spaltenFilter(q) {
     '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Zurücksetzen</a>' : "") + "</div>";
 }
 
-/* ---------- Ansichten Tabelle, Gebiete, Heute fahrbar (U54) ---------- */
+/* ---------- Ansichten Tabelle, Gebiete, Heute fahrbar (U55) ---------- */
 var SORT_NAMEN = [["status", "Zustand"], ["entfernung", "Entfernung"], ["stand", "Stand (frisch zuerst)"], ["laenge", "Länge"], ["schwierigkeit", "Schwierigkeit"], ["gebiet", "Gebiet"], ["name", "Name"], ["neuschnee", "Neuschnee 48 h"]];
 function sortierFolge(q) {
   var f = (q.sort || "").split(",").filter(Boolean);
