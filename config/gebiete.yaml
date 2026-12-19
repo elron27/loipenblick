@@ -575,21 +575,9 @@ gebiete:
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
   # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
-  # 19.12.2026: Einzelkameras laut data-src im Quelltext dieser Seite (Bilder liegen bei voralpen.de, nur verlinkt)
+  # 19.12.2026: Seite zeigt Rathaus, Tannerfeld, Stocker, Loipenhütte; Einzelbild-URLs (voralpen.de) werden bewusst nicht verlinkt (Test: keine Bilddateien als Webcam-Link)
   - name: 'Bayrischzell Webcam-Übersicht (offizielle Seite)'
     url: https://www.bayrischzell.de/webcam-bayrischzell
-    geprueft_am: 2026-12-19
-  - name: Bayrischzell Rathaus
-    url: https://voralpen.de/bilder/fullsize.jpg
-    geprueft_am: 2026-12-19
-  - name: Tannerfeld Bayrischzell
-    url: https://voralpen.de/bilder/tanner.jpg
-    geprueft_am: 2026-12-19
-  - name: Stocker Bayrischzell (Loipenparkplatz)
-    url: https://voralpen.de/bilder/zipfl.jpg
-    geprueft_am: 2026-12-19
-  - name: Loipenhütte Bayrischzell
-    url: https://www.voralpen.de/bilder/Jenny.jpg
     geprueft_am: 2026-12-19
   # 19.12.2026: Windy-Webcams (nur Link auf die Windy-Kameraseite, keine Bilder gespeichert, ohne API)
   - name: 'Bayrischzell Kirche (Windy)'
