@@ -80,6 +80,7 @@ def test_p70_vier_ortsseiten_als_eigene_quelle():
     assert not r.warnungen and len(fetcher.abgerufen) == 4
     assert {d.gebiet_slug for d in r.loipen} == {"st-moritz", "davos", "klosters", "obergoms"}
     assert len(r.loipen) == 171
+    assert not [u for d in r.loipen for u in d.unbekannte_begriffe]  # "fahrbar-gut" ist bekannt (normalisierung.py)
     assert len({(d.gebiet_slug, d.source_key) for d in r.loipen}) == len(r.loipen)
     assert all(d.gebiet_slug in gebiete() for d in r.loipen)
 

@@ -32,7 +32,8 @@ def parse_seite(seite: str) -> dict | None:
     klasse = re.search(r"tourData__status--(\w+)", sub.get() or "")
     texte = [bereinige_text(" ".join(s.xpath(".//text()").getall())) or "" for s in sub.css("span.tourArticle__subline__text")]
     schwer = next((re.sub(r"^Schwierigkeit:\s*", "", t) for t in texte if t.startswith("Schwierigkeit")), None)
-    status_text = next((t for t in texte if t and not t.startswith(("Schwierigkeit", "Ski-Langlauf"))), None)
+    status_span = sub.xpath('.//span[contains(@class, "tourData__status")]/ancestor::span[contains(@class, "tourArticle__subline__text")][1]')
+    status_text = bereinige_text(" ".join(status_span.xpath(".//text()").getall())) if status_span else None
     laenge = None
     for item in sel.css("div.tourArticle__keyData__item"):
         if (item.css("span.tourArticle__keyData__label::text").get() or "").strip() == "Strecke":
