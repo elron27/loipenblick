@@ -567,7 +567,7 @@ function spaltenFilter(q) {
     feld("Region", '<select id="f-reg"><option value="">Alle Regionen</option>' + regsOptionen(q) + "</select>") +
     '<button type="button" class="tog fstern" data-k="rund" data-v="' + (q.rund === "1" ? "" : "1") + '" aria-pressed="' + (q.rund === "1") + '"><span>Rundkurs</span></button>' +
     '<button type="button" class="tog fstern" data-k="gemerkt" data-v="' + (q.gemerkt === "1" ? "" : "1") + '" aria-pressed="' + (q.gemerkt === "1") + '">' + STERN + "<span>Nur gemerkte</span></button>" +
-    '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Zurücksetzen</a>' : "") + '<div class="fsort"><span class="fl2">Sortierung</span>' + sortierFolge(q) + "</div></div>";
+    '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Zurücksetzen</a>' : "") + "</div>";
 }
 
 /* ---------- Ansichten Tabelle, Gebiete, Heute fahrbar (U54) ---------- */
@@ -599,21 +599,27 @@ function tabelleBinden(q) {
   view.querySelectorAll("[data-sr]").forEach(function (b) { b.addEventListener("click", function () {
     var i = +b.dataset.sr, g = f.slice(); g[i] = g[i].charAt(0) === "-" ? g[i].slice(1) : "-" + g[i]; schreibe(g);
   }); });
-  /* Klick auf eine Spaltenueberschrift: wird zum ersten Kriterium, die anderen folgen */
-  view.querySelectorAll("th[data-s]").forEach(function (th) { th.addEventListener("click", function () {
-    var k = th.dataset.s, rest = f.filter(function (x) { return x.replace(/^-/, "") !== k; });
-    var erste = f[0] && f[0].replace(/^-/, "") === k ? (f[0].charAt(0) === "-" ? k : "-" + k) : k;
-    schreibe([erste].concat(rest).slice(0, 3));
-  }); });
+  /* Klick auf eine Spaltenueberschrift: ist sie schon das erste Kriterium, kippt die Richtung; sonst wird sie zum ersten, die anderen folgen (bis zu drei) */
+  view.querySelectorAll("th[data-s]").forEach(function (th) {
+    function tu() {
+      var k = th.dataset.s, rest = f.filter(function (x) { return x.replace(/^-/, "") !== k; });
+      var erste = f[0] && f[0].replace(/^-/, "") === k ? (f[0].charAt(0) === "-" ? k : "-" + k) : (f.filter(function (x) { return x.replace(/^-/, "") === k; })[0] || k);
+      schreibe([erste].concat(rest).slice(0, 3));
+    }
+    th.addEventListener("click", tu);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tu(); } });
+  });
 }
 function standText(l) { return !l.abgerufen ? "–" : alter(l.abgerufen); }
 function tabelleHtml(liste, q) {
-  var f = (q.sort || "").split(",").filter(Boolean), erste = f[0] || "";
-  var sp = [["status", "Zustand"], ["name", "Loipe"], ["gebiet", "Gebiet"], ["entfernung", "Entf.", "r"], ["laenge", "Länge", "r"], ["schwierigkeit", "Schwierigkeit"], [null, "Technik"], [null, "Spur"], ["stand", "Stand"], [null, "Merken"]];
   var leer = liste.length ? "" : '<p class="leer glass">Keine Loipe passt zu diesen Filtern. Lockere einen Filter oder vergrößere den Umkreis.</p>';
+  var f = (q.sort || "").split(",").filter(Boolean);
+  var sp = [["status", "Zustand"], ["name", "Loipe"], ["gebiet", "Gebiet"], ["entfernung", "Entf.", "r"], ["laenge", "Länge", "r"], ["schwierigkeit", "Schwierigkeit"], [null, "Technik"], [null, "Spur"], ["stand", "Stand"], [null, "Merken"]];
   return leer + '<div class="tabw glass"><table class="ltab"><thead><tr>' + sp.map(function (c) {
-    var akt = c[0] && erste.replace(/^-/, "") === c[0], pf = c[0] ? (akt ? (erste.charAt(0) === "-" ? " ↓" : " ↑") : ' <span class="pf">↕</span>') : "";
-    return '<th scope="col" class="' + (c[2] || "") + '"' + (c[0] ? ' data-s="' + c[0] + '" tabindex="0" role="button" aria-sort="' + (akt ? (erste.charAt(0) === "-" ? "descending" : "ascending") : "none") + '"' : "") + ">" + c[1] + pf + "</th>";
+    var pos = -1; f.forEach(function (x, i) { if (c[0] && x.replace(/^-/, "") === c[0]) pos = i; });
+    var um = pos >= 0 && f[pos].charAt(0) === "-";
+    var pf = c[0] ? (pos >= 0 ? " " + (um ? "↓" : "↑") + (f.length > 1 ? '<sup class="rg">' + (pos + 1) + "</sup>" : "") : ' <span class="pf">↕</span>') : "";
+    return '<th scope="col" class="' + (c[2] || "") + '"' + (c[0] ? ' data-s="' + c[0] + '" tabindex="0" role="button" aria-sort="' + (pos >= 0 ? (um ? "descending" : "ascending") : "none") + '"' : "") + ">" + c[1] + pf + "</th>";
   }).join("") + "</tr></thead><tbody>" + liste.map(function (l) {
     var spur = l.nachtloipe ? "Flutlicht" : l.gespurt_km != null ? zahl(l.gespurt_km) + " km gespurt" : "–";
     return "<tr><td>" + chip(l.status) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th><td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + '</td><td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td>" +

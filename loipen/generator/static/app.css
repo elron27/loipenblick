@@ -388,3 +388,4 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .wf{margin-bottom:8px}
 .fkomp{margin:8px 0 12px}.fkomp>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:600;cursor:pointer}
 .fsort{flex-basis:100%;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.fsort .sfolge{margin:0}.fl2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ltab thead th .rg{font-size:9px;margin-left:1px}.ltab thead th[data-s]:hover{color:var(--ink)}

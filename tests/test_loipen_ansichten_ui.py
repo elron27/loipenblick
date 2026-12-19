@@ -41,7 +41,9 @@ def test_reiter_je_fensterbreite(browser, basis):
     assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Tabelle", "Gebiete", "Heute fahrbar"]
     p.wait_for_selector("table.ltab tbody tr")
     assert p.locator(".lg").count() == 0
-    assert [p.eval_on_selector("#sf%d" % i, "e => e.value") for i in range(3)] == ["status", "entfernung", "stand"]
+    assert p.locator("#view .sfolge").count() == 0, "keine eigene Sortierleiste mehr"
+    aktiv = p.eval_on_selector_all("th[data-s][aria-sort=ascending]", "els => els.map(e => e.dataset.s)")
+    assert aktiv == ["status", "entfernung", "stand"]
     ctx.close()
     # schmal (Handy): keine Reiter, nur die Kachelliste
     ctx, p = _seite_ohne_reiter(browser, basis)
@@ -69,19 +71,27 @@ def test_spaltenfilter_und_gemeinsamer_filterzustand(browser, basis):
     assert p.fehler == []
 
 
-def test_tabelle_mehrfachsortierung_und_adresse(browser, basis):
+def test_tabelle_sortierpfeile_in_den_spaltenkoepfen(browser, basis):
     ctx, p = _seite(browser, basis, query="&v=tabelle")
     p.wait_for_selector("table.ltab tbody tr")
-    assert p.eval_on_selector("#sf0", "e => e.value") == "status"
-    p.select_option("#sf1", "stand")
-    p.wait_for_function("location.hash.indexOf('sort=status%2Cstand') >= 0 || location.hash.indexOf('sort=status,stand') >= 0")
-    # Zustand zuerst (Sonderloipen zaehlen eine Stufe schlechter und sind hier ausgenommen)
+    # Standard: Zustand, Entfernung, Stand mit Rang 1 bis 3
+    assert p.eval_on_selector_all("th[data-s] sup.rg", "els => els.map(e => e.textContent)") == ["1", "2", "3"]
+    # Klick auf "Länge": wird erstes Kriterium, die anderen folgen
+    p.click("th[data-s=laenge]")
+    p.wait_for_function("decodeURIComponent(location.hash).indexOf('sort=laenge,status,entfernung') >= 0")
+    # Klick auf das erste Kriterium kippt die Richtung
+    p.wait_for_selector("th[data-s=laenge][aria-sort=ascending]")
+    p.click("th[data-s=laenge]")
+    p.wait_for_selector("th[data-s=laenge][aria-sort=descending]")
+    # Zustand zuerst nach Wiederherstellen der Standardsortierung
+    p.goto(basis + BASIS + "&v=tabelle")
+    p.wait_for_selector("table.ltab tbody tr")
     zustaende = p.eval_on_selector_all("table.ltab tbody tr:not(:has(.badge.sonder)) td:first-child", "els => els.map(e => e.textContent.trim())")
     ctx.close()
-    ordnung = [z for z in zustaende]
     rang = {"Offen": 0, "Eingeschränkt": 1, "Unbekannt": 2, "Geschlossen": 3}
-    zahlen = [rang[z] for z in ordnung if z in rang]
+    zahlen = [rang[z] for z in zustaende if z in rang]
     assert zahlen == sorted(zahlen)
+    assert p.fehler == []
 
 
 def test_tabelle_stern_merkt_und_filter_gemerkte(browser, basis):
