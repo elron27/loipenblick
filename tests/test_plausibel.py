@@ -339,8 +339,10 @@ def test_d19_keine_meldung_und_wetter_dagegen_ist_geschlossen(session, schnee_cm
     w = Welt(session)
     g = w.gebiet("gebiet", schnee_cm=schnee_cm, messtag=HEUTE if schnee_cm is not None else None, tmax=tmax)
     w.loipe(g, "Langlauf-Rundkurs Schiederhof", "bayerwald", 1, status="unbekannt")
-    l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Langlauf-Rundkurs Schiederhof"]
+    daten = baue(session, JETZT, CONFIG_DIR)
+    l = loipen_nach_name(daten)["Langlauf-Rundkurs Schiederhof"]
     assert l["status"] == erwartet
+    assert daten["index"]["kennzahlen"]["ohne_meldung"] == (1 if erwartet == "geschlossen" else 0)
     if erwartet == "geschlossen":
         assert l["ohne_meldung"] and l["gespurt_km"] == 0.0
 

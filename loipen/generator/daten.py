@@ -350,6 +350,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     veraltet = 0
     gesamt = 0
     unplausibel: list[int] = []
+    ohne_meldung: list[int] = []  # D19 AK 9: geschlossen, weil keine Meldung und Wetter dagegen
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
     handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
@@ -417,6 +418,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                             if d.get(feld) in (None, Status.UNBEKANNT.value):
                                 d[feld] = None  # ableitung setzt sie aus dem Gesamtstatus
                         d["ohne_meldung"] = gruende_ohne
+                        ohne_meldung.append(l.id)
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None
@@ -551,7 +553,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         # B30 AK 5: die Testversion traegt einen sichtbaren Hinweis "nur Test, nicht oeffentlich"
         "testversion": not oeffentlich,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
-                       "veraltet": veraltet, "unplausibel": len(unplausibel), **kennzahl},
+                       "veraltet": veraltet, "unplausibel": len(unplausibel),
+                       "ohne_meldung": len(ohne_meldung), **kennzahl},
     }
     return {"index": index, "regionen": regionen, "strecken": strecken, "verdeckt": verdeckt,
             "unplausibel": unplausibel}
