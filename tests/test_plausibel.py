@@ -301,3 +301,14 @@ def test_d19_ortsseite_offen_mit_0_cm_bestaetigt_nicht(session):
     session.flush()
     l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Langlaufen: Ginzling Loipe"]
     assert l["unplausibel"] == ["Die Ortsseite (Quelle zillertal) meldet 0 cm Schnee an der Loipe"]
+
+
+@pytest.mark.req("D19", ak=7)
+def test_d19_merkmal_kunstschnee_ist_ausgenommen(session):
+    """19.12.2026: Nachtloipe beim Golfclub Kitzbuehel ist laut tirol.at beschneit (Merkmal), Station 0 cm."""
+    w = Welt(session)
+    g = w.gebiet("gebiet")
+    l = w.loipe(g, "Nachtloipe beim Golfclub Kitzbühel-Schwarzsee-Reith")
+    l.merkmale = ["kunstschnee"]
+    session.flush()
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))[l.name]["status"] == Status.OFFEN.value

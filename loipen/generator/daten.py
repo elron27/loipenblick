@@ -398,8 +398,10 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
                         tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []),
-                        bestaetigt=bestaetigt.get(l.id), name=l.name, station_hoehe_m=stationshoehe.get(g.slug),
-                        loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m))):
+                        bestaetigt=bestaetigt.get(l.id), station_hoehe_m=stationshoehe.get(g.slug),
+                        loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m,
+                        # beschneit laut Namen oder Merkmal "kunstschnee" der Quelle (Kitzbuehel Golfclub, 19.12.2026)
+                        name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")))):
                     unplausibel.append(l.id)
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
