@@ -1,4 +1,4 @@
-"""Handy-Darstellung (14.12.): Kopfleiste und Talprofil laufen bei 360, 390 und 430 px nicht ueber."""
+"""Handy-Darstellung (14.12.): Kopfleiste und Talprofil laufen bei 360, 390 und 430 px nicht ueber (das Tal scrollt seitlich, U54)."""
 
 import pytest
 
@@ -21,4 +21,5 @@ def test_handy_kopfleiste_und_talprofil_ohne_abschneiden(browser, basis, breite)
     ctx.close()
     assert r["seite"] == r["fenster"]
     assert r["name"] != "none" and r["ortRechts"] <= breite and not r["ortAbgeschnitten"]
-    assert not r["scroll"] and 1 <= r["koepfe"] <= 4
+    # U54 (19.12.): das Tal ist am Handy breiter als der Bildschirm und scrollt seitlich, die Seite selbst nicht
+    assert r["scroll"] and 1 <= r["koepfe"] <= 7

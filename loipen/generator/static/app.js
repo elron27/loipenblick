@@ -362,7 +362,15 @@ window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
 /* Handy: schmale Zeichenflaeche mit wenigen Koepfen, damit nichts abgeschnitten wird und die Schrift lesbar bleibt */
 var TALW = 900, RAND = 60;
-function talBreite(schmal) { TALW = schmal ? 460 : 900; RAND = schmal ? 76 : 60; }
+/* U54: Das Tal wird in der Breite des Containers gezeichnet (1:1, Hoehe fest 340), statt eine feste Grafik zu vergroessern.
+   So bleiben Schrift und Koepfe auf jedem Bildschirm gleich gross, bei viel Platz kommen mehr Gebiete dazu.
+   Am Handy ist es breiter als der Bildschirm und scrollt seitlich (Start in der Mitte). */
+var TAL_HANDY = 760;
+function talBreite(schmal) {
+  var cs = view && getComputedStyle(view), w = view ? Math.min(view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 1400) - 2 : 0;
+  TALW = schmal ? TAL_HANDY : Math.max(760, Math.min(1400, w || 900)); RAND = schmal ? 80 : 70;
+}
+function talAnzahl(schmal) { return schmal ? 7 : Math.max(8, Math.min(12, Math.round(TALW / 115))); }
 function far(x) { return 190 - 45 * Math.sin(x / 95 + 2) - 24 * Math.sin(x / 37); }
 function talprofil(gebiete, schnee) {
   var sorted = gebiete.filter(function (g) { return g.lon != null; }).sort(function (a, b) { return a.lon - b.lon; });
@@ -427,15 +435,15 @@ function seiteHeute(q) {
   /* Gebiete, die nur aus OpenStreetMap stammen (Slug "osm-...", P47: Lage ohne Status), nehmen im Talprofil keinen
      Platz weg, solange es genug andere Gebiete gibt. */
   var ohneOsm = nah.filter(function (g) { return g.slug.indexOf("osm-") !== 0; });
-  var schmal = window.matchMedia && window.matchMedia("(max-width:600px)").matches, maxK = schmal ? 4 : 10;
-  talBreite(schmal);
+  var schmal = window.matchMedia && window.matchMedia("(max-width:600px)").matches, maxK;
+  talBreite(schmal); maxK = talAnzahl(schmal);
   var zeig = (ohneOsm.length >= maxK ? ohneOsm : nah).slice(0, maxK);
   var offene = S.loipen.filter(befahrbar), sonderOffen = S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;
   offene.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
   offene.sort(function (a, b) { return RANG[a.status] - RANG[b.status] || (a.entf || 1e9) - (b.entf || 1e9); });
   var reco = offene[0], kz = S.idx.kennzahlen;
   var inOrdnung = S.idx.quellen.filter(function (x) { return x.status === "ok"; }).length;  // U51 AK 6
-  var h = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
+  var h = '<div class="heute">' + (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
     '<section class="sky"><div class="herotxt"><div class="eyebrow">' + esc(new Date().toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long"})) + " · <span class=\"nw\">" + esc(o ? ortKurz(o.name) : "") + "</span></div><h1>" +
     (reco ? 'Heute lohnt sich <a class="akz" id="reco-link" ' + (nameOk(lesName(reco.name)) ? lk(reco) : gk(reco.gebiet)) + '>' + esc(nameOk(lesName(reco.name)) ? lesName(reco.name) : reco.gebiet.name) + "</a>" : 'Heute keine <span class="akz">offene Loipe</span>') + "</h1><p>" +
     (reco ? esc(km(reco.laenge_km) + (reco.entf != null ? ", " + zahl(reco.entf, 0) + " km von " + vonOrt(o) : "") + ", Stand " + alter(reco.abgerufen)) : "Alle Quellen melden die Loipen als geschlossen oder ohne Angabe. Wir prüfen in der Saison dreimal täglich.") +
@@ -455,8 +463,10 @@ function seiteHeute(q) {
     return '<div class="gc glass"><a class="gk" ' + gk(g) + '><h3>' + esc(g.name) + neuschneeBadge(g) + "</h3><p>" + (d != null ? zahl(d, 0) + " km entfernt · " : "") + g.loipen.length + " Loipen · " + esc(kmKurz(z)) + "</p></a>" +
       best.map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + sonderBadge(l) + "</span>" + chip(l.status) + "</a>"; }).join("") +
       (g.loipen.length > best.length ? '<a class="mehr fine" ' + gk(g) + '>alle ' + g.loipen.length + " Loipen</a>" : "") + "</div>";
-  }).join("") + '</div><p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p>";
+  }).join("") + '</div><p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p></div>";
   view.innerHTML = h;
+  var sc = view.querySelector(".sky .scr");
+  if (schmal && sc) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;  // Handy: Start in der Mitte
 }
 
 function filterLeiste(q, basis, ohneSort) {
@@ -1630,5 +1640,14 @@ function start() {
     view.innerHTML = '<p class="leer glass">Die Daten konnten nicht geladen werden (' + esc(e.message) + "). Bitte später noch einmal versuchen.</p>";
   });
 }
+/* U54: Tal neu zeichnen, wenn sich die Fensterbreite deutlich aendert (nur Startseite) */
+var talLetzt = window.innerWidth, talZeit = 0;
+window.addEventListener("resize", function () {
+  clearTimeout(talZeit);
+  talZeit = setTimeout(function () {
+    if (!view.querySelector(".sky") || Math.abs(window.innerWidth - talLetzt) < 60) return;
+    talLetzt = window.innerWidth; route();
+  }, 250);
+});
 start();
 })();
