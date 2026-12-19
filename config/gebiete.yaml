@@ -7,6 +7,8 @@
 # hoehe_m: Hoehe des Ortes ueber NN in Metern (gerundet, Naeherung), bestimmt das Talprofil der Startseite.
 # wetterstation: DWD-Station mit Schneehoehe (SH_TAG), siehe Recherche wetterstationen.md.
 #   In Oesterreich mit dienst: geosphere eine Station aus GeoSphere klima-v2-1d (Parameter sh, D17).
+#   hoehe_m der Station (D19 AK 7, 19.12.2026): aus den Stationslisten von GeoSphere (klima-v2-1d/metadata) und DWD
+#   (RR_Tageswerte_Beschreibung_Stationen.txt); liegt eine Loipe mehr als 200 m hoeher, greift die Schneeregel nicht.
 # Regionen: land (DE, AT, IT) und bundesland (D16); das Gebiet erbt beides von seiner Region.
 # grenzinfo: Hinweis fuer die Anfahrt aus Bayern (U31), von Hand gepflegt wie die Parkplaetze.
 # namen: weitere Namen je Sprache (P12), z. B. {it: Dobbiaco}.
@@ -493,6 +495,7 @@ gebiete:
   wetterstation:
     id: '02740'
     name: Kreuth-Glashütte
+    hoehe_m: 897
 - slug: rottach-egern
   name: Rottach-Egern
   hoehe_m: 730
@@ -523,6 +526,7 @@ gebiete:
   wetterstation:
     id: '02740'
     name: Kreuth-Glashütte
+    hoehe_m: 897
 - slug: tegernsee
   name: Tegernsee
   hoehe_m: 735
@@ -626,6 +630,7 @@ gebiete:
   wetterstation:
     id: '00745'
     name: Brünnsteinhaus
+    hoehe_m: 1345
 - slug: fischbachau
   name: Fischbachau
   hoehe_m: 780
@@ -669,6 +674,7 @@ gebiete:
   wetterstation:
     id: '01343'
     name: Bad Feilnbach
+    hoehe_m: 530
 - slug: sachrang
   name: Sachrang
   hoehe_m: 740
@@ -754,6 +760,7 @@ gebiete:
   wetterstation:
     id: '00205'
     name: Aschau-Stein
+    hoehe_m: 681
 - slug: ruhpolding
   name: Ruhpolding
   hoehe_m: 690
@@ -804,6 +811,7 @@ gebiete:
   wetterstation:
     id: 04319
     name: Ruhpolding-Seehaus
+    hoehe_m: 746
 - slug: reit-im-winkl
   name: Reit im Winkl
   hoehe_m: 700
@@ -868,6 +876,7 @@ gebiete:
   wetterstation:
     id: '20189'
     name: Reit im Winkl (Kaiserweg)
+    hoehe_m: 687
 - slug: inzell
   name: Inzell
   hoehe_m: 700
@@ -907,6 +916,7 @@ gebiete:
   wetterstation:
     id: '00163'
     name: Anger-Stoißberg
+    hoehe_m: 828
 - slug: schleching
   name: Schleching
   hoehe_m: 560
@@ -948,6 +958,7 @@ gebiete:
   wetterstation:
     id: '20189'
     name: Reit im Winkl (Kaiserweg)
+    hoehe_m: 687
 - slug: unterwoessen
   name: Unterwössen
   hoehe_m: 550
@@ -999,6 +1010,7 @@ gebiete:
   wetterstation:
     id: '20189'
     name: Reit im Winkl (Kaiserweg)
+    hoehe_m: 687
 - slug: marquartstein-grassau
   name: Marquartstein / Grassau
   hoehe_m: 540
@@ -1049,6 +1061,7 @@ gebiete:
   wetterstation:
     id: 04827
     name: Grassau
+    hoehe_m: 540
 - slug: bergen
   name: Bergen
   hoehe_m: 600
@@ -1093,6 +1106,7 @@ gebiete:
   wetterstation:
     id: 04697
     name: Siegsdorf-Maria Eck
+    hoehe_m: 838
 - slug: siegsdorf
   name: Siegsdorf
   hoehe_m: 610
@@ -1138,6 +1152,7 @@ gebiete:
   wetterstation:
     id: 04697
     name: Siegsdorf-Maria Eck
+    hoehe_m: 838
 - slug: chieming
   name: Chieming
   hoehe_m: 530
@@ -1177,6 +1192,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: kiefersfelden
   name: Kiefersfelden
   hoehe_m: 490
@@ -1192,6 +1208,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: oberaudorf
   name: Oberaudorf
   hoehe_m: 480
@@ -1206,6 +1223,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: thiersee
   name: Thiersee
   hoehe_m: 680
@@ -1220,6 +1238,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: langkampfen
   name: Langkampfen
   hoehe_m: 500
@@ -1235,6 +1254,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: bad-haering
   name: Bad Häring
   hoehe_m: 620
@@ -1250,6 +1270,7 @@ gebiete:
     id: '9019'
     name: Söll
     dienst: geosphere
+    hoehe_m: 697
 - slug: schwoich
   name: Schwoich
   hoehe_m: 570
@@ -1276,6 +1297,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: ebbs
   name: Ebbs
   hoehe_m: 480
@@ -1296,6 +1318,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: niederndorf
   name: Niederndorf
   hoehe_m: 500
@@ -1311,6 +1334,7 @@ gebiete:
     id: '9016'
     name: Kufstein
     dienst: geosphere
+    hoehe_m: 490
 - slug: walchsee
   name: Walchsee
   hoehe_m: 670
@@ -1340,6 +1364,7 @@ gebiete:
     id: '9110'
     name: Kössen
     dienst: geosphere
+    hoehe_m: 588
 - slug: koessen
   name: Kössen
   hoehe_m: 590
@@ -1382,6 +1407,7 @@ gebiete:
     id: '9110'
     name: Kössen
     dienst: geosphere
+    hoehe_m: 588
 - slug: schwendt
   name: Schwendt
   hoehe_m: 700
@@ -1403,6 +1429,7 @@ gebiete:
     id: '9110'
     name: Kössen
     dienst: geosphere
+    hoehe_m: 588
 - slug: ellmau
   name: Ellmau
   hoehe_m: 800
@@ -1426,6 +1453,7 @@ gebiete:
     id: '9019'
     name: Söll
     dienst: geosphere
+    hoehe_m: 697
 - slug: going
   name: Going
   hoehe_m: 770
@@ -1441,6 +1469,7 @@ gebiete:
     id: '9019'
     name: Söll
     dienst: geosphere
+    hoehe_m: 697
 - slug: soell
   name: Söll
   hoehe_m: 700
@@ -1461,6 +1490,7 @@ gebiete:
     id: '9019'
     name: Söll
     dienst: geosphere
+    hoehe_m: 697
 - slug: brixental
   name: Brixental
   hoehe_m: 800
@@ -1481,6 +1511,7 @@ gebiete:
     id: '12203'
     name: Kitzbühel
     dienst: geosphere
+    hoehe_m: 772
 - slug: hohe-salve
   name: Hohe Salve
   hoehe_m: 620
@@ -1515,6 +1546,7 @@ gebiete:
     id: '9019'
     name: Söll
     dienst: geosphere
+    hoehe_m: 697
 - slug: pillerseetal
   name: Pillerseetal
   hoehe_m: 850
@@ -1559,6 +1591,7 @@ gebiete:
     id: '12351'
     name: Hochfilzen
     dienst: geosphere
+    hoehe_m: 971
 - slug: st-johann-in-tirol
   name: St. Johann in Tirol
   hoehe_m: 660
@@ -1595,6 +1628,7 @@ gebiete:
     id: '9105'
     name: Kirchdorf in Tirol
     dienst: geosphere
+    hoehe_m: 637
 - slug: faistenau
   name: Faistenau
   hoehe_m: 790
@@ -1634,6 +1668,7 @@ gebiete:
     id: '6300'
     name: Salzburg Flughafen
     dienst: geosphere
+    hoehe_m: 430
 - slug: hintersee
   name: Hintersee
   hoehe_m: 750
@@ -1668,6 +1703,7 @@ gebiete:
     id: '6300'
     name: Salzburg Flughafen
     dienst: geosphere
+    hoehe_m: 430
 - slug: schoenau-am-koenigssee
   name: Schönau a. Königssee
   hoehe_m: 620
@@ -1771,6 +1807,7 @@ gebiete:
     id: '12015'
     name: Alpbach
     dienst: geosphere
+    hoehe_m: 929
 - slug: wildschoenau
   name: Wildschönau
   hoehe_m: 900
@@ -1789,6 +1826,7 @@ gebiete:
     id: '12015'
     name: Alpbach
     dienst: geosphere
+    hoehe_m: 929
 - slug: zillertal-fuegen
   name: Fügen und Hochfügen
   hoehe_m: 550
@@ -1801,6 +1839,7 @@ gebiete:
     id: '42'
     name: Jenbach
     dienst: geosphere
+    hoehe_m: 529
 - slug: zell-gerlos
   name: Zell am Ziller und Gerlos
   hoehe_m: 580
@@ -1819,6 +1858,7 @@ gebiete:
     id: '61'
     name: Mayrhofen
     dienst: geosphere
+    hoehe_m: 640
 - slug: mayrhofen
   name: Mayrhofen und Hippach
   hoehe_m: 630
@@ -1831,6 +1871,7 @@ gebiete:
     id: '61'
     name: Mayrhofen
     dienst: geosphere
+    hoehe_m: 640
 - slug: tux
   name: Tux
   hoehe_m: 1300
@@ -1856,6 +1897,7 @@ gebiete:
     id: '14912'
     name: Hintertux
     dienst: geosphere
+    hoehe_m: 1505
 - slug: achensee
   name: Achensee
   hoehe_m: 950
@@ -1868,6 +1910,7 @@ gebiete:
     id: '151'
     name: Achenkirch
     dienst: geosphere
+    hoehe_m: 931
 - slug: steinberg-rofan
   name: Steinberg am Rofan
   hoehe_m: 1010
@@ -1880,6 +1923,7 @@ gebiete:
     id: '151'
     name: Achenkirch
     dienst: geosphere
+    hoehe_m: 931
 - slug: hinterriss
   name: Hinterriß
   hoehe_m: 930
@@ -1897,6 +1941,7 @@ gebiete:
     id: '151'
     name: Achenkirch
     dienst: geosphere
+    hoehe_m: 931
 - slug: silberregion-karwendel
   name: Silberregion Karwendel
   hoehe_m: 1300
@@ -1922,6 +1967,7 @@ gebiete:
     id: '42'
     name: Jenbach
     dienst: geosphere
+    hoehe_m: 529
 - slug: innsbruck
   name: Innsbrucker Mittelgebirge
   hoehe_m: 780
@@ -1934,6 +1980,7 @@ gebiete:
     id: '14701'
     name: Neustift/Milders
     dienst: geosphere
+    hoehe_m: 1007
 - slug: hall-wattens
   name: Hall-Wattens
   hoehe_m: 880
@@ -1952,6 +1999,7 @@ gebiete:
     id: '14701'
     name: Neustift/Milders
     dienst: geosphere
+    hoehe_m: 1007
 - slug: sellraintal
   name: Sellraintal
   hoehe_m: 1630
@@ -1964,6 +2012,7 @@ gebiete:
     id: '14701'
     name: Neustift/Milders
     dienst: geosphere
+    hoehe_m: 1007
 - slug: kuehtai
   name: Kühtai
   hoehe_m: 2020
@@ -1976,6 +2025,7 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+    hoehe_m: 1035
 - slug: stubai
   name: Stubaital
   hoehe_m: 1000
@@ -1988,6 +2038,7 @@ gebiete:
     id: '14701'
     name: Neustift/Milders
     dienst: geosphere
+    hoehe_m: 1007
 - slug: stubaier-gletscher
   name: Stubaier Gletscher
   hoehe_m: 2300
@@ -2000,6 +2051,7 @@ gebiete:
     id: '66'
     name: Obergurgl
     dienst: geosphere
+    hoehe_m: 1941
 - slug: wipptal
   name: Wipptal
   hoehe_m: 1050
@@ -2018,6 +2070,7 @@ gebiete:
     id: '14825'
     name: Schmirn
     dienst: geosphere
+    hoehe_m: 1464
 - slug: seefeld
   name: Seefeld und Scharnitz
   hoehe_m: 1180
@@ -2052,6 +2105,7 @@ gebiete:
     id: '87'
     name: Seefeld
     dienst: geosphere
+    hoehe_m: 1182
 - slug: leutasch
   name: Leutasch
   hoehe_m: 1130
@@ -2076,6 +2130,7 @@ gebiete:
     id: '87'
     name: Seefeld
     dienst: geosphere
+    hoehe_m: 1182
 - slug: mieming
   name: Mieminger Plateau
   hoehe_m: 870
@@ -2088,6 +2143,7 @@ gebiete:
     id: '87'
     name: Seefeld
     dienst: geosphere
+    hoehe_m: 1182
 - slug: oetztal
   name: Ötztal (Längenfeld, Umhausen)
   hoehe_m: 1180
@@ -2106,6 +2162,7 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+    hoehe_m: 1035
 - slug: soelden
   name: Sölden
   hoehe_m: 1370
@@ -2124,6 +2181,7 @@ gebiete:
     id: '66'
     name: Obergurgl
     dienst: geosphere
+    hoehe_m: 1941
 - slug: obergurgl
   name: Obergurgl
   hoehe_m: 1930
@@ -2142,6 +2200,7 @@ gebiete:
     id: '66'
     name: Obergurgl
     dienst: geosphere
+    hoehe_m: 1941
 - slug: vent
   name: Vent
   hoehe_m: 1900
@@ -2160,6 +2219,7 @@ gebiete:
     id: '66'
     name: Obergurgl
     dienst: geosphere
+    hoehe_m: 1941
 - slug: pitztal
   name: Pitztal
   hoehe_m: 1370
@@ -2178,6 +2238,7 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+    hoehe_m: 1035
 - slug: pitztaler-gletscher
   name: Pitztaler Gletscher und Mandarfen
   hoehe_m: 1680
@@ -2196,6 +2257,7 @@ gebiete:
     id: '184'
     name: Pitztaler Gletscher
     dienst: geosphere
+    hoehe_m: 2864
 - slug: imst
   name: Imst
   hoehe_m: 830
@@ -2208,6 +2270,7 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+    hoehe_m: 1035
 - slug: ingenried
   name: Ingenried
   hoehe_m: 810
@@ -2329,6 +2392,7 @@ gebiete:
     id: '136'
     name: Umhausen
     dienst: geosphere
+    hoehe_m: 1035
 - slug: landeck
   name: Landeck
   hoehe_m: 820
@@ -2341,6 +2405,7 @@ gebiete:
     id: '50'
     name: Landeck
     dienst: geosphere
+    hoehe_m: 796
 - slug: serfaus-fiss-ladis
   name: Serfaus-Fiss-Ladis
   hoehe_m: 1430
@@ -2359,6 +2424,7 @@ gebiete:
     id: '50'
     name: Landeck
     dienst: geosphere
+    hoehe_m: 796
 - slug: tiroler-oberland
   name: Nauders und Tiroler Oberland
   hoehe_m: 1390
@@ -2371,6 +2437,7 @@ gebiete:
     id: '121'
     name: Nauders
     dienst: geosphere
+    hoehe_m: 1330
 - slug: paznaun
   name: Galtür und Silvretta
   hoehe_m: 1580
@@ -2389,6 +2456,7 @@ gebiete:
     id: '119'
     name: St.Anton am Arlberg
     dienst: geosphere
+    hoehe_m: 1304
 - slug: st-anton
   name: St. Anton am Arlberg
   hoehe_m: 1300
@@ -2401,6 +2469,7 @@ gebiete:
     id: '119'
     name: St.Anton am Arlberg
     dienst: geosphere
+    hoehe_m: 1304
 - slug: reutte
   name: Reutte
   hoehe_m: 850
@@ -2413,6 +2482,7 @@ gebiete:
     id: '76'
     name: Reutte
     dienst: geosphere
+    hoehe_m: 841
 - slug: weissenbach
   name: Weißenbach am Lech
   hoehe_m: 890
@@ -2425,6 +2495,7 @@ gebiete:
     id: '76'
     name: Reutte
     dienst: geosphere
+    hoehe_m: 841
 - slug: berwang
   name: Berwang
   hoehe_m: 1340
@@ -2443,6 +2514,7 @@ gebiete:
     id: '76'
     name: Reutte
     dienst: geosphere
+    hoehe_m: 841
 - slug: tannheimer-tal
   name: Tannheimer Tal
   hoehe_m: 1100
@@ -2466,6 +2538,7 @@ gebiete:
     id: '11410'
     name: Tannheim
     dienst: geosphere
+    hoehe_m: 1100
 - slug: jungholz
   name: Jungholz und Schattwald
   hoehe_m: 1050
@@ -2484,6 +2557,7 @@ gebiete:
     id: '11410'
     name: Tannheim
     dienst: geosphere
+    hoehe_m: 1100
 - slug: lechtal
   name: Oberes Lechtal
   hoehe_m: 1100
@@ -2496,6 +2570,7 @@ gebiete:
     id: '146'
     name: Holzgau
     dienst: geosphere
+    hoehe_m: 1092
 - slug: stanzach
   name: Unteres Lechtal (Stanzach, Elmen)
   hoehe_m: 940
@@ -2508,6 +2583,7 @@ gebiete:
     id: '11410'
     name: Tannheim
     dienst: geosphere
+    hoehe_m: 1100
 - slug: warth
   name: Warth am Lech
   hoehe_m: 1500
@@ -2520,6 +2596,7 @@ gebiete:
     id: '146'
     name: Holzgau
     dienst: geosphere
+    hoehe_m: 1092
 - slug: namlos
   name: Namlos und Bschlabs
   hoehe_m: 1260
@@ -2538,6 +2615,7 @@ gebiete:
     id: '76'
     name: Reutte
     dienst: geosphere
+    hoehe_m: 841
 - slug: zugspitz-arena
   name: Tiroler Zugspitz Arena
   hoehe_m: 1000
@@ -2556,6 +2634,7 @@ gebiete:
     id: '76'
     name: Reutte
     dienst: geosphere
+    hoehe_m: 841
 - slug: kitzbuehel
   name: Kitzbühel
   hoehe_m: 760
@@ -2574,6 +2653,7 @@ gebiete:
     id: '118'
     name: Kitzbühel
     dienst: geosphere
+    hoehe_m: 772
 - slug: jochberg
   name: Jochberg und Pass Thurn
   hoehe_m: 920
@@ -2586,6 +2666,7 @@ gebiete:
     id: '118'
     name: Kitzbühel
     dienst: geosphere
+    hoehe_m: 772
 - slug: osttirol-lienz
   name: Lienz und Lienzer Dolomiten
   hoehe_m: 670
@@ -2604,6 +2685,7 @@ gebiete:
     id: '55'
     name: Lienz
     dienst: geosphere
+    hoehe_m: 661
 - slug: hochpustertal
   name: Sillian und Hochpustertal
   hoehe_m: 1100
@@ -2622,6 +2704,7 @@ gebiete:
     id: '130'
     name: Sillian
     dienst: geosphere
+    hoehe_m: 1081
 - slug: obertilliach
   name: Obertilliach
   hoehe_m: 1450
@@ -2634,6 +2717,7 @@ gebiete:
     id: '130'
     name: Sillian
     dienst: geosphere
+    hoehe_m: 1081
 - slug: defereggental
   name: Defereggental
   hoehe_m: 1390
@@ -2652,6 +2736,7 @@ gebiete:
     id: '185'
     name: St.Jakob im Defereggental
     dienst: geosphere
+    hoehe_m: 1383
 - slug: matrei
   name: Matrei in Osttirol
   hoehe_m: 980
@@ -2670,6 +2755,7 @@ gebiete:
     id: '43'
     name: Kals
     dienst: geosphere
+    hoehe_m: 1352
 - slug: kals
   name: Kals am Großglockner
   hoehe_m: 1320
@@ -2688,6 +2774,7 @@ gebiete:
     id: '43'
     name: Kals
     dienst: geosphere
+    hoehe_m: 1352
 
 # Suedtirol und Cortina/Comelico (E-18, Stand 13.11.2026): Gebietsmitten aus den Loipenstarts des
 # Open Data Hub Suedtirol (Mittel je Tourismusverein), Hoehen der Orte aus OpenStreetMap gerundet.
@@ -3236,6 +3323,7 @@ gebiete:
     id: '15402'
     name: Rauris
     dienst: geosphere
+    hoehe_m: 934
 - slug: ramsau-am-dachstein
   name: Ramsau am Dachstein
   hoehe_m: 1135
@@ -3254,6 +3342,7 @@ gebiete:
     id: '12711'
     name: Ramsau am Dachstein
     dienst: geosphere
+    hoehe_m: 1207
 - slug: adelboden
   name: Adelboden
   hoehe_m: 1353
@@ -4087,6 +4176,7 @@ gebiete:
     id: '19911'
     name: Hermagor
     dienst: geosphere
+    hoehe_m: 562
 - slug: gitschtal
   name: Gitschtal
   hoehe_m: 810
@@ -4099,6 +4189,7 @@ gebiete:
     id: '19911'
     name: Hermagor
     dienst: geosphere
+    hoehe_m: 562
 - slug: kirchbach
   name: Kirchbach im Gailtal
   hoehe_m: 640
@@ -4111,6 +4202,7 @@ gebiete:
     id: '19720'
     name: Kötschach-Mauthen
     dienst: geosphere
+    hoehe_m: 705
 - slug: dellach-gailtal
   name: Dellach im Gailtal
   hoehe_m: 670
@@ -4123,6 +4215,7 @@ gebiete:
     id: '19720'
     name: Kötschach-Mauthen
     dienst: geosphere
+    hoehe_m: 705
 - slug: koetschach-mauthen
   name: Kötschach-Mauthen
   hoehe_m: 710
@@ -4135,6 +4228,7 @@ gebiete:
     id: '19720'
     name: Kötschach-Mauthen
     dienst: geosphere
+    hoehe_m: 705
 - slug: weissensee-techendorf
   name: Weissensee
   hoehe_m: 930
@@ -4153,6 +4247,7 @@ gebiete:
     id: '19700'
     name: Dellach im Drautal
     dienst: geosphere
+    hoehe_m: 628
 # Steiermark und Lungau (P30, 14.11.2026): Lage und Hoehe der Startorte gerundet (OpenStreetMap),
 # Wetter = naechste GeoSphere-Station mit Schneehoehe.
 - slug: schladming
@@ -4167,6 +4262,7 @@ gebiete:
     id: '12711'
     name: Ramsau am Dachstein
     dienst: geosphere
+    hoehe_m: 1207
 - slug: haus-im-ennstal
   name: Haus im Ennstal
   hoehe_m: 740
@@ -4179,6 +4275,7 @@ gebiete:
     id: '12711'
     name: Ramsau am Dachstein
     dienst: geosphere
+    hoehe_m: 1207
 - slug: groebminger-land
   name: Gröbminger Land
   hoehe_m: 770
@@ -4191,6 +4288,7 @@ gebiete:
     id: '9811'
     name: Irdning-Gumpenstein
     dienst: geosphere
+    hoehe_m: 697
 - slug: grimming-donnersbachtal
   name: Grimming-Donnersbachtal
   hoehe_m: 980
@@ -4203,6 +4301,7 @@ gebiete:
     id: '9811'
     name: Irdning-Gumpenstein
     dienst: geosphere
+    hoehe_m: 697
 - slug: bad-mitterndorf
   name: Bad Mitterndorf und Tauplitz
   hoehe_m: 810
@@ -4221,6 +4320,7 @@ gebiete:
     id: '9700'
     name: Bad Mitterndorf
     dienst: geosphere
+    hoehe_m: 814
 - slug: bad-aussee
   name: Bad Aussee
   hoehe_m: 660
@@ -4233,6 +4333,7 @@ gebiete:
     id: '9643'
     name: Bad Aussee
     dienst: geosphere
+    hoehe_m: 743
 - slug: altaussee
   name: Altaussee
   hoehe_m: 720
@@ -4245,6 +4346,7 @@ gebiete:
     id: '9643'
     name: Bad Aussee
     dienst: geosphere
+    hoehe_m: 743
 - slug: grundlsee
   name: Grundlsee
   hoehe_m: 710
@@ -4257,6 +4359,7 @@ gebiete:
     id: '9643'
     name: Bad Aussee
     dienst: geosphere
+    hoehe_m: 743
 - slug: admont
   name: Admont
   hoehe_m: 640
@@ -4269,6 +4372,7 @@ gebiete:
     id: '9911'
     name: Hall bei Admont
     dienst: geosphere
+    hoehe_m: 637
 - slug: ardning
   name: Ardning
   hoehe_m: 690
@@ -4281,6 +4385,7 @@ gebiete:
     id: '9911'
     name: Hall bei Admont
     dienst: geosphere
+    hoehe_m: 637
 - slug: liezen
   name: Liezen
   hoehe_m: 660
@@ -4293,6 +4398,7 @@ gebiete:
     id: '9801'
     name: Aigen im Ennstal
     dienst: geosphere
+    hoehe_m: 641
 - slug: murau-stadt
   name: Murau
   hoehe_m: 830
@@ -4305,6 +4411,7 @@ gebiete:
     id: '15912'
     name: Stolzalpe
     dienst: geosphere
+    hoehe_m: 1291
 - slug: kreischberg
   name: St. Georgen am Kreischberg
   hoehe_m: 860
@@ -4317,6 +4424,7 @@ gebiete:
     id: '15912'
     name: Stolzalpe
     dienst: geosphere
+    hoehe_m: 1291
 - slug: krakau
   name: Krakau
   hoehe_m: 1180
@@ -4329,6 +4437,7 @@ gebiete:
     id: '15912'
     name: Stolzalpe
     dienst: geosphere
+    hoehe_m: 1291
 - slug: lachtal
   name: Lachtal (Oberwölz)
   hoehe_m: 1600
@@ -4341,6 +4450,7 @@ gebiete:
     id: '15912'
     name: Stolzalpe
     dienst: geosphere
+    hoehe_m: 1291
 - slug: st-peter-am-kammersberg
   name: St. Peter am Kammersberg
   hoehe_m: 810
@@ -4353,6 +4463,7 @@ gebiete:
     id: '15912'
     name: Stolzalpe
     dienst: geosphere
+    hoehe_m: 1291
 - slug: muehlen
   name: Mühlen
   hoehe_m: 960
@@ -4365,6 +4476,7 @@ gebiete:
     id: '16015'
     name: Neumarkt
     dienst: geosphere
+    hoehe_m: 869
 - slug: turracher-hoehe
   name: Turracher Höhe
   hoehe_m: 1760
@@ -4377,6 +4489,7 @@ gebiete:
     id: '18402'
     name: Flattnitz
     dienst: geosphere
+    hoehe_m: 1437
 - slug: hohentauern
   name: Hohentauern
   hoehe_m: 1270
@@ -4389,6 +4502,7 @@ gebiete:
     id: '13116'
     name: Seckau
     dienst: geosphere
+    hoehe_m: 872
 - slug: wildalpen
   name: Wildalpen
   hoehe_m: 610
@@ -4401,6 +4515,7 @@ gebiete:
     id: '10005'
     name: Mooslandl
     dienst: geosphere
+    hoehe_m: 530
 - slug: rettenegg
   name: Rettenegg (Hochwechsel)
   hoehe_m: 850
@@ -4413,6 +4528,7 @@ gebiete:
     id: '13515'
     name: Fischbach
     dienst: geosphere
+    hoehe_m: 1034
 - slug: st-jakob-im-walde
   name: St. Jakob im Walde
   hoehe_m: 1000
@@ -4425,6 +4541,7 @@ gebiete:
     id: '13515'
     name: Fischbach
     dienst: geosphere
+    hoehe_m: 1034
 - slug: teichalm
   name: Teichalm und Sommeralm
   hoehe_m: 1200
@@ -4437,6 +4554,7 @@ gebiete:
     id: '13515'
     name: Fischbach
     dienst: geosphere
+    hoehe_m: 1034
 - slug: hebalm
   name: Hebalm
   hoehe_m: 1350
@@ -4449,6 +4567,7 @@ gebiete:
     id: '18805'
     name: Preitenegg
     dienst: geosphere
+    hoehe_m: 1059
 - slug: prebersee
   name: Prebersee (Tamsweg)
   hoehe_m: 1510
@@ -4461,6 +4580,7 @@ gebiete:
     id: '15712'
     name: Tamsweg
     dienst: geosphere
+    hoehe_m: 1025
 # Allgaeu (P38, 20.11.2026): Lage aus den Loipenstarts der Ortsseiten bzw. OpenStreetMap (gerundet),
 # DWD-Stationen aus RR_Tageswerte_Beschreibung_Stationen.txt (Schnappschuss Runde 26), Kleinwalsertal GeoSphere Mittelberg.
 - slug: oberstdorf
@@ -4491,6 +4611,7 @@ gebiete:
   wetterstation:
     id: '03730'
     name: Oberstdorf
+    hoehe_m: 806
 - slug: hoernerdoerfer
   name: Hörnerdörfer (Fischen, Obermaiselstein, Bolsterlang, Ofterschwang)
   hoehe_m: 760
@@ -4501,6 +4622,7 @@ gebiete:
   wetterstation:
     id: '04760'
     name: Sonthofen
+    hoehe_m: 730
 - slug: balderschwang
   name: Balderschwang
   hoehe_m: 1045
@@ -4511,6 +4633,7 @@ gebiete:
   wetterstation:
     id: '00275'
     name: Balderschwang
+    hoehe_m: 1039
 - slug: wertach
   name: Wertach
   hoehe_m: 915
@@ -4521,6 +4644,7 @@ gebiete:
   wetterstation:
     id: '05496'
     name: Wertach-Bichel
+    hoehe_m: 974
 - slug: pfronten
   name: Pfronten
   hoehe_m: 880
@@ -4536,6 +4660,7 @@ gebiete:
   wetterstation:
     id: '03926'
     name: Pfronten-Rehbichel
+    hoehe_m: 884
 - slug: fuessen
   name: Füssen, Weißensee und Hopfen am See
   hoehe_m: 800
@@ -4546,6 +4671,7 @@ gebiete:
   wetterstation:
     id: '06300'
     name: Schwangau-Horn
+    hoehe_m: 796
 - slug: isny
   name: Isny und Maierhöfen
   hoehe_m: 705
@@ -4566,6 +4692,7 @@ gebiete:
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
+    hoehe_m: 845
 - slug: kleinwalsertal
   name: Kleinwalsertal (Riezlern, Hirschegg, Mittelberg, Baad)
   hoehe_m: 1100
@@ -4578,6 +4705,7 @@ gebiete:
     id: '11311'
     name: Mittelberg
     dienst: geosphere
+    hoehe_m: 1204
 - slug: lamer-winkel
   name: Lamer Winkel (Arrach, Lohberg, Arnbruck)
   hoehe_m: 700
@@ -4766,6 +4894,7 @@ gebiete:
   wetterstation:
     id: '02559'
     name: Kempten
+    hoehe_m: 705
 - slug: leutkirch
   name: Leutkirch im Allgäu (Winterstetten, Friesenhofen, Herlazhofen)
   hoehe_m: 650
@@ -4776,6 +4905,7 @@ gebiete:
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
+    hoehe_m: 845
 - slug: buechlberg
   name: Büchlberg (Passauer Land)
   # Hoehe geschaetzt (Ortslage Draxing), Lage vom Loipenstart laut tourinfra
@@ -5818,6 +5948,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-gaschurn
   name: Gaschurn und Partenen
   hoehe_m: 1000
@@ -5830,6 +5961,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-st-gallenkirch
   name: St. Gallenkirch und Gortipohl
   hoehe_m: 900
@@ -5842,6 +5974,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-silbertal
   name: Silbertal und Kristberg
   hoehe_m: 890
@@ -5854,6 +5987,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-tschagguns
   name: Tschagguns
   hoehe_m: 690
@@ -5866,6 +6000,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-schruns
   name: Schruns
   hoehe_m: 690
@@ -5878,6 +6013,7 @@ gebiete:
     id: '16906'
     name: Gaschurn
     dienst: geosphere
+    hoehe_m: 985
 - slug: montafon-vandans
   name: Vandans und St. Anton im Montafon
   hoehe_m: 650
@@ -5890,6 +6026,7 @@ gebiete:
     id: '14115'
     name: Brand
     dienst: geosphere
+    hoehe_m: 1029
 # Damuels-Mellau (P63, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
 - slug: damuels
   name: Damüls
@@ -5903,6 +6040,7 @@ gebiete:
     id: '11116'
     name: Laterns-Gapfohl
     dienst: geosphere
+    hoehe_m: 1559
 - slug: mellau
   name: Mellau
   hoehe_m: 690
@@ -5915,3 +6053,4 @@ gebiete:
     id: '11203'
     name: Schoppernau
     dienst: geosphere
+    hoehe_m: 839

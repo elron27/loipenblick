@@ -140,6 +140,9 @@ eine feste Datei und GitHub-Issues; Reparaturen macht ein neuer Thread mit Model
 
 **Namensregel (Stefan, 17.12.2026):** Agenten haben menschliche Vornamen, je zur Hälfte weiblich und männlich. Der Koordinator heißt Klaus. Die wiederkehrenden Prüfer behalten ihren festen Vornamen (Tabelle oben, auch in `.claude/agents/*.md`) und unterschreiben Berichte damit. Neue Threads stellen sich mit einem Vornamen vor und behalten ihn; Thread-Titel bleiben beschreibend. Die geplanten Läufe (Trigger) heißen unverändert.
 
+**Fehlalarm-Wächter D19 (19.12.2026):** Der Betriebsbericht wird gelb, wenn die Plausibilitätsregel mehr als 30 Loipen oder
+mehr als 8 % der Offen-Meldungen geschlossen zeigt; jede Datenprüfer-Stichprobe enthält drei so geschlossene Loipen.
+
 Ein Region-Thread gilt erst als fertig, wenn der Datenprüfer seine Region zweimal mit mindestens 95 % Trefferquote geprüft
 hat. Die Live-Prüfung wird nur bei **neuen** Störungen rot; bekannte stehen mit Ablaufdatum in
 `config/bekannte-stoerungen.yaml`.
