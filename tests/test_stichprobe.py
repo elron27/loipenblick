@@ -72,3 +72,15 @@ def test_markdown_maskiert_senkrechte_striche():
     p = sp.Probe("R", "G", "Loipe Obergurgl | Abschnitt #3", "offen", "Q1", None, None, None, None, [], "offen", [])
     zeile = [z for z in sp.als_markdown([p], "x", "site", date(2026, 12, 13)).splitlines() if z.startswith("| 1 |")][0]
     assert "Loipe Obergurgl \\| Abschnitt #3" in zeile and zeile.count(" | ") == 9
+
+
+def test_waehle_nimmt_von_der_plausibilitaetsregel_geschlossene_loipen_mit():
+    """19.12.2026 (Sulztal Loipe Gries): jede Stichprobe prueft auch Loipen, die D19 geschlossen hat."""
+    grund = ["Station Umhausen misst am 19.12. 0 cm Schnee, kein Neuschnee in 72 Stunden"]
+    loipen = [({"name": "R"}, {"name": "G"}, _loipe(f"o{i}", "offen", quelle=f"Q{i}", gespurt_km=1)) for i in range(30)]
+    loipen += [({"name": "R"}, {"name": "G"}, _loipe(f"u{i}", quelle=f"T{i}", status_laut_quelle="offen",
+                                                     unplausibel=grund)) for i in range(5)]
+    proben = sp.waehle(loipen, set(), {}, 20, date(2026, 12, 19))
+    u = [p for p in proben if p.grund == "von Plausibilitaetsregel geschlossen"]
+    assert len(u) == sp.UNPLAUSIBEL_JE_PROBE
+    assert u[0].befunde == ["von der Plausibilitaetsregel geschlossen, Quelle meldet offen: " + grund[0]]
