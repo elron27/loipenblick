@@ -31,7 +31,7 @@ def merkliste(page):
 
 @pytest.mark.req("U57", ak=7)
 def test_u57_abo_mail_enthaelt_merklisten_link(session):
-    mailabo.uebernimm(session, [eintrag(ziele=("l:1", "g:tegernsee", "l:22")),
+    mailabo.uebernimm(session, [eintrag(ziele=("l:1", "g:tegernsee", "l:22", "l:²")),
                                 eintrag(id_="c" * 24, email="gebiet@example.org", ziele=("g:tegernsee",))])
     a = session.get(Abonnent, "a" * 24)
     text = mailabo.baue_mail(CFG, a, [ereignis()]).get_content()
@@ -88,7 +88,7 @@ def test_u57_link_fuehrt_zusammen_und_fragt_vorher(browser, webspace):
     a, b = ids(webspace)
     ctx, page = neue_seite(browser, 390, 844, handy=True)
     page.add_init_script(f"if (!sessionStorage.getItem('x')) {{ localStorage.setItem('merkliste', JSON.stringify(['{a}'])); sessionStorage.setItem('x', '1'); }}")
-    page.goto(f"{webspace['url']}/#/meine?l={a},{b},999999,<x>")
+    page.goto(f"{webspace['url']}/#/meine?l={a},{b},999999,<x>,constructor,__proto__")
     page.wait_for_selector("#meine-import")
     text = page.inner_text("#meine-import")
     assert "2 Loipen, eine davon ist noch nicht" in text and "Eine weitere gibt es nicht mehr" in text

@@ -1235,7 +1235,13 @@ function ortDialog() {
 var ABO_MAX = 20; /* wie ABO_MAX_ZIELE in abo/_kern.php */
 var STERN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 /* U57: Zusammengelegte Loipen (Dubletten) laufen auf die fuehrende Nummer um, damit nichts still verschwindet. */
-function merkAufgeloest(id) { var e = S.idx && S.idx.ersetzt; return e && e[id] != null ? String(e[id]) : String(id); }
+var eigen = Object.prototype.hasOwnProperty;
+function merkAufgeloest(id) {
+  var e = S.idx && S.idx.ersetzt, n = 0;
+  id = String(id);
+  while (e && eigen.call(e, id) && n++ < 5) id = String(e[id]);  /* auch Ketten, aber ohne Endlosschleife */
+  return id;
+}
 function merkliste() {
   var roh = speicher("merkliste");
   if (!Array.isArray(roh)) return [];
@@ -1256,14 +1262,14 @@ function dauerhaftSpeichern() {
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (ja) { if (!ja) return navigator.storage.persist(); }).catch(function () {}); } catch (e) {}
 }
 /* U57: Merkliste als Link. Er enthaelt nur die Loipen-Nummern; der Teil nach "#" geht nicht an den Server. */
-var MERK_ID = /^[A-Za-z0-9_-]{1,32}$/;
+var MERK_ID = /^[0-9]{1,12}$/;  /* Loipen-IDs sind Zahlen; schliesst auch "constructor" u. a. aus */
 function merkIds(text) {
   var ids = [];
   String(text || "").split(",").forEach(function (x) { x = x.trim(); if (MERK_ID.test(x)) { x = merkAufgeloest(x); if (ids.indexOf(x) < 0) ids.push(x); } });
   return ids.slice(0, 500);
 }
 function merkLink(ids) { return location.origin + location.pathname + "#/meine?l=" + ids.join(","); }
-function merkFehlend() { var da = {}; S.loipen.forEach(function (l) { da[String(l.id)] = 1; }); return merkliste().filter(function (id) { return !da[id]; }); }
+function merkFehlend() { var da = Object.create(null); S.loipen.forEach(function (l) { da[String(l.id)] = 1; }); return merkliste().filter(function (id) { return !da[id]; }); }
 function merkKnopf(l) {
   var an = gemerkt(l.id);
   return '<button type="button" class="btn merken' + (an ? " an" : "") + '" data-merken="' + esc(l.id) + '" aria-pressed="' + an + '">' + STERN + "<span>" + (an ? "Gemerkt" : "Merken") + "</span></button>";
@@ -1336,7 +1342,7 @@ function sichernKnoepfe(ids) {
 }
 /* U57 AK 6: Ein Merklisten-Link fuehrt zusammen und fragt vorher; er ueberschreibt nie still. */
 function merkImport(text) {
-  var ids = merkIds(text), da = {};
+  var ids = merkIds(text), da = Object.create(null);
   S.loipen.forEach(function (l) { da[String(l.id)] = l; });
   var bekannt = ids.filter(function (id) { return da[id]; }), meine = merkliste();
   var neu = bekannt.filter(function (id) { return meine.indexOf(id) < 0; }), weg = ids.length - bekannt.length;
