@@ -377,10 +377,13 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 
 @media(max-width:600px){.ansicht{gap:2px}.ansicht a{padding:0 11px;font-size:14px}}
 
-/* U54: Spaltenfilter in der Tabelle, eingeklappter Filter in Gebiete und Heute fahrbar */
-.ltab .fz td{padding:6px 6px;background:var(--glass);white-space:normal}
-.ltab .fz select,.ltab .fz input{width:100%;min-width:90px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--solid);color:var(--ink);font:inherit;font-size:14px}
-.ltab .fz .tog{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--mute);cursor:pointer}
-.ltab .fz .tog[aria-pressed=true]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
+/* U54: Filterleiste ueber der Tabelle, eingeklappter Filter in Gebiete und Heute fahrbar */
+.fbar{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:flex-end;margin:0 0 12px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);border-radius:18px}
+.ff{display:flex;flex-direction:column;gap:3px;min-width:0}.ff>span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ff select,.ff input{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--solid);color:var(--ink);font:inherit;font-size:14px}
+.ff select{max-width:230px}.ff input[type=number]{width:110px}.ff input[type=search]{width:190px}
+.fstern{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--solid);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.fstern[aria-pressed=true]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}.fstern[aria-pressed=true] svg{fill:currentColor}
+.ltab thead th .pf{opacity:.45}
 .wf{margin-bottom:8px}
 .fkomp{margin:8px 0 12px}.fkomp>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:600;cursor:pointer}

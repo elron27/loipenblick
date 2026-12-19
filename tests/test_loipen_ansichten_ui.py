@@ -53,7 +53,7 @@ def test_reiter_je_fensterbreite(browser, basis):
 def test_spaltenfilter_und_gemeinsamer_filterzustand(browser, basis):
     ctx, p = _seite(browser, basis, w=1920, h=1080)
     p.wait_for_selector("table.ltab tbody tr")
-    assert p.locator("tr.fz select[data-fk=zustand]").count() == 1
+    assert p.locator(".fbar select[data-fk=zustand]").count() == 1 and p.locator("tr.fz").count() == 0
     p.select_option("select[data-fk=zustand]", "geschlossen")
     p.wait_for_function("location.hash.indexOf('zustand=geschlossen') >= 0")
     p.wait_for_selector("table.ltab tbody tr")
