@@ -27,6 +27,7 @@ MAX_ALTER_H = 3
 UNPLAUSIBEL_MAX = 30  # 19.12.2026: vor dem Fix 59 (davon 39 Fehlalarme), danach rund 20
 UNPLAUSIBEL_ANTEIL = 0.08  # Anteil an allen Offen-Meldungen (offen + eingeschraenkt + unplausibel)
 UNPLAUSIBEL_ANTEIL_AB = 100  # der Anteil zaehlt erst ab so vielen Offen-Meldungen (Saisonanfang)
+GRAU_ANTEIL_MAX = 0.25  # 19.12.2026: 534 von 2692 grau (20 %); Stefan: "Unbekannt ist schlecht"
 EINBRUCH = 0.5
 
 
@@ -141,13 +142,20 @@ def pruefe(haupt: dict, jetzt: datetime, verlauf_csv: str = "", laeufe: dict | N
 
 
 def _plausibel(b: Bericht) -> None:
-    """Fehlalarm-Waechter fuer D19: zu viele Offen-Meldungen, die die Regel geschlossen zeigt."""
+    """Fehlalarm-Waechter fuer D19: zu viele Offen-Meldungen, die die Regel als fraglich (AK 8) zeigt. Dazu die
+    Kennzahl graue Loipen (Status unbekannt: fraglich oder keine Meldung), die moeglichst klein werden soll."""
     k = b.kennzahlen
     n = k.get("unplausibel") or 0
     gemeldet = n + (k.get("offen") or 0) + (k.get("eingeschraenkt") or 0)
     if n > UNPLAUSIBEL_MAX or (gemeldet >= UNPLAUSIBEL_ANTEIL_AB and n / gemeldet > UNPLAUSIBEL_ANTEIL):
-        b.befunde.append(Befund("gelb", f"Plausibilitätsregel D19 zeigt {n} von {gemeldet} Offen-Meldungen geschlossen "
+        b.befunde.append(Befund("gelb", f"Plausibilitätsregel D19 zeigt {n} von {gemeldet} Offen-Meldungen als fraglich "
                                         f"(Grenze {UNPLAUSIBEL_MAX} bzw. {UNPLAUSIBEL_ANTEIL:.0%}): auf Fehlalarme prüfen"))
+    gesamt, grau = k.get("loipen") or 0, k.get("unbekannt") or 0
+    if gesamt:
+        stufe = "gelb" if grau / gesamt > GRAU_ANTEIL_MAX else "info"
+        b.befunde.append(Befund(stufe, f"Graue Loipen: {grau} von {gesamt} ({grau / gesamt:.0%}), davon {n} fraglich; "
+                                       f"{k.get('ohne_meldung') or 0} ohne Meldung wegen Wetter geschlossen"
+                                       + (f" (Grenze {GRAU_ANTEIL_MAX:.0%})" if stufe == "gelb" else "")))
 
 
 MAX_LAUF_S = 50 * 60  # stuendlicher Lauf muss vor dem naechsten fertig sein

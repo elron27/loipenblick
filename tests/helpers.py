@@ -9,7 +9,8 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 # Quellen mit Schnappschuss-Ordner nach Datum (B19, CLAUDE.md Regel 10)
 STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland": "2026-12-09", "tirol": "2026-11-12", "kitzbueheler-alpen": "2026-11-12", "langlaufdorf": "2026-11-12",
-                 "berchtesgaden": "2026-11-12", "myswitzerland": "2026-11-13",
+                 "berchtesgaden": "2026-11-12", "myswitzerland": "2026-11-13", "myswitzerland-zweitweg": "2026-12-19",
+                 "toelzerland": "2026-12-19",
                  # P34 (E-24)
                  "alpbachtal": "2026-11-19", "wildschoenau": "2026-11-19", "wilderkaiser": "2026-11-19",
                  "hall-wattens": "2026-11-19", "silberregion-karwendel": "2026-11-19",  # P32

@@ -117,7 +117,8 @@ def test_p17_keine_quelle_mit_robots_sperre_konfiguriert():
     for q in quellen():
         assert q["nutzung"]["robots"] == "erlaubt", q["key"]
         # Ausnahme nur fuer die Testversion (Stefan 19.11.2026, P32): nur_test mit Begruendung, oeffentlich ausgeblendet
-        if q["nutzung"].get("erlaubnis") == "nur_test" and q["nutzung"].get("p17_ausnahme"):
+        # Mit Zustimmung des Betreibers (liegt_vor mit Beleg, Stefan 19.12.2026) auch oeffentlich
+        if q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") and q["nutzung"].get("p17_ausnahme"):
             continue
         assert not any(v in q["base_url"].lower() for v in VERBOTEN), q["key"]
     s = sources()
@@ -173,7 +174,7 @@ def test_b19_host_jeder_quelle_steht_in_der_cloud_umgebung():
         assert urlparse(url).hostname in hosts
     # Ausnahme nur fuer die Testversion (Stefan 19.11.2026, P32): Host einer nur_test-Quelle mit p17_ausnahme
     ausnahmen = {urlparse(q["base_url"]).hostname for q in quellen()
-                 if q["nutzung"].get("erlaubnis") == "nur_test" and q["nutzung"].get("p17_ausnahme")}
+                 if q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") and q["nutzung"].get("p17_ausnahme")}
     assert not any(v in h for h in hosts - ausnahmen for v in VERBOTEN)
 
 

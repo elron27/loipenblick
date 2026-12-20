@@ -80,6 +80,7 @@ def test_p59_unbekanntes_loipengebiet_und_leerer_bericht_warnen():
 @pytest.mark.req("P59", ak=3)
 def test_p59_nur_test_mit_p17_ausnahme_und_kontakt():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["p17_ausnahme"]
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["nutzung"]["p17_ausnahme"]  # Zustimmung 19.12.2026
+    assert (CONFIG_DIR.parent / q["nutzung"]["beleg"]).is_file()
     kontakt = (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
     assert "Bergerlebnis Berchtesgaden (berchtesgaden.de/schneebericht)" in kontakt

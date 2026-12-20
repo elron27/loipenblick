@@ -236,7 +236,10 @@ h2.sec.land{margin-top:34px}
 .kartefrage{position:absolute;top:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
 .kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* B6, B16, B25: Textseiten */
-.text{max-width:760px;padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:60ch}
+.text{padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:90ch}
+/* Textseiten (Hinweise, Datenschutz, Impressum) nutzen die Breite der anderen Seiten; Quellenliste mehrspaltig */
+.text ul.plain{grid-template-columns:1fr}
+@media(min-width:1000px){.text{column-width:460px;column-gap:56px}.text>h1,.text>.krumen{column-span:all}.text h2{break-after:avoid}.text h2:first-of-type{margin-top:8px}.text p,.text li{max-width:none}.text ul.plain li,.text .glass,.text details{break-inside:avoid}}
 .text-liste{padding-left:20px}.text-liste li{margin:6px 0}
 .text code{font-size:.9em;overflow-wrap:anywhere}
 .rechtlich a{white-space:nowrap}
@@ -410,3 +413,10 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .legende .wcmk{display:inline-grid;place-items:center;width:20px;height:20px;flex:none}
 @media(max-width:600px){.legende .wcmk{width:18px;height:18px}}
 @media(max-width:600px){.mapw .legende{gap:0;font-size:12px}.mapw .legende .lgb{gap:3px;padding:0 3px;min-width:44px}.mapw .legende .lgb .mk{width:16px;height:16px}.mapw .legende .lgb .mk svg{width:12px;height:12px}.mapw .legende .wcmk{width:18px;height:18px}}
+/* U57: Merkliste als Link sichern und aus einem Link uebernehmen */
+.sichern,.import{margin-top:14px;padding:14px 18px}
+.sichern h2,.import h2{margin:0 0 6px;font-size:18px}
+.sichern .knoepfe,.import .knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.merklink{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:14px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--glass);color:var(--ink)}
+.importliste{margin:8px 0;padding-left:20px;max-height:320px;overflow:auto}
+.importliste li{padding:3px 0}

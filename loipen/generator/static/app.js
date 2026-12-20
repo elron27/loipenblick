@@ -44,14 +44,15 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
 function zahl(x, n) { return x == null ? "unbekannt" : String(Number(x).toFixed(n == null ? 1 : n)).replace(".", ","); }
 function km(x) { return x == null ? "Länge unbekannt" : zahl(x) + " km"; }
-function chip(s) { return '<span class="st ' + s + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SYM[s] + "</svg>" + WORT[s] + "</span>"; }
+/* D19 AK 8: unplausible Offen-Meldungen sind "fraglich" (grau wie unbekannt, eigenes Wort) */
+function chip(s, l) { return '<span class="st ' + s + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SYM[s] + "</svg>" + (l && l.unplausibel && s === "unbekannt" ? "Fraglich" : WORT[s]) + "</span>"; }
 function jetztMs() { return Date.now(); }
 /* Sonderloipen (Snowfarming, Opening, Gletscher, nur fuer Gruppen) sind offen, aber nicht "befahrbar fuer alle" */
 function offenGemeldet(l) { return l.status === "offen" || l.status === "eingeschraenkt"; }
 function befahrbar(l) { return offenGemeldet(l) && !l.sonder; }
 function rang(l) { return RANG[l.status] + (l.sonder && offenGemeldet(l) ? 1.5 : 0); }
 /* D19, E-23: offensichtliche Fehlmeldung, die Seite zeigt sie geschlossen */
-function plausiBadge(l) { return l.unplausibel ? ' <span class="badge abw" title="' + esc(l.unplausibel.join(". ")) + '">gemeldet ' + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", unplausibel</span>" : ""; }
+function plausiBadge(l) { return l.ohne_meldung ? ' <span class="badge" title="' + esc(l.ohne_meldung.join(". ")) + '">keine Meldung</span>' : l.unplausibel ? ' <span class="badge abw" title="' + esc(l.unplausibel.join(". ")) + '">gemeldet ' + esc(WORT[l.status_laut_quelle].toLowerCase()) + "</span>" : ""; }
 function sonderBadge(l) { return l.sonder ? ' <span class="badge sonder" title="' + esc(l.sonder.text) + '">' + esc(l.sonder.kurz) + "</span>" : ""; }
 /* Rahmendaten einer Menge Loipen: wie viele km es gibt und wie viele davon offen sind; Unbekanntes wird mitgezaehlt */
 function kmZahlen(loipen) {
@@ -194,7 +195,7 @@ function filtere(q) {
   var o = ortFuer(q), max = q.max ? parseFloat(q.max.replace(",", ".")) : null, r = q.r ? parseFloat(q.r) : null, hm = q.hm ? parseFloat(q.hm.replace(",", ".")) : null;
   var liste = S.loipen.filter(function (l) {
     if (q.offen === "1" && !(l.status === "offen" || l.status === "eingeschraenkt")) return false;
-    if (q.zustand && (q.zustand === "befahrbar" ? !offenGemeldet(l) : l.status !== q.zustand)) return false;
+    if (q.zustand && (q.zustand === "befahrbar" || q.zustand === "offen" ? !offenGemeldet(l) : l.status !== q.zustand)) return false;
     if (q.technik === "klassisch" && l.technik === "skating") return false;
     if (q.technik === "skating" && l.technik === "klassisch") return false;
     if (schwQ(q) && l.schwierigkeit !== schwQ(q)) return false;
@@ -242,7 +243,7 @@ function loipeKarte(l, mitGebiet) {
   var frisch = l.veraltet ? '<span class="badge">veraltet</span> ' : "";
   // U30, P16: Quelle ohne Praeparierdatum oder ganz ohne Zustand
   var stand = !l.abgerufen ? "noch kein Abruf" : (l.ohne_zustand ? "Quelle meldet keinen Zustand · geprüft " : l.ohne_datum ? "Quelle nennt kein Datum · geprüft " : "Stand ") + alter(l.abgerufen);
-  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" ' + lk(l) + '><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status) +
+  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" ' + lk(l) + '><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + "</span>" + chip(l.status, l) +
     '<span class="d">' + esc(teile.filter(Boolean).join(" · ")) + " · " + frisch + esc(stand) + (l.quelle_fehler ? " · letzter Abruf fehlgeschlagen" : "") + "</span></a>";
 }
 // DWD-Quellenhinweis (DWDG § 7): neben dem Messwert steht "Deutscher Wetterdienst", nicht nur die Abkuerzung.
@@ -464,7 +465,7 @@ function seiteHeute(q) {
     var d = dist(o, g), z = kmZahlen(g.loipen);
     /* Kopf fuehrt zum Gebiet, jede Zeile direkt zur Loipe */
     return '<div class="gc glass"><a class="gk" ' + gk(g) + '><h3>' + esc(g.name) + neuschneeBadge(g) + "</h3><p>" + (d != null ? zahl(d, 0) + " km entfernt · " : "") + g.loipen.length + " Loipen · " + esc(kmKurz(z)) + "</p></a>" +
-      best.map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + sonderBadge(l) + "</span>" + chip(l.status) + "</a>"; }).join("") +
+      best.map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + sonderBadge(l) + "</span>" + chip(l.status, l) + "</a>"; }).join("") +
       (g.loipen.length > best.length ? '<a class="mehr fine" ' + gk(g) + '>alle ' + g.loipen.length + " Loipen</a>" : "") + "</div>";
   }).join("") + '</div><p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p></div>";
   view.innerHTML = h;
@@ -568,9 +569,9 @@ function spaltenFilter(q) {
   function sel(k, label, opts, cur) { return '<select data-fk="' + k + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(cur || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>"; }
   function zahlF(k, ph) { return '<input type="number" inputmode="decimal" min="0" step="1" data-fk="' + k + '" placeholder="' + ph + '" value="' + esc(q[k] || "") + '">'; }
   var gebiete = S.gebiete.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "de"); }).map(function (g) { return [g.slug, g.name]; });
-  var zustand = q.zustand || (q.offen === "1" ? "befahrbar" : "");
+  var zustand = q.zustand === "offen" ? "befahrbar" : q.zustand || (q.offen === "1" ? "befahrbar" : "");  // alte Links mit zustand=offen
   return '<div class="fbar" role="group" aria-label="Filter">' +
-    feld("Zustand", sel("zustand", "Zustand", [["", "Alle"], ["befahrbar", "Befahrbar"], ["offen", "Offen"], ["eingeschraenkt", "Eingeschränkt"], ["geschlossen", "Geschlossen"], ["unbekannt", "Ohne Angabe"]], zustand)) +
+    feld("Zustand", sel("zustand", "Zustand", [["", "Alle"], ["befahrbar", "Befahrbar"], ["eingeschraenkt", "Eingeschränkt"], ["geschlossen", "Geschlossen"], ["unbekannt", "Fraglich oder keine Meldung"]], zustand)) +
     feld("Loipe", '<input type="search" data-fk="text" placeholder="Name suchen" value="' + esc(q.text || "") + '">') +
     feld("Gebiet", sel("gebiet", "Gebiet", [["", "Alle Gebiete"]].concat(gebiete), q.gebiet)) +
     feld("Entfernung bis", zahlF("r", "km")) + feld("Länge bis", zahlF("max", "km")) +
@@ -635,7 +636,7 @@ function tabelleHtml(liste, q) {
     return '<th scope="col" class="' + (c[2] || "") + '"' + (c[0] ? ' data-s="' + c[0] + '" tabindex="0" role="button" aria-sort="' + (pos >= 0 ? (um ? "descending" : "ascending") : "none") + '"' : "") + ">" + c[1] + pf + "</th>";
   }).join("") + "</tr></thead><tbody>" + liste.map(function (l) {
     var spur = l.nachtloipe ? "Flutlicht" : l.gespurt_km != null ? zahl(l.gespurt_km) + " km gespurt" : "–";
-    return "<tr><td>" + chip(l.status) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th><td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + '</td><td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td>" +
+    return "<tr><td>" + chip(l.status, l) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th><td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + '</td><td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td>" +
       (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td>" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td>" + spur + "</td><td>" + esc(standText(l)) + "</td><td>" + merkStern(l) + "</td></tr>";
   }).join("") + "</tbody></table></div>";
 }
@@ -647,7 +648,7 @@ function merkStern(l) {
 function zeileHtml(l) {
   var teile = [km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, l.technik === "beides" ? "klassisch und Skating" : (l.technik !== "unbekannt" ? l.technik : null), l.nachtloipe ? "Flutlicht" : null, l.gespurt_km != null ? zahl(l.gespurt_km) + " km gespurt" : null, "Stand " + standText(l)];
   return '<div class="bz"><span class="bar ' + l.status + '"></span><div class="bz-t"><a class="nm" ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + '<span class="fine">' + esc(teile.filter(Boolean).join(" · ")) + "</span></div>" +
-    (l.entf != null ? '<span class="fine ent">' + zahl(l.entf, 0) + " km</span>" : "<span></span>") + chip(l.status) + merkStern(l) + "</div>";
+    (l.entf != null ? '<span class="fine ent">' + zahl(l.entf, 0) + " km</span>" : "<span></span>") + chip(l.status, l) + merkStern(l) + "</div>";
 }
 function gebieteHtml(liste, q) {
   var je = {}, folge = [];
@@ -927,8 +928,9 @@ function zeichneLoipe(l) {
   (function () {
     var g = l.gebiet;
     var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
-    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + (l.pfad ? ' <a class="fine" id="teilen-adresse" href="' + esc(l.pfad) + '">Eigene Adresse dieser Loipe</a>' : "") + "</p>" +
-      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber unplausibel.</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb geschlossen, bis die Quelle es belegt.</p>" : "") +
+    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + (l.pfad ? ' <a class="fine" id="teilen-adresse" href="' + esc(l.pfad) + '">Eigene Adresse dieser Loipe</a>' : "") + "</p>" +
+      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
+      (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
       '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik === "beides" ? "klassisch und Skating" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
@@ -980,7 +982,7 @@ function seiteKarte(q) {
         sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
       } else if (gewaehlt) {
         var l = gewaehlt;
-        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + esc([km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, hmText(l), kostenText(l)].filter(Boolean).join(" · ")) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status) + '</div><a class="btn prim" ' + lk(l) + '>Details</a>';
+        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + esc([km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, hmText(l), kostenText(l)].filter(Boolean).join(" · ")) + " · Stand " + esc(alter(l.abgerufen)) + '</div><div style="margin:8px 0">' + chip(l.status, l) + '</div><a class="btn prim" ' + lk(l) + '>Details</a>';
       } else if (speicher("karte_hinweis_zu") !== true) {
         sel.innerHTML = ZU.replace("%L", "Hinweis schließen").replace("%", "hinweis") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
       } else { sel.innerHTML = ""; sel.hidden = true; return; }
@@ -1262,13 +1264,42 @@ function ortDialog() {
 /* ---------- U7: Merkliste "Meine Loipen" (nur im Browser) ---------- */
 var ABO_MAX = 20; /* wie ABO_MAX_ZIELE in abo/_kern.php */
 var STERN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
-function merkliste() { var m = speicher("merkliste"); return Array.isArray(m) ? m.map(String) : []; }
+/* U57: Zusammengelegte Loipen (Dubletten) laufen auf die fuehrende Nummer um, damit nichts still verschwindet. */
+var eigen = Object.prototype.hasOwnProperty;
+function merkAufgeloest(id) {
+  var e = S.idx && S.idx.ersetzt, n = 0;
+  id = String(id);
+  while (e && eigen.call(e, id) && n++ < 5) id = String(e[id]);  /* auch Ketten, aber ohne Endlosschleife */
+  return id;
+}
+function merkliste() {
+  var roh = speicher("merkliste");
+  if (!Array.isArray(roh)) return [];
+  var m = [];
+  roh.forEach(function (x) { var id = merkAufgeloest(x); if (m.indexOf(id) < 0) m.push(id); });
+  if (m.join(",") !== roh.map(String).join(",")) speicher("merkliste", m);
+  return m;
+}
 function gemerkt(id) { return merkliste().indexOf(String(id)) >= 0; }
 function merke(id, an) {
   var m = merkliste().filter(function (x) { return x !== String(id); });
   if (an) m.push(String(id));
   speicher("merkliste", m);
+  if (an) dauerhaftSpeichern();
 }
+/* U57 AK 1: Browser bitten, die Merkliste nicht bei Speicherknappheit zu loeschen (Chrome, Edge, Firefox). */
+function dauerhaftSpeichern() {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (ja) { if (!ja) return navigator.storage.persist(); }).catch(function () {}); } catch (e) {}
+}
+/* U57: Merkliste als Link. Er enthaelt nur die Loipen-Nummern; der Teil nach "#" geht nicht an den Server. */
+var MERK_ID = /^[0-9]{1,12}$/;  /* Loipen-IDs sind Zahlen; schliesst auch "constructor" u. a. aus */
+function merkIds(text) {
+  var ids = [];
+  String(text || "").split(",").forEach(function (x) { x = x.trim(); if (MERK_ID.test(x)) { x = merkAufgeloest(x); if (ids.indexOf(x) < 0) ids.push(x); } });
+  return ids.slice(0, 500);
+}
+function merkLink(ids) { return location.origin + location.pathname + "#/meine?l=" + ids.join(","); }
+function merkFehlend() { var da = Object.create(null); S.loipen.forEach(function (l) { da[String(l.id)] = 1; }); return merkliste().filter(function (id) { return !da[id]; }); }
 function merkKnopf(l) {
   var an = gemerkt(l.id);
   return '<button type="button" class="btn merken' + (an ? " an" : "") + '" data-merken="' + esc(l.id) + '" aria-pressed="' + an + '">' + STERN + "<span>" + (an ? "Gemerkt" : "Merken") + "</span></button>";
@@ -1281,26 +1312,89 @@ function meineKurz() {
   var m = meineLoipen();
   if (!m.length) return "";
   return '<section class="meine glass" id="meine-kurz"><div class="kopf"><h2>Meine Loipen</h2><a class="fine" href="#/meine">Alle ' + m.length + " ansehen und benachrichtigen</a></div>" +
-    m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status) + "</a>"; }).join("") + "</section>";
+    m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status, l) + "</a>"; }).join("") + "</section>";
 }
-function seiteMeine() {
-  var m = meineLoipen();
+function seiteMeine(q) {
+  q = q || {};
+  if (q.l !== undefined && merkImport(q.l)) return;
+  var m = meineLoipen(), fehlend = merkFehlend();
   var h = "<h1>Meine Loipen</h1>";
+  if (S.merkHinweis) { h += '<p class="hinweis glass" id="meine-import-fertig">' + esc(S.merkHinweis) + "</p>"; S.merkHinweis = ""; }
+  if (fehlend.length) h += '<p class="hinweis glass" id="meine-fehlen">' + (fehlend.length === 1 ? "Eine gemerkte Loipe gibt" : fehlend.length + " gemerkte Loipen gibt") +
+    ' es in den aktuellen Daten nicht mehr, zum Beispiel weil die Quelle sie nicht mehr meldet. <button type="button" class="btn" id="meine-fehlen-weg">Aus der Liste entfernen</button></p>';
   if (!m.length) {
-    view.innerHTML = h + '<p class="leer glass" id="meine-leer">Noch keine Loipe gemerkt. Öffne eine Loipe und tippe auf <b>Merken</b>. Die Liste bleibt in diesem Browser gespeichert, ohne Konto.</p><p><a class="btn" href="#/loipen">Zur Liste aller Loipen</a></p>';
+    view.innerHTML = h + '<p class="leer glass" id="meine-leer">Noch keine Loipe gemerkt. Öffne eine Loipe und tippe auf <b>Merken</b>. Die Liste bleibt in diesem Browser gespeichert, ohne Konto. Danach kannst du sie hier als Link sichern und auf andere Geräte mitnehmen.</p><p><a class="btn" href="#/loipen">Zur Liste aller Loipen</a></p>';
+    merkFehlendKnopf();
     return;
   }
   h += '<p class="fine">Gespeichert nur in diesem Browser. ' + m.length + (m.length === 1 ? " Loipe" : " Loipen") + ".</p>" +
     '<div class="list" id="meine-liste">' + m.map(function (l) {
       return '<div class="mz">' + loipeKarte(l, true) + '<button type="button" class="btn weg" data-merken="' + esc(l.id) + '" aria-pressed="true" aria-label="' + esc(l.name) + ' nicht mehr merken">Entfernen</button></div>';
     }).join("") + "</div>";
+  h += sichernBlock(m.map(function (l) { return String(l.id); }));
   if (S.idx.abo || S.idx.push) {
     h += '<h2 class="sec">Benachrichtigen, wenn sich etwas tut</h2>';
     if (S.idx.abo) h += aboFormular(m.map(function (l) { return "l:" + l.id; }), m.length === 1 ? "diese Loipe" : "eine deiner " + Math.min(m.length, ABO_MAX) + " Loipen") +
-      (m.length > ABO_MAX ? '<p class="fine">Ein E-Mail-Abo umfasst höchstens ' + ABO_MAX + " Loipen, hier die ersten " + ABO_MAX + ".</p>" : "");
+      (m.length > ABO_MAX ? '<p class="fine">Ein E-Mail-Abo umfasst höchstens ' + ABO_MAX + " Loipen, hier die ersten " + ABO_MAX + ".</p>" : "") +
+      '<p class="fine" id="meine-abo-link">Jede Abo-Mail enthält den Link zu deinen Loipen. So holst du die Liste auch aus dem Postfach auf ein anderes Gerät.</p>';
     if (S.idx.push) h += pushBlock(m, null);
   }
   view.innerHTML = h;
+  merkFehlendKnopf();
+  sichernKnoepfe(m.map(function (l) { return String(l.id); }));
+}
+function merkFehlendKnopf() {
+  var b = document.getElementById("meine-fehlen-weg");
+  if (b) b.onclick = function () { var weg = merkFehlend(); speicher("merkliste", merkliste().filter(function (id) { return weg.indexOf(id) < 0; })); route(); };
+}
+/* U57 AK 3-5: Sichern als Link, Kopieren oder Teilen, Hinweis bei Aenderung seit dem letzten Sichern */
+function sichernBlock(ids) {
+  var link = merkLink(ids), alt = speicher("merkliste_gesichert");
+  return '<section class="glass sichern" id="meine-sichern"><h2>Liste sichern oder aufs andere Gerät</h2>' +
+    '<p class="fine">Der Link enthält nur die Nummern deiner Loipen, gespeichert wird nichts. Leg ihn als Lesezeichen ab oder schick ihn dir selbst. Wer den Link hat, sieht deine Liste.</p>' +
+    (typeof alt === "string" && alt !== ids.join(",") ? '<p class="fine geaendert" id="meine-geaendert">Deine Liste hat sich seit dem letzten Sichern geändert. Sichere den neuen Link, sonst fehlen im alten Lesezeichen Loipen.</p>' : "") +
+    (istIos() && !alsApp() ? '<p class="fine" id="meine-ios">Auf dem iPhone löscht Safari die Liste, wenn du die Seite 7 Tage nicht öffnest. Installiere Loipenblick als App oder sichere die Liste hier.</p>' : "") +
+    '<input class="merklink" id="meine-link" readonly value="' + esc(link) + '" aria-label="Link zu deiner Merkliste">' +
+    '<p class="knoepfe"><button type="button" class="btn prim" id="meine-kopieren">Link kopieren</button>' +
+    (navigator.share ? '<button type="button" class="btn" id="meine-teilen">Teilen</button>' : "") + "</p></section>";
+}
+function sichernKnoepfe(ids) {
+  var feld = document.getElementById("meine-link"), k = document.getElementById("meine-kopieren"), t = document.getElementById("meine-teilen");
+  if (!feld) return;
+  var gesichert = function () { speicher("merkliste_gesichert", ids.join(",")); var g = document.getElementById("meine-geaendert"); if (g) g.remove(); };
+  feld.onfocus = function () { feld.select(); };
+  k.onclick = function () {
+    var fertig = function () { k.textContent = "Kopiert"; gesichert(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(feld.value).then(fertig, function () { feld.select(); });
+    else { feld.select(); try { if (document.execCommand("copy")) fertig(); } catch (e) {} }
+  };
+  if (t) t.onclick = function () { navigator.share({title: "Meine Loipen – Loipenblick", url: feld.value}).then(gesichert, function () {}); };
+}
+/* U57 AK 6: Ein Merklisten-Link fuehrt zusammen und fragt vorher; er ueberschreibt nie still. */
+function merkImport(text) {
+  var ids = merkIds(text), da = Object.create(null);
+  S.loipen.forEach(function (l) { da[String(l.id)] = l; });
+  var bekannt = ids.filter(function (id) { return da[id]; }), meine = merkliste();
+  var neu = bekannt.filter(function (id) { return meine.indexOf(id) < 0; }), weg = ids.length - bekannt.length;
+  if (!neu.length) {
+    S.merkHinweis = bekannt.length ? "Alle Loipen aus dem Link sind schon auf deiner Liste." : "Der Link enthält keine Loipe, die es in den aktuellen Daten gibt.";
+    location.replace("#/meine");
+    return true;
+  }
+  view.innerHTML = "<h1>Meine Loipen</h1>" + '<section class="glass import" id="meine-import"><h2>Loipen aus einem Link übernehmen</h2>' +
+    "<p>Der Link enthält " + (bekannt.length === 1 ? "eine Loipe" : bekannt.length + " Loipen") + ", " + (neu.length === bekannt.length ? (neu.length === 1 ? "sie ist" : "alle sind") : neu.length === 1 ? "eine davon ist" : neu.length + " davon sind") + " noch nicht auf deiner Liste." +
+    (weg ? " " + (weg === 1 ? "Eine weitere gibt" : weg + " weitere gibt") + " es nicht mehr." : "") + "</p>" +
+    '<ul class="importliste">' + neu.map(function (id) { var l = da[id]; return "<li>" + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></li>"; }).join("") + "</ul>" +
+    '<p class="knoepfe"><button type="button" class="btn prim" id="import-ja">Zu meiner Liste hinzufügen</button><a class="btn" href="#/meine" id="import-nein">Nicht übernehmen</a></p>' +
+    (meine.length ? '<p class="fine">Deine ' + (meine.length === 1 ? "gemerkte Loipe bleibt" : meine.length + " gemerkten Loipen bleiben") + " erhalten.</p>" : "") + "</section>";
+  document.getElementById("import-nein").onclick = function (ev) { ev.preventDefault(); location.replace("#/meine"); };
+  document.getElementById("import-ja").onclick = function () {
+    speicher("merkliste", merkliste().concat(neu));
+    dauerhaftSpeichern();
+    S.merkHinweis = (neu.length === 1 ? "Eine Loipe" : neu.length + " Loipen") + " aus dem Link hinzugefügt.";
+    location.replace("#/meine");
+  };
+  return true;
 }
 
 /* ---------- N10: Push ohne Konto ueber ntfy-Themen ---------- */
@@ -1631,7 +1725,7 @@ function route() {
     if (p === "/karte") seiteKarte(q);
     else if (p === "/loipen") seiteListe(q);
     else if (p === "/abdeckung") seiteAbdeckung();
-    else if (p === "/meine") seiteMeine();
+    else if (p === "/meine") seiteMeine(q);
     else if (LB.seiten[p]) LB.seiten[p](q);  /* z. B. /statistik aus statistik.js */
     else if (p.indexOf("/gebiet/") === 0) seiteGebiet(decodeURIComponent(p.slice(8)));
     else if (p.indexOf("/loipe/") === 0) seiteLoipe(decodeURIComponent(p.slice(7)));

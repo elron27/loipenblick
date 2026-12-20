@@ -17,3 +17,8 @@ bleibt in Stefans Postfach.
 | `langlaufdorf` (TV Fuschlseeregion, Ortsbüro Faistenau) | [langlaufdorf-faistenau-2026-11-19.md](langlaufdorf-faistenau-2026-11-19.md) | Quellenangabe; Info an das Ortsbüro, sobald die Seite online ist |
 | `hochschwarzwald` (Hochschwarzwald Tourismus, Loipenliste) | [hochschwarzwald-2026-12-11.md](hochschwarzwald-2026-12-11.md) | nur Loipenliste, Quelle nennen; Schnittstelle zum Schneebericht (toubiz) ausdrücklich nicht freigegeben |
 | `sachrang` (Tourist Info Sachrang, Schneebericht auf aschau.de) | [sachrang-2026-12-09.md](sachrang-2026-12-09.md) | Quellenangabe; ausdrückliche Zustimmung 14.12. „bis auf weiteres“ (vorher 09.12. von Stefan als Zustimmung gewertet) |
+| `loipenportal`, `loipenportal-nordschwarzwald`, `loipenportal-mittelgebirge` (Stiftung Sicherheit im Skisport, Loipenportal) | [stiftung-loipenportal-2026-12-19.md](stiftung-loipenportal-2026-12-19.md) | Quellenangabe und Link; Zustimmung von Stefan am 19.12. gemeldet, Wortlaut folgt |
+| `berchtesgaden-schneebericht` (Bergerlebnis Berchtesgaden, Intermaps-Bericht) | [berchtesgaden-2026-12-19.md](berchtesgaden-2026-12-19.md) | Quellenangabe und Link; Intermaps mit p17_ausnahme; Wortlaut folgt |
+| `oberwiesenthal` (Stadt Kurort Oberwiesenthal) | [oberwiesenthal-2026-12-19.md](oberwiesenthal-2026-12-19.md) | Quellenangabe und Link; Wortlaut folgt |
+| `montafon` (Montafon Tourismus) | [montafon-2026-12-19.md](montafon-2026-12-19.md) | Quellenangabe und Link; Wortlaut folgt |
+| `damuels-mellau` (Damüls Faschina Tourismus, Intermaps-Bericht) | [damuels-2026-12-19.md](damuels-2026-12-19.md) | Quellenangabe und Link; Intermaps mit p17_ausnahme; Wortlaut folgt |
