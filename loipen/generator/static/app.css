@@ -237,7 +237,10 @@ h2.sec.land{margin-top:34px}
 .kartefrage{position:absolute;top:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
 .kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* B6, B16, B25: Textseiten */
-.text{max-width:760px;padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:60ch}
+.text{padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:90ch}
+/* Textseiten (Hinweise, Datenschutz, Impressum) nutzen die Breite der anderen Seiten; Quellenliste mehrspaltig */
+.text ul.plain{grid-template-columns:1fr}
+@media(min-width:1000px){.text{column-width:460px;column-gap:56px}.text>h1,.text>.krumen{column-span:all}.text h2{break-after:avoid}.text h2:first-of-type{margin-top:8px}.text p,.text li{max-width:none}.text ul.plain li,.text .glass,.text details{break-inside:avoid}}
 .text-liste{padding-left:20px}.text-liste li{margin:6px 0}
 .text code{font-size:.9em;overflow-wrap:anywhere}
 .rechtlich a{white-space:nowrap}

@@ -78,3 +78,9 @@ def test_p57_mehr_seiten_als_erwartet_werden_gelesen_und_gemeldet():
     # Die Konfiguration kennt nur 7 Seiten, die Quelle hat 8: Seite 8 wird trotzdem gelesen und gemeldet
     r = ChiemgauWebAdapter().run(q["base_url"], {**q["config"], "seiten": 7}, f0)
     assert len(r.loipen) == 79 and any("Mehr Seiten als erwartet" in w for w in r.warnungen)
+
+
+@pytest.mark.req("P57", ak=3)
+def test_p57_offen_ohne_zeitstempel_ist_eine_bewusste_ausnahme_von_stefan():
+    """20.12.2026: Der Status der Chiemgau-Website hat keinen Zeitstempel; Stefan will ihn trotzdem als offen zeigen."""
+    assert quelle("chiemgau-web")["config"]["offen_beleg"] == "quelle_belegt"
