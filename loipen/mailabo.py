@@ -14,6 +14,7 @@ sich gerade abgemeldet hat, noch eine Mail.
 """
 
 import logging
+import re
 import smtplib
 import ssl
 from collections.abc import Callable
@@ -235,6 +236,12 @@ def abmelde_link(cfg: AboKonfig, a: Abonnent) -> str:
     return f"{cfg.basis}/abo/abmelden.php?" + urlencode({"id": a.id, "t": a.abmelde_token})
 
 
+def merkliste_link(cfg: AboKonfig, ziele: list) -> str | None:
+    """U57 AK 7: Link zur Merkliste mit allen Loipen des Abos. Enthaelt nur Loipen-Nummern, keine Adresse."""
+    ids = [z[2:] for z in ziele if isinstance(z, str) and re.fullmatch(r"l:[0-9]{1,12}", z)]
+    return f"{cfg.basis}/#/meine?l={','.join(ids)}" if ids else None
+
+
 def baue_mail(cfg: AboKonfig, a: Abonnent, treffer: list[Ereignis]) -> EmailMessage:
     if len(treffer) == 1:
         betreff = f"{cfg.seitenname}: {treffer[0].text}"
@@ -245,6 +252,9 @@ def baue_mail(cfg: AboKonfig, a: Abonnent, treffer: list[Ereignis]) -> EmailMess
         zeilen.append(f"- {e.text}")
         if e.loipe_id is not None:
             zeilen.append(f"  {cfg.basis}/#/loipe/{e.loipe_id}")
+    merk = merkliste_link(cfg, a.ziele or [])
+    if merk:
+        zeilen += ["", "Deine Loipen als Merkliste auf jedem Gerät öffnen:", merk]
     abmelden = abmelde_link(cfg, a)
     zeilen += [
         "",
