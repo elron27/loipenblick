@@ -73,7 +73,7 @@ def aktualisiere(session: Session, fetcher, jetzt: datetime) -> int:
     if jetzt.astimezone(BERLIN).hour not in STUNDEN:
         return 0
     neu = 0
-    for g in session.scalars(select(Gebiet).where(Gebiet.webcams.is_not(None))):
+    for g in session.scalars(select(Gebiet).order_by(Gebiet.slug)):
         for w in g.webcams or []:
             adresse = bild_url(w.get("url") or "") if w.get("weissanteil") else None
             if not adresse:
@@ -88,27 +88,37 @@ def aktualisiere(session: Session, fetcher, jetzt: datetime) -> int:
             except Exception as e:  # eine Kamera darf den Lauf nie stoeren
                 log.warning("Webcam %s: %s", w.get("url"), type(e).__name__)
                 continue
-            eintrag = session.get(WebcamBefund, w["url"]) or WebcamBefund(url=w["url"])
-            eintrag.gebiet_slug, eintrag.name = g.slug, w.get("name") or "Webcam"
-            eintrag.aufnahme_at, eintrag.geprueft_at = aufnahme, jetzt
-            eintrag.befund, eintrag.weiss_anteil = befund, anteil
-            session.add(eintrag)
-            neu += 1
-    session.flush()
+            eintrag = session.get(WebcamBefund, w["url"])
+            if (befund == UNKLAR and eintrag and eintrag.befund in TEXT and eintrag.aufnahme_at
+                    and eintrag.aufnahme_at.astimezone(BERLIN).date() == jetzt.astimezone(BERLIN).date()):
+                continue  # Nebel um 13 Uhr loescht den klaren Befund von 12 Uhr nicht
+            try:
+                with session.begin_nested():  # ein Datenbankfehler hier verdirbt nicht den ganzen Lauf
+                    eintrag = eintrag or WebcamBefund(url=w["url"])
+                    eintrag.gebiet_slug, eintrag.name = g.slug, w.get("name") or "Webcam"
+                    eintrag.aufnahme_at, eintrag.geprueft_at = aufnahme, jetzt
+                    eintrag.befund, eintrag.weiss_anteil = befund, anteil
+                    session.add(eintrag)
+                neu += 1
+            except Exception as e:
+                log.warning("Webcam %s: Befund nicht gespeichert (%s)", w.get("url"), type(e).__name__)
     return neu
 
 
 def befunde_heute(session: Session, jetzt: datetime) -> dict[str, dict]:
-    """Je Gebiet der klarste Befund von heute (Schnee/kein Schnee vor 'wenig'), fuer die Seite."""
+    """Je Gebiet der Befund von heute. Widersprechen sich mehrere Kameras, gilt die zuerst in gebiete.yaml
+    stehende (die Handliste ist nach Naehe zur Loipe sortiert, z. B. in Sachrang die Kamera ueber der Loipe)."""
     heute = jetzt.astimezone(BERLIN).date()
-    rang = {KEIN: 0, SCHNEE: 1, WENIG: 2}
+    befunde = {b.url: b for b in session.scalars(select(WebcamBefund))
+               if b.befund in TEXT and b.aufnahme_at and b.aufnahme_at.astimezone(BERLIN).date() == heute}
     ergebnis: dict[str, dict] = {}
-    for b in session.scalars(select(WebcamBefund).order_by(WebcamBefund.url)):
-        if b.befund not in TEXT or not b.aufnahme_at or b.aufnahme_at.astimezone(BERLIN).date() != heute:
-            continue
-        alt = ergebnis.get(b.gebiet_slug)
-        if alt is None or rang[b.befund] < rang[alt["befund"]]:
-            ergebnis[b.gebiet_slug] = {"befund": b.befund, "text": TEXT[b.befund], "name": b.name, "url": b.url,
-                                       "zeit": b.aufnahme_at.astimezone(BERLIN).strftime("%H:%M"),
-                                       "weiss_anteil": b.weiss_anteil}
+    if not befunde:
+        return ergebnis
+    for g in session.scalars(select(Gebiet).order_by(Gebiet.slug)):
+        for w in g.webcams or []:
+            b = befunde.get(w.get("url"))
+            if b and g.slug not in ergebnis:
+                ergebnis[g.slug] = {"befund": b.befund, "text": TEXT[b.befund], "name": b.name, "url": b.url,
+                                    "zeit": b.aufnahme_at.astimezone(BERLIN).strftime("%H:%M"),
+                                    "weiss_anteil": b.weiss_anteil}
     return ergebnis

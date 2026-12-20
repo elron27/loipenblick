@@ -86,13 +86,13 @@ def test_d19_mittags_nur_ausgesuchte_webcams_mit_frischem_bild(session):
     _, g = _welt_mit_webcams(session)
     kamera = Kamera(bild(boden=(70, 120, 50), himmel=(200, 205, 215)), MITTAG - timedelta(minutes=10))
     assert webcam.aktualisiere(session, kamera, MITTAG.replace(hour=9)) == 0  # morgens nicht
+    # stehengebliebene Kamera (Bild von gestern Abend) zaehlt nicht
+    webcam.aktualisiere(session, Kamera(bild(), MITTAG - timedelta(hours=15)), MITTAG - timedelta(minutes=30))
+    assert session.get(WebcamBefund, "https://terra-hd.com/sachrang2/").befund == webcam.UNKLAR
     assert webcam.aktualisiere(session, kamera, MITTAG) == 1
     assert kamera.abgerufen == ["https://terra-hd.com/sachrang2/img/current/400.jpg"]
     b = session.get(WebcamBefund, "https://terra-hd.com/sachrang2/")
     assert b.befund == webcam.KEIN and b.weiss_anteil == 0.0 and b.gebiet_slug == "sachrang"
-    # stehengebliebene Kamera (Bild von gestern Abend) zaehlt nicht
-    webcam.aktualisiere(session, Kamera(bild(), MITTAG - timedelta(hours=15)), MITTAG)
-    assert session.get(WebcamBefund, "https://terra-hd.com/sachrang2/").befund == webcam.UNKLAR
 
 
 @pytest.mark.req("D19", ak=10)
@@ -135,3 +135,29 @@ def test_d19_webcam_hinweis_in_app_und_statischer_seite():
     html = env.get_template("loipe.html.j2").render(l=l, wort="Unbekannt", symbol="", kacheln=[], g={"name": "G"})
     assert "kein Schnee laut Webcam" in html and "Kein Schnee laut Webcam:" in html and "2 % des Talbodens" in html
     assert 'href="https://terra-hd.com/sachrang2/"' in html
+
+
+@pytest.mark.req("D19", ak=10)
+def test_d19_nebel_spaeter_loescht_klaren_befund_nicht_und_erste_kamera_gilt(session):
+    """Zweitpruefung: ein Nebelbild um 13 Uhr ueberschrieb den Befund von 12 Uhr; bei Widerspruch gilt die
+    zuerst gelistete Kamera, nicht immer "kein Schnee"."""
+    _, g = _welt_mit_webcams(session)
+    g.webcams = [{"name": "Ueber der Loipe", "url": "https://terra-hd.com/sachrang2/", "weissanteil": BEREICH},
+                 {"name": "Ortsmitte", "url": "https://terra-hd.com/sachrang/", "weissanteil": BEREICH}]
+    session.flush()
+    gruen = bild(boden=(70, 120, 50), himmel=(200, 205, 215))
+
+    class Zwei:
+        def __init__(self, loipe, ort, aufnahme):
+            self.bilder, self.aufnahme = {"sachrang2": loipe, "sachrang": ort}, aufnahme
+
+        def get_bild(self, url):
+            kopf = {"last-modified": format_datetime(self.aufnahme.astimezone(timezone.utc), usegmt=True)}
+            return self.bilder[url.split("/")[3]], kopf
+
+    webcam.aktualisiere(session, Zwei(bild(), gruen, MITTAG - timedelta(minutes=5)), MITTAG)
+    assert webcam.befunde_heute(session, MITTAG)["sachrang"]["befund"] == webcam.SCHNEE  # erste Kamera
+    nebel = bild(boden=(180, 180, 182), himmel=(170, 170, 172))
+    spaeter = MITTAG + timedelta(hours=1)
+    webcam.aktualisiere(session, Zwei(nebel, nebel, spaeter - timedelta(minutes=5)), spaeter)
+    assert webcam.befunde_heute(session, spaeter)["sachrang"]["befund"] == webcam.SCHNEE
