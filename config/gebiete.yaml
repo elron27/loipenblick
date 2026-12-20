@@ -590,9 +590,17 @@ gebiete:
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
   # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
-  - name: 'Bayrischzell Rathaus, Stocker (Loipenparkplatz) und Loipenhütte (offizielle Webcam-Seite)'
+  # 19.12.2026: Seite zeigt Rathaus, Tannerfeld, Stocker, Loipenhütte; Einzelbild-URLs (voralpen.de) werden bewusst nicht verlinkt (Test: keine Bilddateien als Webcam-Link)
+  - name: 'Bayrischzell Webcam-Übersicht (offizielle Seite)'
     url: https://www.bayrischzell.de/webcam-bayrischzell
-    geprueft_am: 2026-12-12
+    geprueft_am: 2026-12-19
+  # 19.12.2026: Windy-Webcams (nur Link auf die Windy-Kameraseite, keine Bilder gespeichert, ohne API)
+  - name: 'Bayrischzell Kirche (Windy)'
+    url: https://www.windy.com/webcams/1345819091
+    geprueft_am: 2026-12-19
+  - name: 'Oberes Sudelfeld, 1467 m (Windy)'
+    url: https://www.windy.com/webcams/1462287093
+    geprueft_am: 2026-12-19
   parkplaetze:
   - name: Parkplatz Stocker
     lat: 47.638704239463
@@ -2758,6 +2766,22 @@ gebiete:
     text: 'keine: Langlaufen in Kitzbühel ist kostenlos (70 km Loipen); bei der Sportloipe am Golfplatz Schwarzsee auch kostenloses Parken'
     url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
     geprueft_am: 2026-11-28
+  # Handrecherche 19.12.2026 (Ludwig): kitzbuehel.com/aktivitaeten/langlaufen nennt den Parkplatz am Golfplatz als zentralen
+  # Einstieg und die Sportloipe dort als taeglich bis 21 Uhr beleuchtet. Lage nur ungefaehr (Kartenpunkt), Name und Adresse
+  # Golfweg Schwarzsee 35, 6370 Kitzbuehel (Golfclub Kitzbuehel Schwarzsee Reith).
+  parkplaetze:
+  - name: Parkplatz Golfplatz Kitzbühel-Schwarzsee-Reith
+    lat: 47.4465
+    lon: 12.3417
+    gebuehr_text: kostenlos
+    url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
+  beleuchtet:
+  - name: 'Sportloipe am Golfplatz Kitzbühel-Schwarzsee-Reith'
+    zeiten: 'täglich bis 21 Uhr'
+    url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
+    geprueft_am: 2026-12-19
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '118'

@@ -400,3 +400,10 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .sto{pointer-events:none}
 .sto-p{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#1b5fd6;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1.5px #0b2231,0 0 0 9px #1b5fd633}
 .sto-t{position:absolute;left:50%;top:30px;transform:translateX(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--solid);color:var(--ink);border:1px solid var(--ink);font:700 12px/1.4 system-ui,sans-serif}
+/* U57: Merkliste als Link sichern und aus einem Link uebernehmen */
+.sichern,.import{margin-top:14px;padding:14px 18px}
+.sichern h2,.import h2{margin:0 0 6px;font-size:18px}
+.sichern .knoepfe,.import .knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.merklink{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:14px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--glass);color:var(--ink)}
+.importliste{margin:8px 0;padding-left:20px;max-height:320px;overflow:auto}
+.importliste li{padding:3px 0}

@@ -22,7 +22,7 @@ Aus loipe.it ist nichts zu holen: Die Gebietsseiten nennen als Ursprung das Loip
 
 ## 3. Empfehlung in Reihenfolge
 
-1. **Schweiz-Zweitquelle** (Engadin, Davos/Klosters, Goms) über den vorhandenen `myswitzerland`-Adapter: rund 180 Loipen mit Status aus einer von tourinfra unabhängigen Quelle, kleinster Aufwand, Fixture-Test mit Schnappschuss je Seite. Vor dem Öffentlichschalten Nutzungsbedingungen von myswitzerland/infosnow prüfen (Datum 28.11. nur „geprüft“, Erlaubnis `ausstehend`) und Erlaubnismail als Eintrag im Doc „Loipenblick Mail-Ausgang“.
+1. **Schweiz-Zweitquelle** (Engadin, Davos/Klosters, Goms) über den vorhandenen `myswitzerland`-Adapter: rund 170 Loipen mit Status über einen anderen Abrufweg (**nicht** unabhängiger Datenbestand, siehe Nachtrag 19.12.), kleinster Aufwand, Fixture-Test mit Schnappschuss je Seite. Vor dem Öffentlichschalten Nutzungsbedingungen von myswitzerland/infosnow prüfen (Datum 28.11. nur „geprüft“, Erlaubnis `ausstehend`) und Erlaubnismail als Eintrag im Doc „Loipenblick Mail-Ausgang“.
 2. **Chiemgau**: Entscheidung Stefan, ob die Gemeindeseiten als Ersatz gelten. Davor Antwort Greensolutions abwarten.
 3. **Bayerischer Wald, Fichtelgebirge**: kein sauberer Zweitweg; Risiko bleibt an tourinfra hängen. Für den Notfall bleiben Handdaten ohne Status und Loipenportal.
 4. loipe.it weiter nicht anbinden (siehe PR #234).
@@ -41,3 +41,10 @@ Anlass: Stefan fand die Jachental-Loipe (`toelzer-land.de/a-jachental-loipe`) au
 ## 5. Grenze dieses Abgleichs
 
 Geprüft wurden nur Gebiete, die schon als Lücke bekannt waren (Abschnitt 2). **Nicht geprüft:** alle Orte, für die wir einen Status haben, der aber nicht der beste ist (z. B. Handloipen wie Jachenau, Oberaudorf, Kiefersfelden) und alle Tourismusseiten, die loipe.it nennt. Das ist ein eigener Durchgang (siehe Projektplan).
+
+## 6. Nachtrag 19.12.2026: gebaut (nur_test)
+
+- **Korrektur zu Abschnitt 2/3:** Die Schweiz-Seiten sind kein unabhängiger Datenbestand. Alle 171 Loipen von Engadin (102 Namen), Davos (19), Klosters (10) und Goms (40) tragen dieselben Namen wie die tourinfra-Quellen, und die Goms-Seite nennt green-solutions.info als Quelle. Der Zweitweg mindert nur, dass wir den Abruf bei `module.tourinfra.com` nicht allein tragen; fällt Greensolutions am Ursprung aus oder widerspricht, trifft es beide Wege. Siehe [greensolutions-abhaengigkeit-2026-12-16.md](greensolutions-abhaengigkeit-2026-12-16.md).
+- **P70 Schweiz-Zweitweg:** Quelle `myswitzerland-zweitweg` (vorhandener Adapter, vier Ortsseiten, Rang 5, `nur_test`, Stand laut Quelle ohne Schätzung). Jede Loipe hat einen tourinfra-Eintrag und erscheint als „auch bei“. Test `tests/test_toelzerland_schweiz.py`, Schnappschüsse `tests/fixtures/myswitzerland-zweitweg/2026-12-19/`.
+- **P58 Tölzer Land:** Adapter `toelzerland`, zuerst nur die Jachental-Loipe (27,3 km, Status „Geschlossen“, kein Datum, `offen_beleg: pflicht`, `nur_test`). Die Handloipe der Gemeinde Jachenau steht jetzt auf Rang 9 und geht bei der Dublette zurück. Weitere Seiten der Sitemap kommen in `config.seiten` dazu, sobald Stefan es will. Schnappschuss `tests/fixtures/toelzerland/2026-12-19/`.
+- **Nicht gebaut:** Chiemgau (macht Nina, `chiemgau-web`).

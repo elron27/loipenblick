@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /ServiceInterface/
+Disallow: /data/
+Allow: /data/_toelzerland/mediadb/
+Allow: /data/_toelzerland/sitemaps/
+
+User-agent: TurnitinBot
+Disallow: /
+User-agent: SEOkicks-Robot
+Disallow: /
+User-agent: SimplePie
+Disallow: /
+User-agent: Speedy
+Disallow: /
+User-agent: jobs.de-Robot
+Disallow: /
+
+Sitemap: https://www.toelzer-land.de/data/_toelzerland/sitemaps/de.xml
+Sitemap: https://www.toelzer-land.de/data/_toelzerland/sitemaps/en.xml
+Sitemap: https://www.toelzer-land.de/data/_toelzerland/sitemaps/fr.xml
+Sitemap: https://www.toelzer-land.de/data/_toelzerland/sitemaps/it.xml
+Sitemap: https://www.toelzer-land.de/data/_toelzerland/sitemaps/nl.xml
