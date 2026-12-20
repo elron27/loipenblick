@@ -20,8 +20,9 @@ a) wenn eine zweite, unabhaengige Quelle dieselbe Loipe ebenfalls offen oder ein
 b) wenn die Loipe mehr als HOEHE_TOLERANZ_M ueber der Station liegt (eine Talstation sagt nichts ueber Hochlagen),
 c) wenn die Loipe laut Namen beschneit ist (technischer Schnee wie bei Snowfarming).
 
-Unplausibel heisst nach E-23: Die Seite zeigt die Loipe geschlossen, mit dem Wortlaut der Quelle und dem
-Grund. In der Datenbank bleibt der Rohwert stehen, die Pruefung laeuft nur beim Erzeugen der Seite.
+Unplausibel heisst seit 19.12.2026 (Stefan, ersetzt E-23 "geschlossen"): Die Seite zeigt die Loipe "fraglich"
+(Status unbekannt, grau mit Fragezeichen), mit dem Wortlaut der Quelle und dem Grund. Sie zaehlt nicht als befahrbar,
+Push und Abo melden die Oeffnung nicht. In der Datenbank bleibt der Rohwert stehen, die Pruefung laeuft nur beim Erzeugen der Seite.
 """
 
 import re
@@ -92,14 +93,41 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     return ergebnis
 
 
-def anwenden(d: dict, gruende_liste: list[str]) -> bool:
-    """E-23: unplausibel = geschlossen. Der Wortlaut der Quelle bleibt als status_laut_quelle sichtbar."""
+WARM_AB_GRAD = 10  # AK 9: ab dieser Tageshoechsttemperatur gilt eine Loipe ohne Meldung als geschlossen (einstellbar)
+WARM_SCHNEE_BIS_CM = 30  # AK 9: liegen an der Station mehr, uebersteht die Loipe einen warmen Tag
+
+
+def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime, *, sonder: dict | None = None,
+                 name: str = "", loipe_hoehe_m: float | None = None, station_hoehe_m: float | None = None) -> list[str]:
+    """D19 AK 9 (Stefan 19.12.2026): Meldet die Quelle keinen Zustand und spricht das Wetter klar dagegen (Station in
+    passender Hoehe misst 0 cm ohne Neuschnee, oder heute werden es WARM_AB_GRAD Grad oder mehr), ist die Loipe
+    geschlossen. Sonderloipen und beschneite Loipen sind ausgenommen."""
+    if sonder or BESCHNEIT.search(name or ""):
+        return []
+    ergebnis = []
+    hochlage = (loipe_hoehe_m is not None and station_hoehe_m is not None
+                and loipe_hoehe_m - station_hoehe_m > HOEHE_TOLERANZ_M)
+    if schnee and not hochlage:
+        grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None)
+        if grund:
+            ergebnis.append(grund)
+    viel_schnee = bool(schnee and not hochlage and (schnee.get("schneehoehe_cm") or 0) >= WARM_SCHNEE_BIS_CM)
+    if tmax_heute is not None and tmax_heute >= WARM_AB_GRAD and not viel_schnee:
+        ergebnis.append(f"Heute werden es bis {round(tmax_heute):+d} °C")
+    return ergebnis
+
+
+def anwenden(d: dict, gruende_liste: list[str], vor_ort_geschlossen: bool = False) -> bool:
+    """D19 AK 8 (19.12.2026): unplausibel = fraglich (unbekannt), nicht geschlossen; eine geringe Chance auf offen
+    soll niemanden wegschicken. Nur wenn ein Bericht vor Ort die Loipe geschlossen meldet (Regel 3), zeigt die Seite
+    geschlossen, denn dafuer gibt es einen Beleg. Der Wortlaut der Quelle bleibt als status_laut_quelle sichtbar."""
     if not gruende_liste:
         return False
+    neu = Status.GESCHLOSSEN.value if vor_ort_geschlossen else Status.UNBEKANNT.value
     d["status_laut_quelle"] = d["status"]
-    d["status"] = Status.GESCHLOSSEN.value
+    d["status"] = neu
     for feld in ("status_klassisch", "status_skating"):
         if d.get(feld) in BEFAHRBAR:
-            d[feld] = Status.GESCHLOSSEN.value
+            d[feld] = neu
     d["unplausibel"] = gruende_liste
     return True

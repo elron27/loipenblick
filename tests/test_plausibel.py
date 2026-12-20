@@ -80,7 +80,7 @@ def test_d19_offen_ohne_beleg_bei_0_cm_wird_geschlossen(session):
     w.loipe(g, "Langlaufen: Ginzling Loipe")
     daten = baue(session, JETZT, CONFIG_DIR)
     l = loipen_nach_name(daten)["Langlaufen: Ginzling Loipe"]
-    assert l["status"] == Status.GESCHLOSSEN.value
+    assert l["status"] == Status.UNBEKANNT.value
     assert l["status_laut_quelle"] == Status.OFFEN.value
     assert l["unplausibel"] == ["Station Mayrhofen misst am 19.11. 0 cm Schnee, kein Neuschnee in 72 Stunden, heute bis +8 °C"]
     assert daten["index"]["kennzahlen"]["unplausibel"] == 1
@@ -119,8 +119,8 @@ def test_d19_meldung_aelter_als_7_tage_wird_geschlossen(session):
     w.loipe(g, "L1 Samnaun Dorf (2 km)", "myswitzerland", 2,
             stand=datetime(2026, 10, 15, 15, 5, tzinfo=BERLIN), km=1.5)
     l = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["L1 Samnaun Dorf (2 km)"]
-    assert l["status"] == Status.GESCHLOSSEN.value
-    assert l["status_klassisch"] == Status.GESCHLOSSEN.value
+    assert l["status"] == Status.UNBEKANNT.value
+    assert l["status_klassisch"] == Status.UNBEKANNT.value
     assert l["unplausibel"] == ["Die Meldung der Quelle ist vom 15.10.2026, älter als 7 Tage"]
 
 
@@ -172,7 +172,7 @@ def test_d19_seite_zeigt_meldung_und_grund(session, tmp_path):
     assert index["kennzahlen"]["unplausibel"] == 1
     js = (STATIC / "app.js").read_text(encoding="utf-8")
     assert 'id="unplausibel"' in js and "plausiBadge(l)" in js
-    assert "Wir zeigen sie deshalb geschlossen" in js
+    assert '"als fraglich"' in js
 
 
 @pytest.mark.req("D19", ak=5)
@@ -255,11 +255,11 @@ def test_d19_veraltete_zweite_quelle_bestaetigt_nicht(session):
     zweit = w.loipe(g, "Sulztal Loipe Gries", "oetztal-detail", 4)
     zweit.zustaende[-1].zuletzt_bestaetigt_at = JETZT - timedelta(days=3)  # Quelle fuehrt die Loipe nicht mehr
     session.flush()
-    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Sulztal Loipe Gries"]["status"] == Status.GESCHLOSSEN.value
+    assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))["Sulztal Loipe Gries"]["status"] == Status.UNBEKANNT.value
 
 
 @pytest.mark.req("D19", ak=7)
-@pytest.mark.parametrize("hoechster_punkt, erwartet", [(1659, "offen"), (1200, "geschlossen"), (None, "geschlossen")])
+@pytest.mark.parametrize("hoechster_punkt, erwartet", [(1659, "offen"), (1200, "unbekannt"), (None, "unbekannt")])
 def test_d19_hochlage_ueber_der_station(session, hoechster_punkt, erwartet):
     """Gebiet oetztal: Station Umhausen liegt laut config/gebiete.yaml auf 1035 m."""
     w = Welt(session)
@@ -278,7 +278,7 @@ def test_d19_beschneite_loipe_ist_ausgenommen(session):
     w.loipe(g, "Kurzer Grund")
     loipen = loipen_nach_name(baue(session, JETZT, CONFIG_DIR))
     assert loipen["Schönachtal Loipe - Beleuchtet und Beschneit"]["status"] == Status.OFFEN.value
-    assert loipen["Kurzer Grund"]["status"] == Status.GESCHLOSSEN.value
+    assert loipen["Kurzer Grund"]["status"] == Status.UNBEKANNT.value
 
 
 def test_d19_alle_schneestationen_haben_eine_hoehe():
@@ -312,3 +312,57 @@ def test_d19_merkmal_kunstschnee_ist_ausgenommen(session):
     l.merkmale = ["kunstschnee"]
     session.flush()
     assert loipen_nach_name(baue(session, JETZT, CONFIG_DIR))[l.name]["status"] == Status.OFFEN.value
+
+
+@pytest.mark.req("D19", ak=8)
+def test_d19_unplausibel_heisst_fraglich_nicht_geschlossen(session):
+    """19.12.2026 (Stefan): bei geringer Chance auf offen nicht als geschlossen markieren, sondern grau "Fraglich"."""
+    w = Welt(session)
+    g = w.gebiet("mayrhofen")
+    w.loipe(g, "Langlaufen: Ginzling Loipe", km=None)
+    daten = baue(session, JETZT, CONFIG_DIR)
+    l = loipen_nach_name(daten)["Langlaufen: Ginzling Loipe"]
+    assert l["status"] == Status.UNBEKANNT.value and l["status_laut_quelle"] == Status.OFFEN.value
+    assert l["gespurt_km"] is None  # nicht "0 km, Loipe geschlossen"
+    k = daten["index"]["kennzahlen"]
+    assert k["unplausibel"] == 1 and k["geschlossen"] == 0 and k["offen"] == 0
+    js = (STATIC / "app.js").read_text(encoding="utf-8")
+    assert '(l && l.unplausibel && s === "unbekannt" ? "Fraglich" : WORT[s])' in js
+
+
+@pytest.mark.req("D19", ak=9)
+@pytest.mark.parametrize("schnee_cm, tmax, erwartet", [(0.0, 3.0, "geschlossen"), (20.0, 11.0, "geschlossen"),
+                                                       (40.0, 11.0, "unbekannt"), (20.0, 3.0, "unbekannt"),
+                                                       (None, None, "unbekannt")])
+def test_d19_keine_meldung_und_wetter_dagegen_ist_geschlossen(session, schnee_cm, tmax, erwartet):
+    """Stefan 19.12.2026 (Loipe 3088 Schiederhof): ohne Meldung und ohne Schnee oder bei 10 Grad geht nichts."""
+    w = Welt(session)
+    g = w.gebiet("gebiet", schnee_cm=schnee_cm, messtag=HEUTE if schnee_cm is not None else None, tmax=tmax)
+    w.loipe(g, "Langlauf-Rundkurs Schiederhof", "bayerwald", 1, status="unbekannt")
+    daten = baue(session, JETZT, CONFIG_DIR)
+    l = loipen_nach_name(daten)["Langlauf-Rundkurs Schiederhof"]
+    assert l["status"] == erwartet
+    assert daten["index"]["kennzahlen"]["ohne_meldung"] == (1 if erwartet == "geschlossen" else 0)
+    if erwartet == "geschlossen":
+        assert l["ohne_meldung"] and l["gespurt_km"] == 0.0
+
+
+
+@pytest.mark.req("D19", ak=8)
+@pytest.mark.parametrize("feld, status, erwartet", [
+    ("unplausibel", "unbekannt", ["Fraglich", "als fraglich", "hinweise.html#zustand"]),
+    ("unplausibel", "geschlossen", ["Ein Bericht vor Ort meldet sie geschlossen"]),
+    ("ohne_meldung", "geschlossen", ["keine Meldung", "meldet für diese Loipe keinen Zustand", "Heute werden es bis +11 °C"]),
+])
+def test_d19_statische_loipenseite_wie_app(feld, status, erwartet):
+    """Zweitpruefung PR #262: die statische Loipenseite sagte weiter "geschlossen, bis die Quelle es belegt"."""
+    from jinja2 import ChainableUndefined, Environment, FileSystemLoader
+    from loipen.generator import VORLAGEN
+    env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=True, undefined=ChainableUndefined)
+    l = {"status": status, "quelle": {"name": "Q"}, "sonder": None, "veraltet": False,
+         feld: ["Heute werden es bis +11 °C"]}
+    html = env.get_template("loipe.html.j2").render(l=l, wort={"unbekannt": "Unbekannt"}.get(status, "Geschlossen"),
+                                                    status_quelle="Offen", symbol="", kacheln=[], g={"name": "G"})
+    for text in erwartet:
+        assert text in html
+    assert "bis die Quelle es belegt" not in html
