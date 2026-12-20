@@ -21,11 +21,14 @@ a{color:var(--cy)}
 .suche input,.filter select,.filter input,.ortsuche input,.feld input,.feld textarea{border-color:color-mix(in srgb,var(--ink) 52%,transparent)!important}
 p,li{text-wrap:pretty}
 .fine{font-size:13px;color:var(--mute)}
-/* Mac-Ruckeln: Hintergrund als eigene feste Ebene statt background-attachment:fixed, Glas ohne backdrop-filter (jeder Scroll-Schritt malte sonst Unschärfe und Hintergrund neu) */
+/* Mac-Ruckeln: Hintergrund als eigene feste Ebene statt background-attachment:fixed. Die Glas-Unschärfe bleibt, ausser auf dem Mac (html.mac, siehe index.html): dort malte sie bei jedem Scroll-Schritt alles neu. */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 90% -10%,#1d9bd433,transparent 60%),radial-gradient(700px 500px at -10% 35%,#12a38a22,transparent 60%)}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px)}
+html.mac .glass,html.mac header.top{backdrop-filter:none;-webkit-backdrop-filter:none}
 /* Kopf */
-header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 98%,transparent);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+@media (min-width:980px){header.top{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
+html.mac header.top{background:color-mix(in srgb,var(--bg) 98%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
 header .in{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7fd6ff,#7af0d0);display:grid;place-items:center}
