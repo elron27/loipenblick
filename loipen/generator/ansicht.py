@@ -64,8 +64,8 @@ def _abgeleitet(l: dict, feld: str) -> str | None:
     return (l.get("abgeleitet") or {}).get(feld)
 
 
-def kacheln(l: dict) -> list[dict]:
-    """Die acht Kacheln unter dem Namen, Beschriftungen und Ersatztexte wie in der App."""
+def kacheln(l: dict, g: dict | None = None) -> list[dict]:
+    """Die acht Kacheln unter dem Namen (mit Gebiet: neun, zuletzt die Loipengebuehr), Texte wie in der App."""
     netz = "Netz aus mehreren Loipen" if l.get("loipennetz") else "keine Angabe"
     k = []
 
@@ -89,6 +89,8 @@ def kacheln(l: dict) -> list[dict]:
         _abgeleitet(l, "rundkurs"), _von(l, "rundkurs"))
     add("Flutlicht", "keine Angabe" if l.get("nachtloipe") is None else "ja" if l["nachtloipe"] else "nein",
         _abgeleitet(l, "nachtloipe"), _von(l, "nachtloipe"))
+    if g is not None:
+        add("Loipengebühr", gebuehr_wert(g))
     return k
 
 
@@ -136,11 +138,37 @@ def details(l: dict, merkmale: dict[str, str]) -> dict | None:
             "einstiege": einstiege, "herkunft": herkunft}
 
 
-def anreise(l: dict, g: dict) -> list[dict]:
-    """Eintraege der Anreise wie anreiseHtml in app.js: {titel, text, link, link_text}."""
+IK = {
+    "auto": '<path d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/>',
+    "bus": '<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+    "park": '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
+    "ski": '<path d="M4 19l15-6M5 15l15-6"/><circle cx="16.5" cy="5" r="1.4"/>',
+    "schule": '<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/>',
+    "nav": '<path d="M12 3l7 17-7-4-7 4z"/>',
+    "fahrplan": '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    "web": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.4 3 13.6 0 17M12 3.5c-3 3.4-3 13.6 0 17"/>',
+    "vig": '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M8 9h8M8 12h8M8 15h4"/>',
+}
+
+
+def ik(name: str) -> str:
+    return ('<svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IK[name]}</svg>')
+
+
+def gebuehr_wert(g: dict) -> str:
+    gb = g.get("loipengebuehr") or {}
+    return gb.get("text") or (f"{zahl(gb['eur'], 2)} €" if gb.get("eur") is not None else "Gebühr unbekannt")
+
+
+def anreise(l: dict, g: dict) -> dict:
+    """Anreise wie anreiseHtml in app.js, gegliedert in Auto, Bus und Bahn, Ausruestung.
+
+    Jede Zeile: {icon, titel, text, knoepfe: [(url, text, icon)]}. Die Loipengebuehr steht nicht mehr hier,
+    sondern als Kachel oben (kacheln mit Gebiet)."""
     nav = lambda lat, lon: f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}"
     oev = lambda lat, lon: nav(lat, lon) + "&travelmode=transit"
-    e = []
+    auto = []
     p = l.get("parken") or []
     for x in p:
         gebuehr = x.get("gebuehr_text") or (f"{zahl(x['gebuehr_eur_tag'], 2)} € pro Tag" if x.get("gebuehr_eur_tag") is not None
@@ -156,25 +184,29 @@ def anreise(l: dict, g: dict) -> list[dict]:
             teile.append("im Gebiet" + (f", {x['fuss_min']} min zu Fuß zu den Loipen" if x.get("fuss_min") is not None else ""))
         if x.get("quelle") == "OpenStreetMap":
             teile.append("laut OpenStreetMap, nicht von der Loipenquelle bestätigt")
-        e.append({"titel": x.get("name"), "text": " · ".join(teile), "link": nav(x["lat"], x["lon"]) if x.get("lat") is not None else None,
-                  "link_text": "Navigation"})
+        auto.append({"icon": "park", "titel": x.get("name"), "text": " · ".join(teile),
+                     "knoepfe": [(nav(x["lat"], x["lon"]), "Navigation", "nav")] if x.get("lat") is not None else []})
     if not p:
-        e.append({"titel": None, "text": None, "kurz": "Parkplatz", "wert": "noch keiner bekannt"})
+        auto.append({"icon": "park", "titel": "Parkplatz", "text": "noch keiner bekannt", "knoepfe": []})
         if l.get("lat") is not None:
-            e.append({"titel": "Start der Loipe", "text": None, "link": nav(l["lat"], l["lon"]), "link_text": "Navigation"})
+            auto.append({"icon": "nav", "titel": "Start der Loipe", "text": None, "knoepfe": [(nav(l["lat"], l["lon"]), "Navigation", "nav")]})
     pg = g.get("parken_gebiet")
     if pg and pg.get("text"):
-        e.append({"titel": "Parken im Gebiet", "text": pg["text"], "link": pg.get("url"), "link_text": "Quelle"})
+        auto.append({"icon": "park", "titel": "Parken im Gebiet", "text": pg["text"],
+                     "knoepfe": [(pg["url"], "Quelle", "web")] if pg.get("url") else []})
     if g.get("grenzinfo"):
-        e.append({"titel": None, "text": None, "kurz": "Vignette", "wert": g["grenzinfo"]})
-    gb = g.get("loipengebuehr") or {}
-    e.append({"titel": None, "text": None, "kurz": "Loipengebühr",
-              "wert": gb.get("text") or (f"{zahl(gb['eur'], 2)} €" if gb.get("eur") is not None else "Gebühr unbekannt")})
-    for s in (g.get("haltestellen") or [])[:2]:
+        auto.append({"icon": "vig", "titel": "Vignette", "text": g["grenzinfo"], "knoepfe": []})
+    oev_z = []
+    hs = (g.get("haltestellen") or [])[:2]
+    for s in hs:
         t = f"Haltestelle ({s.get('art') or 'ÖPNV'})" + (f" · {s['fuss_min']} min zu Fuß zur Loipe" if s.get("fuss_min") is not None else "") \
             + (" · laut OpenStreetMap" if s.get("herkunft") == "osm" else "")
-        e.append({"titel": s["name"], "text": t, "link": oev(s["lat"], s["lon"]), "link_text": "Fahrplan"})
-    for v in (g.get("verleih") or [])[:2]:
+        oev_z.append({"icon": "bus", "titel": s["name"], "text": t, "knoepfe": [(oev(s["lat"], s["lon"]), "Fahrplan", "fahrplan")]})
+    if not hs:
+        oev_z.append({"icon": "bus", "titel": "Haltestelle", "text": "keine bekannt", "knoepfe": []})
+    ausr = []
+    vl = (g.get("verleih") or [])[:2]
+    for v in vl:
         t = []
         if v.get("fuss_min") is not None:
             t.append(f"{v['fuss_min']} min zu Fuß")
@@ -184,9 +216,27 @@ def anreise(l: dict, g: dict) -> list[dict]:
             t.append("Skigeschäft, Verleih nicht bestätigt")
         if v.get("herkunft") == "osm":
             t.append("laut OpenStreetMap")
-        link = (v["url"], "Website") if v.get("url") else (nav(v["lat"], v["lon"]), "Navigation") if v.get("lat") is not None else (None, None)
-        e.append({"titel": v["name"], "text": "Skiverleih" + (" · " + " · ".join(t) if t else ""), "link": link[0], "link_text": link[1]})
-    return e
+        k = []
+        if v.get("url"):
+            k.append((v["url"], "Website", "web"))
+        if v.get("lat") is not None:
+            k.append((nav(v["lat"], v["lon"]), "Navigation", "nav"))
+        ausr.append({"icon": "schule" if "schule" in v["name"].lower() else "ski", "titel": v["name"],
+                     "text": "Skiverleih" + (" · " + " · ".join(t) if t else ""), "knoepfe": k})
+    if p:
+        n0 = p[0].get("name") or ""
+        kurz_auto = n0 if n0.lower().startswith("parkplatz") else f"Parkplatz {n0}"
+        m = p[0].get("entfernung_m")
+        if m is not None:
+            kurz_auto += ", " + ("am Start" if m < 50 else f"{round(m)} m" if m < 1000 else f"{zahl(m / 1000)} km")
+        gk = (f"{zahl(p[0]['gebuehr_eur_tag'], 2)} € pro Tag" if p[0].get("gebuehr_eur_tag") is not None else p[0].get("gebuehr_text") or "")
+        gk = gk if len(gk) <= 28 else ""
+        kurz_auto += f", {gk}" if gk else ""
+    else:
+        kurz_auto = "Parkplatz: noch keiner bekannt"
+    kurz_oev = "Bus: " + ", ".join(s["name"] for s in hs) if hs else "Haltestelle: keine bekannt"
+    return {"auto": auto, "oev": oev_z, "ausruestung": ausr, "anz_auto": len(p) or (1 if l.get("lat") is not None else 0),
+            "anz_oev": len(hs), "anz_ausr": len(vl), "kurz_auto": kurz_auto, "kurz_oev": kurz_oev}
 
 
 def historie(l: dict) -> list[dict]:

@@ -407,3 +407,21 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .merklink{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:14px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);background:var(--glass);color:var(--ink)}
 .importliste{margin:8px 0;padding-left:20px;max-height:320px;overflow:auto}
 .importliste li{padding:3px 0}
+/* Anreise (Konzept A Desktop / D Handy, 20.12.2026): Auto und Bus/Bahn getrennt, Ausruestung eigener Block */
+.ik{flex:none}
+.zeile{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.zeile .chip{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--cy) 16%,transparent);color:var(--cy)}
+.zeile .t{flex:1;min-width:0}.zeile .t b,.zeile .t .fine{display:block}
+.zeile .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.fakten{display:none;flex-direction:column;gap:6px;padding:14px 16px;margin:0 0 8px}.fakten span{display:flex;gap:8px;align-items:center}.fakten .ik{color:var(--cy)}
+.agr{display:grid;gap:8px}
+details.agruppe{padding:0}details.agruppe>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;font-weight:700;cursor:pointer;list-style:none}
+details.agruppe>summary::-webkit-details-marker{display:none}details.agruppe>summary .ik{color:var(--cy)}
+details.agruppe>summary .z{margin-left:auto;font-weight:400;color:var(--mute);font-size:14px}
+details.agruppe>ul.plain{padding:0 10px 10px}
+@media(max-width:759px){.fakten{display:flex}.zeile{flex-wrap:wrap}.zeile .bt{width:100%;justify-content:stretch}.zeile .bt .btn{flex:1}.ausr-h{display:none}#ausruestung{margin-top:8px}}
+@media(min-width:760px){
+ .agr{grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ details.agruppe.glass{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+ details.agruppe>summary{pointer-events:none;padding:0 0 8px;font-size:16px}details.agruppe>summary .z{display:none}details.agruppe>ul.plain{padding:0}
+}

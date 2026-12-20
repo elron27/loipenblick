@@ -684,33 +684,38 @@ function listeGruppiert(liste) {
 }
 
 /* Rahmendaten des Gebiets: Loipen und km gesamt, davon offen; was die Quellen nicht nennen, steht als unbekannt da */
-function rahmenHtml(z) {
+function rahmenHtml(z, g) {
   return '<div class="kv" id="rahmen"><div class="glass"><small>Loipen offen</small><b>' + z.offen + " von " + z.n + "</b></div>" +
     '<div class="glass"><small>km offen</small><b>' + (z.mitLaenge ? zahl(z.kmOffen) + " von " + zahl(z.km) + " km" : "unbekannt") + "</b>" + (z.offenOhneLaenge ? '<span class="fine">+ ' + z.offenOhneLaenge + " offene ohne Längenangabe</span>" : "") + "</div>" +
     '<div class="glass"><small>Gespurt laut Quelle</small><b>' + (z.mitGespurt ? zahl(z.gespurt) + " km" : z.offen ? "keine Angabe" : "0 km") + "</b></div>" +
-    '<div class="glass"><small>Länge bekannt</small><b>' + z.mitLaenge + " von " + z.n + " Loipen</b></div></div>" +
+    '<div class="glass"><small>Länge bekannt</small><b>' + z.mitLaenge + " von " + z.n + " Loipen</b></div>" + (g ? '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(gebuehrWort(g)) + "</b></div>" : "") + "</div>" +
     (z.netz ? '<p class="fine" id="nurgezaehlt">' + z.netz + " Loipe" + (z.netz > 1 ? "n" : "") + " kennt die Quelle nur als Zahl im Bericht („x von y Loipen offen“), ohne Namen und Länge.</p>" : "") +
     (z.sonder ? '<p class="fine">Dazu ' + z.sonder + " offene Sonderloipe" + (z.sonder > 1 ? "n" : "") + " (Snowfarming, Opening, Gletscher oder nur für Gruppen), nicht mitgezählt.</p>" : "");
 }
+function anreiseGebiet(g) {
+  var a = "", hs = g.haltestellen || [], vl = g.verleih || [], pl = g.parkplaetze || [];
+  a += pl.length ? pl.map(function (p) { return zeile("park", p.name, "Gebühr: " + (p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : ""), knopf(navLink(p.lat, p.lon), "Navigation", "nav")); }).join("") :
+    (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? zeile("park", "Parkplätze", "bei den einzelnen Loipen") : (g.parken_gebiet ? "" : zeile("park", "Parkplätze", "noch nicht erfasst")));
+  a += parkenGebietHtml(g);
+  if (g.grenzinfo) a += zeile("vig", "Vignette", g.grenzinfo, "", ' id="vignette"');
+  var einzeln = !pl.length && g.loipen.some(function (l) { return l.parken && l.parken.length; });
+  var k = einzeln ? "Parkplätze: bei den einzelnen Loipen" : pl.length ? parkName(pl[0]) + (parkGebuehrKurz(pl[0]) ? ", " + parkGebuehrKurz(pl[0]) : "") : g.parken_gebiet && g.parken_gebiet.text ? "Parken: " + g.parken_gebiet.text : "Parkplatz: noch nicht erfasst";
+  return anreiseBereich({auto: a, autoAnz: pl.length || (g.parken_gebiet && g.parken_gebiet.text ? 1 : 0), oev: hs.length ? hs.map(haltestelleHtml).join("") : zeile("bus", "Haltestelle", "keine bekannt"), oevAnz: hs.length,
+    ausr: vl.length ? vl.map(verleihHtml).join("") : zeile("ski", "Skiverleih", "keiner bekannt"), ausrAnz: vl.length, kurzAuto: k, kurzOev: kurzOev(hs)});
+}
+function hundeBlock(g) { var h = hundeBeleuchtungHtml(g); return h ? '<ul class="plain" id="gebietsinfo">' + h + "</ul>" : ""; }
 function seiteGebiet(slug) {
   var g = S.gebiete.filter(function (x) { return x.slug === slug; })[0];
   if (!g) { view.innerHTML = '<p class="leer glass">Dieses Gebiet gibt es nicht. <a href="#/loipen">Zur Liste</a></p>'; return; }
   var z = kmZahlen(g.loipen), gesamt = z.km, ohneLaenge = z.n - z.mitLaenge;
-  var gebuehr = g.loipengebuehr || {};
   var andere = Object.keys(g.namen || {}).map(function (k) { return g.namen[k]; }).filter(function (n) { return n && n !== g.name; });
   var ohneZustand = g.loipen.length && g.loipen.every(function (l) { return l.ohne_zustand; });
   var h = "<h1>" + esc(g.name) + neuschneeBadge(g) + "</h1>" + (andere.length ? '<p class="fine">auch: ' + esc(andere.join(", ")) + "</p>" : "") +
     '<p class="fine">' + esc([g.region_name, gruppeName(g)].filter(Boolean).join(" · ")) + " · " + g.loipen.length + " Loipen" + (gesamt > 0 ? ", zusammen " + zahl(gesamt) + " km" + (ohneLaenge ? " (Länge von " + ohneLaenge + " Loipe" + (ohneLaenge > 1 ? "n" : "") + " unbekannt)" : "") : ", Länge noch unbekannt") + " · <a href=\"" + esc(safeUrl(g.tourist_url)) + '" rel="noopener">Touristeninformation</a></p>' +
     (g.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(g.nur_test) + "</p>" : "") +
-    rahmenHtml(z) + lmPlatz("g:" + g.slug) + '<h2 class="sec">Schnee</h2>' + schneeHtml(g) + '<p class="fine"><a href="#/statistik?gebiet=' + esc(g.slug) + '">Saisonstatistik für ' + esc(g.name) + "</a></p>" + '<h2 class="sec">Vorhersage</h2>' + vorhersageHtml(g) +
+    rahmenHtml(z, g) + lmPlatz("g:" + g.slug) + '<h2 class="sec">Schnee</h2>' + schneeHtml(g) + '<p class="fine"><a href="#/statistik?gebiet=' + esc(g.slug) + '">Saisonstatistik für ' + esc(g.name) + "</a></p>" + '<h2 class="sec">Vorhersage</h2>' + vorhersageHtml(g) +
     (ohneZustand ? '<p class="hinweis glass">Die Quelle für dieses Gebiet meldet keinen Loipenzustand, nur Lage und Länge. Den aktuellen Zustand kennt die Touristeninformation.</p>' : "") +
-    '<h2 class="sec">Anreise</h2><ul class="plain">' +
-    (g.grenzinfo ? '<li class="glass vignette"><span>Vignette</span><b>' + esc(g.grenzinfo) + "</b></li>" : "") +
-    '<li class="glass"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>" +
-    (g.parkplaetze.length ? g.parkplaetze.map(function (p) { return '<li class="glass"><span><b>' + esc(p.name) + "</b><br><span class=\"fine\">Gebühr: " + esc(p.gebuehr_text || (p.gebuehr_eur_tag != null ? zahl(p.gebuehr_eur_tag, 2) + " € pro Tag" : "unbekannt")) + (p.geschaetzt ? " · Lage ungefähr (Loipenstart)" : "") + '</span></span><a class="btn" href="' + esc(navLink(p.lat, p.lon)) + '" rel="noopener">Navigation</a></li>'; }).join("") : (g.loipen.some(function (l) { return l.parken && l.parken.length; }) ? '<li class="glass"><span>Parkplätze</span><b>bei den einzelnen Loipen</b></li>' : (g.parken_gebiet ? "" : '<li class="glass"><span>Parkplätze</span><b>noch nicht erfasst</b></li>'))) + parkenGebietHtml(g) +
-    (g.haltestellen.length ? g.haltestellen.map(haltestelleHtml).join("") : '<li class="glass"><span>Haltestelle</span><b>keine bekannt</b></li>') +
-    ((g.verleih || []).length ? g.verleih.map(verleihHtml).join("") : '<li class="glass"><span>Skiverleih</span><b>keiner bekannt</b></li>') +
-    hundeBeleuchtungHtml(g) + "</ul>" + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>" +
+    anreiseGebiet(g) + hundeBlock(g) + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>" +
     (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("g:" + g.slug, "eine Loipe im Gebiet " + g.name) + pushBlock([], g) : "");
   view.innerHTML = h;
   lmLaden();
@@ -844,9 +849,28 @@ function detailsHtml(l) {
     return '<li class="glass"><span><b>Weiterer Einstieg</b><br><span class="fine">' + esc([e.ort, e.detail].filter(Boolean).join(", ")) + "</span></span>" + (e.lat != null ? '<a class="btn" href="' + esc(navLink(e.lat, e.lon)) + '" rel="noopener">Navigation</a>' : "") + "</li>"; }).join("") + "</ul>";
   return h + herkunftText(d, ["hoehenmeter", "hoechster_punkt_m", "tiefster_punkt_m", "dauer_min", "kondition", "technik_note", "merkmale"]);
 }
+/* Anreise-Bereich (Konzept A Desktop / D Handy, Stefan 20.12.2026): Auto und Bus/Bahn getrennt, Ausruestung eigener Block */
+var IK = {
+  auto: '<path d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="18" r=".6"/><circle cx="16.5" cy="18" r=".6"/>',
+  bus: '<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+  park: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
+  ski: '<path d="M4 19l15-6M5 15l15-6"/><circle cx="16.5" cy="5" r="1.4"/>',
+  schule: '<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/>',
+  nav: '<path d="M12 3l7 17-7-4-7 4z"/>',
+  fahrplan: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.4 3 13.6 0 17M12 3.5c-3 3.4-3 13.6 0 17"/>',
+  vig: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M8 9h8M8 12h8M8 15h4"/>'
+};
+function ik(n) { return '<svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IK[n] + "</svg>"; }
+function knopf(href, text, icon) { return '<a class="btn" href="' + esc(href) + '" rel="noopener">' + ik(icon) + text + "</a>"; }
+function zeile(icon, titel, sub, knoepfe, attr) {
+  return "<li class=\"glass zeile\"" + (attr || "") + '><span class="chip">' + ik(icon) + '</span><span class="t"><b>' + esc(titel) + "</b>" + (sub ? '<span class="fine">' + esc(sub) + "</span>" : "") + "</span>" +
+    (knoepfe ? '<span class="bt">' + knoepfe + "</span>" : "") + "</li>";
+}
 /* U49, D24: Haltestellen mit Fussweg, Skiverleih mit Fahrzeit, Webcams nur als Link */
 function haltestelleHtml(s) {
-  return '<li class="glass"><span><b>' + esc(s.name) + '</b><br><span class="fine">Haltestelle (' + esc(s.art || "ÖPNV") + ")" + (s.fuss_min != null ? " · " + s.fuss_min + " min zu Fuß zur Loipe" : "") + (s.herkunft === "osm" ? " · laut OpenStreetMap" : "") + '</span></span><a class="btn" href="' + esc(oevLink(s.lat, s.lon)) + '" rel="noopener">Fahrplan</a></li>';
+  return zeile("bus", s.name, "Haltestelle (" + (s.art || "ÖPNV") + ")" + (s.fuss_min != null ? " · " + s.fuss_min + " min zu Fuß zur Loipe" : "") + (s.herkunft === "osm" ? " · laut OpenStreetMap" : ""),
+    knopf(oevLink(s.lat, s.lon), "Fahrplan", "fahrplan"));
 }
 function verleihHtml(v) {
   var teile = [];
@@ -854,15 +878,31 @@ function verleihHtml(v) {
   if (v.auto_min != null) teile.push(v.auto_min + " min mit dem Auto");
   if (v.verleih_bestaetigt === false) teile.push("Skigeschäft, Verleih nicht bestätigt");
   if (v.herkunft === "osm") teile.push("laut OpenStreetMap");
-  return '<li class="glass"><span><b>' + esc(v.name) + '</b><br><span class="fine">Skiverleih' + (teile.length ? " · " + esc(teile.join(" · ")) : "") + "</span></span>" +
-    (v.url ? '<a class="btn" href="' + esc(safeUrl(v.url)) + '" rel="noopener">Website</a>' : v.lat != null ? '<a class="btn" href="' + esc(navLink(v.lat, v.lon)) + '" rel="noopener">Navigation</a>' : "") + "</li>";
+  /* Website und Navigation, wenn beides bekannt ist (Stefan 20.12.2026) */
+  return zeile(/schule/i.test(v.name) ? "schule" : "ski", v.name, "Skiverleih" + (teile.length ? " · " + teile.join(" · ") : ""),
+    (v.url ? knopf(safeUrl(v.url), "Website", "web") : "") + (v.lat != null ? knopf(navLink(v.lat, v.lon), "Navigation", "nav") : ""));
 }
 /* D26: Parkinfo fuer das ganze Gebiet ohne festen Parkplatz (z. B. Parkticket fuer das Tal), nur wenn bekannt */
 function parkenGebietHtml(g) {
   var pg = g.parken_gebiet;
   if (!pg || !pg.text) return "";
-  return '<li class="glass" id="parken-gebiet"><span><b>Parken im Gebiet</b><br><span class="fine">' + esc(pg.text) + "</span></span>" +
-    (pg.url ? '<a class="btn" href="' + esc(safeUrl(pg.url)) + '" rel="noopener">Quelle</a>' : "") + "</li>";
+  return zeile("park", "Parken im Gebiet", pg.text, pg.url ? knopf(safeUrl(pg.url), "Quelle", "web") : "", ' id="parken-gebiet"');
+}
+/* Eine Gruppe: Symbol, Titel, Anzahl; am Handy zum Aufklappen, am Desktop immer offen */
+function agruppe(id, icon, titel, anz, zeilen, offen) {
+  return '<details class="agruppe glass" id="' + id + '"' + (offen ? " open" : "") + "><summary>" + ik(icon) + "<span>" + titel + '</span><span class="z">' + (anz || "") + '</span></summary><ul class="plain">' + zeilen + "</ul></details>";
+}
+var BREIT = window.matchMedia ? window.matchMedia("(min-width:760px)") : null;
+if (BREIT && BREIT.addEventListener) BREIT.addEventListener("change", function () {
+  if (BREIT.matches) Array.prototype.forEach.call(document.querySelectorAll("details.agruppe"), function (d) { d.open = true; });
+});
+/* o: {auto, autoAnz, oev, oevAnz, ausr, ausrAnz, kurzAuto, kurzOev}; Handy-Kurzzeile oben, Ausruestung als eigener Block */
+function anreiseBereich(o) {
+  var breit = BREIT && BREIT.matches;
+  var kurz = '<p class="fakten glass">' + '<span>' + ik("park") + esc(o.kurzAuto) + "</span>" + '<span>' + ik("bus") + esc(o.kurzOev) + "</span></p>";
+  return '<h2 class="sec">Anreise</h2><div id="anreise" class="anreise">' + kurz + '<div class="agr">' +
+    agruppe("anreise-auto", "auto", "Mit dem Auto", o.autoAnz, o.auto, true) + agruppe("anreise-oev", "bus", "Mit Bus und Bahn", o.oevAnz, o.oev, breit) + "</div></div>" +
+    (o.ausr ? '<h2 class="sec ausr-h">Ausrüstung</h2><div id="ausruestung">' + agruppe("ausruestung-liste", "ski", "Ausrüstung und Skischule", o.ausrAnz, o.ausr, breit) + "</div>" : "");
 }
 /* D25: Hunderegel und beleuchtete Loipen je Gebiet, nur wenn bekannt */
 function hundeBeleuchtungHtml(g) {
@@ -887,26 +927,29 @@ function standHand(g) {
   var aktuell = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;
   return saison < aktuell ? '<p class="fine">Gebühr, Parkplätze und Webcams: Stand Winter ' + saison + "/" + String(saison + 1).slice(2) + ".</p>" : "";
 }
+function parkGebuehrKurz(x) { var t = x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : x.gebuehr_text || ""; return t.length > 28 ? "" : t; }
+function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz " + x.name; }
+function gebuehrWort(g) { var f = g.loipengebuehr || {}; return f.text ? f.text : f.eur != null ? zahl(f.eur, 2) + " €" : "Gebühr unbekannt"; }
+function kurzOev(hs) { return hs.length ? "Bus: " + hs.slice(0, 2).map(function (h) { return h.name; }).join(", ") : "Haltestelle: keine bekannt"; }
 /* P39: Parkplaetze an der Loipe; ohne Parkplatz die Navigation zum Startpunkt */
 function anreiseHtml(l) {
-  var p = l.parken || [], h = '<h2 class="sec">Anreise</h2><ul class="plain" id="anreise">';
-  h += p.map(function (x) {
+  var p = l.parken || [], g = l.gebiet, a = "";
+  a += p.map(function (x) {
     var teile = ["Gebühr: " + (x.gebuehr_text || (x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : (l.keine_angabe && l.keine_angabe.parkgebuehr ? "Quelle nennt keine Gebühr, geprüft am " + datum(l.keine_angabe.parkgebuehr.geprueft_am) : "unbekannt")))];
     if (x.entfernung_m != null) teile.push(x.entfernung_m < 50 ? "am Loipenstart" : (x.entfernung_m < 1000 ? Math.round(x.entfernung_m) + " m" : zahl(x.entfernung_m / 1000) + " km") + " vom Loipenstart");
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
     if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));
     if (x.quelle === "OpenStreetMap") teile.push("laut OpenStreetMap, nicht von der Loipenquelle bestätigt");
-    return '<li class="glass"><span><b>' + esc(x.name) + '</b><br><span class="fine">' + esc(teile.join(" · ")) + '</span></span><a class="btn" href="' + esc(navLink(x.lat, x.lon)) + '" rel="noopener">Navigation</a></li>';
+    return zeile("park", x.name, teile.join(" · "), knopf(navLink(x.lat, x.lon), "Navigation", "nav"));
   }).join("");
-  if (!p.length) h += '<li class="glass"><span>Parkplatz</span><b>noch keiner bekannt</b></li>' +
-    (l.lat != null ? '<li class="glass"><span><b>Start der Loipe</b></span><a class="btn" href="' + esc(navLink(l.lat, l.lon)) + '" rel="noopener">Navigation</a></li>' : "");
-  h += parkenGebietHtml(l.gebiet);
-  if (l.gebiet.grenzinfo) h += '<li class="glass vignette"><span>Vignette</span><b>' + esc(l.gebiet.grenzinfo) + "</b></li>";
-  var gebuehr = l.gebiet.loipengebuehr || {};
-  h += '<li class="glass" id="gebuehr"><span>Loipengebühr</span><b>' + (gebuehr.text ? esc(gebuehr.text) : gebuehr.eur != null ? zahl(gebuehr.eur, 2) + " €" : "Gebühr unbekannt") + "</b></li>";
-  h += (l.gebiet.haltestellen || []).slice(0, 2).map(haltestelleHtml).join("");
-  h += (l.gebiet.verleih || []).slice(0, 2).map(verleihHtml).join("");
-  return h + "</ul>" + standHand(l.gebiet);
+  if (!p.length) a += zeile("park", "Parkplatz", "noch keiner bekannt") +
+    (l.lat != null ? zeile("nav", "Start der Loipe", "", knopf(navLink(l.lat, l.lon), "Navigation", "nav")) : "");
+  a += parkenGebietHtml(g);
+  if (g.grenzinfo) a += zeile("vig", "Vignette", g.grenzinfo, "", ' id="vignette"');
+  var hs = (g.haltestellen || []).slice(0, 2), vl = (g.verleih || []).slice(0, 2);
+  var k = p.length ? parkName(p[0]) + (p[0].entfernung_m != null ? ", " + (p[0].entfernung_m < 50 ? "am Start" : p[0].entfernung_m < 1000 ? Math.round(p[0].entfernung_m) + " m" : zahl(p[0].entfernung_m / 1000) + " km") : "") + (parkGebuehrKurz(p[0]) ? ", " + parkGebuehrKurz(p[0]) : "") : "Parkplatz: noch keiner bekannt";
+  return anreiseBereich({auto: a, autoAnz: p.length || (l.lat != null ? 1 : 0), oev: hs.length ? hs.map(haltestelleHtml).join("") : zeile("bus", "Haltestelle", "keine bekannt"), oevAnz: hs.length,
+    ausr: vl.map(verleihHtml).join(""), ausrAnz: vl.length, kurzAuto: k, kurzOev: kurzOev(hs)}) + standHand(g);
 }
 function seiteLoipe(id) {
   var l = S.loipen.filter(function (x) { return String(x.id) === id; })[0];
@@ -929,7 +972,7 @@ function zeichneLoipe(l) {
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
-      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik === "beides" ? "klassisch und Skating" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + "</div></div>" +
+      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik === "beides" ? "klassisch und Skating" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div><div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(gebuehrWort(g)) + "</b></div></div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>' + esc(l.hinweis_titel || "Hinweis des Betreibers") + ':</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
       lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
