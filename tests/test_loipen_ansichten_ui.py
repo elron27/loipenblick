@@ -33,22 +33,21 @@ def _seite(browser, basis, w=1280, h=900, query="", handy=False):
 def test_reiter_je_fensterbreite(browser, basis):
     # mittel (1280): vier Reiter, Liste zuerst, wie bisher
     ctx, p = _seite(browser, basis)
-    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Liste", "Tabelle", "Gebiete", "Heute fahrbar", "Meine Loipen"]
+    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Liste", "Tabelle", "Gebiete", "Heute fahrbar"]
     assert p.locator(".lg").count() == 1 and p.locator("table.ltab").count() == 0
     ctx.close()
     # breit (1920): keine Liste, Tabelle ist Standard mit Sortierfolge Zustand, Entfernung, Stand
     ctx, p = _seite(browser, basis, w=1920, h=1080)
-    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Tabelle", "Gebiete", "Heute fahrbar", "Meine Loipen"]
+    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Tabelle", "Gebiete", "Heute fahrbar"]
     p.wait_for_selector("table.ltab tbody tr")
     assert p.locator(".lg").count() == 0
     assert p.locator("#view .sfolge").count() == 0, "keine eigene Sortierleiste mehr"
     aktiv = p.eval_on_selector_all("th[data-s][aria-sort=ascending]", "els => els.map(e => e.dataset.s)")
     assert aktiv == ["status", "entfernung", "stand"]
     ctx.close()
-    # schmal (Handy): Liste und Meine Loipen, darunter die Kachelliste
+    # schmal (Handy): keine Reiter, nur die Kachelliste
     ctx, p = _seite_ohne_reiter(browser, basis)
-    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Liste", "Meine Loipen"]
-    assert p.locator(".lg .lp").count() > 0 and p.locator("table.ltab").count() == 0
+    assert p.locator(".ansicht").count() == 0 and p.locator(".lg .lp").count() > 0 and p.locator("table.ltab").count() == 0
     ctx.close()
     assert p.fehler == []
 
@@ -133,7 +132,7 @@ def test_heute_fahrbar_drei_spalten(browser, basis):
 def test_handy_ohne_waagerechtes_scrollen(browser, basis, ansicht):
     ctx, p = _seite(browser, basis, w=390, h=800, query=f"&v={ansicht}", handy=True)  # am Handy gilt immer die Liste
     p.wait_for_timeout(300)
-    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)") == ["Liste", "Meine Loipen"]
+    assert p.locator(".ansicht").count() == 0
     r = p.evaluate("() => [document.documentElement.scrollWidth, innerWidth]")
     ctx.close()
     assert r[0] == r[1]
@@ -156,16 +155,3 @@ def test_screenshots(browser, basis):
                 p.wait_for_timeout(400)
                 p.screenshot(path=str(ziel / f"{pre}-{v or 'liste'}-{name}-{'hell' if schema == 'light' else 'dunkel'}.png"))
                 ctx.close()
-
-
-def test_meine_loipen_als_vierter_reiter(browser, basis):
-    ctx, p = _seite(browser, basis, w=1920, h=1080)
-    p.click(".ansicht a:has-text('Meine Loipen')")
-    p.wait_for_selector("#meine-leer")
-    assert p.eval_on_selector_all(".ansicht a", "els => els.map(e => e.textContent)")[-1] == "Meine Loipen"
-    assert p.get_attribute(".ansicht a[aria-current=page]", "href") == "#/meine"
-    assert p.locator(".tabs a[aria-current=page]").get_attribute("data-tab") == "loipen"
-    p.click(".ansicht a:has-text('Tabelle')")
-    p.wait_for_selector("table.ltab tbody tr")
-    assert p.fehler == []
-    ctx.close()
