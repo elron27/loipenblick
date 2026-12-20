@@ -517,7 +517,7 @@ function filterBinden(q, basis) {
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { t.textContent = "Link kopiert"; });
   });
 }
-var ANSICHTEN = {liste: "Liste", tabelle: "Tabelle", gebiete: "Gebiete", heute: "Heute fahrbar"};
+var ANSICHTEN = {liste: "Liste", tabelle: "Tabelle", gebiete: "Gebiete", heute: "Heute fahrbar", meine: "Meine Loipen"};
 /* breit (ab 1400 px): Tabelle zuerst, keine Kachelliste; mittel (980 bis 1399 px): alle vier, Liste zuerst; schmal (Handy): nur die Liste mit Kacheln */
 function modus() {
   var m = window.matchMedia;
@@ -526,21 +526,23 @@ function modus() {
 }
 function ansichtTabs(q, v, erlaubt) {
   return '<nav class="ansicht" aria-label="Ansicht der Loipen">' + erlaubt.map(function (a) {
+    if (a === "meine") return '<a href="#/meine"' + (a === v ? ' aria-current="page"' : "") + ">" + ANSICHTEN[a] + "</a>";
     var n = Object.assign({}, q); n.v = a; delete n.g;
     return '<a href="#/loipen' + esc(queryStr(n)) + '"' + (a === v ? ' aria-current="page"' : "") + ">" + ANSICHTEN[a] + "</a>";
   }).join("") + "</nav>";
 }
+function ansichtErlaubt() { var m = modus(); return (m === "breit" ? ["tabelle", "gebiete", "heute"] : m === "mittel" ? ["liste", "tabelle", "gebiete", "heute"] : ["liste"]).concat("meine"); }
 function aktiveFilter(q) { return ["offen", "zustand", "technik", "schw", "leicht", "rund", "nacht", "gemerkt", "max", "r", "region", "gebiet", "text", "kosten", "hm"].filter(function (k) { return q[k]; }).length; }
 function seiteListe(q) {
-  var m = modus(), erlaubt = m === "breit" ? ["tabelle", "gebiete", "heute"] : m === "mittel" ? ["liste", "tabelle", "gebiete", "heute"] : ["liste"];
-  var v = erlaubt.indexOf(q.v) >= 0 ? q.v : m === "breit" ? "tabelle" : "liste";
+  var m = modus(), erlaubt = ansichtErlaubt();
+  var v = erlaubt.indexOf(q.v) >= 0 && q.v !== "meine" ? q.v : m === "breit" ? "tabelle" : "liste";
   if (!q.sort) q.sort = v === "tabelle" ? "status,entfernung,stand" : "entfernung";  // U51 AK 1: nah zuerst, nicht Baden-Wuerttemberg
   var o = ortFuer(q), liste = filtere(q);
   var filterKopf = v === "liste" ? filterLeiste(q, "/loipen", false)
     : v === "tabelle" ? spaltenFilter(q) + erweitertFilter(q)
     : '<details class="fkomp"' + (aktiveFilter(q) ? " open" : "") + "><summary>Filter" + (aktiveFilter(q) ? " (" + aktiveFilter(q) + " aktiv)" : "") + "</summary>" + filterLeiste(q, "/loipen", true) + "</details>";
   var h = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + "<h1>Loipen" + (q.r ? " im Umkreis von " + esc(q.r) + " km um " + esc(o ? o.name : "") : "") + '</h1><p class="fine">' + liste.length + " von " + S.loipen.length + " Loipen" + (o ? ", Entfernung von " + esc(o.name) : "") + "</p>" +
-    (erlaubt.length > 1 ? ansichtTabs(q, v, erlaubt) : "") + filterKopf;
+    ansichtTabs(q, v, erlaubt) + filterKopf;
   if (v === "tabelle") h += tabelleHtml(liste, q);
   else if (!liste.length) h += '<p class="leer glass">Keine Loipe passt zu diesen Filtern. Lockere einen Filter oder vergrößere den Umkreis.</p>';
   else if (v === "gebiete") h += gebieteHtml(liste, q);
@@ -1288,7 +1290,7 @@ function seiteMeine(q) {
   q = q || {};
   if (q.l !== undefined && merkImport(q.l)) return;
   var m = meineLoipen(), fehlend = merkFehlend();
-  var h = "<h1>Meine Loipen</h1>";
+  var h = "<h1>Loipen</h1>" + ansichtTabs({}, "meine", ansichtErlaubt());
   if (S.merkHinweis) { h += '<p class="hinweis glass" id="meine-import-fertig">' + esc(S.merkHinweis) + "</p>"; S.merkHinweis = ""; }
   if (fehlend.length) h += '<p class="hinweis glass" id="meine-fehlen">' + (fehlend.length === 1 ? "Eine gemerkte Loipe gibt" : fehlend.length + " gemerkte Loipen gibt") +
     ' es in den aktuellen Daten nicht mehr, zum Beispiel weil die Quelle sie nicht mehr meldet. <button type="button" class="btn" id="meine-fehlen-weg">Aus der Liste entfernen</button></p>';
@@ -1351,7 +1353,7 @@ function merkImport(text) {
     location.replace("#/meine");
     return true;
   }
-  view.innerHTML = "<h1>Meine Loipen</h1>" + '<section class="glass import" id="meine-import"><h2>Loipen aus einem Link übernehmen</h2>' +
+  view.innerHTML = "<h1>Loipen</h1>" + ansichtTabs({}, "meine", ansichtErlaubt()) + '<section class="glass import" id="meine-import"><h2>Loipen aus einem Link übernehmen</h2>' +
     "<p>Der Link enthält " + (bekannt.length === 1 ? "eine Loipe" : bekannt.length + " Loipen") + ", " + (neu.length === bekannt.length ? (neu.length === 1 ? "sie ist" : "alle sind") : neu.length === 1 ? "eine davon ist" : neu.length + " davon sind") + " noch nicht auf deiner Liste." +
     (weg ? " " + (weg === 1 ? "Eine weitere gibt" : weg + " weitere gibt") + " es nicht mehr." : "") + "</p>" +
     '<ul class="importliste">' + neu.map(function (id) { var l = da[id]; return "<li>" + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></li>"; }).join("") + "</ul>" +
