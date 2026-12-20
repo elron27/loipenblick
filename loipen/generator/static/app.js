@@ -713,7 +713,7 @@ function anreiseGebiet(g) {
   a += parkenGebietHtml(g);
   if (g.grenzinfo) a += zeile("vig", "Vignette", g.grenzinfo, "", ' id="vignette"');
   var einzeln = !pl.length && g.loipen.some(function (l) { return l.parken && l.parken.length; });
-  var k = einzeln ? "Parkplätze: bei den einzelnen Loipen" : pl.length ? parkName(pl[0]) + (parkGebuehrKurz(pl[0]) ? ", " + parkGebuehrKurz(pl[0]) : "") : g.parken_gebiet && g.parken_gebiet.text ? "Parken: " + g.parken_gebiet.text : "Parkplatz: noch nicht erfasst";
+  var k = einzeln ? "Parkplätze: bei den einzelnen Loipen" : pl.length ? parkName(pl[0]) : g.parken_gebiet && g.parken_gebiet.text ? "Parken: " + g.parken_gebiet.text : "Parkplatz: noch nicht erfasst";
   return anreiseBereich({auto: a, autoAnz: pl.length || (g.parken_gebiet && g.parken_gebiet.text ? 1 : 0), oev: hs.length ? hs.map(haltestelleHtml).join("") : zeile("bus", "Haltestelle", "keine bekannt"), oevAnz: hs.length,
     ausr: vl.length ? vl.map(verleihHtml).join("") : zeile("ski", "Skiverleih", "keiner bekannt"), ausrAnz: vl.length, kurzAuto: k, kurzOev: kurzOev(hs)});
 }
@@ -721,6 +721,12 @@ function hundeBlock(g) { var h = hundeBeleuchtungHtml(g); return h ? '<ul class=
 /* Loipen im Gebiet als Tabelle mit Filter-Knopf (Stefan 20.12.2026): dieselben Filter wie in der Tabellenansicht, erst nach Klick sichtbar; Zustand bleibt auf der Seite */
 function gebietLoipenInit(g) {
   S.gl = {gebiet: g.slug, sort: "status,name"}; S.glOffen = false;
+  /* Handy und schmale Fenster: wie bisher die Kacheln (Stefan 20.12.2026); die Tabelle mit Filter-Knopf gibt es ab 980 px */
+  if (modus() === "schmal") {
+    var box = document.getElementById("gloipen");
+    if (box) box.innerHTML = '<div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>";
+    return;
+  }
   gebietLoipenZeichne(g);
 }
 function gebietLoipenZeichne(g) {
@@ -984,7 +990,6 @@ function standHand(g) {
   var aktuell = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;
   return saison < aktuell ? '<p class="fine">Gebühr, Parkplätze und Webcams: Stand Winter ' + saison + "/" + String(saison + 1).slice(2) + ".</p>" : "";
 }
-function parkGebuehrKurz(x) { var t = x.gebuehr_eur_tag != null ? zahl(x.gebuehr_eur_tag, 2) + " € pro Tag" : x.gebuehr_text || ""; return t.length > 28 ? "" : t; }
 function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz " + x.name; }
 function gebuehrWort(g) { var f = g.loipengebuehr || {}; return f.text ? f.text : f.eur != null ? zahl(f.eur, 2) + " €" : "Gebühr unbekannt"; }
 function kurzOev(hs) { return hs.length ? "Bus: " + hs.slice(0, 2).map(function (h) { return h.name; }).join(", ") : "Haltestelle: keine bekannt"; }
@@ -1004,7 +1009,7 @@ function anreiseHtml(l) {
   a += parkenGebietHtml(g);
   if (g.grenzinfo) a += zeile("vig", "Vignette", g.grenzinfo, "", ' id="vignette"');
   var hs = (g.haltestellen || []).slice(0, 2), vl = (g.verleih || []).slice(0, 2);
-  var k = p.length ? parkName(p[0]) + (p[0].entfernung_m != null ? ", " + (p[0].entfernung_m < 50 ? "am Start" : p[0].entfernung_m < 1000 ? Math.round(p[0].entfernung_m) + " m" : zahl(p[0].entfernung_m / 1000) + " km") : "") + (parkGebuehrKurz(p[0]) ? ", " + parkGebuehrKurz(p[0]) : "") : "Parkplatz: noch keiner bekannt";
+  var k = p.length ? parkName(p[0]) + (p[0].entfernung_m != null ? ", " + (p[0].entfernung_m < 50 ? "am Start" : p[0].entfernung_m < 1000 ? Math.round(p[0].entfernung_m) + " m" : zahl(p[0].entfernung_m / 1000) + " km") : "") : "Parkplatz: noch keiner bekannt";
   return anreiseBereich({auto: a, autoAnz: p.length || (l.lat != null ? 1 : 0), oev: hs.length ? hs.map(haltestelleHtml).join("") : zeile("bus", "Haltestelle", "keine bekannt"), oevAnz: hs.length,
     ausr: vl.map(verleihHtml).join(""), ausrAnz: vl.length, kurzAuto: k, kurzOev: kurzOev(hs)}) + standHand(g);
 }

@@ -150,9 +150,9 @@ def test_u42_klick_und_tippen_oeffnen_die_loipe(browser, basis, handy):
             p.wait_for_function("n => (document.querySelector('#view h1') || {}).textContent === n", arg=name)
     # Gebietsseite: die Loipen stehen als Tabelle, der Name fuehrt zur Loipe
     p.goto(f"{basis}/#/gebiet/seefeld")
-    p.wait_for_selector("#gloipen tbody a[data-h]")
-    a = p.locator("#gloipen tbody a[data-h]").first
-    name = a.inner_text()
+    p.wait_for_selector('#gloipen a[data-h^="#/loipe/"]')
+    a = p.locator('#gloipen a[data-h^="#/loipe/"]').first
+    name = a.locator(".n").evaluate("e => e.childNodes[0].textContent.trim()") if handy else a.inner_text()
     (a.tap if handy else a.click)()
     p.wait_for_function("n => (document.querySelector('#view h1') || {}).textContent === n", arg=name)
     # Startseite: jede genannte Loipe fuehrt direkt zur Loipe, der Kopf zum Gebiet

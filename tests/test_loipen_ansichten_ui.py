@@ -182,3 +182,12 @@ def test_loipen_im_gebiet_als_tabelle_mit_filterknopf(browser, basis):
     assert p.locator("#gloipen tbody tr").count() == gesamt
     assert fehler == []
     ctx.close()
+
+
+def test_loipen_im_gebiet_bleiben_am_handy_kacheln(browser, basis):
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True, locale="de-DE")
+    p = ctx.new_page()
+    p.goto(basis + "/index.html#/gebiet/kreuth")
+    p.wait_for_selector("#gloipen .lg .lp")
+    assert p.locator("#gloipen table").count() == 0 and p.locator("#gl-filter").count() == 0
+    ctx.close()

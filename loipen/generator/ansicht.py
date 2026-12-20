@@ -229,9 +229,6 @@ def anreise(l: dict, g: dict) -> dict:
         m = p[0].get("entfernung_m")
         if m is not None:
             kurz_auto += ", " + ("am Start" if m < 50 else f"{round(m)} m" if m < 1000 else f"{zahl(m / 1000)} km")
-        gk = (f"{zahl(p[0]['gebuehr_eur_tag'], 2)} € pro Tag" if p[0].get("gebuehr_eur_tag") is not None else p[0].get("gebuehr_text") or "")
-        gk = gk if len(gk) <= 28 else ""
-        kurz_auto += f", {gk}" if gk else ""
     else:
         kurz_auto = "Parkplatz: noch keiner bekannt"
     kurz_oev = "Bus: " + ", ".join(s["name"] for s in hs) if hs else "Haltestelle: keine bekannt"
