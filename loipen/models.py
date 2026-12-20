@@ -363,6 +363,21 @@ class OsmDaten(Base):
     abgerufen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class WebcamBefund(Base):
+    """D19 AK 10: Weissanteil im Ausschnitt einer Webcam, mittags ausgewertet (loipen/webcam.py).
+    Nur der Befund wird gespeichert, nie das Bild (E-40)."""
+
+    __tablename__ = "webcam_befunde"
+
+    url: Mapped[str] = mapped_column(String(500), primary_key=True)  # Seite der Webcam aus gebiete.yaml
+    gebiet_slug: Mapped[str] = mapped_column(String(100), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    aufnahme_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    geprueft_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    befund: Mapped[str] = mapped_column(String(20))  # schnee | wenig_schnee | kein_schnee | nicht_erkennbar
+    weiss_anteil: Mapped[float | None] = mapped_column(Float)
+
+
 class Meldeprotokoll(Base):
     """Was zuletzt je Loipe gemeldet wurde, ueber alle Kanaele (N11). Verhindert doppelte Nachrichten,
     etwa wenn eine Quelle kurz "unbekannt" meldet und die Loipe danach wieder "oeffnet"."""

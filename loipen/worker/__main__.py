@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
-from loipen import betriebsstatus, generator, osm
+from loipen import betriebsstatus, generator, osm, webcam
 from loipen.ablauf import rufe_quelle_ab
 from loipen.benachrichtigung import PushKonfig, entprelle
 from loipen.betriebslog import Betriebslog, smtp_mailer
@@ -97,6 +97,12 @@ def _lauf(nur_faellige, abrufer, sender, sammler) -> None:
                 log.warning("Wetter: %s", w)
         except Exception:  # Wetter darf den Lauf nie verhindern
             log.exception("Wetter-Aktualisierung fehlgeschlagen")
+        try:  # D19 AK 10: mittags Weissanteil der ausgesuchten Webcams, nur als Indiz
+            n = webcam.aktualisiere(session, abrufer or fetcher(), datetime.now(timezone.utc))
+            if n:
+                log.info("Webcams: %d ausgewertet", n)
+        except Exception:
+            log.exception("Webcam-Auswertung fehlgeschlagen")
         if abrufer is None:  # P40/P39: OpenStreetMap einmal pro Woche je Region, eigener Fetcher mit langem Zeitlimit
             try:
                 osm_fetcher = HoeflicherFetcher(settings.user_agent, settings.request_delay_s, timeout_s=180,
