@@ -210,12 +210,12 @@ def test_u21_suche_laeuft_ohne_server(seite):
 
 @pytest.mark.req("U4", ak=1)
 def test_u4_umkreis_zeigt_nur_loipen_im_radius_mit_entfernung(seite):
-    seite.open("#/loipen?ort=Schliersee&r=10")
+    seite.open("#/loipen?ort=Rosenheim&r=10")
     assert seite.locator(".lp").count() == 0  # die naechste Loipe ist rund 18 km entfernt
-    seite.open("#/loipen?ort=Schliersee&r=30")
+    seite.open("#/loipen?ort=Rosenheim&r=30")
     ent = [int(re.match(r"(\d+) km", t).group(1)) for t in seite.locator(".lp .d").all_inner_texts()]
     assert ent and max(ent) <= 30
-    seite.open("#/loipen?ort=Schliersee&r=100")
+    seite.open("#/loipen?ort=Rosenheim&r=100")
     assert seite.locator(".lp").count() > len(ent)
 
 
