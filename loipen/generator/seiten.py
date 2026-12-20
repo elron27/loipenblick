@@ -283,9 +283,9 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                     "werte": {
                         "l": l, "g": g, "gpfad": gp, "region": region, "wort": WORT.get(l["status"], l["status"]),
                         "app": f"#/loipe/{l['id']}",
-                        "symbol": ansicht.SYMBOL.get(l["status"], ""), "kacheln": ansicht.kacheln(l),
+                        "symbol": ansicht.SYMBOL.get(l["status"], ""), "kacheln": ansicht.kacheln(l, g),
                         "status_quelle": WORT.get(l.get("status_laut_quelle"), ""), "hinweis": ansicht.hinweis(l),
-                        "details": ansicht.details(l, MERKMALE), "anreise": ansicht.anreise(l, g),
+                        "details": ansicht.details(l, MERKMALE), "anreise": ansicht.anreise(l, g), "ik": ansicht.ik,
                         "quelle_stand": ansicht.quelle_stand(l),
                         "navi": lambda lat, lon: f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}",
                         "geschwister": [{"name": x["name"], "pfad": l_pfad[x["id"]],

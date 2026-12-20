@@ -155,3 +155,39 @@ def test_screenshots(browser, basis):
                 p.wait_for_timeout(400)
                 p.screenshot(path=str(ziel / f"{pre}-{v or 'liste'}-{name}-{'hell' if schema == 'light' else 'dunkel'}.png"))
                 ctx.close()
+
+
+@pytest.mark.req("U55", ak=[1, 2])
+def test_loipen_im_gebiet_als_tabelle_mit_filterknopf(browser, basis):
+    """Stefan 20.12.2026: Gebietsseite zeigt die Loipen als Tabelle; die Filter der Tabellenansicht erscheinen erst nach Klick."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE")
+    p = ctx.new_page()
+    fehler = []
+    p.on("pageerror", lambda e: fehler.append(str(e)))
+    p.goto(basis + "/index.html#/gebiet/kreuth")
+    p.wait_for_selector("#gloipen table.ltab")
+    assert p.locator("#gloipen .lp").count() == 0
+    assert p.locator("#gloipen .fbar").count() == 0  # Filter noch nicht eingeblendet
+    gesamt = p.locator("#gloipen tbody tr").count()
+    assert gesamt > 1
+    assert "Gebiet" not in p.locator("#gloipen thead").inner_text()  # gilt fuers ganze Gebiet
+    p.locator("#gl-filter").click()
+    assert p.locator("#gloipen .fbar").count() == 1 and p.locator("#gl-filter").get_attribute("aria-expanded") == "true"
+    p.locator('#gloipen [data-gk="text"]').fill("zzz-keine-loipe")
+    p.locator('#gloipen [data-gk="text"]').press("Enter")
+    p.wait_for_selector("#gloipen .leer")
+    assert "Filter (1 aktiv)" in p.locator("#gl-filter").inner_text()
+    p.locator("#gl-weg").click()
+    p.wait_for_selector("#gloipen tbody tr")
+    assert p.locator("#gloipen tbody tr").count() == gesamt
+    assert fehler == []
+    ctx.close()
+
+
+def test_loipen_im_gebiet_bleiben_am_handy_kacheln(browser, basis):
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True, locale="de-DE")
+    p = ctx.new_page()
+    p.goto(basis + "/index.html#/gebiet/kreuth")
+    p.wait_for_selector("#gloipen .lg .lp")
+    assert p.locator("#gloipen table").count() == 0 and p.locator("#gl-filter").count() == 0
+    ctx.close()

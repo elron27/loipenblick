@@ -214,7 +214,7 @@ def test_u36_karte_zeigt_strecken_auch_fern_vom_standort(seite):
 @pytest.mark.req("U36", ak=2)
 def test_u36_tiroler_loipe_ohne_strecke_nennt_den_grund(seite):
     seite.open("#/gebiet/thiersee")   # tirol.at-Loipen ohne Polylinie auf der Detailseite (Stand 10.12.2026)
-    aktion(seite, lambda: seite.locator(".lp", has_text="HT4 Sonnseit").first.click())
+    aktion(seite, lambda: seite.locator("#gloipen a[data-h]", has_text="HT4 Sonnseit").first.click())
     seite.wait_for_selector("#ohne-strecke")
     assert "robots.txt" in seite.locator("#ohne-strecke").inner_text()
 
@@ -222,8 +222,8 @@ def test_u36_tiroler_loipe_ohne_strecke_nennt_den_grund(seite):
 @pytest.mark.req("P21", ak=3)
 def test_p21_loipenseite_zeigt_abweichende_meldung_von_tirol(seite):
     seite.open("#/gebiet/tannheimer-tal")
-    assert "Offen" not in seite.locator(".lp .st").all_inner_texts()
-    aktion(seite, lambda: seite.locator(".lp", has_text="Gaichtpass").click())
+    assert "Offen" not in seite.locator("#gloipen tbody .st").all_inner_texts()
+    aktion(seite, lambda: seite.locator("#gloipen a[data-h]", has_text="Gaichtpass").click())
     seite.wait_for_selector(".hist")
     t = seite.locator("#view").inner_text()
     assert "Tourismusverband Tannheimer Tal" in t

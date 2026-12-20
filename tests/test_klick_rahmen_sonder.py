@@ -137,7 +137,7 @@ def test_u42_klick_und_tippen_oeffnen_die_loipe(browser, basis, handy):
     p = ctx.new_page()
     fehler = []
     p.on("pageerror", lambda e: fehler.append(str(e)))
-    for start in ("#/loipen?offen=1", "#/loipen?region=seefeld-mieming", "#/gebiet/seefeld", "#/loipen?region=oetztal-pitztal"):
+    for start in ("#/loipen?offen=1", "#/loipen?region=seefeld-mieming", "#/loipen?region=oetztal-pitztal"):
         p.goto(f"{basis}/{start}")
         p.wait_for_selector("#view a.lp")
         n = p.locator("#view a.lp").count()
@@ -148,6 +148,13 @@ def test_u42_klick_und_tippen_oeffnen_die_loipe(browser, basis, handy):
             name = a.locator(".n").evaluate("e => e.childNodes[0].textContent.trim()")
             (a.tap if handy else a.click)()
             p.wait_for_function("n => (document.querySelector('#view h1') || {}).textContent === n", arg=name)
+    # Gebietsseite: die Loipen stehen als Tabelle, der Name fuehrt zur Loipe
+    p.goto(f"{basis}/#/gebiet/seefeld")
+    p.wait_for_selector('#gloipen a[data-h^="#/loipe/"]')
+    a = p.locator('#gloipen a[data-h^="#/loipe/"]').first
+    name = a.locator(".n").evaluate("e => e.childNodes[0].textContent.trim()") if handy else a.inner_text()
+    (a.tap if handy else a.click)()
+    p.wait_for_function("n => (document.querySelector('#view h1') || {}).textContent === n", arg=name)
     # Startseite: jede genannte Loipe fuehrt direkt zur Loipe, der Kopf zum Gebiet
     p.goto(f"{basis}/#/?ort=Seefeld")
     p.wait_for_selector(".gc .r")

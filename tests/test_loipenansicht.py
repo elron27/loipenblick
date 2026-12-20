@@ -49,10 +49,25 @@ def test_stand_nennt_pruefdatum_wie_die_app():
     assert "Zuletzt von uns geprüft" in APP and "Stand laut Quelle" in APP
 
 
-def test_anreise_zeigt_loipengebuehr_und_hinweis_ohne_parkplatz():
-    a = ansicht.anreise(LOIPE, GEBIET)
-    assert {"titel": None, "text": None, "kurz": "Parkplatz", "wert": "noch keiner bekannt"} in a
-    assert any(x.get("kurz") == "Loipengebühr" and x["wert"] == "Gebühr unbekannt" for x in a)
+def test_anreise_ist_nach_auto_oeffis_und_ausruestung_gegliedert():
+    g = dict(GEBIET, haltestellen=[{"name": "Ort", "art": "Bus", "lat": 47.7, "lon": 12.1}],
+             verleih=[{"name": "Skischule X", "url": "https://x.example/", "lat": 47.7, "lon": 12.1},
+                      {"name": "Verleih Y", "lat": 47.6, "lon": 12.0}])
+    a = ansicht.anreise(LOIPE, g)
+    assert a["auto"][0]["titel"] == "Parkplatz" and a["auto"][0]["text"] == "noch keiner bekannt"
+    assert [z["titel"] for z in a["oev"]] == ["Ort"] and a["oev"][0]["knoepfe"][0][1] == "Fahrplan"
+    # Skiverleih gehoert nicht zur Anreise; mit Website UND Koordinaten gibt es beide Knoepfe (Stefan 20.12.)
+    assert [k[1] for k in a["ausruestung"][0]["knoepfe"]] == ["Website", "Navigation"]
+    assert [k[1] for k in a["ausruestung"][1]["knoepfe"]] == ["Navigation"]
+    assert not any("Verleih" in z["titel"] or "Skischule" in z["titel"] for z in a["auto"] + a["oev"])
+    assert "Loipengebühr" not in str(a["auto"])
+
+
+def test_loipengebuehr_ist_eine_kachel_oben_wie_in_der_app():
+    k = {x["name"]: x for x in ansicht.kacheln(LOIPE, GEBIET)}
+    assert k["Loipengebühr"]["wert"] == "Gebühr unbekannt"
+    assert ansicht.kacheln(LOIPE, dict(GEBIET, loipengebuehr={"eur": 7.5}))[-1]["wert"] == "7,50 €"
+    assert "<small>Loipengebühr</small>" in APP
 
 
 def test_kopf_der_statischen_seiten_hat_dieselben_tabs():

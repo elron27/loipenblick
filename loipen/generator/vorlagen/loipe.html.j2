@@ -25,11 +25,21 @@
 {% if details.herkunft %}<p class="fine" id="details-herkunft">Angaben {% for t, u in details.herkunft %}{% if u %}<a href="{{ u }}" rel="noopener">{{ t }}</a>{% else %}{{ t }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
 {% endif %}
 
-<h2 class="sec">Anreise</h2>
-<ul class="plain" id="anreise">
-{% for a in anreise %}{% if a.kurz %}<li class="glass"><span>{{ a.kurz }}</span><b>{{ a.wert }}</b></li>
-{% else %}<li class="glass"><span><b>{{ a.titel }}</b>{% if a.text %}<br><span class="fine">{{ a.text }}</span>{% endif %}</span>{% if a.link %}<a class="btn" href="{{ a.link }}" rel="noopener">{{ a.link_text }}</a>{% endif %}</li>
-{% endif %}{% endfor %}</ul>
+{% macro zeilen(liste) %}{% for a in liste %}<li class="glass zeile"><span class="chip">{{ ik(a.icon)|safe }}</span><span class="t"><b>{{ a.titel }}</b>{% if a.text %}<span class="fine">{{ a.text }}</span>{% endif %}</span>{% if a.knoepfe %}<span class="bt">{% for url, text, icon in a.knoepfe %}<a class="btn" href="{{ url }}" rel="noopener">{{ ik(icon)|safe }}{{ text }}</a>{% endfor %}</span>{% endif %}</li>
+{% endfor %}{% endmacro %}
+{% if anreise %}<h2 class="sec">Anreise</h2>
+<div id="anreise" class="anreise">
+<p class="fakten glass"><span>{{ ik("park")|safe }}{{ anreise.kurz_auto }}</span><span>{{ ik("bus")|safe }}{{ anreise.kurz_oev }}</span></p>
+<div class="agr">
+<details class="agruppe glass" id="anreise-auto" open><summary>{{ ik("auto")|safe }}<span>Mit dem Auto</span><span class="z">{{ anreise.anz_auto or "" }}</span></summary><ul class="plain">
+{{ zeilen(anreise.auto) }}</ul></details>
+<details class="agruppe glass" id="anreise-oev" open><summary>{{ ik("bus")|safe }}<span>Mit Bus und Bahn</span><span class="z">{{ anreise.anz_oev or "" }}</span></summary><ul class="plain">
+{{ zeilen(anreise.oev) }}</ul></details>
+</div></div>
+{% if anreise.ausruestung %}<h2 class="sec ausr-h">Ausrüstung</h2>
+<div id="ausruestung"><details class="agruppe glass" id="ausruestung-liste" open><summary>{{ ik("ski")|safe }}<span>Ausrüstung und Skischule</span><span class="z">{{ anreise.anz_ausr }}</span></summary><ul class="plain">
+{{ zeilen(anreise.ausruestung) }}</ul></details></div>{% endif %}
+{% endif %}
 
 <h2 class="sec">Saisonstatistik</h2>
 <p class="fine"><a href="./#/statistik?gebiet={{ g.slug }}">Saisonstatistik für {{ g.name }}</a></p>
