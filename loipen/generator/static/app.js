@@ -52,7 +52,8 @@ function rang(l) { return RANG[l.status] + (l.sonder && offenGemeldet(l) ? 1.5 :
 function webcamBadge(l) { return l.webcam_befund ? ' <span class="badge" title="Weißanteil im Bild der Webcam, nur ein Hinweis">' + esc(l.webcam_befund.text) + "</span>" : ""; }
 function webcamHinweis(l) {
   var w = l.webcam_befund;
-  return w ? '<p class="hinweis glass" id="webcam-befund"><b>' + esc(w.text.charAt(0).toUpperCase() + w.text.slice(1)) + ":</b> Bild der Webcam " + esc(w.name) + " von heute " + esc(w.zeit) + " Uhr, " + Math.round((w.weiss_anteil || 0) * 100) + ' % des Talbodens hell. Das ist nur ein Hinweis, der Zustand bleibt. <a href="' + esc(w.url) + '">Webcam ansehen</a></p>' : "";
+  return w ? '<div class="hinweis glass" id="webcam-befund"><b>' + esc(w.text.charAt(0).toUpperCase() + w.text.slice(1)) + '.</b> <a href="' + esc(w.url) + '">Webcam ansehen</a>' +
+    '<details class="werte"><summary>Details</summary><p>Bild der Webcam ' + esc(w.name) + " von heute " + esc(w.zeit) + " Uhr: " + Math.round((w.weiss_anteil || 0) * 100) + " % des Talbodens im Bild sind hell. Das ist nur ein Hinweis, der Zustand der Loipe bleibt.</p></details></div>" : "";
 }
 function plausiBadge(l) { return l.ohne_meldung ? ' <span class="badge" title="' + esc(l.ohne_meldung.join(". ")) + '">keine Meldung</span>' : l.unplausibel ? ' <span class="badge abw" title="' + esc(l.unplausibel.join(". ")) + '">gemeldet ' + esc(WORT[l.status_laut_quelle].toLowerCase()) + "</span>" : ""; }
 function sonderBadge(l) { return l.sonder ? ' <span class="badge sonder" title="' + esc(l.sonder.text) + '">' + esc(l.sonder.kurz) + "</span>" : ""; }

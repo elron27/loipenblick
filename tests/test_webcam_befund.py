@@ -127,13 +127,14 @@ def test_d19_hinweis_nur_bei_grauen_loipen_und_nur_heute(session):
 @pytest.mark.req("D19", ak=10)
 def test_d19_webcam_hinweis_in_app_und_statischer_seite():
     js = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert "webcamBadge(l)" in js and 'id="webcam-befund"' in js and "der Zustand bleibt" in js
+    assert "webcamBadge(l)" in js and 'id="webcam-befund"' in js and "<summary>Details</summary>" in js
     env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=True, undefined=ChainableUndefined)
     l = {"status": "unbekannt", "quelle": {"name": "Q"}, "sonder": None, "veraltet": False,
          "webcam_befund": {"text": "kein Schnee laut Webcam", "name": "Sachrang-Loipe", "zeit": "12:00",
                            "url": "https://terra-hd.com/sachrang2/", "weiss_anteil": 0.02}}
     html = env.get_template("loipe.html.j2").render(l=l, wort="Unbekannt", symbol="", kacheln=[], g={"name": "G"})
-    assert "kein Schnee laut Webcam" in html and "Kein Schnee laut Webcam:" in html and "2 % des Talbodens" in html
+    assert "Kein Schnee laut Webcam.</b>" in html and "Webcam ansehen" in html and "<summary>Details</summary>" in html
+    assert "2 % des Talbodens" in html  # erst unter Details (Stefan 20.12.2026)
     assert 'href="https://terra-hd.com/sachrang2/"' in html
 
 
