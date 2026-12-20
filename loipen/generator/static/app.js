@@ -29,8 +29,11 @@ function legende(tal, filter) {
     var sanft = tal && s === "geschlossen", wort = s === "unbekannt" ? "Keine Angabe" : WORT[s];
     var mk = '<span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (tal ? "" : zeichenSvg(s, 14)) + "</span>";
     if (filter) return '<li><button type="button" class="lgb" data-s="' + s + '" aria-pressed="' + (filter[s] !== false) + '" title="' + esc(wort) + ' ein- oder ausblenden">' + mk + '<span class="lbl">' + wort + "</span></button></li>";
-    return "<li>" + mk + wort + "</li>"; }).join("") + "</ul>";
+    return "<li>" + mk + wort + "</li>"; }).join("") + (filter && filter.webcam != null ? WEBCAM_SCHALTER.replace("%P", String(filter.webcam)) : "") + "</ul>";
 }
+/* Webcam-Ebene auf der Karte: Schalter im Stil der Legende, nur Kamerasymbol */
+var KAM_SVG = '<svg viewBox="0 0 24 24" width="%s" height="%s" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg>';
+var WEBCAM_SCHALTER = '<li><button type="button" class="lgb wc" id="wc-schalter" aria-pressed="%P" aria-label="Webcams" title="Webcams ein- oder ausblenden"><span class="wcmk">' + KAM_SVG.replace(/%s/g, "14") + '</span></button></li>';
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
 var TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -966,7 +969,7 @@ function unterTabs(el) {
   return el.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
 }
 /* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
-var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true};
+var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") === true};
 function seiteKarte(q) {
   q = Object.assign({}, q); delete q.max;  // Die Karte hat keine Höchstlänge; der Umkreis deckt das ab
   (function () {
@@ -1022,12 +1025,13 @@ function seiteKarte(q) {
         var an = KARTE_FILTER[x.l.status] !== false;
         if (an && !m.hasLayer(x.pl)) x.pl.addTo(m); else if (!an && m.hasLayer(x.pl)) m.removeLayer(x.pl);
       });
-      document.querySelectorAll(".mapw .legende .lgb").forEach(function (b) { b.setAttribute("aria-pressed", String(KARTE_FILTER[b.dataset.s] !== false)); });
+      document.querySelectorAll(".mapw .legende .lgb:not(.wc)").forEach(function (b) { b.setAttribute("aria-pressed", String(KARTE_FILTER[b.dataset.s] !== false)); });
       if (gewaehlt && KARTE_FILTER[gewaehlt.status] === false) gewaehlt = null;
       zeigeSel();
     }
     document.querySelector(".mapw .legende").addEventListener("click", function (e) {
       var b = e.target.closest(".lgb"); if (!b) return;
+      if (b.classList.contains("wc")) { KARTE_FILTER.webcam = KARTE_FILTER.webcam !== true; speicher("karte_webcam", KARTE_FILTER.webcam); webcamEbene(); return; }
       KARTE_FILTER[b.dataset.s] = KARTE_FILTER[b.dataset.s] === false;
       filterAnwenden();
     });
@@ -1071,6 +1075,30 @@ function seiteKarte(q) {
     });
     cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
     m.addLayer(cluster);
+    /* Webcam-Ebene: ein Kamerasymbol je Gebiet (die Kameras haben keine eigenen Koordinaten, es gilt die Gebietsmitte); nur Links, keine Bilder */
+    var wcGruppe = L.markerClusterGroup({showCoverageOnHover: false, animate: false, maxClusterRadius: 50, spiderfyOnMaxZoom: true, clusterPane: "webcam",
+      iconCreateFunction: function (c) {
+        var ch = c.getAllChildMarkers(), n = ch.reduce(function (a, x) { return a + (x.options.anzahl || 1); }, 0);
+        return L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [22, 22],
+          html: '<span class="wcm gross" role="button" tabindex="0" aria-label="' + n + ' Webcams in ' + ch.length + ' Gebieten, hineinzoomen">' + KAM_SVG.replace(/%s/g, "16") + "<em>" + n + "</em></span>"});
+      }});
+    m.createPane("webcam"); m.getPane("webcam").style.zIndex = 590;  /* unter den Loipenmarkern (600): Loipen bleiben antippbar */
+    S.gebiete.forEach(function (g) {
+      var ws = (g.webcams || []).filter(function (w) { return w && w.url; });
+      if (!ws.length || g.lat == null || g.lon == null) return;
+      var titel = g.name + ": " + (ws.length === 1 ? ws[0].name : ws.length + " Webcams");
+      var mk = L.marker([g.lat, g.lon], {pane: "webcam", title: titel, anzahl: ws.length, icon: L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [-6, 36],
+        html: '<span class="wcm" role="button" tabindex="0" aria-label="' + esc("Webcam" + (ws.length > 1 ? "s" : "") + ": " + titel) + '">' + KAM_SVG.replace(/%s/g, "16") + (ws.length > 1 ? "<em>" + ws.length + "</em>" : "") + "</span>"})});
+      if (ws.length === 1) mk.on("click", function () { window.open(safeUrl(ws[0].url), "_blank", "noopener"); });
+      else mk.bindPopup('<b>' + esc(g.name) + '</b><ul class="wcl">' + ws.map(function (w) { return '<li><a href="' + esc(safeUrl(w.url)) + '" target="_blank" rel="noopener">' + esc(w.name) + " ↗</a></li>"; }).join("") + "</ul>", {className: "wcpop", maxWidth: 280});
+      wcGruppe.addLayer(mk);
+    });
+    function webcamEbene() {
+      var an = KARTE_FILTER.webcam === true;
+      if (an && !m.hasLayer(wcGruppe)) wcGruppe.addTo(m); else if (!an && m.hasLayer(wcGruppe)) m.removeLayer(wcGruppe);
+      var b = document.getElementById("wc-schalter"); if (b) b.setAttribute("aria-pressed", String(an));
+    }
+    webcamEbene();
     zeigeSel();
     /* U56: Standortpunkt in eigener Ebene ueber den Loipen, aber ohne Mausfang (die Marker darunter bleiben antippbar) */
     var standortMk = null, umkreisKreis = null;

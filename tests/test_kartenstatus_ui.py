@@ -154,7 +154,7 @@ def test_issue97_karte_nutzt_den_platz_ohne_hinweis(browser, basis):  # noqa: F8
 @pytest.mark.parametrize("breite", [1280, 360])
 def test_issue98_legende_ist_schalter_mit_44_px(browser, basis, breite):  # noqa: F811
     ctx, p = _seite_karte(browser, basis, breite)
-    knoepfe = p.locator(".mapw .legende button.lgb")
+    knoepfe = p.locator(".mapw .legende button.lgb[data-s]")
     assert knoepfe.count() == 4
     for i in range(4):
         b = knoepfe.nth(i)
@@ -221,7 +221,7 @@ def test_issue98_buendel_zaehlen_nur_sichtbare_und_alle_aus_zeigt_hinweis(browse
     p.get_by_role("button", name="Alle einblenden").click()
     p.wait_for_timeout(300)
     assert zaehl() == alle
-    assert p.locator(".mapw .legende .lgb[aria-pressed=true]").count() == 4
+    assert p.locator(".mapw .legende .lgb[data-s][aria-pressed=true]").count() == 4
     ctx.close()
 
 
