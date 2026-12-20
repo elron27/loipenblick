@@ -11,3 +11,4 @@ paramiko==5.1.0
 pypdf==6.21.4
 netCDF4==1.7.2
 cdsapi==0.7.7
+pillow==13.0.0  # D19 AK 10: Weissanteil der Webcam-Bilder (loipen/webcam.py)

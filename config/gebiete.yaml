@@ -437,6 +437,7 @@ gebiete:
   webcams:
   - name: 'Kreuth, Blick auf die Loipe (foto-webcam.org)'
     url: https://www.foto-webcam.org/webcam/kreuth/
+    weissanteil: [0.0, 0.7, 0.9, 0.95]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-27
   nachbarn:
   - rottach-egern
@@ -717,9 +718,11 @@ gebiete:
   webcams:
   - name: 'Sachrang-Loipe, Bergerhof, Blick nach Südwest über die Loipe (terra-hd)'
     url: https://terra-hd.com/sachrang2/
+    weissanteil: [0.15, 0.4, 1.0, 0.75]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-28
   - name: 'Bergsteigerdorf Sachrang, Ortsmitte Mitterleiten, Blick zum Zahmen Kaiser (terra-hd)'
     url: https://terra-hd.com/sachrang/
+    weissanteil: [0.0, 0.65, 0.7, 0.95]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-28
   - name: 'Kaiserblick Skilift, Talstation, Video (terra-hd)'
     url: https://terra-hd.com/sachrang-kaiserblick/
@@ -729,6 +732,7 @@ gebiete:
     geprueft_am: 2026-11-28
   - name: 'Sachrang-Reichenau, 900 m, Blick nach Süden (terra-hd)'
     url: https://terra-hd.com/sachrang-reichenau/
+    weissanteil: [0.2, 0.6, 1.0, 1.0]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-28
   - name: 'Ölbergkapelle Sachrang (terra-hd)'
     url: https://terra-hd.com/sachrang-oelberg/
@@ -952,6 +956,7 @@ gebiete:
   webcams:
   - name: 'Gscheuerwand, Blick Richtung Schleching (foto-webcam.eu)'
     url: https://www.foto-webcam.eu/webcam/schleching/
+    weissanteil: [0.15, 0.5, 0.9, 0.68]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-27
   loipengebuehr:
     eur: 0.0
@@ -1142,6 +1147,7 @@ gebiete:
   webcams:
   - name: 'Siegsdorf, Blick von Osterham (terra-hd)'
     url: https://terra-hd.com/siegsdorf/
+    weissanteil: [0.0, 0.75, 0.4, 1.0]  # Talboden/Wiese im Bild, D19 AK 10
     geprueft_am: 2026-11-27
   nachbarn:
   - bergen
