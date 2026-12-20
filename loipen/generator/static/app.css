@@ -104,6 +104,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 .filter .tog,.filter select,.filter input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:15px;padding:0 14px}
 .filter .tog{cursor:pointer}.filter .tog[aria-pressed="true"]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy);font-weight:700}
+.filter .tog.fstern{display:inline-flex;align-items:center;gap:6px}
 .filter input[type=number]{width:116px}
 .erweitert{margin:-4px 0 14px}.erweitert summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:15px;font-weight:600}
 .erweitert .filter{margin:8px 0 6px}.erweitert .fl{display:inline-flex;align-items:center;gap:8px;font-size:15px}.erweitert input[type=number]{width:160px}
