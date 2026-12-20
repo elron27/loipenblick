@@ -274,6 +274,19 @@ def test_u3_filter_gelten_auch_fuer_die_karte(seite):
     assert marker_summe(seite) < alle
 
 
+@pytest.mark.req("U3", ak=1)
+def test_karte_hat_keinen_max_km_filter_und_zeichnet_umkreis_als_kreis(seite):
+    seite.open("#/karte?demo=1&ort=Schliersee&r=40&max=3")
+    seite.wait_for_selector("#map .sto-p", state="attached")
+    assert seite.locator("#f-max").count() == 0
+    assert seite.locator("#f-r").count() == 1
+    kreis = seite.evaluate("() => { var c = null; window.__map.eachLayer(function (l) { if (l.getRadius && l.getRadius() > 0) c = l.getRadius(); }); return c; }")
+    assert kreis == 40000
+    seite.open("#/karte?demo=1&ort=Schliersee")
+    seite.wait_for_selector("#map .sto-p", state="attached")
+    assert seite.evaluate("() => { var n = 0; window.__map.eachLayer(function (l) { if (l.getRadius) n++; }); return n; }") == 0
+
+
 @pytest.mark.req("B23", ak=[2, 3])
 def test_karte_hat_echte_grundkarte_mit_quellenangabe_erst_nach_klick(seite):
     abrufe = []

@@ -177,6 +177,15 @@ class HoeflicherFetcher:
             raise HttpFehler(url, antwort.status_code)
         return antwort.content
 
+    def get_bild(self, url: str) -> tuple[bytes, dict[str, str]]:
+        """Wie get_bytes, dazu die Kopfzeilen (Last-Modified sagt, wann das Webcam-Bild entstand). Ohne Cache."""
+        url = self.ziel(url)
+        self._vorbereiten(url)
+        antwort = self._senden(url)
+        if antwort.status_code >= 400:
+            raise HttpFehler(url, antwort.status_code)
+        return antwort.content, {k.lower(): v for k, v in antwort.headers.items()}
+
     def get(self, url: str) -> str:
         url = self.ziel(url)
         self._vorbereiten(url)

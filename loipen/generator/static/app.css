@@ -104,6 +104,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 .filter .tog,.filter select,.filter input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:15px;padding:0 14px}
 .filter .tog{cursor:pointer}.filter .tog[aria-pressed="true"]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy);font-weight:700}
+.filter .tog.fstern{display:inline-flex;align-items:center;gap:6px}
 .filter input[type=number]{width:116px}
 .erweitert{margin:-4px 0 14px}.erweitert summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:15px;font-weight:600}
 .erweitert .filter{margin:8px 0 6px}.erweitert .fl{display:inline-flex;align-items:center;gap:8px;font-size:15px}.erweitert input[type=number]{width:160px}
@@ -400,6 +401,19 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .sto{pointer-events:none}
 .sto-p{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#1b5fd6;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1.5px #0b2231,0 0 0 9px #1b5fd633}
 .sto-t{position:absolute;left:50%;top:30px;transform:translateX(-50%);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;background:var(--solid);color:var(--ink);border:1px solid var(--ink);font:700 12px/1.4 system-ui,sans-serif}
+
+/* Webcam-Ebene auf der Karte: sichtbar 28 px in 44-px-Tippflaeche, Blau/Cyan, nie Rot */
+.legende .wcmk{background:var(--cy);color:var(--cy-ink);border-radius:8px}
+.legende .lgb.wc[aria-pressed="false"] .wcmk{background:transparent;color:var(--mute);border:2px solid var(--mute)}
+.legende .lgb.wc[aria-pressed="false"] .wcmk svg{visibility:visible}
+.wcm{position:relative;display:grid;place-items:center;width:28px;height:28px;margin:8px 0 0 -4px;border-radius:9px;background:var(--cy);color:var(--cy-ink);border:2px solid var(--solid);box-shadow:0 0 0 1.5px var(--ink);cursor:pointer}
+.wcm em{position:absolute;right:-9px;top:-9px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--solid);color:var(--ink);font:800 11px/18px system-ui;text-align:center;box-shadow:0 0 0 1.5px var(--ink)}
+.wcpop .leaflet-popup-content-wrapper{background:var(--solid);color:var(--ink);border-radius:14px}.wcpop .leaflet-popup-tip{background:var(--solid)}
+.wcl{list-style:none;margin:6px 0 0;padding:0}.wcl a{display:flex;align-items:center;min-height:44px;color:var(--cy);font-weight:600}
+.wcm.gross{margin:0;width:34px;height:34px;border-radius:11px}
+.legende .wcmk{display:inline-grid;place-items:center;width:20px;height:20px;flex:none}
+@media(max-width:600px){.legende .wcmk{width:18px;height:18px}}
+@media(max-width:600px){.mapw .legende{gap:0;font-size:12px}.mapw .legende .lgb{gap:3px;padding:0 3px;min-width:44px}.mapw .legende .lgb .mk{width:16px;height:16px}.mapw .legende .lgb .mk svg{width:12px;height:12px}.mapw .legende .wcmk{width:18px;height:18px}}
 /* U57: Merkliste als Link sichern und aus einem Link uebernehmen */
 .sichern,.import{margin-top:14px;padding:14px 18px}
 .sichern h2,.import h2{margin:0 0 6px;font-size:18px}

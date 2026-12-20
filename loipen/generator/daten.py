@@ -14,7 +14,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel
+from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel, webcam
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -275,6 +275,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
     ohne_schnee: dict[int, list[str]] = {}  # E-24: Ortsseiten, die an der Loipe 0 cm Schnee melden
     bestaetigt: dict[int, list[str]] = {}  # D19 AK 7: andere Quellen, die dieselbe Loipe aktuell offen melden
+    webcam_heute = webcam.befunde_heute(session, jetzt)  # D19 AK 10: Indiz fuer fragliche Loipen
     stationshoehe = {g.get("slug"): (g.get("wetterstation") or {}).get("hoehe_m")
                      for g in (gebiete_yaml or {}).get("gebiete") or []}  # D19 AK 7
     lage: dict[int, tuple[float, float]] = {}
@@ -419,6 +420,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                                 d[feld] = None  # ableitung setzt sie aus dem Gesamtstatus
                         d["ohne_meldung"] = gruende_ohne
                         ohne_meldung.append(l.id)
+                # D19 AK 10 (Stefan 20.12.2026): Weissanteil der Webcam als Hinweis, aendert den Zustand nicht
+                if (d["status"] == Status.UNBEKANNT.value or d.get("ohne_meldung")) and g.slug in webcam_heute:
+                    d["webcam_befund"] = webcam_heute[g.slug]
                 if d["lat"] is None and l.id in lage:
                     d["lat"], d["lon"] = lage[l.id]
                     d["lage_von"] = auch_bei[l.id][0]["quelle"] if auch_bei.get(l.id) else None

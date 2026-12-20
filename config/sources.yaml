@@ -60,6 +60,9 @@ waechter: {bestaetigen: 2, einbruch_anteil: 0.5, einbruch_ab: 4, erinnern_h: 24,
 
 quellen:
   - key: tegernsee
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: ats
     name: Tegernseer Tal Tourismus
     base_url: https://www.tegernsee.com
@@ -138,6 +141,9 @@ quellen:
         Tegernsee: tegernsee
 
   - key: bayrischzell
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: ats
     name: Bayrischzell Tourismus
     base_url: https://www.bayrischzell.de
@@ -164,6 +170,9 @@ quellen:
       default_gebiet: bayrischzell
 
   - key: fischbachau
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: ats
     name: Fischbachau Tourismus
     base_url: https://www.fischbachau.de
@@ -185,6 +194,9 @@ quellen:
       default_gebiet: fischbachau
 
   - key: sachrang
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: aschau
     name: Aschau i. Chiemgau Schneebericht
     base_url: https://www.aschau.de
@@ -273,6 +285,9 @@ quellen:
   # Technik, Praepariertdatum, gespurte km und Streckenverlauf; tirol.at fuehrt hier alte Doppeleintraege,
   # die noch als geoeffnet gelten. Rang 2 vor tirol.at (3), damit bei Dubletten diese Quelle zaehlt.
   - key: tannheimer
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: tourinfra
     name: Tourismusverband Tannheimer Tal (Loipenbericht)
     base_url: https://module.tourinfra.com/tannheimer
@@ -299,6 +314,9 @@ quellen:
   # Olympiaregion Seefeld (D18): Loipenbericht mit gespurten km fuer Seefeld, Leutasch, Moesern, Scharnitz.
   # Ohne Koordinaten; die Lage kommt von der passenden tirol.at-Loipe. Rang 2 vor tirol.at.
   - key: seefeld
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: seefeld
     name: Olympiaregion Seefeld (Loipenbericht)
     base_url: https://www.seefeld.com
@@ -349,6 +367,9 @@ quellen:
         Wiesing: achensee
 
   - key: kufsteinerland
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: kufstein_tours
     name: Kufsteinerland (Loipenstatus)
     base_url: https://www.kufstein.com
@@ -393,6 +414,9 @@ quellen:
         Niederndorf: niederndorf
 
   - key: kaiserwinkl
+    # Lokale Ortsseite mit Zustand und Praeparierdatum: alle 2 Stunden (Stefan 20.12.2026)
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: kaiserwinkl
     name: Tourismusverband Kaiserwinkl (Loipenbericht)
     base_url: https://www.kaiserwinkl.com
