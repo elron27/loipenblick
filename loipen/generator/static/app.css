@@ -430,3 +430,4 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .gltab th.nm{min-width:140px}
 @media(max-width:700px){.gltab .c-opt{display:none}}
 @media(max-width:700px){.gltab th,.gltab td{padding:8px 6px}.gltab th.nm{min-width:110px}.gltab thead th{font-size:10px}.tabw:has(.gltab){padding:4px}}
+.gltab td.c-opt:last-of-type,.gltab td.c-opt:nth-last-child(2){white-space:normal;min-width:120px}

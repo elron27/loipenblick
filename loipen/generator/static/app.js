@@ -639,7 +639,7 @@ function tabelleHtml(liste, q, schlank) {
     return "<tr><td>" + chip(l.status, l) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th>" +
       (schlank ? "" : "<td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + "</td>") +
       '<td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td" + co + ">" +
-      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td" + co + ">" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td" + co + ">" + spur + "</td><td" + co + ">" + esc(standText(l)) + "</td><td>" + merkStern(l) + "</td></tr>";
+      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td" + co + ">" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td" + co + ">" + spur + "</td><td" + co + ">" + esc((schlank ? (l.ohne_zustand ? "Quelle meldet keinen Zustand · geprüft " : l.ohne_datum ? "Quelle nennt kein Datum · geprüft " : "") : "") + standText(l)) + "</td><td>" + merkStern(l) + "</td></tr>";
   }).join("") + "</tbody></table></div>";
 }
 /* kleiner Stern fuer Tabellen und Zeilen: nutzt dieselbe Merkliste wie "Meine Loipen" */
