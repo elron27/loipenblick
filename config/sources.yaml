@@ -1817,7 +1817,7 @@ quellen:
     name: Gemeinde Jachenau (Loipenbericht)
     base_url: https://www.jachenau.de
     art: portal
-    rang: 2
+    rang: 9
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
               hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Backlog (Stefan 12.12.): bleibt nur_test, jachenau.de/loipenbericht ist Freitext ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
     config:
@@ -1828,6 +1828,53 @@ quellen:
            startpunkt: "Parkplatz Tannern",
            hinweis: "32 km klassisch und 28 km Skating laut Gemeinde Jachenau (Stand 11.12.2026). Saison 2026/27 noch nicht eröffnet (Bericht vom 26.11.2026); die Gemeinde meldet die Eröffnung auf ihrer Seite. Tageskarte 5 €.",
            url: https://www.jachenau.de/loipenbericht}
+
+  # Tölzer Land Tourismus (P58, 19.12.2026): Loipenseiten von toelzer-land.de mit Status im Seitenkopf (Symbol und Wort),
+  # ohne Datum. Zuerst nur die Jachental-Loipe (Hinweis Stefan 17.12.); weitere Seiten der Sitemap tour.xml kommen in
+  # config.seiten dazu. Die Handloipe der Gemeinde Jachenau (Rang 9) steht unter derselben Lage und Name und geht bei der
+  # Dublette zurueck. Recherche: docs/quellen-abgleich-loipe-it-2026-12-17.md Abschnitt 4.
+  - key: toelzerland
+    adapter: toelzerland
+    name: Tölzer Land Tourismus (Loipenseiten)
+    base_url: https://www.toelzer-land.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Der Streckenverlauf der Seite wird nicht uebernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /admin/, /ServiceInterface/ und /data/; Erlaubnis noch nicht angefragt, Mailentwurf im Doc Loipenblick Mail-Ausgang; Status ohne Datum, offen nur mit Beleg"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: jachenau
+      seiten:
+        - {pfad: /a-jachental-loipe, gebiet: jachenau, name: "Jachental-Loipe (Jachenau)", technik: beides,
+           lat: 47.617, lon: 11.417, startpunkt: "Parkplatz Tannern",
+           hinweis: "Tageskarte 5 € laut Gemeinde Jachenau (Stand 11.12.2026)."}
+
+  # Schweiz Zweitweg (P70, 19.12.2026): Engadin St. Moritz, Davos, Klosters und Goms ein zweites Mal ueber Schweiz Tourismus
+  # (infosnow.ch). Die Loipennamen sind zu 100 % dieselben wie bei tourinfra (Befund 19.12.: 102/19/10/40 Namen, kein
+  # Unterschied), die Goms-Seite nennt green-solutions.info als Quelle: gleicher Datenbestand ueber einen anderen Abrufweg.
+  # Rang 5: tourinfra (Rang 2) fuehrt, diese Eintraege stehen als "auch bei" und fangen einen Ausfall der tourinfra-Module
+  # nicht ab, zeigen aber den Zustand bei Abweichung. nur_test, bis Schweiz Tourismus und die Verbaende gefragt sind.
+  - key: myswitzerland-zweitweg
+    adapter: myswitzerland
+    name: Schweiz Tourismus (Zweitweg Engadin, Davos, Goms; Daten infosnow.ch)
+    base_url: https://snow.myswitzerland.com
+    art: portal
+    rang: 5
+    strecke_hinweis: "Schweiz Tourismus nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur ?noidx=; gleicher Datenbestand wie tourinfra (green-solutions.info), Erlaubnis noch nicht angefragt"}
+    zeitplan:
+      saison_uhrzeiten: [7, 13]
+      nebensaison_uhrzeiten: [8]
+    config:
+      offen_beleg: pflicht
+      default_gebiet: st-moritz
+      orte:
+        - {pfad: /schneebericht/engadin-st-moritz-65/, gebiet: st-moritz, name: "Engadin St. Moritz"}
+        - {pfad: /schneebericht/davos-69/, gebiet: davos, name: "Davos"}
+        - {pfad: /schneebericht/klosters-121/, gebiet: klosters, name: "Klosters"}
+        - {pfad: /schneebericht/goms-272/, gebiet: obergoms, name: "Goms"}
 
   # REO-Cloud (Regionalentwicklung Oberland KU, Landkreis Miesbach), 09.12.2026: 75 Loipen mit Status aus der
   # oeffentlichen GraphQL-Schnittstelle, die das Widget auf regionalentwicklung-oberland.de/schneebericht abfragt.

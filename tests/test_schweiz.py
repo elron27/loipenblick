@@ -175,6 +175,10 @@ def test_p26_schweizer_orte_nur_einmal_abgefragt():
     tourinfra = {d.gebiet_slug for k in TOURINFRA_CH for d in lauf(k)[0].loipen}
     mys = {o["gebiet"] for o in quelle("myswitzerland")["config"]["orte"]}
     assert not tourinfra & mys
+    # P70 (19.12.2026): der Zweitweg ist eine eigene Quelle hinter tourinfra, nur nur_test
+    zweit = quelle("myswitzerland-zweitweg")
+    assert zweit["nutzung"]["erlaubnis"] == "nur_test" and zweit["rang"] > quelle("engadin")["rang"]
+    assert {q["key"] for q in sources()["quellen"] if q["adapter"] == "myswitzerland"} == {"myswitzerland", "myswitzerland-zweitweg"}
 
 
 # ---------- Gebiete ----------
