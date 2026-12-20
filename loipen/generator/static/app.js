@@ -469,12 +469,12 @@ function seiteHeute(q) {
   if (schmal && sc) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;  // Handy: Start in der Mitte
 }
 
-function filterLeiste(q, basis, ohneSort) {
+function filterLeiste(q, basis, ohneSort, ohneMax) {
   var qq = Object.assign({}, q); qq.leicht = schwQ(q) === "leicht" ? "1" : "";
   function tog(k, v, text) { var an = qq[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
   var regs = gruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
   return '<div class="filter" role="group" aria-label="Filter">' + tog("offen", "1", "Nur offene") + tog("technik", "klassisch", "Klassisch") + tog("technik", "skating", "Skating") + tog("leicht", "1", "Leicht") + tog("rund", "1", "Rundkurs") + tog("nacht", "1", "Nachtloipe") + tog("gemerkt", "1", "Gemerkte") +
-    '<label class="vh" for="f-max">Höchstlänge in km</label><input id="f-max" type="number" inputmode="decimal" min="0" step="0.5" placeholder="max. km" value="' + esc(q.max || "") + '">' +
+    (ohneMax ? "" : '<label class="vh" for="f-max">Höchstlänge in km</label><input id="f-max" type="number" inputmode="decimal" min="0" step="0.5" placeholder="max. km" value="' + esc(q.max || "") + '">') +
     '<label class="vh" for="f-r">Umkreis</label><select id="f-r"><option value="">Umkreis: alle</option>' + [10, 25, 50, 100].map(function (r) { return '<option value="' + r + '"' + (q.r == r ? " selected" : "") + ">bis " + r + " km</option>"; }).join("") + "</select>" +
     '<label class="vh" for="f-reg">Region</label><select id="f-reg"><option value="">Alle Regionen</option>' + regs + "</select>" +
     (ohneSort ? "" : '<label class="vh" for="f-sort">Sortierung</label><select id="f-sort">' + [["region", "Land und Region"], ["status", "Status"], ["entfernung", "Entfernung"], ["gespurt", "Gespurte km"], ["praeparierung", "Letzte Präparierung"], ["neuschnee", "Neuschnee 48 h"]].map(function (s) { return '<option value="' + s[0] + '"' + ((q.sort || "region") === s[0] ? " selected" : "") + ">Sortiert nach " + s[1] + "</option>"; }).join("") + "</select>") +
@@ -959,9 +959,10 @@ function unterTabs(el) {
 /* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
 var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true};
 function seiteKarte(q) {
+  q = Object.assign({}, q); delete q.max;  // Die Karte hat keine Höchstlänge; der Umkreis deckt das ab
   (function () {
     var alle = filtere(q), liste = alle.filter(function (l) { return l.lat != null; }), ohne = alle.length - liste.length;
-    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte") + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende(false, KARTE_FILTER) + '<div class="sel glass" id="sel" hidden></div></div>' +
+    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + filterLeiste(q, "/karte", false, true) + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende(false, KARTE_FILTER) + '<div class="sel glass" id="sel" hidden></div></div>' +
       /* Issue #97 AK 4: der Weg zu den Loipen ohne Standort bleibt, auch wenn der Hinweis zu ist */
       (ohne ? '<p class="fine ohne-standort" id="ohne-standort"><a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " Loipen ohne Standort nur in der Liste</a></p>" : "");
     filterBinden(q, "/karte");
@@ -1063,11 +1064,16 @@ function seiteKarte(q) {
     m.addLayer(cluster);
     zeigeSel();
     /* U56: Standortpunkt in eigener Ebene ueber den Loipen, aber ohne Mausfang (die Marker darunter bleiben antippbar) */
-    var standortMk = null;
+    var standortMk = null, umkreisKreis = null;
     m.createPane("standort"); m.getPane("standort").style.zIndex = 640; m.getPane("standort").style.pointerEvents = "none";
     function standortAktualisieren() {
       if (standortMk) { m.removeLayer(standortMk); standortMk = null; }
+      if (umkreisKreis) { m.removeLayer(umkreisKreis); umkreisKreis = null; }
       var o = standortGesetzt(q); if (!o) return;
+      /* Umkreis nicht auf "alle": echter Kreis mit dem Radius in km um den Standort, ohne Mausfang */
+      var rk = q.r ? parseFloat(q.r) : null;
+      if (rk > 0 && !m._loaded) m.setView([o.lat, o.lon], 9);  // der Kreis braucht eine Ansicht, um seinen Radius umzurechnen
+      if (rk > 0) umkreisKreis = L.circle([o.lat, o.lon], {pane: "standort", interactive: false, radius: rk * 1000, color: "#1b5fd6", weight: 2.5, opacity: .9, fillColor: "#1b5fd6", fillOpacity: .07}).addTo(m);
       var text = o.art === "gps" ? "Dein Standort" : o.name;
       standortMk = L.marker([o.lat, o.lon], {pane: "standort", interactive: false, keyboard: false, icon: L.divIcon({className: "sto", iconSize: [24, 24], iconAnchor: [12, 12],
         html: '<span class="sto-p" role="img" aria-label="' + esc("Dein Standort: " + o.name) + '"></span><span class="sto-t" aria-hidden="true">' + esc(text) + "</span>"})}).addTo(m);
@@ -1077,6 +1083,7 @@ function seiteKarte(q) {
     /* Mit Standort: Standort und die naechsten Loipen (bis 25 km, hoechstens 40) zeigen; ohne nahe Loipen alle wie bisher */
     function standortAusschnitt() {
       var o = standortGesetzt(q); if (!o || q.gebiet || q.region) return null;
+      if (umkreisKreis) return umkreisKreis.getBounds();
       var nah = liste.map(function (l) { return {l: l, d: dist(o, l)}; }).filter(function (x) { return x.d != null && x.d <= 25; })
         .sort(function (a, b) { return a.d - b.d; }).slice(0, 40).map(function (x) { return [x.l.lat, x.l.lon]; });
       return L.latLngBounds(nah.concat([[o.lat, o.lon]]));
