@@ -7,7 +7,7 @@
  --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;
  --sky1:#050d16;--sky2:#0b2536;--sky3:#14485e;--sky-cy:#7fd6ff;--sky-mi:#7af0d0;--ridge1:#17445a;--ridge2:#06111a;--far:#10354a;--rim:#7fd6ff}}
 *{box-sizing:border-box}html,body{margin:0}
-body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 520px at 90% -10%,#1d9bd433,transparent 60%),radial-gradient(700px 500px at -10% 35%,#12a38a22,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 @media (min-width:980px){body{padding-bottom:0}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--g);width:100%}
 /* Breite Bildschirme (17.12.): App-Ansichten, Kopf und Fuss nutzen bis 1920 px; Fliesstext (.text) bleibt bei 760 px */
@@ -21,10 +21,14 @@ a{color:var(--cy)}
 .suche input,.filter select,.filter input,.ortsuche input,.feld input,.feld textarea{border-color:color-mix(in srgb,var(--ink) 52%,transparent)!important}
 p,li{text-wrap:pretty}
 .fine{font-size:13px;color:var(--mute)}
+/* Mac-Ruckeln: Hintergrund als eigene feste Ebene statt background-attachment:fixed. Die Glas-Unschärfe bleibt, ausser auf dem Mac (html.mac, siehe index.html): dort malte sie bei jedem Scroll-Schritt alles neu. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 90% -10%,#1d9bd433,transparent 60%),radial-gradient(700px 500px at -10% 35%,#12a38a22,transparent 60%)}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px)}
+html.mac .glass,html.mac header.top{backdrop-filter:none;-webkit-backdrop-filter:none}
 /* Kopf */
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
 @media (min-width:980px){header.top{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
+html.mac header.top{background:color-mix(in srgb,var(--bg) 98%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
 header .in{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7fd6ff,#7af0d0);display:grid;place-items:center}
