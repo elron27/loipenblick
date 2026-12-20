@@ -590,9 +590,17 @@ gebiete:
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
   # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
-  - name: 'Bayrischzell Rathaus, Stocker (Loipenparkplatz) und Loipenhütte (offizielle Webcam-Seite)'
+  # 19.12.2026: Seite zeigt Rathaus, Tannerfeld, Stocker, Loipenhütte; Einzelbild-URLs (voralpen.de) werden bewusst nicht verlinkt (Test: keine Bilddateien als Webcam-Link)
+  - name: 'Bayrischzell Webcam-Übersicht (offizielle Seite)'
     url: https://www.bayrischzell.de/webcam-bayrischzell
-    geprueft_am: 2026-12-12
+    geprueft_am: 2026-12-19
+  # 19.12.2026: Windy-Webcams (nur Link auf die Windy-Kameraseite, keine Bilder gespeichert, ohne API)
+  - name: 'Bayrischzell Kirche (Windy)'
+    url: https://www.windy.com/webcams/1345819091
+    geprueft_am: 2026-12-19
+  - name: 'Oberes Sudelfeld, 1467 m (Windy)'
+    url: https://www.windy.com/webcams/1462287093
+    geprueft_am: 2026-12-19
   parkplaetze:
   - name: Parkplatz Stocker
     lat: 47.638704239463
