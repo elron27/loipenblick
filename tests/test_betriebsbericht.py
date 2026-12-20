@@ -221,7 +221,7 @@ def test_plausibilitaetsregel_schliesst_zu_viele_offen_meldungen_gelb():
     h = _haupt()
     h["kennzahlen"] = {"loipen": 2692, "offen": 438, "eingeschraenkt": 61, "unplausibel": 59}
     b = bb.pruefe(h, JETZT, laeufe={"Tests": "success"})
-    assert b.ampel == "gelb" and "Plausibilitätsregel D19 zeigt 59 von 558" in b.befunde[0].text
+    assert b.ampel == "gelb" and "Plausibilitätsregel D19 zeigt 59 von 558 Offen-Meldungen als fraglich" in b.befunde[0].text
     h["kennzahlen"]["unplausibel"] = 20
     assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gruen"
 
@@ -230,3 +230,17 @@ def test_plausibilitaetsanteil_zaehlt_erst_ab_100_offen_meldungen():
     h = _haupt()
     h["kennzahlen"] = {"loipen": 300, "offen": 27, "eingeschraenkt": 0, "unplausibel": 3}  # Saisonanfang
     assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gruen"
+
+
+def test_graue_loipen_als_kennzahl_und_gelb_ab_einem_viertel():
+    """Stefan 19.12.2026: "Unbekannt ist immer schlecht" -> Kennzahl graue Loipen im Betriebsbericht."""
+    h = _haupt()
+    h["kennzahlen"] = {"loipen": 2692, "offen": 438, "eingeschraenkt": 61, "unplausibel": 20, "unbekannt": 534,
+                       "ohne_meldung": 63}
+    b = bb.pruefe(h, JETZT, laeufe={"Tests": "success"})
+    grau = [x for x in b.befunde if x.text.startswith("Graue Loipen")]
+    assert grau[0].stufe == "info" and grau[0].text == ("Graue Loipen: 534 von 2692 (20%), davon 20 fraglich; "
+                                                       "63 ohne Meldung wegen Wetter geschlossen")
+    assert b.ampel == "gruen"
+    h["kennzahlen"]["unbekannt"] = 800
+    assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gelb"
