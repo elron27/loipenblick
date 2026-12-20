@@ -51,12 +51,16 @@ $token = abo_versiegeln(['e' => $email, 'z' => $ziele, 'a' => $arten, 't' => tim
 $link = abo_link('bestaetigen.php', ['t' => $token]);
 $e = abo_einstellungen();
 $namen = array_map(fn($z) => '- ' . $bekannt[$z], $ziele);
+// U57 AK 7: Link zur Merkliste mit den Loipen dieses Abos, nur Loipen-Nummern
+$merk_ids = array_values(array_filter(array_map(fn($z) => substr($z, 0, 2) === 'l:' ? substr($z, 2) : '', $ziele), fn($i) => preg_match('/^[0-9]{1,12}$/', $i) === 1));
+$merk = $merk_ids ? "Deine Loipen als Merkliste auf jedem Gerät öffnen:\n" . rtrim($e['seite_url'], '/') . '/#/meine?l=' . implode(',', $merk_ids) . "\n\n" : '';
 $text = "Hallo,\n\n"
     . "jemand, hoffentlich du, möchte unter dieser Adresse eine E-Mail von {$e['seitenname']} bekommen, "
     . "wenn sich bei diesen Loipen etwas tut:\n\n"
     . implode("\n", $namen) . "\n\n"
     . 'Benachrichtigen, wenn eine Loipe: ' . abo_arten_text($arten) . "\n\n"
     . "Zum Bestätigen bitte diesen Link öffnen (48 Stunden gültig):\n{$link}\n\n"
+    . $merk
     . "Warst du das nicht? Dann ignoriere diese Mail einfach. Ohne Bestätigung speichern wir deine Adresse nicht.\n\n"
     . "Abmelden kannst du dich jederzeit: Jede Benachrichtigung enthält unten einen Abmeldelink, ein Klick genügt.\n\n"
     . "Datenschutz: " . rtrim($e['seite_url'], '/') . '/' . ($e['datenschutz'] ?? 'datenschutz.html') . "\n";

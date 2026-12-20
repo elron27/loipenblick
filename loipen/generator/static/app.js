@@ -1236,13 +1236,42 @@ function ortDialog() {
 /* ---------- U7: Merkliste "Meine Loipen" (nur im Browser) ---------- */
 var ABO_MAX = 20; /* wie ABO_MAX_ZIELE in abo/_kern.php */
 var STERN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
-function merkliste() { var m = speicher("merkliste"); return Array.isArray(m) ? m.map(String) : []; }
+/* U57: Zusammengelegte Loipen (Dubletten) laufen auf die fuehrende Nummer um, damit nichts still verschwindet. */
+var eigen = Object.prototype.hasOwnProperty;
+function merkAufgeloest(id) {
+  var e = S.idx && S.idx.ersetzt, n = 0;
+  id = String(id);
+  while (e && eigen.call(e, id) && n++ < 5) id = String(e[id]);  /* auch Ketten, aber ohne Endlosschleife */
+  return id;
+}
+function merkliste() {
+  var roh = speicher("merkliste");
+  if (!Array.isArray(roh)) return [];
+  var m = [];
+  roh.forEach(function (x) { var id = merkAufgeloest(x); if (m.indexOf(id) < 0) m.push(id); });
+  if (m.join(",") !== roh.map(String).join(",")) speicher("merkliste", m);
+  return m;
+}
 function gemerkt(id) { return merkliste().indexOf(String(id)) >= 0; }
 function merke(id, an) {
   var m = merkliste().filter(function (x) { return x !== String(id); });
   if (an) m.push(String(id));
   speicher("merkliste", m);
+  if (an) dauerhaftSpeichern();
 }
+/* U57 AK 1: Browser bitten, die Merkliste nicht bei Speicherknappheit zu loeschen (Chrome, Edge, Firefox). */
+function dauerhaftSpeichern() {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function (ja) { if (!ja) return navigator.storage.persist(); }).catch(function () {}); } catch (e) {}
+}
+/* U57: Merkliste als Link. Er enthaelt nur die Loipen-Nummern; der Teil nach "#" geht nicht an den Server. */
+var MERK_ID = /^[0-9]{1,12}$/;  /* Loipen-IDs sind Zahlen; schliesst auch "constructor" u. a. aus */
+function merkIds(text) {
+  var ids = [];
+  String(text || "").split(",").forEach(function (x) { x = x.trim(); if (MERK_ID.test(x)) { x = merkAufgeloest(x); if (ids.indexOf(x) < 0) ids.push(x); } });
+  return ids.slice(0, 500);
+}
+function merkLink(ids) { return location.origin + location.pathname + "#/meine?l=" + ids.join(","); }
+function merkFehlend() { var da = Object.create(null); S.loipen.forEach(function (l) { da[String(l.id)] = 1; }); return merkliste().filter(function (id) { return !da[id]; }); }
 function merkKnopf(l) {
   var an = gemerkt(l.id);
   return '<button type="button" class="btn merken' + (an ? " an" : "") + '" data-merken="' + esc(l.id) + '" aria-pressed="' + an + '">' + STERN + "<span>" + (an ? "Gemerkt" : "Merken") + "</span></button>";
@@ -1257,24 +1286,87 @@ function meineKurz() {
   return '<section class="meine glass" id="meine-kurz"><div class="kopf"><h2>Meine Loipen</h2><a class="fine" href="#/meine">Alle ' + m.length + " ansehen und benachrichtigen</a></div>" +
     m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status, l) + "</a>"; }).join("") + "</section>";
 }
-function seiteMeine() {
-  var m = meineLoipen();
+function seiteMeine(q) {
+  q = q || {};
+  if (q.l !== undefined && merkImport(q.l)) return;
+  var m = meineLoipen(), fehlend = merkFehlend();
   var h = "<h1>Meine Loipen</h1>";
+  if (S.merkHinweis) { h += '<p class="hinweis glass" id="meine-import-fertig">' + esc(S.merkHinweis) + "</p>"; S.merkHinweis = ""; }
+  if (fehlend.length) h += '<p class="hinweis glass" id="meine-fehlen">' + (fehlend.length === 1 ? "Eine gemerkte Loipe gibt" : fehlend.length + " gemerkte Loipen gibt") +
+    ' es in den aktuellen Daten nicht mehr, zum Beispiel weil die Quelle sie nicht mehr meldet. <button type="button" class="btn" id="meine-fehlen-weg">Aus der Liste entfernen</button></p>';
   if (!m.length) {
-    view.innerHTML = h + '<p class="leer glass" id="meine-leer">Noch keine Loipe gemerkt. Öffne eine Loipe und tippe auf <b>Merken</b>. Die Liste bleibt in diesem Browser gespeichert, ohne Konto.</p><p><a class="btn" href="#/loipen">Zur Liste aller Loipen</a></p>';
+    view.innerHTML = h + '<p class="leer glass" id="meine-leer">Noch keine Loipe gemerkt. Öffne eine Loipe und tippe auf <b>Merken</b>. Die Liste bleibt in diesem Browser gespeichert, ohne Konto. Danach kannst du sie hier als Link sichern und auf andere Geräte mitnehmen.</p><p><a class="btn" href="#/loipen">Zur Liste aller Loipen</a></p>';
+    merkFehlendKnopf();
     return;
   }
   h += '<p class="fine">Gespeichert nur in diesem Browser. ' + m.length + (m.length === 1 ? " Loipe" : " Loipen") + ".</p>" +
     '<div class="list" id="meine-liste">' + m.map(function (l) {
       return '<div class="mz">' + loipeKarte(l, true) + '<button type="button" class="btn weg" data-merken="' + esc(l.id) + '" aria-pressed="true" aria-label="' + esc(l.name) + ' nicht mehr merken">Entfernen</button></div>';
     }).join("") + "</div>";
+  h += sichernBlock(m.map(function (l) { return String(l.id); }));
   if (S.idx.abo || S.idx.push) {
     h += '<h2 class="sec">Benachrichtigen, wenn sich etwas tut</h2>';
     if (S.idx.abo) h += aboFormular(m.map(function (l) { return "l:" + l.id; }), m.length === 1 ? "diese Loipe" : "eine deiner " + Math.min(m.length, ABO_MAX) + " Loipen") +
-      (m.length > ABO_MAX ? '<p class="fine">Ein E-Mail-Abo umfasst höchstens ' + ABO_MAX + " Loipen, hier die ersten " + ABO_MAX + ".</p>" : "");
+      (m.length > ABO_MAX ? '<p class="fine">Ein E-Mail-Abo umfasst höchstens ' + ABO_MAX + " Loipen, hier die ersten " + ABO_MAX + ".</p>" : "") +
+      '<p class="fine" id="meine-abo-link">Jede Abo-Mail enthält den Link zu deinen Loipen. So holst du die Liste auch aus dem Postfach auf ein anderes Gerät.</p>';
     if (S.idx.push) h += pushBlock(m, null);
   }
   view.innerHTML = h;
+  merkFehlendKnopf();
+  sichernKnoepfe(m.map(function (l) { return String(l.id); }));
+}
+function merkFehlendKnopf() {
+  var b = document.getElementById("meine-fehlen-weg");
+  if (b) b.onclick = function () { var weg = merkFehlend(); speicher("merkliste", merkliste().filter(function (id) { return weg.indexOf(id) < 0; })); route(); };
+}
+/* U57 AK 3-5: Sichern als Link, Kopieren oder Teilen, Hinweis bei Aenderung seit dem letzten Sichern */
+function sichernBlock(ids) {
+  var link = merkLink(ids), alt = speicher("merkliste_gesichert");
+  return '<section class="glass sichern" id="meine-sichern"><h2>Liste sichern oder aufs andere Gerät</h2>' +
+    '<p class="fine">Der Link enthält nur die Nummern deiner Loipen, gespeichert wird nichts. Leg ihn als Lesezeichen ab oder schick ihn dir selbst. Wer den Link hat, sieht deine Liste.</p>' +
+    (typeof alt === "string" && alt !== ids.join(",") ? '<p class="fine geaendert" id="meine-geaendert">Deine Liste hat sich seit dem letzten Sichern geändert. Sichere den neuen Link, sonst fehlen im alten Lesezeichen Loipen.</p>' : "") +
+    (istIos() && !alsApp() ? '<p class="fine" id="meine-ios">Auf dem iPhone löscht Safari die Liste, wenn du die Seite 7 Tage nicht öffnest. Installiere Loipenblick als App oder sichere die Liste hier.</p>' : "") +
+    '<input class="merklink" id="meine-link" readonly value="' + esc(link) + '" aria-label="Link zu deiner Merkliste">' +
+    '<p class="knoepfe"><button type="button" class="btn prim" id="meine-kopieren">Link kopieren</button>' +
+    (navigator.share ? '<button type="button" class="btn" id="meine-teilen">Teilen</button>' : "") + "</p></section>";
+}
+function sichernKnoepfe(ids) {
+  var feld = document.getElementById("meine-link"), k = document.getElementById("meine-kopieren"), t = document.getElementById("meine-teilen");
+  if (!feld) return;
+  var gesichert = function () { speicher("merkliste_gesichert", ids.join(",")); var g = document.getElementById("meine-geaendert"); if (g) g.remove(); };
+  feld.onfocus = function () { feld.select(); };
+  k.onclick = function () {
+    var fertig = function () { k.textContent = "Kopiert"; gesichert(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(feld.value).then(fertig, function () { feld.select(); });
+    else { feld.select(); try { if (document.execCommand("copy")) fertig(); } catch (e) {} }
+  };
+  if (t) t.onclick = function () { navigator.share({title: "Meine Loipen – Loipenblick", url: feld.value}).then(gesichert, function () {}); };
+}
+/* U57 AK 6: Ein Merklisten-Link fuehrt zusammen und fragt vorher; er ueberschreibt nie still. */
+function merkImport(text) {
+  var ids = merkIds(text), da = Object.create(null);
+  S.loipen.forEach(function (l) { da[String(l.id)] = l; });
+  var bekannt = ids.filter(function (id) { return da[id]; }), meine = merkliste();
+  var neu = bekannt.filter(function (id) { return meine.indexOf(id) < 0; }), weg = ids.length - bekannt.length;
+  if (!neu.length) {
+    S.merkHinweis = bekannt.length ? "Alle Loipen aus dem Link sind schon auf deiner Liste." : "Der Link enthält keine Loipe, die es in den aktuellen Daten gibt.";
+    location.replace("#/meine");
+    return true;
+  }
+  view.innerHTML = "<h1>Meine Loipen</h1>" + '<section class="glass import" id="meine-import"><h2>Loipen aus einem Link übernehmen</h2>' +
+    "<p>Der Link enthält " + (bekannt.length === 1 ? "eine Loipe" : bekannt.length + " Loipen") + ", " + (neu.length === bekannt.length ? (neu.length === 1 ? "sie ist" : "alle sind") : neu.length === 1 ? "eine davon ist" : neu.length + " davon sind") + " noch nicht auf deiner Liste." +
+    (weg ? " " + (weg === 1 ? "Eine weitere gibt" : weg + " weitere gibt") + " es nicht mehr." : "") + "</p>" +
+    '<ul class="importliste">' + neu.map(function (id) { var l = da[id]; return "<li>" + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></li>"; }).join("") + "</ul>" +
+    '<p class="knoepfe"><button type="button" class="btn prim" id="import-ja">Zu meiner Liste hinzufügen</button><a class="btn" href="#/meine" id="import-nein">Nicht übernehmen</a></p>' +
+    (meine.length ? '<p class="fine">Deine ' + (meine.length === 1 ? "gemerkte Loipe bleibt" : meine.length + " gemerkten Loipen bleiben") + " erhalten.</p>" : "") + "</section>";
+  document.getElementById("import-nein").onclick = function (ev) { ev.preventDefault(); location.replace("#/meine"); };
+  document.getElementById("import-ja").onclick = function () {
+    speicher("merkliste", merkliste().concat(neu));
+    dauerhaftSpeichern();
+    S.merkHinweis = (neu.length === 1 ? "Eine Loipe" : neu.length + " Loipen") + " aus dem Link hinzugefügt.";
+    location.replace("#/meine");
+  };
+  return true;
 }
 
 /* ---------- N10: Push ohne Konto ueber ntfy-Themen ---------- */
@@ -1605,7 +1697,7 @@ function route() {
     if (p === "/karte") seiteKarte(q);
     else if (p === "/loipen") seiteListe(q);
     else if (p === "/abdeckung") seiteAbdeckung();
-    else if (p === "/meine") seiteMeine();
+    else if (p === "/meine") seiteMeine(q);
     else if (LB.seiten[p]) LB.seiten[p](q);  /* z. B. /statistik aus statistik.js */
     else if (p.indexOf("/gebiet/") === 0) seiteGebiet(decodeURIComponent(p.slice(8)));
     else if (p.indexOf("/loipe/") === 0) seiteLoipe(decodeURIComponent(p.slice(7)));

@@ -404,6 +404,11 @@ gebiete:
     url: https://www.tegernsee.com/a-parkplatz-wilhelminastrasse
     koordinate_geschaetzt: false
     gebuehr_eur_tag: 10.0
+  wetterstation:
+    id: '02738'
+    name: Kreuth
+    hoehe_m: 776
+    automatisch: true
 - slug: gmund
   name: Gmund
   hoehe_m: 740
@@ -415,6 +420,11 @@ gebiete:
   nachbarn:
   - bad-wiessee
   - tegernsee
+  wetterstation:
+    id: '06295'
+    name: Miesbach (Kläranlage)
+    hoehe_m: 650
+    automatisch: true
 - slug: kreuth
   name: Kreuth
   hoehe_m: 780
@@ -539,6 +549,11 @@ gebiete:
   - gmund
   - rottach-egern
   - bad-wiessee
+  wetterstation:
+    id: '02738'
+    name: Kreuth
+    hoehe_m: 776
+    automatisch: true
 - slug: bayrischzell
   name: Bayrischzell
   hoehe_m: 800
@@ -575,9 +590,17 @@ gebiete:
     url: https://www.feratel.com/en/webcams/germany/bavaria/bayrischzell-wendelstein-3195
     geprueft_am: 2026-11-24
   # 12.12.2026: offizielle Webcam-Seite von bayrischzell.de (nur Link, keine Bilder kopiert)
-  - name: 'Bayrischzell Rathaus, Stocker (Loipenparkplatz) und Loipenhütte (offizielle Webcam-Seite)'
+  # 19.12.2026: Seite zeigt Rathaus, Tannerfeld, Stocker, Loipenhütte; Einzelbild-URLs (voralpen.de) werden bewusst nicht verlinkt (Test: keine Bilddateien als Webcam-Link)
+  - name: 'Bayrischzell Webcam-Übersicht (offizielle Seite)'
     url: https://www.bayrischzell.de/webcam-bayrischzell
-    geprueft_am: 2026-12-12
+    geprueft_am: 2026-12-19
+  # 19.12.2026: Windy-Webcams (nur Link auf die Windy-Kameraseite, keine Bilder gespeichert, ohne API)
+  - name: 'Bayrischzell Kirche (Windy)'
+    url: https://www.windy.com/webcams/1345819091
+    geprueft_am: 2026-12-19
+  - name: 'Oberes Sudelfeld, 1467 m (Windy)'
+    url: https://www.windy.com/webcams/1462287093
+    geprueft_am: 2026-12-19
   parkplaetze:
   - name: Parkplatz Stocker
     lat: 47.638704239463
@@ -1168,6 +1191,11 @@ gebiete:
     url: https://module.tourinfra.com/chiemgau/details.php?id=215263
     geprueft_am: 2026-11-28
   nachbarn: []
+  wetterstation:
+    id: '00856'
+    name: Chieming
+    hoehe_m: 551
+    automatisch: true
 - slug: kufstein
   name: Kufstein
   hoehe_m: 500
@@ -1719,6 +1747,11 @@ gebiete:
   nachbarn:
   - berchtesgaden
   - ramsau
+  wetterstation:
+    id: '19856'
+    name: Schönau am Königssee
+    hoehe_m: 625
+    automatisch: true
 - slug: ramsau
   name: Ramsau
   hoehe_m: 670
@@ -1733,6 +1766,11 @@ gebiete:
     geprueft_am: 2026-11-27
   nachbarn:
   - schoenau-am-koenigssee
+  wetterstation:
+    id: '00515'
+    name: Bischofswiesen-Loipl
+    hoehe_m: 867
+    automatisch: true
 - slug: bischofswiesen
   name: Bischofswiesen
   hoehe_m: 620
@@ -1754,6 +1792,11 @@ gebiete:
   nachbarn:
   - berchtesgaden
   - schoenau-am-koenigssee
+  wetterstation:
+    id: '06190'
+    name: Berchtesgaden
+    hoehe_m: 599
+    automatisch: true
 - slug: berchtesgaden
   name: Berchtesgaden
   hoehe_m: 1000
@@ -1778,6 +1821,11 @@ gebiete:
   nachbarn:
   - bischofswiesen
   - marktschellenberg
+  wetterstation:
+    id: '07287'
+    name: Berchtesgaden/Jenner
+    hoehe_m: 980
+    automatisch: true
 - slug: marktschellenberg
   name: Marktschellenberg
   hoehe_m: 500
@@ -1787,6 +1835,11 @@ gebiete:
   tourist_url: https://www.berchtesgaden.de/touren/langlaufloipen-scheffau-schellenberg
   nachbarn:
   - berchtesgaden
+  wetterstation:
+    id: '00364'
+    name: Berchtesgaden-Oberau
+    hoehe_m: 716
+    automatisch: true
 # Ganz Tirol aus der tirol.at-Karte (Schnappschuss 12.11.2026, P14 AK 2): je Tal oder Hauptort ein Gebiet,
 # Mitte = Mittel der Loipenstarts, Hoehe des Hauptorts gerundet, Wetterstation = naechste GeoSphere-Station
 # mit Schneehoehe (klima-v2-1d_tirol.json). Touristeninfo vorerst tirol.at, bis die Ortsseiten recherchiert sind.
@@ -2279,6 +2332,11 @@ gebiete:
   lat: 47.815
   lon: 10.783
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-ingenried
+  wetterstation:
+    id: '03835'
+    name: Osterzell
+    hoehe_m: 724
+    automatisch: true
 - slug: penzberg
   name: Penzberg
   hoehe_m: 610
@@ -2287,6 +2345,11 @@ gebiete:
   lat: 47.752
   lon: 11.376
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-penzberg
+  wetterstation:
+    id: '19912'
+    name: Bichl
+    hoehe_m: 630
+    automatisch: true
 - slug: bernbeuren
   name: Bernbeuren
   hoehe_m: 773
@@ -2295,6 +2358,11 @@ gebiete:
   lat: 47.738
   lon: 10.777
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-bernbeuren
+  wetterstation:
+    id: '00443'
+    name: Bernbeuren-Prachtsried
+    hoehe_m: 936
+    automatisch: true
 - slug: hohenfurch
   name: Hohenfurch
   hoehe_m: 699
@@ -2303,6 +2371,11 @@ gebiete:
   lat: 47.849
   lon: 10.898
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-hohenfurch
+  wetterstation:
+    id: '07103'
+    name: Wessobrunn-Puitl
+    hoehe_m: 755
+    automatisch: true
 - slug: hohenpeissenberg
   name: Hohenpeißenberg
   hoehe_m: 750
@@ -2311,6 +2384,11 @@ gebiete:
   lat: 47.794
   lon: 11.006
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-hohenpeissenberg
+  wetterstation:
+    id: '02290'
+    name: Hohenpeißenberg
+    hoehe_m: 977
+    automatisch: true
 - slug: steingaden
   name: Steingaden
   hoehe_m: 763
@@ -2319,6 +2397,11 @@ gebiete:
   lat: 47.702
   lon: 10.86
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-steingaden
+  wetterstation:
+    id: '04850'
+    name: Steingaden-Lauterbach
+    hoehe_m: 779
+    automatisch: true
 - slug: altenstadt
   name: Altenstadt
   hoehe_m: 725
@@ -2327,6 +2410,11 @@ gebiete:
   lat: 47.824
   lon: 10.873
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-altenstadt
+  wetterstation:
+    id: '07103'
+    name: Wessobrunn-Puitl
+    hoehe_m: 755
+    automatisch: true
 - slug: wildsteig
   name: Wildsteig
   hoehe_m: 870
@@ -2335,6 +2423,11 @@ gebiete:
   lat: 47.701
   lon: 10.936
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-wildsteig
+  wetterstation:
+    id: '00318'
+    name: Bayersoien, Bad
+    hoehe_m: 811
+    automatisch: true
 - slug: boebing
   name: Böbing
   hoehe_m: 744
@@ -2343,6 +2436,11 @@ gebiete:
   lat: 47.755
   lon: 10.988
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-boebing
+  wetterstation:
+    id: '02290'
+    name: Hohenpeißenberg
+    hoehe_m: 977
+    automatisch: true
 - slug: peiting
   name: Peiting
   hoehe_m: 800
@@ -2351,6 +2449,11 @@ gebiete:
   lat: 47.796
   lon: 10.923
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-peiting
+  wetterstation:
+    id: '02290'
+    name: Hohenpeißenberg
+    hoehe_m: 977
+    automatisch: true
 - slug: rottenbuch
   name: Rottenbuch
   hoehe_m: 763
@@ -2359,6 +2462,11 @@ gebiete:
   lat: 47.733
   lon: 10.965
   tourist_url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-rottenbuch
+  wetterstation:
+    id: '00318'
+    name: Bayersoien, Bad
+    hoehe_m: 811
+    automatisch: true
 - slug: ebersberg
   name: Ebersberg (Waldsportpark)
   hoehe_m: 560
@@ -2372,6 +2480,11 @@ gebiete:
     text: 'kostenlos (ehrenamtliche Pflege durch den Förderverein Waldsportpark, Spende erwünscht)'
     url: https://www.ebersberg.de/kultur-freizeit-tourismus/freizeitvergnuegen-sport/wintersport-in-ebersberg
     geprueft_am: 2026-12-13
+  wetterstation:
+    id: '01103'
+    name: Ebersberg-Halbing
+    hoehe_m: 592
+    automatisch: true
 - slug: zellerreit
   name: Zellerreit (Ramerberg)
   hoehe_m: 540
@@ -2380,6 +2493,11 @@ gebiete:
   lat: 48.026
   lon: 12.14
   tourist_url: https://www.chiemsee-alpenland.de/entdecken/tourenportal/zellerreiter-loipen-zellerreit-38aae63145
+  wetterstation:
+    id: '05370'
+    name: Wasserburg/Inn-Reisach
+    hoehe_m: 482
+    automatisch: true
 - slug: kaunertal
   name: Kaunertal
   hoehe_m: 1290
@@ -2648,6 +2766,22 @@ gebiete:
     text: 'keine: Langlaufen in Kitzbühel ist kostenlos (70 km Loipen); bei der Sportloipe am Golfplatz Schwarzsee auch kostenloses Parken'
     url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
     geprueft_am: 2026-11-28
+  # Handrecherche 19.12.2026 (Ludwig): kitzbuehel.com/aktivitaeten/langlaufen nennt den Parkplatz am Golfplatz als zentralen
+  # Einstieg und die Sportloipe dort als taeglich bis 21 Uhr beleuchtet. Lage nur ungefaehr (Kartenpunkt), Name und Adresse
+  # Golfweg Schwarzsee 35, 6370 Kitzbuehel (Golfclub Kitzbuehel Schwarzsee Reith).
+  parkplaetze:
+  - name: Parkplatz Golfplatz Kitzbühel-Schwarzsee-Reith
+    lat: 47.4465
+    lon: 12.3417
+    gebuehr_text: kostenlos
+    url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
+  beleuchtet:
+  - name: 'Sportloipe am Golfplatz Kitzbühel-Schwarzsee-Reith'
+    zeiten: 'täglich bis 21 Uhr'
+    url: https://www.kitzbuehel.com/aktivitaeten/langlaufen/
+    geprueft_am: 2026-12-19
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '118'
@@ -4714,6 +4848,11 @@ gebiete:
   lat: 49.16
   lon: 12.991
   tourist_url: https://www.bayerischer-wald.de
+  wetterstation:
+    id: '02296'
+    name: Hohenwarth
+    hoehe_m: 466
+    automatisch: true
 - slug: bodenmais
   name: Bodenmais und Bretterschachten
   hoehe_m: 1000
@@ -4727,6 +4866,11 @@ gebiete:
     url: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
     quelle: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '00708'
+    name: Brennes
+    hoehe_m: 1035
+    automatisch: true
 - slug: zwiesel-eisenstein
   name: Zwiesel, Bayerisch Eisenstein und Frauenau
   hoehe_m: 750
@@ -4754,6 +4898,11 @@ gebiete:
     zeiten: 'Di und Do 17:30 bis 20:30 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '05800'
+    name: Zwiesel
+    hoehe_m: 615
+    automatisch: true
 - slug: sankt-englmar
   name: Sankt Englmar und Grandsberg
   hoehe_m: 900
@@ -4762,6 +4911,11 @@ gebiete:
   lat: 49.005
   lon: 12.838
   tourist_url: https://www.bayerischer-wald.de
+  wetterstation:
+    id: '04387'
+    name: Sankt Englmar
+    hoehe_m: 805
+    automatisch: true
 - slug: rusel-deggendorf
   name: Rusel und Oberbreitenau (Deggendorf)
   hoehe_m: 850
@@ -4770,6 +4924,11 @@ gebiete:
   lat: 48.878
   lon: 13.038
   tourist_url: https://www.bayerischer-wald.de
+  wetterstation:
+    id: '06191'
+    name: Kirchberg/Niederbayern -Zell
+    hoehe_m: 684
+    automatisch: true
 - slug: vorderer-bayerischer-wald
   name: Vorderer Bayerischer Wald (Falkenstein, Brennberg)
   hoehe_m: 600
@@ -4778,6 +4937,11 @@ gebiete:
   lat: 49.068
   lon: 12.489
   tourist_url: https://www.bayerischer-wald.de
+  wetterstation:
+    id: '05753'
+    name: Zell/Oberpfalz-Mattenzell
+    hoehe_m: 500
+    automatisch: true
 - slug: nationalpark-grafenau
   name: Nationalpark (Spiegelau, Neuschönau, Grafenau)
   hoehe_m: 750
@@ -4792,6 +4956,11 @@ gebiete:
     zeiten: 'Di bis Fr 17:00 bis 20:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '04392'
+    name: Sankt Oswald-Riedlhütte
+    hoehe_m: 755
+    automatisch: true
 - slug: schoefweg-dreiburgenland
   name: Schöfweg und Dreiburgenland
   hoehe_m: 800
@@ -4800,6 +4969,11 @@ gebiete:
   lat: 48.807
   lon: 13.261
   tourist_url: https://www.bayerischer-wald.de
+  wetterstation:
+    id: '04515'
+    name: Schöfweg
+    hoehe_m: 754
+    automatisch: true
 - slug: mauth-finsterau
   name: Mauth, Finsterau und Freyung
   hoehe_m: 950
@@ -4814,6 +4988,11 @@ gebiete:
     zeiten: 'Di und Do 17:00 bis 20:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '03930'
+    name: Philippsreut
+    hoehe_m: 922
+    automatisch: true
 - slug: dreisessel-neureichenau
   name: Dreisessel, Neureichenau und Wegscheid
   hoehe_m: 800
@@ -4828,6 +5007,11 @@ gebiete:
     zeiten: 'Di und Do 17:00 bis 21:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '03550'
+    name: Neureichenau-Klafferstraß
+    hoehe_m: 669
+    automatisch: true
 - slug: hohenbogen-furth
   name: Hohenbogen, Furth im Wald und Waldmünchen
   hoehe_m: 700
@@ -4842,6 +5026,11 @@ gebiete:
     zeiten: 'Di, Do und Fr 18:30 bis 21:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  wetterstation:
+    id: '07370'
+    name: Waldmünchen
+    hoehe_m: 499
+    automatisch: true
 - slug: ochsenkopf
   name: Ochsenkopf (Bischofsgrün, Fichtelberg, Warmensteinach)
   hoehe_m: 850
@@ -4850,6 +5039,11 @@ gebiete:
   lat: 50.017
   lon: 11.813
   tourist_url: https://www.fichtelgebirge.bayern
+  wetterstation:
+    id: '00509'
+    name: Bischofsgrün (Hohe Reuth)
+    hoehe_m: 664
+    automatisch: true
 - slug: waldstein
   name: Waldstein und Weißenstadt
   hoehe_m: 750
@@ -4858,6 +5052,11 @@ gebiete:
   lat: 50.115
   lon: 11.837
   tourist_url: https://www.fichtelgebirge.bayern
+  wetterstation:
+    id: '00509'
+    name: Bischofsgrün (Hohe Reuth)
+    hoehe_m: 664
+    automatisch: true
 - slug: koesseine-luisenburg
   name: Kösseine und Luisenburg (Tröstau, Wunsiedel)
   hoehe_m: 700
@@ -4866,6 +5065,11 @@ gebiete:
   lat: 50.011
   lon: 11.98
   tourist_url: https://www.fichtelgebirge.bayern
+  wetterstation:
+    id: '07394'
+    name: Wunsiedel-Schönbrunn
+    hoehe_m: 622
+    automatisch: true
 - slug: steinwald
   name: Steinwald
   hoehe_m: 650
@@ -4874,6 +5078,11 @@ gebiete:
   lat: 49.91
   lon: 12.069
   tourist_url: https://www.fichtelgebirge.bayern
+  wetterstation:
+    id: '05303'
+    name: Waldershof-Schafbruck
+    hoehe_m: 723
+    automatisch: true
 - slug: kornberg
   name: Kornberg (Schönwald, Marktleuthen)
   hoehe_m: 700
@@ -4882,6 +5091,11 @@ gebiete:
   lat: 50.188
   lon: 12.041
   tourist_url: https://www.fichtelgebirge.bayern
+  wetterstation:
+    id: '04548'
+    name: Schönwald/Ofr.-Brunn
+    hoehe_m: 608
+    automatisch: true
 # Allgaeu-Nachtrag (30.11.2026): Staedte Kempten und Leutkirch; Lage laut Stadtzentrum, Kempten DWD 02559,
 # fuer Leutkirch (DWD-Station 02967 seit 2006 stillgelegt) wie Isny Buchenberg-Kreuzthal.
 - slug: kempten
@@ -4914,6 +5128,11 @@ gebiete:
   lat: 48.661
   lon: 13.514
   tourist_url: https://www.passauer-land.de
+  wetterstation:
+    id: '02376'
+    name: Büchlberg-Tannöd
+    hoehe_m: 455
+    automatisch: true
 - slug: geiersberg
   name: Geiersberg (Passauer Land)
   # Hoehe geschaetzt (Skigebiet Geiersberg), Lage vom Loipenstart laut tourinfra
@@ -4922,6 +5141,11 @@ gebiete:
   lat: 48.678
   lon: 13.668
   tourist_url: https://www.passauer-land.de
+  wetterstation:
+    id: '04755'
+    name: Sonnen
+    hoehe_m: 847
+    automatisch: true
 - slug: graefenberg
   name: Gräfenberg
   hoehe_m: 400
@@ -4930,6 +5154,11 @@ gebiete:
   lat: 49.65
   lon: 11.262
   tourist_url: https://www.fraenkische-schweiz.com
+  wetterstation:
+    id: '01721'
+    name: Gräfenberg-Kasberg
+    hoehe_m: 506
+    automatisch: true
 - slug: pegnitz
   name: Pegnitz
   hoehe_m: 430
@@ -4938,6 +5167,11 @@ gebiete:
   lat: 49.76
   lon: 11.52
   tourist_url: https://www.fraenkische-schweiz.com
+  wetterstation:
+    id: '03886'
+    name: Pegnitz
+    hoehe_m: 420
+    automatisch: true
 - slug: pottenstein
   name: Pottenstein
   hoehe_m: 400
@@ -4946,6 +5180,11 @@ gebiete:
   lat: 49.753
   lon: 11.407
   tourist_url: https://www.fraenkische-schweiz.com
+  wetterstation:
+    id: '03737'
+    name: Obertrubach
+    hoehe_m: 435
+    automatisch: true
 - slug: mittenwald
   name: Mittenwald
   hoehe_m: 920
@@ -4963,6 +5202,11 @@ gebiete:
   webcams:
   - name: 'Kirche St. Peter und Paul Mittenwald (Panomax)'
     url: https://alpenwelt-karwendel.panomax.com/kirche
+  wetterstation:
+    id: '03307'
+    name: Mittenwald-Buckelwiesen
+    hoehe_m: 983
+    automatisch: true
 - slug: kruen-klais
   name: Krün und Klais
   hoehe_m: 880
@@ -4980,6 +5224,11 @@ gebiete:
   webcams:
   - name: 'Barmsee bei Krün (wetter.com)'
     url: https://www.wetter.com/hd-live-webcams/deutschland/webcam-alpenwelt-karwendel/5d6506cda5b4b90cb2639c27/
+  wetterstation:
+    id: '03307'
+    name: Mittenwald-Buckelwiesen
+    hoehe_m: 983
+    automatisch: true
 - slug: wallgau
   name: Wallgau
   hoehe_m: 860
@@ -4997,6 +5246,11 @@ gebiete:
   webcams:
   - name: 'Rathaus Wallgau (Panomax)'
     url: https://alpenwelt-karwendel.panomax.com/wallgau
+  wetterstation:
+    id: '02759'
+    name: Krün
+    hoehe_m: 873
+    automatisch: true
 - slug: oberammergau-ettal
   name: Oberammergau und Ettal
   hoehe_m: 840
@@ -5013,6 +5267,11 @@ gebiete:
     url: https://oberammergau.panomax.com/kolbensattel
   - name: 'Kloster Ettal'
     url: https://webcam.ettal.de/
+  wetterstation:
+    id: '03677'
+    name: Oberammergau
+    hoehe_m: 832
+    automatisch: true
 - slug: unterammergau-saulgrub
   name: Unterammergau und Saulgrub
   hoehe_m: 850
@@ -5025,6 +5284,11 @@ gebiete:
   webcams:
   - name: 'Unterammergau, Blick zum Pürschling (foto-webcam.eu)'
     url: https://www.foto-webcam.eu/webcam/unterammergau/
+  wetterstation:
+    id: '03677'
+    name: Oberammergau
+    hoehe_m: 832
+    automatisch: true
 - slug: bad-kohlgrub
   name: Bad Kohlgrub und Bad Bayersoien
   hoehe_m: 850
@@ -5033,6 +5297,11 @@ gebiete:
   lat: 47.683
   lon: 11.025
   tourist_url: https://www.ammergauer-alpen.de
+  wetterstation:
+    id: '00318'
+    name: Bayersoien, Bad
+    hoehe_m: 811
+    automatisch: true
 - slug: kochel-walchensee
   name: Kochel am See und Walchensee
   hoehe_m: 620
@@ -5041,6 +5310,11 @@ gebiete:
   lat: 47.655
   lon: 11.37
   tourist_url: https://www.zwei-seen-land.de
+  wetterstation:
+    id: '06342'
+    name: Schlehdorf
+    hoehe_m: 601
+    automatisch: true
 - slug: lenggries
   name: Lenggries
   hoehe_m: 680
@@ -5053,6 +5327,11 @@ gebiete:
     text: 'freiwilliger Loipenpflegebeitrag 4 € (Kinder bis 17 Jahre 2 €), Saisonkarte 40 €, mit Lenggrieser Gästekarte kostenlos'
     url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
     geprueft_am: 2026-12-11
+  wetterstation:
+    id: '02943'
+    name: Lenggries
+    hoehe_m: 697
+    automatisch: true
 - slug: jachenau
   name: Jachenau
   hoehe_m: 800
@@ -5065,6 +5344,11 @@ gebiete:
     text: 'Tagesticket 5 € (Verkaufsstellen Parkplatz Tannern, Niggeln, Laich, Dorf), Saisonkarte 60 € in der Gästeinformation'
     url: https://www.jachenau.de/unser-langlaufparadies-1
     geprueft_am: 2026-12-11
+  wetterstation:
+    id: '06257'
+    name: Jachenau-Tannern
+    hoehe_m: 724
+    automatisch: true
 - slug: schliersee
   name: Schliersee (Spitzingsee, Valepper)
   hoehe_m: 780
@@ -5072,6 +5356,11 @@ gebiete:
   lat: 47.735
   lon: 11.86
   tourist_url: https://www.loipenportal.de/tegernsee-schliersee
+  wetterstation:
+    id: '06295'
+    name: Miesbach (Kläranlage)
+    hoehe_m: 650
+    automatisch: true
 - slug: immenstadt
   name: Immenstadt
   hoehe_m: 730
@@ -5079,6 +5368,11 @@ gebiete:
   lat: 47.56
   lon: 10.22
   tourist_url: https://www.loipenportal.de/allgaeu
+  wetterstation:
+    id: '02403'
+    name: Immenstadt
+    hoehe_m: 727
+    automatisch: true
 - slug: sonthofen
   name: Sonthofen
   hoehe_m: 740
@@ -5086,6 +5380,11 @@ gebiete:
   lat: 47.51
   lon: 10.285
   tourist_url: https://www.loipenportal.de/allgaeu
+  wetterstation:
+    id: '04760'
+    name: Sonthofen (Flussmeisterstelle)
+    hoehe_m: 730
+    automatisch: true
 - slug: blaichach
   name: Blaichach
   hoehe_m: 730
@@ -5093,6 +5392,11 @@ gebiete:
   lat: 47.52
   lon: 10.25
   tourist_url: https://www.loipenportal.de/allgaeu
+  wetterstation:
+    id: '04760'
+    name: Sonthofen (Flussmeisterstelle)
+    hoehe_m: 730
+    automatisch: true
 - slug: oberstaufen
   name: Oberstaufen
   hoehe_m: 790
@@ -5100,6 +5404,11 @@ gebiete:
   lat: 47.55
   lon: 10.02
   tourist_url: https://www.loipenportal.de/allgaeu
+  wetterstation:
+    id: '03714'
+    name: Oberreute
+    hoehe_m: 896
+    automatisch: true
 - slug: kniebis-freudenstadt
   name: Kniebis und Freudenstadt
   hoehe_m: 920
@@ -5108,6 +5417,11 @@ gebiete:
   lat: 48.47
   lon: 8.29
   tourist_url: https://www.freudenstadt-loipen.de
+  wetterstation:
+    id: '01470'
+    name: Freudenstadt-Kniebis
+    hoehe_m: 898
+    automatisch: true
 - slug: obertal-buhlbach
   name: Obertal und Buhlbach (Baiersbronn)
   hoehe_m: 650
@@ -5116,6 +5430,11 @@ gebiete:
   lat: 48.545
   lon: 8.34
   tourist_url: https://www.loipenportal.de/nordschwarzwald
+  wetterstation:
+    id: '00269'
+    name: Baiersbronn-Mitteltal
+    hoehe_m: 597
+    automatisch: true
 - slug: bad-peterstal-griesbach
   name: Bad Peterstal-Griesbach
   hoehe_m: 420
@@ -5124,6 +5443,11 @@ gebiete:
   lat: 48.43
   lon: 8.17
   tourist_url: https://www.loipenportal.de/nordschwarzwald
+  wetterstation:
+    id: '06113'
+    name: Zell am Harmersbach
+    hoehe_m: 243
+    automatisch: true
 - slug: baiersbronn-seebach
   name: "Baiersbronn: Ruhestein und Seebach"
   hoehe_m: 910
@@ -5132,6 +5456,11 @@ gebiete:
   lat: 48.574
   lon: 8.223
   tourist_url: https://www.loipenportal.de/nordschwarzwald
+  wetterstation:
+    id: '20098'
+    name: Seebach (Nationalpark Schwarzwald)
+    hoehe_m: 1019
+    automatisch: true
 - slug: forbach-herrenwies
   name: Forbach und Herrenwies
   hoehe_m: 780
@@ -5140,6 +5469,11 @@ gebiete:
   lat: 48.633
   lon: 8.297
   tourist_url: https://www.loipenportal.de/nordschwarzwald
+  wetterstation:
+    id: '20098'
+    name: Seebach (Nationalpark Schwarzwald)
+    hoehe_m: 1019
+    automatisch: true
 - slug: unterstmatt
   name: Unterstmatt (Hornisgrinde)
   hoehe_m: 930
@@ -5148,6 +5482,11 @@ gebiete:
   lat: 48.607
   lon: 8.21
   tourist_url: https://www.loipenportal.de/nordschwarzwald
+  wetterstation:
+    id: '20098'
+    name: Seebach (Nationalpark Schwarzwald)
+    hoehe_m: 1019
+    automatisch: true
 - slug: westerheim
   name: "Westerheim"
   hoehe_m: 740
@@ -5156,6 +5495,11 @@ gebiete:
   lat: 48.5
   lon: 9.73
   tourist_url: https://www.westerheim.de
+  wetterstation:
+    id: '00537'
+    name: Blaubeuren-Wennenden
+    hoehe_m: 705
+    automatisch: true
 - slug: st-johann-alb
   name: "St. Johann (Alb)"
   hoehe_m: 760
@@ -5164,6 +5508,11 @@ gebiete:
   lat: 48.45
   lon: 9.35
   tourist_url: https://www.st-johann.de
+  wetterstation:
+    id: '03402'
+    name: Münsingen-Apfelstetten
+    hoehe_m: 755
+    automatisch: true
 - slug: roemerstein
   name: "Römerstein"
   hoehe_m: 760
@@ -5172,6 +5521,11 @@ gebiete:
   lat: 48.45
   lon: 9.62
   tourist_url: https://www.roemerstein.de
+  wetterstation:
+    id: '05511'
+    name: Westerheim
+    hoehe_m: 825
+    automatisch: true
 - slug: muensingen
   name: "Münsingen"
   hoehe_m: 700
@@ -5180,6 +5534,11 @@ gebiete:
   lat: 48.41
   lon: 9.5
   tourist_url: https://www.muensingen.com
+  wetterstation:
+    id: '03402'
+    name: Münsingen-Apfelstetten
+    hoehe_m: 755
+    automatisch: true
 - slug: mehrstetten
   name: "Mehrstetten"
   hoehe_m: 730
@@ -5188,6 +5547,11 @@ gebiete:
   lat: 48.37
   lon: 9.6
   tourist_url: https://www.mehrstetten.de
+  wetterstation:
+    id: '03402'
+    name: Münsingen-Apfelstetten
+    hoehe_m: 755
+    automatisch: true
 - slug: lenningen-schopfloch
   name: "Lenningen-Schopfloch"
   hoehe_m: 760
@@ -5196,6 +5560,11 @@ gebiete:
   lat: 48.52
   lon: 9.52
   tourist_url: https://www.lenningen.de
+  wetterstation:
+    id: '05511'
+    name: Westerheim
+    hoehe_m: 825
+    automatisch: true
 - slug: laichingen
   name: "Laichingen"
   hoehe_m: 750
@@ -5204,6 +5573,11 @@ gebiete:
   lat: 48.49
   lon: 9.69
   tourist_url: https://www.laichingen.de
+  wetterstation:
+    id: '05511'
+    name: Westerheim
+    hoehe_m: 825
+    automatisch: true
 - slug: heroldstatt
   name: "Heroldstatt und Hohenstein"
   hoehe_m: 740
@@ -5212,6 +5586,11 @@ gebiete:
   lat: 48.5
   lon: 9.74
   tourist_url: https://www.heroldstatt.de
+  wetterstation:
+    id: '00537'
+    name: Blaubeuren-Wennenden
+    hoehe_m: 705
+    automatisch: true
 - slug: grabenstetten
   name: "Grabenstetten"
   hoehe_m: 700
@@ -5220,6 +5599,11 @@ gebiete:
   lat: 48.52
   lon: 9.42
   tourist_url: https://www.grabenstetten.de
+  wetterstation:
+    id: '05511'
+    name: Westerheim
+    hoehe_m: 825
+    automatisch: true
 - slug: blaubeuren-seissen
   name: "Blaubeuren-Seißen"
   hoehe_m: 650
@@ -5228,6 +5612,11 @@ gebiete:
   lat: 48.43
   lon: 9.77
   tourist_url: https://www.blaubeuren.de
+  wetterstation:
+    id: '00537'
+    name: Blaubeuren-Wennenden
+    hoehe_m: 705
+    automatisch: true
 - slug: wiesensteig
   name: "Wiesensteig (Bläsiberg)"
   hoehe_m: 650
@@ -5236,6 +5625,11 @@ gebiete:
   lat: 48.585
   lon: 9.63
   tourist_url: https://www.wiesensteig.de
+  wetterstation:
+    id: '05511'
+    name: Westerheim
+    hoehe_m: 825
+    automatisch: true
 - slug: hohenstein
   name: "Hohenstein (Ödenwaldstetten)"
   hoehe_m: 760
@@ -5244,6 +5638,11 @@ gebiete:
   lat: 48.35
   lon: 9.39
   tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
+  wetterstation:
+    id: '03402'
+    name: Münsingen-Apfelstetten
+    hoehe_m: 755
+    automatisch: true
 - slug: gomadingen
   name: "Gomadingen"
   hoehe_m: 740
@@ -5252,6 +5651,11 @@ gebiete:
   lat: 48.38
   lon: 9.39
   tourist_url: https://www.muensingen.com/aktivitaeten/winter/langlaufloipen-1
+  wetterstation:
+    id: '03402'
+    name: Münsingen-Apfelstetten
+    hoehe_m: 755
+    automatisch: true
 - slug: hochschwarzwald
   name: Hochschwarzwald (Feldberg, Titisee, Notschrei, Thurner)
   hoehe_m: 900
@@ -5260,6 +5664,11 @@ gebiete:
   lat: 47.9
   lon: 8.1
   tourist_url: https://www.hochschwarzwald.de/erleben/winter-aktivitaeten/langlauf
+  wetterstation:
+    id: '00684'
+    name: Breitnau
+    hoehe_m: 1000
+    automatisch: true
 - slug: ferienland-schwarzwald
   name: Ferienland Schwarzwald (Schonach, Schönwald, Triberg, Furtwangen)
   hoehe_m: 900
@@ -5268,6 +5677,11 @@ gebiete:
   lat: 48.14
   lon: 8.2
   tourist_url: https://www.loipenportal.de/schwarzwald
+  wetterstation:
+    id: '07363'
+    name: Vöhrenbach-Urach
+    hoehe_m: 936
+    automatisch: true
 - slug: suedschwarzwald
   name: Südschwarzwald (Hotzenwald, St. Blasien, Höchenschwand)
   hoehe_m: 900
@@ -5276,6 +5690,11 @@ gebiete:
   lat: 47.78
   lon: 8.1
   tourist_url: https://www.loipenportal.de/schwarzwald
+  wetterstation:
+    id: '03253'
+    name: Sankt Blasien-Menzenschwand
+    hoehe_m: 882
+    automatisch: true
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
   name: Roth (Loipennetz aus OpenStreetMap)
@@ -5284,6 +5703,11 @@ gebiete:
   lat: 50.482
   lon: 10.0523
   tourist_url: https://www.openstreetmap.org/#map=14/50.482/10.0523
+  wetterstation:
+    id: '01411'
+    name: Birx/Rhön
+    hoehe_m: 747
+    automatisch: true
 - slug: osm-traunfeld
   name: Traunfeld (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5291,6 +5715,11 @@ gebiete:
   lat: 49.4234
   lon: 11.4731
   tourist_url: https://www.openstreetmap.org/#map=14/49.4234/11.4731
+  wetterstation:
+    id: '02894'
+    name: Lauterhofen-Traunfeld
+    hoehe_m: 541
+    automatisch: true
 - slug: osm-altglashutte
   name: Altglashütte (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5298,6 +5727,11 @@ gebiete:
   lat: 49.7512
   lon: 12.3987
   tourist_url: https://www.openstreetmap.org/#map=14/49.7512/12.3987
+  wetterstation:
+    id: '01392'
+    name: Flossenbürg
+    hoehe_m: 621
+    automatisch: true
 - slug: osm-holzkirchen
   name: Holzkirchen (Loipennetz aus OpenStreetMap)
   region: osm-miesbacher-land
@@ -5305,6 +5739,11 @@ gebiete:
   lat: 47.876
   lon: 11.6766
   tourist_url: https://www.openstreetmap.org/#map=14/47.876/11.6766
+  wetterstation:
+    id: '02319'
+    name: Holzkirchen
+    hoehe_m: 685
+    automatisch: true
 - slug: osm-oberhochstatt
   name: Oberhochstatt (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5312,6 +5751,11 @@ gebiete:
   lat: 49.0054
   lon: 11.0757
   tourist_url: https://www.openstreetmap.org/#map=14/49.0054/11.0757
+  wetterstation:
+    id: '03460'
+    name: Raitenbuch
+    hoehe_m: 559
+    automatisch: true
 - slug: osm-hegendorf
   name: Hegendorf (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5319,6 +5763,11 @@ gebiete:
   lat: 49.529
   lon: 11.5446
   tourist_url: https://www.openstreetmap.org/#map=14/49.529/11.5446
+  wetterstation:
+    id: '03975'
+    name: Pommelsbrunn-Mittelburg
+    hoehe_m: 522
+    automatisch: true
 - slug: osm-habichsthal
   name: Habichsthal (Loipennetz aus OpenStreetMap)
   region: osm-spessart
@@ -5326,6 +5775,11 @@ gebiete:
   lat: 50.0713
   lon: 9.4299
   tourist_url: https://www.openstreetmap.org/#map=14/50.0713/9.4299
+  wetterstation:
+    id: '02109'
+    name: Heinrichsthal
+    hoehe_m: 446
+    automatisch: true
 - slug: osm-kleintettau
   name: Kleintettau (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5333,6 +5787,11 @@ gebiete:
   lat: 50.4735
   lon: 11.2945
   tourist_url: https://www.openstreetmap.org/#map=14/50.4735/11.2945
+  wetterstation:
+    id: '03491'
+    name: Föritztal-Neuenbau
+    hoehe_m: 734
+    automatisch: true
 - slug: osm-samerberg
   name: Samerberg (Loipennetz aus OpenStreetMap)
   region: osm-rosenheimer-land
@@ -5340,6 +5799,11 @@ gebiete:
   lat: 47.7707
   lon: 12.2149
   tourist_url: https://www.openstreetmap.org/#map=14/47.7707/12.2149
+  wetterstation:
+    id: '04374'
+    name: Samerberg-Geisenkam
+    hoehe_m: 687
+    automatisch: true
 - slug: osm-oberwildflecken
   name: Oberwildflecken (Loipennetz aus OpenStreetMap)
   region: osm-rhoen
@@ -5347,6 +5811,11 @@ gebiete:
   lat: 50.3678
   lon: 9.9774
   tourist_url: https://www.openstreetmap.org/#map=14/50.3678/9.9774
+  wetterstation:
+    id: '05371'
+    name: Wasserkuppe
+    hoehe_m: 920
+    automatisch: true
 - slug: osm-elbersreuth
   name: Elbersreuth (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5354,6 +5823,11 @@ gebiete:
   lat: 50.241
   lon: 11.5648
   tourist_url: https://www.openstreetmap.org/#map=14/50.241/11.5648
+  wetterstation:
+    id: '04000'
+    name: Presseck
+    hoehe_m: 640
+    automatisch: true
 - slug: osm-bondorf
   name: Bondorf (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5361,6 +5835,11 @@ gebiete:
   lat: 49.5721
   lon: 11.38
   tourist_url: https://www.openstreetmap.org/#map=14/49.5721/11.38
+  wetterstation:
+    id: '04707'
+    name: Simmelsdorf
+    hoehe_m: 385
+    automatisch: true
 - slug: osm-leinburg
   name: Leinburg (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5368,6 +5847,11 @@ gebiete:
   lat: 49.4506
   lon: 11.3027
   tourist_url: https://www.openstreetmap.org/#map=14/49.4506/11.3027
+  wetterstation:
+    id: '03667'
+    name: Nürnberg-Netzstall
+    hoehe_m: 369
+    automatisch: true
 - slug: osm-riedelhof
   name: Riedelhof (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5375,6 +5859,11 @@ gebiete:
   lat: 49.4065
   lon: 11.6333
   tourist_url: https://www.openstreetmap.org/#map=14/49.4065/11.6333
+  wetterstation:
+    id: '02538'
+    name: Kastl, Kreis Amberg-Sulzbach
+    hoehe_m: 425
+    automatisch: true
 - slug: osm-peiting
   name: Peiting (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5382,6 +5871,11 @@ gebiete:
   lat: 47.77
   lon: 10.9317
   tourist_url: https://www.openstreetmap.org/#map=14/47.77/10.9317
+  wetterstation:
+    id: '02290'
+    name: Hohenpeißenberg
+    hoehe_m: 977
+    automatisch: true
 - slug: osm-hohenkirchen-siegertsbrunn
   name: Höhenkirchen-Siegertsbrunn (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5389,6 +5883,11 @@ gebiete:
   lat: 48.0205
   lon: 11.7301
   tourist_url: https://www.openstreetmap.org/#map=14/48.0205/11.7301
+  wetterstation:
+    id: '03711'
+    name: Oberpframmern
+    hoehe_m: 606
+    automatisch: true
 - slug: osm-waldzell
   name: Waldzell (Loipennetz aus OpenStreetMap)
   region: osm-spessart
@@ -5396,6 +5895,11 @@ gebiete:
   lat: 49.9337
   lon: 9.6288
   tourist_url: https://www.openstreetmap.org/#map=14/49.9337/9.6288
+  wetterstation:
+    id: '06336'
+    name: Lohr/Main-Halsbach
+    hoehe_m: 288
+    automatisch: true
 - slug: osm-riegelstein
   name: Riegelstein (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5403,6 +5907,11 @@ gebiete:
   lat: 49.6349
   lon: 11.4174
   tourist_url: https://www.openstreetmap.org/#map=14/49.6349/11.4174
+  wetterstation:
+    id: '03948'
+    name: Plech
+    hoehe_m: 443
+    automatisch: true
 - slug: osm-glonn
   name: Glonn (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5410,6 +5919,11 @@ gebiete:
   lat: 47.9774
   lon: 11.8446
   tourist_url: https://www.openstreetmap.org/#map=14/47.9774/11.8446
+  wetterstation:
+    id: '06280'
+    name: Aying (Brauerei)
+    hoehe_m: 600
+    automatisch: true
 - slug: osm-letzau
   name: Letzau (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5417,6 +5931,11 @@ gebiete:
   lat: 49.6666
   lon: 12.2448
   tourist_url: https://www.openstreetmap.org/#map=14/49.6666/12.2448
+  wetterstation:
+    id: '05397'
+    name: Weiden
+    hoehe_m: 440
+    automatisch: true
 - slug: osm-egenried
   name: Egenried (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5424,6 +5943,11 @@ gebiete:
   lat: 47.7764
   lon: 11.2372
   tourist_url: https://www.openstreetmap.org/#map=14/47.7764/11.2372
+  wetterstation:
+    id: '14300'
+    name: Obersöchering-Reinthal
+    hoehe_m: 672
+    automatisch: true
 - slug: osm-amerdingen
   name: Amerdingen (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5431,6 +5955,11 @@ gebiete:
   lat: 48.7042
   lon: 10.4752
   tourist_url: https://www.openstreetmap.org/#map=14/48.7042/10.4752
+  wetterstation:
+    id: '01365'
+    name: Finningen (Brunnenmühle)
+    hoehe_m: 434
+    automatisch: true
 - slug: osm-atzing
   name: Atzing (Loipennetz aus OpenStreetMap)
   region: osm-rosenheimer-land
@@ -5438,6 +5967,11 @@ gebiete:
   lat: 47.8441
   lon: 12.3033
   tourist_url: https://www.openstreetmap.org/#map=14/47.8441/12.3033
+  wetterstation:
+    id: '00203'
+    name: Aschau-Innerkoy
+    hoehe_m: 607
+    automatisch: true
 - slug: osm-sauerlach
   name: Sauerlach (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5445,6 +5979,11 @@ gebiete:
   lat: 47.9828
   lon: 11.6306
   tourist_url: https://www.openstreetmap.org/#map=14/47.9828/11.6306
+  wetterstation:
+    id: '07431'
+    name: Oberhaching-Laufzorn
+    hoehe_m: 604
+    automatisch: true
 - slug: osm-oberdiessen
   name: Oberdießen (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5452,6 +5991,11 @@ gebiete:
   lat: 47.9576
   lon: 10.8118
   tourist_url: https://www.openstreetmap.org/#map=14/47.9576/10.8118
+  wetterstation:
+    id: '03710'
+    name: Westendorf, Kreis Ostallgäu
+    hoehe_m: 679
+    automatisch: true
 - slug: osm-richt
   name: Richt (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5459,6 +6003,11 @@ gebiete:
   lat: 49.3804
   lon: 11.7402
   tourist_url: https://www.openstreetmap.org/#map=14/49.3804/11.7402
+  wetterstation:
+    id: '02538'
+    name: Kastl, Kreis Amberg-Sulzbach
+    hoehe_m: 425
+    automatisch: true
 - slug: osm-niederpframmern
   name: Niederpframmern (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5466,6 +6015,11 @@ gebiete:
   lat: 48.0201
   lon: 11.8272
   tourist_url: https://www.openstreetmap.org/#map=14/48.0201/11.8272
+  wetterstation:
+    id: '03711'
+    name: Oberpframmern
+    hoehe_m: 606
+    automatisch: true
 - slug: osm-spitzingsee
   name: Spitzingsee (Loipennetz aus OpenStreetMap)
   region: osm-miesbacher-land
@@ -5473,6 +6027,11 @@ gebiete:
   lat: 47.6559
   lon: 11.8851
   tourist_url: https://www.openstreetmap.org/#map=14/47.6559/11.8851
+  wetterstation:
+    id: '01382'
+    name: Flintsbach/Inn-Asten
+    hoehe_m: 1099
+    automatisch: true
 - slug: osm-winzer
   name: Winzer (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5480,6 +6039,11 @@ gebiete:
   lat: 48.2053
   lon: 10.4111
   tourist_url: https://www.openstreetmap.org/#map=14/48.2053/10.4111
+  wetterstation:
+    id: '01256'
+    name: Eppishausen-Haselbach
+    hoehe_m: 531
+    automatisch: true
 - slug: osm-baierbrunn
   name: Baierbrunn (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5487,6 +6051,11 @@ gebiete:
   lat: 48.024
   lon: 11.4767
   tourist_url: https://www.openstreetmap.org/#map=14/48.024/11.4767
+  wetterstation:
+    id: '04413'
+    name: Schäftlarn-Kloster Schäftlarn
+    hoehe_m: 555
+    automatisch: true
 - slug: osm-reichenbach
   name: Reichenbach (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5494,6 +6063,11 @@ gebiete:
   lat: 50.4376
   lon: 11.441
   tourist_url: https://www.openstreetmap.org/#map=14/50.4376/11.441
+  wetterstation:
+    id: '05017'
+    name: Teuschnitz
+    hoehe_m: 633
+    automatisch: true
 - slug: osm-nordhalben
   name: Nordhalben (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5501,6 +6075,11 @@ gebiete:
   lat: 50.3826
   lon: 11.5036
   tourist_url: https://www.openstreetmap.org/#map=14/50.3826/11.5036
+  wetterstation:
+    id: '05017'
+    name: Teuschnitz
+    hoehe_m: 633
+    automatisch: true
 - slug: osm-schwarzenbach-am-wald
   name: Schwarzenbach am Wald (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5508,6 +6087,11 @@ gebiete:
   lat: 50.2752
   lon: 11.6486
   tourist_url: https://www.openstreetmap.org/#map=14/50.2752/11.6486
+  wetterstation:
+    id: '04607'
+    name: Naila-Lippertsgrün
+    hoehe_m: 637
+    automatisch: true
 - slug: osm-brux
   name: Brüx (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5515,6 +6099,11 @@ gebiete:
   lat: 50.3414
   lon: 11.0655
   tourist_url: https://www.openstreetmap.org/#map=14/50.3414/11.0655
+  wetterstation:
+    id: '06249'
+    name: Rödental-Schönstädt (Speicher)
+    hoehe_m: 365
+    automatisch: true
 - slug: osm-flintsbach-am-inn
   name: Flintsbach am Inn (Loipennetz aus OpenStreetMap)
   region: osm-rosenheimer-land
@@ -5522,6 +6111,11 @@ gebiete:
   lat: 47.7217
   lon: 12.1108
   tourist_url: https://www.openstreetmap.org/#map=14/47.7217/12.1108
+  wetterstation:
+    id: '00653'
+    name: Brannenburg-Degerndorf
+    hoehe_m: 483
+    automatisch: true
 - slug: osm-hogen
   name: Högen (Loipennetz aus OpenStreetMap)
   region: osm-oberpfalz
@@ -5529,6 +6123,11 @@ gebiete:
   lat: 49.4782
   lon: 11.605
   tourist_url: https://www.openstreetmap.org/#map=14/49.4782/11.605
+  wetterstation:
+    id: '03975'
+    name: Pommelsbrunn-Mittelburg
+    hoehe_m: 522
+    automatisch: true
 - slug: osm-riedenberg
   name: Riedenberg (Loipennetz aus OpenStreetMap)
   region: osm-rhoen
@@ -5536,6 +6135,11 @@ gebiete:
   lat: 50.3072
   lon: 9.8915
   tourist_url: https://www.openstreetmap.org/#map=14/50.3072/9.8915
+  wetterstation:
+    id: '01621'
+    name: Geroda-Platz
+    hoehe_m: 553
+    automatisch: true
 - slug: osm-lauterbach
   name: Lauterbach (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5543,6 +6147,11 @@ gebiete:
   lat: 47.6978
   lon: 10.8831
   tourist_url: https://www.openstreetmap.org/#map=14/47.6978/10.8831
+  wetterstation:
+    id: '04850'
+    name: Steingaden-Lauterbach
+    hoehe_m: 779
+    automatisch: true
 - slug: osm-ohlangen
   name: Ohlangen (Loipennetz aus OpenStreetMap)
   region: osm-franken
@@ -5550,6 +6159,11 @@ gebiete:
   lat: 49.0843
   lon: 11.1684
   tourist_url: https://www.openstreetmap.org/#map=14/49.0843/11.1684
+  wetterstation:
+    id: '05023'
+    name: Thalmässing
+    hoehe_m: 416
+    automatisch: true
 - slug: osm-obermuhlhausen
   name: Obermühlhausen (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5557,6 +6171,11 @@ gebiete:
   lat: 47.9751
   lon: 10.9934
   tourist_url: https://www.openstreetmap.org/#map=14/47.9751/10.9934
+  wetterstation:
+    id: '14350'
+    name: Finning (Windachspeicher)
+    hoehe_m: 627
+    automatisch: true
 - slug: osm-schoffelding
   name: Schöffelding (Loipennetz aus OpenStreetMap)
   region: osm-voralpenland
@@ -5564,6 +6183,11 @@ gebiete:
   lat: 48.0696
   lon: 10.9837
   tourist_url: https://www.openstreetmap.org/#map=14/48.0696/10.9837
+  wetterstation:
+    id: '14350'
+    name: Finning (Windachspeicher)
+    hoehe_m: 627
+    automatisch: true
 - slug: osm-fassmannsreuth
   name: Faßmannsreuth (Loipennetz aus OpenStreetMap)
   region: osm-frankenwald
@@ -5571,6 +6195,11 @@ gebiete:
   lat: 50.2749
   lon: 12.1271
   tourist_url: https://www.openstreetmap.org/#map=14/50.2749/12.1271
+  wetterstation:
+    id: '03982'
+    name: Eichigt-Tiefenbrunn
+    hoehe_m: 593
+    automatisch: true
 # OSM-GEBIETE-ENDE
 - slug: holzkirchen
   name: Holzkirchen
@@ -5580,6 +6209,11 @@ gebiete:
   lat: 47.8768
   lon: 11.6963
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  wetterstation:
+    id: '02319'
+    name: Holzkirchen
+    hoehe_m: 685
+    automatisch: true
 - slug: otterfing
   name: Otterfing
   hoehe_m: 640
@@ -5588,6 +6222,11 @@ gebiete:
   lat: 47.865
   lon: 11.687
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  wetterstation:
+    id: '02319'
+    name: Holzkirchen
+    hoehe_m: 685
+    automatisch: true
 - slug: valley
   name: Valley
   hoehe_m: 620
@@ -5596,6 +6235,11 @@ gebiete:
   lat: 47.83
   lon: 11.76
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  wetterstation:
+    id: '06295'
+    name: Miesbach (Kläranlage)
+    hoehe_m: 650
+    automatisch: true
 - slug: waakirchen
   name: Waakirchen
   hoehe_m: 700
@@ -5604,6 +6248,11 @@ gebiete:
   lat: 47.78
   lon: 11.72
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  wetterstation:
+    id: '06295'
+    name: Miesbach (Kläranlage)
+    hoehe_m: 650
+    automatisch: true
 - slug: warngau
   name: Warngau
   hoehe_m: 680
@@ -5612,6 +6261,11 @@ gebiete:
   lat: 47.8
   lon: 11.79
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  wetterstation:
+    id: '06295'
+    name: Miesbach (Kläranlage)
+    hoehe_m: 650
+    automatisch: true
 - slug: weyarn
   name: Weyarn
   hoehe_m: 620
@@ -5624,6 +6278,11 @@ gebiete:
   name: Frankenwald
   land: DE
   bundesland: Bayern
+  wetterstation:
+    id: '02319'
+    name: Holzkirchen
+    hoehe_m: 685
+    automatisch: true
 - slug: bad-steben
   name: Bad Steben
   hoehe_m: 580
@@ -5631,6 +6290,11 @@ gebiete:
   lat: 50.375
   lon: 11.626
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '06338'
+    name: Steben, Bad
+    hoehe_m: 605
+    automatisch: true
 - slug: geroldsgruen
   name: Geroldsgrün
   hoehe_m: 520
@@ -5638,6 +6302,11 @@ gebiete:
   lat: 50.347
   lon: 11.554
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '06338'
+    name: Steben, Bad
+    hoehe_m: 605
+    automatisch: true
 - slug: helmbrechts
   name: Helmbrechts (Wüstenselbitz)
   hoehe_m: 600
@@ -5645,6 +6314,11 @@ gebiete:
   lat: 50.221
   lon: 11.674
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '02119'
+    name: Helmbrechts
+    hoehe_m: 650
+    automatisch: true
 - slug: lichtenberg
   name: Lichtenberg (Oberfranken)
   hoehe_m: 560
@@ -5652,6 +6326,11 @@ gebiete:
   lat: 50.376
   lon: 11.667
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '06338'
+    name: Steben, Bad
+    hoehe_m: 605
+    automatisch: true
 - slug: marktrodach
   name: Marktrodach (Radspitz)
   hoehe_m: 450
@@ -5659,6 +6338,11 @@ gebiete:
   lat: 50.239
   lon: 11.437
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04865'
+    name: Steinwiesen
+    hoehe_m: 374
+    automatisch: true
 - slug: naila
   name: Naila
   hoehe_m: 520
@@ -5666,6 +6350,11 @@ gebiete:
   lat: 50.341
   lon: 11.68
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04607'
+    name: Naila-Lippertsgrün
+    hoehe_m: 637
+    automatisch: true
 - slug: nordhalben
   name: Nordhalben
   hoehe_m: 500
@@ -5673,6 +6362,11 @@ gebiete:
   lat: 50.373
   lon: 11.5
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04865'
+    name: Steinwiesen
+    hoehe_m: 374
+    automatisch: true
 - slug: presseck
   name: Presseck
   hoehe_m: 600
@@ -5680,6 +6374,11 @@ gebiete:
   lat: 50.231
   lon: 11.562
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04000'
+    name: Presseck
+    hoehe_m: 640
+    automatisch: true
 - slug: pressig
   name: Pressig
   hoehe_m: 340
@@ -5687,6 +6386,11 @@ gebiete:
   lat: 50.381
   lon: 11.317
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '07421'
+    name: Föritztal-Neuhaus-Schierschnitz
+    hoehe_m: 388
+    automatisch: true
 - slug: schwarzenbach-am-wald
   name: Schwarzenbach am Wald
   hoehe_m: 620
@@ -5694,6 +6398,11 @@ gebiete:
   lat: 50.276
   lon: 11.648
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04607'
+    name: Naila-Lippertsgrün
+    hoehe_m: 637
+    automatisch: true
 - slug: selbitz
   name: Selbitz
   hoehe_m: 540
@@ -5701,6 +6410,11 @@ gebiete:
   lat: 50.328
   lon: 11.751
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '04607'
+    name: Naila-Lippertsgrün
+    hoehe_m: 637
+    automatisch: true
 - slug: steinbach-am-wald
   name: Steinbach am Wald
   hoehe_m: 560
@@ -5708,6 +6422,11 @@ gebiete:
   lat: 50.449
   lon: 11.357
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '03080'
+    name: Ludwigsstadt
+    hoehe_m: 426
+    automatisch: true
 - slug: tettau
   name: Tettau
   hoehe_m: 530
@@ -5715,6 +6434,11 @@ gebiete:
   lat: 50.449
   lon: 11.372
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '03080'
+    name: Ludwigsstadt
+    hoehe_m: 426
+    automatisch: true
 - slug: teuschnitz
   name: Teuschnitz
   hoehe_m: 620
@@ -5722,6 +6446,11 @@ gebiete:
   lat: 50.395
   lon: 11.386
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '05017'
+    name: Teuschnitz
+    hoehe_m: 633
+    automatisch: true
 - slug: grafengehaig
   name: Grafengehaig (Walberngrüner Gletscher)
   hoehe_m: 600
@@ -5729,6 +6458,11 @@ gebiete:
   lat: 50.231
   lon: 11.648
   tourist_url: https://www.frankenwald-tourismus.de
+  wetterstation:
+    id: '02119'
+    name: Helmbrechts
+    hoehe_m: 650
+    automatisch: true
 # Thueringer Wald und Sauerland (P60, 17.12.2026): Gebiete = Orte des Loipenportals. Mitte = Median der Streckenpunkte
 # aus loipen_data.js des Portals, Hoehe aus Kartenwissen gerundet (Naeherung, nicht gegen OSM geprueft).
 - slug: tw-schmiedefeld-suhl
@@ -5738,6 +6472,11 @@ gebiete:
   lat: 50.633
   lon: 10.768
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '04501'
+    name: Schmücke
+    hoehe_m: 938
+    automatisch: true
 - slug: tw-oberhof-schneekopf
   name: Oberhof / Schneekopf
   hoehe_m: 820
@@ -5745,6 +6484,11 @@ gebiete:
   lat: 50.703
   lon: 10.699
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '01408'
+    name: Frankenhain/Lütsche
+    hoehe_m: 588
+    automatisch: true
 - slug: tw-neue-ausspanne
   name: Neue Ausspanne (Brotterode, Floh-Seligenthal)
   hoehe_m: 720
@@ -5752,6 +6496,11 @@ gebiete:
   lat: 50.778
   lon: 10.563
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '04975'
+    name: Tambach-Dietharz/Apfelstädt
+    hoehe_m: 476
+    automatisch: true
 - slug: tw-haemmerer-ebene-silbersattel
   name: Hämmerer Ebene / Silbersattel (Steinach)
   hoehe_m: 750
@@ -5759,6 +6508,11 @@ gebiete:
   lat: 50.43
   lon: 11.129
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '03248'
+    name: Frankenblick-Mengersgereuth-Hämmern
+    hoehe_m: 516
+    automatisch: true
 - slug: tw-ruppberg-knuellfeld
   name: Ruppberg / Knüllfeld (Zella-Mehlis)
   hoehe_m: 750
@@ -5766,6 +6520,11 @@ gebiete:
   lat: 50.688
   lon: 10.631
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '20389'
+    name: Steinbach-Hallenberg-Bermbach
+    hoehe_m: 521
+    automatisch: true
 - slug: tw-rennsteig-mitte
   name: Rennsteig-Region Mitte
   hoehe_m: 800
@@ -5773,6 +6532,11 @@ gebiete:
   lat: 50.581
   lon: 10.938
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '01435'
+    name: Ilmenau-Frauenwald
+    hoehe_m: 768
+    automatisch: true
 - slug: tw-grosser-inselsberg
   name: Großer Inselsberg
   hoehe_m: 800
@@ -5780,6 +6544,11 @@ gebiete:
   lat: 50.829
   lon: 10.457
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '01408'
+    name: Frankenhain/Lütsche
+    hoehe_m: 588
+    automatisch: true
 - slug: tw-schiefergebirge
   name: Thüringer Schiefergebirge
   hoehe_m: 700
@@ -5787,6 +6556,11 @@ gebiete:
   lat: 50.412
   lon: 11.521
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '06338'
+    name: Steben, Bad
+    hoehe_m: 605
+    automatisch: true
 - slug: tw-friedrichroda-tabarz
   name: Friedrichroda / Tabarz
   hoehe_m: 600
@@ -5794,6 +6568,11 @@ gebiete:
   lat: 50.843
   lon: 10.517
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '05335'
+    name: Waltershausen
+    hoehe_m: 352
+    automatisch: true
 - slug: tw-masserberg-schleusegrund
   name: Masserberg / Schleusegrund
   hoehe_m: 800
@@ -5801,6 +6580,11 @@ gebiete:
   lat: 50.508
   lon: 10.963
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '04854'
+    name: Neuhaus-Steinheid
+    hoehe_m: 792
+    automatisch: true
 - slug: tw-dreiherrenstein
   name: Dreiherrenstein
   hoehe_m: 850
@@ -5808,6 +6592,11 @@ gebiete:
   lat: 50.623
   lon: 10.868
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '01435'
+    name: Ilmenau-Frauenwald
+    hoehe_m: 768
+    automatisch: true
 - slug: tw-neuhaus-oberland
   name: Neuhaus am Rennweg / Oberland am Rennsteig
   hoehe_m: 800
@@ -5815,6 +6604,11 @@ gebiete:
   lat: 50.492
   lon: 11.128
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '03513'
+    name: Neuhaus am Rennweg
+    hoehe_m: 845
+    automatisch: true
 - slug: tw-alte-ruhl-glasbach
   name: Alte Ruhl / Glasbach (Ruhla)
   hoehe_m: 650
@@ -5822,6 +6616,11 @@ gebiete:
   lat: 50.871
   lon: 10.383
   tourist_url: https://www.loipenportal.de/thueringerwald
+  wetterstation:
+    id: '04975'
+    name: Tambach-Dietharz/Apfelstädt
+    hoehe_m: 476
+    automatisch: true
 - slug: sl-westfeld-ohlenbach
   name: Westfeld / Ohlenbach (Schmallenberg)
   hoehe_m: 650
@@ -5829,6 +6628,11 @@ gebiete:
   lat: 51.164
   lon: 8.432
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-hunau
   name: Hunau (Schmallenberg)
   hoehe_m: 750
@@ -5836,6 +6640,11 @@ gebiete:
   lat: 51.212
   lon: 8.381
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-girkhausen
   name: Girkhausen (Bad Berleburg)
   hoehe_m: 600
@@ -5843,6 +6652,11 @@ gebiete:
   lat: 51.13
   lon: 8.444
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-hohe-bracht
   name: Hohe Bracht (Lennestadt)
   hoehe_m: 550
@@ -5850,6 +6664,11 @@ gebiete:
   lat: 51.079
   lon: 8.037
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02744'
+    name: Kreuztal-Eichen
+    hoehe_m: 305
+    automatisch: true
 - slug: sl-brilon
   name: Brilon
   hoehe_m: 600
@@ -5857,6 +6676,11 @@ gebiete:
   lat: 51.36
   lon: 8.563
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '06303'
+    name: Willingen/Hochsauerland
+    hoehe_m: 584
+    automatisch: true
 - slug: sl-altastenberg
   name: Altastenberg (Winterberg)
   hoehe_m: 780
@@ -5864,6 +6688,11 @@ gebiete:
   lat: 51.188
   lon: 8.464
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-winterberg
   name: Winterberg
   hoehe_m: 700
@@ -5871,6 +6700,11 @@ gebiete:
   lat: 51.196
   lon: 8.502
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-langewiese
   name: Langewiese (Winterberg)
   hoehe_m: 700
@@ -5878,6 +6712,11 @@ gebiete:
   lat: 51.156
   lon: 8.459
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-pastorenwiese
   name: Pastorenwiese (Winterberg)
   hoehe_m: 700
@@ -5885,6 +6724,11 @@ gebiete:
   lat: 51.128
   lon: 8.533
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-medebach
   name: Medebach
   hoehe_m: 500
@@ -5892,6 +6736,11 @@ gebiete:
   lat: 51.21
   lon: 8.613
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '03215'
+    name: Medebach-Berge
+    hoehe_m: 375
+    automatisch: true
 - slug: sl-willingen
   name: Willingen (Upland)
   hoehe_m: 700
@@ -5899,6 +6748,11 @@ gebiete:
   lat: 51.267
   lon: 8.598
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '06303'
+    name: Willingen/Hochsauerland
+    hoehe_m: 584
+    automatisch: true
 - slug: sl-niedersfeld
   name: Niedersfeld (Winterberg)
   hoehe_m: 650
@@ -5906,6 +6760,11 @@ gebiete:
   lat: 51.258
   lon: 8.571
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '06303'
+    name: Willingen/Hochsauerland
+    hoehe_m: 584
+    automatisch: true
 - slug: sl-neuastenberg
   name: Neuastenberg / Lenneplätze (Winterberg)
   hoehe_m: 750
@@ -5913,6 +6772,11 @@ gebiete:
   lat: 51.173
   lon: 8.482
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '02483'
+    name: Kahler Asten
+    hoehe_m: 839
+    automatisch: true
 - slug: sl-rothaarloipe
   name: Rothaarloipe
   hoehe_m: 650
@@ -5920,6 +6784,11 @@ gebiete:
   lat: 51.104
   lon: 8.353
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '01283'
+    name: Erndtebrück-Birkelbach
+    hoehe_m: 500
+    automatisch: true
 - slug: sl-rhein-weser-turm
   name: Rhein-Weser-Turm (Kirchhundem)
   hoehe_m: 650
@@ -5927,6 +6796,11 @@ gebiete:
   lat: 51.086
   lon: 8.217
   tourist_url: https://www.loipenportal.de/sauerland
+  wetterstation:
+    id: '01283'
+    name: Erndtebrück-Birkelbach
+    hoehe_m: 500
+    automatisch: true
 # Erzgebirge (P61, 17.12.2026): Ortsmitte Oberwiesenthal aus Kartenwissen gerundet, Hoehe Naeherung.
 - slug: oberwiesenthal
   name: Kurort Oberwiesenthal (Fichtelberg)
@@ -5935,6 +6809,11 @@ gebiete:
   lat: 50.42
   lon: 12.97
   tourist_url: https://www.oberwiesenthal.de/langlauf/
+  wetterstation:
+    id: '07356'
+    name: Sehmatal-Neudorf
+    hoehe_m: 714
+    automatisch: true
 # Montafon (P62, 17.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
 - slug: montafon-silvretta
   name: Silvretta-Bielerhöhe und Madlenerhaus

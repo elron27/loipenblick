@@ -68,6 +68,7 @@ ZUSTAND: dict[str, Status] = {
     "unknown": Status.UNBEKANNT,
     # Schweiz (P25, P26): Zustandswoerter von infosnow.ch (Schweiz Tourismus) und tourinfra
     "gut-fahrbar": Status.OFFEN,
+    "fahrbar-gut": Status.OFFEN,  # Goms/Engadin 19.12.2026
     "gut fahrbar": Status.OFFEN,
     "sehr gut-fahrbar": Status.OFFEN,
     "schlecht": Status.EINGESCHRAENKT,

@@ -85,7 +85,8 @@ def test_p63_seite_ohne_langlauf_ist_warnung():
 @pytest.mark.req("P63", ak=3)
 def test_p63_nur_test_p17_ausnahme_und_kontaktliste():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["p17_ausnahme"]
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["nutzung"]["p17_ausnahme"]  # Zustimmung 19.12.2026
+    assert (CONFIG_DIR.parent / q["nutzung"]["beleg"]).is_file()
     assert q["config"]["offen_beleg"] == "pflicht"
     assert "Allow: /" in (FIXTURES / KEY / "2026-12-17" / "robots-damuels.txt").read_text(encoding="utf-8")
     assert "P63" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
