@@ -16,6 +16,10 @@ def test_webcam_symbole_und_schalter_auf_der_karte(seite):
     seite.open("#/karte?demo=1")
     seite.wait_for_selector("#map .mk, #map .mkc")
     seite.wait_for_selector("#wc-schalter")
+    # Standard: aus, keine Webcam-Symbole
+    assert seite.get_attribute("#wc-schalter", "aria-pressed") == "false"
+    assert seite.evaluate("document.querySelectorAll('#map .wcm').length") == 0
+    seite.click("#wc-schalter")
     n = seite.evaluate("document.querySelectorAll('#map .wcm').length")
     assert n > 0
     # Tippflaeche mindestens 44 px, Schalter 44 px hoch, Farbe nicht rot
@@ -26,6 +30,7 @@ def test_webcam_symbole_und_schalter_auf_der_karte(seite):
     r, g, b = [int(x) for x in bg[4:-1].split(",")[:3]]
     assert b > r  # blau/cyan, nie rot
     # Schalter blendet die Ebene aus und wieder ein
+    assert seite.get_attribute("#wc-schalter", "aria-pressed") == "true"
     seite.click("#wc-schalter")
     assert seite.evaluate("document.querySelectorAll('#map .wcm').length") == 0
     assert seite.get_attribute("#wc-schalter", "aria-pressed") == "false"

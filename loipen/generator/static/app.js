@@ -960,7 +960,7 @@ function unterTabs(el) {
   return el.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
 }
 /* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
-var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") !== false};
+var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") === true};
 function seiteKarte(q) {
   (function () {
     var alle = filtere(q), liste = alle.filter(function (l) { return l.lat != null; }), ohne = alle.length - liste.length;
@@ -1021,7 +1021,7 @@ function seiteKarte(q) {
     }
     document.querySelector(".mapw .legende").addEventListener("click", function (e) {
       var b = e.target.closest(".lgb"); if (!b) return;
-      if (b.classList.contains("wc")) { KARTE_FILTER.webcam = !KARTE_FILTER.webcam; speicher("karte_webcam", KARTE_FILTER.webcam); webcamEbene(); return; }
+      if (b.classList.contains("wc")) { KARTE_FILTER.webcam = KARTE_FILTER.webcam !== true; speicher("karte_webcam", KARTE_FILTER.webcam); webcamEbene(); return; }
       KARTE_FILTER[b.dataset.s] = KARTE_FILTER[b.dataset.s] === false;
       filterAnwenden();
     });
@@ -1084,7 +1084,7 @@ function seiteKarte(q) {
       wcGruppe.addLayer(mk);
     });
     function webcamEbene() {
-      var an = KARTE_FILTER.webcam !== false;
+      var an = KARTE_FILTER.webcam === true;
       if (an && !m.hasLayer(wcGruppe)) wcGruppe.addTo(m); else if (!an && m.hasLayer(wcGruppe)) m.removeLayer(wcGruppe);
       var b = document.getElementById("wc-schalter"); if (b) b.setAttribute("aria-pressed", String(an));
     }
