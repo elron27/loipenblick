@@ -337,7 +337,7 @@ def test_u12_gebietsseite_mit_gesamtlaenge_und_quelle(seite):
     text = seite.locator("#view").inner_text()
     assert re.search(r"\d+ Loipen, zusammen [\d,]+ km", text)
     assert "Touristeninformation" in text
-    assert seite.locator(".lp").count() >= 5
+    assert seite.locator("#gloipen tbody tr").count() >= 5
 
 
 @pytest.mark.req("U14", ak=1)

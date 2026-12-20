@@ -622,19 +622,24 @@ function tabelleBinden(q) {
   });
 }
 function standText(l) { return !l.abgerufen ? "–" : alter(l.abgerufen); }
-function tabelleHtml(liste, q) {
+function tabelleHtml(liste, q, schlank) {
   var leer = liste.length ? "" : '<p class="leer glass">Keine Loipe passt zu diesen Filtern. Lockere einen Filter oder vergrößere den Umkreis.</p>';
   var f = (q.sort || "").split(",").filter(Boolean);
   var sp = [["status", "Zustand"], ["name", "Loipe"], ["gebiet", "Gebiet"], ["entfernung", "Entf.", "r"], ["laenge", "Länge", "r"], ["schwierigkeit", "Schwierigkeit"], [null, "Technik"], [null, "Spur"], ["stand", "Stand"], [null, "Merken"]];
-  return leer + '<div class="tabw glass"><table class="ltab"><thead><tr>' + sp.map(function (c) {
+  /* schlank (Gebietsseite): ohne Gebiet und Entfernung, die gelten fuers ganze Gebiet; am Handy nur das Wichtigste */
+  if (schlank) sp = sp.filter(function (c) { return c[0] !== "gebiet" && c[0] !== "entfernung"; });
+  return leer + '<div class="tabw glass"><table class="ltab' + (schlank ? " gltab" : "") + '"><thead><tr>' + sp.map(function (c) {
     var pos = -1; f.forEach(function (x, i) { if (c[0] && x.replace(/^-/, "") === c[0]) pos = i; });
     var um = pos >= 0 && f[pos].charAt(0) === "-";
     var pf = c[0] ? (pos >= 0 ? " " + (um ? "↓" : "↑") + (f.length > 1 ? '<sup class="rg">' + (pos + 1) + "</sup>" : "") : ' <span class="pf">↕</span>') : "";
-    return '<th scope="col" class="' + (c[2] || "") + '"' + (c[0] ? ' data-s="' + c[0] + '" tabindex="0" role="button" aria-sort="' + (pos >= 0 ? (um ? "descending" : "ascending") : "none") + '"' : "") + ">" + c[1] + pf + "</th>";
+    return '<th scope="col" class="' + (c[2] || "") + (schlank && ["Schwierigkeit", "Technik", "Spur", "Stand"].indexOf(c[1]) >= 0 ? " c-opt" : "") + '"' + (c[0] ? ' data-s="' + c[0] + '" tabindex="0" role="button" aria-sort="' + (pos >= 0 ? (um ? "descending" : "ascending") : "none") + '"' : "") + ">" + c[1] + pf + "</th>";
   }).join("") + "</tr></thead><tbody>" + liste.map(function (l) {
     var spur = l.nachtloipe ? "Flutlicht" : l.gespurt_km != null ? zahl(l.gespurt_km) + " km gespurt" : "–";
-    return "<tr><td>" + chip(l.status, l) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th><td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + '</td><td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td>" +
-      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td>" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td>" + spur + "</td><td>" + esc(standText(l)) + "</td><td>" + merkStern(l) + "</td></tr>";
+    var co = schlank ? ' class="c-opt"' : "";
+    return "<tr><td>" + chip(l.status, l) + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th>" +
+      (schlank ? "" : "<td>" + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + "</td>") +
+      '<td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td" + co + ">" +
+      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td" + co + ">" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td" + co + ">" + spur + "</td><td" + co + ">" + esc(standText(l)) + "</td><td>" + merkStern(l) + "</td></tr>";
   }).join("") + "</tbody></table></div>";
 }
 /* kleiner Stern fuer Tabellen und Zeilen: nutzt dieselbe Merkliste wie "Meine Loipen" */
@@ -704,6 +709,48 @@ function anreiseGebiet(g) {
     ausr: vl.length ? vl.map(verleihHtml).join("") : zeile("ski", "Skiverleih", "keiner bekannt"), ausrAnz: vl.length, kurzAuto: k, kurzOev: kurzOev(hs)});
 }
 function hundeBlock(g) { var h = hundeBeleuchtungHtml(g); return h ? '<ul class="plain" id="gebietsinfo">' + h + "</ul>" : ""; }
+/* Loipen im Gebiet als Tabelle mit Filter-Knopf (Stefan 20.12.2026): dieselben Filter wie in der Tabellenansicht, erst nach Klick sichtbar; Zustand bleibt auf der Seite */
+function gebietLoipenInit(g) {
+  S.gl = {gebiet: g.slug, sort: "status,name"}; S.glOffen = false;
+  gebietLoipenZeichne(g);
+}
+function gebietLoipenZeichne(g) {
+  var box = document.getElementById("gloipen");
+  if (!box) return;
+  var q = S.gl, liste = filtere(q);
+  var n = ["zustand", "technik", "schw", "nacht", "rund", "gemerkt", "max", "kosten", "hm", "text"].filter(function (k) { return q[k]; }).length;
+  function sel(k, opts, cur) { return '<select data-gk="' + k + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(cur || "") === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>"; }
+  function feld(label, inh) { return '<label class="ff"><span>' + label + "</span>" + inh + "</label>"; }
+  function zf(k, ph, step) { return '<input type="number" inputmode="decimal" min="0" step="' + step + '" data-gk="' + k + '" placeholder="' + ph + '" value="' + esc(q[k] || "") + '">'; }
+  function tog(k, text, stern) { return '<button type="button" class="tog fstern" data-gt="' + k + '" aria-pressed="' + (q[k] === "1") + '">' + (stern ? STERN : "") + "<span>" + text + "</span></button>"; }
+  var bar = !S.glOffen ? "" : '<div class="fbar" role="group" aria-label="Filter">' +
+    feld("Zustand", sel("zustand", [["", "Alle"], ["befahrbar", "Befahrbar"], ["eingeschraenkt", "Eingeschränkt"], ["geschlossen", "Geschlossen"], ["unbekannt", "Fraglich oder keine Meldung"]], q.zustand)) +
+    feld("Loipe", '<input type="search" data-gk="text" placeholder="Name suchen" value="' + esc(q.text || "") + '">') +
+    feld("Länge bis", zf("max", "km", "1")) +
+    feld("Schwierigkeit", sel("schw", [["", "Alle"], ["leicht", "leicht"], ["mittel", "mittel"], ["schwer", "schwer"]], q.schw)) +
+    feld("Technik", sel("technik", [["", "Alle"], ["klassisch", "klassisch"], ["skating", "Skating"]], q.technik)) +
+    feld("Spur", sel("nacht", [["", "Alle"], ["1", "Flutlicht"]], q.nacht)) +
+    feld("Preis bis", zf("kosten", "€ pro Tag", "0.5")) + feld("Höhenmeter bis", zf("hm", "m", "10")) +
+    tog("rund", "Rundkurs", false) + tog("gemerkt", "Nur gemerkte", true) + "</div>";
+  box.innerHTML = '<div class="glkopf"><button type="button" class="btn" id="gl-filter" aria-expanded="' + !!S.glOffen + '" aria-controls="gloipen-filter">Filter' + (n ? " (" + n + " aktiv)" : "") + "</button>" +
+    '<span class="fine">' + liste.length + " von " + g.loipen.length + " Loipen</span>" + (n ? '<button type="button" class="fine linkb" id="gl-weg">Zurücksetzen</button>' : "") + "</div>" +
+    (bar ? '<div id="gloipen-filter">' + bar + "</div>" : "") +
+    (liste.length ? "" : '<p class="leer glass">Keine Loipe passt zu diesen Filtern.</p>') + (liste.length || n ? tabelleHtml(liste, q, true) : "");
+  document.getElementById("gl-filter").addEventListener("click", function () { S.glOffen = !S.glOffen; gebietLoipenZeichne(g); });
+  var weg = document.getElementById("gl-weg");
+  if (weg) weg.addEventListener("click", function () { S.gl = {gebiet: g.slug, sort: q.sort}; gebietLoipenZeichne(g); });
+  box.querySelectorAll("[data-gk]").forEach(function (e) { e.addEventListener("change", function () { if (e.value) S.gl[e.dataset.gk] = e.value; else delete S.gl[e.dataset.gk]; gebietLoipenZeichne(g); }); });
+  box.querySelectorAll("[data-gt]").forEach(function (b) { b.addEventListener("click", function () { if (S.gl[b.dataset.gt] === "1") delete S.gl[b.dataset.gt]; else S.gl[b.dataset.gt] = "1"; gebietLoipenZeichne(g); }); });
+  box.querySelectorAll("th[data-s]").forEach(function (th) {
+    function tu() {
+      var f = (q.sort || "").split(",").filter(Boolean), k = th.dataset.s;
+      var erste = f[0] && f[0].replace(/^-/, "") === k ? (f[0].charAt(0) === "-" ? k : "-" + k) : k;
+      S.gl.sort = [erste].concat(f.filter(function (x) { return x.replace(/^-/, "") !== k; })).slice(0, 3).join(","); gebietLoipenZeichne(g);
+    }
+    th.addEventListener("click", tu);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tu(); } });
+  });
+}
 function seiteGebiet(slug) {
   var g = S.gebiete.filter(function (x) { return x.slug === slug; })[0];
   if (!g) { view.innerHTML = '<p class="leer glass">Dieses Gebiet gibt es nicht. <a href="#/loipen">Zur Liste</a></p>'; return; }
@@ -715,9 +762,10 @@ function seiteGebiet(slug) {
     (g.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(g.nur_test) + "</p>" : "") +
     rahmenHtml(z, g) + lmPlatz("g:" + g.slug) + '<h2 class="sec">Schnee</h2>' + schneeHtml(g) + '<p class="fine"><a href="#/statistik?gebiet=' + esc(g.slug) + '">Saisonstatistik für ' + esc(g.name) + "</a></p>" + '<h2 class="sec">Vorhersage</h2>' + vorhersageHtml(g) +
     (ohneZustand ? '<p class="hinweis glass">Die Quelle für dieses Gebiet meldet keinen Loipenzustand, nur Lage und Länge. Den aktuellen Zustand kennt die Touristeninformation.</p>' : "") +
-    anreiseGebiet(g) + hundeBlock(g) + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div class="lg">' + g.loipen.map(function (l) { l.entf = dist(S.ort, l.lat != null ? l : g); return loipeKarte(l, false); }).join("") + "</div>" +
+    anreiseGebiet(g) + hundeBlock(g) + standHand(g) + webcamsHtml(g) + '<h2 class="sec">Loipen</h2><div id="gloipen"></div>' +
     (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("g:" + g.slug, "eine Loipe im Gebiet " + g.name) + pushBlock([], g) : "");
   view.innerHTML = h;
+  gebietLoipenInit(g);
   lmLaden();
 }
 

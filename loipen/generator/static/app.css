@@ -425,3 +425,8 @@ details.agruppe>ul.plain{padding:0 10px 10px}
  details.agruppe.glass{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
  details.agruppe>summary{pointer-events:none;padding:0 0 8px;font-size:16px}details.agruppe>summary .z{display:none}details.agruppe>ul.plain{padding:0}
 }
+/* Loipen im Gebiet als Tabelle mit Filter-Knopf (20.12.2026) */
+.glkopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.linkb{background:none;border:0;color:var(--cy);text-decoration:underline;min-height:44px;cursor:pointer;font:inherit}
+.gltab th.nm{min-width:140px}
+@media(max-width:700px){.gltab .c-opt{display:none}}
+@media(max-width:700px){.gltab th,.gltab td{padding:8px 6px}.gltab th.nm{min-width:110px}.gltab thead th{font-size:10px}.tabw:has(.gltab){padding:4px}}

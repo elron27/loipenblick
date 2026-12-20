@@ -61,14 +61,14 @@ def test_u38_rangliste_region_und_gebiet_auswaehlen(seite):
 @pytest.mark.req("U19", ak=[1, 3])
 def test_u19_loipenseite_zeigt_saisonstatistik(seite):
     seite.open("#/gebiet/bayrischzell?demo=1")
-    aktion(seite, lambda: seite.locator(".lp a, a.lp").first.click())
+    aktion(seite, lambda: seite.locator("#gloipen a[data-h^=\"#/loipe/\"]").first.click())
     seite.wait_for_selector("#saison-tab")
     zeile = seite.locator("#saison-tab tbody tr").first.inner_text()
     assert "2025/26" in zeile and "Tage" in zeile
     seite.open("#/statistik?demo=0")
     seite.wait_for_timeout(500)
     seite.open("#/gebiet/bayrischzell")
-    aktion(seite, lambda: seite.locator(".lp a, a.lp").first.click())
+    aktion(seite, lambda: seite.locator("#gloipen a[data-h^=\"#/loipe/\"]").first.click())
     seite.wait_for_selector("#saison .tab, #saison p.fine:not(:empty)")
     assert "2025/26" not in seite.locator("#saison").inner_text()
 
