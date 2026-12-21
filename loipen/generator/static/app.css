@@ -452,3 +452,11 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 @media(max-width:700px){.gltab .c-opt{display:none}}
 @media(max-width:700px){.gltab th,.gltab td{padding:8px 6px}.gltab th.nm{min-width:110px}.gltab thead th{font-size:10px}.tabw:has(.gltab){padding:4px}}
 .gltab td.c-opt:last-of-type,.gltab td.c-opt:nth-last-child(2){white-space:normal;min-width:120px}
+
+/* Loipendaten-Kacheln (21.12.): acht Kacheln, 2x4 (Handy 4x2); Gebuehr als Kachel ja/nein, Langtext aufklappbar in eigener Zeile */
+.kv.k8{grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,1fr)}}
+.kv.k8 .gpane{grid-column:1/-1;padding:12px 16px}.gpane p{margin:0 0 6px}.gpane[hidden]{display:none}
+.dt{color:var(--cy);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+/* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
+.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
+@media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}

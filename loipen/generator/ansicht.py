@@ -65,7 +65,8 @@ def _abgeleitet(l: dict, feld: str) -> str | None:
 
 
 def kacheln(l: dict, g: dict | None = None) -> list[dict]:
-    """Die acht Kacheln unter dem Namen (mit Gebiet: neun, zuletzt die Loipengebuehr), Texte wie in der App."""
+    """Die sieben Kacheln unter dem Namen, Texte wie in der App. Die Technik zeigt nur die Ableitung in Klassisch/Skating,
+    die Loipengebuehr steht als eigenes Band (gebuehr_info)."""
     netz = "Netz aus mehreren Loipen" if l.get("loipennetz") else "keine Angabe"
     k = []
 
@@ -83,14 +84,10 @@ def kacheln(l: dict, g: dict | None = None) -> list[dict]:
         _abgeleitet(l, "status_skating"))
     add("Schwierigkeit", netz if l.get("schwierigkeit") in (None, "unbekannt") else l["schwierigkeit"],
         _abgeleitet(l, "schwierigkeit"), _von(l, "schwierigkeit"))
-    add("Technik", "keine Angabe" if l.get("technik") in (None, "unbekannt") else TECHNIK.get(l["technik"], l["technik"]),
-        _abgeleitet(l, "technik"), _von(l, "technik"))
     add("Rundkurs", netz if l.get("rundkurs") is None else "ja" if l["rundkurs"] else "nein",
         _abgeleitet(l, "rundkurs"), _von(l, "rundkurs"))
     add("Flutlicht", "keine Angabe" if l.get("nachtloipe") is None else "ja" if l["nachtloipe"] else "nein",
         _abgeleitet(l, "nachtloipe"), _von(l, "nachtloipe"))
-    if g is not None:
-        add("Loipengebühr", gebuehr_wert(g))
     return k
 
 
@@ -156,9 +153,15 @@ def ik(name: str) -> str:
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IK[name]}</svg>')
 
 
-def gebuehr_wert(g: dict) -> str:
+def gebuehr_info(g: dict) -> dict:
+    """Loipengebuehr wie gebuehrInfo in app.js: wort ja/nein/unbekannt (eur 0 = nein, > 0 = ja, None = unbekannt, D8),
+    kurz mit Betrag, text/url/geprueft fuer 'Details'."""
     gb = g.get("loipengebuehr") or {}
-    return gb.get("text") or (f"{zahl(gb['eur'], 2)} €" if gb.get("eur") is not None else "Gebühr unbekannt")
+    e = gb.get("eur")
+    return {"wort": "unbekannt" if e is None else "nein" if e == 0 else "ja",
+            "kurz": "" if e is None else "kostenlos" if e == 0 else f"{zahl(e, 2 if e % 1 else 0)} € pro Tag",
+            "text": gb.get("text") or "", "url": gb.get("url") or "",
+            "geprueft": datum(gb["geprueft_am"]) if gb.get("geprueft_am") else ""}
 
 
 def anreise(l: dict, g: dict) -> dict:
