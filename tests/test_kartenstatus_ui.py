@@ -32,7 +32,7 @@ def test_u50_geschlossen_und_unbekannt_auf_der_karte_unterscheidbar(seite):
     assert je["geschlossen"]["kreuz"] and not je["unbekannt"]["kreuz"]
     assert je["unbekannt"]["rand"] == "solid" and je["geschlossen"]["rand"] == "solid"
     r, g, b = [int(x) for x in je["geschlossen"]["bg"][4:-1].split(",")]
-    assert max(r, g, b) < 40  # geschlossen ist schwarz (Stefan 21.12.), kein Rot
+    assert abs(r - g) < 30 and b >= r and max(r, g, b) < 140  # Schiefergrau (Stefan 21.12.), kein Rot
     # echte Marker folgen derselben Darstellung
     for m in seite.evaluate(MARKER, "#map .leaflet-marker-icon .mk"):
         assert m["bg"] == je[m["s"]]["bg"] and m["rand"] == je[m["s"]]["rand"] and m["kreuz"] == (m["s"] == "geschlossen")
@@ -53,7 +53,7 @@ def test_u50_talprofil_kopf_zeigt_zustand_mit_farbe_und_form(seite):
         assert not k["kreuz"]  # im Talprofil keine Zeichen in den Koepfen (Stefan 29.11.)
         if k["s"] == "geschlossen":
             r, g, b = [int(k["fill"][i:i + 2], 16) for i in (1, 3, 5)]
-            assert max(r, g, b) < 40  # schwarz, kein Rot (Stefan 21.12.)
+            assert abs(r - g) < 30 and b >= r and max(r, g, b) < 140  # Schiefergrau, kein Rot (Stefan 21.12.)
         assert not k["strich"]  # unbekannt ist nirgends gestrichelt (Stefan 09.12.)
     assert all(len(f) == 1 for f in farbe.values())
     assert len({next(iter(f)) for f in farbe.values()}) == len(farbe)  # je Zustand eine eigene Farbe

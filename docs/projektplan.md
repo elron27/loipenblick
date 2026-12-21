@@ -349,7 +349,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
-- [x] **Talprofil-Nadel und Farbe „geschlossen“ (21.12.2026)**: Nadel zeigt den besten Zustand der Loipen (offen > eingeschränkt > geschlossen), „ohne Angabe“ zählt nicht gegen geschlossen; geschlossen überall schwarz statt Rot. Thread „Ändere Talprofil-Nadel und Farbe für geschlossen (Karl)“, PR folgt.
+- [x] **Talprofil-Nadel und Farbe „geschlossen“ (21.12.2026)**: Nadel zeigt den besten Zustand der Loipen (offen > eingeschränkt > geschlossen), „ohne Angabe“ zählt nicht gegen geschlossen; geschlossen überall Schiefergrau (Stefans Wahl) statt Rot. Thread „Ändere Talprofil-Nadel und Farbe für geschlossen (Karl)“, PR folgt.
 
 - [x] 20.12. Loipen im Gebiet als Tabelle mit Filter-Knopf ([Thread „Entwirf übersichtlichen Anreise-Bereich (Mara)"](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyY6WWsTejCZeXk1WEWwpdr3)): statt der Kacheln eine Tabelle (Zustand, Loipe, Länge, Schwierigkeit, Technik, Spur, Stand, Merken); die Filter der Tabellenansicht erscheinen erst nach Klick auf „Filter", Sortierung per Spaltenkopf, am Handy nur die wichtigsten Spalten.
 - [x] 20.12. Anreise-Bereich neu gegliedert (Stefan wählte Konzept A für Desktop, D fürs Handy; [Thread „Entwirf übersichtlichen Anreise-Bereich (Mara)"](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyY6WWsTejCZeXk1WEWwpdr3)): Mit dem Auto und mit Bus und Bahn getrennt, Skiverleih und Skischule als eigener Block „Ausrüstung" mit Website- und Navigationsknopf, Loipengebühr als Kachel oben, Symbole statt Textzeilen, am Handy Kurzzeile und aufklappbare Gruppen.

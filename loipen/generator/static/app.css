@@ -1,10 +1,10 @@
 :root{color-scheme:light dark;--g:max(16px,env(safe-area-inset-left));
  --bg:#eaf3f9;--bg2:#d6e8f3;--ink:#0b2231;--mute:#3f5668;--line:#0b223126;--glass:#ffffffb8;--solid:#ffffff;
  --cy:#0a6fa5;--mi:#0f8a78;--cy-ink:#ffffff;
- --ok:#0b5f33;--ok-bg:#d7f2e2;--mid:#774800;--mid-bg:#fbe9c0;--bad:#9b1c1c;--bad-bg:#fbdcdc;--unk:#3d4b57;--unk-bg:#e1e9ef;--zu:#0c1014;--zu-bg:#0c1014;--zu-ink:#f2f5f7;--zu-rand:#0c1014;
+ --ok:#0b5f33;--ok-bg:#d7f2e2;--mid:#774800;--mid-bg:#fbe9c0;--bad:#9b1c1c;--bad-bg:#fbdcdc;--unk:#3d4b57;--unk-bg:#e1e9ef;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#56626d;
  --sky1:#9fd0ee;--sky2:#d8eefb;--sky3:#fff1d6;--sky-cy:#075a87;--sky-mi:#0b6e60;--ridge1:#ffffff;--ridge2:#cfe3f0;--far:#9cc2dc;--rim:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#06111a;--bg2:#0b2230;--ink:#eaf4fa;--mute:#a7bfce;--line:#ffffff24;--glass:#ffffff12;--solid:#12222d;
- --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;--zu:#05080b;--zu-bg:#05080b;--zu-ink:#f2f5f7;--zu-rand:#6f808c;
+ --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#9fb0bc;
  --sky1:#050d16;--sky2:#0b2536;--sky3:#14485e;--sky-cy:#7fd6ff;--sky-mi:#7af0d0;--ridge1:#17445a;--ridge2:#06111a;--far:#10354a;--rim:#7fd6ff}}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;padding-bottom:84px}
@@ -182,7 +182,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .mk{width:28px;height:28px}.mkc{width:38px;height:38px}
 .mk[data-s="unbekannt"],.mkc[data-s="unbekannt"]{border:2px solid #3d4b57;color:#3d4b57}
 .mk svg{display:block}
-/* Geschlossen = schwarz (Stefan 21.12.), heller Rand damit der Marker auf dunkler Karte lesbar bleibt */
+/* Geschlossen = Schiefergrau (Stefan 21.12.), heller Rand damit der Marker auf dunkler Karte lesbar bleibt */
 .mk[data-s="geschlossen"],.mkc[data-s="geschlossen"]{border-color:#e6ebef}
 .legende .mk[data-s="geschlossen"]{border-color:var(--zu-rand)}
 .legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:8px 14px;list-style:none;font-size:13px;color:var(--ink)}

@@ -10,17 +10,17 @@ var SYM = {
   unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
 };
 /* U50: geschlossen und unbekannt muessen auf Karte und Talprofil unterscheidbar sein, nicht zweimal grau.
-   Geschlossen = schwarz mit hellem Kreuz (Stefan 21.12.), unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
-var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#0c1014", unbekannt: "#eef3f6"};
+   Geschlossen = Schiefergrau mit hellem Kreuz (Stefan 21.12.), unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
+var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#56626d", unbekannt: "#eef3f6"};
 /* Linienfarben der Strecken: auf hellen und abgedunkelten Kacheln mindestens 3:1 */
-var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#0c1014", unbekannt: "#6b7f8e"};
+var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#56626d", unbekannt: "#6b7f8e"};
 /* Zeichen im Marker und im Nadelkopf (ohne <circle>, damit nur der Kopf selbst ein Kreis ist) */
 var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="M12 6v7M12 18h.01"/>',
   geschlossen: '<path d="M17 7 7 17M7 7l10 10"/>', unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
 var ZEICHEN_FARBE = {offen: "#04141f", eingeschraenkt: "#04141f", geschlossen: "#f2f5f7", unbekannt: "#3d4b57"};
 function zeichenSvg(s, px) { return '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="' + ZEICHEN_FARBE[s] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[s] + "</svg>"; }
 /* U50 AK 2: kleine Legende zu Karte und Talprofil */
-/* Talprofil: geschlossen ist wie ueberall schwarz, aber ohne Zeichen im Kopf und kleiner (Stefan 29.11./21.12.) */
+/* Talprofil: geschlossen ist wie ueberall Schiefergrau, aber ohne Zeichen im Kopf und kleiner (Stefan 29.11./21.12.) */
 var TAL_FARBE = {};
 function talFarbe(s) { return TAL_FARBE[s] || FARBE[s]; }
 function legende(tal, filter) {
