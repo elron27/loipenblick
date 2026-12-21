@@ -196,7 +196,8 @@ SEITEN_QUELLEN = {
                                    "data/thw/loipen_data.js": "2026-12-17/thw-loipen_data.js",
                                    "data/sau/loipen_data.js": "2026-12-17/sau-loipen_data.js"},
     "oberwiesenthal": {"langlauf": "2026-12-17/langlauf.html"},  # P61
-    "montafon": {"de/weitere-erlebnisse/langlaufen": "2026-12-17/langlaufen.html"},  # P62
+    "montafon": {"de/weitere-erlebnisse/langlaufen": "2026-12-17/langlaufen.html",
+                 **{f"de/weitere-erlebnisse/langlaufen?page={n}": f"2026-12-17/langlaufen_page{n}.html" for n in range(2, 6)}},  # P62
     "damuels-mellau": {"reports/damuels/snowreport_damuels.aspx?lang=de": "2026-12-17/snowreport.html"},  # P63
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},

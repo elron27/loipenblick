@@ -3,7 +3,7 @@
 {% for land, regionen in laender.items() %}
 <h2>{{ land }}</h2>
 {% for r in regionen %}
-<h3>{{ r.name }}{% if r.bundesland %} <span class="fine">{{ r.bundesland }}</span>{% endif %}</h3>
+<h3>{% if r.pfad %}<a href="{{ r.pfad }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}{% if r.bundesland %} <span class="fine">{{ r.bundesland }}</span>{% endif %}</h3>
 <p>{% for g in r.gebiete %}<a href="{{ g.pfad }}">{{ g.name }}</a> <span class="fine">({{ g.loipen }} Loipe{% if g.loipen != 1 %}n{% endif %}{% if g.km and g.km != "0" %}, {{ g.km }} km{% endif %})</span>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 {% endfor %}
 {% endfor %}
