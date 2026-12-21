@@ -1324,7 +1324,18 @@ function ortSucheOnline(text) {
     }).filter(function (o) { return o && o.name; });
   });
 }
-function beschrifteOrt() { var b = document.getElementById("ort"); b.textContent = (S.ort ? ortKurz(S.ort.name, true) : "Ort wählen") + " ▾"; b.setAttribute("aria-label", "Standort: " + (S.ort ? S.ort.name : "keiner") + ", ändern"); }
+function beschrifteOrt() {
+  var b = document.getElementById("ort"), t = S.ort ? ortKurz(S.ort.name, true) : "Ort wählen", pre = "Mein Standort · ", m = t.indexOf(pre) === 0;
+  b.textContent = "";
+  var pin = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  pin.setAttribute("viewBox", "0 0 24 24"); pin.setAttribute("aria-hidden", "true"); pin.setAttribute("class", "ort-pin");
+  pin.innerHTML = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>';
+  b.appendChild(pin);
+  if (m) { var p = document.createElement("span"); p.className = "ort-pre"; p.textContent = pre; b.appendChild(p); }
+  var n = document.createElement("span"); n.className = "ort-name"; n.textContent = m ? t.slice(pre.length) : t; b.appendChild(n);
+  b.appendChild(document.createTextNode(" ▾"));
+  b.setAttribute("aria-label", "Standort: " + (S.ort ? S.ort.name : "keiner") + ", ändern");
+}
 function sucheBinden() {
   var q = document.getElementById("q"), ul = document.getElementById("vorschlaege"), aktiv = -1, items = [];
   function zu() { ul.hidden = true; q.setAttribute("aria-expanded", "false"); aktiv = -1; }
