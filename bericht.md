@@ -1,18 +1,18 @@
-# Betrieb 20.12.2026: Gelb
+# Betrieb 21.12.2026: Rot
 
-Seite erzeugt 2026-12-20T12:41+01:00 (1.3 h alt), Image `d263f61`. 3024 Loipen: 456 offen, 102 eingeschränkt, 1769 geschlossen, 697 unbekannt, 53 veraltet, 10 unplausibel.
+Seite erzeugt 2026-12-21T15:36+01:00 (1.9 h alt), Image `35ba4f7`. 2987 Loipen: 506 offen, 59 eingeschränkt, 2130 geschlossen, 292 unbekannt, 37 veraltet, 18 unplausibel.
 
-Lauf 2667 s, Upload vorher ok (1473 s).
-Quellen: 68, davon 62 ok, 5 mit Warnung, 1 mit Fehler.
+Lauf 1396 s, Upload vorher ok (1390 s).
+Quellen: 68, davon 61 ok, 6 mit Warnung, 1 mit Fehler.
+
+**Rot:**
+- Tests auf main: failure
 
 **Gelb:**
-- muensingen: weiter gestört seit Vortag (RobotsVerbot: robots.txt verbietet https://mein.toubiz.de/api/v1/file/94d47545-09dc-49f5-aa79-acde8183008e/4d23fff9e7c659743888ab3e06a886183dcf4b4b89a9d65367d8c)
+- muensingen: weiter gestört seit Vortag (RobotsVerbot: robots.txt verbietet https://mein.toubiz.de/api/v1/file/15b17487-0423-46f6-86de-f54a60a90cc3/d758632cfae172ce70f5de5a0f7bcf1fb59338cfcbe1119920f9f)
+- tirol: neue Warnung (6 Detailseiten nicht gefunden (404), 7 Tage ausgesetzt: Nachtloipe in Seefeld für Schlittenlanglauf | A1, Schlittenloipe Gasse in Leutasch | A7, Plaik Loipe (C9)
 - Workflow Live-Pruefung: letzter Lauf failure
-- Upload dauerte 25 min (Grenze 15 min)
+- Upload dauerte 23 min (Grenze 15 min)
 
 **Bekannt:**
-- Graue Loipen: 697 von 3024 (23%), davon 10 fraglich; 0 ohne Meldung wegen Wetter geschlossen
-- Worker WARNING: loipen.ablauf  loipen/ablauf.py:144 (x2)
-- Worker WARNING: loipen.fetcher  loipen/fetcher.py:149 (x2)
-- Worker ERROR: loipen.ablauf ConnectError loipen/fetcher.py:142 (x1)
-- Worker ERROR: loipen.ablauf RobotsVerbot loipen/fetcher.py:125 (x1)
+- Graue Loipen: 292 von 2987 (10%), davon 18 fraglich; 372 ohne Meldung wegen Wetter geschlossen
