@@ -806,7 +806,7 @@ function standortGesetzt(q) {
   return o && o.lat != null && o.lon != null ? o : null;
 }
 function grundkarte(el, opts) {
-  var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, maxZoom: 18}, opts || {}));
+  var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, wheelPxPerZoomLevel: 240, wheelDebounceTime: 80, maxZoom: 18}, opts || {}));
   KARTEN.push(m); window.__map = m;
   /* B23: Kacheln von fremden Servern erst nach Klick (Einwilligung), eigene Kacheln sofort */
   if (!kachelnFremd() || speicher("karte_ok") === true) kachelnLaden(m);
