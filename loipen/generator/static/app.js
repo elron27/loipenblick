@@ -1030,7 +1030,7 @@ function zeichneLoipe(l) {
   (function () {
     var g = l.gebiet;
     var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
-    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + (l.pfad ? ' <a class="fine" id="teilen-adresse" href="' + esc(l.pfad) + '">Eigene Adresse dieser Loipe</a>' : "") + "</p>" +
+    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       webcamHinweis(l) +
@@ -1049,7 +1049,8 @@ function zeichneLoipe(l) {
       (l.nicht_im_bericht ? '<li class="glass" id="nicht-im-bericht"><span>Loipenbericht vor Ort</span><span>' + esc(l.nicht_im_bericht) +
         " führt diese Loipe nicht" + (l.status_laut_quelle ? '. <span class="badge abw">' + esc(l.quelle.name) + " meldet " + esc(WORT[l.status_laut_quelle]) + ", unbestätigt</span>" : "") +
         "</span></li>" : "") + "</ul>" +
-      (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("l:" + l.id, "diese Loipe") + pushBlock([l], g) + meldeFormular(l) : "");
+      (S.idx.abo || S.idx.push ? '<h2 class="sec">Auf dem Laufenden bleiben</h2>' + aboFormular("l:" + l.id, "diese Loipe") + pushBlock([l], g) + meldeFormular(l) : "") +
+      (l.pfad ? '<p class="fine" id="teilen-adresse-zeile"><a class="fine" id="teilen-adresse" href="' + esc(l.pfad) + '">Eigene Adresse dieser Loipe</a></p>' : "");
     miniKarteZeichnen(l);
     lmLaden();
     mithilfeLoipe(l);  /* E-47: Entwicklermodus, nur Testseite und nur mit Anmeldung auf mithilfe/ */
