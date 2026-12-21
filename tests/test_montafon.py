@@ -8,7 +8,7 @@ import pytest
 
 from loipen.adapters import ADAPTERS
 from loipen.konfig import CONFIG_DIR, lade_yaml
-from loipen.models import Status, Technik
+from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
 
 KEY = "montafon"
@@ -70,3 +70,30 @@ def test_p62_nur_test_offen_beleg_und_kontaktliste():
     assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["config"]["offen_beleg"] == "pflicht"
     assert "web2print_pdf" in (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8")
     assert "P62" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.req("P62", ak=1)
+def test_p62_listenseiten_ergaenzen_laenge_schwierigkeit_rundkurs_und_detaillink():
+    """Die Loipenkarten (9 je Seite, Seitenlinks ?page=2..5) liefern Laenge, Schwierigkeit, Rundtour und Detailseite."""
+    f = FixtureFetcher(KEY, quelle()["base_url"], seiten=SEITEN_QUELLEN[KEY])
+    e = ADAPTERS[quelle()["adapter"]].run(quelle()["base_url"], quelle()["config"], f)
+    assert e.warnungen == [] and len(e.loipen) == 37
+    assert [u.rsplit("page=", 1)[-1] for u in f.abgerufen if "page=" in u] == ["2", "3", "4", "5"]
+    nach = {d.name: d for d in e.loipen}
+    assert all(d.laenge_km is not None and d.schwierigkeit != Schwierigkeit.UNBEKANNT for d in e.loipen
+               if not d.name.startswith("Verbindungsloipe Silvretta"))
+    k = nach["Nr. 1: Loipe Bielerhöhe-Galtür"]
+    assert (k.laenge_km, k.schwierigkeit, k.rundkurs) == (7.89, Schwierigkeit.MITTEL, None)
+    assert k.source_url == "https://www.montafon.at/de/nr-1-loipe-bielerhoehe-galtuer-1_vc27173"
+    assert nach["Nr. 26: Panoramaloipe Kristberg (klassisch)"].laenge_km == 11.0
+    assert nach["Nr. 40: Dorfrunde Vandans (klassisch)"].rundkurs is True
+    verbindung = nach["Verbindungsloipe Silvretta-Höhenloipe - Madlenerhaus-Loipe"]
+    assert verbindung.laenge_km == 1.5 and verbindung.schwierigkeit == Schwierigkeit.MITTEL
+
+
+@pytest.mark.req("P62", ak=1)
+def test_p62_fehlende_listenseite_ist_nur_eine_warnung():
+    f = FixtureFetcher(KEY, quelle()["base_url"], seiten={k: v for k, v in SEITEN_QUELLEN[KEY].items() if "page=3" not in k})
+    e = ADAPTERS[quelle()["adapter"]].run(quelle()["base_url"], quelle()["config"], f)
+    assert e.vollstaendig and len(e.loipen) == 37 and len(e.warnungen) == 1 and "Listenseite 3" in e.warnungen[0]
+    assert next(d for d in e.loipen if d.name.startswith("Nr. 25")).laenge_km is None
