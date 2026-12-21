@@ -32,7 +32,7 @@ def test_u50_geschlossen_und_unbekannt_auf_der_karte_unterscheidbar(seite):
     assert je["geschlossen"]["kreuz"] and not je["unbekannt"]["kreuz"]
     assert je["unbekannt"]["rand"] == "solid" and je["geschlossen"]["rand"] == "solid"
     r, g, b = [int(x) for x in je["geschlossen"]["bg"][4:-1].split(",")]
-    assert r > g + 60 and r > b + 60  # geschlossen ist rot, nicht grau
+    assert max(r, g, b) < 40  # geschlossen ist schwarz (Stefan 21.12.), kein Rot
     # echte Marker folgen derselben Darstellung
     for m in seite.evaluate(MARKER, "#map .leaflet-marker-icon .mk"):
         assert m["bg"] == je[m["s"]]["bg"] and m["rand"] == je[m["s"]]["rand"] and m["kreuz"] == (m["s"] == "geschlossen")
@@ -46,17 +46,31 @@ def test_u50_talprofil_kopf_zeigt_zustand_mit_farbe_und_form(seite):
     koepfe = seite.evaluate("""() => [...document.querySelectorAll('.sky svg circle.kopf')].map(c => ({
       s: c.dataset.s, fill: c.getAttribute('fill'), strich: c.getAttribute('stroke-dasharray'),
       kreuz: !!c.parentNode.querySelector('path[d^="M17 7 7 17"]')}))""")
-    assert {"geschlossen", "unbekannt"} <= {k["s"] for k in koepfe}
+    assert "geschlossen" in {k["s"] for k in koepfe}
     farbe = {}
     for k in koepfe:
         farbe.setdefault(k["s"], set()).add(k["fill"])
-        assert not k["kreuz"]  # im Talprofil kein rotes Kreuz (Stefan 29.11.), geschlossen ist sanft
+        assert not k["kreuz"]  # im Talprofil keine Zeichen in den Koepfen (Stefan 29.11.)
         if k["s"] == "geschlossen":
             r, g, b = [int(k["fill"][i:i + 2], 16) for i in (1, 3, 5)]
-            assert b >= r  # kuehler Eis-Ton, kein Rot
+            assert max(r, g, b) < 40  # schwarz, kein Rot (Stefan 21.12.)
         assert not k["strich"]  # unbekannt ist nirgends gestrichelt (Stefan 09.12.)
     assert all(len(f) == 1 for f in farbe.values())
     assert len({next(iter(f)) for f in farbe.values()}) == len(farbe)  # je Zustand eine eigene Farbe
+
+
+@pytest.mark.req("U50", ak=1)
+def test_u50_nadel_unbekannt_zaehlt_nie_gegen_geschlossen(seite):
+    # Stefan 21.12.: eine unbekannte Loipe darf die Nadel nicht auf "unbekannt" ziehen
+    seite.open("#/")
+    seite.wait_for_function("typeof window.__LB_nadel === 'function'")
+    f = lambda *s: seite.evaluate("l => window.__LB_nadel(l)", list(s))  # noqa: E731
+    assert f("geschlossen", "unbekannt", "geschlossen") == "geschlossen"
+    assert f("unbekannt", "geschlossen") == "geschlossen"
+    assert f("unbekannt", "geschlossen", "offen") == "offen"  # irgendeine offen: gruen
+    assert f("geschlossen", "eingeschraenkt", "unbekannt") == "eingeschraenkt"  # gelb bleibt
+    assert f("unbekannt", "unbekannt") == "unbekannt"
+    assert f() == "unbekannt"
 
 
 @pytest.mark.req("U50", ak=2)
