@@ -10,18 +10,18 @@ var SYM = {
   unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'
 };
 /* U50: geschlossen und unbekannt muessen auf Karte und Talprofil unterscheidbar sein, nicht zweimal grau.
-   Geschlossen = gedaempftes Rot mit Kreuz, unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
-var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#d9837c", unbekannt: "#eef3f6"};
+   Geschlossen = Schiefergrau mit hellem Kreuz (Stefan 21.12.), unbekannt = hell mit durchgezogenem Rand und Fragezeichen. */
+var FARBE = {offen: "#4ade80", eingeschraenkt: "#fbbf24", geschlossen: "#56626d", unbekannt: "#eef3f6"};
 /* Linienfarben der Strecken: auf hellen und abgedunkelten Kacheln mindestens 3:1 */
-var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#b4534c", unbekannt: "#6b7f8e"};
+var LINIE = {offen: "#22a356", eingeschraenkt: "#d99a06", geschlossen: "#56626d", unbekannt: "#6b7f8e"};
 /* Zeichen im Marker und im Nadelkopf (ohne <circle>, damit nur der Kopf selbst ein Kreis ist) */
 var ZEICHEN = {offen: '<path d="M19 7 10 16l-4-4"/>', eingeschraenkt: '<path d="M12 6v7M12 18h.01"/>',
   geschlossen: '<path d="M17 7 7 17M7 7l10 10"/>', unbekannt: '<path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>'};
-var ZEICHEN_FARBE = {offen: "#04141f", eingeschraenkt: "#04141f", geschlossen: "#2a0a08", unbekannt: "#3d4b57"};
+var ZEICHEN_FARBE = {offen: "#04141f", eingeschraenkt: "#04141f", geschlossen: "#f2f5f7", unbekannt: "#3d4b57"};
 function zeichenSvg(s, px) { return '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="' + ZEICHEN_FARBE[s] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ZEICHEN[s] + "</svg>"; }
 /* U50 AK 2: kleine Legende zu Karte und Talprofil */
-/* Talprofil: Stefan 29.11. "rote Kreuze sieht niemand gern" -> geschlossen dort sanft im Eis-Ton und kleiner; keine Zeichen in den Koepfen */
-var TAL_FARBE = {geschlossen: "#7f98ab"};
+/* Talprofil: geschlossen ist wie ueberall Schiefergrau, aber ohne Zeichen im Kopf und kleiner (Stefan 29.11./21.12.) */
+var TAL_FARBE = {};
 function talFarbe(s) { return TAL_FARBE[s] || FARBE[s]; }
 function legende(tal, filter) {
   /* Issue #98: auf der Karte ist jeder Eintrag ein Schalter (Zustandsfilter); im Talprofil nur Anzeige */
@@ -35,6 +35,9 @@ function legende(tal, filter) {
 var KAM_SVG = '<svg viewBox="0 0 24 24" width="%s" height="%s" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg>';
 var WEBCAM_SCHALTER = '<li><button type="button" class="lgb wc" id="wc-schalter" aria-pressed="%P" aria-label="Webcams" title="Webcams ein- oder ausblenden"><span class="wcmk">' + KAM_SVG.replace(/%s/g, "14") + '</span></button></li>';
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
+/* Nadel/Buendel: unbekannt zaehlt nie gegen geschlossen. Offen > eingeschraenkt > geschlossen > nur unbekannt (Stefan 21.12.) */
+var RANG_NADEL = {offen: 0, eingeschraenkt: 1, geschlossen: 2, unbekannt: 3};
+function besterStatus(liste) { return liste.reduce(function (a, s) { return RANG_NADEL[s] < RANG_NADEL[a] ? s : a; }, "unbekannt"); }
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
 var TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 var S = {idx: null, regionen: {}, strecken: {}, gebiete: [], loipen: [], demo: false, ort: null, orte: []};
@@ -376,6 +379,7 @@ function beschriftung(punkte) {
   });
   return aus;
 }
+window.__LB_nadel = besterStatus;  // fuer den Test U50
 window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
 /* Handy: schmale Zeichenflaeche mit wenigen Koepfen, damit nichts abgeschnitten wird und die Schrift lesbar bleibt */
@@ -420,7 +424,7 @@ function talprofil(gebiete, schnee) {
   var lage = beschriftung(sorted.map(function (g, i) { return {name: g.name, x: px[i], kopf: py[i] - KOPF_ABSTAND}; }));
   sorted.forEach(function (g, i) {
     var y = py[i], X = px[i], b = lage[i];
-    var best = g.loipen.reduce(function (a, l) { return RANG[l.status] < RANG[a] ? l.status : a; }, "geschlossen");
+    var best = besterStatus(g.loipen.map(function (l) { return l.status; }));
     var hoehe = g.hoehe_m == null ? "" : " (" + g.hoehe_m + " m)";
     s += '<a ' + gk(g) + '><line class="s-l" x1="' + X + '" y1="' + y + '" x2="' + X + '" y2="' + (y - KOPF_ABSTAND + 4) + '" stroke-width="1.5"/>' +
       '<circle class="kopf" data-s="' + best + '" cx="' + X + '" cy="' + (y - KOPF_ABSTAND) + '" r="' + (best === "geschlossen" ? 8 : 11) + '" fill="' + talFarbe(best) + '" stroke="' + (best === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="2"' + "/>" +
@@ -1054,7 +1058,7 @@ function seiteLoipe(id) {
 function zeichneLoipe(l) {
   (function () {
     var g = l.gebiet;
-    var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
+    var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "zu", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "zu", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
     view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
       (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
@@ -1186,7 +1190,7 @@ function seiteKarte(q) {
     var cluster = L.markerClusterGroup({
       showCoverageOnHover: false, animate: false, maxClusterRadius: 44, spiderfyOnMaxZoom: true,
       iconCreateFunction: function (c) {
-        var ch = c.getAllChildMarkers(), best = ch.reduce(function (a, mk) { return RANG[mk.options.status] < RANG[a] ? mk.options.status : a; }, "geschlossen");
+        var ch = c.getAllChildMarkers(), best = besterStatus(ch.map(function (mk) { return mk.options.status; }));
         return punktIcon(best, String(ch.length), ch.length + " Loipen, bester Status " + WORT[best]);
       }
     });
