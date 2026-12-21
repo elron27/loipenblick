@@ -353,6 +353,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
+- [x] 21.12. Kopfzeile am Handy stabil ([Thread „Stabilisiere Kopfzeile am Handy mit Standort und Herz (Gerda)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy5gd6EJg2LECoHTr8su79KL)): Herz immer in Zeile 2 neben der Suche, Standort am Handy ohne „Mein Standort ·“ mit Pin-Symbol und bei langen Namen zweizeilig statt mit Auslassungspunkten; Test `test_kopfzeile_handy.py` (360/390/430 px). Wartet auf Stefans Freigabe der Optik.
 - [x] 21.12. CI und NAS-Update schneller (Thread „Beschleunige CI und NAS-Update bis zur Seite (Paul)“): Tests laufen mit vier Workern (`pytest -n 4`, eigene Datenbank je Worker, Laufzeit-Test `zeit` danach allein; lokal 17 statt rund 86 min), Rundkurs-Rechnung und Dubletten-Suche schneller, der Worker holt beim Start nur Fälliges und Neues (Seite nach Minuten statt nach rund einer Stunde). Kein neuer `.env`-Name. Gemessen am NAS-Log: erster Lauf 58 min bis zur Seite, Upload je 26 bis 32 min (Vorschlag `LOIPEN_UPLOAD_PARALLEL=8`).
 - [x] **Talprofil-Nadel und Farbe „geschlossen“ (21.12.2026)**: Nadel zeigt den besten Zustand der Loipen (offen > eingeschränkt > geschlossen), „ohne Angabe“ zählt nicht gegen geschlossen; geschlossen überall Schiefergrau (Stefans Wahl) statt Rot. Thread „Ändere Talprofil-Nadel und Farbe für geschlossen (Karl)“, PR folgt.
 
