@@ -102,7 +102,7 @@ def test_u31_vignette_und_loipengebuehr_am_gebiet(seite):
     assert "Österreich · Tirol" in t
     seite.open("#/gebiet/faistenau")
     t = text(seite)
-    assert "Vignette" in t and re.search(r"(?i)Loipengebühr\s+Tageskarte 11 €", t)
+    assert "Vignette" in t and re.search(r"(?i)Loipengebühr\s+ja\s+11 € pro Tag", t)
     seite.open("#/gebiet/kreuth")
     assert "Vignette" not in text(seite)
 

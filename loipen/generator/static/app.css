@@ -1,10 +1,10 @@
 :root{color-scheme:light dark;--g:max(16px,env(safe-area-inset-left));
  --bg:#eaf3f9;--bg2:#d6e8f3;--ink:#0b2231;--mute:#3f5668;--line:#0b223126;--glass:#ffffffb8;--solid:#ffffff;
  --cy:#0a6fa5;--mi:#0f8a78;--cy-ink:#ffffff;
- --ok:#0b5f33;--ok-bg:#d7f2e2;--mid:#774800;--mid-bg:#fbe9c0;--bad:#9b1c1c;--bad-bg:#fbdcdc;--unk:#3d4b57;--unk-bg:#e1e9ef;
+ --ok:#0b5f33;--ok-bg:#d7f2e2;--mid:#774800;--mid-bg:#fbe9c0;--bad:#9b1c1c;--bad-bg:#fbdcdc;--unk:#3d4b57;--unk-bg:#e1e9ef;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#56626d;
  --sky1:#9fd0ee;--sky2:#d8eefb;--sky3:#fff1d6;--sky-cy:#075a87;--sky-mi:#0b6e60;--ridge1:#ffffff;--ridge2:#cfe3f0;--far:#9cc2dc;--rim:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#06111a;--bg2:#0b2230;--ink:#eaf4fa;--mute:#a7bfce;--line:#ffffff24;--glass:#ffffff12;--solid:#12222d;
- --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;
+ --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#9fb0bc;
  --sky1:#050d16;--sky2:#0b2536;--sky3:#14485e;--sky-cy:#7fd6ff;--sky-mi:#7af0d0;--ridge1:#17445a;--ridge2:#06111a;--far:#10354a;--rim:#7fd6ff}}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;padding-bottom:84px}
@@ -61,7 +61,7 @@ header .in{flex-wrap:wrap;row-gap:8px;padding-top:10px;padding-bottom:10px;min-h
 /* Status */
 .st{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
 .st svg{width:14px;height:14px;flex:none}
-.st.offen{background:var(--ok-bg);color:var(--ok)}.st.eingeschraenkt{background:var(--mid-bg);color:var(--mid)}.st.geschlossen{background:var(--bad-bg);color:var(--bad)}.st.unbekannt{background:var(--unk-bg);color:var(--unk)}
+.st.offen{background:var(--ok-bg);color:var(--ok)}.st.eingeschraenkt{background:var(--mid-bg);color:var(--mid)}.st.geschlossen{background:var(--zu-bg);color:var(--zu-ink);box-shadow:inset 0 0 0 1px var(--zu-rand)}.st.unbekannt{background:var(--unk-bg);color:var(--unk)}
 .badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:700;background:var(--mid-bg);color:var(--mid)}
 .badge.neu{background:var(--ok-bg);color:var(--ok)}
 .badge.sonder{background:var(--unk-bg);color:var(--ink);font-weight:600;border:1px dashed var(--unk)}
@@ -147,7 +147,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .bz{display:grid;grid-template-columns:6px minmax(0,1fr) auto auto 44px;gap:4px 14px;align-items:center;padding:10px 6px 10px 14px;border-bottom:1px solid var(--line)}
 .bz:last-child{border-bottom:0}
 .bz-t{display:flex;flex-direction:column;min-width:0}.bz .nm{font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
-.bar{align-self:stretch;border-radius:3px;background:var(--unk)}.bar.offen{background:var(--ok)}.bar.eingeschraenkt{background:var(--mid)}.bar.geschlossen{background:var(--bad)}
+.bar{align-self:stretch;border-radius:3px;background:var(--unk)}.bar.offen{background:var(--ok)}.bar.eingeschraenkt{background:var(--mid)}.bar.geschlossen{background:var(--zu);box-shadow:0 0 0 1px var(--zu-rand)}
 .ent{white-space:nowrap}
 @media(max-width:600px){.bz{grid-template-columns:6px minmax(0,1fr) 44px}.bz .bar{grid-row:1/span 2}.bz .ent{display:none}.bz .st{grid-column:2;grid-row:2;justify-self:start}.bz .stern{grid-column:3;grid-row:1/span 2}}
 .hspalten{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
@@ -182,6 +182,9 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .mk{width:28px;height:28px}.mkc{width:38px;height:38px}
 .mk[data-s="unbekannt"],.mkc[data-s="unbekannt"]{border:2px solid #3d4b57;color:#3d4b57}
 .mk svg{display:block}
+/* Geschlossen = Schiefergrau (Stefan 21.12.), heller Rand damit der Marker auf dunkler Karte lesbar bleibt */
+.mk[data-s="geschlossen"],.mkc[data-s="geschlossen"]{border-color:#e6ebef}
+.legende .mk[data-s="geschlossen"]{border-color:var(--zu-rand)}
 .legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:8px 14px;list-style:none;font-size:13px;color:var(--ink)}
 .legende li{display:inline-flex;align-items:center;gap:6px}
 .legende .mk{width:20px;height:20px;cursor:default}
@@ -449,3 +452,11 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 @media(max-width:700px){.gltab .c-opt{display:none}}
 @media(max-width:700px){.gltab th,.gltab td{padding:8px 6px}.gltab th.nm{min-width:110px}.gltab thead th{font-size:10px}.tabw:has(.gltab){padding:4px}}
 .gltab td.c-opt:last-of-type,.gltab td.c-opt:nth-last-child(2){white-space:normal;min-width:120px}
+
+/* Loipendaten-Kacheln (21.12.): acht Kacheln, 2x4 (Handy 4x2); Gebuehr als Kachel ja/nein, Langtext aufklappbar in eigener Zeile */
+.kv.k8{grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,1fr)}}
+.kv.k8 .gpane{grid-column:1/-1;padding:12px 16px}.gpane p{margin:0 0 6px}.gpane[hidden]{display:none}
+.dt{color:var(--cy);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+/* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
+.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
+@media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}
