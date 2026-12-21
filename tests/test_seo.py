@@ -273,3 +273,18 @@ def test_b17_app_daten_tragen_echte_adressen_fuer_links(live):
     assert n > 0
     js = (site / "app.js").read_text(encoding="utf-8")
     assert "data-h=" in js
+
+
+@pytest.mark.req("B17", ak=[1, 5])
+def test_b17_regionsseite_montafon_mit_untergebieten_und_allen_loipen(live):
+    """Regionsseite /region/montafon/: 37 Loipen in 7 Gebieten (Fixture 17.12.2026), Gebietsseiten unveraendert."""
+    _, site = live
+    seite = html(site, "region/montafon")
+    assert "37 Loipen in 7 Gebieten" in seite and "<h1>Langlaufen in Montafon</h1>" in seite.replace("\n", "")
+    assert seite.count('class="st ') == 7 + 37  # 7 Untergebiete, 37 Loipen
+    for g in ("montafon-vandans", "montafon-gaschurn", "montafon-silvretta"):
+        assert (site / seiten.gebiet_pfad(g) / "index.html").is_file()
+    assert f'href="{seiten.gebiet_pfad("montafon-vandans")}/"' in seite or "Vandans und St. Anton" in seite
+    assert "region/montafon/" in (site / "sitemap.xml").read_text(encoding="utf-8")
+    assert 'href="region/montafon/"' in html(site, "gebiete")
+    assert not (site / "region" / "index.html").exists()

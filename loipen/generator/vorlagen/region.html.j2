@@ -1,0 +1,20 @@
+<p class="lead">{{ region.name }} ({{ land }}{% if region.bundesland %}, {{ region.bundesland }}{% endif %}) hat {{ anzahl }} Loipen in {{ gebiete|length }} Gebieten.</p>
+<p><span class="fine">{% if stand %}Neuester Stand der Quellen: {{ stand }}.{% else %}Die Quellen melden noch keinen Stand.{% endif %} {{ offen }} von {{ anzahl }} Loipen sind als befahrbar gemeldet.</span></p>
+<p class="knoepfe"><a class="btn prim" href="./#/">Live-Ansicht mit Karte, Schnee und Wetter</a></p>
+
+<h2>Gebiete in {{ region.name }}</h2>
+<ul class="sliste">
+{% for g in gebiete %}
+  <li><a href="{{ g.pfad }}"><span class="n">{{ g.name }}</span><span class="d">{{ g.loipen }} Loipe{% if g.loipen != 1 %}n{% endif %}{% if g.km and g.km != "0" %} · {{ g.km }} km{% endif %}</span></a><span class="st {{ 'offen' if g.offen else 'geschlossen' }}">{{ g.offen }} befahrbar</span></li>
+{% endfor %}
+</ul>
+
+<h2>Alle Loipen und Zustand</h2>
+<ul class="sliste">
+{% for e in loipen %}
+  <li><a href="{{ e.pfad }}"><span class="n">{{ e.l.name }}</span><span class="d">{{ e.gebiet }}{% if e.km %} · {{ e.km }} km{% endif %}{% if e.technik %} · {{ e.technik }}{% endif %}</span></a><span class="st {{ e.l.status }}">{{ e.wort }}</span></li>
+{% endfor %}
+</ul>
+
+<h2>Quellen</h2>
+<p>Die Angaben stammen von {% for q in quellen %}{% if q.url %}<a href="{{ q.url }}" rel="noopener">{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}. Maßgeblich ist immer die Quelle vor Ort.</p>

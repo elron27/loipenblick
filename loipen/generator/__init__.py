@@ -273,6 +273,8 @@ def erzeuge(
         krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
         if s["vorlage"] == "gebiet.html.j2":
             krumen.append((s["werte"]["g"]["name"], s["pfad"]))
+        elif s["vorlage"] == "region.html.j2":
+            krumen.append((s["werte"]["region"]["name"], s["pfad"]))
         elif s["vorlage"] == "loipe.html.j2":
             krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
         else:

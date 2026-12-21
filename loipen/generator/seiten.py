@@ -4,6 +4,7 @@ Die App zeigt alles hinter "#/", und Google behandelt alles hinter der Raute als
 schreibt der Generator zusaetzlich zur App statische HTML-Seiten mit dem Inhalt schon im HTML:
 
 - /gebiete/                  Uebersicht aller Gebiete nach Land und Region
+- /region/<region>/          Regionsseite (nur REGIONSSEITEN): Untergebiete und alle Loipen der Region
 - /<gebiet>/                 Loipen eines Gebiets mit Zustand, Parken, Nachbargebieten und Quellen
 - /<gebiet>/<loipe>/         eine Loipe mit Zustand, Stammdaten, Parken und Quelle
 
@@ -28,6 +29,10 @@ from loipen.details import MERKMALE
 from loipen.generator import ansicht
 
 BERLIN = ZoneInfo("Europe/Berlin")
+
+# Regionen mit eigener Uebersichtsseite /region/<slug>/ (Gebiete als Untergebiete, gemeinsame Loipenliste).
+# Nur wo ein Ort mehrere Gebiete hat, die man als Ganzes sucht (Stefan 21.12.2026: Montafon).
+REGIONSSEITEN = ("montafon",)
 LAND = {"DE": "Deutschland", "AT": "Österreich", "IT": "Italien", "CH": "Schweiz", "LI": "Liechtenstein"}
 WORT = {"offen": "Offen", "eingeschraenkt": "Eingeschränkt", "geschlossen": "Geschlossen", "unbekannt": "Unbekannt"}
 TECHNIK = {"klassisch": "klassisch", "skating": "Skating", "beides": "klassisch und Skating"}
@@ -205,6 +210,44 @@ def _ort(basis: str | None, name: str, pfad: str, lat, lon, enthalten_in: str | 
     return _jsonld(o)
 
 
+def _regionsseite(r: dict, g_pfad: dict, l_pfad: dict, basis: str | None) -> dict | None:
+    """Regionsseite: oben Zahl der befahrbaren Loipen, dann die Untergebiete, dann alle Loipen der Region."""
+    region = r["region"]
+    gebiete = [g for g in r["gebiete"] if g["loipen"]]
+    if not gebiete:
+        return None
+    rang = {"offen": 0, "eingeschraenkt": 1, "unbekannt": 2, "geschlossen": 3}
+    alle = [(g, l) for g in gebiete for l in g["loipen"]]
+    alle.sort(key=lambda gl: (rang.get(gl[1]["status"], 9), gl[1]["name"]))
+    offen = sum(1 for _, l in alle if l["status"] in ("offen", "eingeschraenkt"))
+    quellen: list[dict] = []
+    for _, l in alle:
+        q = l["quelle"]
+        if q["name"] not in [x["name"] for x in quellen]:
+            quellen.append({"name": q["name"], "url": q.get("url")})
+    staende = [l["quelle_stand"] for _, l in alle if l.get("quelle_stand")]
+    pfad = f"region/{region['slug']}/"
+    ort = region["name"] + (f", {region['bundesland']}" if region.get("bundesland") else "")
+    return {
+        "pfad": pfad, "vorlage": "region.html.j2", "index": not any(g.get("nur_test") for g in gebiete),
+        "titel": f"Langlaufen {region['name']}: alle Loipen und Zustand heute | Loipenblick",
+        "h1": f"Langlaufen in {region['name']}",
+        "beschreibung": (f"{len(alle)} Loipen in {len(gebiete)} Gebieten ({ort}): welche offen sind, Länge, Technik "
+                         "und Quelle. Täglich aktualisiert."),
+        "werte": {
+            "region": region, "land": LAND.get(region["land"], region["land"]), "offen": offen, "anzahl": len(alle),
+            "stand": _datum(max(staende)) if staende else None, "quellen": quellen,
+            "gebiete": [{"name": g["name"], "pfad": g_pfad[g["slug"]], "loipen": len(g["loipen"]),
+                         "offen": sum(1 for l in g["loipen"] if l["status"] in ("offen", "eingeschraenkt")),
+                         "km": _zahl(sum(l["laenge_km"] for l in g["loipen"] if l.get("laenge_km")), 0)} for g in gebiete],
+            "loipen": [{"l": l, "gebiet": g["name"], "pfad": l_pfad[l["id"]], "wort": WORT.get(l["status"], l["status"]),
+                        "technik": TECHNIK.get(l.get("technik")), "km": _zahl(l.get("laenge_km"))} for g, l in alle],
+        },
+        "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"),
+                                               (region["name"], pfad)]),) if x],
+    }
+
+
 def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
     """Alle Seiten als Liste von {pfad, vorlage, werte, titel, beschreibung, index}.
     pfad ohne fuehrenden Schraegstrich, z. B. "tegernsee/ellmaurunde/"."""
@@ -220,7 +263,8 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                    for g in r["gebiete"] if g["loipen"]]
         if gebiete:
             laender.setdefault(LAND.get(r["region"]["land"], r["region"]["land"]), []).append(
-                {"name": r["region"]["name"], "bundesland": r["region"].get("bundesland"), "gebiete": gebiete})
+                {"name": r["region"]["name"], "bundesland": r["region"].get("bundesland"), "gebiete": gebiete,
+                 "pfad": f"region/{r['region']['slug']}/" if r["region"]["slug"] in REGIONSSEITEN else None})
     anzahl_gebiete = sum(len(r["gebiete"]) for rs in laender.values() for r in rs)
     seiten.append({
         "pfad": "gebiete/", "vorlage": "uebersicht.html.j2", "index": True,
@@ -234,6 +278,10 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
 
     for r in daten["regionen"].values():
         region = r["region"]
+        if region["slug"] in REGIONSSEITEN:
+            seite = _regionsseite(r, g_pfad, l_pfad, basis)
+            if seite:
+                seiten.append(seite)
         for g in r["gebiete"]:
             if not g["loipen"]:
                 continue
