@@ -240,6 +240,14 @@ document.addEventListener("click", function (e) {
   if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); location.hash = a.dataset.h;
 });
+/* Loipengebuehr: "Details" klappt die Zeile unter dem Kachelraster auf (volle Breite), die Kachel bleibt gleich hoch */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".gtog");
+  if (!b) return;
+  var p = document.getElementById(b.getAttribute("aria-controls")), auf = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", auf ? "false" : "true");
+  if (p) p.hidden = auf;
+});
 function go(q, basis) { location.hash = "#" + (basis || "/loipen") + queryStr(q); }
 
 /* ---------- Bausteine ---------- */
@@ -702,7 +710,7 @@ function rahmenHtml(z, g) {
   return '<div class="kv" id="rahmen"><div class="glass"><small>Loipen offen</small><b>' + z.offen + " von " + z.n + "</b></div>" +
     '<div class="glass"><small>km offen</small><b>' + (z.mitLaenge ? zahl(z.kmOffen) + " von " + zahl(z.km) + " km" : "unbekannt") + "</b>" + (z.offenOhneLaenge ? '<span class="fine">+ ' + z.offenOhneLaenge + " offene ohne Längenangabe</span>" : "") + "</div>" +
     '<div class="glass"><small>Gespurt laut Quelle</small><b>' + (z.mitGespurt ? zahl(z.gespurt) + " km" : z.offen ? "keine Angabe" : "0 km") + "</b></div>" +
-    '<div class="glass"><small>Länge bekannt</small><b>' + z.mitLaenge + " von " + z.n + " Loipen</b></div>" + (g ? '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(gebuehrWort(g)) + "</b></div>" : "") + "</div>" +
+    '<div class="glass"><small>Länge bekannt</small><b>' + z.mitLaenge + " von " + z.n + " Loipen</b></div>" + (g ? gebuehrKachel(g) : "") + "</div>" +
     (z.netz ? '<p class="fine" id="nurgezaehlt">' + z.netz + " Loipe" + (z.netz > 1 ? "n" : "") + " kennt die Quelle nur als Zahl im Bericht („x von y Loipen offen“), ohne Namen und Länge.</p>" : "") +
     (z.sonder ? '<p class="fine">Dazu ' + z.sonder + " offene Sonderloipe" + (z.sonder > 1 ? "n" : "") + " (Snowfarming, Opening, Gletscher oder nur für Gruppen), nicht mitgezählt.</p>" : "");
 }
@@ -991,7 +999,24 @@ function standHand(g) {
   return saison < aktuell ? '<p class="fine">Gebühr, Parkplätze und Webcams: Stand Winter ' + saison + "/" + String(saison + 1).slice(2) + ".</p>" : "";
 }
 function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz " + x.name; }
-function gebuehrWort(g) { var f = g.loipengebuehr || {}; return f.text ? f.text : f.eur != null ? zahl(f.eur, 2) + " €" : "Gebühr unbekannt"; }
+/* Loipengebuehr: Kachel zeigt nur ja, nein oder unbekannt (eur 0 = nein, eur > 0 = ja, null = unbekannt, D8), der Langtext steht hinter "Details" */
+function gebuehrInfo(g) {
+  var f = g.loipengebuehr || {}, e = f.eur;
+  return {wort: e == null ? "unbekannt" : e === 0 ? "nein" : "ja",
+    kurz: e == null ? "" : e === 0 ? "kostenlos" : zahl(e, e % 1 ? 2 : 0) + " € pro Tag",
+    text: f.text || "", url: f.url || "", geprueft: f.geprueft_am || ""};
+}
+function gebuehrDetails(i) {
+  if (!i.text && !i.url) return "";
+  return (i.text ? "<p>" + esc(i.text) + "</p>" : "") + (i.url ? '<a href="' + esc(safeUrl(i.url)) + '" rel="noopener">Quelle der Angabe</a>' : "") + (i.geprueft ? ' <span class="fine">geprüft am ' + esc(datum(i.geprueft)) + "</span>" : "");
+}
+/* Kachel: nur ja/nein/unbekannt plus Betrag; Langtext in eigener Zeile (grid-column 1/-1) */
+function gebuehrKachel(g) {
+  var i = gebuehrInfo(g), d = gebuehrDetails(i);
+  return '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(i.wort) + "</b>" + (i.kurz ? '<span class="fine">' + esc(i.kurz) + "</span>" : "") +
+    (d ? '<button type="button" class="dt gtog" aria-expanded="false" aria-controls="gpane">Details</button>' : "") + "</div>" +
+    (d ? '<div class="glass gpane" id="gpane" hidden>' + d + "</div>" : "");
+}
 function kurzOev(hs) { return hs.length ? "Bus: " + hs.slice(0, 2).map(function (h) { return h.name; }).join(", ") : "Haltestelle: keine bekannt"; }
 /* P39: Parkplaetze an der Loipe; ohne Parkplatz die Navigation zum Startpunkt */
 function anreiseHtml(l) {
@@ -1035,7 +1060,7 @@ function zeichneLoipe(l) {
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       webcamHinweis(l) +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
-      '<div class="kv"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Technik</small><b>' + esc(l.technik === "unbekannt" ? "keine Angabe" : l.technik === "beides" ? "klassisch und Skating" : l.technik) + '</b>' + abg(l, "technik") + kernVon(l, "technik") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div><div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(gebuehrWort(g)) + "</b></div></div>" +
+      '<div class="kv k8"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div>' + gebuehrKachel(g) + "</div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>' + esc(l.hinweis_titel || "Hinweis des Betreibers") + ':</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
       lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + miniKarte(l) + anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage">' + hist + "</div>" +
