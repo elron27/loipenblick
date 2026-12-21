@@ -152,6 +152,19 @@ def _naehe(b: Eintrag, e: Eintrag) -> tuple:
             -(abstand if abstand is not None else 1e9))
 
 
+LAT_KM = 111.2
+MAX_NAH_KM = max(NAH_KM, GLEICH_NAH_KM, SELBE_QUELLE_KM, SELBE_QUELLE_GEBIET_KM)
+
+
+def _sicher_verschieden(a: Eintrag, b: Eintrag) -> bool:
+    """Billige Vorpruefung fuer gleich(): liegen die Breitengrade schon weiter auseinander als jede Naehegrenze
+    (der Abstand ist mindestens der Breitenunterschied), ist das Ergebnis False, ausser bei verschiedenen Quellen,
+    wenn ein Name nur aus dem Ortsnamen besteht (dann entscheidet gleich() ohne Abstand)."""
+    if None in (a.lat, a.lon, b.lat, b.lon) or abs(a.lat - b.lat) * LAT_KM < MAX_NAH_KM:
+        return False
+    return a.quelle == b.quelle or bool(schluessel(a.name, a.gebiet_name) and schluessel(b.name, b.gebiet_name))
+
+
 def finde_dubletten(eintraege: list[Eintrag]) -> dict[int, int]:
     """id des verdeckten Eintrags -> id des fuehrenden. Fuehrend ist der kleinste Rang, dann die kleinste id."""
     reihenfolge = sorted(eintraege, key=lambda e: (e.rang, e.id))
@@ -160,7 +173,7 @@ def finde_dubletten(eintraege: list[Eintrag]) -> dict[int, int]:
     for e in reihenfolge:
         # P32: von mehreren passenden Eintraegen gewinnt der aehnlichste ("Rinn - Panoramaloipe 2" gehoert zu
         # "Panoramaloipe 2", nicht zur zuerst gefundenen "Panoramaloipe 3" in 200 m Abstand)
-        kandidaten = [b for b in behalten if gleich(b, e)]
+        kandidaten = [b for b in behalten if not _sicher_verschieden(b, e) and gleich(b, e)]
         treffer = max(kandidaten, key=lambda b: _naehe(b, e), default=None)
         if treffer:
             fuehrend[e.id] = treffer.id

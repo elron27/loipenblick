@@ -13,6 +13,7 @@ den Hinweis neben dem Wert. Was sich nicht ableiten laesst, bleibt None.
   zaehlt nicht in den Summen der Seite).
 """
 
+import math
 import re
 
 from loipen.osm import km
@@ -56,7 +57,27 @@ def _zurueck_anteil(l: list[tuple[float, float]]) -> float:
     a, b = dicht(erste), dicht(zweite)
     if not a or not b:
         return 0.0
-    nah = sum(1 for p in b if min(km(p, q) for q in a) <= RETRACE_KM)
+    return _nah_anteil(a, b)
+
+
+def _nah_anteil(a: list[tuple[float, float]], b: list[tuple[float, float]]) -> float:
+    """Anteil der Punkte von b, die hoechstens RETRACE_KM von einem Punkt von a entfernt liegen.
+    Gleiches Ergebnis wie der Vergleich jedes Punkts mit jedem (km(p, q) <= RETRACE_KM), aber ueber ein Raster:
+    nur Punkte aus der eigenen und den acht Nachbarzellen werden gemessen. Bei sehr ausgedehnten Linien (mehr als
+    ein halbes Grad Breite) bleibt der Vollvergleich, weil dort der Laengengrad-Faktor nicht mehr als fest gilt."""
+    lats = [q[0] for q in a] + [p[0] for p in b]
+    if max(lats) - min(lats) > 0.5:
+        return sum(1 for p in b if min(km(p, q) for q in a) <= RETRACE_KM) / len(b)
+    zelle_lat = RETRACE_KM / 111.2 * 1.05
+    zelle_lon = RETRACE_KM / (111.2 * math.cos(math.radians(max(abs(x) for x in lats)))) * 1.05
+    raster: dict[tuple[int, int], list[tuple[float, float]]] = {}
+    for q in a:
+        raster.setdefault((math.floor(q[0] / zelle_lat), math.floor(q[1] / zelle_lon)), []).append(q)
+    nah = 0
+    for p in b:
+        i, j = math.floor(p[0] / zelle_lat), math.floor(p[1] / zelle_lon)
+        if any(km(p, q) <= RETRACE_KM for di in (-1, 0, 1) for dj in (-1, 0, 1) for q in raster.get((i + di, j + dj), ())):
+            nah += 1
     return nah / len(b)
 
 

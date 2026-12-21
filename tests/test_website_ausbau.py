@@ -194,6 +194,7 @@ def basis_750(engine, tmp_path_factory):
     server.shutdown()
 
 
+@pytest.mark.zeit
 @pytest.mark.req("U32", ak=1)
 def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_4_s(browser, basis_750):  # noqa: F811
     url, n = basis_750

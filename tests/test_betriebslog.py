@@ -337,3 +337,30 @@ def test_b34_fehler_im_ersten_lauf_beendet_den_worker_nicht(monkeypatch, tmp_pat
         get_settings.cache_clear()
     assert gestartet and len(jobs) == 3
     assert len(mails) == 1 and "Datenbank noch nicht bereit" in text(mails[0])  # Fehler-Mail, kein Absturz
+
+
+def test_b4_start_holt_nur_faelliges_und_neues(monkeypatch, tmp_path):
+    """21.12.2026: Nach einem NAS-Update erscheint die Seite nach Minuten, nicht erst nach allen Quellen."""
+    from loipen.config import get_settings
+    from loipen.worker import __main__ as worker
+
+    monkeypatch.setenv("LOIPEN_LOG_DIR", str(tmp_path / "logs"))
+    get_settings.cache_clear()
+    aufrufe = []
+
+    class Zeitplan:
+        def __init__(self, **kw):
+            pass
+
+        def add_job(self, fn, *a, **kw):
+            pass
+
+        def start(self):
+            pass
+
+    monkeypatch.setattr(worker, "lauf", lambda **kw: aufrufe.append(kw))
+    try:
+        worker.starte(None, scheduler_klasse=Zeitplan)
+    finally:
+        get_settings.cache_clear()
+    assert len(aufrufe) == 1 and aufrufe[0]["nur_faellige"] is not None and aufrufe[0]["neue_mitnehmen"] is True

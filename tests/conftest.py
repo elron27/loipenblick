@@ -14,17 +14,38 @@ from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from loipen.models import Base
 
 ROOT = Path(__file__).resolve().parent.parent
-TEST_DATABASE_URL = os.environ.get(
+_BASIS_URL = os.environ.get(
     "LOIPEN_TEST_DATABASE_URL", "postgresql+psycopg://loipen:loipen@localhost:5432/loipen_test"
+)
+# pytest -n N (xdist): jeder Worker bekommt eine eigene Datenbank (loipen_gw0_test, ...), damit sich die Tests
+# nicht gegenseitig die Tabellen leeren. Ohne xdist bleibt es bei der einen Datenbank.
+WORKER = os.environ.get("PYTEST_XDIST_WORKER", "")
+SUFFIX = f"_{WORKER}" if WORKER else ""
+TEST_DATABASE_URL = (
+    _BASIS_URL if not WORKER else make_url(_BASIS_URL).set(database=f"loipen_{WORKER}_test").render_as_string(hide_password=False)
 )
 
 
+def _eigene_datenbank_anlegen():
+    if not WORKER:
+        return
+    admin = create_engine(_BASIS_URL, isolation_level="AUTOCOMMIT")
+    name = make_url(TEST_DATABASE_URL).database
+    with admin.connect() as conn:
+        if not conn.execute(text("select 1 from pg_database where datname = :n"), {"n": name}).scalar():
+            conn.execute(text(f'CREATE DATABASE "{name}"'))
+    admin.dispose()
+
+
 def pytest_configure(config):
+    _eigene_datenbank_anlegen()
+    config.addinivalue_line("markers", "zeit: misst Laufzeit, laeuft in der CI allein und nicht parallel")
     config.addinivalue_line(
         "markers", "req(kennung, ak=None): Anforderung (und Akzeptanzkriterium), die der Test prueft"
     )

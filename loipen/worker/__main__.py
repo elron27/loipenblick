@@ -54,17 +54,18 @@ def fetcher() -> HoeflicherFetcher:
     return _fetcher
 
 
-def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None) -> None:
-    """Ein Lauf. Mit nur_faellige werden nur Quellen abgerufen, deren Zeitplan passt."""
+def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None, neue_mitnehmen: bool = False) -> None:
+    """Ein Lauf. Mit nur_faellige werden nur Quellen abgerufen, deren Zeitplan passt; neue_mitnehmen holt
+    zusaetzlich Quellen, die noch nie abgerufen wurden (Start auf leerer Datenbank)."""
     sammler = betriebsstatus.FehlerSammler()  # fuer betrieb.json: Phasenzeiten und Fehler ohne Text
     logging.getLogger().addHandler(sammler)
     try:
-        _lauf(nur_faellige, abrufer, sender, sammler)
+        _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen)
     finally:
         logging.getLogger().removeHandler(sammler)
 
 
-def _lauf(nur_faellige, abrufer, sender, sammler) -> None:
+def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
     settings = get_settings()
     sender = sender or ntfy_sender(settings.ntfy_url)
     ereignisse, meldungen, waechter = [], [], []
@@ -74,7 +75,8 @@ def _lauf(nur_faellige, abrufer, sender, sammler) -> None:
         lade_und_abgleichen(session, Path(settings.config_dir))
         quellen = session.scalars(select(Quelle).where(Quelle.enabled)).all()
         for quelle in quellen:
-            if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at):
+            if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at) \
+                    and not (neue_mitnehmen and quelle.last_run_at is None):
                 continue
             if quelle.config.get("erlaubnis") == "abgelehnt":  # B30: doppelt abgesichert, enabled ist schon aus
                 continue
@@ -374,7 +376,9 @@ def starte(betrieb: Betriebslog | None = None, scheduler_klasse=BlockingSchedule
     log.info("Loipenblick Version %s startet", settings.version)
     # Beim Start einmal, damit die Vorschau sofort etwas zeigt. B34: Ein Fehler hier (z. B. Datenbank noch
     # nicht bereit) beendete frueher den ganzen Container; jetzt laeuft der Zeitplan trotzdem an.
-    job(lauf, betrieb)()
+    # Nach einem Update liegen die Daten schon in der Datenbank: nur Faelliges und Neues abrufen, dann erscheint
+    # die Seite mit dem neuen Stand nach wenigen Minuten statt nach rund einer Stunde (21.12.2026, NAS-Log).
+    job(lambda: lauf(nur_faellige=datetime.now(ZoneInfo(settings.timezone)), neue_mitnehmen=True), betrieb)()
     scheduler = _Zeitplan(scheduler_klasse(timezone=settings.timezone), betrieb)
     scheduler.add_job(tick, "cron", minute=0)
     scheduler.add_job(schnee_tick, "cron", minute=20, max_instances=1, coalesce=True)  # Schneekarte (S1)
