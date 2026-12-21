@@ -22,9 +22,9 @@ Stand: 14.12.2026.
 
 > Kurzüberblick, höchstens zehn Zeilen. Pflegt der Betriebsprüfer montags aus dem Bericht auf dem Branch [`pruefberichte`](https://github.com/elron27/loipenblick/tree/pruefberichte), der Koordinator bei großen Änderungen (Prüferplan 13.12.2026, Schritt 5).
 
-- **Stand:** 14.12.2026, 10 Uhr. Live seit 10.12. auf loipen-blick.de, Image `6c1fb0c` (Seite 14.12. 09:34 erzeugt).
-- **Betrieb (Wochenblick 14.12.):** Rot, einziger Bericht der Woche ist der 13.12. 63 Quellen, 57 ok, 4 Warnungen, 2 Fehler: Chiemgau HTTP 410 (bekannt bis 15.01.2027) und Hall-Wattens (einmaliger ReadTimeout am 13.12., seit dem Lauf vom 14.12. 22:57 wieder ok, 4 Loipen; im Bericht vom 15.12. kein Fehler mehr, Ursache war ein vorübergehender Aussetzer der Quelle, kein Fehler im Parser; Test ergänzt). Workflow „Live-Pruefung“ zuletzt fehlgeschlagen. Sammel-Issue #209.
-- **Daten:** 2.671 Loipen in 390 Gebieten, 381 offen, 498 unbekannt, 73 veraltet. Datenprüfung 13.12.: 17 von 17 prüfbaren Zuständen stimmen, 3 Quell-Links fehlerhaft ([Bericht](pruefberichte/daten-2026-12-13.md)).
+- **Stand:** 21.12.2026. Live seit 10.12. auf loipen-blick.de, Image `d263f61` (Seite 20.12. 12:41 erzeugt, 3.024 Loipen: 456 offen, 102 eingeschränkt, 1.769 geschlossen, 697 unbekannt).
+- **Betrieb (Wochenblick 21.12.):** Berichte 15., 16., 17., 18. und 20.12. (19.12. fehlt), Ampel zuletzt Gelb. Gelöst: Kufsteinerland (0 Loipen am 16./17.12., ab 18.12. unauffällig), Lenggries/Tirol-404-Warnungen (15.12.), „Tests auf main“ rot am 17.12. (seit 20.12. alle Läufe auf main grün). Offen: Münsingen seit 18.12. Fehler (RobotsVerbot auf toubiz-Datei, Quelle `nur_test`), Live-Pruefung weiter „failure", Upload 16–25 min (Grenze 15), Lauf am 17.12. einmalig 77 min. Dauerwarnungen: myswitzerland, osttirol, steiermark, Chiemgau 410 (bekannt bis 15.01.2027). Sammel-Issue #209.
+- **Daten:** siehe Bericht vom 20.12. oben; Datenprüfung zuletzt 13.12. ([Bericht](pruefberichte/daten-2026-12-13.md)).
 - **Wartet auf Stefan:** Image-Update, Postfach in Anymail neu verbinden, Image-Update samt Container-Neustart, damit die SMTP-Werte greifen (Details unten).
 - **Prüfer:** eingerichtet 13.12., Namen seit 17.12.: Klaus (Koordinator), Anna (Daten), Markus (Betrieb), Lena (Rechte), Jonas (Sicherheit), Sabine (Retro) (Daten Di+Fr, Betrieb täglich, Rechte/Sicherheit/Retro monatlich), Rücksicherung geprobt ([Plan-Doc](https://claude.ai/artifact/SAqzgugAieC9F1WCV2268R)).
 
