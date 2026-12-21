@@ -287,4 +287,5 @@ def test_b17_regionsseite_montafon_mit_untergebieten_und_allen_loipen(live):
     assert f'href="{seiten.gebiet_pfad("montafon-vandans")}/"' in seite or "Vandans und St. Anton" in seite
     assert "region/montafon/" in (site / "sitemap.xml").read_text(encoding="utf-8")
     assert 'href="region/montafon/"' in html(site, "gebiete")
+    assert "./#/loipen?region=montafon" in seite  # Live-Ansicht: App-Liste mit Regionsfilter
     assert not (site / "region" / "index.html").exists()
