@@ -16,7 +16,7 @@ from sqlalchemy import create_engine, text
 from loipen import generator
 from loipen.models import Base
 from loipen.zeitplan import ist_faellig, ist_saison, uhrzeiten
-from tests.conftest import ROOT, TEST_DATABASE_URL
+from tests.conftest import ROOT, SUFFIX, TEST_DATABASE_URL
 
 
 def compose() -> dict:
@@ -133,7 +133,7 @@ def test_d6_tests_laufen_gegen_postgresql(session):
 @pytest.mark.req("D6")
 def test_d6_migration_ergibt_das_modell(engine):
     """Leere Datenbank -> alembic upgrade head -> Schema gleich dem Modell."""
-    name = "loipen_migration_test"
+    name = f"loipen_migration{SUFFIX}_test"
     admin = create_engine(TEST_DATABASE_URL, isolation_level="AUTOCOMMIT")
     with admin.connect() as conn:
         conn.execute(text(f"DROP DATABASE IF EXISTS {name}"))

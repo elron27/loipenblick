@@ -30,8 +30,15 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - name: Browser fuer die Oberflaechen-Tests
         run: playwright install --with-deps chromium
+      # 21.12.2026: vier Worker mit je eigener Datenbank (tests/conftest.py); der Laufzeit-Test (Marke "zeit")
+      # laeuft danach allein, weil er bei voller Auslastung schwankt. Vorher rund 70-90 Minuten am Stueck.
       - name: Tests (P9, Testkonzept)
-        run: pytest -q --junitxml=junit.xml -o junit_family=xunit1
+        run: |
+          pytest -q -n 4 -m "not zeit" --junitxml=junit-parallel.xml -o junit_family=xunit1
+          pytest -q -m zeit --junitxml=junit-zeit.xml -o junit_family=xunit1
+      - name: Ergebnisse zusammenfuehren
+        if: always()
+        run: python scripts/junit_zusammen.py junit.xml junit-parallel.xml junit-zeit.xml
       - uses: actions/setup-node@v4
         if: always()
         with:

@@ -15,7 +15,7 @@ from loipen.ereignisse import (
 from loipen.konfig import lade_und_abgleichen, lade_yaml
 from loipen.models import Loipe, Quelle, Zustand
 from loipen.sicherung import aufraeumen, dump, sichere
-from tests.conftest import ROOT, TEST_DATABASE_URL
+from tests.conftest import ROOT, SUFFIX, TEST_DATABASE_URL
 from tests.helpers import FixtureFetcher
 
 T0 = datetime(2026, 11, 9, 12, 0, tzinfo=timezone.utc)
@@ -215,21 +215,21 @@ def test_b14_wiederherstellung_aus_dump(engine, tmp_path):
         basis = TEST_DATABASE_URL.rsplit("/", 1)[0]
         admin = create_engine(basis + "/postgres", isolation_level="AUTOCOMMIT")
         with admin.connect() as c:
-            c.execute(text("DROP DATABASE IF EXISTS loipen_restore_test"))
-            c.execute(text("CREATE DATABASE loipen_restore_test"))
+            c.execute(text(f"DROP DATABASE IF EXISTS loipen_restore{SUFFIX}_test"))
+            c.execute(text(f"CREATE DATABASE loipen_restore{SUFFIX}_test"))
         u = basis.replace("postgresql+psycopg://", "")
         cred, host = u.split("@")
         user, pw = cred.split(":")
         env = {"PGPASSWORD": pw, "PATH": "/usr/bin:/bin"}
         subprocess.run(["pg_restore", "-h", host.split(":")[0], "-p", host.split(":")[1] if ":" in host else "5432",
-                        "-U", user, "-d", "loipen_restore_test", str(ziel)], check=True, env=env, capture_output=True)
-        neu = create_engine(basis + "/loipen_restore_test")
+                        "-U", user, "-d", f"loipen_restore{SUFFIX}_test", str(ziel)], check=True, env=env, capture_output=True)
+        neu = create_engine(basis + f"/loipen_restore{SUFFIX}_test")
         with neu.connect() as c:
             n = c.execute(text("select count(*) from loipen")).scalar()
         assert n == 9
         neu.dispose()
         with admin.connect() as c:
-            c.execute(text("DROP DATABASE loipen_restore_test"))
+            c.execute(text(f"DROP DATABASE loipen_restore{SUFFIX}_test"))
     finally:
         session.close()
         with engine.begin() as c:
