@@ -20,15 +20,9 @@ GEBIET = {"slug": "kiefersfelden", "name": "Kiefersfelden", "loipengebuehr": {}}
 
 def test_kacheln_haben_die_beschriftungen_der_app():
     namen = [k["name"] for k in ansicht.kacheln(LOIPE)]
-    assert namen == ["Länge", "Gespurt", "Klassisch", "Skating", "Schwierigkeit", "Technik", "Rundkurs", "Flutlicht"]
+    assert namen == ["Länge", "Gespurt", "Klassisch", "Skating", "Schwierigkeit", "Rundkurs", "Flutlicht"]
     for n in namen:
         assert f"<small>{n}</small>" in APP, n  # dieselbe Beschriftung in app.js
-
-
-def test_technik_beides_heisst_ueberall_klassisch_und_skating():
-    k = {x["name"]: x for x in ansicht.kacheln(LOIPE)}
-    assert k["Technik"]["wert"] == "klassisch und Skating"
-    assert 'l.technik === "beides" ? "klassisch und Skating"' in APP
 
 
 def test_keine_angabe_und_pruefdatum_wie_in_der_app():
@@ -63,11 +57,19 @@ def test_anreise_ist_nach_auto_oeffis_und_ausruestung_gegliedert():
     assert "Loipengebühr" not in str(a["auto"])
 
 
-def test_loipengebuehr_ist_eine_kachel_oben_wie_in_der_app():
-    k = {x["name"]: x for x in ansicht.kacheln(LOIPE, GEBIET)}
-    assert k["Loipengebühr"]["wert"] == "Gebühr unbekannt"
-    assert ansicht.kacheln(LOIPE, dict(GEBIET, loipengebuehr={"eur": 7.5}))[-1]["wert"] == "7,50 €"
-    assert "<small>Loipengebühr</small>" in APP
+def test_loipengebuehr_ist_ein_band_mit_ja_nein_unbekannt_und_details():
+    # Kachel zeigt nur ja/nein/unbekannt (Stefan 21.12.), der lange Text steht hinter "Details"; Technik hat keine Kachel mehr
+    assert "Technik" not in [x["name"] for x in ansicht.kacheln(LOIPE, GEBIET)]
+    assert [x["name"] for x in ansicht.kacheln(LOIPE)][-3:] == ["Schwierigkeit", "Rundkurs", "Flutlicht"]
+    assert ansicht.gebuehr_info(GEBIET)["wort"] == "unbekannt"
+    assert ansicht.gebuehr_info(dict(GEBIET, loipengebuehr={"eur": 7.5})) == {
+        "wort": "ja", "kurz": "7,50 € pro Tag", "text": "", "url": "", "geprueft": ""}
+    lang = {"eur": 0.0, "text": "nein (Merkmal 'Kostenfrei'); Shuttle kostenpflichtig", "url": "https://example.org/g", "geprueft_am": "2026-11-27"}
+    i = ansicht.gebuehr_info(dict(GEBIET, loipengebuehr=lang))
+    assert (i["wort"], i["kurz"], i["text"], i["geprueft"]) == ("nein", "kostenlos", lang["text"], "27.11.2026")
+    assert ansicht.gebuehr_info({"loipengebuehr": {"eur": 10.0}})["kurz"] == "10 € pro Tag"
+    assert "<small>Loipengebühr</small>" in APP and "function gebuehrKachel" in APP
+    assert "gebuehrWort" not in APP
 
 
 def test_kopf_der_statischen_seiten_hat_dieselben_tabs():
