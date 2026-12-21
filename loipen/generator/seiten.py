@@ -210,6 +210,13 @@ def _ort(basis: str | None, name: str, pfad: str, lat, lon, enthalten_in: str | 
     return _jsonld(o)
 
 
+def _loipentitel(loipe: str, gebiet: str) -> str:
+    """Titel nach echten Suchanfragen: "<Loipe> Loipe (<Gebiet>): Zustand heute"."""
+    name = loipe if "loipe" in loipe.lower() else f"{loipe} Loipe"
+    titel = f"{name} ({gebiet}): Zustand heute | Loipenblick"
+    return titel if len(titel) <= 70 else f"{name}: Zustand heute | Loipenblick"
+
+
 def _regionsseite(r: dict, g_pfad: dict, l_pfad: dict, basis: str | None) -> dict | None:
     """Regionsseite: oben Zahl der befahrbaren Loipen, dann die Untergebiete, dann alle Loipen der Region."""
     region = r["region"]
@@ -297,7 +304,7 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
             staende = [l["quelle_stand"] for l in loipen if l.get("quelle_stand")]
             seiten.append({
                 "pfad": gp, "vorlage": "gebiet.html.j2", "index": not g.get("nur_test"),
-                "titel": f"Loipen {g['name']}: Zustand heute | Loipenblick",
+                "titel": f"Loipenbericht {g['name']} heute: {offen} von {len(loipen)} offen | Loipenblick",
                 "h1": f"Loipen in {g['name']}",
                 "beschreibung": (f"{len(loipen)} Loipen in {g['name']} ({region['name']}): welche offen sind, "
                                  "Länge, Technik, Parken und Loipengebühr. Täglich aktualisiert, mit Quelle."),
@@ -323,7 +330,7 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                 kurz = ", ".join(w for k, w in fk[:3] if k in ("Länge", "Technik", "Schwierigkeit"))
                 seiten.append({
                     "pfad": lp, "vorlage": "loipe.html.j2", "index": indexierbar(l) and not g.get("nur_test"),
-                    "titel": f"{l['name']} ({g['name']}): Loipe offen? | Loipenblick",
+                    "titel": _loipentitel(l["name"], g["name"]),
                     "h1": l["name"],
                     "beschreibung": (f"{l['name']} in {g['name']}" + (f": {kurz}" if kurz else "")
                                      + f". Täglich aktualisierter Zustand laut {l['quelle']['name']}, "
@@ -340,6 +347,8 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                                          "wort": WORT.get(x["status"], x["status"]), "status": x["status"]}
                                         for x in loipen if x["id"] != l["id"]][:12],
                         "gebuehr": g.get("loipengebuehr") or {},
+                        "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
+                                     if n in alle_gebiete and alle_gebiete[n]["loipen"]],
                     },
                     "jsonld": [x for x in (
                         _krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"), (g["name"], gp),

@@ -58,4 +58,8 @@
 <ul class="sliste">
 {% for x in geschwister %}  <li><a href="{{ x.pfad }}"><span class="n">{{ x.name }}</span></a><span class="st {{ x.status }}">{{ x.wort }}</span></li>
 {% endfor %}</ul>
+<p><a href="{{ gpfad }}">Alle Loipen in {{ g.name }}</a></p>
+{% endif %}
+{% if nachbarn %}<h2 class="sec">Langlaufen in der Nähe</h2>
+<p>{% for n in nachbarn %}<a href="{{ n.pfad }}">{{ n.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 {% endif %}
