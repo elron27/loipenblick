@@ -14,16 +14,16 @@ def weg(nr: int, von: float, bis: float, lon: float = 11.0, **tags) -> dict:
 @pytest.mark.req("D28", ak=[9])
 def test_d28_werte_nur_von_wegen_auf_der_strecke():
     raster = wege_raster([weg(1, 47.0, 47.015, grooming="classic", lit="no"), weg(2, 47.0, 47.02, lon=11.002, grooming="skating")])
-    e = werte_auf_der_strecke(STRECKE, raster)
+    e = werte_auf_der_strecke([STRECKE], raster)
     assert (e["technik"], e["nachtloipe"]) == ("klassisch", False) and "schwierigkeit" not in e
     assert e["url"].endswith("/way/1") and set(e["hinweise"]) == {"technik", "nachtloipe"}
 
 
 @pytest.mark.req("D28", ak=[9])
 def test_d28_zu_wenig_deckung_oder_widerspruch_bleibt_leer():
-    assert werte_auf_der_strecke(STRECKE, wege_raster([weg(1, 47.0, 47.008, grooming="classic")])) == {}
+    assert werte_auf_der_strecke([STRECKE], wege_raster([weg(1, 47.0, 47.008, grooming="classic")])) == {}
     streit = [weg(1, 47.0, 47.01, difficulty="easy"), weg(2, 47.01, 47.02, difficulty="advanced")]
-    assert werte_auf_der_strecke(STRECKE, wege_raster(streit)) == {}
+    assert werte_auf_der_strecke([STRECKE], wege_raster(streit)) == {}
 
 
 @pytest.mark.req("D28", ak=[9])
@@ -37,3 +37,31 @@ def test_d28_parkplatz_am_start_vor_parkplatz_an_der_strecke():
     assert [p["name"] for _, p in parkplaetze_an([STRECKE], None, raster(am_start, am_weg, fern))] == ["Start"]
     assert [p["name"] for _, p in parkplaetze_an([STRECKE], None, raster(am_weg, fern))] == ["Weg"]
     assert parkplaetze_an([], None, raster(am_start)) == []
+
+
+@pytest.mark.req("D28", ak=[9])
+def test_d28_luecke_zwischen_zwei_teilstrecken_zaehlt_nicht():
+    """Der Weg liegt nur in der Luecke zwischen den Teilstuecken und darf nichts ueber die Loipe sagen."""
+    teile = [[[47.0, 11.0], [47.002, 11.0]], [[47.02, 11.0], [47.022, 11.0]]]
+    assert werte_auf_der_strecke(teile, wege_raster([weg(1, 47.003, 47.019, grooming="skating")])) == {}
+
+
+@pytest.mark.req("D28", ak=[9])
+def test_d28_neuer_osm_auszug_behaelt_parkplaetze_entlang_der_strecke(tmp_path):
+    from scripts.osm_auszug import behalte_strecken_parkplaetze
+    datei = tmp_path / "x.yaml"
+    datei.write_text("gebiete:\n  a:\n    parkplaetze:\n    - {name: Alt, lat: 47.0, lon: 11.0}\n"
+                     "    - {name: Weg, lat: 47.1, lon: 11.0, herkunft: osm}\n    - {name: Doppelt, lat: 47.2, lon: 11.0, herkunft: osm}\n")
+    ergebnis = {"a": {"parkplaetze": [{"name": "Neu", "lat": 47.2, "lon": 11.0}]}}
+    behalte_strecken_parkplaetze(datei, ergebnis)
+    assert [p["name"] for p in ergebnis["a"]["parkplaetze"]] == ["Neu", "Weg"]
+
+
+@pytest.mark.req("P48", ak=8)
+@pytest.mark.parametrize("satz,erwartet", [
+    ("Die Loipe ist von 17 bis 21 Uhr beleuchtet.", True), ("Keine der Loipen ist beleuchtet.", False),
+    ("Die Loipe ist nicht abends beleuchtet.", False), ("Sie ist nicht mit Flutlicht ausgestattet.", False),
+])
+def test_p48_beleuchtung_verneint(satz, erwartet):
+    from loipen.adapters.normalisierung import nennt_beleuchtung
+    assert nennt_beleuchtung(satz) is erwartet

@@ -29,6 +29,7 @@ from loipen.montafon_text import lies_detail  # noqa: E402
 ZIEL = ROOT / "config" / "stammdaten" / "montafon.yaml"
 KOPF = ("# P62: Start, Strecke, Beleuchtung der Montafon-Loipen aus den Detailseiten von montafon.at (Montafon Tourismus),\n"
         "# erzeugt von scripts/montafon_details.py. Nicht von Hand aendern.\n")
+MINDESTENS = 30   # von 37 Loipen; darunter ist der Abruf gescheitert
 KEIN_LICHT = "montafon.at nennt eine Beleuchtung nur bei der Rifabecken Runde und der Dorfloipe Silbertal"
 
 
@@ -76,6 +77,9 @@ def main() -> int:
             print(f"{d.name} | Start: {detail['startpunkt']} | Parken: {detail['parken']}")
     finally:
         fetcher.close()
+    if len(eintraege) < MINDESTENS:
+        print(f"nur {len(eintraege)} Loipen gelesen, {ZIEL.name} bleibt unveraendert (Seitenaufbau geaendert?)")
+        return 1
     ZIEL.write_text(KOPF + yaml.safe_dump({"herkunft": "quelle", "quellen": {"montafon": dict(sorted(eintraege.items()))}},
                                           allow_unicode=True, sort_keys=False, default_flow_style=None, width=150), encoding="utf-8")
     print(f"{len(eintraege)} Loipen -> {ZIEL}")

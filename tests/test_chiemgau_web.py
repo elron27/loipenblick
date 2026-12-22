@@ -109,6 +109,8 @@ def test_p57_technik_und_beleuchtung_aus_den_texten_der_detailseite():
     (("Sonnige Loipe", "Runde", "Lauftechnik: 3 von 5"), Technik.UNBEKANNT),
     (("", "Runde", "Dort schließen Sie an die Skating-Rundloipe an."), Technik.UNBEKANNT),
     (("", "Runde", "Sie wird sowohl skating als auch klassisch gespurt."), Technik.BEIDES),
+    (("", "Runde", "Technik: klassisch, kein Skating"), Technik.KLASSISCH),
+    (("", "Runde", "Anschluss an die Loipe Moor: klassisch und Skating möglich."), Technik.UNBEKANNT),
 ])
 @pytest.mark.req("P57", ak=4)
 def test_p57_technik_nur_bei_aussage_ueber_die_loipe(texte, technik):

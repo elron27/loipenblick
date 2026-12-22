@@ -29,11 +29,12 @@ def _text(sel) -> str:
 
 _STIL = r"(?:klassi(?:sch|k)\w*|skating)"
 _BEIDE = re.compile(rf"{_STIL}(?:\W+(?:und|oder|als|auch|im|eine|stil))*\W+{_STIL}", re.I)
+_FREMD = re.compile(r"\b(?:anschluss|verbindung zu|loipennetz)", re.I)   # Satz ueber andere Loipen
 _DATENZEILE = re.compile(r"(?:Daten der Tou\s?r|Technik):(.{0,120}?)(?:Beschreibung|$)", re.I)
 
 
 def _nennt(text: str) -> Technik:
-    t = text.lower()
+    t = re.sub(r"\b(?:kein|nicht|ohne)\w*\s+(?:klassi\w*|skating\w*)", "", text.lower())
     klassisch, skating = "klassisch" in t or "klassik" in t, "skating" in t
     return (Technik.BEIDES if klassisch and skating else Technik.KLASSISCH if klassisch
             else Technik.SKATING if skating else Technik.UNBEKANNT)
@@ -46,8 +47,9 @@ def technik_aus(untertitel: str, name: str, beschreibung: str) -> Technik:
     for text in (untertitel, name, zeile.group(1) if zeile else ""):
         if (technik := _nennt(text)) != Technik.UNBEKANNT:
             return technik
-    if any(_nennt(m.group(0)) == Technik.BEIDES for m in _BEIDE.finditer(beschreibung)):
-        return Technik.BEIDES
+    for satz in re.split(r"(?<=[.!?])\s", beschreibung):
+        if not _FREMD.search(satz) and any(_nennt(m.group(0)) == Technik.BEIDES for m in _BEIDE.finditer(satz)):
+            return Technik.BEIDES
     if "im klassischen stil" in beschreibung.lower() and "skating" not in beschreibung.lower():
         return Technik.KLASSISCH
     return Technik.UNBEKANNT

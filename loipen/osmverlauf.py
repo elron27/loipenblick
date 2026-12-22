@@ -78,9 +78,9 @@ def wege_raster(wege: list[dict]) -> Raster:
     return raster
 
 
-def werte_auf_der_strecke(strecke: list, raster: Raster) -> dict:
-    """{technik, schwierigkeit, nachtloipe, hinweise, url} aus den OSM-Wegen, die auf der Strecke liegen."""
-    punkte = abtasten(strecke)
+def werte_auf_der_strecke(linien: list[list], raster: Raster) -> dict:
+    """{technik, schwierigkeit, nachtloipe, hinweise, url} aus den OSM-Wegen, die auf der Strecke (einer oder mehreren Linien) liegen."""
+    punkte = [p for linie in linien for p in abtasten(linie)]   # je Linie: die Luecke dazwischen gehoert nicht zur Strecke
     stimmen: dict[str, dict] = {f: defaultdict(int) for f in FELDER}
     wege: dict[str, int] = defaultdict(int)
     for p in punkte:

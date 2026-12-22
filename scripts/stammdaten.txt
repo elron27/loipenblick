@@ -64,5 +64,6 @@
 # Je Auftrag ein eigener Arbeitsordner: osm_auszug.lade_auszuege nimmt sonst die gemischte Datei des vorigen Auftrags
 # Lauf 19 erfolgreich: 566 tirol.at-Verlaeufe; OSM ueber den Namen 491 Zuordnungen, 162 Loipen mit Wegen in der Naehe
 # Leerer Lauf, damit der Workflow ohne offene Auftraege gruen endet
-# Lauf 21 (22.12.2026, Plan Datenluecken): OSM entlang der bekannten Strecken (Parkplaetze, Technik, Schwierigkeit, Licht), nur Rohdaten als Artefakt
-osm-verlauf
+# Lauf 21 (22.12.2026): download.geofabrik.de vom Runner nicht erreichbar; osm-verlauf danach ueber den GWDG-Spiegel in der Cloud geerntet
+# (erledigt) osm-verlauf
+tourinfra

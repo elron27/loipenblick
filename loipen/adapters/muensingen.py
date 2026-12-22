@@ -163,7 +163,8 @@ class MuensingenAdapter:
                 if "hoechster_punkt_m" in det:
                     d.stammdaten["hoechster_punkt_m"] = det["hoechster_punkt_m"]
                 ergebnis.loipen.append(d)
-        for href, technik in techniken(seiten).items():
+        # Fehlt eine Listenseite, koennte eine Loipe aus beiden Listen faelschlich als nur klassisch gelten
+        for href, technik in (techniken(seiten) if len(seiten) == int(config.get("seiten", 2)) else {}).items():
             if href in nach_link:
                 nach_link[href].technik = technik
         if len(ergebnis.loipen) < config.get("mindestens", 15):
