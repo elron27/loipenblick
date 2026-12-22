@@ -96,7 +96,7 @@ def test_u50_marker_haben_44_px_tippflaeche(browser, basis, breite):  # noqa: F8
     # die Legende verdeckt am Handy weder Zoom-Knoepfe noch "Alles zeigen"
     leg, zoom, alles = (p.locator(s).bounding_box() for s in (".mapw .legende", ".leaflet-control-zoom", "button.alles"))
     for k in (zoom, alles):
-        assert leg["x"] + leg["width"] <= k["x"] or k["x"] + k["width"] <= leg["x"] or leg["y"] >= k["y"] + k["height"]
+        assert leg["x"] + leg["width"] <= k["x"] or k["x"] + k["width"] <= leg["x"] or leg["y"] >= k["y"] + k["height"] or leg["y"] + leg["height"] <= k["y"]
     ctx.close()
 
 
@@ -137,6 +137,8 @@ def _groesse(p, sel):
 @pytest.mark.parametrize("breite", [1280, 360])
 def test_issue97_hinweis_ist_schliessbar_und_wird_gemerkt(browser, basis, breite):  # noqa: F811
     ctx, p = _seite_karte(browser, basis, breite)
+    assert p.locator(".kartefrage").is_visible() and p.locator("#sel").is_hidden()  # nie zwei Felder uebereinander (22.12.)
+    p.locator(".kartefrage button").click()
     assert "Tippe auf einen Marker" in p.locator("#sel").inner_text()
     knopf = p.get_by_role("button", name="Hinweis schließen")
     w, h = _groesse(p, "#sel .zu")
@@ -309,7 +311,7 @@ def test_issue99_fokus_geht_beim_schliessen_zurueck(browser, basis):  # noqa: F8
     p.wait_for_selector("#map .leaflet-marker-icon")
     _marker_antippen(p)
     p.keyboard.press("Escape")
-    aktiv = p.evaluate("(document.activeElement.classList.contains('mk') || document.activeElement.classList.contains('leaflet-container'))")
+    aktiv = p.evaluate("(document.activeElement.classList.contains('mkw') || document.activeElement.classList.contains('leaflet-container'))")
     assert aktiv
     ctx.close()
 

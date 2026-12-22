@@ -87,11 +87,11 @@ def test_u51_statistik_rangliste_ohne_sonderloipen(seite):
 @pytest.mark.req("U51", ak=6)
 def test_u51_quellenzaehler_zaehlt_nur_quellen_in_ordnung(seite):
     seite.open("#/")
-    seite.wait_for_selector(".stats")
+    seite.wait_for_selector("#zahlen a")
     ok = seite.evaluate("LB.S.idx.quellen.filter(q => q.status === 'ok').length")
     gesamt = seite.evaluate("LB.S.idx.quellen.length")
-    text = seite.locator(".stats .stat").nth(2).inner_text()
-    assert f"{ok}/{gesamt}" in text and "Quellen in Ordnung" in text
+    text = seite.locator("#zahlen").inner_text()
+    assert f"{ok} von {gesamt}" in text and "Quellen in Ordnung" in text
 
 
 @pytest.mark.req("U51", ak=7)

@@ -5703,7 +5703,7 @@ gebiete:
     automatisch: true
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
-  name: Roth (Loipennetz aus OpenStreetMap)
+  name: Roth
   region: osm-rhoen
   hoehe_m: 810
   lat: 50.482
@@ -5715,7 +5715,7 @@ gebiete:
     hoehe_m: 747
     automatisch: true
 - slug: osm-traunfeld
-  name: Traunfeld (Loipennetz aus OpenStreetMap)
+  name: Traunfeld
   region: osm-oberpfalz
   hoehe_m: 560
   lat: 49.4234
@@ -5727,7 +5727,7 @@ gebiete:
     hoehe_m: 541
     automatisch: true
 - slug: osm-altglashutte
-  name: Altglashütte (Loipennetz aus OpenStreetMap)
+  name: Altglashütte
   region: osm-oberpfalz
   hoehe_m: 860
   lat: 49.7512
@@ -5739,7 +5739,7 @@ gebiete:
     hoehe_m: 621
     automatisch: true
 - slug: osm-holzkirchen
-  name: Holzkirchen (Loipennetz aus OpenStreetMap)
+  name: Holzkirchen
   region: osm-miesbacher-land
   hoehe_m: 720
   lat: 47.876
@@ -5751,7 +5751,7 @@ gebiete:
     hoehe_m: 685
     automatisch: true
 - slug: osm-oberhochstatt
-  name: Oberhochstatt (Loipennetz aus OpenStreetMap)
+  name: Oberhochstatt
   region: osm-franken
   hoehe_m: 550
   lat: 49.0054
@@ -5763,7 +5763,7 @@ gebiete:
     hoehe_m: 559
     automatisch: true
 - slug: osm-hegendorf
-  name: Hegendorf (Loipennetz aus OpenStreetMap)
+  name: Hegendorf
   region: osm-franken
   hoehe_m: 510
   lat: 49.529
@@ -5775,7 +5775,7 @@ gebiete:
     hoehe_m: 522
     automatisch: true
 - slug: osm-habichsthal
-  name: Habichsthal (Loipennetz aus OpenStreetMap)
+  name: Habichsthal
   region: osm-spessart
   hoehe_m: 400
   lat: 50.0713
@@ -5787,7 +5787,7 @@ gebiete:
     hoehe_m: 446
     automatisch: true
 - slug: osm-kleintettau
-  name: Kleintettau (Loipennetz aus OpenStreetMap)
+  name: Kleintettau
   region: osm-frankenwald
   hoehe_m: 730
   lat: 50.4735
@@ -5799,7 +5799,7 @@ gebiete:
     hoehe_m: 734
     automatisch: true
 - slug: osm-samerberg
-  name: Samerberg (Loipennetz aus OpenStreetMap)
+  name: Samerberg
   region: osm-rosenheimer-land
   hoehe_m: 630
   lat: 47.7707
@@ -5811,7 +5811,7 @@ gebiete:
     hoehe_m: 687
     automatisch: true
 - slug: osm-oberwildflecken
-  name: Oberwildflecken (Loipennetz aus OpenStreetMap)
+  name: Oberwildflecken
   region: osm-rhoen
   hoehe_m: 900
   lat: 50.3678
@@ -5823,7 +5823,7 @@ gebiete:
     hoehe_m: 920
     automatisch: true
 - slug: osm-elbersreuth
-  name: Elbersreuth (Loipennetz aus OpenStreetMap)
+  name: Elbersreuth
   region: osm-frankenwald
   hoehe_m: 580
   lat: 50.241
@@ -5835,7 +5835,7 @@ gebiete:
     hoehe_m: 640
     automatisch: true
 - slug: osm-bondorf
-  name: Bondorf (Loipennetz aus OpenStreetMap)
+  name: Bondorf
   region: osm-franken
   hoehe_m: 520
   lat: 49.5721
@@ -5847,7 +5847,7 @@ gebiete:
     hoehe_m: 385
     automatisch: true
 - slug: osm-leinburg
-  name: Leinburg (Loipennetz aus OpenStreetMap)
+  name: Leinburg
   region: osm-franken
   hoehe_m: 390
   lat: 49.4506
@@ -5859,7 +5859,7 @@ gebiete:
     hoehe_m: 369
     automatisch: true
 - slug: osm-riedelhof
-  name: Riedelhof (Loipennetz aus OpenStreetMap)
+  name: Riedelhof
   region: osm-oberpfalz
   hoehe_m: 520
   lat: 49.4065
@@ -5871,7 +5871,7 @@ gebiete:
     hoehe_m: 425
     automatisch: true
 - slug: osm-peiting
-  name: Peiting (Loipennetz aus OpenStreetMap)
+  name: Peiting
   region: osm-voralpenland
   hoehe_m: 730
   lat: 47.77
@@ -5883,7 +5883,7 @@ gebiete:
     hoehe_m: 977
     automatisch: true
 - slug: osm-hohenkirchen-siegertsbrunn
-  name: Höhenkirchen-Siegertsbrunn (Loipennetz aus OpenStreetMap)
+  name: Höhenkirchen-Siegertsbrunn
   region: osm-voralpenland
   hoehe_m: 590
   lat: 48.0205
@@ -5895,7 +5895,7 @@ gebiete:
     hoehe_m: 606
     automatisch: true
 - slug: osm-waldzell
-  name: Waldzell (Loipennetz aus OpenStreetMap)
+  name: Waldzell
   region: osm-spessart
   hoehe_m: 320
   lat: 49.9337
@@ -5907,7 +5907,7 @@ gebiete:
     hoehe_m: 288
     automatisch: true
 - slug: osm-riegelstein
-  name: Riegelstein (Loipennetz aus OpenStreetMap)
+  name: Riegelstein
   region: osm-franken
   hoehe_m: 560
   lat: 49.6349
@@ -5919,7 +5919,7 @@ gebiete:
     hoehe_m: 443
     automatisch: true
 - slug: osm-glonn
-  name: Glonn (Loipennetz aus OpenStreetMap)
+  name: Glonn
   region: osm-voralpenland
   hoehe_m: 650
   lat: 47.9774
@@ -5931,7 +5931,7 @@ gebiete:
     hoehe_m: 600
     automatisch: true
 - slug: osm-letzau
-  name: Letzau (Loipennetz aus OpenStreetMap)
+  name: Letzau
   region: osm-oberpfalz
   hoehe_m: 610
   lat: 49.6666
@@ -5943,7 +5943,7 @@ gebiete:
     hoehe_m: 440
     automatisch: true
 - slug: osm-egenried
-  name: Egenried (Loipennetz aus OpenStreetMap)
+  name: Egenried
   region: osm-voralpenland
   hoehe_m: 660
   lat: 47.7764
@@ -5955,7 +5955,7 @@ gebiete:
     hoehe_m: 672
     automatisch: true
 - slug: osm-amerdingen
-  name: Amerdingen (Loipennetz aus OpenStreetMap)
+  name: Amerdingen
   region: osm-voralpenland
   hoehe_m: 570
   lat: 48.7042
@@ -5967,7 +5967,7 @@ gebiete:
     hoehe_m: 434
     automatisch: true
 - slug: osm-atzing
-  name: Atzing (Loipennetz aus OpenStreetMap)
+  name: Atzing
   region: osm-rosenheimer-land
   hoehe_m: 590
   lat: 47.8441
@@ -5979,7 +5979,7 @@ gebiete:
     hoehe_m: 607
     automatisch: true
 - slug: osm-sauerlach
-  name: Sauerlach (Loipennetz aus OpenStreetMap)
+  name: Sauerlach
   region: osm-voralpenland
   hoehe_m: 640
   lat: 47.9828
@@ -5991,7 +5991,7 @@ gebiete:
     hoehe_m: 604
     automatisch: true
 - slug: osm-oberdiessen
-  name: Oberdießen (Loipennetz aus OpenStreetMap)
+  name: Oberdießen
   region: osm-voralpenland
   hoehe_m: 710
   lat: 47.9576
@@ -6003,7 +6003,7 @@ gebiete:
     hoehe_m: 679
     automatisch: true
 - slug: osm-richt
-  name: Richt (Loipennetz aus OpenStreetMap)
+  name: Richt
   region: osm-oberpfalz
   hoehe_m: 460
   lat: 49.3804
@@ -6015,7 +6015,7 @@ gebiete:
     hoehe_m: 425
     automatisch: true
 - slug: osm-niederpframmern
-  name: Niederpframmern (Loipennetz aus OpenStreetMap)
+  name: Niederpframmern
   region: osm-voralpenland
   hoehe_m: 620
   lat: 48.0201
@@ -6027,7 +6027,7 @@ gebiete:
     hoehe_m: 606
     automatisch: true
 - slug: osm-spitzingsee
-  name: Spitzingsee (Loipennetz aus OpenStreetMap)
+  name: Spitzingsee
   region: osm-miesbacher-land
   hoehe_m: 1040
   lat: 47.6559
@@ -6039,7 +6039,7 @@ gebiete:
     hoehe_m: 1099
     automatisch: true
 - slug: osm-winzer
-  name: Winzer (Loipennetz aus OpenStreetMap)
+  name: Winzer
   region: osm-voralpenland
   hoehe_m: 570
   lat: 48.2053
@@ -6051,7 +6051,7 @@ gebiete:
     hoehe_m: 531
     automatisch: true
 - slug: osm-baierbrunn
-  name: Baierbrunn (Loipennetz aus OpenStreetMap)
+  name: Baierbrunn
   region: osm-voralpenland
   hoehe_m: 640
   lat: 48.024
@@ -6063,7 +6063,7 @@ gebiete:
     hoehe_m: 555
     automatisch: true
 - slug: osm-reichenbach
-  name: Reichenbach (Loipennetz aus OpenStreetMap)
+  name: Reichenbach
   region: osm-frankenwald
   hoehe_m: 730
   lat: 50.4376
@@ -6075,7 +6075,7 @@ gebiete:
     hoehe_m: 633
     automatisch: true
 - slug: osm-nordhalben
-  name: Nordhalben (Loipennetz aus OpenStreetMap)
+  name: Nordhalben
   region: osm-frankenwald
   hoehe_m: 630
   lat: 50.3826
@@ -6087,7 +6087,7 @@ gebiete:
     hoehe_m: 633
     automatisch: true
 - slug: osm-schwarzenbach-am-wald
-  name: Schwarzenbach am Wald (Loipennetz aus OpenStreetMap)
+  name: Schwarzenbach am Wald
   region: osm-frankenwald
   hoehe_m: 720
   lat: 50.2752
@@ -6099,7 +6099,7 @@ gebiete:
     hoehe_m: 637
     automatisch: true
 - slug: osm-brux
-  name: Brüx (Loipennetz aus OpenStreetMap)
+  name: Brüx
   region: osm-frankenwald
   hoehe_m: 480
   lat: 50.3414
@@ -6111,7 +6111,7 @@ gebiete:
     hoehe_m: 365
     automatisch: true
 - slug: osm-flintsbach-am-inn
-  name: Flintsbach am Inn (Loipennetz aus OpenStreetMap)
+  name: Flintsbach am Inn
   region: osm-rosenheimer-land
   hoehe_m: 490
   lat: 47.7217
@@ -6123,7 +6123,7 @@ gebiete:
     hoehe_m: 483
     automatisch: true
 - slug: osm-hogen
-  name: Högen (Loipennetz aus OpenStreetMap)
+  name: Högen
   region: osm-oberpfalz
   hoehe_m: 520
   lat: 49.4782
@@ -6135,7 +6135,7 @@ gebiete:
     hoehe_m: 522
     automatisch: true
 - slug: osm-riedenberg
-  name: Riedenberg (Loipennetz aus OpenStreetMap)
+  name: Riedenberg
   region: osm-rhoen
   hoehe_m: 680
   lat: 50.3072
@@ -6147,7 +6147,7 @@ gebiete:
     hoehe_m: 553
     automatisch: true
 - slug: osm-lauterbach
-  name: Lauterbach (Loipennetz aus OpenStreetMap)
+  name: Lauterbach
   region: osm-voralpenland
   hoehe_m: 840
   lat: 47.6978
@@ -6159,7 +6159,7 @@ gebiete:
     hoehe_m: 779
     automatisch: true
 - slug: osm-ohlangen
-  name: Ohlangen (Loipennetz aus OpenStreetMap)
+  name: Ohlangen
   region: osm-franken
   hoehe_m: 600
   lat: 49.0843
@@ -6171,7 +6171,7 @@ gebiete:
     hoehe_m: 416
     automatisch: true
 - slug: osm-obermuhlhausen
-  name: Obermühlhausen (Loipennetz aus OpenStreetMap)
+  name: Obermühlhausen
   region: osm-voralpenland
   hoehe_m: 660
   lat: 47.9751
@@ -6183,7 +6183,7 @@ gebiete:
     hoehe_m: 627
     automatisch: true
 - slug: osm-schoffelding
-  name: Schöffelding (Loipennetz aus OpenStreetMap)
+  name: Schöffelding
   region: osm-voralpenland
   hoehe_m: 630
   lat: 48.0696
@@ -6195,7 +6195,7 @@ gebiete:
     hoehe_m: 627
     automatisch: true
 - slug: osm-fassmannsreuth
-  name: Faßmannsreuth (Loipennetz aus OpenStreetMap)
+  name: Faßmannsreuth
   region: osm-frankenwald
   hoehe_m: 600
   lat: 50.2749

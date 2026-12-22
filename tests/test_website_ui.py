@@ -111,13 +111,18 @@ def test_u8_dark_mode_folgt_dem_system(browser, basis):
     assert farben["dark"] != farben["light"]
 
 
+def treffer(page) -> int:
+    """Zahl der Treffer aus der Zeile "n von m Loipen"; gezeichnet werden zuerst nur 50 (U55)."""
+    return int(re.search(r"(\d+) von \d+ Loipen", page.locator("#view").inner_text()).group(1))
+
+
 @pytest.mark.req("U3", ak=1)
 def test_u3_filter_schraenken_liste_ein_und_stehen_in_der_url(seite):
     seite.open("#/loipen?demo=1")
-    alle = seite.locator(".lp").count()
+    alle = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Nur offene").click())
     assert "offen=1" in seite.url
-    offen = seite.locator(".lp").count()
+    offen = treffer(seite)
     assert 0 < offen < alle
     assert all("Offen" in t or "Eingeschränkt" in t for t in seite.locator(".lp .st").all_inner_texts())
 
@@ -138,14 +143,14 @@ def test_u3_geteilte_url_zeigt_dieselbe_ansicht(seite, browser, basis):
 @pytest.mark.req("U24", ak=1)
 def test_u24_hoechstlaenge_leicht_rundkurs_lassen_sich_kombinieren(seite):
     seite.open("#/loipen?demo=1")
-    n0 = seite.locator(".lp").count()
+    n0 = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Leicht").click())
-    n1 = seite.locator(".lp").count()
+    n1 = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Rundkurs").click())
-    n2 = seite.locator(".lp").count()
+    n2 = treffer(seite)
     seite.fill("#f-max", "3")
     aktion(seite, lambda: seite.press("#f-max", "Enter"))
-    n3 = seite.locator(".lp").count()
+    n3 = treffer(seite)
     assert n0 > n1 >= n2 >= n3 > 0
     for d in seite.locator(".lp .d").all_inner_texts():
         assert "leicht" in d
@@ -159,6 +164,7 @@ def test_u2_sortierung_nach_entfernung_status_und_gespurten_km(seite):
     ent = [float(re.match(r"(\d+) km entfernt", t).group(1)) for t in seite.locator(".lp .d").all_inner_texts() if "entfernt" in t]
     assert ent == sorted(ent) and len(ent) > 20
     aktion(seite, lambda: seite.select_option("#f-sort", "status"))
+    seite.evaluate("LB.S.mehr[location.hash] = 1e5; dispatchEvent(new Event('hashchange'))")
     texte = seite.locator(".lp .st").all_inner_texts()
     assert "Offen" in texte[0] and "Geschlossen" in texte[-1] or "Unbekannt" in texte[-1]
     aktion(seite, lambda: seite.select_option("#f-sort", "gespurt"))
@@ -216,7 +222,7 @@ def test_u4_umkreis_zeigt_nur_loipen_im_radius_mit_entfernung(seite):
     ent = [int(re.match(r"(\d+) km", t).group(1)) for t in seite.locator(".lp .d").all_inner_texts()]
     assert ent and max(ent) <= 30
     seite.open("#/loipen?ort=Rosenheim&r=100")
-    assert seite.locator(".lp").count() > len(ent)
+    assert treffer(seite) > len(ent)
 
 
 def marker_summe(page) -> int:

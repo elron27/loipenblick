@@ -9,7 +9,7 @@ umfang: ausbau1
 rationale: Stefan am 13.11.2026 nach dem Test auf dem NAS (E-16). Der Standort ließ sich bisher nur aus einer langen Liste wählen; im Heimnetz über http gibt der Browser kein GPS frei.
 requirement-type: functional
 acceptance-criteria:
-  - Beim ersten Besuch auf einer sicheren Seite (https) fragt die Seite einmal nach dem Standort und zeigt danach Mein Standort mit dem nächsten bekannten Ort.
+  - Beim ersten Besuch fragt die Startseite „Wo willst du laufen?“. Das Gerät wird erst nach einem Tippen auf „Mein Standort“ gefragt; danach steht dort Mein Standort mit dem nächsten bekannten Ort. Ein so gewählter Standort wird bei späteren Besuchen still aufgefrischt (GUI-Durchgang 22.12.2026).
   - Die Ortssuche findet bekannte Orte und Gebiete beim Tippen und andere Orte oder Postleitzahlen online.
   - Ohne https oder ohne Freigabe nennt die Seite den Grund und bietet die Suche an, ohne Fehlermeldung des Browsers.
 packages:
@@ -20,4 +20,4 @@ based-on:
   - { id: 66582671-424e-461b-8164-f2a49df3492f, version: n2:22b0303ec030d854, title: Entfernung zunächst als Luftlinie }
 ---
 
-Das System soll den Standort beim ersten Besuch einmal beim Gerät erfragen und ihn sonst per Ortssuche einstellen lassen, auch für Orte und Postleitzahlen ohne eigene Loipe.
+Das System soll den Standort auf Wunsch beim Gerät erfragen und ihn sonst per Ortssuche einstellen lassen, auch für Orte und Postleitzahlen ohne eigene Loipe.

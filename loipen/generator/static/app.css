@@ -81,10 +81,10 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.03em;margin:8
 h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .cols{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:980px){.cols{grid-template-columns:1.2fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)!important}}
-.reco{padding:22px}.reco h2{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.reco h2{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .reco .big{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:8px 0}
 .reco p{margin:0;color:var(--mute)}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts{align-items:center;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{min-width:0;overflow-wrap:anywhere;hyphens:auto}.stat .sz{display:block;font-size:12px;color:var(--mute)}
 .stat{padding:16px;display:block;color:inherit;text-decoration:none;transition:border-color .15s}.stat:hover{border-color:var(--cy)}.stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--cy)}.stat span{font-size:13px;color:var(--mute)}
@@ -95,19 +95,22 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .gc .gk{display:block}.gc .gk:hover h3{color:var(--cy)}
 .gc h3{margin:0;font-size:18px}.gc p{margin:4px 0 10px;color:var(--mute);font-size:14px}
 .gc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;min-height:44px;padding:4px 0;border-top:1px solid var(--line)}
+.gc .r>span:first-child{min-width:0;overflow-wrap:anywhere}.gc .r .st{flex:none}
 .gc .r:hover span:first-child{color:var(--cy)}
+.gc.zu{padding:0}.gc.zu .gk{padding:12px 16px}.gc.zu h3{font-size:16px}.gc.zu p{margin:2px 0 0}
 .gc .mehr{display:block;padding-top:6px;color:var(--cy)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.prim{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
 /* Talprofil */
 .sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
-.sky .scr{overflow-x:auto}.sky svg{display:block;width:100%;height:auto}
-@media(min-width:601px){.sky svg{min-width:760px}}
+.sky .scr{overflow-x:auto}.sky .scr svg{display:block;width:100%;height:auto}
+@media(min-width:601px){.sky .scr svg{min-width:760px}}
 /* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich scrollbar */
 .heute{max-width:1400px;margin-inline:auto}
-@media(max-width:600px){.sky svg{min-width:760px;width:760px}.sky .scr{-webkit-overflow-scrolling:touch}}
+@media(max-width:600px){.sky .scr svg{min-width:760px;width:760px}.sky .scr{-webkit-overflow-scrolling:touch}}
 .herotxt{padding:26px 24px 0}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-cy);font-weight:700;hyphens:none;overflow-wrap:normal}.eyebrow .nw{white-space:nowrap}
-.herotxt h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(34px,6.5vw,72px);line-height:1.02;margin:10px 0 8px;max-width:16ch}
+.herotxt h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.08;margin:8px 0 10px;max-width:26ch;overflow-wrap:break-word}
+.herotxt .big-p{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;max-width:none;color:var(--ink)}.herotxt .alt{margin-top:8px;max-width:none}.herotxt .facts{margin-top:14px}
 .herotxt h1 .akz{color:var(--sky-mi)}
 .herotxt h1 a.akz{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em;padding:.3em 0;cursor:pointer}.herotxt h1 a.akz:hover{color:var(--cy)}.herotxt p{margin:0;max-width:46ch;color:var(--mute)}
 .s-far{fill:var(--far)}.s-ridge{fill:url(#rg)}.s-rim{stroke:var(--rim);fill:none;stroke-width:1.6;opacity:.7}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}
@@ -119,7 +122,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .filter input[type=number]{width:116px}
 .erweitert{margin:-4px 0 14px}.erweitert summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:15px;font-weight:600}
 .erweitert .filter{margin:8px 0 6px}.erweitert .fl{display:inline-flex;align-items:center;gap:8px;font-size:15px}.erweitert input[type=number]{width:160px}
-.filter select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.filter select{max-width:min(100%,260px);min-width:0;text-overflow:ellipsis}
 .reg,.lp .n,h2.sec{overflow-wrap:anywhere}
 .lg{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:980px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -135,11 +138,18 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .sf .tog{min-width:44px;min-height:44px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:18px;cursor:pointer}.sf .tog[aria-pressed=true]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}.sf .tog:disabled{opacity:.4;cursor:default}
 .tabw{overflow-x:auto;padding:4px 8px}
 .ltab{width:100%;border-collapse:collapse;font-size:14px}
-.ltab th,.ltab td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.ltab th,.ltab td{padding:8px 7px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 .ltab thead th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer;user-select:none;position:sticky;top:0}
 .ltab thead th:not([data-s]){cursor:default}
+.ths{all:unset;cursor:pointer}.ths:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.ltab td.geb{white-space:normal;min-width:110px;max-width:170px}.ltab td.tec{white-space:normal;max-width:110px}
+.mehrz{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.link{background:none;border:0;padding:0;color:var(--cy);font:inherit;text-decoration:underline;cursor:pointer}
+.rueck{display:inline-flex;align-items:center;min-height:44px}
+.fzeile{flex-wrap:nowrap;margin-bottom:8px}.fzeile .tog{white-space:nowrap;flex:none;padding:0 12px}.filter.fzeile select{flex:1 1 0;min-width:0;max-width:none}#f-panel select{max-width:100%}
+#f-panel{margin-bottom:12px}#f-panel .filter{margin:0 0 8px}
 .ltab thead th:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
-.ltab .r{text-align:right}.ltab th.nm{font-weight:700;white-space:normal;min-width:180px}.ltab th.nm a{color:var(--ink)}
+.ltab .r{text-align:right}.ltab th.nm{font-weight:700;white-space:normal;min-width:170px}.ltab th.nm a{color:var(--ink)}
 .ltab tbody tr:hover{background:var(--glass)}
 .stern{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mute);cursor:pointer;padding:0}
 .stern:hover{background:var(--line)}.stern.an{color:var(--cy)}.stern.an svg{fill:currentColor}
@@ -158,7 +168,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .ent{white-space:nowrap}
 @media(max-width:600px){.bz{grid-template-columns:6px minmax(0,1fr) 44px}.bz .bar{grid-row:1/span 2}.bz .ent{display:none}.bz .st{grid-column:2;grid-row:2;justify-self:start}.bz .stern{grid-column:3;grid-row:1/span 2}}
 .hspalten{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
-@media(min-width:1100px){.hspalten{grid-template-columns:1.3fr 1fr 1fr;align-items:start}}
+@media(min-width:1100px){.hspalten{grid-template-columns:1fr 1fr;align-items:start}}
 .hsp h2{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
 .kz{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:baseline}.kz:last-child{border-bottom:0}.kz a{font-weight:600;color:var(--ink)}
 .leer-sp{padding:10px 14px;margin:0}
@@ -167,6 +177,8 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .lg .lp{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
 .lp:hover{border-color:var(--cy)}.lp .n{font-weight:700}.lp .d{color:var(--mute);font-size:14px;grid-column:1/-1}
 .leer{padding:22px;color:var(--mute)}
+/* 28: Platz fuer die Ansicht freihalten, damit die Fusszeile beim Laden nicht springt; Nachladen ohne Einblendung */
+main:empty{min-height:100vh}main:empty::before{content:"Loipen werden geladen …";color:var(--mute)}.still .glass{animation:none}
 /* Karte */
 .mapw{position:relative;isolation:isolate;height:calc(100vh - 64px - 100px);min-height:420px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
 @media(min-width:980px){.mapw{height:calc(100vh - 64px - 90px)}}
@@ -182,12 +194,14 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .ohne-standort{margin:8px 4px 0}
 .minimap{height:340px;max-width:760px;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin:6px 0;z-index:0}
 .leaflet-container{font:inherit;background:var(--bg2)}
-.leaflet-container a{color:var(--link,#0a6ea8)}
+.leaflet-container a{color:var(--cy)}.leaflet-container .leaflet-bar a{color:#0b2231}
 /* U50: Marker sichtbar 28 px (Buendel 38 px) in einer 44-px-Tippflaeche; geschlossen rot mit Kreuz, unbekannt hell/grau mit durchgezogenem Rand */
 .mkw{display:grid;place-items:center;cursor:pointer}
 .mk,.mkc{display:grid;place-items:center;border-radius:50%;border:2px solid #0b2231;box-sizing:border-box;cursor:pointer;color:#04141f;font-weight:800;font-size:13px}
-.mk{width:28px;height:28px}.mkc{width:38px;height:38px}
-.mk[data-s="unbekannt"],.mkc[data-s="unbekannt"]{border:2px solid #3d4b57;color:#3d4b57}
+.mk{width:28px;height:28px}.mkc{width:40px;height:40px}
+/* Buendel: Ring = Anteile der Zustaende, Mitte neutral mit der Anzahl */
+.mkc b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--solid);color:var(--ink);font-size:12px;line-height:1}
+.mk[data-s="unbekannt"]{border:2px solid #3d4b57;color:#3d4b57}
 .mk svg{display:block}
 .legende{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:8px 14px;list-style:none;font-size:13px;color:var(--ink)}
 .legende li{display:inline-flex;align-items:center;gap:6px}
@@ -203,7 +217,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .sky .legende svg{min-width:0;width:14px;height:14px}
 .sky .legende{padding:6px 18px 12px}
 .mapw .legende{gap:0 2px;position:absolute;top:10px;left:58px;right:58px;width:max-content;max-width:calc(100% - 116px);z-index:1000;background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:2px 6px}
-.mk:focus-visible,.mkc:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.mkw:focus-visible{outline:3px solid var(--cy);outline-offset:0;border-radius:50%}
 .pk{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1d4ed8;color:#fff;font-weight:800;font-size:14px;border:2px solid #fff;box-sizing:border-box}
 .leaflet-control.alles{width:34px;height:34px;font-size:20px;background:#fff;color:#0b2231;cursor:pointer;border:0;border-radius:4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.7)}}
@@ -245,7 +259,8 @@ h2.sec.land{margin-top:34px}
 #ortliste{max-height:46vh;overflow:auto}
 .badge.abw{background:var(--unk-bg);color:var(--unk);font-weight:600}
 /* B23: Frage vor dem Laden fremder Kartenkacheln */
-.kartefrage{position:absolute;top:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
+.kartefrage a,.leaflet-container .leaflet-control-attribution a{color:var(--cy)}.leaflet-container .leaflet-control-attribution{background:var(--solid);color:var(--ink);font-size:12px}
+.kartefrage{position:absolute;bottom:12px;left:12px;right:12px;max-width:440px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
 .kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* B6, B16, B25: Textseiten */
 .text{padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:90ch}
@@ -256,6 +271,7 @@ h2.sec.land{margin-top:34px}
 .text code{font-size:.9em;overflow-wrap:anywhere}
 .rechtlich a{white-space:nowrap}
 @media(max-width:760px){.textseite .foot{padding-bottom:110px}}
+@media(max-width:979px){.foot .rechtlich a,.foot #zahlen a{display:inline-flex;align-items:center;min-height:44px}}
 /* E-Mail-Abo und Meldungen (E-18) */
 .formular{margin:0 0 12px;padding:0}
 .formular summary{min-height:52px;display:flex;align-items:center;padding:0 20px;font-weight:700;cursor:pointer;list-style:none}
@@ -436,7 +452,7 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .ik{flex:none}
 .zeile{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .zeile .chip{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--cy) 16%,transparent);color:var(--cy)}
-.zeile .t{flex:1;min-width:0}.zeile .t b,.zeile .t .fine{display:block}
+.zeile{flex-wrap:wrap}.zeile .t{flex:1 1 150px;min-width:0}.zeile .t b,.zeile .t .fine{display:block}
 .zeile .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .fakten{display:none;flex-direction:column;gap:6px;padding:14px 16px;margin:0 0 8px}.fakten span{display:flex;gap:8px;align-items:center}.fakten .ik{color:var(--cy)}
 .agr{display:grid;gap:8px}
@@ -444,9 +460,10 @@ details.agruppe{padding:0}details.agruppe>summary{display:flex;align-items:cente
 details.agruppe>summary::-webkit-details-marker{display:none}details.agruppe>summary .ik{color:var(--cy)}
 details.agruppe>summary .z{margin-left:auto;font-weight:400;color:var(--mute);font-size:14px}
 details.agruppe>ul.plain{padding:0 10px 10px}
-@media(max-width:759px){.fakten{display:flex}.zeile{flex-wrap:wrap}.zeile .bt{width:100%;justify-content:stretch}.zeile .bt .btn{flex:1}.ausr-h{display:none}#ausruestung{margin-top:8px}}
+@media(max-width:759px){.fakten{display:flex}.zeile .bt{width:100%;justify-content:stretch}.zeile .bt .btn{flex:1}}
+#ausruestung{margin-top:12px}
 @media(min-width:760px){
- .agr{grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ .agr{grid-template-columns:1fr 1fr;gap:18px;align-items:start}.text .agr{grid-template-columns:1fr}
  details.agruppe.glass{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
  details.agruppe>summary{pointer-events:none;padding:0 0 8px;font-size:16px}details.agruppe>summary .z{display:none}details.agruppe>ul.plain{padding:0}
 }
@@ -464,3 +481,26 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 /* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
 .kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
 @media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}
+
+/* Loipenseite (22.12.): Stand und Wetter gleich unter dem Zustand, Verlauf neben der Karte */
+.standz{margin:0 0 10px;color:var(--mute);font-size:15px}
+.wzeile{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:12px 16px;margin:0 0 10px}
+.wzeile span{display:grid;line-height:1.35}.wzeile small{color:var(--mute);font-size:12px}.wzeile b{font-size:16px}
+.wzeile a{display:inline-flex;align-items:center;min-height:44px}
+.kartehist{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
+.hist.tage{margin-top:4px}.hist.tage small{text-align:center;font-size:11px;line-height:1.25;color:var(--mute)}
+@media(min-width:980px){.kartehist{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.kartehist .minimap{max-width:none}.kartehist h2.sec{margin-top:6px}}
+/* Vorhersage am Handy: eine Zeile zum Wischen statt vieler Reihen */
+@media(max-width:600px){.wx{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.wx>div{flex:0 0 112px;scroll-snap-align:start}}
+/* Abdeckung: je Region ein Satz */
+.abd{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.abd li{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.abd li a{font-weight:600}.abd small{display:block}
+@media(max-width:600px){.abd li{grid-template-columns:minmax(0,1fr)}}
+/* Karte am Handy: Legende als eine Zeile ueber der Karte, damit sie nichts verdeckt; die Karte endet ueber der Tab-Leiste */
+@media(max-width:979px){
+.mapw{display:flex;flex-direction:column;height:calc(100vh - 290px);height:calc(100dvh - 290px);min-height:300px}
+.mapw #map{position:relative;inset:auto;flex:1;min-height:0}
+.mapw .legende{position:static;order:-1;width:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;flex:none}
+.mapw .legende li{flex:none}
+}

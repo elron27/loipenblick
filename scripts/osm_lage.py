@@ -87,7 +87,7 @@ def main() -> int:
             s += "-2"
         benutzt.add(s)
         url = f"https://www.openstreetmap.org/#map=14/{n['lat']}/{n['lon']}"
-        gebiete.append(f"- slug: {s}\n  name: {n['ort']} (Loipennetz aus OpenStreetMap)\n  region: {rs}\n"
+        gebiete.append(f"- slug: {s}\n  name: {n['ort']}\n  region: {rs}\n"
                        f"  hoehe_m: {n['hoehe_m']}\n  lat: {n['lat']}\n  lon: {n['lon']}\n  tourist_url: {url}\n")
         # D28: Pflichtfelder aus den OSM-Tags und dem Verlauf (loipen/inventur.py netz_attribute), nur was belegt ist
         extra = f"technik: {n.get('technik') or 'unbekannt'}, "

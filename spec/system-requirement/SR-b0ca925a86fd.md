@@ -11,6 +11,7 @@ requirement-type: quality
 acceptance-criteria:
   - Ein Playwright-Test mit 750 synthetischen Loipen lädt die Startseite auf dem Handy in unter 3 s.
   - Die Karte lädt Streckenverläufe nur für die gewählte Region.
+  - Beim ersten Aufruf lädt die Seite zuerst die Regionen um den Standort und zeigt die Ansicht; die übrigen Regionen kommen im Hintergrund nach, ohne Position oder Fokus zu verlieren. Ansichten über alle Daten (Statistik, Abdeckung, Meine Loipen) warten auf den vollen Stand.
 packages:
   - { id: 7b29aa02-4a82-499c-9654-8d13c0c2d64c, version: n2:22b0303ec030d854, title: Oberfläche }
 derives-from:

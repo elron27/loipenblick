@@ -8,7 +8,7 @@ import pytest
 from tests.test_website_ui import basis, browser  # noqa: F401  (Fixtures)
 
 HEUTE = "#/?demo=1&ort=Schliersee"
-JS = """() => { const sky = document.querySelector('.sky'), svg = sky.querySelector('svg'), t = svg.querySelector('.s-t');
+JS = """() => { const sky = document.querySelector('.sky'), svg = sky.querySelector('.scr svg'), t = svg.querySelector('.s-t');
   const vb = svg.viewBox.baseVal;
   return {skyB: sky.getBoundingClientRect().width, svgH: svg.getBoundingClientRect().height, vbB: vb.width,
     schrift: t.getBoundingClientRect().height / t.querySelectorAll('tspan').length,

@@ -303,7 +303,7 @@ def test_d20_bestandsaufnahme_zaehlt_was_die_seite_zeigt(testseite):
 @pytest.mark.req("U47", ak=[1, 2, 3])
 def test_u47_anreise_abschnitt_auf_der_loipenseite():
     js = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert "function anreiseHtml(l)" in js and "miniKarte(l) + anreiseHtml(l)" in js
+    assert "function anreiseHtml(l)" in js and js.index("miniKarte(l) + ") < js.index("anreiseHtml(l) + webcamsHtml")
     assert "laut OpenStreetMap, nicht von der Loipenquelle bestätigt" in js and "vom Loipenstart" in js and "km\")" in js
     assert "noch keiner bekannt" in js and "Start der Loipe" in js
     assert "(l.parken || []).forEach" in js and "l.gebiet.parkplaetze.forEach" not in js
