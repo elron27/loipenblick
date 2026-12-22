@@ -1325,17 +1325,37 @@ function ortSucheOnline(text) {
   });
 }
 function beschrifteOrt() {
-  var b = document.getElementById("ort"), t = S.ort ? ortKurz(S.ort.name, true) : "Ort wählen", pre = "Mein Standort · ", m = t.indexOf(pre) === 0;
+  var b = document.getElementById("ort"), t = S.ort ? ortKurz(S.ort.name, true) : "Ort wählen", pre = "Mein Standort · ", m = t.indexOf(pre) === 0 || t === "Mein Standort";
   b.textContent = "";
   var pin = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   pin.setAttribute("viewBox", "0 0 24 24"); pin.setAttribute("aria-hidden", "true"); pin.setAttribute("class", "ort-pin");
   pin.innerHTML = '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>';
   b.appendChild(pin);
-  if (m) { var p = document.createElement("span"); p.className = "ort-pre"; p.textContent = pre; b.appendChild(p); }
-  var n = document.createElement("span"); n.className = "ort-name"; n.textContent = m ? t.slice(pre.length) : t; b.appendChild(n);
+  function sp(k, x) { var e = document.createElement("span"); e.className = k; e.textContent = x; b.appendChild(e); return e; }
+  if (m) { sp("ort-kurz", "Standort"); sp("ort-voll", t); }  /* Handy: nur "Standort", Desktop: voller Text */
+  else sp("ort-name", t);
   b.appendChild(document.createTextNode(" ▾"));
   b.setAttribute("aria-label", "Standort: " + (S.ort ? S.ort.name : "keiner") + ", ändern");
+  ortPasst();
 }
+/* Handy: Name bleibt einzeilig: erst Schrift schrumpfen (bis 12 px), dann Wörter hinten weglassen, ohne Auslassungspunkte. */
+function ortPasst() {
+  var b = document.getElementById("ort"); if (!b) return;
+  var n = b.querySelector(".ort-name"); b.style.fontSize = "";
+  if (n) { if (n.dataset.voll == null) n.dataset.voll = n.textContent; n.textContent = n.dataset.voll; }
+  if (!window.matchMedia("(max-width:979px)").matches) return;
+  var px = parseFloat(getComputedStyle(b).fontSize);
+  while (b.scrollWidth > b.clientWidth && px > 12) { px -= 0.5; b.style.fontSize = px + "px"; }
+  if (!n) return;
+  var w = n.dataset.voll.replace(/^bei /, "").match(/[^\s-]+[\s-]*/g) || [""];
+  function zeige() { n.textContent = w.join("").replace(/[\s-]+$/, ""); }
+  zeige();
+  while (b.scrollWidth > b.clientWidth && w.length > 1) { w.pop(); zeige(); }
+  var s = n.textContent;
+  while (b.scrollWidth > b.clientWidth && s.length > 3) { s = s.slice(0, -1); n.textContent = s; }
+}
+window.addEventListener("resize", ortPasst);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ortPasst);
 function sucheBinden() {
   var q = document.getElementById("q"), ul = document.getElementById("vorschlaege"), aktiv = -1, items = [];
   function zu() { ul.hidden = true; q.setAttribute("aria-expanded", "false"); aktiv = -1; }
