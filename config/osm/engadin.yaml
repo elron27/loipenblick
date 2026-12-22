@@ -332,6 +332,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/922915297
       herkunft: osm
+    - id: way/76564690
+      name: null
+      lat: 46.419776
+      lon: 10.003854
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/76564690
+      herkunft: osm
     verleih:
     - name: Top Sport
       lat: 46.535563
@@ -490,6 +497,13 @@ gebiete:
       lon: 9.885756
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1171991077
+      herkunft: osm
+    - id: way/209415003
+      name: null
+      lat: 46.550122
+      lon: 9.888288
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/209415003
       herkunft: osm
     verleih:
     - name: Top Sport
@@ -729,7 +743,7 @@ gebiete:
       lon: 10.078942
       url: https://www.openstreetmap.org/way/1388965751
       fuss_min: 2
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/208191692
       name: null
@@ -824,6 +838,13 @@ gebiete:
       lon: 10.111866
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/382309844
+      herkunft: osm
+    - id: way/208191693
+      name: null
+      lat: 46.697932
+      lon: 10.09715
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/208191693
       herkunft: osm
     verleih: []
   zuoz-s-chanf:
@@ -1001,6 +1022,13 @@ gebiete:
       lon: 10.065118
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/844998686
+      herkunft: osm
+    - id: way/1429688656
+      name: null
+      lat: 46.61139
+      lon: 9.983715
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1429688656
       herkunft: osm
     verleih:
     - name: Willy Sport (Rent Station)

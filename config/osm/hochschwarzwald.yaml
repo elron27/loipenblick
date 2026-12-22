@@ -899,6 +899,55 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/98577328
       herkunft: osm
+    - id: node/12133374936
+      name: null
+      lat: 47.876613
+      lon: 8.114308
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12133374936
+      herkunft: osm
+    - id: node/465546562
+      name: null
+      lat: 47.962719
+      lon: 8.1524
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/465546562
+      herkunft: osm
+    - id: way/193412810
+      name: Parkplatz Sportplatz Neustadt
+      lat: 47.922296
+      lon: 8.195579
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/193412810
+      herkunft: osm
+    - id: way/895715899
+      name: null
+      lat: 47.875949
+      lon: 8.112473
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/895715899
+      herkunft: osm
+    - id: way/911866706
+      name: null
+      lat: 47.910156
+      lon: 8.166248
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/911866706
+      herkunft: osm
+    - id: way/1417040494
+      name: null
+      lat: 47.89138
+      lon: 8.178778
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1417040494
+      herkunft: osm
+    - id: way/885700927
+      name: null
+      lat: 47.820444
+      lon: 8.013148
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/885700927
+      herkunft: osm
     verleih:
     - name: Intersport Ski-Hirt Service Center am Notschrei
       lat: 47.875703
@@ -1187,6 +1236,20 @@ gebiete:
       lon: 8.151371
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/457956148
+      herkunft: osm
+    - id: way/372624965
+      name: null
+      lat: 48.142474
+      lon: 8.192216
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/372624965
+      herkunft: osm
+    - id: way/1552646884
+      name: null
+      lat: 48.14248
+      lon: 8.423512
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1552646884
       herkunft: osm
   suedschwarzwald:
     parkplaetze:

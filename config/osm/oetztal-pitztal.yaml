@@ -403,4 +403,18 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/577551842
       herkunft: osm
+    - id: way/27757306
+      name: Parkplatz Geolehrpfad
+      lat: 47.100402
+      lon: 10.951274
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27757306
+      herkunft: osm
+    - id: way/296542161
+      name: null
+      lat: 47.078265
+      lon: 10.948961
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/296542161
+      herkunft: osm
     verleih: []

@@ -257,7 +257,7 @@ gebiete:
       lon: 9.494839
       url: https://www.openstreetmap.org/node/509368494
       fuss_min: 1
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: node/1876743438
       name: null

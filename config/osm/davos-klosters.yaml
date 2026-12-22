@@ -171,6 +171,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/956400298
       herkunft: osm
+    - id: way/1118797558
+      name: null
+      lat: 46.787952
+      lon: 9.814528
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1118797558
+      herkunft: osm
     verleih:
     - name: swissrent Paarsenn Sports
       lat: 46.792105
@@ -306,5 +313,12 @@ gebiete:
       lon: 9.923172
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/node/7458994415
+      herkunft: osm
+    - id: way/1454377529
+      name: null
+      lat: 46.860847
+      lon: 9.923235
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1454377529
       herkunft: osm
     verleih: []

@@ -143,6 +143,13 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/754029195
       herkunft: osm
+    - id: way/1034124928
+      name: Parkplatz Weidachbrücke
+      lat: 47.37296
+      lon: 11.162419
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1034124928
+      herkunft: osm
     verleih: []
   mieming:
     haltestellen:

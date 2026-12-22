@@ -88,8 +88,15 @@ gebiete:
       name: Parkhaus
       lat: 47.133662
       lon: 13.082517
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       url: https://www.openstreetmap.org/way/83080017
+      herkunft: osm
+    - id: way/32479739
+      name: Tagesparkplatz
+      lat: 47.244283
+      lon: 13.109408
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/32479739
       herkunft: osm
     verleih:
     - name: Skiverleih

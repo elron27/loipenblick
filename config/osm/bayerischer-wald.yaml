@@ -48,7 +48,7 @@ gebiete:
       lon: 13.053241
       url: https://www.openstreetmap.org/node/34972299
       fuss_min: 2
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/1308615426
       name: Parkplatz Bretterschachten
@@ -437,7 +437,7 @@ gebiete:
       name: null
       lat: 49.412939
       lon: 12.789608
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       url: https://www.openstreetmap.org/node/1146338583
       herkunft: osm
     verleih: []

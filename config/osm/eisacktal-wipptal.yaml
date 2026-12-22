@@ -49,6 +49,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1360350839
       herkunft: osm
+    - id: way/180853305
+      name: Ladurns
+      lat: 46.953332
+      lon: 11.3861
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/180853305
+      herkunft: osm
     verleih: []
   ratschings:
     haltestellen:
@@ -80,7 +87,7 @@ gebiete:
       lon: 11.307161
       url: https://www.openstreetmap.org/way/312998801
       fuss_min: 8
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/313121698
       name: null

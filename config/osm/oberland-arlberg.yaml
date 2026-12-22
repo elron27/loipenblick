@@ -345,6 +345,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/570769363
       herkunft: osm
+    - id: way/1016965061
+      name: null
+      lat: 46.968384
+      lon: 10.537748
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1016965061
+      herkunft: osm
     verleih: []
   serfaus-fiss-ladis:
     haltestellen:

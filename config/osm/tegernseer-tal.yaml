@@ -175,6 +175,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/256897947
       herkunft: osm
+    - id: way/257026912
+      name: null
+      lat: 47.655111
+      lon: 11.748706
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/257026912
+      herkunft: osm
     verleih: []
   rottach-egern:
     haltestellen:

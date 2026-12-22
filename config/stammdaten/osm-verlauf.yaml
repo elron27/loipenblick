@@ -110,6 +110,13 @@ quellen:
         nachtloipe: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/150274321
       geprueft_am: '2026-12-22'
+  kleinwalsertal:
+    kwt-7635:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/33388465
+      geprueft_am: '2026-12-22'
   loipenportal:
     '12045':
       nachtloipe: true
@@ -122,6 +129,18 @@ quellen:
       hinweise:
         schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/29214325
+      geprueft_am: '2026-12-22'
+    '25739':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/671221603
+      geprueft_am: '2026-12-22'
+    '25951':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/921094318
       geprueft_am: '2026-12-22'
     '25984':
       schwierigkeit: leicht
@@ -536,6 +555,12 @@ quellen:
       hinweise:
         nachtloipe: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/215254476
+      geprueft_am: '2026-12-22'
+    loipenportal-11517:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/28961701
       geprueft_am: '2026-12-22'
     loipenportal-11558:
       schwierigkeit: mittel

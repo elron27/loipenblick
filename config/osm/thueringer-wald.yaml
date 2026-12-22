@@ -62,6 +62,20 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/996222854
       herkunft: osm
+    - id: way/233733866
+      name: null
+      lat: 50.57873
+      lon: 10.857022
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/233733866
+      herkunft: osm
+    - id: way/44444830
+      name: null
+      lat: 50.57678
+      lon: 10.858908
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/44444830
+      herkunft: osm
   tw-friedrichroda-tabarz:
     parkplaetze:
     - id: way/1145427730
@@ -540,6 +554,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/662867900
       herkunft: osm
+    - id: way/40714305
+      name: null
+      lat: 50.560711
+      lon: 10.949394
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/40714305
+      herkunft: osm
   tw-ruppberg-knuellfeld:
     parkplaetze:
     - id: way/116070589
@@ -583,6 +604,13 @@ gebiete:
       lon: 10.629744
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/node/8267763321
+      herkunft: osm
+    - id: way/133398293
+      name: null
+      lat: 50.687841
+      lon: 10.688191
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/133398293
       herkunft: osm
   tw-schiefergebirge:
     parkplaetze:
@@ -769,4 +797,18 @@ gebiete:
       lon: 10.77228
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/48624350
+      herkunft: osm
+    - id: way/102712858
+      name: null
+      lat: 50.616145
+      lon: 10.738459
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/102712858
+      herkunft: osm
+    - id: way/37672572
+      name: null
+      lat: 50.603611
+      lon: 10.792734
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/37672572
       herkunft: osm

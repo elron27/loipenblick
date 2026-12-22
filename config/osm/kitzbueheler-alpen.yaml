@@ -183,6 +183,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/126150353
       herkunft: osm
+    - id: way/1441865818
+      name: null
+      lat: 47.4321
+      lon: 12.152098
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1441865818
+      herkunft: osm
     verleih: []
   jochberg:
     haltestellen:

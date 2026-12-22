@@ -176,7 +176,7 @@ gebiete:
       lon: 12.104497
       url: https://www.openstreetmap.org/way/100393743
       fuss_min: 3
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/204433609
       name: null

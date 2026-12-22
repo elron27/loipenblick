@@ -63,3 +63,12 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/680762736
       herkunft: osm
+  osm-lauterbach:
+    parkplaetze:
+    - id: way/743142723
+      name: null
+      lat: 47.702044
+      lon: 10.861987
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/743142723
+      herkunft: osm

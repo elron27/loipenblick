@@ -195,6 +195,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/466830401
       herkunft: osm
+    - id: way/211098799
+      name: null
+      lat: 47.099371
+      lon: 14.084585
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/211098799
+      herkunft: osm
     verleih: []
   st-peter-am-kammersberg:
     haltestellen: []

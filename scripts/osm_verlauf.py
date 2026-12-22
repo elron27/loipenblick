@@ -230,8 +230,9 @@ def ergaenze_parkplaetze(datei: Path, gebiete: dict[str, dict[str, dict]], stand
         g = inhalt["gebiete"].setdefault(slug, {})
         liste = g.setdefault("parkplaetze", [])
         for oid, p in sorted(neue.items()):
-            # aeltere Eintraege tragen keine OSM-Nummer: gleicher Platz = weniger als 50 m entfernt
-            gleich = next((q for q in liste if q.get("id") == oid or osm.km((p["lat"], p["lon"]), (q["lat"], q["lon"])) <= 0.05), None)
+            # aeltere Eintraege tragen keine OSM-Nummer: nur dort gilt weniger als 50 m entfernt als gleicher Platz
+            gleich = (next((q for q in liste if q.get("id") == oid), None)
+                      or next((q for q in liste if not q.get("id") and osm.km((p["lat"], p["lon"]), (q["lat"], q["lon"])) <= 0.05), None))
             if gleich:
                 gleich["gebuehr_text"] = gleich.get("gebuehr_text") or p["gebuehr_text"]
             else:

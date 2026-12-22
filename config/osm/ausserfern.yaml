@@ -394,7 +394,7 @@ gebiete:
       lon: 10.438639
       url: https://www.openstreetmap.org/way/1203296463
       fuss_min: 1
-      gebuehr_text: kostenlos laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/40090019
       name: null
@@ -732,7 +732,7 @@ gebiete:
       name: null
       lat: 47.516705
       lon: 10.455822
-      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      gebuehr_text: null
       url: https://www.openstreetmap.org/way/156242339
       herkunft: osm
     - id: way/647877715
@@ -741,6 +741,13 @@ gebiete:
       lon: 10.554836
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/647877715
+      herkunft: osm
+    - id: way/99483836
+      name: null
+      lat: 47.516769
+      lon: 10.455344
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/99483836
       herkunft: osm
     verleih: []
   zugspitz-arena:
@@ -942,7 +949,7 @@ gebiete:
       lon: 10.535916
       url: https://www.openstreetmap.org/way/842728988
       fuss_min: 2
-      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      gebuehr_text: null
       herkunft: osm
     - id: way/1102754288
       name: null

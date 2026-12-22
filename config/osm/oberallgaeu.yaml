@@ -650,6 +650,20 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/282757939
       herkunft: osm
+    - id: node/13087255244
+      name: null
+      lat: 47.4155
+      lon: 10.25301
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/13087255244
+      herkunft: osm
+    - id: way/1434670276
+      name: null
+      lat: 47.406059
+      lon: 10.251514
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1434670276
+      herkunft: osm
     verleih:
     - name: Alpin Skischule Oberstdorf
       lat: 47.41057
@@ -835,6 +849,13 @@ gebiete:
       lon: 10.264816
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/371956777
+      herkunft: osm
+    - id: way/130416398
+      name: null
+      lat: 47.529393
+      lon: 10.291079
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130416398
       herkunft: osm
     verleih:
     - name: Ski und Board Service Horn

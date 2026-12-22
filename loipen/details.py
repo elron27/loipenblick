@@ -170,23 +170,46 @@ def _lies_stammdaten(dateien: tuple) -> dict:
     return index
 
 
+def nimm_ueberholte_osm_werte_zurueck(loipe: Loipe, eintraege: list[tuple[str, dict]]) -> bool:
+    """Leert Felder mit Herkunft "osm", deren Wert nicht mehr in config/stammdaten steht. Stammdaten fuellen nur Luecken:
+    Ohne diesen Schritt bliebe ein berichtigter oder entfernter OSM-Wert fuer immer in der Datenbank."""
+    bisher = dict(loipe.herkunft or {})
+    osm = [werte for herkunft, werte in eintraege if herkunft == "osm"]
+    ueberholt = []
+    for feld in SKALARE:
+        if (bisher.get(feld) or {}).get("herkunft") != "osm":
+            continue
+        soll = next((w[feld] for w in osm if w.get(feld) not in LEER), None)
+        if getattr(loipe, feld) != soll:
+            setattr(loipe, feld, "unbekannt" if feld in ("technik", "schwierigkeit") else None)
+            del bisher[feld]
+            ueberholt.append(feld)
+    if ueberholt:
+        loipe.herkunft = bisher
+    return bool(ueberholt)
+
+
 def wende_gepflegte_an(loipe: Loipe, quelle_key: str, verzeichnis: Path) -> bool:
     """D21: gepflegte Stammdaten einer Loipe uebernehmen; auch fuer Loipen, die erst beim Abruf neu entstehen."""
-    geaendert = False
-    for herkunft, werte in gepflegte_stammdaten(verzeichnis).get((quelle_key, str(loipe.source_key)), []):
+    index = gepflegte_stammdaten(verzeichnis)
+    if not index:
+        return False    # Ordner fehlt: nichts uebernehmen, aber auch nichts zuruecknehmen
+    eintraege = index.get((quelle_key, str(loipe.source_key)), [])
+    geaendert = nimm_ueberholte_osm_werte_zurueck(loipe, eintraege)
+    for herkunft, werte in eintraege:
         geaendert |= bool(uebernimm_stammdaten(loipe, werte, herkunft, werte.get("url"), werte.get("geprueft_am")))
     return geaendert
 
 
 def lade_stammdaten(session: Session, verzeichnis: Path) -> int:
     """Uebernimmt config/stammdaten/*.yaml fuer alle vorhandenen Loipen. Gibt die Zahl der geaenderten Loipen zurueck."""
-    index = gepflegte_stammdaten(verzeichnis)
-    if not index:
+    if not gepflegte_stammdaten(verzeichnis):
         return 0
     quellen = {q.id: q.key for q in session.scalars(select(Quelle))}
     anzahl = 0
     for loipe in session.scalars(select(Loipe)):
-        if (quellen.get(loipe.quelle_id), str(loipe.source_key)) in index:
+        # auch Loipen ohne Eintrag: ihr frueherer OSM-Wert kann inzwischen entfernt sein
+        if loipe.quelle_id in quellen:
             anzahl += wende_gepflegte_an(loipe, quellen[loipe.quelle_id], verzeichnis)
     session.flush()
     return anzahl

@@ -363,6 +363,20 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/364604040
       herkunft: osm
+    - id: way/1075451022
+      name: null
+      lat: 47.429322
+      lon: 13.791604
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1075451022
+      herkunft: osm
+    - id: way/1241283219
+      name: null
+      lat: 47.422012
+      lon: 13.652276
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1241283219
+      herkunft: osm
     verleih:
     - name: Sportshop Heinz Pitzer
       lat: 47.425595

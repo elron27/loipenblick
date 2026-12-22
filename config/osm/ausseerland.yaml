@@ -63,6 +63,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/639174386
       herkunft: osm
+    - id: way/639177750
+      name: P5
+      lat: 47.664019
+      lon: 13.745939
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/639177750
+      herkunft: osm
     verleih:
     - name: Sportartikel Haim
       lat: 47.662467
@@ -118,6 +125,20 @@ gebiete:
       lon: 13.758416
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/234589236
+      herkunft: osm
+    - id: way/1216414488
+      name: Caravanpark Ausseerland
+      lat: 47.622023
+      lon: 13.752584
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1216414488
+      herkunft: osm
+    - id: way/223612447
+      name: null
+      lat: 47.611642
+      lon: 13.778152
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/223612447
       herkunft: osm
     verleih:
     - name: Sportartikel Haim
@@ -251,6 +272,20 @@ gebiete:
       lon: 13.985147
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/963410690
+      herkunft: osm
+    - id: way/366384373
+      name: null
+      lat: 47.547881
+      lon: 14.019246
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/366384373
+      herkunft: osm
+    - id: way/687377785
+      name: null
+      lat: 47.569482
+      lon: 13.88422
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/687377785
       herkunft: osm
     verleih: []
   grundlsee:
