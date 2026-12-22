@@ -387,3 +387,12 @@ def test_m9_freitext_mail_mit_beiden_links(tmp_path):
         assert "To: kontakt@loipen.example" in mail and "Klassisch top" in mail
         assert "moderation.php?a=freigeben" in mail.replace("=\n", "") or "a=freigeben" in mail
         assert "a=loeschen" in mail
+
+
+@pytest.mark.req("M2", ak=3)
+def test_ipv6_zaehlt_je_netz_nicht_je_adresse():
+    """Ein IPv6-Anschluss hat praktisch unbegrenzt viele Adressen; Grenzen und Beanstandungen gelten je /64."""
+    skript = ("require $argv[1]; foreach (array_slice($argv, 2) as $ip) { $_SERVER['REMOTE_ADDR'] = $ip; echo meldung_adresse(), \"\\n\"; }")
+    aus = subprocess.run(["php", "-r", skript, "--", str(PHP / "_meldungen.php"), "2001:db8:1:2::1", "2001:db8:1:2:ffff::9",
+                          "2001:db8:1:3::1", "203.0.113.7", "::ffff:203.0.113.7"], capture_output=True, text=True, check=True).stdout.split()
+    assert aus == ["2001:db8:1:2::/64", "2001:db8:1:2::/64", "2001:db8:1:3::/64", "203.0.113.7", "::ffff:203.0.113.7"]

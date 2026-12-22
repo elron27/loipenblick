@@ -26,7 +26,7 @@ if (!preg_match('/^[a-f0-9]{16}$/', $id) || !isset(MELDUNG_GRUENDE[$grund])) {
     abo_antwort(400, 'Bitte Grund wählen', 'Bitte wähle aus, was an der Meldung nicht stimmt.');
 }
 $text = mb_substr(meldung_text_saeubern((string)($_POST['text'] ?? '')), 0, MELDUNG_TEXT_MAX);
-if (!abo_limit('beanstanden', gmdate('Y-m-d') . ($_SERVER['REMOTE_ADDR'] ?? ''), BEANSTANDUNG_LIMIT_IP, 3600)) {
+if (!abo_limit('beanstanden', gmdate('Y-m-d') . meldung_adresse(), BEANSTANDUNG_LIMIT_IP, 3600)) {
     abo_antwort(429, 'Zu viele Hinweise', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 $anschluss = meldung_anschluss();

@@ -288,7 +288,8 @@ def test_tegernsee_relaunch_uebersicht_liefert_status_und_schluessel():
 
 @pytest.mark.req("P6")
 @pytest.mark.parametrize("text, km", [("800 m", 0.8), ("700m", 0.7), ("1.300 m", 1.3), ("8,7 km", 8.7), ("8,7km", 8.7),
-                                      ("5", 5.0), ("0,8\xa0km", 0.8), ("", None), (None, None), ("k. A.", None)])
+                                      ("5", 5.0), ("0,8\xa0km", 0.8), ("", None), (None, None), ("k. A.", None),
+                                      ("8 km (davon 500 m beleuchtet)", 8.0), ("Länge: 800 m", 0.8)])
 def test_p6_laenge_mit_einheit(text, km):
     assert parse_laenge_km(text) == km
 

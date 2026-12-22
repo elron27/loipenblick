@@ -32,7 +32,7 @@ GRAU_ANTEIL_MAX = 0.25  # 19.12.2026: 534 von 2692 grau (20 %); Stefan: "Unbekan
 EINBRUCH = 0.5
 # Skripte, die Besucher aufrufen: ein GET ohne Angaben muss das Skript selbst beantworten. 403 oder 404 kommt vom Webserver
 # (22.12.2026: die Langlaeufer-Meldungen fehlten in abo/.htaccess und blieben unbemerkt aus), 5xx ist ein PHP-Fehler.
-WEBSPACE = {"abo": ("anmelden", "melden"), "meldungen": ("meldungen", "meldung", "beanstanden")}
+WEBSPACE = {"abo": ("anmelden", "bestaetigen", "abmelden", "melden"), "meldungen": ("meldungen", "meldung", "beanstanden")}
 WEBSPACE_OK = (200, 400, 405)
 
 

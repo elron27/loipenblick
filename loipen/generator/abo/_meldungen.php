@@ -108,10 +108,21 @@ function meldung_text_saeubern(string $roh): string
     return $t;
 }
 
+/** Anschluss fuer die Grenzen: IPv6 nur mit dem Netz (/64), sonst haette ein einziger Anschluss beliebig viele Adressen. */
+function meldung_adresse(): string
+{
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $roh = @inet_pton($ip);
+    if ($roh === false || strlen($roh) !== 16 || str_starts_with($roh, str_repeat("\0", 10) . "\xff\xff")) {
+        return $ip;
+    }
+    return inet_ntop(substr($roh, 0, 8) . str_repeat("\0", 8)) . '/64';
+}
+
 /** Anschluss als Hash mit Tagesschluessel: am naechsten Tag nicht mehr zuzuordnen (M2 AK 3, M7 AK 2). */
 function meldung_anschluss(): string
 {
-    return substr(abo_hmac('anschluss', gmdate('Y-m-d') . '|' . ($_SERVER['REMOTE_ADDR'] ?? '')), 0, 24);
+    return substr(abo_hmac('anschluss', gmdate('Y-m-d') . '|' . meldung_adresse()), 0, 24);
 }
 
 /**
