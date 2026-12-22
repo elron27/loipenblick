@@ -1,0 +1,21 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-16-ausserbach-runde:
+      parken:
+      - name: Freizeitpark Mountain Beach
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-18-ausserbach-runde-klassisch-skating-1_vc27177
+      geprueft_am: '2026-12-22'
+    nr-17-gortipohl-runde:
+      parken:
+      - name: Tennisplatz Gortipohl
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-19-grosse-gortipohl-runde-klassisch-1_vc27178
+      geprueft_am: '2026-12-22'
+    nr-18-galgenul-runde:
+      parken:
+      - name: Fußballplatz Galgenul
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-22-galgenul-runde-klassisch-1_vc27181
+      geprueft_am: '2026-12-22'

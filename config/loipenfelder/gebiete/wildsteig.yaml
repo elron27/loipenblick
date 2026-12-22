@@ -1,0 +1,15 @@
+# Parkplatz am Startpunkt laut Detailseite von pfaffen-winkel.de; Lage = Startkoordinate der Seite. Gebuehren nennt die Seite nicht.
+quellen:
+  pfaffenwinkel:
+    langlaufloipe-hausener-runde-wildsteig:
+      parken:
+      - name: Parkplatz in Hausen
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b88450065
+      geprueft_am: '2026-12-22'
+    langlaufloipe-am-sportheim-wildsteig:
+      parken:
+      - name: Parkplatz am Sportheim
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845007b
+      geprueft_am: '2026-12-22'

@@ -1,0 +1,29 @@
+# Parkplatz am Startpunkt laut Detailseite von pfaffen-winkel.de; Lage = Startkoordinate der Seite. Gebuehren nennt die Seite nicht.
+quellen:
+  pfaffenwinkel:
+    langlaufloipe-bergwiesen-peiting:
+      parken:
+      - name: Parkplatz an der Schnaidberg-Alm (Nordic-Zentrum)
+        lat: 47.76744
+        lon: 10.94096
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500cb
+      geprueft_am: '2026-12-22'
+    langlaufloipe-frankenau-peiting:
+      parken:
+      - name: Parkplatz an der Schnaidberg-Alm (Nordic-Zentrum)
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500e2
+      geprueft_am: '2026-12-22'
+    langlaufloipe-haslach-peiting:
+      parken:
+      - name: Parkplatz an der Schnaidberg-Alm (Nordic-Zentrum)
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500ed
+      geprueft_am: '2026-12-22'
+    langlaufloipe-ramsauer-wiesen-peiting:
+      parken:
+      - name: Parkplatz an der Schnaidberg-Alm (Nordic-Zentrum)
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500f6
+      geprueft_am: '2026-12-22'

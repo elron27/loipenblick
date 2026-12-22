@@ -1,0 +1,52 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-10-grosse-lifinar-runde:
+      parken:
+      - name: Vallülasaal Partenen
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/grosse-lifinarrunde-1_vc27180
+      geprueft_am: '2026-12-22'
+    nr-11-kleine-lifinar-runde:
+      parken:
+      - name: Vallülasaal Partenen
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-11-kleine-lifinar-runde-klassisch-1_vc27200
+      geprueft_am: '2026-12-22'
+    nr-9-dorfrunde-partenen:
+      parken:
+      - name: Vallülasaal Partenen
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-9-dorfrunde-partenen-klassisch-1_vc27206
+      geprueft_am: '2026-12-22'
+    verbindungsloipe-partenen-gaschurn:
+      parken:
+      - name: Vallülasaal Partenen
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/verbindungsloipe-partenen-gaschurn-klassisch-1_vc27215
+      geprueft_am: '2026-12-22'
+    nr-12-rifabecken-runde:
+      parken:
+      - name: Rifa Klettergarten
+        gebuehr_text: kostenlos
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-13-rifabecken-runde-klassisch-skating-1_vc27174
+      geprueft_am: '2026-12-22'
+    nr-13-grosse-trantrauas-runde:
+      parken:
+      - name: Feuerwehrhaus Gaschurn
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-14-grosse-trantrauas-runde-klassisch-1_vc27164
+      geprueft_am: '2026-12-22'
+    nr-14-kleine-trantrauas-runde:
+      parken:
+      - name: Feuerwehrhaus Gaschurn
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-15-kleine-trantrauas-runde-klassisch-1_vc27208
+      geprueft_am: '2026-12-22'
+    nr-15-mountain-beach-runde:
+      parken:
+      - name: Freizeitpark Mountain Beach
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-17-mountain-beach-runde-klassisch-1_vc27184
+      geprueft_am: '2026-12-22'

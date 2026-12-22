@@ -6,6 +6,7 @@ Name "Ort: Loipe", Schwierigkeit, Laenge). Den Zustand zeigt nur die Detailseite
 `"status":"open"|"closed"|"none"` (auf der Seite als Schild "Aktuell gesperrt"/"Offen"), ausserdem Lage, Laenge in Metern und
 der hoechste Punkt. Einen Zeitstempel fuer den Zustand gibt es nicht, `quelle_aktualisiert_at` bleibt leer.
 Die Seite hat je Loipe eine eigene Detailseite, also 22 Abrufe je Lauf (mit Pause im Fetcher); robots.txt sperrt nur /neos/.
+Die Seite hat zwei Listen, "Klassische Langlaufloipen" und "Skating-Loipen"; sechs Loipen stehen in beiden (22.12.2026).
 GPX (15.12.2026): 21 der 22 Detailseiten nennen im eingebetteten JSON eine GPX-Datei (mein.toubiz.de/api/v1/file/.../view,
 robots.txt sperrt dort nur /storage/); sie liefert den Streckenverlauf, Quelle bleibt muensingen.com (nur_test).
 """
@@ -43,6 +44,18 @@ def jetzt_utc() -> datetime:
 
 def _text(sel) -> str:
     return re.sub(r"\s+", " ", " ".join(sel.xpath(".//text()").getall())).strip()
+
+
+def techniken(seiten: list[Selector]) -> dict[str, Technik]:
+    """{Link der Detailseite: Technik} aus den Listen "Klassische Langlaufloipen" und "Skating-Loipen" aller Seiten."""
+    listen: dict[str, set[str]] = {}
+    for sel in seiten:
+        for a in sel.css("a.tb-teaser"):
+            titel = _text(a.xpath("(preceding::h2[contains(@class, 'c-intro__title')])[last()]")).lower()
+            stil = "klassisch" if titel.startswith("klassische") else "skating" if titel.startswith("skating") else None
+            if stil:
+                listen.setdefault(a.attrib.get("href", ""), set()).add(stil)
+    return {href: Technik.BEIDES if len(stile) == 2 else Technik(stile.pop()) for href, stile in listen.items()}
 
 
 def parse_detail(seite: str) -> dict:
@@ -88,6 +101,8 @@ class MuensingenAdapter:
         basis = base_url.rstrip("/") + config["pfad"]
         orte = config["gebiet_map"]  # Namenspraefix vor dem Doppelpunkt -> Gebiets-Slug
         gesehen: set[str] = set()
+        seiten: list[Selector] = []
+        nach_link: dict[str, LoipenDaten] = {}
         for n in range(1, int(config.get("seiten", 2)) + 1):
             url = basis if n == 1 else f"{basis}?page={n}"
             try:
@@ -96,6 +111,7 @@ class MuensingenAdapter:
                 ergebnis.warnungen.append(f"Seite {n} nicht gelesen: {e}")
                 ergebnis.vollstaendig = False
                 continue
+            seiten.append(sel)
             for a in sel.css("a.tb-teaser"):
                 href = a.attrib.get("href", "")
                 name = _text(a.css(".tb-teaser__title"))
@@ -113,7 +129,7 @@ class MuensingenAdapter:
                 facetten = [_text(f) for f in a.css(".tb-teaser-facet__label")]
                 km = next((re.match(r"(\d+(?:[.,]\d+)?)\s*km", f) for f in facetten if f.endswith("km")), None)
                 d.laenge_km = float(km.group(1).replace(",", ".")) if km else None
-                d.technik = Technik.UNBEKANNT
+                nach_link[href] = d
                 d.rohtext = " | ".join(facetten)
                 try:
                     det = parse_detail(fetcher.get(d.source_url))
@@ -147,6 +163,9 @@ class MuensingenAdapter:
                 if "hoechster_punkt_m" in det:
                     d.stammdaten["hoechster_punkt_m"] = det["hoechster_punkt_m"]
                 ergebnis.loipen.append(d)
+        for href, technik in techniken(seiten).items():
+            if href in nach_link:
+                nach_link[href].technik = technik
         if len(ergebnis.loipen) < config.get("mindestens", 15):
             ergebnis.warnungen.append(f"Nur {len(ergebnis.loipen)} Loipen gefunden, Seitenaufbau geaendert?")
         return ergebnis

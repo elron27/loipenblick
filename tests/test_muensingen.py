@@ -3,7 +3,7 @@
 import pytest
 
 from loipen.adapters.muensingen import MuensingenAdapter, parse_detail
-from loipen.models import Schwierigkeit, Status
+from loipen.models import Schwierigkeit, Status, Technik
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
 from tests.test_nordschwarzwald import lauf, quelle
@@ -101,3 +101,13 @@ def test_p53_gpx_der_detailseiten_liefert_den_streckenverlauf():
     mit = [d for d in r.loipen if d.verlauf]
     assert len(mit) == 21 and len(r.loipen) == 22
     assert all(len(d.verlauf) >= 2 and 48.0 < d.verlauf[0][0] < 48.8 and 9.0 < d.verlauf[0][1] < 9.8 for d in mit)
+
+
+@pytest.mark.req("P53", ak=6)
+def test_p53_technik_aus_den_beiden_listen():
+    r = lauf("muensingen", MuensingenAdapter())
+    beides = {d.name for d in r.loipen if d.technik == Technik.BEIDES}
+    assert beides == {"Gomadingen: Pfaffental-Loipe", "Gomadingen: Sternberg-Loipe", "Münsingen: Apfelstetter Loipe", "Münsingen: Bremelauer-Loipe",
+                      "Münsingen: Heutal-Loipe", "Münsingen: Katzenloch-Loipe"}
+    assert [d.name for d in r.loipen if d.technik == Technik.SKATING] == ["Münsingen: Ziegelhäuser-Loipe"]
+    assert sum(1 for d in r.loipen if d.technik == Technik.KLASSISCH) == 15

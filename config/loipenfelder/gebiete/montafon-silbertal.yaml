@@ -1,0 +1,9 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-25-dorfloipe-silbertal:
+      parken:
+      - name: Parkplatz Felsa
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-25-dorfloipe-silbertal-klassisch-2_vc27188
+      geprueft_am: '2026-12-22'

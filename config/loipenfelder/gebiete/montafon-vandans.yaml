@@ -1,0 +1,21 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-40-dorfrunde-vandans:
+      parken:
+      - name: Bahnhof Vandans
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-40-dorfrunde-vandans-klassisch-2_vc27207
+      geprueft_am: '2026-12-22'
+    nr-41-grosse-st-anton-runde:
+      parken:
+      - name: Bahnhof Vandans
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-41-grosse-st-anton-runde-klassisch-skating-1_vc27209
+      geprueft_am: '2026-12-22'
+    nr-42-kleine-st-anton-runde:
+      parken:
+      - name: Bahnhof St. Anton
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-42-kleine-st-anton-runde-klassisch-skating-2_vc27201
+      geprueft_am: '2026-12-22'

@@ -18,8 +18,9 @@ import re
 
 from loipen.osm import km
 
-RUND_NAME = re.compile(r"\b\w*rund(?:e|kurs|strecke|loipe)\b|\bring\w*", re.I)
-VERBINDUNG_NAME = re.compile(r"verbindung", re.I)
+RUND_NAME = re.compile(r"\b\w*rund(?:e|kurs|strecke|loipe|spur)\b|\bring\w*|\b(?:boucle|circuit|anello)\b", re.I)
+VERBINDUNG_NAME = re.compile(r"verbindung|\bzubringer|\banbindung", re.I)
+VON_BIS_NAME = re.compile(r"\S \bbis (?:[A-ZÄÖÜ]|zu[mr]? )")   # "Niederdorf Bahnhof bis Welsberg", nicht "bis 12 km"
 
 GESCHLOSSEN_NAH_KM = 0.25     # Start und Ziel hoechstens so weit auseinander: geschlossene Runde
 RETRACE_KM = 0.03             # ein Punkt liegt "auf dem Rueckweg", wenn ein Punkt der anderen Haelfte so nah ist
@@ -106,6 +107,8 @@ def ableiten(d: dict, punkte) -> dict:
             d["rundkurs"], von["rundkurs"] = True, "laut Name der Loipe"
         elif VERBINDUNG_NAME.search(d["name"]):
             d["rundkurs"], von["rundkurs"] = False, "laut Name der Loipe (Verbindungsloipe)"
+        elif VON_BIS_NAME.search(d["name"]):
+            d["rundkurs"], von["rundkurs"] = False, "laut Name der Loipe (Strecke von Ort zu Ort)"
     if d.get("laenge_km") is None and ls:
         d["laenge_km"] = round(laenge_km(ls), 1)
         von["laenge_km"] = "aus dem Streckenverlauf berechnet"
