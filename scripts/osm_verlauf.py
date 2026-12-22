@@ -223,7 +223,7 @@ def auswerten(args) -> int:
 
 
 def ergaenze_parkplaetze(datei: Path, gebiete: dict[str, dict[str, dict]], stand: str) -> None:
-    """Haengt neue Parkplaetze an die Gebiete von config/osm/<region>.yaml an; vorhandene Eintraege bleiben unveraendert."""
+    """Haengt neue Parkplaetze an die Gebiete von config/osm/<region>.yaml an; vorhandene bekommen hoechstens eine fehlende Gebuehr."""
     inhalt = yaml.safe_load(datei.read_text(encoding="utf-8")) if datei.exists() else None
     inhalt = inhalt or {"quelle": osm.LIZENZ, "stand": stand, "gebiete": {}}
     for slug, neue in sorted(gebiete.items()):
@@ -231,7 +231,10 @@ def ergaenze_parkplaetze(datei: Path, gebiete: dict[str, dict[str, dict]], stand
         liste = g.setdefault("parkplaetze", [])
         for oid, p in sorted(neue.items()):
             # aeltere Eintraege tragen keine OSM-Nummer: gleicher Platz = weniger als 50 m entfernt
-            if all(q.get("id") != oid and osm.km((p["lat"], p["lon"]), (q["lat"], q["lon"])) > 0.05 for q in liste):
+            gleich = next((q for q in liste if q.get("id") == oid or osm.km((p["lat"], p["lon"]), (q["lat"], q["lon"])) <= 0.05), None)
+            if gleich:
+                gleich["gebuehr_text"] = gleich.get("gebuehr_text") or p["gebuehr_text"]
+            else:
                 liste.append({"id": oid, "name": p["name"], "lat": p["lat"], "lon": p["lon"], "gebuehr_text": p["gebuehr_text"],
                               "url": f"https://www.openstreetmap.org/{oid}", "herkunft": "osm"})
     datei.write_text("# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern "

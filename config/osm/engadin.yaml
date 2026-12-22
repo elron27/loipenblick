@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,34 @@ gebiete:
       url: https://www.openstreetmap.org/way/962258958
       fuss_min: 4
       gebuehr_text: null
+      herkunft: osm
+    - id: way/210098833
+      name: null
+      lat: 46.473861
+      lon: 9.806487
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/210098833
+      herkunft: osm
+    - id: way/210184142
+      name: null
+      lat: 46.476841
+      lon: 9.816088
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/210184142
+      herkunft: osm
+    - id: way/210185157
+      name: null
+      lat: 46.476042
+      lon: 9.809078
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/210185157
+      herkunft: osm
+    - id: way/385527487
+      name: null
+      lat: 46.479606
+      lon: 9.825114
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/385527487
       herkunft: osm
     verleih:
     - name: Giacometti
@@ -269,6 +297,41 @@ gebiete:
       fuss_min: 3
       gebuehr_text: null
       herkunft: osm
+    - id: way/1391120289
+      name: null
+      lat: 46.441056
+      lon: 9.98406
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1391120289
+      herkunft: osm
+    - id: way/1411915562
+      name: null
+      lat: 46.501974
+      lon: 9.891244
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1411915562
+      herkunft: osm
+    - id: way/209333551
+      name: null
+      lat: 46.523464
+      lon: 9.863285
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/209333551
+      herkunft: osm
+    - id: way/268780150
+      name: null
+      lat: 46.502044
+      lon: 9.892875
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/268780150
+      herkunft: osm
+    - id: way/922915297
+      name: Stellplatz Diavolezza
+      lat: 46.441475
+      lon: 9.98218
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/922915297
+      herkunft: osm
     verleih:
     - name: Top Sport
       lat: 46.535563
@@ -413,6 +476,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1321476113
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1171991075
+      name: null
+      lat: 46.552482
+      lon: 9.886146
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1171991075
+      herkunft: osm
+    - id: way/1171991077
+      name: null
+      lat: 46.553606
+      lon: 9.885756
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1171991077
       herkunft: osm
     verleih:
     - name: Top Sport
@@ -560,6 +637,34 @@ gebiete:
       fuss_min: 3
       gebuehr_text: null
       herkunft: osm
+    - id: way/209333551
+      name: null
+      lat: 46.523464
+      lon: 9.863285
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/209333551
+      herkunft: osm
+    - id: way/210217781
+      name: Bootshaus
+      lat: 46.494681
+      lon: 9.83961
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/210217781
+      herkunft: osm
+    - id: way/543863974
+      name: St. Moritz See
+      lat: 46.488688
+      lon: 9.838789
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/543863974
+      herkunft: osm
+    - id: way/916410498
+      name: null
+      lat: 46.492054
+      lon: 9.89525
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/916410498
+      herkunft: osm
     verleih:
     - name: Skiservice
       lat: 46.48342
@@ -624,7 +729,7 @@ gebiete:
       lon: 10.078942
       url: https://www.openstreetmap.org/way/1388965751
       fuss_min: 2
-      gebuehr_text: null
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     - id: way/208191692
       name: null
@@ -705,6 +810,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1390731528
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: node/3752192433
+      name: null
+      lat: 46.768445
+      lon: 10.109145
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/3752192433
+      herkunft: osm
+    - id: way/382309844
+      name: P+R RhB Lavin
+      lat: 46.769913
+      lon: 10.111866
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/382309844
       herkunft: osm
     verleih: []
   zuoz-s-chanf:
@@ -826,6 +945,62 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1185154543
+      name: Parc Naziunal (Prasüras)
+      lat: 46.618072
+      lon: 10.010327
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1185154543
+      herkunft: osm
+    - id: way/1251157209
+      name: null
+      lat: 46.618158
+      lon: 10.007791
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1251157209
+      herkunft: osm
+    - id: way/1391012285
+      name: null
+      lat: 46.611652
+      lon: 9.983866
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1391012285
+      herkunft: osm
+    - id: way/300918340
+      name: null
+      lat: 46.599356
+      lon: 9.960484
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/300918340
+      herkunft: osm
+    - id: way/543835543
+      name: null
+      lat: 46.611708
+      lon: 9.980918
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/543835543
+      herkunft: osm
+    - id: way/841061895
+      name: null
+      lat: 46.639278
+      lon: 10.024414
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/841061895
+      herkunft: osm
+    - id: way/841061896
+      name: null
+      lat: 46.634566
+      lon: 10.014251
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/841061896
+      herkunft: osm
+    - id: way/844998686
+      name: null
+      lat: 46.670021
+      lon: 10.065118
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/844998686
       herkunft: osm
     verleih:
     - name: Willy Sport (Rent Station)

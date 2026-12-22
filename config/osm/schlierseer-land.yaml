@@ -53,3 +53,10 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/397026599
       herkunft: osm
+    - id: node/1017795970
+      name: null
+      lat: 47.742734
+      lon: 11.85506
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1017795970
+      herkunft: osm

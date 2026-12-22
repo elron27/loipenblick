@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -420,5 +420,12 @@ gebiete:
       url: https://www.openstreetmap.org/way/1190470813
       fuss_min: 8
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1047627920
+      name: Kompatsch
+      lat: 46.741231
+      lon: 11.781711
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1047627920
       herkunft: osm
     verleih: []

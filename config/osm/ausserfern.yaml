@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/125744253
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1219864627
+      name: null
+      lat: 47.419656
+      lon: 10.833366
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1219864627
+      herkunft: osm
+    - id: way/463479615
+      name: null
+      lat: 47.419136
+      lon: 10.831284
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/463479615
       herkunft: osm
     verleih:
     - name: Sport 2000
@@ -380,7 +394,7 @@ gebiete:
       lon: 10.438639
       url: https://www.openstreetmap.org/way/1203296463
       fuss_min: 1
-      gebuehr_text: null
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     - id: way/40090019
       name: null
@@ -429,6 +443,20 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1132996365
+      name: null
+      lat: 47.25358
+      lon: 10.322528
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1132996365
+      herkunft: osm
+    - id: way/62239110
+      name: Knittel
+      lat: 47.284933
+      lon: 10.425923
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/62239110
       herkunft: osm
     verleih: []
   reutte:
@@ -551,6 +579,27 @@ gebiete:
       fuss_min: 6
       gebuehr_text: null
       herkunft: osm
+    - id: way/1084110143
+      name: null
+      lat: 47.511892
+      lon: 10.717549
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1084110143
+      herkunft: osm
+    - id: way/1556402054
+      name: null
+      lat: 47.550071
+      lon: 10.630506
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1556402054
+      herkunft: osm
+    - id: way/350653896
+      name: null
+      lat: 47.486497
+      lon: 10.70643
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/350653896
+      herkunft: osm
     verleih: []
   tannheimer-tal:
     haltestellen:
@@ -671,6 +720,27 @@ gebiete:
       url: https://www.openstreetmap.org/way/141859586
       fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1097713730
+      name: null
+      lat: 47.507203
+      lon: 10.555691
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1097713730
+      herkunft: osm
+    - id: way/156242339
+      name: null
+      lat: 47.516705
+      lon: 10.455822
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/156242339
+      herkunft: osm
+    - id: way/647877715
+      name: null
+      lat: 47.512426
+      lon: 10.554836
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/647877715
       herkunft: osm
     verleih: []
   zugspitz-arena:
@@ -793,6 +863,20 @@ gebiete:
       fuss_min: 4
       gebuehr_text: null
       herkunft: osm
+    - id: way/232966291
+      name: Gemeindeamt
+      lat: 47.382702
+      lon: 10.891417
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/232966291
+      herkunft: osm
+    - id: way/991762682
+      name: null
+      lat: 47.364819
+      lon: 10.87482
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/991762682
+      herkunft: osm
     verleih:
     - name: Leitner Sport
       lat: 47.401208
@@ -858,7 +942,7 @@ gebiete:
       lon: 10.535916
       url: https://www.openstreetmap.org/way/842728988
       fuss_min: 2
-      gebuehr_text: null
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
       herkunft: osm
     - id: way/1102754288
       name: null
@@ -939,6 +1023,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1460333547
       fuss_min: 6
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1188129612
+      name: null
+      lat: 47.379463
+      lon: 10.547588
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1188129612
+      herkunft: osm
+    - id: way/1516167548
+      name: null
+      lat: 47.31066
+      lon: 10.492212
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1516167548
       herkunft: osm
     verleih: []
   warth:
@@ -1133,5 +1231,26 @@ gebiete:
       url: https://www.openstreetmap.org/way/104523450
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/144732940
+      name: null
+      lat: 47.471003
+      lon: 10.682332
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/144732940
+      herkunft: osm
+    - id: way/1460059299
+      name: null
+      lat: 47.428588
+      lon: 10.605566
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1460059299
+      herkunft: osm
+    - id: way/93572458
+      name: Schollenwiesenlift
+      lat: 47.470403
+      lon: 10.680859
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/93572458
       herkunft: osm
     verleih: []

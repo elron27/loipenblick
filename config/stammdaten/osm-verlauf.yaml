@@ -555,3 +555,90 @@ quellen:
         nachtloipe: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/35742825
       geprueft_am: '2026-12-22'
+  montafon:
+    nr-1-loipe-bielerhoehe-galtuer:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/86413977
+      geprueft_am: '2026-12-22'
+  steiermark:
+    kluglift-runde:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1018229315
+      geprueft_am: '2026-12-22'
+    loipe-vorderwald:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1031685936
+      geprueft_am: '2026-12-22'
+    schwarzsee-hochmoor-loipe:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1152367547
+      geprueft_am: '2026-12-22'
+    seerunde-und-grenzloipe:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1009993258
+      geprueft_am: '2026-12-22'
+    verbindungsloipe-v2:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/31864902
+      geprueft_am: '2026-12-22'
+  tirol:
+    addressbase_24005:
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/858691103
+      geprueft_am: '2026-12-22'
+    addressbase_99771:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99774:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99777:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99780:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99783:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99786:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'
+    addressbase_99789:
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1131707289
+      geprueft_am: '2026-12-22'

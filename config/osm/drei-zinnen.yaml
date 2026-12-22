@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -122,6 +122,13 @@ gebiete:
       fuss_min: 5
       gebuehr_text: null
       herkunft: osm
+    - id: way/1391915819
+      name: null
+      lat: 46.822072
+      lon: 12.08195
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1391915819
+      herkunft: osm
     verleih:
     - name: Ski Rent Sebatum
       lat: 46.782272
@@ -169,7 +176,7 @@ gebiete:
       lon: 12.104497
       url: https://www.openstreetmap.org/way/100393743
       fuss_min: 3
-      gebuehr_text: null
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     - id: way/204433609
       name: null
@@ -250,6 +257,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/507522295
       fuss_min: 7
       gebuehr_text: null
+      herkunft: osm
+    - id: way/217912493
+      name: null
+      lat: 46.753842
+      lon: 12.105998
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/217912493
       herkunft: osm
     verleih: []
   innichen:
@@ -493,6 +507,13 @@ gebiete:
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm
+    - id: way/966682545
+      name: null
+      lat: 46.736851
+      lon: 12.18375
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/966682545
+      herkunft: osm
     verleih: []
   prags:
     haltestellen:
@@ -613,6 +634,34 @@ gebiete:
       url: https://www.openstreetmap.org/way/1383649648
       fuss_min: 8
       gebuehr_text: null
+      herkunft: osm
+    - id: way/119390731
+      name: P5 Brückele
+      lat: 46.677387
+      lon: 12.148839
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/119390731
+      herkunft: osm
+    - id: way/1206562532
+      name: null
+      lat: 46.717251
+      lon: 12.107059
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1206562532
+      herkunft: osm
+    - id: way/1537883997
+      name: P5 Brückele
+      lat: 46.677532
+      lon: 12.14946
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1537883997
+      herkunft: osm
+    - id: way/966682545
+      name: null
+      lat: 46.736851
+      lon: 12.18375
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/966682545
       herkunft: osm
     verleih: []
   sexten:

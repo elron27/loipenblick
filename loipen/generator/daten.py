@@ -169,7 +169,8 @@ GEBUEHR_NAH_KM = 1.0  # so weit darf ein zusaetzlicher Parkplatz mit bekannter G
 def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
             gebiet_osm: list[dict] | None = None) -> list[dict]:
     """Parkplaetze einer Loipe. Nennt keiner davon eine Gebuehr, kommt der naechste OSM-Parkplatz des Gebiets dazu, bei dem
-    sie bekannt ist (hoechstens GEBUEHR_NAH_KM neben der Loipe), gekennzeichnet als "im Gebiet"."""
+    sie bekannt ist (hoechstens GEBUEHR_NAH_KM neben der Loipe; ohne bekannte Lage der Loipe irgendeiner des Gebiets), gekennzeichnet als
+    "im Gebiet"."""
     liste = _parken_ohne_ersatz(d, punkte, gebiet, osm_parkplaetze, gebiet_osm)
     if not liste or any(p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in liste):
         return liste

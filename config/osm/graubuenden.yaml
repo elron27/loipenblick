@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -400,6 +400,20 @@ gebiete:
       fuss_min: 8
       gebuehr_text: null
       herkunft: osm
+    - id: way/1492133699
+      name: null
+      lat: 46.789524
+      lon: 9.253616
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1492133699
+      herkunft: osm
+    - id: way/220643642
+      name: Parcadi Sagogn
+      lat: 46.791227
+      lon: 9.256692
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/220643642
+      herkunft: osm
     verleih: []
   samnaun:
     haltestellen:
@@ -577,6 +591,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/230016768
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1119044256
+      name: null
+      lat: 46.45422
+      lon: 9.198144
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1119044256
       herkunft: osm
     verleih: []
   savognin:
@@ -967,6 +988,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/303603372
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1303980144
+      name: null
+      lat: 46.60851
+      lon: 10.373002
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1303980144
+      herkunft: osm
+    - id: way/1364000441
+      name: null
+      lat: 46.611334
+      lon: 10.366198
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1364000441
       herkunft: osm
     verleih: []
   vals:

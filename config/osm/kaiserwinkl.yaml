@@ -136,6 +136,13 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/407633742
       herkunft: osm
+    - id: way/479655131
+      name: Kohlbach Parkplatz
+      lat: 47.661367
+      lon: 12.394806
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/479655131
+      herkunft: osm
     verleih:
     - name: Nordic Center
       lat: 47.669543

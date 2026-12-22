@@ -48,7 +48,7 @@ gebiete:
       lon: 13.053241
       url: https://www.openstreetmap.org/node/34972299
       fuss_min: 2
-      gebuehr_text: null
+      gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     - id: way/1308615426
       name: Parkplatz Bretterschachten
@@ -432,6 +432,13 @@ gebiete:
       lon: 13.080542
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/724794562
+      herkunft: osm
+    - id: node/1146338583
+      name: null
+      lat: 49.412939
+      lon: 12.789608
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1146338583
       herkunft: osm
     verleih: []
   lamer-winkel:
@@ -1776,6 +1783,20 @@ gebiete:
       lon: 13.514134
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/737010277
+      herkunft: osm
+    - id: way/396856578
+      name: null
+      lat: 48.657798
+      lon: 13.511748
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/396856578
+      herkunft: osm
+    - id: way/396856579
+      name: null
+      lat: 48.65782
+      lon: 13.510516
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/396856579
       herkunft: osm
   geiersberg:
     parkplaetze:

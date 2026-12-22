@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -41,6 +41,27 @@ gebiete:
       url: null
       fuss_min: 6
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/1428359060
+      name: null
+      lat: 47.671763
+      lon: 13.743073
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1428359060
+      herkunft: osm
+    - id: node/5125291983
+      name: null
+      lat: 47.673026
+      lon: 13.745135
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/5125291983
+      herkunft: osm
+    - id: way/639174386
+      name: P2
+      lat: 47.661688
+      lon: 13.744711
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/639174386
       herkunft: osm
     verleih:
     - name: Sportartikel Haim
@@ -91,6 +112,13 @@ gebiete:
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/234589236
+      name: null
+      lat: 47.610304
+      lon: 13.758416
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/234589236
+      herkunft: osm
     verleih:
     - name: Sportartikel Haim
       lat: 47.662467
@@ -140,6 +168,90 @@ gebiete:
       fuss_min: 3
       gebuehr_text: null
       herkunft: osm
+    - id: node/223593114
+      name: null
+      lat: 47.551287
+      lon: 13.99128
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/223593114
+      herkunft: osm
+    - id: node/715864746
+      name: Parkplatz f. Wanderer
+      lat: 47.569648
+      lon: 13.835921
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/715864746
+      herkunft: osm
+    - id: way/1042375133
+      name: Grafenwiese
+      lat: 47.565777
+      lon: 14.011588
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1042375133
+      herkunft: osm
+    - id: way/1258310710
+      name: null
+      lat: 47.551658
+      lon: 14.011058
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1258310710
+      herkunft: osm
+    - id: way/1564527378
+      name: null
+      lat: 47.568304
+      lon: 14.015458
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1564527378
+      herkunft: osm
+    - id: way/332057184
+      name: Tauplitzalm Parkplatz
+      lat: 47.592357
+      lon: 13.985557
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/332057184
+      herkunft: osm
+    - id: way/426200696
+      name: null
+      lat: 47.529028
+      lon: 13.924154
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/426200696
+      herkunft: osm
+    - id: way/46149578
+      name: null
+      lat: 47.533288
+      lon: 13.929209
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/46149578
+      herkunft: osm
+    - id: way/685840168
+      name: null
+      lat: 47.561149
+      lon: 13.857789
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/685840168
+      herkunft: osm
+    - id: way/688892255
+      name: null
+      lat: 47.549826
+      lon: 13.992697
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/688892255
+      herkunft: osm
+    - id: way/844726427
+      name: null
+      lat: 47.569587
+      lon: 13.83921
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/844726427
+      herkunft: osm
+    - id: way/963410690
+      name: Tauplitzalm Parkplatz
+      lat: 47.593422
+      lon: 13.985147
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/963410690
+      herkunft: osm
     verleih: []
   grundlsee:
     haltestellen:
@@ -180,5 +292,12 @@ gebiete:
       url: null
       fuss_min: 6
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/297610567
+      name: null
+      lat: 47.638842
+      lon: 13.902742
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/297610567
       herkunft: osm
     verleih: []

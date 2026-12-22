@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,55 @@ gebiete:
       url: https://www.openstreetmap.org/way/37090165
       fuss_min: 7
       gebuehr_text: null
+      herkunft: osm
+    - id: way/285741166
+      name: null
+      lat: 46.777368
+      lon: 9.81431
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/285741166
+      herkunft: osm
+    - id: way/285765393
+      name: null
+      lat: 46.720498
+      lon: 9.850068
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/285765393
+      herkunft: osm
+    - id: way/37218526
+      name: null
+      lat: 46.802352
+      lon: 9.834931
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/37218526
+      herkunft: osm
+    - id: way/421860021
+      name: Jägerparkplatz
+      lat: 46.764695
+      lon: 9.889292
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/421860021
+      herkunft: osm
+    - id: way/493054162
+      name: null
+      lat: 46.809396
+      lon: 9.8416
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/493054162
+      herkunft: osm
+    - id: way/954234118
+      name: null
+      lat: 46.824646
+      lon: 9.853585
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/954234118
+      herkunft: osm
+    - id: way/956400298
+      name: null
+      lat: 46.725952
+      lon: 9.848501
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/956400298
       herkunft: osm
     verleih:
     - name: swissrent Paarsenn Sports
@@ -250,5 +299,12 @@ gebiete:
       url: https://www.openstreetmap.org/way/1455963225
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: node/7458994415
+      name: null
+      lat: 46.86079
+      lon: 9.923172
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/7458994415
       herkunft: osm
     verleih: []

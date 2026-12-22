@@ -234,6 +234,20 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/397742004
       herkunft: osm
+    - id: way/374826915
+      name: P2
+      lat: 50.234082
+      lon: 11.439546
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/374826915
+      herkunft: osm
+    - id: way/377872787
+      name: P3
+      lat: 50.233826
+      lon: 11.440216
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/377872787
+      herkunft: osm
   naila:
     parkplaetze:
     - id: way/1465440388

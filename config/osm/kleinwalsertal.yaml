@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -121,6 +121,48 @@ gebiete:
       url: null
       fuss_min: 10
       gebuehr_text: null
+      herkunft: osm
+    - id: way/134467091
+      name: null
+      lat: 47.321547
+      lon: 10.149931
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/134467091
+      herkunft: osm
+    - id: way/141439053
+      name: Parkplatz Sportplatz Au
+      lat: 47.354962
+      lon: 10.165128
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/141439053
+      herkunft: osm
+    - id: way/305261195
+      name: null
+      lat: 47.309142
+      lon: 10.122034
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305261195
+      herkunft: osm
+    - id: way/305261196
+      name: null
+      lat: 47.309227
+      lon: 10.121103
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305261196
+      herkunft: osm
+    - id: way/305261198
+      name: null
+      lat: 47.309712
+      lon: 10.122466
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305261198
+      herkunft: osm
+    - id: way/438332135
+      name: null
+      lat: 47.318387
+      lon: 10.153283
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/438332135
       herkunft: osm
     verleih:
     - name: Sporthaus Edelweiß

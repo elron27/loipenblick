@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -1237,6 +1237,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/769479572
       fuss_min: 10
       gebuehr_text: null
+      herkunft: osm
+    - id: way/389376066
+      name: null
+      lat: 46.427457
+      lon: 7.477767
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/389376066
+      herkunft: osm
+    - id: way/389376067
+      name: null
+      lat: 46.426333
+      lon: 7.476535
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/389376067
       herkunft: osm
     verleih:
     - name: Schweizer Ski- und Snowboard Schule Lenk

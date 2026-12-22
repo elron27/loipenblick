@@ -388,6 +388,13 @@ gebiete:
       fuss_min: 5
       gebuehr_text: null
       herkunft: osm
+    - id: way/1042164527
+      name: Buchacker
+      lat: 47.522494
+      lon: 12.025996
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1042164527
+      herkunft: osm
     verleih:
     - name: Schuler Sports
       lat: 47.540132
@@ -686,5 +693,19 @@ gebiete:
       lon: 12.01977
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/1186598809
+      herkunft: osm
+    - id: node/479189607
+      name: null
+      lat: 47.60826
+      lon: 12.018642
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/479189607
+      herkunft: osm
+    - id: way/140363793
+      name: Parkplatz Mariandlalm
+      lat: 47.605034
+      lon: 12.018355
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/140363793
       herkunft: osm
     verleih: []

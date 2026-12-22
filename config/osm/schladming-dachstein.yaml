@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -26,6 +26,62 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/152057910
+      name: null
+      lat: 47.375805
+      lon: 14.120024
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/152057910
+      herkunft: osm
+    - id: way/231808733
+      name: null
+      lat: 47.56254
+      lon: 14.100505
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/231808733
+      herkunft: osm
+    - id: way/324552738
+      name: null
+      lat: 47.561047
+      lon: 14.082646
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/324552738
+      herkunft: osm
+    - id: way/336971397
+      name: SeeStüberl
+      lat: 47.380178
+      lon: 14.118982
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/336971397
+      herkunft: osm
+    - id: way/364970065
+      name: null
+      lat: 47.404855
+      lon: 14.198541
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/364970065
+      herkunft: osm
+    - id: way/487125732
+      name: null
+      lat: 47.4055
+      lon: 14.197103
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/487125732
+      herkunft: osm
+    - id: way/838617985
+      name: null
+      lat: 47.383876
+      lon: 14.117293
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/838617985
+      herkunft: osm
+    - id: way/994048852
+      name: null
+      lat: 47.383377
+      lon: 14.116064
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/994048852
       herkunft: osm
     verleih: []
   groebminger-land:
@@ -68,6 +124,27 @@ gebiete:
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/292028292
+      name: null
+      lat: 47.457303
+      lon: 13.812043
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/292028292
+      herkunft: osm
+    - id: way/292028293
+      name: null
+      lat: 47.457829
+      lon: 13.811859
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/292028293
+      herkunft: osm
+    - id: way/753734571
+      name: null
+      lat: 47.454282
+      lon: 13.929609
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/753734571
+      herkunft: osm
     verleih: []
   haus-im-ennstal:
     haltestellen:
@@ -100,6 +177,13 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1186900452
+      name: P2 - Parkplatz Singletrack Haus-Aich
+      lat: 47.420199
+      lon: 13.79445
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1186900452
       herkunft: osm
     verleih:
     - name: Ski-Lenz
@@ -174,6 +258,111 @@ gebiete:
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
+    - id: node/14472350839
+      name: null
+      lat: 47.418582
+      lon: 13.682693
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/14472350839
+      herkunft: osm
+    - id: node/2412078910
+      name: null
+      lat: 47.413719
+      lon: 13.699494
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2412078910
+      herkunft: osm
+    - id: way/1013909028
+      name: null
+      lat: 47.424443
+      lon: 13.700611
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1013909028
+      herkunft: osm
+    - id: way/1015236486
+      name: null
+      lat: 47.404057
+      lon: 13.652417
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1015236486
+      herkunft: osm
+    - id: way/1154331386
+      name: null
+      lat: 47.401152
+      lon: 13.68435
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1154331386
+      herkunft: osm
+    - id: way/1307898447
+      name: null
+      lat: 47.417746
+      lon: 13.654061
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1307898447
+      herkunft: osm
+    - id: way/1384346881
+      name: null
+      lat: 47.42399
+      lon: 13.781008
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1384346881
+      herkunft: osm
+    - id: way/149954918
+      name: null
+      lat: 47.425213
+      lon: 13.677605
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/149954918
+      herkunft: osm
+    - id: way/1593517101
+      name: null
+      lat: 47.426427
+      lon: 13.643597
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1593517101
+      herkunft: osm
+    - id: way/1594277844
+      name: null
+      lat: 47.4197
+      lon: 13.654793
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1594277844
+      herkunft: osm
+    - id: way/168308221
+      name: null
+      lat: 47.415667
+      lon: 13.675622
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/168308221
+      herkunft: osm
+    - id: way/172049754
+      name: null
+      lat: 47.413512
+      lon: 13.627707
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/172049754
+      herkunft: osm
+    - id: way/231906489
+      name: null
+      lat: 47.417459
+      lon: 13.675227
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/231906489
+      herkunft: osm
+    - id: way/231991286
+      name: null
+      lat: 47.42309
+      lon: 13.686724
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/231991286
+      herkunft: osm
+    - id: way/364604040
+      name: null
+      lat: 47.425883
+      lon: 13.597704
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/364604040
+      herkunft: osm
     verleih:
     - name: Sportshop Heinz Pitzer
       lat: 47.425595
@@ -238,6 +427,20 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/181492065
+      name: Parkplatz Hinkerbrücke
+      lat: 47.356464
+      lon: 13.700518
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/181492065
+      herkunft: osm
+    - id: way/977013845
+      name: PP Sondlalm
+      lat: 47.337328
+      lon: 13.742746
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/977013845
       herkunft: osm
     verleih:
     - name: Ski-Lenz
