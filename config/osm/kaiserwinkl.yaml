@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/127020580
       fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/12097557702
+      name: null
+      lat: 47.679597
+      lon: 12.447616
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12097557702
+      herkunft: osm
+    - id: way/407633742
+      name: Wanderparkplatz Hutzenalm
+      lat: 47.680217
+      lon: 12.447531
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/407633742
       herkunft: osm
     verleih:
     - name: Nordic Center

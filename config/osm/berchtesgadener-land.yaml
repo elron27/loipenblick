@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -41,6 +41,20 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/5458906697
+      name: null
+      lat: 47.650126
+      lon: 13.060332
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/5458906697
+      herkunft: osm
+    - id: way/1478759517
+      name: null
+      lat: 47.650846
+      lon: 13.058676
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1478759517
       herkunft: osm
     verleih: []
   bischofswiesen:

@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -105,6 +105,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1061060129
       fuss_min: 10
       gebuehr_text: null
+      herkunft: osm
+    - id: way/525165961
+      name: null
+      lat: 47.653795
+      lon: 10.054174
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/525165961
+      herkunft: osm
+    - id: way/919974965
+      name: null
+      lat: 47.652462
+      lon: 10.056612
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/919974965
       herkunft: osm
     verleih: []
   leutkirch:

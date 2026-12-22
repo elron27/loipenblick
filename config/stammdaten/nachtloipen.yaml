@@ -154,12 +154,6 @@ quellen:
         nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
       url: https://www.seefeld.com/de/langlaufen.html
       geprueft_am: '2026-12-22'
-    snowfactory-loipe-seefeld:
-      nachtloipe: false
-      hinweise:
-        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
-      url: https://www.seefeld.com/de/langlaufen.html
-      geprueft_am: '2026-12-22'
     uebungsgelaende-1-beim-seekirchl:
       nachtloipe: false
       hinweise:

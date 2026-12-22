@@ -1,0 +1,557 @@
+# D28: Technik, Schwierigkeit und Beleuchtung aus OpenStreetMap-Wegen, die auf der Strecke der Loipe liegen, erzeugt von
+# scripts/osm_verlauf.py. Nur Fakten, ODbL 1.0, © OpenStreetMap-Mitwirkende. Nicht von Hand aendern.
+herkunft: osm
+quellen:
+  chiemgau-web:
+    chiemgau-web-andi-birnbacher-loipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/549172831
+      geprueft_am: '2026-12-22'
+    chiemgau-web-fuchs-loipe:
+      technik: beides
+      nachtloipe: false
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/471624298
+      geprueft_am: '2026-12-22'
+    chiemgau-web-grashof-loipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/471626865
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-ausserlandloipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/160308418
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-falkensteinloipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/672729655
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-filzenloipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/160308673
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-runde:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/160308418
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-sulzbachloipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/51341005
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-unterlandloipe:
+      technik: beides
+      nachtloipe: false
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/672727402
+      geprueft_am: '2026-12-22'
+    chiemgau-web-loipe-aschafeld-piesenhausen:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/662657735
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-13-rundloipe-winklmoos-alm-klassisch:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/35468317
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-6a-weitsee-loipe-klassisch-skating-5-km:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/666521234
+      geprueft_am: '2026-12-22'
+    chiemgau-web-rundkurs-hammer:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1112266869
+      geprueft_am: '2026-12-22'
+    chiemgau-web-sichernwiese:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/261106869
+      geprueft_am: '2026-12-22'
+    chiemgau-web-sonnen-loipe-1:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/672636618
+      geprueft_am: '2026-12-22'
+    chiemgau-web-uebungsloipe-forstamtswiese-ampel:
+      technik: beides
+      hinweise:
+        technik: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/471632291
+      geprueft_am: '2026-12-22'
+  freudenstadt-loipen:
+    freudenstadt-Nachtloipe:
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/150274321
+      geprueft_am: '2026-12-22'
+  loipenportal:
+    '12045':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/50829326
+      geprueft_am: '2026-12-22'
+    '2006':
+      schwierigkeit: schwer
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/29214325
+      geprueft_am: '2026-12-22'
+    '25984':
+      schwierigkeit: leicht
+      nachtloipe: false
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/921094308
+      geprueft_am: '2026-12-22'
+    '26038':
+      schwierigkeit: leicht
+      nachtloipe: false
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/921094318
+      geprueft_am: '2026-12-22'
+    '26078':
+      schwierigkeit: mittel
+      nachtloipe: false
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/921094319
+      geprueft_am: '2026-12-22'
+    '647':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1013163403
+      geprueft_am: '2026-12-22'
+    '648':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1013378156
+      geprueft_am: '2026-12-22'
+    '650':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1013378156
+      geprueft_am: '2026-12-22'
+    '654':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1069388443
+      geprueft_am: '2026-12-22'
+    '655':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1069388443
+      geprueft_am: '2026-12-22'
+    '659':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/621179063
+      geprueft_am: '2026-12-22'
+    '660':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/260491688
+      geprueft_am: '2026-12-22'
+    '661':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1069388443
+      geprueft_am: '2026-12-22'
+    '672':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/467756567
+      geprueft_am: '2026-12-22'
+    '673':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/469975615
+      geprueft_am: '2026-12-22'
+    '674':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/319623895
+      geprueft_am: '2026-12-22'
+    '684':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/34157764
+      geprueft_am: '2026-12-22'
+    '685':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/50849431
+      geprueft_am: '2026-12-22'
+    '700':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/667875796
+      geprueft_am: '2026-12-22'
+    '708':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1014068488
+      geprueft_am: '2026-12-22'
+    '711':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1021473724
+      geprueft_am: '2026-12-22'
+    '724':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/50829326
+      geprueft_am: '2026-12-22'
+    '725':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1024376897
+      geprueft_am: '2026-12-22'
+    '73':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/29189324
+      geprueft_am: '2026-12-22'
+    '74':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/891462994
+      geprueft_am: '2026-12-22'
+    '759':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1013537477
+      geprueft_am: '2026-12-22'
+    '760':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1013537477
+      geprueft_am: '2026-12-22'
+    '796':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/25964209
+      geprueft_am: '2026-12-22'
+    '797':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52035859
+      geprueft_am: '2026-12-22'
+    '800':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52035859
+      geprueft_am: '2026-12-22'
+  loipenportal-mittelgebirge:
+    '10173':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52047375
+      geprueft_am: '2026-12-22'
+    '10197':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/370963078
+      geprueft_am: '2026-12-22'
+    '10229':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52047375
+      geprueft_am: '2026-12-22'
+    '10230':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52047375
+      geprueft_am: '2026-12-22'
+    '10231':
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/52047375
+      geprueft_am: '2026-12-22'
+    '10259':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/32116435
+      geprueft_am: '2026-12-22'
+    '10261':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/204955630
+      geprueft_am: '2026-12-22'
+    '10287':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/195159282
+      geprueft_am: '2026-12-22'
+    '10289':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/51106524
+      geprueft_am: '2026-12-22'
+    '10291':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/312448142
+      geprueft_am: '2026-12-22'
+    '10308':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/163970942
+      geprueft_am: '2026-12-22'
+    '10314':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/37792873
+      geprueft_am: '2026-12-22'
+    '10315':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/37795393
+      geprueft_am: '2026-12-22'
+    '10341':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/48464363
+      geprueft_am: '2026-12-22'
+    '10351':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/32116168
+      geprueft_am: '2026-12-22'
+    '10365':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/68456199
+      geprueft_am: '2026-12-22'
+    '10396':
+      schwierigkeit: mittel
+      nachtloipe: false
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/229158313
+      geprueft_am: '2026-12-22'
+    '10398':
+      schwierigkeit: leicht
+      nachtloipe: false
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/148855878
+      geprueft_am: '2026-12-22'
+    '10406':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/85251295
+      geprueft_am: '2026-12-22'
+    '10424':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/68456199
+      geprueft_am: '2026-12-22'
+    '10526':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/212913887
+      geprueft_am: '2026-12-22'
+    '10529':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/135904319
+      geprueft_am: '2026-12-22'
+    '10551':
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/37797000
+      geprueft_am: '2026-12-22'
+    '10554':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/50261181
+      geprueft_am: '2026-12-22'
+    '10578':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/299924323
+      geprueft_am: '2026-12-22'
+    '10582':
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/299924323
+      geprueft_am: '2026-12-22'
+    '10770':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/41234895
+      geprueft_am: '2026-12-22'
+    '10803':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1025816232
+      geprueft_am: '2026-12-22'
+    '10811':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1478700116
+      geprueft_am: '2026-12-22'
+    '10816':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1025803293
+      geprueft_am: '2026-12-22'
+    '11029':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/126129789
+      geprueft_am: '2026-12-22'
+    '11030':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/126129789
+      geprueft_am: '2026-12-22'
+    '11031':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/126129789
+      geprueft_am: '2026-12-22'
+    '11037':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/41210236
+      geprueft_am: '2026-12-22'
+    '11038':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/41210236
+      geprueft_am: '2026-12-22'
+    '11050':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/126129789
+      geprueft_am: '2026-12-22'
+    '11051':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/126129789
+      geprueft_am: '2026-12-22'
+    '11461':
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/140758750
+      geprueft_am: '2026-12-22'
+  loipenportal-nordschwarzwald:
+    loipenportal-11451:
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/215254476
+      geprueft_am: '2026-12-22'
+    loipenportal-11558:
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/299575915
+      geprueft_am: '2026-12-22'
+    loipenportal-11562:
+      schwierigkeit: mittel
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/299575915
+      geprueft_am: '2026-12-22'
+    loipenportal-11692:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/35742825
+      geprueft_am: '2026-12-22'

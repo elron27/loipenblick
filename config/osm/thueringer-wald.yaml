@@ -1,0 +1,667 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  tw-alte-ruhl-glasbach:
+    parkplaetze:
+    - id: way/138715341
+      name: null
+      lat: 50.853046
+      lon: 10.405199
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/138715341
+      herkunft: osm
+    - id: way/26439944
+      name: null
+      lat: 50.858717
+      lon: 10.383893
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26439944
+      herkunft: osm
+    - id: way/679671796
+      name: Schützenhaus + Waldbad
+      lat: 50.878326
+      lon: 10.373837
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/679671796
+      herkunft: osm
+  tw-dreiherrenstein:
+    parkplaetze:
+    - id: way/1021849111
+      name: null
+      lat: 50.611612
+      lon: 10.823956
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1021849111
+      herkunft: osm
+    - id: way/1052951442
+      name: Wander- und Loipenparkplatz
+      lat: 50.636818
+      lon: 10.874994
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1052951442
+      herkunft: osm
+    - id: way/1178023193
+      name: Am Bohrstuhl
+      lat: 50.594178
+      lon: 10.857265
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1178023193
+      herkunft: osm
+    - id: way/1178023194
+      name: null
+      lat: 50.59353
+      lon: 10.856226
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1178023194
+      herkunft: osm
+  tw-friedrichroda-tabarz:
+    parkplaetze:
+    - id: way/1145427730
+      name: null
+      lat: 50.829328
+      lon: 10.543797
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1145427730
+      herkunft: osm
+    - id: way/181361448
+      name: null
+      lat: 50.871559
+      lon: 10.514184
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/181361448
+      herkunft: osm
+    - id: way/185411705
+      name: Heuberghaus
+      lat: 50.833001
+      lon: 10.526491
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/185411705
+      herkunft: osm
+    - id: way/26419762
+      name: Kleiner Inselsberg
+      lat: 50.844836
+      lon: 10.482471
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26419762
+      herkunft: osm
+    - id: way/32532650
+      name: null
+      lat: 50.843988
+      lon: 10.48021
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/32532650
+      herkunft: osm
+    - id: way/482038727
+      name: null
+      lat: 50.8764
+      lon: 10.515375
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/482038727
+      herkunft: osm
+  tw-grosser-inselsberg:
+    parkplaetze:
+    - id: way/1067639056
+      name: null
+      lat: 50.850008
+      lon: 10.412428
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1067639056
+      herkunft: osm
+    - id: way/111016760
+      name: null
+      lat: 50.8196
+      lon: 10.46483
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/111016760
+      herkunft: osm
+    - id: way/1247196602
+      name: null
+      lat: 50.832998
+      lon: 10.43009
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1247196602
+      herkunft: osm
+    - id: way/28870924
+      name: null
+      lat: 50.820077
+      lon: 10.463716
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/28870924
+      herkunft: osm
+  tw-haemmerer-ebene-silbersattel:
+    parkplaetze:
+    - id: way/1036247522
+      name: Am Obelisk
+      lat: 50.461314
+      lon: 11.090928
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1036247522
+      herkunft: osm
+    - id: way/126993843
+      name: null
+      lat: 50.393687
+      lon: 11.116389
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/126993843
+      herkunft: osm
+    - id: way/215654257
+      name: null
+      lat: 50.393574
+      lon: 11.117925
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/215654257
+      herkunft: osm
+    - id: way/288852558
+      name: Parkplatz Silbersattel
+      lat: 50.43684
+      lon: 11.14372
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/288852558
+      herkunft: osm
+    - id: way/607474564
+      name: null
+      lat: 50.417686
+      lon: 11.132424
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/607474564
+      herkunft: osm
+  tw-masserberg-schleusegrund:
+    parkplaetze:
+    - id: way/120355173
+      name: null
+      lat: 50.517795
+      lon: 10.964446
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/120355173
+      herkunft: osm
+    - id: way/1282982949
+      name: null
+      lat: 50.515232
+      lon: 10.967286
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1282982949
+      herkunft: osm
+    - id: way/149865270
+      name: null
+      lat: 50.516772
+      lon: 10.966265
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/149865270
+      herkunft: osm
+    - id: way/156362951
+      name: null
+      lat: 50.518298
+      lon: 10.964481
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/156362951
+      herkunft: osm
+    - id: way/258448772
+      name: null
+      lat: 50.512552
+      lon: 10.924728
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/258448772
+      herkunft: osm
+    - id: way/272762955
+      name: Hoher Stock
+      lat: 50.548355
+      lon: 10.941217
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/272762955
+      herkunft: osm
+    - id: way/85399531
+      name: null
+      lat: 50.508078
+      lon: 10.933508
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/85399531
+      herkunft: osm
+    - id: way/946915784
+      name: null
+      lat: 50.507465
+      lon: 10.932298
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/946915784
+      herkunft: osm
+  tw-neue-ausspanne:
+    parkplaetze:
+    - id: way/122022621
+      name: null
+      lat: 50.77062
+      lon: 10.566111
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122022621
+      herkunft: osm
+    - id: way/1251118216
+      name: null
+      lat: 50.790306
+      lon: 10.607097
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1251118216
+      herkunft: osm
+    - id: way/1253624489
+      name: null
+      lat: 50.784016
+      lon: 10.608392
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1253624489
+      herkunft: osm
+    - id: way/185308326
+      name: null
+      lat: 50.784391
+      lon: 10.534575
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/185308326
+      herkunft: osm
+    - id: way/517107042
+      name: null
+      lat: 50.791217
+      lon: 10.608484
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/517107042
+      herkunft: osm
+  tw-neuhaus-oberland:
+    parkplaetze:
+    - id: node/1942556629
+      name: Wanderparkplatz
+      lat: 50.485316
+      lon: 11.097583
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1942556629
+      herkunft: osm
+    - id: node/7846610150
+      name: null
+      lat: 50.473501
+      lon: 11.085966
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/7846610150
+      herkunft: osm
+    - id: way/115083363
+      name: null
+      lat: 50.503892
+      lon: 11.146023
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/115083363
+      herkunft: osm
+    - id: way/116806962
+      name: null
+      lat: 50.475888
+      lon: 11.070308
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/116806962
+      herkunft: osm
+    - id: way/194113514
+      name: null
+      lat: 50.472778
+      lon: 11.08262
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/194113514
+      herkunft: osm
+    - id: way/27041314
+      name: null
+      lat: 50.494158
+      lon: 11.256218
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/27041314
+      herkunft: osm
+    - id: way/305378219
+      name: null
+      lat: 50.496128
+      lon: 11.164534
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/305378219
+      herkunft: osm
+    - id: way/34198955
+      name: null
+      lat: 50.501406
+      lon: 11.145989
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/34198955
+      herkunft: osm
+    - id: way/808505121
+      name: null
+      lat: 50.4926
+      lon: 11.259044
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/808505121
+      herkunft: osm
+  tw-oberhof-schneekopf:
+    parkplaetze:
+    - id: node/1281184070
+      name: null
+      lat: 50.706747
+      lon: 10.696419
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1281184070
+      herkunft: osm
+    - id: node/434477524
+      name: null
+      lat: 50.666507
+      lon: 10.737445
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/434477524
+      herkunft: osm
+    - id: way/131632269
+      name: null
+      lat: 50.705357
+      lon: 10.689673
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/131632269
+      herkunft: osm
+    - id: way/1353712651
+      name: null
+      lat: 50.664541
+      lon: 10.778062
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353712651
+      herkunft: osm
+    - id: way/195554036
+      name: null
+      lat: 50.70826
+      lon: 10.702148
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/195554036
+      herkunft: osm
+    - id: way/318218757
+      name: null
+      lat: 50.703396
+      lon: 10.720117
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/318218757
+      herkunft: osm
+    - id: way/32709687
+      name: null
+      lat: 50.67724
+      lon: 10.790951
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/32709687
+      herkunft: osm
+    - id: way/435699219
+      name: null
+      lat: 50.678008
+      lon: 10.789752
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/435699219
+      herkunft: osm
+    - id: way/48172837
+      name: Parkplatz Grenzadler (LOTTO Thüringen ARENA am Rennsteig)
+      lat: 50.706172
+      lon: 10.693571
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/48172837
+      herkunft: osm
+    - id: way/675702769
+      name: null
+      lat: 50.706376
+      lon: 10.694894
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/675702769
+      herkunft: osm
+  tw-rennsteig-mitte:
+    parkplaetze:
+    - id: node/494597220
+      name: null
+      lat: 50.564813
+      lon: 10.958344
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/494597220
+      herkunft: osm
+    - id: way/113297531
+      name: null
+      lat: 50.582977
+      lon: 10.932538
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/113297531
+      herkunft: osm
+    - id: way/1353710150
+      name: Neustädter Höhe
+      lat: 50.578383
+      lon: 10.93696
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353710150
+      herkunft: osm
+    - id: way/272762955
+      name: Hoher Stock
+      lat: 50.548355
+      lon: 10.941217
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/272762955
+      herkunft: osm
+    - id: way/343892445
+      name: null
+      lat: 50.564836
+      lon: 10.959568
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/343892445
+      herkunft: osm
+    - id: way/345041089
+      name: Am Kokshügel
+      lat: 50.584422
+      lon: 10.927396
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/345041089
+      herkunft: osm
+    - id: way/374862909
+      name: null
+      lat: 50.533111
+      lon: 10.944747
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/374862909
+      herkunft: osm
+    - id: way/47905440
+      name: null
+      lat: 50.609915
+      lon: 10.894121
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/47905440
+      herkunft: osm
+    - id: way/662867900
+      name: null
+      lat: 50.573839
+      lon: 10.938366
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/662867900
+      herkunft: osm
+  tw-ruppberg-knuellfeld:
+    parkplaetze:
+    - id: way/116070589
+      name: Am Ruppberg II
+      lat: 50.685062
+      lon: 10.645898
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/116070589
+      herkunft: osm
+    - id: way/116070591
+      name: Am Ruppberg I
+      lat: 50.685696
+      lon: 10.645492
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/116070591
+      herkunft: osm
+    - id: way/1457134603
+      name: null
+      lat: 50.66521
+      lon: 10.67141
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1457134603
+      herkunft: osm
+    - id: way/307768212
+      name: Am Sportplatz
+      lat: 50.664972
+      lon: 10.672953
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/307768212
+      herkunft: osm
+    - id: way/391941875
+      name: null
+      lat: 50.69529
+      lon: 10.596078
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/391941875
+      herkunft: osm
+  tw-schiefergebirge:
+    parkplaetze:
+    - id: node/13794089764
+      name: null
+      lat: 50.48144
+      lon: 11.298905
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/13794089764
+      herkunft: osm
+    - id: way/1353709848
+      name: null
+      lat: 50.45102
+      lon: 11.409658
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353709848
+      herkunft: osm
+    - id: way/1595153483
+      name: null
+      lat: 50.448042
+      lon: 11.453374
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1595153483
+      herkunft: osm
+    - id: way/168062795
+      name: null
+      lat: 50.450079
+      lon: 11.455363
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/168062795
+      herkunft: osm
+    - id: way/317552770
+      name: null
+      lat: 50.464173
+      lon: 11.529949
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/317552770
+      herkunft: osm
+    - id: way/378227077
+      name: Wanderparkplatz Rodacherbrunn
+      lat: 50.419045
+      lon: 11.527793
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/378227077
+      herkunft: osm
+    - id: way/96310577
+      name: null
+      lat: 50.46182
+      lon: 11.530464
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/96310577
+      herkunft: osm
+  tw-schmiedefeld-suhl:
+    parkplaetze:
+    - id: node/10137986845
+      name: null
+      lat: 50.439305
+      lon: 11.467263
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/10137986845
+      herkunft: osm
+    - id: node/1532683640
+      name: null
+      lat: 50.654268
+      lon: 10.774229
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1532683640
+      herkunft: osm
+    - id: node/6339352345
+      name: null
+      lat: 50.596655
+      lon: 10.795105
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/6339352345
+      herkunft: osm
+    - id: way/131618592
+      name: null
+      lat: 50.656518
+      lon: 10.764586
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131618592
+      herkunft: osm
+    - id: way/1353712096
+      name: null
+      lat: 50.596008
+      lon: 10.78906
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353712096
+      herkunft: osm
+    - id: way/135424868
+      name: Wegscheide
+      lat: 50.614534
+      lon: 10.765541
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/135424868
+      herkunft: osm
+    - id: way/138715341
+      name: null
+      lat: 50.853046
+      lon: 10.405199
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/138715341
+      herkunft: osm
+    - id: way/194749545
+      name: null
+      lat: 50.601673
+      lon: 10.816285
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/194749545
+      herkunft: osm
+    - id: way/194753900
+      name: null
+      lat: 50.601874
+      lon: 10.815588
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/194753900
+      herkunft: osm
+    - id: way/194753909
+      name: null
+      lat: 50.601596
+      lon: 10.814866
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/194753909
+      herkunft: osm
+    - id: way/26439944
+      name: null
+      lat: 50.858717
+      lon: 10.383893
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26439944
+      herkunft: osm
+    - id: way/587741347
+      name: null
+      lat: 50.64621
+      lon: 10.772904
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/587741347
+      herkunft: osm
+    - id: way/696310057
+      name: null
+      lat: 50.637707
+      lon: 10.753938
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/696310057
+      herkunft: osm
+    - id: way/779274524
+      name: Kreuzwege
+      lat: 50.62608
+      lon: 10.78906
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/779274524
+      herkunft: osm
+    - id: way/90171356
+      name: null
+      lat: 50.442478
+      lon: 11.46408
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/90171356
+      herkunft: osm
+    - id: way/926892545
+      name: null
+      lat: 50.596594
+      lon: 10.79154
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/926892545
+      herkunft: osm

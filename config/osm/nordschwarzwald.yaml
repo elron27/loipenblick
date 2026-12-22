@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -25,7 +25,21 @@ gebiete:
       url: https://www.openstreetmap.org/node/8677697282
       fuss_min: 19
       herkunft: osm
-    parkplaetze: []
+    parkplaetze:
+    - id: node/477660925
+      name: Renchtalblick
+      lat: 48.45749
+      lon: 8.257003
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/477660925
+      herkunft: osm
+    - id: way/1417050702
+      name: null
+      lat: 48.374773
+      lon: 8.250694
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1417050702
+      herkunft: osm
     verleih: []
   baiersbronn-seebach:
     haltestellen:
@@ -271,6 +285,20 @@ gebiete:
       fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/1000759512
+      name: null
+      lat: 48.441632
+      lon: 8.39805
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1000759512
+      herkunft: osm
+    - id: way/824482956
+      name: Lauferbrunnen
+      lat: 48.441939
+      lon: 8.396801
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/824482956
+      herkunft: osm
     verleih:
     - name: Skiverleih
       lat: 48.474101
@@ -320,6 +348,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1350911107
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: node/9909991368
+      name: null
+      lat: 48.527327
+      lon: 8.275001
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/9909991368
+      herkunft: osm
+    - id: way/257109903
+      name: Schwimmbad
+      lat: 48.527562
+      lon: 8.27661
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/257109903
       herkunft: osm
     verleih: []
   unterstmatt:

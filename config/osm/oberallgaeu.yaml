@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -107,6 +107,13 @@ gebiete:
       url: https://www.openstreetmap.org/node/8959256213
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1169665626
+      name: null
+      lat: 47.523596
+      lon: 10.237264
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1169665626
       herkunft: osm
     verleih: []
   hoernerdoerfer:
@@ -560,6 +567,13 @@ gebiete:
       fuss_min: 7
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: node/13514431801
+      name: null
+      lat: 47.558962
+      lon: 10.105437
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/13514431801
+      herkunft: osm
     verleih: []
   oberstdorf:
     haltestellen:
@@ -600,6 +614,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/806425256
       fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/282757939
+      name: Lorettostraße 40
+      lat: 47.39795
+      lon: 10.28064
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/282757939
       herkunft: osm
     verleih:
     - name: Alpin Skischule Oberstdorf
@@ -737,6 +758,41 @@ gebiete:
       url: https://www.openstreetmap.org/way/747875450
       fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1020875486
+      name: null
+      lat: 47.48846
+      lon: 10.281388
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1020875486
+      herkunft: osm
+    - id: way/130416370
+      name: Parkplatz Friedhof Burgberg
+      lat: 47.52932
+      lon: 10.290989
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130416370
+      herkunft: osm
+    - id: way/20301008
+      name: null
+      lat: 47.480448
+      lon: 10.289375
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/20301008
+      herkunft: osm
+    - id: way/379618479
+      name: null
+      lat: 47.483463
+      lon: 10.288102
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/379618479
+      herkunft: osm
+    - id: way/541684555
+      name: null
+      lat: 47.497938
+      lon: 10.290679
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/541684555
       herkunft: osm
     verleih:
     - name: Ski und Board Service Horn

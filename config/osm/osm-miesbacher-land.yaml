@@ -1,0 +1,36 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  holzkirchen:
+    parkplaetze:
+    - id: way/49337716
+      name: null
+      lat: 47.88361
+      lon: 11.689182
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/49337716
+      herkunft: osm
+    - id: way/951763906
+      name: null
+      lat: 47.886431
+      lon: 11.688071
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/951763906
+      herkunft: osm
+  warngau:
+    parkplaetze:
+    - id: way/103959979
+      name: null
+      lat: 47.790394
+      lon: 11.76428
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/103959979
+      herkunft: osm
+    - id: way/393621257
+      name: null
+      lat: 47.790072
+      lon: 11.763362
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/393621257
+      herkunft: osm

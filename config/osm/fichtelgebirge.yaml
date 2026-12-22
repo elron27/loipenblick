@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -348,6 +348,41 @@ gebiete:
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: node/1128113104
+      name: null
+      lat: 50.00776
+      lon: 11.829923
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1128113104
+      herkunft: osm
+    - id: node/2015325376
+      name: null
+      lat: 50.010131
+      lon: 11.822367
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/2015325376
+      herkunft: osm
+    - id: way/1300197520
+      name: null
+      lat: 50.013264
+      lon: 11.81471
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1300197520
+      herkunft: osm
+    - id: way/201372008
+      name: null
+      lat: 50.037479
+      lon: 11.83954
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/201372008
+      herkunft: osm
+    - id: way/321974720
+      name: null
+      lat: 50.020012
+      lon: 11.79021
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/321974720
+      herkunft: osm
     verleih: []
   steinwald:
     haltestellen:
@@ -468,6 +503,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/707330385
       fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1297668537
+      name: Wanderparkplatz Weissenstein
+      lat: 49.92552
+      lon: 12.08238
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1297668537
       herkunft: osm
     verleih: []
   waldstein:

@@ -1,0 +1,531 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  sl-altastenberg:
+    parkplaetze:
+    - id: way/182571876
+      name: P4 Westfalenhang II
+      lat: 51.190132
+      lon: 8.463998
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/182571876
+      herkunft: osm
+    - id: way/26383785
+      name: Großes Bildchen
+      lat: 51.201896
+      lon: 8.440766
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/26383785
+      herkunft: osm
+    - id: way/31525393
+      name: null
+      lat: 51.185439
+      lon: 8.478795
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/31525393
+      herkunft: osm
+    - id: way/31525395
+      name: null
+      lat: 51.18588
+      lon: 8.478085
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/31525395
+      herkunft: osm
+    - id: way/419727093
+      name: P1 Kapellenhang
+      lat: 51.186503
+      lon: 8.467189
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/419727093
+      herkunft: osm
+    - id: way/824098515
+      name: P3 Sonnenhang I
+      lat: 51.189675
+      lon: 8.464702
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/824098515
+      herkunft: osm
+  sl-brilon:
+    parkplaetze:
+    - id: way/1293631009
+      name: Wasserbehälter
+      lat: 51.363774
+      lon: 8.569893
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1293631009
+      herkunft: osm
+    - id: way/131119553
+      name: null
+      lat: 51.366014
+      lon: 8.569284
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131119553
+      herkunft: osm
+    - id: way/160507297
+      name: null
+      lat: 51.385737
+      lon: 8.554409
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/160507297
+      herkunft: osm
+    - id: way/298813609
+      name: Wanderparkplatz Schützenhalle Brilon-Wald
+      lat: 51.343441
+      lon: 8.571569
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/298813609
+      herkunft: osm
+    - id: way/355285263
+      name: null
+      lat: 51.371123
+      lon: 8.57247
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/355285263
+      herkunft: osm
+    - id: way/83822808
+      name: null
+      lat: 51.348924
+      lon: 8.575452
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/83822808
+      herkunft: osm
+  sl-girkhausen:
+    parkplaetze:
+    - id: way/228443354
+      name: null
+      lat: 51.128303
+      lon: 8.45192
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/228443354
+      herkunft: osm
+    - id: way/32115581
+      name: Wanderparkplatz Albrechtsplatz
+      lat: 51.138929
+      lon: 8.425733
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/32115581
+      herkunft: osm
+  sl-hohe-bracht:
+    parkplaetze:
+    - id: way/669403248
+      name: Parkplatz Hohe Bracht
+      lat: 51.084155
+      lon: 8.043287
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/669403248
+      herkunft: osm
+  sl-hunau:
+    parkplaetze:
+    - id: node/10568468725
+      name: Parkplatz Hunauspur
+      lat: 51.214506
+      lon: 8.342912
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/10568468725
+      herkunft: osm
+    - id: way/115387915
+      name: null
+      lat: 51.211104
+      lon: 8.327669
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/115387915
+      herkunft: osm
+    - id: way/1435522644
+      name: null
+      lat: 51.211849
+      lon: 8.324185
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1435522644
+      herkunft: osm
+    - id: way/26382265
+      name: null
+      lat: 51.210726
+      lon: 8.336705
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26382265
+      herkunft: osm
+    - id: way/326450747
+      name: null
+      lat: 51.216797
+      lon: 8.348474
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/326450747
+      herkunft: osm
+    - id: way/674288240
+      name: null
+      lat: 51.23571
+      lon: 8.393811
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/674288240
+      herkunft: osm
+    - id: way/73856022
+      name: Luchternbermecke
+      lat: 51.237367
+      lon: 8.399089
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/73856022
+      herkunft: osm
+    - id: way/76866973
+      name: null
+      lat: 51.216069
+      lon: 8.345643
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/76866973
+      herkunft: osm
+    - id: way/76866989
+      name: null
+      lat: 51.216334
+      lon: 8.347848
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/76866989
+      herkunft: osm
+  sl-langewiese:
+    parkplaetze:
+    - id: way/227628234
+      name: null
+      lat: 51.15718
+      lon: 8.461857
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/227628234
+      herkunft: osm
+    - id: way/32115581
+      name: Wanderparkplatz Albrechtsplatz
+      lat: 51.138929
+      lon: 8.425733
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/32115581
+      herkunft: osm
+    - id: way/52047351
+      name: null
+      lat: 51.142172
+      lon: 8.422304
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/52047351
+      herkunft: osm
+  sl-medebach:
+    parkplaetze:
+    - id: way/122265493
+      name: Wanderparkplatz Schlossberg
+      lat: 51.221678
+      lon: 8.613744
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122265493
+      herkunft: osm
+    - id: way/1421216388
+      name: null
+      lat: 51.223616
+      lon: 8.606535
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1421216388
+      herkunft: osm
+    - id: way/222106431
+      name: null
+      lat: 51.222924
+      lon: 8.603903
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/222106431
+      herkunft: osm
+  sl-neuastenberg:
+    parkplaetze:
+    - id: way/319592589
+      name: null
+      lat: 51.172098
+      lon: 8.485623
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/319592589
+      herkunft: osm
+    - id: way/332013911
+      name: null
+      lat: 51.170175
+      lon: 8.481045
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/332013911
+      herkunft: osm
+    - id: way/682203339
+      name: null
+      lat: 51.167794
+      lon: 8.485957
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/682203339
+      herkunft: osm
+  sl-niedersfeld:
+    parkplaetze:
+    - id: way/1346198708
+      name: null
+      lat: 51.257377
+      lon: 8.553586
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1346198708
+      herkunft: osm
+    - id: way/148620047
+      name: null
+      lat: 51.254273
+      lon: 8.556944
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/148620047
+      herkunft: osm
+  sl-pastorenwiese:
+    parkplaetze:
+    - id: way/201994217
+      name: Pastorenwiese
+      lat: 51.105394
+      lon: 8.552028
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/201994217
+      herkunft: osm
+    - id: way/48475933
+      name: null
+      lat: 51.139932
+      lon: 8.538109
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/48475933
+      herkunft: osm
+  sl-rhein-weser-turm:
+    parkplaetze:
+    - id: way/267261895
+      name: null
+      lat: 51.072677
+      lon: 8.197729
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/267261895
+      herkunft: osm
+  sl-rothaarloipe:
+    parkplaetze:
+    - id: way/1564936086
+      name: null
+      lat: 51.102377
+      lon: 8.282392
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1564936086
+      herkunft: osm
+    - id: way/279428564
+      name: null
+      lat: 51.13266
+      lon: 8.370328
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/279428564
+      herkunft: osm
+    - id: way/32115581
+      name: Wanderparkplatz Albrechtsplatz
+      lat: 51.138929
+      lon: 8.425733
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/32115581
+      herkunft: osm
+    - id: way/330827497
+      name: Parkplatz "Tor zum Rothaarsteig“
+      lat: 51.103082
+      lon: 8.283434
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/330827497
+      herkunft: osm
+    - id: way/52047351
+      name: null
+      lat: 51.142172
+      lon: 8.422304
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/52047351
+      herkunft: osm
+    - id: way/904508123
+      name: null
+      lat: 51.130791
+      lon: 8.368721
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/904508123
+      herkunft: osm
+  sl-westfeld-ohlenbach:
+    parkplaetze:
+    - id: node/13745508741
+      name: Burg Nordenau
+      lat: 51.178529
+      lon: 8.427884
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/13745508741
+      herkunft: osm
+    - id: way/1315113329
+      name: null
+      lat: 51.17594
+      lon: 8.424056
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1315113329
+      herkunft: osm
+    - id: way/1435280688
+      name: null
+      lat: 51.19328
+      lon: 8.430754
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1435280688
+      herkunft: osm
+    - id: way/228443356
+      name: Wanderparkplatz Ennest
+      lat: 51.146578
+      lon: 8.425229
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/228443356
+      herkunft: osm
+    - id: way/267992410
+      name: null
+      lat: 51.161149
+      lon: 8.418044
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/267992410
+      herkunft: osm
+    - id: way/31525393
+      name: null
+      lat: 51.185439
+      lon: 8.478795
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/31525393
+      herkunft: osm
+    - id: way/31525395
+      name: null
+      lat: 51.18588
+      lon: 8.478085
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/31525395
+      herkunft: osm
+    - id: way/32116824
+      name: null
+      lat: 51.156533
+      lon: 8.430701
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/32116824
+      herkunft: osm
+    - id: way/325958749
+      name: null
+      lat: 51.178991
+      lon: 8.432056
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/325958749
+      herkunft: osm
+    - id: way/709673338
+      name: null
+      lat: 51.170305
+      lon: 8.436718
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/709673338
+      herkunft: osm
+    - id: way/817940943
+      name: null
+      lat: 51.161036
+      lon: 8.449206
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/817940943
+      herkunft: osm
+    - id: way/817995369
+      name: null
+      lat: 51.167026
+      lon: 8.441898
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/817995369
+      herkunft: osm
+  sl-willingen:
+    parkplaetze:
+    - id: node/13584389618
+      name: Parkplatz Skywalk & Mühlenkopfschanze – Talstation (kostenlos)
+      lat: 51.274863
+      lon: 8.61691
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/13584389618
+      herkunft: osm
+    - id: node/7620227335
+      name: null
+      lat: 51.278364
+      lon: 8.619228
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/7620227335
+      herkunft: osm
+    - id: way/105250430
+      name: null
+      lat: 51.278751
+      lon: 8.620643
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/105250430
+      herkunft: osm
+    - id: way/1353959705
+      name: null
+      lat: 51.273987
+      lon: 8.656252
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353959705
+      herkunft: osm
+    - id: way/196355183
+      name: null
+      lat: 51.273424
+      lon: 8.654134
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/196355183
+      herkunft: osm
+  sl-winterberg:
+    parkplaetze:
+    - id: node/1142797697
+      name: null
+      lat: 51.199008
+      lon: 8.525666
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1142797697
+      herkunft: osm
+    - id: way/1353755635
+      name: Parkplatz P6
+      lat: 51.199212
+      lon: 8.523398
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353755635
+      herkunft: osm
+    - id: way/1368041692
+      name: null
+      lat: 51.206036
+      lon: 8.531308
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1368041692
+      herkunft: osm
+    - id: way/201935174
+      name: null
+      lat: 51.19231
+      lon: 8.521062
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/201935174
+      herkunft: osm
+    - id: way/270436742
+      name: null
+      lat: 51.200813
+      lon: 8.524893
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/270436742
+      herkunft: osm
+    - id: way/278778657
+      name: Parkplatz P5
+      lat: 51.184823
+      lon: 8.490497
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/278778657
+      herkunft: osm
+    - id: way/284326684
+      name: null
+      lat: 51.186044
+      lon: 8.487526
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/284326684
+      herkunft: osm
+    - id: way/29164362
+      name: null
+      lat: 51.187161
+      lon: 8.505033
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/29164362
+      herkunft: osm
+    - id: way/292737438
+      name: Pavillion
+      lat: 51.191666
+      lon: 8.51866
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/292737438
+      herkunft: osm
+    - id: way/51426696
+      name: Großraumparkplatz P3
+      lat: 51.186623
+      lon: 8.50145
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/51426696
+      herkunft: osm
