@@ -161,6 +161,27 @@ gebiete:
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/256770745
+      name: null
+      lat: 47.64421
+      lon: 11.747385
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/256770745
+      herkunft: osm
+    - id: way/256897947
+      name: null
+      lat: 47.647614
+      lon: 11.746584
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/256897947
+      herkunft: osm
+    - id: way/257026912
+      name: null
+      lat: 47.655111
+      lon: 11.748706
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/257026912
+      herkunft: osm
     verleih: []
   rottach-egern:
     haltestellen:
@@ -201,6 +222,13 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: null
+      herkunft: osm
+    - id: way/110463668
+      name: Wallbergbahn Großraumparkplatz
+      lat: 47.676284
+      lon: 11.778591
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/110463668
       herkunft: osm
     verleih:
     - name: Skiverleih
@@ -253,3 +281,19 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  waakirchen:
+    parkplaetze:
+    - id: way/175330514
+      name: Josef-Aichler-Platz
+      lat: 47.790239
+      lon: 11.685837
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/175330514
+      herkunft: osm
+    - id: way/473767969
+      name: null
+      lat: 47.794983
+      lon: 11.684265
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/473767969
+      herkunft: osm

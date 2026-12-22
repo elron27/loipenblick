@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -122,6 +122,13 @@ gebiete:
       fuss_min: 6
       gebuehr_text: null
       herkunft: osm
+    - id: way/99182614
+      name: null
+      lat: 47.424944
+      lon: 11.752193
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/99182614
+      herkunft: osm
     verleih:
     - name: Busslehner Sports
       lat: 47.511731
@@ -243,6 +250,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/292223494
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/815729671
+      name: null
+      lat: 47.332622
+      lon: 11.661107
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/815729671
       herkunft: osm
     verleih: []
   steinberg-rofan:

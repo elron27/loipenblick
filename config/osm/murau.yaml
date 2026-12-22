@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -29,7 +29,14 @@ gebiete:
     verleih: []
   lachtal:
     haltestellen: []
-    parkplaetze: []
+    parkplaetze:
+    - id: way/759379821
+      name: null
+      lat: 47.251197
+      lon: 14.366935
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/759379821
+      herkunft: osm
     verleih: []
   murau-stadt:
     haltestellen:
@@ -70,6 +77,27 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1467521750
+      name: null
+      lat: 47.113392
+      lon: 14.161268
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1467521750
+      herkunft: osm
+    - id: way/538294707
+      name: null
+      lat: 47.060792
+      lon: 14.245068
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/538294707
+      herkunft: osm
+    - id: way/604272189
+      name: null
+      lat: 47.109912
+      lon: 14.161176
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/604272189
       herkunft: osm
     verleih: []
   muehlen:
@@ -153,6 +181,27 @@ gebiete:
       fuss_min: 9
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: node/815845288
+      name: null
+      lat: 47.074413
+      lon: 14.055521
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/815845288
+      herkunft: osm
+    - id: way/466830401
+      name: null
+      lat: 47.103586
+      lon: 14.079626
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/466830401
+      herkunft: osm
+    - id: way/211098799
+      name: null
+      lat: 47.099371
+      lon: 14.084585
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/211098799
+      herkunft: osm
     verleih: []
   st-peter-am-kammersberg:
     haltestellen: []
@@ -183,5 +232,19 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/237595027
+      name: null
+      lat: 46.923209
+      lon: 15.01635
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/237595027
+      herkunft: osm
+    - id: way/237595030
+      name: null
+      lat: 46.923541
+      lon: 15.017012
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/237595030
       herkunft: osm
     verleih: []

@@ -163,8 +163,33 @@ def _eigene_lage(l: Loipe) -> tuple[float | None, float | None]:
     return (None, None) if von and von != "quelle" else (l.lat, l.lon)
 
 
+GEBUEHR_NAH_KM = 1.0  # so weit darf ein zusaetzlicher Parkplatz mit bekannter Gebuehr von der Loipe weg sein
+
+
 def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
             gebiet_osm: list[dict] | None = None) -> list[dict]:
+    """Parkplaetze einer Loipe. Nennt keiner davon eine Gebuehr, kommt der naechste OSM-Parkplatz des Gebiets dazu, bei dem
+    sie bekannt ist (hoechstens GEBUEHR_NAH_KM neben der Loipe; ohne bekannte Lage der Loipe irgendeiner des Gebiets), gekennzeichnet als
+    "im Gebiet"."""
+    liste = _parken_ohne_ersatz(d, punkte, gebiet, osm_parkplaetze, gebiet_osm)
+    if not liste or any(p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in liste):
+        return liste
+    ziele = [(q[0], q[1]) for q in ([x for l in punkte for x in l] if punkte and isinstance(punkte[0][0], list) else punkte or [])]
+    if d["lat"] is not None:
+        ziele.append((d["lat"], d["lon"]))
+    nah = [(min((osm.km((p["lat"], p["lon"]), q) for q in ziele), default=0.0), p) for p in gebiet_osm or [] if p.get("gebuehr_text")]
+    nah = [x for x in nah if x[0] <= GEBUEHR_NAH_KM]
+    return liste + ([_im_gebiet(min(nah, key=lambda x: (x[0], x[1]["lat"], x[1]["lon"]))[1])] if nah else [])
+
+
+def _im_gebiet(p: dict) -> dict:
+    return {"name": p.get("name") or "Parkplatz im Gebiet", "lat": p["lat"], "lon": p["lon"],
+            "gebuehr_text": p.get("gebuehr_text"), "entfernung_m": None, "fuss_min": p.get("fuss_min"),
+            "im_gebiet": True, "quelle": osm.QUELLE, "url": None}
+
+
+def _parken_ohne_ersatz(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[dict],
+                        gebiet_osm: list[dict] | None = None) -> list[dict]:
     """P39: Parkplaetze an dieser Loipe, der naechste zuerst. Von Hand recherchierte (config/gebiete.yaml) gehen vor;
     nur wenn keiner in der Naehe liegt, kommen oeffentliche Parkplaetze aus OpenStreetMap am Loipenstart dazu."""
     start = None
@@ -188,10 +213,7 @@ def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[
         return bei
     # D28: ohne Parkplatz am Loipenstart die OSM-Parkplaetze des Gebiets (config/osm), die naechsten zur Strecke zuerst,
     # ehrlich als "im Gebiet" gekennzeichnet
-    return [{"name": p.get("name") or "Parkplatz im Gebiet", "lat": p["lat"], "lon": p["lon"],
-             "gebuehr_text": p.get("gebuehr_text"), "entfernung_m": None, "fuss_min": p.get("fuss_min"),
-             "im_gebiet": True, "quelle": osm.QUELLE, "url": None}
-            for p in sorted(gebiet_osm, key=lambda x: (_abstand_zur_loipe(x, start, punkte), x.get("fuss_min") is None,
+    return [_im_gebiet(p) for p in sorted(gebiet_osm, key=lambda x: (_abstand_zur_loipe(x, start, punkte), x.get("fuss_min") is None,
                                                        x.get("fuss_min") or 0))][:osm.PARK_MAX]
 
 

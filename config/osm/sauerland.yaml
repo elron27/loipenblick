@@ -46,6 +46,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/824098515
       herkunft: osm
+    - id: way/839916180
+      name: null
+      lat: 51.196039
+      lon: 8.469681
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/839916180
+      herkunft: osm
   sl-brilon:
     parkplaetze:
     - id: way/1293631009
@@ -89,6 +96,20 @@ gebiete:
       lon: 8.575452
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/83822808
+      herkunft: osm
+    - id: way/1121892727
+      name: null
+      lat: 51.380065
+      lon: 8.576505
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1121892727
+      herkunft: osm
+    - id: way/131119554
+      name: null
+      lat: 51.370276
+      lon: 8.550316
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131119554
       herkunft: osm
   sl-girkhausen:
     parkplaetze:
@@ -180,6 +201,20 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/76866989
       herkunft: osm
+    - id: way/576086364
+      name: null
+      lat: 51.246161
+      lon: 8.393084
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/576086364
+      herkunft: osm
+    - id: way/302260770
+      name: Unterm Nonnenstein
+      lat: 51.227756
+      lon: 8.394608
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/302260770
+      herkunft: osm
   sl-langewiese:
     parkplaetze:
     - id: way/227628234
@@ -202,6 +237,13 @@ gebiete:
       lon: 8.422304
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/52047351
+      herkunft: osm
+    - id: way/817940945
+      name: null
+      lat: 51.161266
+      lon: 8.449702
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/817940945
       herkunft: osm
   sl-medebach:
     parkplaetze:
@@ -249,6 +291,13 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/682203339
       herkunft: osm
+    - id: way/35105299
+      name: Kahler Asten P1
+      lat: 51.1797
+      lon: 8.489505
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/35105299
+      herkunft: osm
   sl-niedersfeld:
     parkplaetze:
     - id: way/1346198708
@@ -289,6 +338,13 @@ gebiete:
       lon: 8.197729
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/267261895
+      herkunft: osm
+    - id: way/330827497
+      name: Parkplatz "Tor zum Rothaarsteig“
+      lat: 51.103082
+      lon: 8.283434
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/330827497
       herkunft: osm
   sl-rothaarloipe:
     parkplaetze:
@@ -333,6 +389,13 @@ gebiete:
       lon: 8.368721
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/904508123
+      herkunft: osm
+    - id: way/29694855
+      name: Kühhude
+      lat: 51.115945
+      lon: 8.38105
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/29694855
       herkunft: osm
   sl-westfeld-ohlenbach:
     parkplaetze:
@@ -420,6 +483,27 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/817995369
       herkunft: osm
+    - id: way/345949926
+      name: null
+      lat: 51.176026
+      lon: 8.424209
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/345949926
+      herkunft: osm
+    - id: way/817940944
+      name: null
+      lat: 51.161148
+      lon: 8.44946
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/817940944
+      herkunft: osm
+    - id: way/817940945
+      name: null
+      lat: 51.161266
+      lon: 8.449702
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/817940945
+      herkunft: osm
   sl-willingen:
     parkplaetze:
     - id: node/13584389618
@@ -456,6 +540,13 @@ gebiete:
       lon: 8.654134
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/196355183
+      herkunft: osm
+    - id: way/392890597
+      name: null
+      lat: 51.273421
+      lon: 8.64085
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/392890597
       herkunft: osm
   sl-winterberg:
     parkplaetze:
@@ -528,4 +619,18 @@ gebiete:
       lon: 8.50145
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/51426696
+      herkunft: osm
+    - id: node/1800320613
+      name: null
+      lat: 51.206481
+      lon: 8.530772
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1800320613
+      herkunft: osm
+    - id: way/149917193
+      name: null
+      lat: 51.206079
+      lon: 8.532015
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/149917193
       herkunft: osm

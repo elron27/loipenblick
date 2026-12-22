@@ -5,50 +5,43 @@ quellen:
     fall-vorderri:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     hinterri-eng:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     lenggries-rundkurs:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     lenggries-schlegldorf:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     lenggries-schlegldorf-arzbach:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     lenggries-schwarzenbachtal:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
     vorderri-wallgau:
       nachtloipe: false
       hinweise:
-        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
-          beleuchtet
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als beleuchtet
       url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
       geprueft_am: '2026-12-22'
   seefeld:
@@ -189,4 +182,307 @@ quellen:
       hinweise:
         nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
       url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+  alpenwelt-karwendel:
+    a-langlaufen-auf-der-genussloipe-bei-kruen:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-hofgartenloipe:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-dorfrunde-oberfeld:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-loipe-zwischen-klaiskaltenbrunn-gerold:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-panoramaloipe-bei-kruen:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-dem-rundkurs-klaiskaltenbrunn:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-sonnenloipe-in-kruen:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-im-riedboden-bei-mittenwald:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-genussloipe-in-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-isarloipe-bei-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-kanadaloipe-in-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-magdalena-neuner-loipe-in-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-panoramaloipe-in-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+    a-langlaufen-auf-der-sonnenloipe-in-wallgau:
+      hinweise:
+        nachtloipe: die Alpenwelt Karwendel führt nur die Sprint- und Nachtloipe Krün als Nachtloipe
+      nachtloipe: false
+      url: https://www.alpenwelt-karwendel.de/langlaufen
+      geprueft_am: '2026-12-22'
+  chiemgau-web:
+    chiemgau-web-dorfloipe:
+      hinweise:
+        nachtloipe: inzell.de nennt nur die Loipe am Campingplatz als Nachtloipe
+      nachtloipe: false
+      url: https://www.inzell.de/langlaufen
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-schulloipe:
+      hinweise:
+        nachtloipe: inzell.de nennt nur die Loipe am Campingplatz als Nachtloipe
+      nachtloipe: false
+      url: https://www.inzell.de/langlaufen
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-seeloipe:
+      hinweise:
+        nachtloipe: inzell.de nennt nur die Loipe am Campingplatz als Nachtloipe
+      nachtloipe: false
+      url: https://www.inzell.de/langlaufen
+      geprueft_am: '2026-12-22'
+    chiemgau-web-inzell-oberlandloipe:
+      hinweise:
+        nachtloipe: inzell.de nennt nur die Loipe am Campingplatz als Nachtloipe
+      nachtloipe: false
+      url: https://www.inzell.de/langlaufen
+      geprueft_am: '2026-12-22'
+    chiemgau-web-anschlussloipe-dreiseengebiet-klassischskating-2-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-aufstiegsloipe-seegatterl-winklmoos-alm:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-grenzland-loipe:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nordic-plus:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nordic-plus-variante-1-sport-genuss:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nordic-plus-variante-2-sport-bronze:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nordic-plus-variante-3-sport-silber:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nordic-plus-variante-4-sport-gold:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-1-wellness-loipe:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-10-loferau-loipe-skating-3-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-11-blindau-loipe-skating:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-14-loipe-moarlack:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-15-wildalm-klassisch-10km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-16-skating-winklmoos-alm:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-zwei-laender-loipe-klassisch-skating-5-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-3-winterwald-loipe:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-4-aktiv-loipe:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-6-chiemgau-loipe-klassisch-skating-24-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-12-panorama-loipe-hemmersuppenalm-skating-10-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-12-panorama-loipe-kurz-hemmersuppenalm-skating-5-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-8-panorama-loipe-hemmersuppenalm-klassisch-10-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr8a-panorama-loipe-kurz-hemmersuppenalm-klassisch-5km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-nr-5-romantik-loipe-klassisch-skating-8-km:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+    chiemgau-web-sonnen-loipe:
+      hinweise:
+        nachtloipe: Loipenplan Reit im Winkl nennt Flutlicht nur im Stadionbereich
+      nachtloipe: false
+      url: https://www.reitimwinkl.de/fileadmin/reitimwinkl/Dateien_Tourist_Info_Seite/Loipenplan.pdf
+      geprueft_am: '2026-12-22'
+  dolomiti-nordicski:
+    dns_121704429:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704452:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704439:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704440:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704437:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704446:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704436:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
+      geprueft_am: '2026-12-22'
+    dns_121704442:
+      hinweise:
+        nachtloipe: Dolomiti NordicSki nennt nur die Loipe Padola - Valgrande als beleuchtet
+      nachtloipe: false
+      url: https://www.dolomitinordicski.com/de/regionen/comelico
       geprueft_am: '2026-12-22'

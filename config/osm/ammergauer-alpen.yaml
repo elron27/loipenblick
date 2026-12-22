@@ -378,4 +378,11 @@ gebiete:
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm
+    - id: way/901190837
+      name: null
+      lat: 47.663784
+      lon: 11.024123
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/901190837
+      herkunft: osm
     verleih: []

@@ -252,6 +252,8 @@ class OpenDataHubAdapter:
             ziel = _punkt(e, "arrivalpoint")
             if ziel:
                 d.rundkurs = _abstand_km(pos, ziel) < 0.1
+            elif _punkt(e, "startingandarrivalpoint") and "verbindung" not in name.lower():
+                d.rundkurs = True  # die LTS fuehrt einen gemeinsamen Start- und Zielpunkt, sonst stehen dort zwei Punkte
             tags = {t.get("Id") for t in e.get("LTSTags") or []}
             d.technik = next((t for k, t in TECHNIK_TAG.items() if k in tags), Technik.UNBEKANNT)
             farben = {t.get("Id") for t in e.get("ODHTags") or []} & FARBE_TAG.keys()

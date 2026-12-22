@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -628,5 +628,33 @@ gebiete:
       url: https://www.openstreetmap.org/way/184877437
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1360226894
+      name: null
+      lat: 46.501587
+      lon: 6.177728
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1360226894
+      herkunft: osm
+    - id: way/371736261
+      name: null
+      lat: 46.454671
+      lon: 6.111655
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/371736261
+      herkunft: osm
+    - id: way/59985407
+      name: Parking de la Givrine
+      lat: 46.454645
+      lon: 6.10803
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/59985407
+      herkunft: osm
+    - id: way/60089769
+      name: null
+      lat: 46.49801
+      lon: 6.168802
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/60089769
       herkunft: osm
     verleih: []

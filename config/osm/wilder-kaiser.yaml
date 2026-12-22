@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -113,6 +113,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/609602051
       fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1011752345
+      name: Parkplatz West
+      lat: 47.514499
+      lon: 12.297972
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1011752345
       herkunft: osm
     verleih:
     - name: Schischule Schwaiger

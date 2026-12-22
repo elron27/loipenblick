@@ -31,3 +31,16 @@ def test_d28_handparkplatz_mit_gebuehr_unbekannt_gilt_als_ohne_angabe():
     p = SimpleNamespace(name="P1", lat=47.0, lon=11.0, gebuehr_eur_tag=None, gebuehr_text="unbekannt", quelle_url=None,
                         koordinate_geschaetzt=False)
     assert _parken({"lat": None, "lon": None}, None, SimpleNamespace(parkplaetze=[p]), [], None)[0]["gebuehr_text"] is None
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_parkplatz_mit_bekannter_gebuehr_kommt_dazu_wenn_er_nah_ist():
+    gebiet = SimpleNamespace(parkplaetze=[])
+    start = {"id": "node/1", "name": "Am Start", "lat": 47.1, "lon": 11.1, "gebuehr_text": None}
+    nah = {"name": "Halle", "lat": 47.106, "lon": 11.1, "gebuehr_text": "kostenlos laut OpenStreetMap"}
+    fern = {"name": "Fern", "lat": 47.12, "lon": 11.1, "gebuehr_text": "kostenlos laut OpenStreetMap"}
+    d = {"lat": 47.1, "lon": 11.1}
+    p = _parken(d, None, gebiet, [start], [fern, nah])
+    assert [x["name"] for x in p] == ["Am Start", "Halle"] and p[1]["im_gebiet"]
+    assert [x["name"] for x in _parken(d, None, gebiet, [start], [fern])] == ["Am Start"]
+    assert [x["name"] for x in _parken(d, None, gebiet, [{**start, "gebuehr_text": "kostenlos"}], [nah])] == ["Am Start"]

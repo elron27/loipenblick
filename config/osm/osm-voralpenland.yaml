@@ -36,3 +36,39 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/40274413
       herkunft: osm
+  osm-baierbrunn:
+    parkplaetze:
+    - id: way/435191255
+      name: null
+      lat: 48.018312
+      lon: 11.479014
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/435191255
+      herkunft: osm
+  osm-hohenkirchen-siegertsbrunn:
+    parkplaetze:
+    - id: way/466388690
+      name: null
+      lat: 48.018466
+      lon: 11.733051
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/466388690
+      herkunft: osm
+  osm-sauerlach:
+    parkplaetze:
+    - id: way/680762736
+      name: null
+      lat: 48.01175
+      lon: 11.593325
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/680762736
+      herkunft: osm
+  osm-lauterbach:
+    parkplaetze:
+    - id: way/743142723
+      name: null
+      lat: 47.702044
+      lon: 10.861987
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/743142723
+      herkunft: osm

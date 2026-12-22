@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,34 @@ gebiete:
       url: https://www.openstreetmap.org/way/51571942
       fuss_min: 4
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1074703904
+      name: null
+      lat: 47.405172
+      lon: 11.798066
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1074703904
+      herkunft: osm
+    - id: way/303152488
+      name: Pendlerparkplatz  Zillertal - Wiesing
+      lat: 47.402724
+      lon: 11.804787
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/303152488
+      herkunft: osm
+    - id: way/316091974
+      name: null
+      lat: 47.409858
+      lon: 11.839669
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/316091974
+      herkunft: osm
+    - id: way/38526470
+      name: null
+      lat: 47.416852
+      lon: 11.87715
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/38526470
       herkunft: osm
     verleih:
     - name: Schischule und Schiverleih Kostenzer
@@ -266,6 +294,55 @@ gebiete:
       url: https://www.openstreetmap.org/way/133390137
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: node/11265004287
+      name: null
+      lat: 47.365211
+      lon: 12.055297
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/11265004287
+      herkunft: osm
+    - id: way/1100654609
+      name: null
+      lat: 47.428549
+      lon: 12.026745
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1100654609
+      herkunft: osm
+    - id: way/118423844
+      name: null
+      lat: 47.408746
+      lon: 12.037095
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/118423844
+      herkunft: osm
+    - id: way/1238646147
+      name: null
+      lat: 47.369787
+      lon: 12.05469
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1238646147
+      herkunft: osm
+    - id: way/126150353
+      name: P2
+      lat: 47.432569
+      lon: 12.150804
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/126150353
+      herkunft: osm
+    - id: way/1441865818
+      name: null
+      lat: 47.4321
+      lon: 12.152098
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1441865818
+      herkunft: osm
+    - id: way/477623413
+      name: null
+      lat: 47.45198
+      lon: 12.104105
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/477623413
       herkunft: osm
     verleih:
     - name: Skischule Kurz

@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -34,6 +34,13 @@ gebiete:
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm
+    - id: node/1781386562
+      name: null
+      lat: 47.505176
+      lon: 15.871556
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1781386562
+      herkunft: osm
     verleih: []
   wildalpen:
     haltestellen:
@@ -67,5 +74,19 @@ gebiete:
       url: null
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/625631008
+      name: null
+      lat: 47.64552
+      lon: 14.933491
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/625631008
+      herkunft: osm
+    - id: way/625631014
+      name: null
+      lat: 47.644954
+      lon: 14.939876
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/625631014
       herkunft: osm
     verleih: []

@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -65,6 +65,27 @@ gebiete:
       url: https://www.openstreetmap.org/node/1695101655
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: way/198736730
+      name: null
+      lat: 47.450394
+      lon: 12.251167
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/198736730
+      herkunft: osm
+    - id: way/220514950
+      name: Infopoint TVB Kitzbueheler Alpen
+      lat: 47.433085
+      lon: 12.200762
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/220514950
+      herkunft: osm
+    - id: way/230699570
+      name: null
+      lat: 47.445861
+      lon: 12.312839
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/230699570
       herkunft: osm
     verleih:
     - name: Snowsports
@@ -140,6 +161,34 @@ gebiete:
       url: https://www.openstreetmap.org/way/53376781
       fuss_min: 4
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/1232100164
+      name: null
+      lat: 47.508119
+      lon: 11.979989
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1232100164
+      herkunft: osm
+    - id: way/1042164527
+      name: Buchacker
+      lat: 47.522494
+      lon: 12.025996
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1042164527
+      herkunft: osm
+    - id: way/126150353
+      name: P2
+      lat: 47.432569
+      lon: 12.150804
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/126150353
+      herkunft: osm
+    - id: way/1441865818
+      name: null
+      lat: 47.4321
+      lon: 12.152098
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1441865818
       herkunft: osm
     verleih: []
   jochberg:
@@ -295,6 +344,13 @@ gebiete:
       fuss_min: 10
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/1081621118
+      name: null
+      lat: 47.457995
+      lon: 12.373619
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1081621118
+      herkunft: osm
     verleih:
     - name: Stailerai
       lat: 47.496181
@@ -440,6 +496,83 @@ gebiete:
       fuss_min: 4
       gebuehr_text: null
       herkunft: osm
+    - id: node/2427814397
+      name: null
+      lat: 47.507855
+      lon: 12.59579
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2427814397
+      herkunft: osm
+    - id: way/100816264
+      name: null
+      lat: 47.530255
+      lon: 12.573728
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/100816264
+      herkunft: osm
+    - id: way/106048893
+      name: null
+      lat: 47.501755
+      lon: 12.571909
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/106048893
+      herkunft: osm
+    - id: way/220705015
+      name: Gemeindeamt Waidring
+      lat: 47.584814
+      lon: 12.568179
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/220705015
+      herkunft: osm
+    - id: way/223321178
+      name: null
+      lat: 47.490594
+      lon: 12.529338
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/223321178
+      herkunft: osm
+    - id: way/314584810
+      name: null
+      lat: 47.477279
+      lon: 12.543809
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/314584810
+      herkunft: osm
+    - id: way/321480093
+      name: null
+      lat: 47.476709
+      lon: 12.611682
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/321480093
+      herkunft: osm
+    - id: way/45396321
+      name: null
+      lat: 47.468203
+      lon: 12.551821
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/45396321
+      herkunft: osm
+    - id: way/527242686
+      name: null
+      lat: 47.498523
+      lon: 12.567915
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/527242686
+      herkunft: osm
+    - id: way/720330752
+      name: null
+      lat: 47.512612
+      lon: 12.585336
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/720330752
+      herkunft: osm
+    - id: way/772946297
+      name: null
+      lat: 47.472504
+      lon: 12.5471
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/772946297
+      herkunft: osm
     verleih:
     - name: Koglersport
       lat: 47.467708
@@ -569,6 +702,13 @@ gebiete:
       url: https://www.openstreetmap.org/node/3074629456
       fuss_min: 5
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/236685718
+      name: Grießbachklamm Parkplatz I
+      lat: 47.580447
+      lon: 12.492067
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/236685718
       herkunft: osm
     verleih:
     - name: Stailerai

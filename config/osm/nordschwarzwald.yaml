@@ -40,6 +40,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/1417050702
       herkunft: osm
+    - id: node/4867724257
+      name: null
+      lat: 48.413153
+      lon: 8.244789
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/4867724257
+      herkunft: osm
     verleih: []
   baiersbronn-seebach:
     haltestellen:
@@ -96,6 +103,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/206200516
       fuss_min: 10
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/382027678
+      name: null
+      lat: 48.581444
+      lon: 8.22196
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/382027678
       herkunft: osm
     verleih:
     - name: Hoffmann
@@ -299,6 +313,20 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/824482956
       herkunft: osm
+    - id: way/58699669
+      name: null
+      lat: 48.629325
+      lon: 8.207281
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/58699669
+      herkunft: osm
+    - id: way/912621547
+      name: null
+      lat: 48.44541
+      lon: 8.400518
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/912621547
+      herkunft: osm
     verleih:
     - name: Skiverleih
       lat: 48.474101
@@ -362,6 +390,13 @@ gebiete:
       lon: 8.27661
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/257109903
+      herkunft: osm
+    - id: way/1092482104
+      name: null
+      lat: 48.53198
+      lon: 8.28481
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1092482104
       herkunft: osm
     verleih: []
   unterstmatt:

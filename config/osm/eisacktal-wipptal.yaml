@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -42,6 +42,20 @@ gebiete:
       fuss_min: 4
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/1360350839
+      name: null
+      lat: 46.948632
+      lon: 11.393818
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1360350839
+      herkunft: osm
+    - id: way/180853305
+      name: Ladurns
+      lat: 46.953332
+      lon: 11.3861
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/180853305
+      herkunft: osm
     verleih: []
   ratschings:
     haltestellen:
@@ -82,6 +96,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/313121698
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/104393698
+      name: null
+      lat: 46.864398
+      lon: 11.306674
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/104393698
+      herkunft: osm
+    - id: way/208140955
+      name: null
+      lat: 46.864634
+      lon: 11.306084
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/208140955
       herkunft: osm
     verleih:
     - name: Skiverleih

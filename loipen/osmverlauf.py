@@ -120,3 +120,10 @@ def parkplaetze_an(strecken: list[list], start: Punkt | None, raster: Raster) ->
     # benannte Parkplaetze und solche mit Gebuehrangabe helfen mehr als der naechste namenlose
     return sorted(am_start.values(), key=lambda x: (x[0] - 0.15 * bool(x[1].get("name")) - 0.15 * bool(x[1].get("gebuehr_text")),
                                                     x[1]["id"]))[:PARK_JE_LOIPE]
+
+
+def parkplatz_mit_gebuehr(strecken: list[list], start: Punkt | None, raster: Raster, radius_km: float = 1.0) -> dict | None:
+    """Der naechste Parkplatz neben Strecke oder Start, bei dem OSM sagt, ob er etwas kostet."""
+    punkte = [p for linie in strecken for p in abtasten(linie, 0.2)] + ([start] if start else [])
+    treffer = [(d, p["id"], p) for q in punkte for d, p in raster.nahe(q, radius_km) if p.get("gebuehr_text")]
+    return min(treffer, key=lambda x: x[:2])[2] if treffer else None

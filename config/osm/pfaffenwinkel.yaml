@@ -68,6 +68,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/324825102
       herkunft: osm
+    - id: way/743142723
+      name: null
+      lat: 47.702044
+      lon: 10.861987
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/743142723
+      herkunft: osm
   wildsteig:
     parkplaetze:
     - id: node/11070264981
@@ -90,4 +97,47 @@ gebiete:
       lon: 10.94364
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/50089506
+      herkunft: osm
+    - id: way/810662029
+      name: null
+      lat: 47.674723
+      lon: 10.954884
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/810662029
+      herkunft: osm
+  ingenried:
+    parkplaetze:
+    - id: way/39540040
+      name: null
+      lat: 47.830742
+      lon: 10.83393
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/39540040
+      herkunft: osm
+  peiting:
+    parkplaetze:
+    - id: way/40274413
+      name: null
+      lat: 47.767222
+      lon: 10.942003
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/40274413
+      herkunft: osm
+  penzberg:
+    parkplaetze:
+    - id: way/196338725
+      name: null
+      lat: 47.758477
+      lon: 11.384709
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/196338725
+      herkunft: osm
+  rottenbuch:
+    parkplaetze:
+    - id: way/48709953
+      name: null
+      lat: 47.732651
+      lon: 10.965541
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/48709953
       herkunft: osm

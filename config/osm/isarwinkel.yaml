@@ -1,0 +1,13 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  lenggries:
+    parkplaetze:
+    - id: way/109298917
+      name: Langlaufzentrum Lenggries
+      lat: 47.678891
+      lon: 11.56422
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/109298917
+      herkunft: osm

@@ -27,7 +27,7 @@ def test_d40_liest_benannte_wege_und_relationen(tmp_path):
     assert set(liste) == {"Kirchbergloipe", "Almwiesenloipe"}                      # unbenannte Wege nie, Relationsglieder nicht doppelt
     see, wald = liste["Kirchbergloipe"], liste["Almwiesenloipe"]
     assert see["id"] == "way/10" and see["tags"] == {"grooming": "classic+skating", "difficulty": "easy", "lit": "yes", "roundtrip": None}
-    assert wald["id"] == "relation/20" and len(wald["linien"]) == 2 and wald["tags"]["grooming"] == "skating"  # Technik von den Wegen
+    assert wald["id"] == "relation/20" and len(wald["linien"]) == 2 and wald["tags"]["grooming"] is None  # nur die halbe Strecke traegt Technik
     assert wald["laenge_km"] == 1.11
 
 
@@ -78,3 +78,23 @@ def test_d28_werte_aus_wegen_in_der_naehe_auch_unbenannt(tmp_path):
     assert "schwierigkeit" not in umgebung_werte((47.0, 11.0), streit)
     streit[1]["laenge_km"] = 0.4
     assert umgebung_werte((47.0, 11.0), streit)["schwierigkeit"] == "leicht"
+
+
+def test_d40_teilwege_zaehlen_nur_mit_mehrheit_der_laenge():
+    """Regression: ein kurzes beleuchtetes Teilstueck machte frueher die ganze Route zur Nachtloipe."""
+    from loipen.osmloipen import _wegtags_mehrheit
+
+    kurz = ({"lit": "yes", "piste:difficulty": "easy"}, [[47.0, 11.0], [47.001, 11.0]])
+    lang = ({"piste:difficulty": "easy"}, [[47.001, 11.0], [47.05, 11.0]])
+    assert _wegtags_mehrheit([kurz, lang]) == {"piste:difficulty": "easy"}
+    assert _wegtags_mehrheit([({"lit": "yes"}, lang[1])]) == {"lit": "yes"}
+    assert _wegtags_mehrheit([]) == {}
+
+
+def test_d40_keine_werte_bei_stark_abweichender_laenge():
+    gebiet = {"name": "Test", "lat": 47.0, "lon": 11.0}
+    o = {"id": "relation/1", "namen": ["Sonnenloipe"], "linien": [[[47.0, 11.0], [47.04, 11.0]]], "laenge_km": 4.4,
+         "tags": {"lit": "yes"}}
+    loipe = {"name": "Sonnenloipe", "lat": 47.0, "lon": 11.0, "laenge_km": 4.6}
+    assert zuordnen(loipe, gebiet, [o])["nachtloipe"] is True
+    assert zuordnen({**loipe, "laenge_km": 8.2}, gebiet, [o]) is None

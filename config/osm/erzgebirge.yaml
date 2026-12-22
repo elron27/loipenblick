@@ -1,0 +1,34 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  oberwiesenthal:
+    parkplaetze:
+    - id: node/2134255517
+      name: null
+      lat: 50.418094
+      lon: 12.962101
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2134255517
+      herkunft: osm
+    - id: node/557232142
+      name: null
+      lat: 50.418738
+      lon: 12.968193
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/557232142
+      herkunft: osm
+    - id: way/183786813
+      name: null
+      lat: 50.42678
+      lon: 12.971033
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/183786813
+      herkunft: osm
+    - id: way/43922297
+      name: Parkplatz an der Schwebebahn
+      lat: 50.42373
+      lon: 12.968121
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/43922297
+      herkunft: osm

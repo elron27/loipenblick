@@ -1,0 +1,142 @@
+# D28: Technik und Rundkurs fuer Loipen von Dolomiti NordicSki, die eine zweite Quelle fuer dieselbe Loipe nennt.
+herkunft: hand
+quellen:
+  dolomiti-nordicski:
+    dns_121687014:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121687012:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121687024:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121687029:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121687018:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121687013:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704499:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704529:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704547:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704521:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704513:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121686480:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704525:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704551:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704533:
+      hinweise:
+        rundkurs: gemeinsamer Start- und Zielpunkt laut Open Data Hub Südtirol (LTS, CC0)
+      rundkurs: true
+      url: https://tourism.opendatahub.com
+      geprueft_am: '2026-12-22'
+    dns_121704445:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704451:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704441:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704438:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704443:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704447:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704431:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'
+    dns_121704435:
+      hinweise:
+        technik: laut dolomiti.it für klassisch und Skating
+      technik: beides
+      url: https://www.dolomiti.it/it/sci-di-fondo/sci-di-fondo-a-cortina
+      geprueft_am: '2026-12-22'

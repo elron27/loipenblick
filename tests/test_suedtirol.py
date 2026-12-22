@@ -293,3 +293,11 @@ def test_p24_schwierigkeit_aus_der_farbe():
     assert len(loipen) == 190 and len(ohne) == 6  # ohne Farbe oder mit zwei verschiedenen
     nach = {d.name: d.schwierigkeit for d in loipen}
     assert nach["Rundloipe Weißenbach"] == Schwierigkeit.MITTEL
+
+
+@pytest.mark.req("D28", ak=1)
+def test_d28_gemeinsamer_start_und_zielpunkt_ist_ein_rundkurs():
+    by_name = {d.name: d.rundkurs for d in odh().loipen}
+    assert by_name["Loipe Möser"] is True and by_name["Loipe Niederrasen"] is True
+    assert by_name["Verbindungsloipe Ritsch - Saltria"] is not True  # Verbindung trotz gemeinsamem Punkt
+    assert by_name["Neuhütt Alm – Auerleger Alm"] is False           # zwei Punkte, 2,7 km auseinander
