@@ -154,6 +154,17 @@ def parse_zahl(text: str | None) -> float | None:
     return float(zahl)
 
 
+_METER = re.compile(r"\d\s*m\b", re.I)
+
+
+def parse_laenge_km(text: str | None) -> float | None:
+    """Laenge mit Einheit: '8,7 km' -> 8.7, '800 m' -> 0.8. Ohne Einheit gelten km, ohne Zahl None (P6)."""
+    if not text or not _METER.search(text.replace("\xa0", " ")):
+        return parse_zahl(text)
+    meter = parse_zahl(re.sub(r"\.(?=\d{3}(?!\d))", "", text))  # bei Metern ist "1.300" immer tausenddreihundert
+    return None if meter is None else round(meter / 1000, 3)
+
+
 _DATUM = re.compile(
     r"(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?:\s*(?:um\s*|/\s*|,\s*)?(\d{1,2}):(\d{2})(?:\s*Uhr)?)?"
 )

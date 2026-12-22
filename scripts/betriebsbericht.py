@@ -11,6 +11,8 @@ import argparse
 import json
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -58,6 +60,21 @@ def betrieb_json(seite: str) -> dict | None:
         return None
 
 
+def webspace(seite: str, haupt: dict) -> dict[str, int | None]:
+    """Statuscode je Skript auf ein GET ohne Angaben; es loest nichts aus. None = keine Antwort."""
+    codes: dict[str, int | None] = {}
+    for skript in bb.webspace_skripte(haupt):
+        anfrage = urllib.request.Request(f"{seite.rstrip('/')}/{skript}", headers={"User-Agent": "LoipenblickPruefer/1.0"})
+        try:
+            with urllib.request.urlopen(anfrage, timeout=30) as r:
+                codes[skript] = r.status
+        except urllib.error.HTTPError as e:
+            codes[skript] = e.code
+        except OSError:
+            codes[skript] = None
+    return codes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seite", default="https://loipen-blick.de")
@@ -73,7 +90,7 @@ def main() -> int:
     main_sha = main_c["sha"][:7] if main_c else None
     main_datum = date.fromisoformat(main_c["commit"]["committer"]["date"][:10]) if main_c else None
     b = bb.pruefe(haupt, jetzt, verlauf, laeufe(a.repo), main_sha, main_datum,
-                  commit_datum(a.repo, haupt.get("image")), bb.lade_bekannte(), betrieb_json(a.seite))
+                  commit_datum(a.repo, haupt.get("image")), bb.lade_bekannte(), betrieb_json(a.seite), webspace(a.seite, haupt))
     text = bb.als_markdown(b)
     print(text)
     if a.ausgabe:

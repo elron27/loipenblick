@@ -244,3 +244,16 @@ def test_graue_loipen_als_kennzahl_und_gelb_ab_einem_viertel():
     assert b.ampel == "gruen"
     h["kennzahlen"]["unbekannt"] = 800
     assert bb.pruefe(h, JETZT, laeufe={"Tests": "success"}).ampel == "gelb"
+
+
+def test_gesperrte_skripte_auf_dem_webspace_sind_rot():
+    """22.12.2026: abo/meldungen.php antwortete wochenlang mit 403, ohne dass es jemand merkte."""
+    haupt = {**_haupt(), "abo": True, "meldungen": True}
+    assert bb.webspace_skripte(haupt) == ["abo/anmelden.php", "abo/melden.php", "abo/meldungen.php", "abo/meldung.php", "abo/beanstanden.php"]
+    assert bb.webspace_skripte({**haupt, "meldungen": False}) == ["abo/anmelden.php", "abo/melden.php"]
+    assert bb.webspace_skripte(_haupt()) == []
+    gut = {"abo/anmelden.php": 405, "abo/meldungen.php": 400}
+    assert bb.pruefe(haupt, JETZT, webspace=gut).ampel == "gruen"
+    for code in (403, 404, 500, None):
+        b = bb.pruefe(haupt, JETZT, webspace={**gut, "abo/meldungen.php": code})
+        assert b.ampel == "rot" and "abo/meldungen.php" in b.befunde[0].text
