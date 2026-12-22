@@ -11904,6 +11904,12 @@ quellen:
       - einkehr
       url: https://module.tourinfra.com/seefeld/details.php?id=543878
       geprueft_am: '2026-11-24'
+    '681694':
+      hoehenmeter: 92
+      tiefster_punkt_m: 1185
+      hoechster_punkt_m: 1250
+      url: https://module.tourinfra.com/seefeld/details.php?id=681694
+      geprueft_am: '2026-12-22'
     '93424':
       hoehenmeter: 10
       tiefster_punkt_m: 1180
