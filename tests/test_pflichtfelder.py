@@ -74,6 +74,8 @@ def test_d28_unbekannte_pflichtfelder_je_loipe():
     assert unbekannte(voll) == []
     ohne_gebuehr = {**voll, "parken": [{"name": "P1", "lat": 47.0, "lon": 11.0}]}
     assert unbekannte(ohne_gebuehr) == ["parkgebuehr"]
+    wort = {**voll, "parken": [{"name": "P1", "lat": 47.0, "lon": 11.0, "gebuehr_text": "unbekannt"}]}
+    assert unbekannte(wort) == ["parkgebuehr"]  # das Wort "unbekannt" ist keine Angabe
     ohne_name = {**voll, "parken": [{"name": None, "lat": 47.0, "lon": 11.0, "gebuehr_text": "kostenlos"}]}
     assert unbekannte(ohne_name) == ["parkplatz", "parkgebuehr"]
 
