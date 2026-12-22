@@ -9,7 +9,8 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from sqlalchemy import func, select
 
-from loipen.ablauf import rufe_quelle_ab
+from loipen.ablauf import QuellenLauf, rufe_quelle_ab, verwirf_unmoegliche_laenge
+from loipen.adapters.base import LoipenDaten
 from loipen.konfig import lade_und_abgleichen
 from loipen.models import Gebiet, Loipe, Quelle, Zustand
 from tests.helpers import FixtureFetcher
@@ -132,3 +133,15 @@ def test_quelle_ohne_adapter_stoppt_den_lauf_nicht(db):
     q = quelle(db, "sachrang")
     lauf = rufe_quelle_ab(db, q, FixtureFetcher("sachrang", q.base_url), T0)
     assert lauf.fehler and q.last_status == "fehler"
+
+
+@pytest.mark.req("P6")
+def test_unmoegliche_laenge_wird_gemeldet_und_nicht_uebernommen():
+    """22.12.2026: 800 m kam als 800 km an. Auch wenn ein Parser sich irrt, landet so ein Wert nicht auf der Seite."""
+    lauf = QuellenLauf(quelle="x")
+    lang = LoipenDaten("a", "Rennsteig", "https://x", "kreuth", laenge_km=141.06)
+    falsch = LoipenDaten("b", "Verbindungsloipe", "https://x", "kreuth", laenge_km=800.0)
+    for d in (lang, falsch):
+        verwirf_unmoegliche_laenge(d, lauf)
+    assert lang.laenge_km == 141.06 and falsch.laenge_km is None
+    assert lauf.warnungen == ["Verbindungsloipe: Länge 800 km ist unmöglich und wird nicht übernommen"]

@@ -203,7 +203,7 @@ def test_n8_daten_sind_von_aussen_nicht_lesbar(ws):
     for name in ("_kern", "einstellungen", "ziele"):
         assert ws.http.get(f"/abo/{name}.php").text == ""
     htaccess = (ws.wurzel / "abo" / ".htaccess").read_text()
-    assert "Require all denied" in htaccess and "(anmelden|bestaetigen|abmelden|melden|export)" in htaccess
+    assert "Require all denied" in htaccess and "(anmelden|bestaetigen|abmelden|melden|export|" in htaccess
     assert "Require all denied" in (ws.wurzel / "abo" / "daten" / ".htaccess").read_text()
 
 
@@ -267,3 +267,17 @@ def test_n6_durchgehend_vom_formular_bis_zur_mail(ws, session):
     assert ws.http.post(link).status_code == 200  # Link aus der Mail funktioniert am Webspace
     abgleich, n = mailabo.lauf_abo(scope, cfg, [e], None, http=httpx.Client(timeout=10), versand=lambda ms: [None] * len(ms))
     assert abgleich.abgemeldet == 1 and n == 0
+
+
+@pytest.mark.req("M3", ak=1)
+@pytest.mark.req("N8", ak=3)
+def test_htaccess_gibt_genau_die_aufrufbaren_skripte_frei():
+    """22.12.2026: Die Meldungs-Skripte fehlten in der Freigabeliste und antworteten live mit 403. Der eingebaute
+    PHP-Server kennt keine .htaccess, darum vergleicht dieser Test die Liste mit den Dateien."""
+    text = (PHP / ".htaccess").read_text(encoding="utf-8")
+    listen = re.findall(r'<FilesMatch "\^\(([a-z|]+)\)\\\.php\$">', text)
+    assert len(listen) == 2  # Apache 2.4 und aelter
+    skripte = {p.stem for p in PHP.glob("*.php") if not p.name.startswith("_")}
+    assert skripte >= {"meldungen", "meldung", "beanstanden", "moderation"}
+    for liste in listen:
+        assert set(liste.split("|")) == skripte

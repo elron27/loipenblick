@@ -23,6 +23,8 @@ log = logging.getLogger("loipen.ablauf")
 # B29: Eine Loipe, die ihre Quelle in vollstaendigen Laeufen so lange nicht mehr meldet, wird ausgeblendet
 # (active = False). Meldet die Quelle sie wieder, ist sie sofort wieder da.
 VERSCHWUNDEN_STUNDEN = 48
+# Laenger ist keine Loipe (laengste echte: Rennsteig, 141 km). Groessere Werte sind Lesefehler, z. B. Meter als km.
+MAX_LAENGE_KM = 200
 STAMMDATEN_DIR = Path(__file__).resolve().parent.parent / "config" / "stammdaten"  # D21, wie loipen/konfig.py
 
 
@@ -67,6 +69,13 @@ def _stammdaten(loipe: Loipe, d: LoipenDaten) -> None:
         # GeoJSON LineString, Koordinaten als [lon, lat]
         loipe.verlauf = {"type": "LineString", "coordinates": [[lon, lat] for lat, lon in d.verlauf]}
     loipe.active = True
+
+
+def verwirf_unmoegliche_laenge(d: LoipenDaten, lauf: QuellenLauf) -> None:
+    """Laengen ueber MAX_LAENGE_KM werden nicht uebernommen, sondern gemeldet."""
+    if d.laenge_km is not None and d.laenge_km > MAX_LAENGE_KM:
+        lauf.warnungen.append(f"{d.name}: Länge {d.laenge_km:g} km ist unmöglich und wird nicht übernommen")
+        d.laenge_km = None
 
 
 BELEG_STAND_TAGE = 7  # wie plausibel.STAND_MAX_TAGE
@@ -129,6 +138,7 @@ def rufe_quelle_ab(
             lauf.warnungen.append(f"{d.name}: unbekanntes Gebiet {d.gebiet_slug}")
             continue
         lauf.gefunden += 1
+        verwirf_unmoegliche_laenge(d, lauf)
         loipe = session.scalar(
             select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
         )

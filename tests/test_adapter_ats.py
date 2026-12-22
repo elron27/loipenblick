@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from loipen.adapters import ADAPTERS
+from loipen.adapters.normalisierung import parse_laenge_km
 from loipen.adapters.ats import AtsAdapter, lese_liste, lese_statusseite, namen_schluessel
 from loipen.konfig import lade_yaml, CONFIG_DIR
 from loipen.models import Schwierigkeit, Status, Technik
@@ -281,6 +282,16 @@ def test_tegernsee_relaunch_uebersicht_liefert_status_und_schluessel():
     assert loipen["a-sportplatzrunde-17-km-schneebericht"].nachtloipe is True
     assert "skitty-world-langlauf-parcours-kreuth-hirschberglift" in loipen  # neue Loipe, neuer Schluessel
     assert not [b for l in e.loipen for b in l.unbekannte_begriffe]
+    assert loipen["a-verbindungsloipe-bad-wiessee"].laenge_km == 0.8  # Seite nennt "800 m", nicht 800 km (22.12.2026)
+    assert max(l.laenge_km for l in e.loipen if l.laenge_km) < 20
+
+
+@pytest.mark.req("P6")
+@pytest.mark.parametrize("text, km", [("800 m", 0.8), ("700m", 0.7), ("1.300 m", 1.3), ("8,7 km", 8.7), ("8,7km", 8.7),
+                                      ("5", 5.0), ("0,8\xa0km", 0.8), ("", None), (None, None), ("k. A.", None),
+                                      ("8 km (davon 500 m beleuchtet)", 8.0), ("Länge: 800 m", 0.8)])
+def test_p6_laenge_mit_einheit(text, km):
+    assert parse_laenge_km(text) == km
 
 
 @pytest.mark.req("P1", ak=1)

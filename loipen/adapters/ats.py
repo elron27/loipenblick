@@ -24,6 +24,7 @@ from loipen.adapters.normalisierung import (
     normiere_zustand,
     parse_datum,
     parse_ja_nein,
+    parse_laenge_km,
     parse_zahl,
 )
 from loipen.fetcher import HttpFehler
@@ -92,7 +93,7 @@ def lese_liste(html: str, base_url: str) -> tuple[list[dict], list[str]]:
                 "slug": _slug(link),
                 "name": _text(art.css("h3 a")),
                 "schwierigkeit": infos.get("Schwierigkeit"),
-                "laenge_km": parse_zahl(infos.get("Distanz")),
+                "laenge_km": parse_laenge_km(infos.get("Distanz")),
                 "startpunkt": infos.get("Startpunkt"),
                 "rundkurs": True if "Rundtour" in zustaende else (False if "von A nach B" in zustaende else None),
                 # D21 AK 2: Haken der Liste (Einkehrmoeglichkeit, Familienfreundlich ...) als Merkmale
@@ -235,7 +236,7 @@ class AtsAdapter:
                 laenge = tour["laenge_km"]
                 passend = [s for s in kandidaten if self._laenge_im_titel(status[s]["name"]) == laenge]
                 passend = passend or [
-                    s for s in kandidaten if parse_zahl(status[s]["infos"].get("Loipenlänge gesamt")) == laenge
+                    s for s in kandidaten if parse_laenge_km(status[s]["infos"].get("Loipenlänge gesamt")) == laenge
                 ]
                 kandidaten = passend or kandidaten
             if kandidaten:
@@ -353,13 +354,13 @@ class AtsAdapter:
             d.unbekannte_begriffe.append(("zustand", d.status_rohtext))
         d.rohtext = seite["rohtext"]
         d.quelle_aktualisiert_at = parse_datum(seite["aktualisiert"])
-        d.gespurt_gesamt_km = parse_zahl(infos.get("Loipenlänge gesamt gespurt"))
-        d.gespurt_klassisch_km = parse_zahl(infos.get("Loipenlänge klassisch gespurt"))
-        d.gespurt_skating_km = parse_zahl(infos.get("Loipenlänge Skating gespurt"))
+        d.gespurt_gesamt_km = parse_laenge_km(infos.get("Loipenlänge gesamt gespurt"))
+        d.gespurt_klassisch_km = parse_laenge_km(infos.get("Loipenlänge klassisch gespurt"))
+        d.gespurt_skating_km = parse_laenge_km(infos.get("Loipenlänge Skating gespurt"))
         d.technik = technik_aus(seite["name"], d.gespurt_klassisch_km, d.gespurt_skating_km)
         d.nachtloipe = parse_ja_nein(infos.get("Nachtloipe"))
         if tour is None:
-            d.laenge_km = parse_zahl(infos.get("Loipenlänge gesamt"))
+            d.laenge_km = parse_laenge_km(infos.get("Loipenlänge gesamt"))
             d.lat, d.lon = seite["lat"], seite["lon"]
             d.schwierigkeit, bekannt = normiere_schwierigkeit(infos.get("Schwierigkeitsgrad"))
             if not bekannt:

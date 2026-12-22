@@ -8,6 +8,7 @@ eine geschwaerzte betrieb.json hochlaedt (Schritt 7), kommen Upload-Dauer und Ab
 Ampel:
 - rot: Seite aelter als 3 Stunden, Quelle neu mit Fehler oder 0 Loipen, Tests auf main rot, Eintrag in
   bekannte-stoerungen.yaml abgelaufen
+  Formulare und Meldungen auf dem Webspace gesperrt oder kaputt (abo/*.php, siehe WEBSPACE)
 - gelb: Quelle liefert weniger als die Haelfte des Vortags, Image der Seite aelter als main um mehr als 3 Tage,
   Warnungen neu dazugekommen
   Plausibilitaetsregel D19 schliesst mehr als UNPLAUSIBEL_MAX Loipen oder mehr als UNPLAUSIBEL_ANTEIL der Offen-Meldungen
@@ -29,6 +30,10 @@ UNPLAUSIBEL_ANTEIL = 0.08  # Anteil an allen Offen-Meldungen (offen + eingeschra
 UNPLAUSIBEL_ANTEIL_AB = 100  # der Anteil zaehlt erst ab so vielen Offen-Meldungen (Saisonanfang)
 GRAU_ANTEIL_MAX = 0.25  # 19.12.2026: 534 von 2692 grau (20 %); Stefan: "Unbekannt ist schlecht"
 EINBRUCH = 0.5
+# Skripte, die Besucher aufrufen: ein GET ohne Angaben muss das Skript selbst beantworten. 403 oder 404 kommt vom Webserver
+# (22.12.2026: die Langlaeufer-Meldungen fehlten in abo/.htaccess und blieben unbemerkt aus), 5xx ist ein PHP-Fehler.
+WEBSPACE = {"abo": ("anmelden", "bestaetigen", "abmelden", "melden"), "meldungen": ("meldungen", "meldung", "beanstanden")}
+WEBSPACE_OK = (200, 400, 405)
 
 
 @dataclass
@@ -91,9 +96,15 @@ def lade_bekannte(pfad: Path = BEKANNTE_STOERUNGEN) -> list[dict]:
     return list((yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}).get("stoerungen") or [])
 
 
+def webspace_skripte(haupt: dict) -> list[str]:
+    """Skripte, die laut daten.json eingeschaltet sind."""
+    return [f"abo/{n}.php" for schalter, namen in WEBSPACE.items() if haupt.get(schalter) for n in namen]
+
+
 def pruefe(haupt: dict, jetzt: datetime, verlauf_csv: str = "", laeufe: dict | None = None,
            main_sha: str | None = None, main_datum: date | None = None, image_datum: date | None = None,
-           bekannte: list[dict] | None = None, betrieb: dict | None = None) -> Bericht:
+           bekannte: list[dict] | None = None, betrieb: dict | None = None,
+           webspace: dict[str, int | None] | None = None) -> Bericht:
     """Erzeugt den Bericht. `laeufe`: {workflow-name: conclusion} der letzten Laeufe auf main."""
     tag = jetzt.date()
     erzeugt = haupt.get("erzeugt", "")
@@ -136,6 +147,9 @@ def pruefe(haupt: dict, jetzt: datetime, verlauf_csv: str = "", laeufe: dict | N
     if image_datum and main_datum and (main_datum - image_datum) > timedelta(days=3):
         b.befunde.append(Befund("gelb", f"NAS-Image {b.image} ist {(main_datum - image_datum).days} Tage älter als "
                                         f"main {main_sha or ''}: Image-Update am NAS nötig"))
+    for skript, code in (webspace or {}).items():
+        if code not in WEBSPACE_OK:
+            b.befunde.append(Befund("rot", f"Webspace: {skript} antwortet mit {code or 'keiner Antwort'} (erwartet 200, 400 oder 405)"))
     _plausibel(b)
     _betrieb(b, betrieb)
     return b
