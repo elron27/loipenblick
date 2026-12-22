@@ -74,6 +74,13 @@ gebiete:
       fuss_min: 9
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/97203058
+      name: null
+      lat: 47.463132
+      lon: 10.102119
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/97203058
+      herkunft: osm
     verleih: []
   blaichach:
     haltestellen:
@@ -114,6 +121,13 @@ gebiete:
       lon: 10.237264
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1169665626
+      herkunft: osm
+    - id: way/26474269
+      name: Parkplatz Gunzesried Tobel
+      lat: 47.528496
+      lon: 10.23269
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26474269
       herkunft: osm
     verleih: []
   hoernerdoerfer:
@@ -574,6 +588,20 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/node/13514431801
       herkunft: osm
+    - id: way/135551856
+      name: null
+      lat: 47.562033
+      lon: 10.13971
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/135551856
+      herkunft: osm
+    - id: way/95151361
+      name: null
+      lat: 47.559398
+      lon: 10.023691
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/95151361
+      herkunft: osm
     verleih: []
   oberstdorf:
     haltestellen:
@@ -793,6 +821,20 @@ gebiete:
       lon: 10.290679
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/541684555
+      herkunft: osm
+    - id: way/24786244
+      name: null
+      lat: 47.50325
+      lon: 10.278667
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/24786244
+      herkunft: osm
+    - id: way/371956777
+      name: Autoparkplatz
+      lat: 47.485036
+      lon: 10.264816
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/371956777
       herkunft: osm
     verleih:
     - name: Ski und Board Service Horn

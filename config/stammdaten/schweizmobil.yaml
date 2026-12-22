@@ -1,0 +1,306 @@
+# Kondition, Start/Ziel und Laenge der Loipen aus dem offenen Routennetz von SchweizMobil (Quelle: Stiftung SchweizMobil, Open Data,
+# https://schweizmobil.ch/de/copyright). Nur Loipen, deren Name und Laenge zur Route passen. Die Kondition folgt der Regel auf
+# https://schweizmobil.ch/de/schwierigkeitsgrade-wegweisung-ll (Laenge und Hoehenmeter).
+herkunft: hand
+quellen:
+  myswitzerland:
+    mys_102_Boden Klassisch:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-156
+      geprueft_am: '2026-12-22'
+    mys_102_Boden Skating:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-156
+      geprueft_am: '2026-12-22'
+    mys_113_Madils-Loipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-405
+      geprueft_am: '2026-12-22'
+    mys_123_Isel:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-237
+      geprueft_am: '2026-12-22'
+    mys_123_Maran Trainingsloipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-235
+      geprueft_am: '2026-12-22'
+    mys_123_Prätschalploipe:
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-236
+      geprueft_am: '2026-12-22'
+    mys_129_1 Savognin - La Nars (Route 272):
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-272
+      geprueft_am: '2026-12-22'
+    mys_129_Sursetter - Loipe (271):
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-271
+      geprueft_am: '2026-12-22'
+    mys_14_Les Piles:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-567
+      geprueft_am: '2026-12-22'
+    mys_158_Panoramaloipe Scherb-Hemberg klassisch "411":
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-411
+      geprueft_am: '2026-12-22'
+    mys_158_Panoramaloipe Scherb-Hemberg skating "411":
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-411
+      geprueft_am: '2026-12-22'
+    mys_158_Rietbad - Säntisloipe klassisch "413":
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-413
+      geprueft_am: '2026-12-22'
+    mys_158_Rietbad - Säntisloipe skating "413":
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-413
+      geprueft_am: '2026-12-22'
+    mys_158_Sellamatt-Thurtalerstofel-Sellamatt "410" Klassisch:
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-410
+      geprueft_am: '2026-12-22'
+    mys_158_Sellamatt-Thurtalerstofel-Sellamatt "410" Skating:
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-410
+      geprueft_am: '2026-12-22'
+    mys_204_Sellamatt – Thurtalerstofel – Sellamatt:
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-410
+      geprueft_am: '2026-12-22'
+    mys_211_Piste des Mille Sapins (Les Breuleux) (8 km):
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-302
+      geprueft_am: '2026-12-22'
+    mys_211_Piste des Premiers Flocons (Les Breuleux) (11 km):
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-303
+      geprueft_am: '2026-12-22'
+    mys_228_Grund Gletscherschlucht (Classic):
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-138
+      geprueft_am: '2026-12-22'
+    mys_228_Grund Gletscherschlucht (Skating):
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-138
+      geprueft_am: '2026-12-22'
+    mys_249_Trachslau:
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-451
+      geprueft_am: '2026-12-22'
+    mys_24_Melchsee:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-361
+      geprueft_am: '2026-12-22'
+    mys_24_Melchsee-Frutt - Tannalp:
+      rundkurs: true
+      hinweise:
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-360
+      geprueft_am: '2026-12-22'
+    mys_281_Schwedentritt Einsiedeln:
+      schwierigkeit: schwer
+      rundkurs: true
+      laenge_km: 23.0
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+        laenge_km: laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-452
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch-Diga:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-260
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch-Diga CL:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-260
+      geprueft_am: '2026-12-22'
+    mys_367_Langlauf Simplon:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-620
+      geprueft_am: '2026-12-22'
+    mys_53_Langlaufloipe Chapf [Klassisch]:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-402
+      geprueft_am: '2026-12-22'
+    mys_53_Langlaufloipe Chapf [Skating]:
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-402
+      geprueft_am: '2026-12-22'
+    mys_53_Langlaufloipe Hinterstock [Klassisch]:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-401
+      geprueft_am: '2026-12-22'
+    mys_66_Bual Lantsch/Lenz:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-255
+      geprueft_am: '2026-12-22'
+    mys_66_Rennloipe La Pala Lenzerheide:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-256
+      geprueft_am: '2026-12-22'
+    mys_67_Conn:
+      schwierigkeit: schwer
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-252
+      geprueft_am: '2026-12-22'
+    mys_67_Trin Prada (Nachtloipe/Herzloipe):
+      schwierigkeit: leicht
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-289
+      geprueft_am: '2026-12-22'
+    mys_73_Talloipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-370
+      geprueft_am: '2026-12-22'
+    mys_94_Höhenloipe Hasler lang Classic (ab 10.00 Uhr):
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-145
+      geprueft_am: '2026-12-22'
+    mys_94_Höhenloipe Hasler lang Skating (ab 10.00 Uhr):
+      schwierigkeit: mittel
+      rundkurs: true
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-145
+      geprueft_am: '2026-12-22'
+    mys_94_Talboden Lenk - St. Stephan - Zweisimmen Classic:
+      schwierigkeit: mittel
+      rundkurs: false
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-146
+      geprueft_am: '2026-12-22'
+    mys_94_Talboden Lenk - St. Stephan - Zweisimmen Skating:
+      schwierigkeit: mittel
+      rundkurs: false
+      hinweise:
+        schwierigkeit: Kondition laut SchweizMobil (Stiftung SchweizMobil)
+        rundkurs: Start und Ziel laut SchweizMobil (Stiftung SchweizMobil)
+      url: https://schweizmobil.ch/de/langlaufen/route-146
+      geprueft_am: '2026-12-22'

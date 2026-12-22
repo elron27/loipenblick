@@ -1,0 +1,13 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  osm-riedenberg:
+    parkplaetze:
+    - id: way/305663058
+      name: null
+      lat: 50.314242
+      lon: 9.886688
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305663058
+      herkunft: osm

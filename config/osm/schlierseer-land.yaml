@@ -32,3 +32,24 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/943582554
       herkunft: osm
+    - id: node/2083139106
+      name: null
+      lat: 47.748279
+      lon: 11.841254
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2083139106
+      herkunft: osm
+    - id: node/2083155671
+      name: null
+      lat: 47.747406
+      lon: 11.842353
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2083155671
+      herkunft: osm
+    - id: way/397026599
+      name: Kurvenlift
+      lat: 47.666271
+      lon: 11.876269
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/397026599
+      herkunft: osm

@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -162,5 +162,19 @@ gebiete:
       url: https://www.openstreetmap.org/way/968751374
       fuss_min: 5
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1002315758
+      name: Heitlern Eissporthalle P1 Vilstalstraße
+      lat: 47.580654
+      lon: 10.551714
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1002315758
+      herkunft: osm
+    - id: way/182456292
+      name: Heitlern Eissporthalle P2 Frühlingsstraße
+      lat: 47.579063
+      lon: 10.55276
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/182456292
       herkunft: osm
     verleih: []

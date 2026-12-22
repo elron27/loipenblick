@@ -90,6 +90,20 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/83822808
       herkunft: osm
+    - id: way/1121892727
+      name: null
+      lat: 51.380065
+      lon: 8.576505
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1121892727
+      herkunft: osm
+    - id: way/131119554
+      name: null
+      lat: 51.370276
+      lon: 8.550316
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131119554
+      herkunft: osm
   sl-girkhausen:
     parkplaetze:
     - id: way/228443354
@@ -180,6 +194,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/76866989
       herkunft: osm
+    - id: way/576086364
+      name: null
+      lat: 51.246161
+      lon: 8.393084
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/576086364
+      herkunft: osm
   sl-langewiese:
     parkplaetze:
     - id: way/227628234
@@ -202,6 +223,13 @@ gebiete:
       lon: 8.422304
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/52047351
+      herkunft: osm
+    - id: way/817940945
+      name: null
+      lat: 51.161266
+      lon: 8.449702
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/817940945
       herkunft: osm
   sl-medebach:
     parkplaetze:
@@ -249,6 +277,13 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/682203339
       herkunft: osm
+    - id: way/35105299
+      name: Kahler Asten P1
+      lat: 51.1797
+      lon: 8.489505
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/35105299
+      herkunft: osm
   sl-niedersfeld:
     parkplaetze:
     - id: way/1346198708
@@ -289,6 +324,13 @@ gebiete:
       lon: 8.197729
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/267261895
+      herkunft: osm
+    - id: way/330827497
+      name: Parkplatz "Tor zum Rothaarsteig“
+      lat: 51.103082
+      lon: 8.283434
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/330827497
       herkunft: osm
   sl-rothaarloipe:
     parkplaetze:
@@ -333,6 +375,13 @@ gebiete:
       lon: 8.368721
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/904508123
+      herkunft: osm
+    - id: way/29694855
+      name: Kühhude
+      lat: 51.115945
+      lon: 8.38105
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/29694855
       herkunft: osm
   sl-westfeld-ohlenbach:
     parkplaetze:

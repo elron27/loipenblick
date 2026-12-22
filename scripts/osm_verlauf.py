@@ -19,6 +19,7 @@ import logging
 import os
 import subprocess
 import sys
+from array import array
 from datetime import date
 from pathlib import Path
 
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from loipen import osm, osmverlauf  # noqa: E402
+from loipen.pflichtfelder import parkplatz_ok  # noqa: E402
 
 log = logging.getLogger("osm_verlauf")
 # Spiegel der GWDG (robots.txt erlaubt alles). download.geofabrik.de selbst sperrt die .osm.pbf seit Dezember 2026 fuer
@@ -93,14 +95,19 @@ def lies_pbf(pfad: Path, zellen: set) -> dict:
     wege = []
     knoten = osmium.IdTracker()
     for w in osmium.FileProcessor(str(pfad), osmium.osm.WAY).with_filter(osmium.filter.TagFilter(*FILTER)):
-        nummern = [n.ref for n in w.nodes]
+        nummern = array("q", (n.ref for n in w.nodes))
         wege.append((w.id, {k: v for k, v in w.tags if k in PARK_TAGS + WEG_TAGS + ORT_TAGS}, nummern))
         for nr in nummern:
             knoten.add_node(nr)
     log.info("%d Wege gelesen", len(wege))
+    # nur Knoten im Rahmen um die Loipen merken: sonst reicht der Speicher fuer den Europa-Auszug nicht
+    rand = 0.1
+    sued, nord = min(y for y, _ in zellen) * osmverlauf.ZELLE - rand, max(y for y, _ in zellen) * osmverlauf.ZELLE + rand
+    west, ost = min(x for _, x in zellen) * osmverlauf.ZELLE - rand, max(x for _, x in zellen) * osmverlauf.ZELLE + rand
     lage: dict[int, tuple[float, float]] = {}
     for n in osmium.FileProcessor(str(pfad), osmium.osm.NODE).with_filter(knoten.id_filter()):
-        lage[n.id] = (round(n.location.lat, 5), round(n.location.lon, 5))
+        if sued <= n.location.lat <= nord and west <= n.location.lon <= ost:
+            lage[n.id] = (round(n.location.lat, 5), round(n.location.lon, 5))
     for n in osmium.FileProcessor(str(pfad), osmium.osm.NODE).with_filter(osmium.filter.TagFilter(*FILTER)):
         eintragen(f"node/{n.id}", dict(n.tags), n.location.lat, n.location.lon)
     for wid, tags, nummern in wege:
@@ -182,7 +189,7 @@ def auswerten(args) -> int:
     # Werte frueherer Laeufe bleiben: die Seite fuehrt sie schon, deshalb tauchen sie unten nicht mehr als Luecke auf
     werte: dict[str, dict] = (yaml.safe_load(ZIEL.read_text(encoding="utf-8")) or {}).get("quellen", {}) if ZIEL.exists() else {}
     neu: dict[str, dict[str, dict[str, dict]]] = {}
-    zahl = dict.fromkeys((*osmverlauf.FELDER, "parkplatz"), 0)
+    zahl = dict.fromkeys((*osmverlauf.FELDER, "parkplatz", "parkgebuehr"), 0)
     for region, g, l, linien in loipen_der_seite(args.seite):
         if linien:
             w = osmverlauf.werte_auf_der_strecke(linien, wege)
@@ -195,8 +202,11 @@ def auswerten(args) -> int:
                 werte[q][sk] = {**alt, **w, "hinweise": {**alt.get("hinweise", {}), **w["hinweise"]}, "geprueft_am": args.stand}
                 for f in felder:
                     zahl[f] += 1
+        start = (l["lat"], l["lon"]) if l.get("lat") is not None else None
+        if not parkplatz_ok(l.get("parken"))[1] and (p := osmverlauf.parkplatz_mit_gebuehr(linien, start, parken)):
+            zahl["parkgebuehr"] += 1
+            neu.setdefault(region, {}).setdefault(g["slug"], {})[p["id"]] = p
         if not l.get("parken") or all(p.get("im_gebiet") for p in l["parken"]):
-            start = (l["lat"], l["lon"]) if l.get("lat") is not None else None
             treffer = osmverlauf.parkplaetze_an(linien, start, parken)
             zahl["parkplatz"] += bool(treffer)
             for _, p in treffer:

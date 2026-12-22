@@ -122,6 +122,20 @@ gebiete:
       fuss_min: 10
       gebuehr_text: null
       herkunft: osm
+    - id: way/478058833
+      name: null
+      lat: 49.020912
+      lon: 13.161218
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/478058833
+      herkunft: osm
+    - id: way/742888093
+      name: null
+      lat: 49.097694
+      lon: 13.038208
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/742888093
+      herkunft: osm
     verleih: []
   dreisessel-neureichenau:
     haltestellen:
@@ -278,6 +292,27 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/696362626
       herkunft: osm
+    - id: way/1099726624
+      name: Parkplatz Dreisesselstraße
+      lat: 48.751408
+      lon: 13.745598
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1099726624
+      herkunft: osm
+    - id: way/204938787
+      name: null
+      lat: 48.725358
+      lon: 13.638917
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/204938787
+      herkunft: osm
+    - id: way/241110267
+      name: null
+      lat: 48.792822
+      lon: 13.754874
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/241110267
+      herkunft: osm
     verleih: []
   hohenbogen-furth:
     haltestellen:
@@ -390,6 +425,13 @@ gebiete:
       url: https://www.openstreetmap.org/node/4343195080
       fuss_min: 8
       gebuehr_text: null
+      herkunft: osm
+    - id: way/724794562
+      name: null
+      lat: 49.245148
+      lon: 13.080542
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/724794562
       herkunft: osm
     verleih: []
   lamer-winkel:
@@ -511,6 +553,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/1062573452
       fuss_min: 7
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1147371001
+      name: Friedhof
+      lat: 49.131383
+      lon: 12.996318
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1147371001
       herkunft: osm
     verleih: []
   mauth-finsterau:
@@ -695,6 +744,34 @@ gebiete:
       lon: 13.603282
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/884037380
+      herkunft: osm
+    - id: node/12921658338
+      name: null
+      lat: 48.861691
+      lon: 13.737126
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12921658338
+      herkunft: osm
+    - id: way/1389527393
+      name: null
+      lat: 48.864725
+      lon: 13.676415
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1389527393
+      herkunft: osm
+    - id: way/175892236
+      name: null
+      lat: 48.802025
+      lon: 13.548001
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/175892236
+      herkunft: osm
+    - id: way/241110267
+      name: null
+      lat: 48.792822
+      lon: 13.754874
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/241110267
       herkunft: osm
     verleih:
     - name: Skiverleih Denk
@@ -905,6 +982,62 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/423669015
       herkunft: osm
+    - id: node/295533296
+      name: Sportplatz/Friedhof
+      lat: 48.887258
+      lon: 13.477818
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/295533296
+      herkunft: osm
+    - id: node/3401315454
+      name: null
+      lat: 48.919292
+      lon: 13.402844
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/3401315454
+      herkunft: osm
+    - id: way/127326927
+      name: Guglöd
+      lat: 48.927256
+      lon: 13.426844
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/127326927
+      herkunft: osm
+    - id: way/207011658
+      name: null
+      lat: 48.890674
+      lon: 13.428076
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/207011658
+      herkunft: osm
+    - id: way/225095845
+      name: Graupsäge
+      lat: 48.92344
+      lon: 13.445892
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/225095845
+      herkunft: osm
+    - id: way/319673028
+      name: Am Park
+      lat: 48.921956
+      lon: 13.352108
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/319673028
+      herkunft: osm
+    - id: way/33299968
+      name: Altschönau
+      lat: 48.903503
+      lon: 13.468499
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/33299968
+      herkunft: osm
+    - id: way/387891646
+      name: P+R Spiegelau
+      lat: 48.917595
+      lon: 13.355445
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/387891646
+      herkunft: osm
     verleih: []
   rusel-deggendorf:
     haltestellen:
@@ -1026,6 +1159,13 @@ gebiete:
       fuss_min: 9
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/183968906
+      name: Wanderparkplatz Oberfrohnreut
+      lat: 48.883426
+      lon: 13.043458
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/183968906
+      herkunft: osm
     verleih: []
   sankt-englmar:
     haltestellen:
@@ -1146,6 +1286,13 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/155812290
+      name: null
+      lat: 48.999
+      lon: 12.827469
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/155812290
       herkunft: osm
     verleih:
     - name: Sport Bugl
@@ -1315,6 +1462,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/946549924
       herkunft: osm
+    - id: way/1111111696
+      name: Nah und Gut Hartmannsgruber
+      lat: 48.74888
+      lon: 13.103834
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1111111696
+      herkunft: osm
     verleih: []
   vorderer-bayerischer-wald:
     haltestellen:
@@ -1435,6 +1589,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/1434144959
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: way/116984892
+      name: null
+      lat: 49.070005
+      lon: 12.396591
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/116984892
       herkunft: osm
     verleih: []
   zwiesel-eisenstein:
@@ -1571,4 +1732,57 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/172682250
       herkunft: osm
+    - id: node/478551997
+      name: Flanitzalm
+      lat: 48.99518
+      lon: 13.265024
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/478551997
+      herkunft: osm
+    - id: node/671795590
+      name: null
+      lat: 48.964104
+      lon: 13.234736
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/671795590
+      herkunft: osm
+    - id: way/244425646
+      name: null
+      lat: 48.970545
+      lon: 13.296642
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/244425646
+      herkunft: osm
+    - id: way/244432051
+      name: Alter Pflanzgarten-Klingenbrunn
+      lat: 48.92841
+      lon: 13.316259
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/244432051
+      herkunft: osm
+    - id: way/61235262
+      name: null
+      lat: 48.951698
+      lon: 13.24197
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/61235262
+      herkunft: osm
     verleih: []
+  buechlberg:
+    parkplaetze:
+    - id: way/737010277
+      name: null
+      lat: 48.667284
+      lon: 13.514134
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/737010277
+      herkunft: osm
+  geiersberg:
+    parkplaetze:
+    - id: way/345491582
+      name: null
+      lat: 48.678854
+      lon: 13.6674
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/345491582
+      herkunft: osm

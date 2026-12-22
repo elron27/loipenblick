@@ -65,3 +65,13 @@ def test_d28_neuer_osm_auszug_behaelt_parkplaetze_entlang_der_strecke(tmp_path):
 def test_p48_beleuchtung_verneint(satz, erwartet):
     from loipen.adapters.normalisierung import nennt_beleuchtung
     assert nennt_beleuchtung(satz) is erwartet
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_naechster_parkplatz_mit_gebuehrangabe():
+    from loipen.osmverlauf import parkplatz_mit_gebuehr
+    r = Raster()
+    for i, (lat, geb) in enumerate([(47.001, None), (47.004, "kostenlos"), (47.008, "gebührenpflichtig"), (47.05, "kostenlos")]):
+        r.lege((lat, 11.0), {"id": f"node/{i}", "lat": lat, "lon": 11.0, "gebuehr_text": geb})
+    assert parkplatz_mit_gebuehr([], (47.0, 11.0), r)["id"] == "node/1"
+    assert parkplatz_mit_gebuehr([[(47.0, 11.1), (47.01, 11.1)]], None, r) is None

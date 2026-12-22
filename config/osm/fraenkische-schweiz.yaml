@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -106,6 +106,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/729269590
       fuss_min: 9
       gebuehr_text: null
+      herkunft: osm
+    - id: way/74426559
+      name: null
+      lat: 49.757945
+      lon: 11.525403
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/74426559
       herkunft: osm
     verleih: []
   pottenstein:

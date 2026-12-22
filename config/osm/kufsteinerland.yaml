@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -170,6 +170,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/1149359193
       fuss_min: 10
       gebuehr_text: null
+      herkunft: osm
+    - id: way/134743716
+      name: null
+      lat: 47.606034
+      lon: 12.20642
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/134743716
       herkunft: osm
     verleih:
     - name: Brandauer Skiverleih
@@ -672,5 +679,12 @@ gebiete:
       url: https://www.openstreetmap.org/way/68444949
       fuss_min: 8
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1186598809
+      name: Parkplatz Nesseltal
+      lat: 47.622039
+      lon: 12.01977
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1186598809
       herkunft: osm
     verleih: []

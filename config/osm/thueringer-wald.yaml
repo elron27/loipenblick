@@ -55,6 +55,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1178023194
       herkunft: osm
+    - id: way/996222854
+      name: null
+      lat: 50.589685
+      lon: 10.853405
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/996222854
+      herkunft: osm
   tw-friedrichroda-tabarz:
     parkplaetze:
     - id: way/1145427730
@@ -129,6 +136,34 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/28870924
       herkunft: osm
+    - id: way/26419762
+      name: Kleiner Inselsberg
+      lat: 50.844836
+      lon: 10.482471
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26419762
+      herkunft: osm
+    - id: way/38727990
+      name: null
+      lat: 50.823107
+      lon: 10.453476
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/38727990
+      herkunft: osm
+    - id: way/55093783
+      name: null
+      lat: 50.802197
+      lon: 10.448612
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/55093783
+      herkunft: osm
+    - id: way/954539038
+      name: null
+      lat: 50.824649
+      lon: 10.441003
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/954539038
+      herkunft: osm
   tw-haemmerer-ebene-silbersattel:
     parkplaetze:
     - id: way/1036247522
@@ -165,6 +200,13 @@ gebiete:
       lon: 11.132424
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/607474564
+      herkunft: osm
+    - id: way/339941313
+      name: Am Stadion
+      lat: 50.432922
+      lon: 11.14894
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/339941313
       herkunft: osm
   tw-masserberg-schleusegrund:
     parkplaetze:
@@ -224,6 +266,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/946915784
       herkunft: osm
+    - id: way/946915781
+      name: null
+      lat: 50.506044
+      lon: 10.932309
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/946915781
+      herkunft: osm
   tw-neue-ausspanne:
     parkplaetze:
     - id: way/122022621
@@ -260,6 +309,13 @@ gebiete:
       lon: 10.608484
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/517107042
+      herkunft: osm
+    - id: node/2419565448
+      name: null
+      lat: 50.767141
+      lon: 10.584085
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/2419565448
       herkunft: osm
   tw-neuhaus-oberland:
     parkplaetze:
@@ -325,6 +381,20 @@ gebiete:
       lon: 11.259044
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/808505121
+      herkunft: osm
+    - id: node/298503685
+      name: null
+      lat: 50.490702
+      lon: 11.266469
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/298503685
+      herkunft: osm
+    - id: way/108718163
+      name: null
+      lat: 50.471869
+      lon: 11.089145
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/108718163
       herkunft: osm
   tw-oberhof-schneekopf:
     parkplaetze:
@@ -397,6 +467,13 @@ gebiete:
       lon: 10.694894
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/675702769
+      herkunft: osm
+    - id: way/131618592
+      name: null
+      lat: 50.656518
+      lon: 10.764586
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131618592
       herkunft: osm
   tw-rennsteig-mitte:
     parkplaetze:
@@ -499,6 +576,13 @@ gebiete:
       lon: 10.596078
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/391941875
+      herkunft: osm
+    - id: node/8267763321
+      name: null
+      lat: 50.698609
+      lon: 10.629744
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/8267763321
       herkunft: osm
   tw-schiefergebirge:
     parkplaetze:
@@ -664,4 +748,25 @@ gebiete:
       lon: 10.79154
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/926892545
+      herkunft: osm
+    - id: way/1021849111
+      name: null
+      lat: 50.611612
+      lon: 10.823956
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1021849111
+      herkunft: osm
+    - id: way/124353316
+      name: null
+      lat: 50.594799
+      lon: 10.790203
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/124353316
+      herkunft: osm
+    - id: way/48624350
+      name: null
+      lat: 50.620616
+      lon: 10.77228
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/48624350
       herkunft: osm

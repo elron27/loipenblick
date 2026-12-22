@@ -1,0 +1,87 @@
+# D28: Einzelangaben aus Loipenplaenen und Langlaufseiten der Orte, von Hand nachgelesen.
+herkunft: hand
+quellen:
+  oberstdorf:
+    an-der-halde-h:
+      hinweise:
+        rundkurs: laut oberstdorf.de
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+    faistenoy-birgsau-e:
+      hinweise:
+        schwierigkeit: laut oberstdorf.de
+        rundkurs: laut oberstdorf.de
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+    rohrmoos-g:
+      hinweise:
+        schwierigkeit: laut oberstdorf.de
+        rundkurs: laut oberstdorf.de
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+  myswitzerland:
+    mys_2_Pista Diga:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Diga CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fornas:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fornas CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Lido:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: schwer
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Lido CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: schwer
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista NOTTURNA Fornas:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista NOTTURNA Fornas CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'

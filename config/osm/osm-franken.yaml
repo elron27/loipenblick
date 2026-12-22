@@ -1,0 +1,22 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  osm-bondorf:
+    parkplaetze:
+    - id: way/30154290
+      name: null
+      lat: 49.586985
+      lon: 11.37809
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/30154290
+      herkunft: osm
+  osm-riegelstein:
+    parkplaetze:
+    - id: way/318694364
+      name: Sperbes
+      lat: 49.646494
+      lon: 11.435978
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/318694364
+      herkunft: osm

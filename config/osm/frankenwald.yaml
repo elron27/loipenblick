@@ -39,6 +39,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/70732526
       herkunft: osm
+    - id: node/4487122446
+      name: null
+      lat: 50.331008
+      lon: 11.616016
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/4487122446
+      herkunft: osm
   helmbrechts:
     parkplaetze:
     - id: way/89266662
@@ -47,6 +54,13 @@ gebiete:
       lon: 11.679971
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/89266662
+      herkunft: osm
+    - id: way/89263771
+      name: null
+      lat: 50.216894
+      lon: 11.694508
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/89263771
       herkunft: osm
   lichtenberg:
     parkplaetze:
@@ -121,6 +135,27 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/node/506242182
       herkunft: osm
+    - id: way/1353709848
+      name: null
+      lat: 50.45102
+      lon: 11.409658
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1353709848
+      herkunft: osm
+    - id: way/93738896
+      name: null
+      lat: 50.438848
+      lon: 11.370346
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/93738896
+      herkunft: osm
+    - id: way/93738928
+      name: null
+      lat: 50.44053
+      lon: 11.373016
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/93738928
+      herkunft: osm
   tettau:
     parkplaetze:
     - id: node/13794089764
@@ -143,6 +178,13 @@ gebiete:
       lon: 11.257261
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/496434324
+      herkunft: osm
+    - id: way/1159396189
+      name: null
+      lat: 50.468573
+      lon: 11.258179
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1159396189
       herkunft: osm
   teuschnitz:
     parkplaetze:
@@ -173,4 +215,47 @@ gebiete:
       lon: 11.383176
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/338119958
+      herkunft: osm
+  geroldsgruen:
+    parkplaetze:
+    - id: way/1080745790
+      name: null
+      lat: 50.34363
+      lon: 11.562069
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1080745790
+      herkunft: osm
+  marktrodach:
+    parkplaetze:
+    - id: way/397742004
+      name: null
+      lat: 50.228118
+      lon: 11.431634
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/397742004
+      herkunft: osm
+  naila:
+    parkplaetze:
+    - id: way/1465440388
+      name: null
+      lat: 50.33785
+      lon: 11.698868
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1465440388
+      herkunft: osm
+  schwarzenbach-am-wald:
+    parkplaetze:
+    - id: way/157473476
+      name: null
+      lat: 50.276084
+      lon: 11.65608
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/157473476
+      herkunft: osm
+    - id: way/160267089
+      name: Wanderparkplatz zum Döbraberg
+      lat: 50.281723
+      lon: 11.656544
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/160267089
       herkunft: osm
