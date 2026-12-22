@@ -195,3 +195,29 @@ def test_tastatur_sprunglink_sortieren_und_ortsdialog(oeffne):
     assert p.evaluate("document.activeElement.id") == "ort"
     b = p.evaluate("(t => [t.scrollWidth, t.clientWidth])(document.querySelector('.tabw'))")
     assert b[0] <= b[1]  # Tabelle passt bei 1440 px ohne waagerechtes Scrollen
+
+
+@pytest.mark.req("U50", ak=3)
+def test_abgewaehltes_immer_laden_ueberlebt_das_nachladen(browser, basis):  # noqa: F811
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, locale="de-DE", service_workers="block")
+    p = ctx.new_page()
+    p.add_init_script(ORT)
+    p.goto(f"{basis}/#/karte")
+    p.wait_for_function("() => window.LB && LB.S.idx && LB.S.teil === false")
+    nah = p.evaluate("() => performance.getEntriesByType('resource').sort((a, b) => a.startTime - b.startTime).map(e => e.name).filter(n => n.includes('/daten/'))")
+    halten, gehalten = set(nah[-5:]), []  # die letzten Regionen kommen erst im zweiten Schritt
+    p.route("**/daten/**", lambda r: gehalten.append(r) if r.request.url in halten else r.continue_())
+    p.reload()
+    p.wait_for_selector(".kartefrage")
+    assert p.evaluate("LB.S.teil") is True
+    p.locator(".kartefrage input").uncheck()
+    while p.evaluate("LB.S.teil") and halten:
+        for r in gehalten[:]:
+            gehalten.remove(r); r.continue_()
+        p.wait_for_timeout(50)
+    # Solange das Feld den Fokus hat, wartet das Neuzeichnen; danach muss der Haken so bleiben
+    r = p.evaluate("document.getElementById('view').dataset.r")
+    p.evaluate("document.activeElement.blur()")
+    p.wait_for_function("r => document.getElementById('view').dataset.r !== r", arg=r)
+    assert p.locator(".kartefrage").count() == 1 and not p.locator(".kartefrage input").is_checked()
+    ctx.close()

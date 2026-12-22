@@ -258,6 +258,12 @@ def _befahrbar(regionen: dict[str, dict]) -> int:
                if l["status"] in ("offen", "eingeschraenkt") and not l.get("sonder"))
 
 
+def _sonder_offen(regionen: dict[str, dict]) -> int:
+    """Offene Sonderloipen, die die Startseite getrennt nennt (U44 AK 2)."""
+    return sum(1 for r in regionen.values() for g in r["gebiete"] for l in g["loipen"]
+               if l["status"] in ("offen", "eingeschraenkt") and l.get("sonder"))
+
+
 def sichtbar(quelle: Quelle, oeffentlich: bool) -> bool:
     """Eine Quelle ohne Zustimmung (erlaubnis nur_test) erscheint nur in der Testversion (docs/kontaktliste.md).
     Eine abgelehnte Quelle (B30) erscheint nie, auch wenn noch alte Daten in der Datenbank liegen."""
@@ -585,7 +591,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "testversion": not oeffentlich,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
                        "veraltet": veraltet, "unplausibel": len(unplausibel),
-                       "ohne_meldung": len(ohne_meldung), "befahrbar": _befahrbar(regionen), **kennzahl},
+                       "ohne_meldung": len(ohne_meldung), "befahrbar": _befahrbar(regionen),
+                       "sonder_offen": _sonder_offen(regionen), **kennzahl},
     }
     return {"index": index, "regionen": regionen, "strecken": strecken, "verdeckt": verdeckt,
             "unplausibel": unplausibel}

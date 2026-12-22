@@ -44,6 +44,7 @@ def test_u51_legende_ueberdeckt_kartenfrage_nicht(browser, basis, breite, hoehe)
     ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
     p = ctx.new_page()
     p.goto(f"{basis}/#/karte")
+    p.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")  # weiter entfernte Regionen sind nachgeladen
     p.wait_for_selector(".kartefrage")
     f = p.locator(".kartefrage").bounding_box()
     lg = p.locator(".mapw .legende").bounding_box()

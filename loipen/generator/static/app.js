@@ -553,6 +553,7 @@ function seiteHeute(q) {
   var offene = S.loipen.filter(befahrbar), e = S.ortGeraten ? {} : empfehlung(o, offene), reco = e.l, kz = S.idx.kennzahlen;
   var anzahl = S.teil ? kz.befahrbar : offene.length;
   var zahlLink = '<a class="btn" id="k-offen" href="#/loipen?offen=1&amp;sort=entfernung"><span>' + (anzahl == null ? "Alle" : "<b>" + anzahl + "</b>") + (anzahl == null ? " befahrbaren Loipen" : " befahrbare Loipen") + "</span></a>";
+  var sonder = S.teil ? kz.sonder_offen : S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;  /* U44 AK 2 */
   var tag = esc(new Date().toLocaleDateString("de-DE", {weekday: "long", day: "numeric", month: "long"}));
   var h = '<div class="heute">' + (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
     '<section class="sky"><div class="herotxt reco" id="reco"><div class="eyebrow">' + tag + (S.ortGeraten ? "" : " · <span class=\"nw\">" + esc(o ? ortKurz(o.name) : "") + "</span>") + "</div>" +
@@ -570,7 +571,7 @@ function seiteHeute(q) {
         '<a class="mehr fine" ' + gk(g) + ">" + (offen.length > best.length ? offen.length - best.length + " weitere befahrbar, alle " : "alle ") + g.loipen.length + " Loipen</a></div>";
     }).join("") + "</div>" : "") +
     (zu.length ? (auf.length ? '<h3 class="s-titel">Hier ist gerade nichts offen</h3>' : '<p class="fine">In diesen Gebieten ist gerade nichts offen.</p>') + '<div class="cards zuliste">' + zu.map(function (g) { return '<div class="gc zu glass">' + kopf(g) + "</div>"; }).join("") + "</div>" : "") +
-    '<p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p></div>";
+    '<p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p>" + (sonder ? '<p class="fine" id="k-sonder">Dazu ' + sonder + " offene Sonderloipe" + (sonder > 1 ? "n" : "") + " (Snowfarming, Opening, Gletscher oder nur für Gruppen), nicht mitgezählt.</p>" : "") + "</div>";
   if (S.still && h === S.heuteHtml && view.querySelector(".heute")) return;  /* nachgeladene Regionen aendern hier nichts */
   S.heuteHtml = h; view.innerHTML = h;
   ortFrageBinden();
@@ -925,8 +926,11 @@ function kachelnLaden(m) {
   var k = S.idx.kacheln || {url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap-Mitwirkende"};
   m.__kacheln = L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
 }
+var frageFeld = null;
 function kartenFrage(el) {
-  var d = document.createElement("div");
+  /* Zeichnet das Nachladen die Karte neu, bleibt das Feld samt Haekchen dasselbe: ein abgewaehltes "immer laden" darf nicht zurueckspringen */
+  if (S.still && frageFeld) { el.appendChild(frageFeld); return; }
+  var d = frageFeld = document.createElement("div");
   d.className = "kartefrage glass";
   d.innerHTML = '<p>Die Hintergrundkarte kommt von OpenStreetMap. Beim Laden sieht deren Server deine IP-Adresse (<a href="datenschutz.html">Datenschutz</a>).</p>' +
     '<p><button type="button" class="btn">Karte laden</button> <label class="fine"><input type="checkbox" checked> künftig immer laden</label></p>';
