@@ -61,6 +61,7 @@ jobs:
               osm) python scripts/osm_auszug.py --seite .stamm/site $argumente ;;
               osm-loipen) pip install -q osmium && python scripts/osm_loipen.py $argumente ;;
               osm-strecken) pip install -q osmium && python scripts/osm_strecken.py $argumente ;;
+              osm-verlauf) pip install -q osmium && python scripts/osm_verlauf.py ernte --seite .stamm/site --roh .osm-roh $argumente ;;
               hoehe) python scripts/hoehe_dem.py --seite .stamm/site $argumente ;;
               tirolat) python scripts/tirolat_details.py $argumente ;;
               *) echo "unbekannter Auftrag $auftrag"; false ;;
@@ -69,6 +70,14 @@ jobs:
           done 2>&1 | tee .stammdaten.log
           tail -5 .stammdaten.log >> "$GITHUB_STEP_SUMMARY"
           test ! -f .stammdaten-fehler
+      - name: Rohdaten des Auftrags osm-verlauf (Auswertung mit scripts/osm_verlauf.py auswerten)
+        if: ${{ always() && hashFiles('.osm-roh/*.json.gz') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-roh
+          path: .osm-roh/*.json.gz
+          include-hidden-files: true
+          retention-days: 14
       - name: Ergebnis auf den Branch legen
         # auch nach einem fehlgeschlagenen Auftrag: was die anderen gesammelt haben, bleibt erhalten
         if: ${{ always() }}
