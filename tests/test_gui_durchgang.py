@@ -144,6 +144,9 @@ def test_startseite_wartet_nicht_auf_ferne_regionen(browser, basis):  # noqa: F8
     p.wait_for_selector(".sky .scr svg")  # steht, obwohl eine ferne Region fehlt
     assert p.evaluate("LB.S.teil") is True
     assert int(p.locator("#k-offen b").inner_text()) == p.evaluate("LB.S.idx.kennzahlen.befahrbar")
+    p.click(".tabs a[data-tab=loipen]")
+    p.wait_for_selector("#view .lpt tbody tr, #view .lp, #view table tbody tr")  # die Liste wartet auch nicht
+    assert p.evaluate("LB.S.teil") is True
     p.click(".tabs a[data-tab=statistik]")
     p.wait_for_function("document.getElementById('view').childNodes.length === 0")  # zaehlt ueber alles: wartet
     p.wait_for_timeout(200)

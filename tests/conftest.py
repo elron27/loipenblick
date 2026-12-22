@@ -10,6 +10,7 @@
 
 import os
 import socket
+import socketserver
 from pathlib import Path
 
 import pytest
@@ -60,6 +61,10 @@ def _reqseq_properties(request, record_property):
             for nummer in ak if isinstance(ak, (list, tuple)) else ([ak] if ak else []):
                 record_property("reqseq:criterion", f"{kennung}:{nummer}")
 
+
+# Die Seite holt bis zu 84 Dateien auf einmal. Mit der Vorgabe von 5 wartenden Verbindungen verwirft der Kern den Rest,
+# und die Wiederholung dauert unter Last laenger als die 30 s, die ein Browser-Test wartet (22.12.2026, CI).
+socketserver.TCPServer.request_queue_size = 128
 
 _LOKAL = {"localhost", "127.0.0.1", "::1"}
 _echtes_connect = socket.socket.connect

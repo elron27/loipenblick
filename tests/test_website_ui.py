@@ -68,7 +68,8 @@ def seite(browser, basis):
     page = ctx.new_page()
     fehler = []
     page.on("pageerror", lambda e: fehler.append(str(e)))
-    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
+    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"),
+                                   page.wait_for_function("() => !window.LB || LB.S.teil === false"))
     yield page
     # laufende Route-Handler (z. B. Streckendateien) duerfen beim Schliessen keinen Fehler in den naechsten Test tragen
     page.unroute_all(behavior="ignoreErrors")
@@ -600,7 +601,8 @@ def belegt(browser, basis):
 
     ctx.route("**/*.json", route)
     page = ctx.new_page()
-    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
+    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"),
+                                   page.wait_for_function("() => !window.LB || LB.S.teil === false"))
     yield page, b
     ctx.unroute_all(behavior="ignoreErrors")
     ctx.close()

@@ -139,7 +139,7 @@ var NAH_REGIONEN = 6, NAH_REGIONEN_KM = 60, ladung = 0;
 /* Diese Ansichten zaehlen oder suchen ueber alles: sie warten auf den vollen Stand */
 function brauchtAlles(h) {
   var p = pfad(h) || "/", q = parseQuery(h);
-  return /^\/(statistik|meine|abdeckung|loipe|gebiet)/.test(p) || !!(q.region || q.gebiet || q.gemerkt || q.text || q.demo || (q.ort && !ortAusName(q.ort)));
+  return /^\/(statistik|meine|abdeckung|loipe|gebiet)(\/|$)/.test(p) || !!(q.region || q.gebiet || q.gemerkt || q.text || q.demo || (q.ort && !ortAusName(q.ort)));
 }
 function startOrt() { return speicher("ort") || S.idx.standard_ort || null; }
 function uebernimm() {
