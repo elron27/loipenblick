@@ -499,7 +499,7 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 @media(max-width:600px){.abd li{grid-template-columns:minmax(0,1fr)}}
 /* Karte am Handy: Legende als eine Zeile ueber der Karte, damit sie nichts verdeckt; die Karte endet ueber der Tab-Leiste */
 @media(max-width:979px){
-.mapw{display:flex;flex-direction:column;height:calc(100vh - 290px);height:calc(100dvh - 290px);min-height:300px}
+.mapw{display:flex;flex-direction:column;height:calc(100vh - var(--karte-oben,191px) - 99px);height:calc(100dvh - var(--karte-oben,191px) - 99px);min-height:300px}
 .mapw #map{position:relative;inset:auto;flex:1;min-height:0}
 .mapw .legende{position:static;order:-1;width:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;flex:none}
 .mapw .legende li{flex:none}

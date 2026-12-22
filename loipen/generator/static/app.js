@@ -1253,6 +1253,13 @@ function unterTabs(el) {
   if (!el || !t || getComputedStyle(t).position !== "fixed") return 0;
   return el.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
 }
+/* Die Karte endet am Handy ueber der Tab-Leiste. Kopfzeile und Testhinweis sind je nach Schrift verschieden hoch, deshalb
+   messen statt schaetzen; aufgeklappte Filter zaehlen nicht mit, sonst bliebe die Karte nach dem Zuklappen klein. */
+function karteEinpassen() {
+  var k = document.getElementById("mapw"), f = document.getElementById("f-panel");
+  if (k) k.style.setProperty("--karte-oben", Math.round(k.getBoundingClientRect().top + window.scrollY - (f ? f.offsetHeight : 0)) + "px");
+}
+window.addEventListener("resize", karteEinpassen);
 /* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
 var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") === true};
 function seiteKarte(q) {
@@ -1263,6 +1270,7 @@ function seiteKarte(q) {
       /* Issue #97 AK 4: der Weg zu den Loipen ohne Standort bleibt, auch wenn der Hinweis zu ist */
       (ohne ? '<p class="fine ohne-standort" id="ohne-standort"><a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " Loipen ohne Standort nur in der Liste</a></p>" : "");
     filterBinden(q, "/karte");
+    karteEinpassen();
     var m = grundkarte(document.getElementById("map"));
     var ids = {}; liste.forEach(function (l) { ids[l.id] = l; });
     var sel = document.getElementById("sel"), gewaehlt = null, fokusZiel = null;

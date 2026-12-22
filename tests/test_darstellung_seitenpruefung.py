@@ -39,10 +39,13 @@ def test_u51_suchvorschlaege_am_handy_breit(browser, basis):
 
 
 @pytest.mark.req("U51", ak=3)
-@pytest.mark.parametrize("breite,hoehe", [(390, 844), (360, 640), (1280, 900)])
-def test_u51_legende_ueberdeckt_kartenfrage_nicht(browser, basis, breite, hoehe):
+@pytest.mark.parametrize("breite,hoehe,kopf", [(390, 844, 0), (390, 844, 80), (360, 640, 0), (1280, 900, 0)])
+def test_u51_legende_ueberdeckt_kartenfrage_nicht(browser, basis, breite, hoehe, kopf):
     ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
     p = ctx.new_page()
+    if kopf:  # hoeherer Kopf wie mit breiter Systemschrift oder Testhinweis: die Tab-Leiste darf den Knopf nicht verdecken
+        p.add_init_script("document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('afterbegin', "
+                          f"'<p style=\"margin:0;height:{kopf}px\">Hinweis</p>'))")
     p.goto(f"{basis}/#/karte")
     p.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")  # weiter entfernte Regionen sind nachgeladen
     p.wait_for_selector(".kartefrage")
