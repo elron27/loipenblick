@@ -289,3 +289,17 @@ def test_b17_regionsseite_montafon_mit_untergebieten_und_allen_loipen(live):
     assert 'href="region/montafon/"' in html(site, "gebiete")
     assert "./#/loipen?region=montafon" in seite  # Live-Ansicht: App-Liste mit Regionsfilter
     assert not (site / "region" / "index.html").exists()
+
+
+@pytest.mark.req("B17", ak=1)
+def test_loipengebuehr_steht_auf_jeder_statischen_loipenseite(live):
+    """Die Kachel war leer: Ein zweiter Eintrag "gebuehr" ueberschrieb die aufbereitete Angabe (GUI-Durchgang 22.12.2026)."""
+    _, site = live
+    regionen = daten(site)
+    _, l_pfad = seiten.adressen({r["region"]["slug"]: r for r in regionen})
+    for r in regionen:
+        for g in r["gebiete"]:
+            if g["loipen"]:
+                wort = re.search(r"<small>Loipengebühr</small><b>([^<]*)</b>", html(site, l_pfad[g["loipen"][0]["id"]])).group(1)
+                eur = (g.get("loipengebuehr") or {}).get("eur")
+                assert wort == ("unbekannt" if eur is None else "nein" if eur == 0 else "ja"), g["name"]
