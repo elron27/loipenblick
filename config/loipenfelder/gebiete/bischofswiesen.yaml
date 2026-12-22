@@ -12,3 +12,52 @@ quellen:
       hinweis: Netz aus acht Schleifen (Loops) (leicht bis schwer); Stadionrunde beleuchtet Di bis Do 17 bis 20 Uhr
       url: https://www.berchtesgaden.de/touren/langlaufzentrum-aschauerweiher-bischofswiesen
       geprueft_am: '2026-12-09'
+  berchtesgaden-schneebericht:   # Einzelloipen, geprueft 22.12.2026
+    langlaufzentrum-aschauerweiher-stadionrunde-gross:
+      nachtloipe: true
+      belege:
+        nachtloipe: {hinweis: 'Stadionrunde Dienstag bis Donnerstag 17 bis 20 Uhr beleuchtet'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-stadionrunde-klein:
+      nachtloipe: true
+      belege:
+        nachtloipe: {hinweis: 'Stadionrunde Dienstag bis Donnerstag 17 bis 20 Uhr beleuchtet'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-aschau-grosse-runde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-aschau-kleine-runde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-dietfeld-grosse-runde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-dietfeld-kleine-runde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-reitlehen-hochgart:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'
+    langlaufzentrum-aschauerweiher-waldrandloipe:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufzentrum-aschauerweiher-bischofswiesen
+      geprueft_am: '2026-12-22'

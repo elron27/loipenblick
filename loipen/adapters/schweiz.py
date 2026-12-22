@@ -26,6 +26,7 @@ from loipen.adapters.normalisierung import bereinige_text, normiere_zustand
 from loipen.models import Status, Technik
 
 ZUERICH = ZoneInfo("Europe/Zurich")
+BELEUCHTET = re.compile(r"nacht|beleuchtet|notturn|illuminat|éclairée?", re.I)   # im Namen einer Loipe
 SCHNELL = {"open": Status.OFFEN, "closed": Status.GESCHLOSSEN, "noinfo": Status.UNBEKANNT}
 TYP = {"klassisch": Technik.KLASSISCH, "skating": Technik.SKATING, "klassisch und skating": Technik.BEIDES,
        "classic": Technik.KLASSISCH, "classic and skating": Technik.BEIDES,
@@ -163,12 +164,14 @@ class MySwitzerlandAdapter:
             # Nachtloipe: Der Ort fuehrt "Nacht Langlauf (km offen / total) 0/2.0 km", sonst meldet die Quelle keine
             nacht = re.search(r"Nacht(?: Langlauf)?\s*(?:Langlauf)?\s*\([^)]*\)\s*[\d.]+\s*/\s*([\d.]+)\s*km", _text(abschnitt_langlauf(seite) or ""))
             ort_ohne_nacht = nacht is None
+            # Steht fuer den Ort nur das ganze Netz da, gehoeren die Nacht-Kilometer zu diesem Netz
+            nur_netz = len(loipen) == 1 and next(iter(loipen)).startswith("Loipennetz ")
             # Ort mit Nacht-Zeile: sind die Loipen mit "Nacht" im Namen zusammen so lang wie die Nacht-Zeile, ist jede
             # andere Loipe des Ortes nicht beleuchtet; sonst bleibt es offen
             je_loipe: dict[str, float] = {}  # Klassisch und Skating derselben Loipe stehen als zwei Zeilen
             for n, e in loipen.items():
-                if re.search(r"nacht|beleuchtet", n, re.I):
-                    basis = re.sub(r"\s+(klassisch|classic|skating)$", "", n, flags=re.I)
+                if BELEUCHTET.search(n):
+                    basis = re.sub(r"\s+(klassisch|classic|skating|cl)$", "", n, flags=re.I)
                     je_loipe[basis] = max(je_loipe.get(basis, 0), max((z["gesamt_km"] or 0) for z in e["zeilen"]))
             nacht_namen = list(je_loipe.values())
             nacht_erklaert = bool(nacht) and bool(nacht_namen) and abs(sum(nacht_namen) - float(nacht.group(1))) <= 0.6
@@ -206,7 +209,7 @@ class MySwitzerlandAdapter:
                 d.quelle_aktualisiert_at = zeit
                 d.status_rohtext = "Schweiz Tourismus: " + ", ".join(roh)
                 d.schneehoehe_cm = int(schnee.group(1)) if schnee else None
-                d.nachtloipe = True if re.search(r"nacht|beleuchtet", name, re.I) else (False if ort_ohne_nacht or nacht_erklaert else None)
+                d.nachtloipe = True if BELEUCHTET.search(name) or (nacht and nur_netz and float(nacht.group(1)) > 0) else (False if ort_ohne_nacht or nacht_erklaert else None)
                 d.rohtext = json.dumps({"zeilen": eintrag["zeilen"], "stand": zeit.isoformat() if zeit else None},
                                        ensure_ascii=False)
                 alt = gesehen.get((ort["gebiet"], name))

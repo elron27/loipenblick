@@ -14,3 +14,22 @@ quellen:
       parken: [{name: Parkplatz Taubensee}]
       url: https://www.berchtesgaden.de/touren/langlaufloipen-taubensee-ramsau
       geprueft_am: '2026-12-09'
+  berchtesgaden-schneebericht:   # Einzelloipen, geprueft 22.12.2026
+    hoehenloipen-taubensee-feldrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-taubensee-ramsau
+      geprueft_am: '2026-12-22'
+    hoehenloipen-taubensee-seerunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-taubensee-ramsau
+      geprueft_am: '2026-12-22'
+    hoehenloipen-taubensee-wachterlrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-taubensee-ramsau
+      geprueft_am: '2026-12-22'

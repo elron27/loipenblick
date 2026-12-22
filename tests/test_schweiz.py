@@ -222,3 +222,14 @@ def test_d28_flutlicht_aus_der_nacht_zeile_des_ortes():
     boden = {d.name: d.nachtloipe for d in erg.loipen if d.gebiet_slug == "adelboden"}
     assert boden and any(v is True for v in boden.values())
     assert all(v is False for k, v in boden.items() if "nacht" not in k.lower())
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_flutlicht_fremdsprachige_namen_und_ganzes_loipennetz():
+    erg, _ = lauf("myswitzerland")
+    licht = {(d.gebiet_slug, d.name): d.nachtloipe for d in erg.loipen}
+    # "Pista NOTTURNA Fornas" (mit der Klassisch-Zeile "... CL") erklaert die Nacht-Zeile: der Rest ist unbeleuchtet
+    bernardino = {n: v for (g, n), v in licht.items() if g == "san-bernardino"}
+    assert bernardino and all(v is ("NOTTURNA" in n) for n, v in bernardino.items())
+    # Nur das ganze Netz bekannt: die Nacht-Kilometer des Ortes gehoeren dazu
+    assert licht["elm", "Loipennetz Elm"] is True and licht["gstaad", "Loipennetz Gstaad"] is True

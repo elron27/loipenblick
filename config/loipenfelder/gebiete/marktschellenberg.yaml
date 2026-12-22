@@ -13,3 +13,28 @@ quellen:
       parken: [{name: Parkplatz Sportplatz Scheffau-Schellenberg}]
       url: https://www.berchtesgaden.de/touren/langlaufloipen-scheffau-schellenberg
       geprueft_am: '2026-12-09'
+  berchtesgaden-schneebericht:   # Einzelloipen, geprueft 22.12.2026
+    loipengebiet-marktschellenberg-scheffau-neusieden:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'auf allen drei Loipen klassisch und Skating'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-scheffau-schellenberg
+      geprueft_am: '2026-12-22'
+    loipengebiet-marktschellenberg-scheffau-rotten:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'auf allen drei Loipen klassisch und Skating'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-scheffau-schellenberg
+      geprueft_am: '2026-12-22'
+    loipengebiet-marktschellenberg-scheffau-scheffauer-moos:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'auf allen drei Loipen klassisch und Skating'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-scheffau-schellenberg
+      geprueft_am: '2026-12-22'

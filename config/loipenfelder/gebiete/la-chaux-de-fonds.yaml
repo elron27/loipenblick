@@ -1,0 +1,15 @@
+# Loipen Schweiz (langlauf.ch) nennt fuer Pouillerel und Les Aretes keine Nachtloipe.
+quellen:
+  myswitzerland:
+    mys_75_Secteur Pouillerel (Sombaille - Cappel - Ferme Modèle) (23 km):
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'langlauf.ch nennt hier keine Nachtloipe'}
+    mys_75_Secteur des Arêtes jusqu'à La Cibourg (5 km):
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'langlauf.ch nennt hier keine Nachtloipe'}
