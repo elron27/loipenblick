@@ -1,0 +1,28 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-30-grosse-zelfen-runde-tschagguns:
+      parken:
+      - name: Golfclub Montafon
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-30-grosse-zelfen-runde-tschagguns-klassisch-skating-1_vc27175
+      geprueft_am: '2026-12-22'
+    verbindungsloipe-tschagguns-vandans:
+      parken:
+      - name: Golfclub Montafon
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/verbindungsloipe-tschagguns-vandans-2_vc27218
+      geprueft_am: '2026-12-22'
+    nr-31-kleine-zelfen-runde-tschagguns:
+      parken:
+      - name: Aktivpark Montafon
+        gebuehr_text: kostenlos
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-31-kleine-zelfen-runde-tschagguns-klassisch-skating-1_vc27163
+      geprueft_am: '2026-12-22'
+    nr-32-uebungsrunde-schanze-tschagguns:
+      parken:
+      - name: Montafoner Schanzenzentrum
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-32-uebungsrunde-schanze-tschagguns-klassisch-skating-1_vc27186
+      geprueft_am: '2026-12-22'

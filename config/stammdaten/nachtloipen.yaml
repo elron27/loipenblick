@@ -1,0 +1,192 @@
+# Die Langlaufseite des Ortes nennt ausdruecklich, welche Loipe beleuchtet ist; fuer die uebrigen gilt "nein" mit Hinweis.
+herkunft: hand
+quellen:
+  lenggries:
+    fall-vorderri:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    hinterri-eng:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    lenggries-rundkurs:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    lenggries-schlegldorf:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    lenggries-schlegldorf-arzbach:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    lenggries-schwarzenbachtal:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+    vorderri-wallgau:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: lenggries.de nennt nur die Nachtloipe bis zu den Gilgenhöfen als
+          beleuchtet
+      url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+      geprueft_am: '2026-12-22'
+  seefeld:
+    a12-scharnitz:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    a13-scharnitz-klassik:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    a4-muggenmoos:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    a5-obern:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    adventure-run-klassisch-skating:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b11-waldloipe:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b12-moesern-ortszentrum:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b14-waldloipe-alpenbad:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b4-skatingzentrum:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b6-interalpen-zubringer-ost:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b7-panorama:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    b8-interalpen-zubringer-west:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    c10-mundeknie:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    c7-bichlwald:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    c8-rauthgatter:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    kaiser-max-runde-klassisch-skating:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    katzenkopf-runde-klassisch-skating:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    uebungsgelaende-1-beim-seekirchl:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    uebungsgelaende-2-beim-seekirchl:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    uebungsgelaende-3-bei-der-arena365:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    uebungsgelaende-4-bei-der-arena365:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    uebungsgelaende-5-beim-alpenbad-leutasch:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'
+    wildmoos-runde-klassisch-skating:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: seefeld.com nennt nur die Loipe A1 Seekirchl als Nachtloipe
+      url: https://www.seefeld.com/de/langlaufen.html
+      geprueft_am: '2026-12-22'

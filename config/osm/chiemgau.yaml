@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -230,6 +230,48 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: node/12097557702
+      name: null
+      lat: 47.679597
+      lon: 12.447616
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12097557702
+      herkunft: osm
+    - id: way/1030711577
+      name: Skitouren Parkplatz
+      lat: 47.662422
+      lon: 12.543908
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1030711577
+      herkunft: osm
+    - id: way/1211962543
+      name: null
+      lat: 47.659471
+      lon: 12.583248
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1211962543
+      herkunft: osm
+    - id: way/25671873
+      name: Winklmoosalm / Klammweg
+      lat: 47.657499
+      lon: 12.579686
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/25671873
+      herkunft: osm
+    - id: way/407633742
+      name: Wanderparkplatz Hutzenalm
+      lat: 47.680217
+      lon: 12.447531
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/407633742
+      herkunft: osm
+    - id: way/591382741
+      name: Parkplatz Nattersberg
+      lat: 47.657013
+      lon: 12.53906
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/591382741
+      herkunft: osm
     verleih:
     - name: Hausberg Skischule
       lat: 47.676798
@@ -296,6 +338,48 @@ gebiete:
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/1212113026
+      name: Park&Ride Fuchsau
+      lat: 47.746387
+      lon: 12.655342
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1212113026
+      herkunft: osm
+    - id: way/1265757784
+      name: null
+      lat: 47.74534
+      lon: 12.656632
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1265757784
+      herkunft: osm
+    - id: way/150215769
+      name: null
+      lat: 47.754519
+      lon: 12.662494
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/150215769
+      herkunft: osm
+    - id: way/26535650
+      name: null
+      lat: 47.761531
+      lon: 12.649311
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26535650
+      herkunft: osm
+    - id: way/89268318
+      name: null
+      lat: 47.759853
+      lon: 12.647278
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/89268318
+      herkunft: osm
+    - id: way/95453307
+      name: Fischerwirt
+      lat: 47.752703
+      lon: 12.663949
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/95453307
+      herkunft: osm
     verleih:
     - name: Ski- und Snowboardschule Ruhpolding
       lat: 47.764035
@@ -352,6 +436,20 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/727375263
+      name: null
+      lat: 47.705534
+      lon: 12.380104
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/727375263
+      herkunft: osm
+    - id: way/89203113
+      name: Talstation Geigelstein
+      lat: 47.703958
+      lon: 12.378638
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/89203113
       herkunft: osm
     verleih:
     - name: Nordic Center

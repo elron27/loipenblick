@@ -6,6 +6,8 @@ Befund der Schnappschuesse vom 17.12.2026 (tests/fixtures/chiemgau-web/2026-12-1
 Streckenverlauf (data-kml). Den Ort (Reit im Winkl, Ruhpolding ...) zeigt nur die Detailseite, die darum je Loipe einmal
 gelesen wird (li.tourData__infos__list__item: Status, Startpunkt, Ort). Der Status steht fest im HTML, es gibt keinen
 Nachladeaufruf; robots.txt sperrt nur /typo3/, /typo3conf/ und /*?id=*. Einen Zeitstempel fuer den Status gibt es nicht.
+Die Technik steht nicht in den Kennzahlen, sondern im Untertitel der Detailseite ("Klassisch/Skating • ..."), im Namen
+oder in der Beschreibung ("Daten der Tour: ... - klassisch/Skating"), dort auch die Beleuchtung (Befund vom 22.12.2026).
 Die Chiemgau GmbH erlaubte am 08.12.2026 die Nutzung nur nicht kommerziell (docs/erlaubnisse/chiemgau-2026-12-08.md).
 """
 
@@ -16,13 +18,47 @@ from urllib.parse import urljoin
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
-from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_zahl
+from loipen.adapters.normalisierung import nennt_beleuchtung, normiere_schwierigkeit, normiere_zustand, parse_zahl
 from loipen.fetcher import HttpFehler
 from loipen.models import Technik
 
 
 def _text(sel) -> str:
     return re.sub(r"\s+", " ", " ".join(sel.xpath(".//text()").getall())).strip()
+
+
+_STIL = r"(?:klassi(?:sch|k)\w*|skating)"
+_BEIDE = re.compile(rf"{_STIL}(?:\W+(?:und|oder|als|auch|im|eine|stil))*\W+{_STIL}", re.I)
+_FREMD = re.compile(r"\b(?:anschluss|verbindung zu|loipennetz)", re.I)   # Satz ueber andere Loipen
+_DATENZEILE = re.compile(r"(?:Daten der Tou\s?r|Technik):(.{0,120}?)(?:Beschreibung|$)", re.I)
+
+
+def _nennt(text: str) -> Technik:
+    t = re.sub(r"\b(?:kein|nicht|ohne)\w*\s+(?:klassi\w*|skating\w*)", "", text.lower())
+    klassisch, skating = "klassisch" in t or "klassik" in t, "skating" in t
+    return (Technik.BEIDES if klassisch and skating else Technik.KLASSISCH if klassisch
+            else Technik.SKATING if skating else Technik.UNBEKANNT)
+
+
+def technik_aus(untertitel: str, name: str, beschreibung: str) -> Technik:
+    """Technik aus den Texten der Detailseite, die genaueste Stelle zuerst. Im Fliesstext zaehlt nur eine Aussage ueber
+    die Loipe selbst ("im klassischen oder Skating-Stil"), nicht jede Erwaehnung ("Anschluss an die Skating-Rundloipe")."""
+    zeile = _DATENZEILE.search(beschreibung)
+    for text in (untertitel, name, zeile.group(1) if zeile else ""):
+        if (technik := _nennt(text)) != Technik.UNBEKANNT:
+            return technik
+    for satz in re.split(r"(?<=[.!?])\s", beschreibung):
+        if not _FREMD.search(satz) and any(_nennt(m.group(0)) == Technik.BEIDES for m in _BEIDE.finditer(satz)):
+            return Technik.BEIDES
+    if "im klassischen stil" in beschreibung.lower() and "skating" not in beschreibung.lower():
+        return Technik.KLASSISCH
+    return Technik.UNBEKANNT
+
+
+def parse_texte(seite: str) -> tuple[str, str]:
+    """(Untertitel, Beschreibung) einer Detailseite."""
+    sel = Selector(text=seite)
+    return _text(sel.css(".hero__article__text p")), _text(sel.css("article.tourData__text__article .textBlock__wrap"))
 
 
 def parse_detail(seite: str) -> dict[str, str]:
@@ -83,7 +119,6 @@ class ChiemgauWebAdapter:
                     gebiet_slug=config["default_gebiet"],
                 )
                 d.schwierigkeit, _ = normiere_schwierigkeit(re.sub(r"\s*\(.*\)", "", _text(a.css(".listItem__text__difficulty"))))
-                d.technik = Technik.UNBEKANNT
                 zeilen = [_text(li) for li in a.css("li.listItem__tourData__item")]
                 km = next((z for z in zeilen if z.endswith("km")), None)
                 d.laenge_km = parse_zahl(km)
@@ -95,11 +130,12 @@ class ChiemgauWebAdapter:
                     pass
                 d.verlauf = _verlauf(a.attrib.get("data-kml"))
                 try:
-                    felder = parse_detail(fetcher.get(d.source_url))
+                    detail = fetcher.get(d.source_url)
+                    felder = parse_detail(detail)
                 except HttpFehler as e:
                     ergebnis.warnungen.append(f"Detailseite {name} nicht gelesen: {e}")
                     ergebnis.vollstaendig = False
-                    felder = {}
+                    detail, felder = "", {}
                 roh_status = roh_status or felder.get("Status", "")
                 ort = felder.get("Ort")
                 gebiet = orte.get(ort) if ort else None
@@ -111,6 +147,10 @@ class ChiemgauWebAdapter:
                     continue
                 d.gebiet_slug = gebiet
                 d.startpunkt = felder.get("Startpunkt")
+                untertitel, beschreibung = parse_texte(detail)
+                d.technik = technik_aus(untertitel, _text(a.css("h3")), beschreibung)
+                if "nachtloipe" in name.lower() or "flutlicht" in name.lower() or nennt_beleuchtung(f"{untertitel}. {beschreibung}"):
+                    d.nachtloipe = True
                 if roh_status:
                     d.status, bekannt = normiere_zustand(roh_status)
                     d.status_rohtext = roh_status

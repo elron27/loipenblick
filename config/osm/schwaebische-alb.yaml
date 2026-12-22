@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-10'
 gebiete:
@@ -315,6 +315,20 @@ gebiete:
       fuss_min: 10
       gebuehr_text: null
       herkunft: osm
+    - id: node/973833087
+      name: null
+      lat: 48.401275
+      lon: 9.588558
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/973833087
+      herkunft: osm
+    - id: way/1340603239
+      name: null
+      lat: 48.40456
+      lon: 9.593476
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1340603239
+      herkunft: osm
     verleih: []
   roemerstein:
     haltestellen: []
@@ -360,6 +374,20 @@ gebiete:
       fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: node/573359451
+      name: null
+      lat: 48.44848
+      lon: 9.400536
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/573359451
+      herkunft: osm
+    - id: way/319781938
+      name: Blasenberg
+      lat: 48.449302
+      lon: 9.406969
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/319781938
+      herkunft: osm
     verleih: []
   westerheim:
     haltestellen:
@@ -390,3 +418,49 @@ gebiete:
     haltestellen: []
     parkplaetze: []
     verleih: []
+  gomadingen:
+    parkplaetze:
+    - id: node/8629981006
+      name: null
+      lat: 48.379856
+      lon: 9.392138
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/8629981006
+      herkunft: osm
+    - id: way/191469063
+      name: Waldparkplatz Sternberg
+      lat: 48.389036
+      lon: 9.369598
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/191469063
+      herkunft: osm
+    - id: way/191469064
+      name: null
+      lat: 48.392082
+      lon: 9.366255
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/191469064
+      herkunft: osm
+    - id: way/433797907
+      name: null
+      lat: 48.372364
+      lon: 9.408354
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/433797907
+      herkunft: osm
+  hohenstein:
+    parkplaetze:
+    - id: way/1305387859
+      name: null
+      lat: 48.348394
+      lon: 9.374638
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1305387859
+      herkunft: osm
+    - id: way/43570277
+      name: null
+      lat: 48.34859
+      lon: 9.375277
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/43570277
+      herkunft: osm

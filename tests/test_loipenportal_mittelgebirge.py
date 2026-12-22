@@ -14,7 +14,7 @@ import pytest
 from loipen.adapters import ADAPTERS
 from loipen.adapters.loipenportal_strecke import lies_skript
 from loipen.konfig import CONFIG_DIR, lade_yaml
-from loipen.models import Status, Technik
+from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
 
 KEY = "loipenportal-mittelgebirge"
@@ -80,3 +80,13 @@ def test_p60_nur_test_und_kontaktliste():
     assert (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8").find("404 Not Found") > 0
     kontakt = (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
     assert "P60" in kontakt
+
+
+@pytest.mark.req("P60", ak=2)
+def test_p60_schwierigkeit_und_beleuchtete_loipen():
+    e = lauf()
+    zahl = {s: sum(1 for d in e.loipen if d.schwierigkeit == s) for s in Schwierigkeit}
+    assert zahl == {Schwierigkeit.LEICHT: 77, Schwierigkeit.MITTEL: 111, Schwierigkeit.SCHWER: 29, Schwierigkeit.UNBEKANNT: 32}
+    assert not any(d.unbekannte_begriffe for d in e.loipen)
+    assert {d.name for d in e.loipen if d.nachtloipe} == {
+        "Loipengarten alte Ruhl Schanzenanlage", "Loipengarten Masserberg", "Nachtloipe und Technikparcour am Sportplatz"}

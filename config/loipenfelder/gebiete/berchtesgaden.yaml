@@ -4,7 +4,7 @@
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
 quellen:
   berchtesgaden:
-    touren/langlaufloipen-scharitzkehl:
+    pois/langlaufloipen-scharitzkehl:
       schwierigkeit: mittel
       technik: beides
       rundkurs: true
@@ -20,3 +20,52 @@ quellen:
       hinweis: Netz aus drei Schleifen (Loops) (leicht bis schwer); Beleuchtung wird nicht genannt
       url: https://www.berchtesgaden.de/touren/langlaufloipen-oberau-bei-berchtesgaden
       geprueft_am: '2026-12-09'
+  berchtesgaden-schneebericht:   # Einzelloipen, geprueft 22.12.2026
+    loipen-auerdoerfl-oberau-auerdoerfl-i:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'Loipen in Oberau fuer den klassischen Stil und Skating praepariert'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-oberau-bei-berchtesgaden
+      geprueft_am: '2026-12-22'
+    loipen-auerdoerfl-oberau-auerdoerfl-ii:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'Loipen in Oberau fuer den klassischen Stil und Skating praepariert'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-oberau-bei-berchtesgaden
+      geprueft_am: '2026-12-22'
+    loipen-auerdoerfl-oberau-auerdoerfl-iii:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'Loipen in Oberau fuer den klassischen Stil und Skating praepariert'}
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/touren/langlaufloipen-oberau-bei-berchtesgaden
+      geprueft_am: '2026-12-22'
+    loipen-scharitzkehl-almrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufloipen-scharitzkehl
+      geprueft_am: '2026-12-22'
+    loipen-scharitzkehl-kehlsteinrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufloipen-scharitzkehl
+      geprueft_am: '2026-12-22'
+    loipen-scharitzkehl-salzwandrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufloipen-scharitzkehl
+      geprueft_am: '2026-12-22'
+    loipen-scharitzkehl-wettkampfrunde:
+      nachtloipe: false
+      belege:
+        nachtloipe: {hinweis: 'berchtesgaden.de nennt Beleuchtung nur bei der Stadionrunde am Aschauerweiher'}
+      url: https://www.berchtesgaden.de/pois/langlaufloipen-scharitzkehl
+      geprueft_am: '2026-12-22'

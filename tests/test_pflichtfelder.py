@@ -74,6 +74,8 @@ def test_d28_unbekannte_pflichtfelder_je_loipe():
     assert unbekannte(voll) == []
     ohne_gebuehr = {**voll, "parken": [{"name": "P1", "lat": 47.0, "lon": 11.0}]}
     assert unbekannte(ohne_gebuehr) == ["parkgebuehr"]
+    wort = {**voll, "parken": [{"name": "P1", "lat": 47.0, "lon": 11.0, "gebuehr_text": "unbekannt"}]}
+    assert unbekannte(wort) == ["parkgebuehr"]  # das Wort "unbekannt" ist keine Angabe
     ohne_name = {**voll, "parken": [{"name": None, "lat": 47.0, "lon": 11.0, "gebuehr_text": "kostenlos"}]}
     assert unbekannte(ohne_name) == ["parkplatz", "parkgebuehr"]
 
@@ -168,7 +170,8 @@ def test_d28_einzeltechnik_loipe_hat_fuer_die_andere_technik_keinen_zustand_auch
 @pytest.mark.req("D28", ak=[2])
 def test_d28_rundkurs_zuletzt_aus_dem_namen():
     for name, erwartet in (("Rundloipe Zöblen", True), ("17 Loipe Rundkurs Lechaschauer Feld", True), ("Abendrunde", True),
-                           ("2 Verbindungsloipe Vils - Musau", False), ("Loipe Reith", None)):
+                           ("2 Verbindungsloipe Vils - Musau", False), ("Loipe Reith", None), ("Circuit du Lac", True), ("Zubringer zur Skiarena", False),
+                           ("Niederdorf Bahnhof bis Welsberg", False), ("Loipe bis 12 km", None), ("Rundkurs bis Welsberg", True)):
         d = loipe(name=name, status="unbekannt")
         ableiten(d, None)
         assert d["rundkurs"] is erwartet, name

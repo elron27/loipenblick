@@ -1,0 +1,6 @@
+# Loipen Schweiz (langlauf.ch) nennt fuer Andermatt und Sedrun je 2 km Nachtloipe; so lang sind die Nachtloipen Realp und Sedrun.
+gebiet:
+  nachtloipe: false
+  url: https://www.langlauf.ch/de/langlaufgebiete
+  geprueft_am: '2026-12-22'
+  hinweis: nur die Nachtloipen Realp und Sedrun sind beleuchtet

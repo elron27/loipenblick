@@ -1,0 +1,20 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  osm-atzing:
+    parkplaetze:
+    - id: way/1149738946
+      name: null
+      lat: 47.841612
+      lon: 12.315174
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1149738946
+      herkunft: osm
+    - id: way/889369554
+      name: null
+      lat: 47.844848
+      lon: 12.308784
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/889369554
+      herkunft: osm

@@ -1,0 +1,128 @@
+# St. Anton am Arlberg: Langlaufseite des Tourismusverbands. Technik: "Alle Loipen sind, soweit es die Breite zulaesst, fuer das
+# Skaten praepariert". Flutlicht gibt es nur an der Loipe Fussballplatz Pettneu (Montag und Freitag).
+quellen:
+  st-anton:
+    loipe-fussballplatz-pettneu-2km:
+      technik: beides
+      nachtloipe: true
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht montags und freitags bis etwa 21 Uhr'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-pofel-1-5-km-pettneu-abzweigung-von-loipe-stanzertal:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-ganderau-3-km-st-jakob-uebergang-von-loipe-und-winterwanderweg-stanzertal:
+      technik: beides
+      nachtloipe: false
+      rundkurs: true
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+        rundkurs: {hinweis: 'laut Loipenbeschreibung Rundkurs'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-reit-2-km-pettneu-abzweigung-von-loipe-und-winterwanderweg-stanzertal:
+      technik: beides
+      nachtloipe: false
+      rundkurs: true
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+        rundkurs: {hinweis: 'laut Loipenbeschreibung Rundkurs'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-st-christoph-2-5-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-pettneu-bis-schnann-noerdl-der-rosanna-3-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-pettneu-bis-schnann-suedl-der-rosanna-3-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-schnann-bis-flirsch-2-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-st-anton-bis-st-jakob-3-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-st-jakob-bis-pettneu-noerdl-der-rosanna-3-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-stanzertal-22-km-st-jakob-bis-pettneu-suedl-der-rosanna-3-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-und-winterwanderweg-verwall-10-km-salzhuette-bis-wagner-huette-2-5-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-verwall-10-km-arlenbach-bis-salzhuette-2-5-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    loipe-verwall-10-km-start-bis-arlenbach-2-5-km:
+      technik: beides
+      nachtloipe: false
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht nur an der Loipe Fußballplatz Pettneu'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'
+    night-cross-country-skiing-pettneu-monday-friday-with-floodlights-south-of-the-rosanna-2-km:
+      technik: beides
+      nachtloipe: true
+      belege:
+        technik: {hinweis: 'soweit es die Breite zulässt, auch für Skating präpariert'}
+        nachtloipe: {hinweis: 'Flutlicht montags und freitags bis etwa 21 Uhr'}
+      url: https://www.stantonamarlberg.com/de/winter/outdoor/langlaufen
+      geprueft_am: '2026-12-22'

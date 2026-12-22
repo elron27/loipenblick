@@ -1,0 +1,21 @@
+# Parkplatz am Startpunkt laut Detailseite von pfaffen-winkel.de; Lage = Startkoordinate der Seite. Gebuehren nennt die Seite nicht.
+quellen:
+  pfaffenwinkel:
+    langlaufloipe-muehlegg-rottenbuch:
+      parken:
+      - name: Parkplatz am Campingplatz
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845006e
+      geprueft_am: '2026-12-22'
+    langlaufloipe-hoffeld-rottenbuch:
+      parken:
+      - name: Wanderparkplatz am Fohlenhof
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b8845015d
+      geprueft_am: '2026-12-22'
+    langlaufloipe-schweinberg-rottenbuch:
+      parken:
+      - name: Parkmöglichkeit am Stadel, Mooser Weg
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b88450158
+      geprueft_am: '2026-12-22'

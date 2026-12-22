@@ -32,7 +32,7 @@ def parkplatz_ok(parken) -> tuple[bool, bool]:
     gut = [p for p in parken or [] if p.get("lat") is not None and p.get("lon") is not None and p.get("name")]
     if not gut:
         return False, False
-    return True, any(p.get("gebuehr_eur_tag") is not None or p.get("gebuehr_text") for p in gut)
+    return True, any(p.get("gebuehr_eur_tag") is not None or _bekannt(p.get("gebuehr_text")) for p in gut)
 
 
 def unbekannte(l: dict) -> list[str]:

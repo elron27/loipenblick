@@ -1,0 +1,9 @@
+# Parkplatz am Startpunkt laut Detailseite von pfaffen-winkel.de; Lage = Startkoordinate der Seite. Gebuehren nennt die Seite nicht.
+quellen:
+  pfaffenwinkel:
+    langlaufloipe-penzberg:
+      parken:
+      - name: Parkplatz Berghalde
+      ersetze_im_gebiet: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b88450066
+      geprueft_am: '2026-12-22'

@@ -33,6 +33,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from loipen import osm  # noqa: E402
 from loipen.osmauszug import (  # noqa: E402
     VERLEIH_LUFT_KM,
     bbox_um,
@@ -186,6 +187,17 @@ def region_auswerten(ordner: Path, alle: Path, region: str, gebiete: list[dict],
         auto.stop()
 
 
+def behalte_strecken_parkplaetze(datei: Path, ergebnis: dict) -> None:
+    """Parkplaetze entlang der Strecken (herkunft: osm, scripts/osm_verlauf.py) ueberleben einen neuen Auszug."""
+    alt = (yaml.safe_load(datei.read_text(encoding="utf-8")) or {}).get("gebiete", {}) if datei.exists() else {}
+    for slug, g in alt.items():
+        for p in g.get("parkplaetze") or []:
+            if p.get("herkunft") == "osm" and slug in ergebnis:
+                liste = ergebnis[slug].setdefault("parkplaetze", [])
+                if all(osm.km((p["lat"], p["lon"]), (q["lat"], q["lon"])) > 0.05 for q in liste):
+                    liste.append(p)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seite", type=Path, required=True)
@@ -212,6 +224,7 @@ def main() -> int:
             log.exception("Region %s fehlgeschlagen", region)
             continue
         inhalt = {"quelle": "© OpenStreetMap-Mitwirkende, ODbL 1.0", "stand": heute, "gebiete": ergebnis}
+        behalte_strecken_parkplaetze(ZIEL / f"{region}.yaml", ergebnis)
         (ZIEL / f"{region}.yaml").write_text(
             "# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)\n"
             + yaml.safe_dump(inhalt, allow_unicode=True, sort_keys=False, width=120), encoding="utf-8")

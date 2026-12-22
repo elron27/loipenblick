@@ -1,0 +1,93 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  altenstadt:
+    parkplaetze:
+    - id: way/1392920008
+      name: null
+      lat: 47.823444
+      lon: 10.872924
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1392920008
+      herkunft: osm
+    - id: way/500252387
+      name: Basilikaparkplatz
+      lat: 47.822183
+      lon: 10.871638
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/500252387
+      herkunft: osm
+  bernbeuren:
+    parkplaetze:
+    - id: way/164806926
+      name: null
+      lat: 47.741639
+      lon: 10.775587
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/164806926
+      herkunft: osm
+    - id: way/931789091
+      name: null
+      lat: 47.741057
+      lon: 10.775257
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/931789091
+      herkunft: osm
+  boebing:
+    parkplaetze:
+    - id: node/1106670798
+      name: Parkplatz Gasthof Haslacher
+      lat: 47.756691
+      lon: 10.9897
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1106670798
+      herkunft: osm
+  hohenpeissenberg:
+    parkplaetze:
+    - id: way/927753678
+      name: Haus der Vereine
+      lat: 47.805582
+      lon: 10.997183
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/927753678
+      herkunft: osm
+  steingaden:
+    parkplaetze:
+    - id: way/1115489378
+      name: null
+      lat: 47.704775
+      lon: 10.864756
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1115489378
+      herkunft: osm
+    - id: way/324825102
+      name: Parkplatz Friedhof
+      lat: 47.702794
+      lon: 10.86462
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/324825102
+      herkunft: osm
+  wildsteig:
+    parkplaetze:
+    - id: node/11070264981
+      name: null
+      lat: 47.702141
+      lon: 10.935342
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/11070264981
+      herkunft: osm
+    - id: way/333877722
+      name: null
+      lat: 47.70308
+      lon: 10.936861
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/333877722
+      herkunft: osm
+    - id: way/50089506
+      name: null
+      lat: 47.689873
+      lon: 10.94364
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/50089506
+      herkunft: osm

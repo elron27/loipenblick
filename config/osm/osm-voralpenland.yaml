@@ -1,0 +1,38 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  ebersberg:
+    parkplaetze:
+    - id: way/308102564
+      name: null
+      lat: 48.088482
+      lon: 11.960793
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/308102564
+      herkunft: osm
+  osm-niederpframmern:
+    parkplaetze:
+    - id: way/198806437
+      name: null
+      lat: 48.015714
+      lon: 11.822347
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/198806437
+      herkunft: osm
+    - id: way/202959635
+      name: null
+      lat: 48.01629
+      lon: 11.822046
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/202959635
+      herkunft: osm
+  osm-peiting:
+    parkplaetze:
+    - id: way/40274413
+      name: null
+      lat: 47.767222
+      lon: 10.942003
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/40274413
+      herkunft: osm

@@ -1,0 +1,42 @@
+# Parkplatz laut Detailseite der Loipe auf montafon.at; Lage = Loipenstart. Gebuehr nur, wo die Seite sie nennt.
+quellen:
+  montafon:
+    nr-33-schrunser-feld-runde:
+      parken:
+      - name: Aktivpark Montafon
+        gebuehr_text: kostenlos
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-33-schrunser-feld-runde-klassisch-skating-2_vc27197
+      geprueft_am: '2026-12-22'
+    nr-35-gauenstein-runde:
+      parken:
+      - name: Bahnhof Tschagguns (wenige Plätze)
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-35-gauenstein-runde-klassisch-1_vc27194
+      geprueft_am: '2026-12-22'
+    nr-36-kleine-landschrofen-runde:
+      parken:
+      - name: Bahnhof Tschagguns (wenige Plätze)
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-36-kleine-landschrofen-runde-klassisch-skating-2_vc27202
+      geprueft_am: '2026-12-22'
+    nr-37-grosse-landschrofen-runde:
+      parken:
+      - name: Bahnhof Kaltenbrunnen
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-37-grosse-landschrofen-runde-klassisch-skating-1_vc27212
+      geprueft_am: '2026-12-22'
+    nr-38-kleine-gantschier-runde:
+      parken:
+      - name: Kirche Gantschier
+        gebuehr_text: kostenlos
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-38-kleine-gantschier-runde-klassisch-2_vc27203
+      geprueft_am: '2026-12-22'
+    nr-39-grosse-gantschier-runde:
+      parken:
+      - name: Kirche Gantschier
+        gebuehr_text: kostenlos
+      ersetze_im_gebiet: true
+      url: https://www.montafon.at/de/nr-39-grosse-gantschier-runde-klassisch-2_vc27204
+      geprueft_am: '2026-12-22'

@@ -1,0 +1,54 @@
+# Technik der Loipen von Oberwiesenthal laut Definition "Loipe" auf der Langlaufseite. L5 (Eliteloipen, Wettkampf) und die
+# Skiwanderwege S1 bis S4 nennt die Definition nicht und bleiben offen.
+herkunft: hand
+quellen:
+  oberwiesenthal:
+    l1-kreuzbrueckfelsenloipe:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    l2-aussichtsloipe:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    l3-hoehenloipe:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    l4-loipe-zur-skiarena:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    l6-zubringer-zur-skiarena:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    zubringer-zur-skimagistrale:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'
+    s3-zubringer-von-unterwiesenthal:
+      technik: klassisch
+      hinweise:
+        technik: 'laut oberwiesenthal.de: „Die Loipen sind für klassische Lauftechnik
+          gespurt.“'
+      url: https://www.oberwiesenthal.de/langlauf/
+      geprueft_am: '2026-12-22'

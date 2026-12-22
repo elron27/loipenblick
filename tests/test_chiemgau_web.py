@@ -3,9 +3,9 @@
 import pytest
 
 from loipen.adapters import ADAPTERS
-from loipen.adapters.chiemgau_web import ChiemgauWebAdapter, parse_detail
+from loipen.adapters.chiemgau_web import ChiemgauWebAdapter, parse_detail, technik_aus
 from loipen.fetcher import HttpFehler
-from loipen.models import Schwierigkeit, Status
+from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import FixtureFetcher, SEITEN_QUELLEN
 from tests.test_nordschwarzwald import lauf, quelle
 
@@ -84,3 +84,34 @@ def test_p57_mehr_seiten_als_erwartet_werden_gelesen_und_gemeldet():
 def test_p57_offen_ohne_zeitstempel_ist_eine_bewusste_ausnahme_von_stefan():
     """20.12.2026: Der Status der Chiemgau-Website hat keinen Zeitstempel; Stefan will ihn trotzdem als offen zeigen."""
     assert quelle("chiemgau-web")["config"]["offen_beleg"] == "quelle_belegt"
+
+
+@pytest.mark.req("P57", ak=4)
+def test_p57_technik_und_beleuchtung_aus_den_texten_der_detailseite():
+    """Untertitel und Beschreibung wurden am 22.12.2026 an die gekürzten Detailseiten angehängt (echt, kein Mock)."""
+    r = lauf("chiemgau-web", ChiemgauWebAdapter())
+    zahl = {t: sum(1 for d in r.loipen if d.technik == t) for t in Technik}
+    assert zahl == {Technik.BEIDES: 57, Technik.KLASSISCH: 9, Technik.SKATING: 4, Technik.UNBEKANNT: 9}
+    nach = {d.name: d for d in r.loipen}
+    assert nach["Drei Seen Loipe"].technik == Technik.BEIDES
+    assert nach["Grenzlandloipe"].technik == Technik.KLASSISCH
+    # "schließen Sie an die Skating-Rundloipe an" sagt nichts über die Aufstiegsspur selbst
+    assert next(d for n, d in nach.items() if n.startswith("Aufstiegsloipe")).technik == Technik.KLASSISCH
+    assert nach["Sichernwiese"].technik == Technik.UNBEKANNT
+    assert {n for n, d in nach.items() if d.nachtloipe} == {
+        "Ettenhausen- / Nachtloipe", "Fürbergloipe", "Inzell Nachtloipe am Campingplatz",
+        "Nr. 10a Flutlicht-Loipe klassisch + skating", "Rundkurs Eisenärzt"}
+    assert nach["Spitzberg-Loipe"].nachtloipe is None  # führt nur an der Flutlicht-Loipe vorbei
+
+
+@pytest.mark.parametrize("texte,technik", [
+    (("Skating • Panorama", "Nr. 12", "Daten der Tour: 10 km - klassisch/Skating Beschreibung der Tour: x"), Technik.SKATING),
+    (("Sonnige Loipe", "Runde", "Lauftechnik: 3 von 5"), Technik.UNBEKANNT),
+    (("", "Runde", "Dort schließen Sie an die Skating-Rundloipe an."), Technik.UNBEKANNT),
+    (("", "Runde", "Sie wird sowohl skating als auch klassisch gespurt."), Technik.BEIDES),
+    (("", "Runde", "Technik: klassisch, kein Skating"), Technik.KLASSISCH),
+    (("", "Runde", "Anschluss an die Loipe Moor: klassisch und Skating möglich."), Technik.UNBEKANNT),
+])
+@pytest.mark.req("P57", ak=4)
+def test_p57_technik_nur_bei_aussage_ueber_die_loipe(texte, technik):
+    assert technik_aus(*texte) == technik

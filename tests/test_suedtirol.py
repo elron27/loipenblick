@@ -283,3 +283,13 @@ def test_u31_italienische_gebiete_nennen_maut_und_vignette():
         if g["region"] in SUEDTIROL | {"cortina-comelico"}:
             assert "Vignette" in g["grenzinfo"] and "Maut" in g["grenzinfo"], g["slug"]
             assert g["namen"]["it"], g["slug"]
+
+
+@pytest.mark.req("P24", ak=4)
+def test_p24_schwierigkeit_aus_der_farbe():
+    """Fast jeder Datensatz traegt genau eine Farbe (blau, rot, schwarz) in den ODHTags; bei keiner oder zweien bleibt das Feld leer."""
+    loipen = odh().loipen
+    ohne = [d.name for d in loipen if d.schwierigkeit == Schwierigkeit.UNBEKANNT]
+    assert len(loipen) == 190 and len(ohne) == 6  # ohne Farbe oder mit zwei verschiedenen
+    nach = {d.name: d.schwierigkeit for d in loipen}
+    assert nach["Rundloipe Weißenbach"] == Schwierigkeit.MITTEL

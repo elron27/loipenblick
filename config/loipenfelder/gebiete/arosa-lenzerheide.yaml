@@ -1,0 +1,52 @@
+# Loipen Schweiz (langlauf.ch) nennt fuer Arosa 2 km Nachtloipe, so lang wie die Maran Nachtloipe: die uebrigen Aroser Loipen sind
+# nicht beleuchtet. Fuer Lenz und Lenzerheide passen die Angaben nicht eindeutig zu einzelnen Loipen, dort bleibt das Feld offen.
+quellen:
+  myswitzerland:
+    mys_123_Herzloipe Isel:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Isel:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Maran Trainingsloipe:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Obere Sonnenloipe uf Prätsch:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Panoramaloipe Ochsenalp:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Prätschalploipe:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Untere Sonnenloipe uf Prätsch:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}
+    mys_123_Übungsgelände Maran:
+      nachtloipe: false
+      url: https://www.langlauf.ch/de/langlaufgebiete
+      geprueft_am: '2026-12-22'
+      belege:
+        nachtloipe: {hinweis: 'in Arosa ist nur die Maran Nachtloipe beleuchtet'}

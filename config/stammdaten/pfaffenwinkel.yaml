@@ -1,0 +1,157 @@
+# Pfaffenwinkel: Startkoordinate und Rundweg-Merkmal der Detailseiten, Technik der Gemeindeseiten von pfaffen-winkel.de,
+# am 22.12.2026 von Hand uebernommen (GPX-Dateien gehoeren einem Drittanbieter und werden nicht verwendet, E-40).
+herkunft: quelle
+quellen:
+  pfaffenwinkel:
+    anschlussloipe-rottenbuch-wildsteig:
+      lat: 47.7027
+      lon: 10.9387
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen diagonal und skating gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845005f
+      geprueft_am: '2026-12-22'
+    grosse-langlaufrunde-altenstadt:
+      lat: 47.82181
+      lon: 10.87382
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b88450119
+      geprueft_am: '2026-12-22'
+    grosse-langlaufschleife-hohenfurch:
+      lat: 47.85966
+      lon: 10.9086
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b88450077
+      geprueft_am: '2026-12-22'
+    kleine-langlaufrunde-altenstadt:
+      lat: 47.82181
+      lon: 10.87382
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b88450120
+      geprueft_am: '2026-12-22'
+    langlaufloipe-am-sportheim-wildsteig:
+      lat: 47.69029
+      lon: 10.94195
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen diagonal und skating gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845007b
+      geprueft_am: '2026-12-22'
+    langlaufloipe-bergwiesen-peiting:
+      lat: 47.7635
+      lon: 10.91513
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500cb
+      geprueft_am: '2026-12-22'
+    langlaufloipe-bernbeuren:
+      lat: 47.74106
+      lon: 10.77575
+      rundkurs: true
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: für klassische Technik und Skating befahrbar'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b8845013b
+      geprueft_am: '2026-12-22'
+    langlaufloipe-boebing:
+      lat: 47.75695
+      lon: 10.98367
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845005a
+      geprueft_am: '2026-12-22'
+    langlaufloipe-frankenau-peiting:
+      lat: 47.76744
+      lon: 10.94096
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500e2
+      geprueft_am: '2026-12-22'
+    langlaufloipe-haslach-peiting:
+      lat: 47.76747
+      lon: 10.94092
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500ed
+      geprueft_am: '2026-12-22'
+    langlaufloipe-hausener-runde-wildsteig:
+      lat: 47.67513
+      lon: 10.94672
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen diagonal und skating gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b88450065
+      geprueft_am: '2026-12-22'
+    langlaufloipe-hoffeld-rottenbuch:
+      lat: 47.73268
+      lon: 10.96575
+      rundkurs: true
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen für klassischen und Skating-Stil gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b8845015d
+      geprueft_am: '2026-12-22'
+    langlaufloipe-hohenpeissenberg:
+      lat: 47.80589
+      lon: 10.99706
+      technik: beides
+      hinweise:
+        technik: Loipe für die Skating-Technik und klassisches Langlaufen
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500a4
+      geprueft_am: '2026-12-22'
+    langlaufloipe-langau-steingaden:
+      lat: 47.69689
+      lon: 10.86616
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500ff
+      geprueft_am: '2026-12-22'
+    langlaufloipe-lauterbach-steingaden:
+      lat: 47.70673
+      lon: 10.86779
+      technik: klassisch
+      hinweise:
+        technik: 'Gemeindeseite: für den klassischen Langlauf'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500f7
+      geprueft_am: '2026-12-22'
+    langlaufloipe-muehlegg-rottenbuch:
+      lat: 47.72798
+      lon: 10.96555
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen für klassischen und Skating-Stil gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845006e
+      geprueft_am: '2026-12-22'
+    langlaufloipe-nordschleife-hohenfurch:
+      lat: 47.86011
+      lon: 10.90891
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b8845011f
+      geprueft_am: '2026-12-22'
+    langlaufloipe-penzberg:
+      lat: 47.75871
+      lon: 11.38782
+      rundkurs: true
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b88450066
+      geprueft_am: '2026-12-22'
+    langlaufloipe-ramsauer-wiesen-peiting:
+      lat: 47.7681
+      lon: 10.94212
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b884500f6
+      geprueft_am: '2026-12-22'
+    langlaufloipe-rund-um-ingenried:
+      lat: 47.8243
+      lon: 10.83462
+      technik: klassisch
+      hinweise:
+        technik: 'Gemeindeseite: 10-km-Loipe rund um Ingenried für klassische Technik'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b88450139
+      geprueft_am: '2026-12-22'
+    langlaufloipe-schweinberg-rottenbuch:
+      lat: 47.73608
+      lon: 10.95614
+      rundkurs: true
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen für klassischen und Skating-Stil gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f13688edf9b88450158
+      geprueft_am: '2026-12-22'
+    zubringerloipe-zwischen-sportheim-und-hausener-runde-wildsteig:
+      lat: 47.68989
+      lon: 10.94328
+      technik: beides
+      hinweise:
+        technik: 'Gemeindeseite: alle Loipen diagonal und skating gespurt'
+      url: https://www.pfaffen-winkel.de/detail/id=62d64f12688edf9b8845004f
+      geprueft_am: '2026-12-22'

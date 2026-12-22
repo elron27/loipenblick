@@ -138,6 +138,25 @@ def normiere_schwierigkeit(text: str | None) -> tuple[Schwierigkeit, bool]:
     return Schwierigkeit.UNBEKANNT, False
 
 
+# Aussagen wie "ist von 17 bis 21 Uhr beleuchtet" oder "Flutlicht Dienstag und Donnerstag". Bewusst nicht erfasst:
+# Beiwoerter ("die beleuchtete Rodelbahn") und Ortsangaben ("im Bereich der Flutlicht-Loipe"), sie beschreiben etwas anderes.
+_BELEUCHTET = re.compile(r"\bbeleuchtet\b|\b(?:mit|bei|unter) flutlicht\b(?!-)"
+                         r"|\bflutlicht (?:mo|diens|mitt|donners|frei|sams|sonn)", re.I)
+
+
+_VERNEINT = re.compile(r"\b(?:nicht|kein\w*|weder|ohne)\b", re.I)
+
+
+def nennt_beleuchtung(text: str | None) -> bool:
+    """True, wenn ein Satz der Beschreibung sagt, dass die Loipe beleuchtet ist. False heisst nur: keine Aussage.
+    Eine Verneinung vor der Fundstelle ("Keine der Loipen ist beleuchtet") zaehlt nicht."""
+    for satz in re.split(r"[.!?]\s", text or ""):
+        treffer = _BELEUCHTET.search(satz)
+        if treffer and "rodel" not in satz.lower() and not _VERNEINT.search(satz[:treffer.start()]):
+            return True
+    return False
+
+
 _ZAHL = re.compile(r"-?\d+(?:\.\d{3})*(?:,\d+)?|-?\d+(?:\.\d+)?")
 
 

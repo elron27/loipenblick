@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -242,6 +242,41 @@ gebiete:
       url: https://www.openstreetmap.org/node/302339666
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1168578916
+      name: null
+      lat: 48.744022
+      lon: 13.666255
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1168578916
+      herkunft: osm
+    - id: way/1307345756
+      name: null
+      lat: 48.743608
+      lon: 13.803536
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1307345756
+      herkunft: osm
+    - id: way/314662044
+      name: null
+      lat: 48.684904
+      lon: 13.719898
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/314662044
+      herkunft: osm
+    - id: way/327275438
+      name: Gut Riedelsbach
+      lat: 48.750474
+      lon: 13.788386
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/327275438
+      herkunft: osm
+    - id: way/696362626
+      name: null
+      lat: 48.752078
+      lon: 13.817587
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/696362626
       herkunft: osm
     verleih: []
   hohenbogen-furth:
@@ -598,6 +633,69 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: way/1322507048
+      name: null
+      lat: 48.827157
+      lon: 13.645117
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1322507048
+      herkunft: osm
+    - id: way/202990476
+      name: null
+      lat: 48.798748
+      lon: 13.649822
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/202990476
+      herkunft: osm
+    - id: way/234440738
+      name: Vorderfirmiansreut -Mühlenweg
+      lat: 48.877501
+      lon: 13.666304
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/234440738
+      herkunft: osm
+    - id: way/297488466
+      name: null
+      lat: 48.817276
+      lon: 13.771348
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/297488466
+      herkunft: osm
+    - id: way/297488470
+      name: null
+      lat: 48.819771
+      lon: 13.770604
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/297488470
+      herkunft: osm
+    - id: way/343085304
+      name: Rastplatz Jägerstraßl
+      lat: 48.88715
+      lon: 13.575266
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/343085304
+      herkunft: osm
+    - id: way/423669015
+      name: null
+      lat: 48.859129
+      lon: 13.541424
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/423669015
+      herkunft: osm
+    - id: way/80728994
+      name: Rastplatz Sandriegel
+      lat: 48.890707
+      lon: 13.571775
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/80728994
+      herkunft: osm
+    - id: way/884037380
+      name: null
+      lat: 48.830488
+      lon: 13.603282
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/884037380
+      herkunft: osm
     verleih:
     - name: Skiverleih Denk
       lat: 48.89309
@@ -736,6 +834,76 @@ gebiete:
       url: https://www.openstreetmap.org/way/206916590
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: node/1296660544
+      name: null
+      lat: 48.875356
+      lon: 13.299238
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1296660544
+      herkunft: osm
+    - id: node/1774935552
+      name: null
+      lat: 48.887196
+      lon: 13.466064
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1774935552
+      herkunft: osm
+    - id: node/1965214765
+      name: Rastplatz Kleine Au
+      lat: 48.905312
+      lon: 13.453694
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1965214765
+      herkunft: osm
+    - id: node/3270451171
+      name: null
+      lat: 48.879659
+      lon: 13.44595
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/3270451171
+      herkunft: osm
+    - id: node/3754826885
+      name: null
+      lat: 48.896212
+      lon: 13.421265
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/3754826885
+      herkunft: osm
+    - id: node/412204548
+      name: null
+      lat: 48.876219
+      lon: 13.298914
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/412204548
+      herkunft: osm
+    - id: way/1168149120
+      name: null
+      lat: 48.871968
+      lon: 13.41489
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1168149120
+      herkunft: osm
+    - id: way/277763184
+      name: Busparkplatz
+      lat: 48.905742
+      lon: 13.468646
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/277763184
+      herkunft: osm
+    - id: way/410725171
+      name: null
+      lat: 48.87951
+      lon: 13.450276
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/410725171
+      herkunft: osm
+    - id: way/423669015
+      name: null
+      lat: 48.859129
+      lon: 13.541424
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/423669015
       herkunft: osm
     verleih: []
   rusel-deggendorf:
@@ -1126,6 +1294,27 @@ gebiete:
       fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/322303885
+      name: null
+      lat: 48.829255
+      lon: 13.21177
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/322303885
+      herkunft: osm
+    - id: way/555925976
+      name: null
+      lat: 48.784996
+      lon: 13.308258
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/555925976
+      herkunft: osm
+    - id: way/946549924
+      name: null
+      lat: 48.837556
+      lon: 13.23078
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/946549924
+      herkunft: osm
     verleih: []
   vorderer-bayerischer-wald:
     haltestellen:
@@ -1367,5 +1556,19 @@ gebiete:
       url: https://www.openstreetmap.org/way/126134699
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/583260025
+      name: null
+      lat: 48.997998
+      lon: 13.225264
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/583260025
+      herkunft: osm
+    - id: way/172682250
+      name: null
+      lat: 49.078528
+      lon: 13.206206
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/172682250
       herkunft: osm
     verleih: []

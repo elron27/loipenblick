@@ -1,0 +1,176 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  bad-steben:
+    parkplaetze:
+    - id: node/276397247
+      name: null
+      lat: 50.372236
+      lon: 11.633397
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/276397247
+      herkunft: osm
+    - id: way/1426893638
+      name: null
+      lat: 50.367127
+      lon: 11.634477
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1426893638
+      herkunft: osm
+    - id: way/26438088
+      name: P 2
+      lat: 50.362628
+      lon: 11.63474
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/26438088
+      herkunft: osm
+    - id: way/54044995
+      name: null
+      lat: 50.374891
+      lon: 11.6256
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/54044995
+      herkunft: osm
+    - id: way/70732526
+      name: null
+      lat: 50.373802
+      lon: 11.630508
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/70732526
+      herkunft: osm
+  helmbrechts:
+    parkplaetze:
+    - id: way/89266662
+      name: null
+      lat: 50.220535
+      lon: 11.679971
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/89266662
+      herkunft: osm
+  lichtenberg:
+    parkplaetze:
+    - id: way/305473411
+      name: null
+      lat: 50.37399
+      lon: 11.672778
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305473411
+      herkunft: osm
+  nordhalben:
+    parkplaetze:
+    - id: way/29066853
+      name: null
+      lat: 50.37743
+      lon: 11.507074
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/29066853
+      herkunft: osm
+  presseck:
+    parkplaetze:
+    - id: node/13368036385
+      name: null
+      lat: 50.230665
+      lon: 11.561802
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/13368036385
+      herkunft: osm
+    - id: way/1457597460
+      name: null
+      lat: 50.22762
+      lon: 11.554774
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1457597460
+      herkunft: osm
+  pressig:
+    parkplaetze:
+    - id: way/284545136
+      name: null
+      lat: 50.372855
+      lon: 11.315698
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/284545136
+      herkunft: osm
+    - id: way/375623531
+      name: null
+      lat: 50.374498
+      lon: 11.315918
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/375623531
+      herkunft: osm
+    - id: way/415425109
+      name: Pressiger Rathaus
+      lat: 50.34618
+      lon: 11.31075
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/415425109
+      herkunft: osm
+  steinbach-am-wald:
+    parkplaetze:
+    - id: node/388591769
+      name: null
+      lat: 50.457957
+      lon: 11.347144
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/388591769
+      herkunft: osm
+    - id: node/506242182
+      name: null
+      lat: 50.46666
+      lon: 11.330435
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/506242182
+      herkunft: osm
+  tettau:
+    parkplaetze:
+    - id: node/13794089764
+      name: null
+      lat: 50.48144
+      lon: 11.298905
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/13794089764
+      herkunft: osm
+    - id: way/1302449758
+      name: null
+      lat: 50.47315
+      lon: 11.258984
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1302449758
+      herkunft: osm
+    - id: way/496434324
+      name: null
+      lat: 50.475959
+      lon: 11.257261
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/496434324
+      herkunft: osm
+  teuschnitz:
+    parkplaetze:
+    - id: way/1098081407
+      name: null
+      lat: 50.406191
+      lon: 11.387759
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1098081407
+      herkunft: osm
+    - id: way/301813397
+      name: null
+      lat: 50.402125
+      lon: 11.386282
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/301813397
+      herkunft: osm
+    - id: way/338119957
+      name: null
+      lat: 50.396158
+      lon: 11.383916
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/338119957
+      herkunft: osm
+    - id: way/338119958
+      name: null
+      lat: 50.39603
+      lon: 11.383176
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/338119958
+      herkunft: osm

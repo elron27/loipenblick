@@ -179,19 +179,27 @@ def _parken(d: dict, punkte: list | None, gebiet: Gebiet, osm_parkplaetze: list[
         if abstand is None or abstand <= HAND_PARK_NAH_KM:
             hand.append((abstand if abstand is not None else 0, {
                 "name": p.name, "lat": p.lat, "lon": p.lon, "gebuehr_eur_tag": p.gebuehr_eur_tag,
-                "gebuehr_text": p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt,
+                "gebuehr_text": None if p.gebuehr_text == "unbekannt" else p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt,
                 "entfernung_m": int(round(abstand * 1000, -1)) if abstand is not None else None, "quelle": "hand"}))
     if hand:
         return [p for _, p in sorted(hand, key=lambda x: (x[0], x[1]["name"] or ""))]  # Name: stabil auch nach Ruecksicherung
     bei = osm.parkplaetze_bei(start, osm_parkplaetze) if start else []
     if bei or not gebiet_osm:
         return bei
-    # D28: ohne Parkplatz am Loipenstart die OSM-Parkplaetze des Gebiets (config/osm, Fussweg zu den Loipenstarts),
+    # D28: ohne Parkplatz am Loipenstart die OSM-Parkplaetze des Gebiets (config/osm), die naechsten zur Strecke zuerst,
     # ehrlich als "im Gebiet" gekennzeichnet
     return [{"name": p.get("name") or "Parkplatz im Gebiet", "lat": p["lat"], "lon": p["lon"],
              "gebuehr_text": p.get("gebuehr_text"), "entfernung_m": None, "fuss_min": p.get("fuss_min"),
              "im_gebiet": True, "quelle": osm.QUELLE, "url": None}
-            for p in sorted(gebiet_osm, key=lambda x: (x.get("fuss_min") is None, x.get("fuss_min") or 0))][:osm.PARK_MAX]
+            for p in sorted(gebiet_osm, key=lambda x: (_abstand_zur_loipe(x, start, punkte), x.get("fuss_min") is None,
+                                                       x.get("fuss_min") or 0))][:osm.PARK_MAX]
+
+
+def _abstand_zur_loipe(p: dict, start: tuple | None, punkte: list | None) -> float:
+    """Grober Abstand (auf 0,5 km gerundet) eines Parkplatzes zur Loipe: zur Strecke, sonst zum Start; 0 ohne Lage."""
+    linie = [q for l in punkte for q in l] if punkte and isinstance(punkte[0][0], list) else (punkte or [])
+    ziele = linie[::5] or ([start] if start else [])
+    return round(2 * min((osm.km((p["lat"], p["lon"]), (q[0], q[1])) for q in ziele), default=0)) / 2
 
 
 WEBCAMS_JE_GEBIET = 4
@@ -496,7 +504,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 "loipengebuehr": {"eur": g.loipengebuehr_eur, "text": g.loipengebuehr_text, "url": g.loipengebuehr_url},
                 "parkplaetze": [
                     {"name": p.name, "lat": p.lat, "lon": p.lon, "gebuehr_eur_tag": p.gebuehr_eur_tag,
-                     "gebuehr_text": p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt}
+                     "gebuehr_text": None if p.gebuehr_text == "unbekannt" else p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt}
                     for p in sorted(g.parkplaetze, key=lambda x: x.name)
                 ],
                 "haltestellen": g.haltestellen or [],

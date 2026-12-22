@@ -16,7 +16,8 @@ Befund der Schnappschuesse vom 13.11.2026 (tests/fixtures/suedtirol/2026-11-13/d
 M) Open Data Hub Suedtirol (tourism.api.opendatahub.com), JSON, Lizenz CC0 je Datensatz.
 Befund (tests/fixtures/suedtirol/2026-11-13/opendatahub/loipen.json):
 - 272 Loipen (odhtagfilter=loipen), Daten von LTS. Start- und Zielpunkt, Tourismusverein, Stile
-  (LTSTags), Beleuchtung; keine Laenge, keine Schwierigkeit, kein Streckenverlauf.
+  (LTSTags), Beleuchtung; keine Laenge, kein Streckenverlauf. Die Schwierigkeit steht als Farbe in den ODHTags
+  (blau, rot, schwarz; Vergleich vom 22.12.2026: bei 43 von 45 gleichnamigen Loipen wie bei Dolomiti NordicSki).
 - IsOpen/IsPrepared werden von manchen Vereinen nach der Saison nicht zurueckgesetzt (im November
   7 Loipen "offen", LastChange teils Dezember 2024). Deshalb gilt "offen" nur, wenn LastChange hoechstens
   config["frisch_stunden"] alt ist; aelter heisst "unbekannt" mit der Meldung im Rohtext.
@@ -162,6 +163,7 @@ class DolomitiNordicSkiAdapter:
 
 # ---------- M: Open Data Hub Suedtirol ----------
 
+FARBE_TAG = {"blau": Schwierigkeit.LEICHT, "rot": Schwierigkeit.MITTEL, "schwarz": Schwierigkeit.SCHWER}
 TECHNIK_TAG = {"klassisch und skating": Technik.BEIDES, "klassisch": Technik.KLASSISCH, "skating": Technik.SKATING}
 ODH_LISTE = "https://www.suedtirol.info/de/erleben/winter/langlaufen/loipen"
 
@@ -252,6 +254,9 @@ class OpenDataHubAdapter:
                 d.rundkurs = _abstand_km(pos, ziel) < 0.1
             tags = {t.get("Id") for t in e.get("LTSTags") or []}
             d.technik = next((t for k, t in TECHNIK_TAG.items() if k in tags), Technik.UNBEKANNT)
+            farben = {t.get("Id") for t in e.get("ODHTags") or []} & FARBE_TAG.keys()
+            if len(farben) == 1:
+                d.schwierigkeit = FARBE_TAG[farben.pop()]
             d.nachtloipe = e.get("IsWithLigth")
             geaendert = _zeit(e.get("LastChange"))
             d.quelle_aktualisiert_at = geaendert

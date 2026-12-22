@@ -97,3 +97,22 @@ def test_p62_fehlende_listenseite_ist_nur_eine_warnung():
     e = ADAPTERS[quelle()["adapter"]].run(quelle()["base_url"], quelle()["config"], f)
     assert e.vollstaendig and len(e.loipen) == 37 and len(e.warnungen) == 1 and "Listenseite 3" in e.warnungen[0]
     assert next(d for d in e.loipen if d.name.startswith("Nr. 25")).laenge_km is None
+
+
+@pytest.mark.req("P62", ak=4)
+def test_p62_detailseiten_liefern_parkplatz_licht_und_strecke():
+    """Schnappschuss vom 22.12.2026: Rifabecken Runde (beleuchtet), Grosse Trantrauas Runde (nennt nur die Nachbarloipe), Gantschier."""
+    from scripts.montafon_details import KEIN_LICHT, eintrag
+    from loipen.montafon_text import lies_detail
+    ordner = FIXTURES / "montafon" / "2026-12-22"
+    rifa, tran, gant = (lies_detail((ordner / f"{n}.html").read_text(encoding="utf-8")) for n in (27174, 27164, 27204))
+    assert rifa["name"].startswith("Nr. 12") and rifa["gpx"] == "/de/gpx/27174"
+    assert (rifa["nachtloipe"], rifa["parken_kostenlos"]) == (True, True)
+    assert tran["nachtloipe"] is None and tran["parken_kostenlos"] is None and "Feuerwehrhauses Gaschurn" in tran["parken"]
+    assert gant["parken_kostenlos"] is True and "Kirche Gantschier" in gant["parken"]
+    gpx = (ordner / "27174.gpx").read_text(encoding="utf-8")
+    e = eintrag(rifa, gpx, "https://www.montafon.at/x", "2026-12-22")
+    assert e["nachtloipe"] is True and "hinweise" not in e and len(e["verlauf"]) > 50
+    assert (e["lat"], e["lon"]) == pytest.approx((46.974, 10.042), abs=1e-3)
+    e = eintrag(tran, gpx, "https://www.montafon.at/y", "2026-12-22")
+    assert e["nachtloipe"] is False and e["hinweise"]["nachtloipe"] == KEIN_LICHT

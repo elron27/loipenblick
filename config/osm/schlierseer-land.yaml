@@ -1,0 +1,34 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  schliersee:
+    parkplaetze:
+    - id: way/110512455
+      name: Dürnbach-Bodenschneid
+      lat: 47.700272
+      lon: 11.866888
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/110512455
+      herkunft: osm
+    - id: way/177968004
+      name: null
+      lat: 47.701341
+      lon: 11.867327
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/177968004
+      herkunft: osm
+    - id: way/33919039
+      name: Bannholz
+      lat: 47.701493
+      lon: 11.895793
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/33919039
+      herkunft: osm
+    - id: way/943582554
+      name: null
+      lat: 47.69322
+      lon: 11.894769
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/943582554
+      herkunft: osm

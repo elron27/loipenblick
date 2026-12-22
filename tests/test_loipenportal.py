@@ -8,9 +8,12 @@ Seiten nicht vorhanden und wird nur mit einer abgeleiteten Seite getestet (erset
 
 import pytest
 
-from loipen.adapters.loipenportal import LoipenportalAdapter
+from parsel import Selector
+
+from loipen.adapters.loipenportal import LoipenportalAdapter, _schwierigkeit
+from loipen.adapters.normalisierung import nennt_beleuchtung
 from loipen.konfig import CONFIG_DIR, lade_yaml
-from loipen.models import Status, Technik
+from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import FIXTURES, FixtureFetcher, SEITEN_QUELLEN
 
 
@@ -138,3 +141,39 @@ def test_p48_fehlendes_streckenskript_gibt_warnung_loipen_bleiben():
     sw = [d for d in e.loipen if d.gebiet_slug == "hochschwarzwald"]
     assert sw and all(d.verlauf is None for d in sw)
     assert any("Streckenskript" in w for w in e.warnungen)
+
+
+@pytest.mark.req("P48", ak=8)
+def test_p48_schwierigkeit_aus_dem_technik_symbol_und_licht_aus_dem_infotext():
+    """Echte Schnappschuesse, kein Mock. Verbindungen und Fernloipen haben im Portal keine Schwierigkeit."""
+    e = lauf()
+    zahl = {s: sum(1 for d in e.loipen if d.schwierigkeit == s) for s in Schwierigkeit}
+    assert zahl == {Schwierigkeit.LEICHT: 67, Schwierigkeit.MITTEL: 73, Schwierigkeit.SCHWER: 65, Schwierigkeit.UNBEKANNT: 37}
+    kalzhofen = next(d for d in e.loipen if d.name == "Kalzhofer-Loipe")
+    assert kalzhofen.nachtloipe is True  # "Während der Abendstunden täglich beleuchtet"
+    assert all(d.nachtloipe is not False for d in e.loipen)  # Schweigen ist kein "nein"
+
+
+@pytest.mark.req("P48", ak=8)
+def test_p48_widerspruch_und_fremdes_wort_bleiben_unbekannt():
+    def block(*klassen):
+        return Selector("<div class='track'>" + "".join(f"<div class='icon_technik {k}'></div>" for k in klassen) + "</div>")
+    assert _schwierigkeit(block("mittel_klassisch", "mittel_skating")) == (Schwierigkeit.MITTEL, None)
+    assert _schwierigkeit(block("mittel_klassisch", "schwierig_skating")) == (Schwierigkeit.UNBEKANNT, None)
+    assert _schwierigkeit(block("verbindung_klassisch")) == (Schwierigkeit.UNBEKANNT, None)
+    assert _schwierigkeit(block("extrem_klassisch")) == (Schwierigkeit.UNBEKANNT, "extrem")
+
+
+@pytest.mark.parametrize("text,licht", [
+    ("Die Loipe ist von 17 Uhr bis 21 Uhr beleuchtet.", True),
+    ("Mit Flutlicht von 18:00-21:00 Uhr", True),
+    ("Flutlicht Dienstag und Donnerstag 18-20 Uhr.", True),
+    ("Die beleuchtete Rodelbahn finden Sie in der Nähe.", False),
+    ("Im leicht hügeligen Bereich der Flutlicht-Loipe zurück.", False),
+    ("Die Loipe ist nicht beleuchtet.", False),
+    ("Die Rodelbahn ist beleuchtet. Die Loipe beginnt daneben.", False),
+    (None, False),
+])
+@pytest.mark.req("P48", ak=8)
+def test_p48_beleuchtung_nur_bei_klarer_aussage(text, licht):
+    assert nennt_beleuchtung(text) is licht

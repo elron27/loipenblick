@@ -1,0 +1,159 @@
+# Laengen und Rundkurse der drei Kleinwalsertaler Loipen aus ihren Beschreibungen auf kleinwalsertal.com. Schwende- und Steinbockloipe
+# nennen nur eine Spanne der Schwierigkeit, dort bleibt das Feld offen.
+herkunft: hand
+quellen:
+  kleinwalsertal:
+    kwt-7629:
+      laenge_km: 7.5
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7635:
+      laenge_km: 7.5
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7630:
+      laenge_km: 3.6
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7631:
+      laenge_km: 3.3
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7632:
+      laenge_km: 3.3
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7633:
+      laenge_km: 1.6
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7636:
+      laenge_km: 2.2
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7637:
+      laenge_km: 2.2
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7638:
+      laenge_km: 4.8
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Steinbockloipe
+        rundkurs: Rundkurs der Steinbockloipe
+      url: https://www.kleinwalsertal.com/de/poi/steinbockloipe~1383
+      geprueft_am: '2026-12-22'
+    kwt-7639:
+      laenge_km: 4.2
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwendeloipe
+        rundkurs: Rundkurs der Schwendeloipe
+      url: https://www.kleinwalsertal.com/de/poi/schwendeloipe~1491
+      geprueft_am: '2026-12-22'
+    kwt-7640:
+      laenge_km: 7.7
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwendeloipe
+        rundkurs: Rundkurs der Schwendeloipe
+      url: https://www.kleinwalsertal.com/de/poi/schwendeloipe~1491
+      geprueft_am: '2026-12-22'
+    kwt-7641:
+      laenge_km: 0.7
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwendeloipe
+        rundkurs: Rundkurs der Schwendeloipe
+      url: https://www.kleinwalsertal.com/de/poi/schwendeloipe~1491
+      geprueft_am: '2026-12-22'
+    kwt-7642:
+      laenge_km: 3.7
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwendeloipe
+        rundkurs: Rundkurs der Schwendeloipe
+      url: https://www.kleinwalsertal.com/de/poi/schwendeloipe~1491
+      geprueft_am: '2026-12-22'
+    kwt-7643:
+      laenge_km: 1.2
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwarzwasserloipe
+        rundkurs: Rundkurs der Schwarzwasserloipe
+        schwierigkeit: laut Beschreibung mittelschwierige Rundkurse
+      schwierigkeit: mittel
+      url: https://www.kleinwalsertal.com/de/poi/schwarzwasserloipe~1658
+      geprueft_am: '2026-12-22'
+    kwt-7644:
+      laenge_km: 2.9
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwarzwasserloipe
+        rundkurs: Rundkurs der Schwarzwasserloipe
+        schwierigkeit: laut Beschreibung mittelschwierige Rundkurse
+      schwierigkeit: mittel
+      url: https://www.kleinwalsertal.com/de/poi/schwarzwasserloipe~1658
+      geprueft_am: '2026-12-22'
+    kwt-7645:
+      laenge_km: 7.6
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwarzwasserloipe
+        rundkurs: Rundkurs der Schwarzwasserloipe
+        schwierigkeit: laut Beschreibung mittelschwierige Rundkurse
+      schwierigkeit: mittel
+      url: https://www.kleinwalsertal.com/de/poi/schwarzwasserloipe~1658
+      geprueft_am: '2026-12-22'
+    kwt-7646:
+      laenge_km: 3.8
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwarzwasserloipe
+        rundkurs: Rundkurs der Schwarzwasserloipe
+        schwierigkeit: laut Beschreibung mittelschwierige Rundkurse
+      schwierigkeit: mittel
+      url: https://www.kleinwalsertal.com/de/poi/schwarzwasserloipe~1658
+      geprueft_am: '2026-12-22'
+    kwt-7647:
+      laenge_km: 6.8
+      rundkurs: true
+      hinweise:
+        laenge_km: laut Beschreibung der Schwarzwasserloipe
+        rundkurs: Rundkurs der Schwarzwasserloipe
+        schwierigkeit: laut Beschreibung mittelschwierige Rundkurse
+      schwierigkeit: mittel
+      url: https://www.kleinwalsertal.com/de/poi/schwarzwasserloipe~1658
+      geprueft_am: '2026-12-22'
