@@ -32,7 +32,7 @@ def test_u50_geschlossen_und_unbekannt_auf_der_karte_unterscheidbar(seite):
     assert je["geschlossen"]["kreuz"] and not je["unbekannt"]["kreuz"]
     assert je["unbekannt"]["rand"] == "solid" and je["geschlossen"]["rand"] == "solid"
     r, g, b = [int(x) for x in je["geschlossen"]["bg"][4:-1].split(",")]
-    assert abs(r - g) < 30 and b >= r and max(r, g, b) < 140  # Schiefergrau (Stefan 21.12.), kein Rot
+    assert r > g + 60 and r > b + 60  # Karte: geschlossen gedaempftes Rot (Stefan 22.12.)
     # echte Marker folgen derselben Darstellung
     for m in seite.evaluate(MARKER, "#map .leaflet-marker-icon .mk"):
         assert m["bg"] == je[m["s"]]["bg"] and m["rand"] == je[m["s"]]["rand"] and m["kreuz"] == (m["s"] == "geschlossen")
