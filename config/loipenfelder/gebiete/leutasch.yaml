@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Weidach Sportplatz'], text: '2 Stunden 3,50 €, Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/en/infrastructures/parking-at-the-football-field-p21-weidachleutasch.html', geprueft_am: '2026-12-23'}

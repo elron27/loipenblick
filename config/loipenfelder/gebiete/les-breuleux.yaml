@@ -1,0 +1,5 @@
+# Nachgelesen am 23.12.2026: Schwierigkeit und Rundkurs laut Tourenseite der Region.
+quellen:
+  myswitzerland:
+    'mys_211_Les Breuleux - La Ferrière (13.5 km)': {schwierigkeit: mittel, rundkurs: false, url: 'https://ajsf.ch/ski-de-fond/', geprueft_am: '2026-12-23'}
+    'mys_211_Les Reussilles - Les Breuleux (8.5 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/les-breuleux-211/', geprueft_am: '2026-12-23'}

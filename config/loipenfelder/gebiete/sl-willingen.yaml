@@ -1,0 +1,8 @@
+# Nachgelesen am 23.12.2026: Schwierigkeit und Rundkurs laut Tourenseite der Region.
+quellen:
+  wintersport-arena-sauerland:
+    'willingen-loipe-alter-hagen-5': {schwierigkeit: schwer, rundkurs: true, url: 'https://www.waldecker-land.de/tour/willingen-loipe-alter-hagen-5', geprueft_am: '2026-12-23'}
+    'willingen-loipe-paradies-4': {schwierigkeit: schwer, rundkurs: true, url: 'https://www.waldecker-land.de/tour/willingen-loipe-paradies-4', geprueft_am: '2026-12-23'}
+    'willingen-eimelrod-loipe-muehlenberg-i-10': {schwierigkeit: mittel, rundkurs: true, url: 'https://www.kurorte-in-hessen.de/tour/willingen-eimelrod-loipe-muehlenberg-i-10', geprueft_am: '2026-12-23'}
+    'willingen-eimelrod-loipe-muehlenberg-ii-11': {schwierigkeit: leicht, rundkurs: true, url: 'https://www.willingen.de/tour/willingen-eimelrod-loipe-muehlenberg-ii-11', geprueft_am: '2026-12-23'}
+    'willingen-rattlar-loipe-upland-13': {schwierigkeit: mittel, rundkurs: true, url: 'https://www.willingen.de/tour/willingen-rattlar-loipe-upland-13', geprueft_am: '2026-12-23'}

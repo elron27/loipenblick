@@ -1,5 +1,7 @@
 # Loipen Schweiz (langlauf.ch) nennt fuer Andermatt und Sedrun je 2 km Nachtloipe; so lang sind die Nachtloipen Realp und Sedrun.
 gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Gemsstockbahn'], text: '1 Stunde kostenlos, bis 2 Stunden CHF 5, darüber CHF 9', url: 'https://www.andermatt-sedrun-disentis.ch/en/service-providers/gemsstock-parking', geprueft_am: '2026-12-23'}
   nachtloipe: false
   url: https://www.langlauf.ch/de/langlaufgebiete
   geprueft_am: '2026-12-22'

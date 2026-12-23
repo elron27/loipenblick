@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Talstation Krinnenalplift'], text: '5 € für 24 Stunden', url: 'https://berghupfer.de/litnisschrofen-krinnenspitze-rundtour-via-gamsbocksteig/', geprueft_am: '2026-12-23'}

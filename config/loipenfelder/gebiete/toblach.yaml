@@ -1,0 +1,4 @@
+# Nachgelesen am 23.12.2026: Strecke von Ort zu Ort laut Name beim Betreiber, kein Rundkurs.
+quellen:
+  dolomiti-nordicski:
+    'dns_121803944': {rundkurs: false, url: 'https://www.dolomitinordicski.com/de/regionen/alta-badia/geoeffnete-loipen/2.html', geprueft_am: '2026-12-23'}

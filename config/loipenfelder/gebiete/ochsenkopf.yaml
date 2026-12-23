@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Wanderparkplatz Täfelein'], text: 'mindestens 3 € für 24 Stunden', url: 'https://www.ochsenkopf.info/ochsenkopf/anfahrt-und-parken/', geprueft_am: '2026-12-23'}
+    - {gilt_fuer: ['Wanderparkplatz Ochsenkopfstraße'], text: '2 € für 24 Stunden', url: 'https://pages.bischofsgruen.de/de/bischofsgruen/streaming/detail/POI/p_25365/wanderparkplatz-ochsenkopfstrasse', geprueft_am: '2026-12-23'}

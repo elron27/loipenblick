@@ -1,0 +1,5 @@
+# Nachgelesen am 23.12.2026: Strecke von Ort zu Ort laut Name beim Betreiber, kein Rundkurs.
+quellen:
+  myswitzerland:
+    'mys_130_Trun - Rabius - Surrein, 4 km skating': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/disentis-130/', geprueft_am: '2026-12-23'}
+    'mys_130_Trun - Rabius - Surrein, 4 km klassisch': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/disentis-130/', geprueft_am: '2026-12-23'}

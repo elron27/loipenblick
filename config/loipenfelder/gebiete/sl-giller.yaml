@@ -1,0 +1,6 @@
+# Nachgelesen am 23.12.2026: Schwierigkeit und Rundkurs laut Tourenseite der Region.
+quellen:
+  wintersport-arena-sauerland:
+    'hilchenbach-luetzel-blaue-loipe': {schwierigkeit: leicht, rundkurs: true, url: 'https://www.siegen-wittgenstein.info/tour/hilchenbach-luetzel-blaue-loipe', geprueft_am: '2026-12-23'}
+    'hilchenbach-luetzel-gelbe-loipe': {schwierigkeit: leicht, rundkurs: true, url: 'https://www.siegen-wittgenstein.info/tour/hilchenbach-luetzel-gelbe-loipe', geprueft_am: '2026-12-23'}
+    'hilchenbach-luetzel-rote-loipe': {schwierigkeit: mittel, rundkurs: true, url: 'https://www.siegen-wittgenstein.info/tour/hilchenbach-luetzel-rote-loipe', geprueft_am: '2026-12-23'}

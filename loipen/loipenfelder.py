@@ -39,6 +39,7 @@ Berechnete Werte (Rundkurs aus dem Verlauf u. a.) kommen aus loipen/ableitung.py
 Das Pruefskript scripts/pflichtfelder.py zaehlt, was danach noch fehlt.
 """
 
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -46,6 +47,7 @@ import yaml
 
 FELDER = ("schwierigkeit", "technik", "rundkurs", "nachtloipe", "laenge_km")
 UNBEKANNT = (None, "", "unbekannt")
+OSM_OHNE_BETRAG = re.compile(r"(?:kosten|gebühren)pflichtig laut OpenStreetMap")
 
 
 @lru_cache(maxsize=4)
@@ -199,7 +201,11 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
         for regel in h.get("parkgebuehr") or []:
             gilt = regel.get("gilt_fuer", "alle")
             for p in d.get("parken") or []:
-                if p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text") and (gilt == "alle" or p.get("name") in gilt):
+                offen = p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text")
+                # OpenStreetMap sagt nur "kostenpflichtig": ein nachgelesener Betrag fuer genau diesen Parkplatz ist genauer
+                genauer = (gilt != "alle" and p.get("gebuehr_eur_tag") is None and OSM_OHNE_BETRAG.fullmatch(p.get("gebuehr_text") or "")
+                           and any(z.isdigit() for z in regel["text"]))
+                if (offen or genauer) and (gilt == "alle" or p.get("name") in gilt):
                     p["gebuehr_text"] = regel["text"]
                     p["gebuehr_von"] = {"art": "hand", **{k: regel[k] for k in ("url", "geprueft_am", "hinweis") if regel.get(k)}}
     if von:

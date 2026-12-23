@@ -1,6 +1,7 @@
 # Parken, nachgelesen am 23.12.2026. Einzelangabe einer Tourenseite, Lage = Quartier Votlas (swisstopo).
 quellen:
   myswitzerland:
+    'mys_157_L2 Samnaun-Plan – Samnaun-Laret (1km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/samnaunischgl-157/', geprueft_am: '2026-12-23'}
     'mys_157_L1 Samnaun Dorf (2 km)':
       parken:
       - {name: 'Parkplatz Votlas, Samnaun Dorf', lat: 46.943264, lon: 10.362557, geschaetzt: true, gebuehr_text: kostenlos}

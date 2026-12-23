@@ -3,6 +3,8 @@
 # Uebernommen aus config/loipenfelder/baden-wuerttemberg.yaml (10.12.2026).
 # Offene Luecken: docs/projektplan.md
 gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Parkplatz Steinernes Kreuz'], text: '1,20 € je Stunde, höchstens 6 € am Tag', url: 'https://www.schwarzwald-tourismus.info/attraktionen/wanderparkplatz-steinernes-kreuzloipenzentrum-5838fa0622', geprueft_am: '2026-12-23'}
   # Detailseiten der 140 Loipen (toubiz): Parkplatz-Teaser nennen Name und Entfernung, nie eine Gebühr; 2 Seiten ohne Technik-Feld
   keine_angabe: [{felder: [parkgebuehr, technik], url: 'https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30', geprueft_am: '2026-12-09', hinweis: 'Detailseiten der Loipen auf hochschwarzwald.de'}]
   url: https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30

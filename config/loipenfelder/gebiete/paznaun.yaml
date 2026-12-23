@@ -1,0 +1,4 @@
+# Nachgelesen am 23.12.2026: Strecke von Ort zu Ort laut Name beim Betreiber, kein Rundkurs.
+quellen:
+  tirol:
+    'addressbase_26819': {rundkurs: false, url: 'https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/baggerloch-bielerhoehe-r1b', geprueft_am: '2026-12-23'}

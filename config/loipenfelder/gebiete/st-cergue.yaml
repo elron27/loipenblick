@@ -1,0 +1,6 @@
+# Nachgelesen am 23.12.2026: Strecke von Ort zu Ort laut Name beim Betreiber, kein Rundkurs.
+quellen:
+  myswitzerland:
+    'mys_14_La Givrine - La Cure': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/st-cergue-14/', geprueft_am: '2026-12-23'}
+    'mys_14_La Givrine - Fruitières de Nyon': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/st-cergue-14/', geprueft_am: '2026-12-23'}
+    'mys_14_La Givrine - St-Cergue': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/st-cergue-14/', geprueft_am: '2026-12-23'}
