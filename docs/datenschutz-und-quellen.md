@@ -18,10 +18,10 @@ Geprüft im Code am 28.11.2026 (`loipen/generator/static/app.js`, `sw.js`, `vorl
 |---|---|---|---|
 | Seitenaufruf | Webspace netcup, Zugriffsprotokoll mit IP | immer | ja, „Hosting und Server-Protokolle“, AVV mit netcup liegt vor |
 | Besucherzähler (B13) | eigener Webspace `zaehler/`, nur Tagessummen, Tages-Prüfwert ohne IP | bei jedem Ansichtswechsel, wenn `LOIPEN_ZAEHLER_PASSWORT` gesetzt | ja, „Besucherzähler“ |
-| Kartenkacheln | `tile.openstreetmap.org` (OSMF) | erst nach „Karte laden“ (Einwilligung, im Browser gemerkt) | ja, „Karte“ |
+| Kartenkacheln | `tile.openstreetmap.org` (OSMF) | in Ansichten mit Karte, ohne Abfrage (berechtigtes Interesse, Stefan 23.12.2026) | ja, „Karte“ |
 | GPS-Standort | bleibt im Browser | beim ersten Besuch fragt die Seite einmal, sonst auf Knopfdruck | **korrigiert:** stand vorher „nur wenn du tippst“ |
 | Online-Ortssuche | `photon.komoot.io` (komoot), Suchbegriff + IP | nur nach Klick auf „Suchen“ in der Ortswahl | **neu:** Abschnitt „Ortssuche im Internet“, dazu CSP `connect-src` freigegeben |
-| `localStorage` | im Browser: `ort`, `gps_gefragt`, `karte_ok`, `app_hinweis_aus`, `merkliste`, `loipen_nicht_zaehlen` | bei Einstellungen | **ergänzt:** alle Schlüssel genannt |
+| `localStorage` | im Browser: `ort`, `gps_gefragt`, `app_hinweis_aus`, `merkliste`, `loipen_nicht_zaehlen` | bei Einstellungen | **ergänzt:** alle Schlüssel genannt |
 | Service Worker | Cache im Browser | immer (Offline-Fähigkeit) | ja |
 | E-Mail-Abo und Meldungen (E-18) | Webspace `abo/`, dann NAS; Mails über netcup | nur bei Formular, Double-Opt-In | ja, sobald `abo/` aktiv ist |
 | Push über ntfy | ntfy.sh, IP und Thema | erst beim Abonnieren in der App | ja, wenn `LOIPEN_PUSH_PRAEFIX` gesetzt |

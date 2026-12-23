@@ -51,6 +51,25 @@ def pytest_configure(config):
     )
 
 
+def _kacheln_sperren():
+    """Die Karte laedt ohne Abfrage (B23): Browser-Tests duerfen trotzdem keine Kacheln bei OpenStreetMap holen
+    (Kein Test ins Netz, Nutzungsregeln der OSMF). page.route() greift vorher und kann weiter Antworten liefern."""
+    try:
+        from playwright.sync_api import BrowserType
+    except ImportError:
+        return
+    starten = BrowserType.launch
+
+    def launch(self, *args, **kwargs):
+        kwargs["args"] = [*(kwargs.get("args") or []), "--host-resolver-rules=MAP tile.openstreetmap.org ~NOTFOUND"]
+        return starten(self, *args, **kwargs)
+
+    BrowserType.launch = launch
+
+
+_kacheln_sperren()
+
+
 @pytest.fixture(autouse=True)
 def _reqseq_properties(request, record_property):
     for mark in request.node.iter_markers("req"):

@@ -25,6 +25,7 @@ Unplausibel heisst seit 19.12.2026 (Stefan, ersetzt E-23 "geschlossen"): Die Sei
 Push und Abo melden die Oeffnung nicht. In der Datenbank bleibt der Rohwert stehen, die Pruefung laeuft nur beim Erzeugen der Seite.
 """
 
+import math
 import re
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -41,17 +42,29 @@ HOEHE_TOLERANZ_M = 200  # AK 7: liegt die Loipe hoeher ueber der Station, sagt d
 BESCHNEIT = re.compile(r"beschneit|kunstschnee|technisch(?:er|em)? schnee", re.I)  # AK 7: wie Snowfarming
 
 
-def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None) -> str | None:
+PFLEGT_AB_LOIPEN = 3  # AK 11: so viele weitere Loipen derselben Quelle im Gebiet muessen einen frischen Stand haben
+
+
+def winterbeginn(jetzt: datetime) -> datetime:
+    """1. November des laufenden Winters (Ortszeit)."""
+    return datetime(jetzt.year if jetzt.month >= 7 else jetzt.year - 1, 11, 1, tzinfo=BERLIN)
+
+
+def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None, bis_cm: float = 0) -> str | None:
+    """bis_cm: so viel Schnee darf hoechstens liegen. Ohne Angabe zaehlt nur 0 cm ohne Neuschnee."""
     messtag = schnee.get("messtag")
     if isinstance(messtag, str):
         messtag = date.fromisoformat(messtag)
     if messtag is None or (heute - messtag).days > MESSUNG_MAX_TAGE:
         return None
-    if schnee.get("schneehoehe_cm") is None or schnee["schneehoehe_cm"] > 0:
+    if schnee.get("schneehoehe_cm") is None or schnee["schneehoehe_cm"] > bis_cm:
         return None
-    if (schnee.get("neuschnee_72h_cm") or 0) > 0:
+    neu = (schnee.get("neuschnee_72h_cm") or 0) > 0
+    if neu and not bis_cm:
         return None
     station = schnee.get("station_name") or schnee.get("station_id") or "des Gebiets"
+    if schnee["schneehoehe_cm"] > 0 or neu:
+        return f"Station {station} misst am {messtag:%d.%m.} nur {round(schnee['schneehoehe_cm'])} cm Schnee, zu wenig zum Spuren"
     grund = f"Station {station} misst am {messtag:%d.%m.} 0 cm Schnee, kein Neuschnee in 72 Stunden"
     if tmax_heute is not None and tmax_heute > 0:
         grund += f", heute bis {round(tmax_heute):+d} °C"
@@ -61,21 +74,25 @@ def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None) -> str | 
 def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | None, tmax_heute: float | None,
             widerspruch: list[str], jetzt: datetime, ortsseite_ohne_schnee: list[str] | None = None, *,
             bestaetigt: list[str] | None = None, loipe_hoehe_m: float | None = None,
-            station_hoehe_m: float | None = None, name: str = "") -> list[str]:
+            station_hoehe_m: float | None = None, name: str = "", betreiber_pflegt: bool = False) -> list[str]:
     """Warum eine Offen-Meldung unplausibel ist. Leer heisst: plausibel oder gar nicht offen.
 
     bestaetigt: andere Quellen, die dieselbe Loipe aktuell offen oder eingeschraenkt melden (AK 7).
-    loipe_hoehe_m, station_hoehe_m: Hoehe der Loipe (hoechster Punkt, sonst Ort) und der Schneestation (AK 7)."""
+    loipe_hoehe_m, station_hoehe_m: Hoehe der Loipe (hoechster Punkt, sonst Ort) und der Schneestation (AK 7).
+    betreiber_pflegt: der Betreiber haelt seinen Bericht aktuell, der Stand nennt nur die letzte Aenderung (AK 11)."""
     if z is None or status not in BEFAHRBAR:
         return []
     ergebnis = []
     stand = z.quelle_aktualisiert_at
-    if stand is not None and jetzt - stand > timedelta(days=STAND_MAX_TAGE):
+    if (stand is not None and jetzt - stand > timedelta(days=STAND_MAX_TAGE)
+            and not (betreiber_pflegt and stand >= winterbeginn(jetzt))):
         ergebnis.append(f"Die Meldung der Quelle ist vom {stand.astimezone(BERLIN):%d.%m.%Y}, älter als {STAND_MAX_TAGE} Tage")
+    # Kilometer und Schneehoehe aus einer alten Meldung belegen nichts ueber heute (AK 11 laesst nur das Alter durchgehen)
+    zahlen_gelten = stand is None or jetzt - stand <= timedelta(days=STAND_MAX_TAGE)
     beleg = (
         (stand is not None and jetzt - stand <= timedelta(hours=FRISCH_STUNDEN))
-        or any((km or 0) > 0 for km in (z.gespurt_gesamt_km, z.gespurt_klassisch_km, z.gespurt_skating_km))
-        or (z.schneehoehe_cm or 0) > 0
+        or zahlen_gelten and any((km or 0) > 0 for km in (z.gespurt_gesamt_km, z.gespurt_klassisch_km, z.gespurt_skating_km))
+        or zahlen_gelten and (z.schneehoehe_cm or 0) > 0
     )
     # AK 7: eine zweite Quelle, die ebenfalls offen meldet, oder technischer Schnee belegen die Meldung auch
     beleg = beleg or bool(bestaetigt) or bool(BESCHNEIT.search(name or ""))
@@ -93,14 +110,38 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     return ergebnis
 
 
+SPUREN_AB_CM = 5  # AK 9: bis zu dieser Schneehoehe gilt eine Loipe ohne Meldung als geschlossen (Stefan 23.12.2026)
 WARM_AB_GRAD = 10  # AK 9: ab dieser Tageshoechsttemperatur gilt eine Loipe ohne Meldung als geschlossen (einstellbar)
 WARM_SCHNEE_BIS_CM = 30  # AK 9: liegen an der Station mehr, uebersteht die Loipe einen warmen Tag
 
 
+NACHBAR_MAX_KM = 25  # AK 12: so weit weg darf das Gebiet mit der Ersatzstation liegen
+NACHBAR_TIEFER_M = 50  # AK 12: die Ersatzstation darf hoechstens so viel tiefer liegen als die Loipe
+
+
+def nachbar_schnee(loipe_hoehe_m: float | None, lage: tuple[float, float] | None, messungen: list[dict],
+                   jetzt: datetime) -> dict | None:
+    """AK 12 (23.12.2026): Sagt die eigene Station nichts (keine Schneemessung, zu alt oder die Loipe liegt weit darueber),
+    zaehlt die naechste Messung eines Nachbargebiets, aber nur von einer Station, die etwa so hoch wie die Loipe oder
+    hoeher liegt: Liegt oben kein Schnee, liegt unten auch keiner. messungen: {lat, lon, station_hoehe_m, schnee}."""
+    if loipe_hoehe_m is None or lage is None:
+        return None
+    heute = jetzt.astimezone(BERLIN).date()
+    beste = None
+    for m in messungen:
+        if m["station_hoehe_m"] < loipe_hoehe_m - NACHBAR_TIEFER_M or (heute - m["schnee"]["messtag"]).days > MESSUNG_MAX_TAGE:
+            continue
+        km = math.hypot((m["lat"] - lage[0]) * 111.2, (m["lon"] - lage[1]) * 111.2 * math.cos(math.radians(lage[0])))
+        if km <= NACHBAR_MAX_KM and (beste is None or km < beste[0]):
+            beste = (km, m["schnee"])
+    return beste[1] if beste else None
+
+
 def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime, *, sonder: dict | None = None,
-                 name: str = "", loipe_hoehe_m: float | None = None, station_hoehe_m: float | None = None) -> list[str]:
+                 name: str = "", loipe_hoehe_m: float | None = None, station_hoehe_m: float | None = None,
+                 nachbar: dict | None = None) -> list[str]:
     """D19 AK 9 (Stefan 19.12.2026): Meldet die Quelle keinen Zustand und spricht das Wetter klar dagegen (Station in
-    passender Hoehe misst 0 cm ohne Neuschnee, oder heute werden es WARM_AB_GRAD Grad oder mehr), ist die Loipe
+    passender Hoehe misst hoechstens SPUREN_AB_CM, oder heute werden es WARM_AB_GRAD Grad oder mehr), ist die Loipe
     geschlossen. Sonderloipen und beschneite Loipen sind ausgenommen."""
     if sonder or BESCHNEIT.search(name or ""):
         return []
@@ -108,13 +149,27 @@ def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime,
     hochlage = (loipe_hoehe_m is not None and station_hoehe_m is not None
                 and loipe_hoehe_m - station_hoehe_m > HOEHE_TOLERANZ_M)
     if schnee and not hochlage:
-        grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None)
+        grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None, SPUREN_AB_CM)
+        if grund:
+            ergebnis.append(grund)
+    eigene = _aussage(schnee, jetzt)  # misst schon die tiefere eigene Station Schnee, liegt oben auch welcher
+    if not ergebnis and nachbar and (not eigene or (hochlage and schnee["schneehoehe_cm"] <= SPUREN_AB_CM)):
+        grund = _schnee_grund(nachbar, jetzt.astimezone(BERLIN).date(), None, SPUREN_AB_CM)
         if grund:
             ergebnis.append(grund)
     viel_schnee = bool(schnee and not hochlage and (schnee.get("schneehoehe_cm") or 0) >= WARM_SCHNEE_BIS_CM)
     if tmax_heute is not None and tmax_heute >= WARM_AB_GRAD and not viel_schnee:
         ergebnis.append(f"Heute werden es bis {round(tmax_heute):+d} °C")
     return ergebnis
+
+
+def _aussage(schnee: dict | None, jetzt: datetime) -> bool:
+    """Hat die eigene Station in den letzten Tagen ueberhaupt eine Schneehoehe gemessen?"""
+    if not schnee or schnee.get("schneehoehe_cm") is None or schnee.get("messtag") is None:
+        return False
+    messtag = schnee["messtag"]
+    messtag = date.fromisoformat(messtag) if isinstance(messtag, str) else messtag
+    return (jetzt.astimezone(BERLIN).date() - messtag).days <= MESSUNG_MAX_TAGE
 
 
 def anwenden(d: dict, gruende_liste: list[str], vor_ort_geschlossen: bool = False) -> bool:

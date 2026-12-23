@@ -244,9 +244,6 @@ h2.sec.land{margin-top:34px}
 .ortwahl button.gps{background:var(--unk-bg);font-weight:600}
 #ortliste{max-height:46vh;overflow:auto}
 .badge.abw{background:var(--unk-bg);color:var(--unk);font-weight:600}
-/* B23: Frage vor dem Laden fremder Kartenkacheln */
-.kartefrage{position:absolute;top:12px;left:56px;right:56px;max-width:420px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
-.kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* B6, B16, B25: Textseiten */
 .text{padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:90ch}
 /* Textseiten (Hinweise, Datenschutz, Impressum) nutzen die Breite der anderen Seiten; Quellenliste mehrspaltig */

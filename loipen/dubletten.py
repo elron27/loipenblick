@@ -9,6 +9,7 @@ Regel: zwei Eintraege verschiedener Quellen sind dieselbe Loipe, wenn
   und die Startpunkte unter 300 m auseinander liegen, oder
 - der Name gleich ist und die Startpunkte unter 2 km auseinander liegen (Quellen setzen den Start
   verschieden: Parkplatz, Ortsmitte, Einstieg), oder
+- beide im selben Gebiet dieselbe Verbandsnummer tragen ("A7"), fast gleich lang sind und unter 500 m auseinander starten, oder
 - einer Quelle die Koordinate fehlt, beide im selben Gebiet (oder derselben Region) liegen und der Name gleich ist.
 
 Innerhalb einer Quelle (D18): tirol.at fuehrt manche Loipen zwei- bis fuenfmal mit demselben Namen und
@@ -32,6 +33,8 @@ GLEICH_NAH_KM = 2.0
 FUELLWOERTER = {"loipe", "loipen", "loipennetz", "langlaufloipe", "langlaufloipen", "langlauf", "nr", "die", "der",
                 "km", "klassisch", "skating", "und", "u", "barrierefrei"}
 SELBE_QUELLE_KM = 0.1
+KENNUNG_NAH_KM = 0.5
+KENNUNG_LAENGE_ANTEIL = 0.2
 SELBE_QUELLE_GEBIET_KM = 3.0
 NUMMER = re.compile(r"(nr)?\d+[a-z]?")  # "nr1", "2", "8a"
 # Loipennummern der Verbaende ("P4", "SC3a", "KU1"): im selben Gebiet eindeutig (P22)
@@ -99,6 +102,15 @@ def _km(a: Eintrag, b: Eintrag) -> float | None:
     return math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * math.cos(math.radians(a.lat)))
 
 
+def _selbe_kennung(a: Eintrag, b: Eintrag) -> bool:
+    """P22 (23.12.2026): gleiche Verbandsnummer und fast gleiche Laenge ("A7 Gasse" 5,5 km = "Schlittenloipe Gasse in
+    Leutasch | A7" 4,7 km, beide am selben Start)."""
+    ka = kennungen(a.name)
+    if not ka or ka != kennungen(b.name) or a.laenge_km is None or b.laenge_km is None:
+        return False
+    return abs(a.laenge_km - b.laenge_km) <= KENNUNG_LAENGE_ANTEIL * max(a.laenge_km, b.laenge_km)
+
+
 def gleich(a: Eintrag, b: Eintrag) -> bool:
     if a.quelle == b.quelle:
         if kurzname(a.name).lower() != kurzname(b.name).lower():
@@ -115,6 +127,8 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # gleichen Gebiet ist dieselbe Loipe
         return a.gebiet == b.gebiet and kurzname(a.name).lower() == kurzname(b.name).lower()
     abstand = _km(a, b)
+    if abstand is not None and abstand < KENNUNG_NAH_KM and a.gebiet == b.gebiet and _selbe_kennung(a, b):
+        return True
     if abstand is not None and abstand >= max(NAH_KM, GLEICH_NAH_KM):
         return False  # zu weit weg, egal wie aehnlich (spart den teuren Namensvergleich)
     if abstand is None:
@@ -138,6 +152,9 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # gleiche Woerter in anderer Reihenfolge: "C9 - Plaik" = "Plaik Loipe (C9)"
         wa, wb = set(woerter(a.name, orte)), set(woerter(b.name, orte))
         klein, gross = sorted((wa, wb), key=len)
+        # P64: ein Zubringer oder eine Verbindung ist nicht die Loipe, zu der sie fuehrt ("Zubringer Alter Hagen", "Alter Hagen")
+        if any(any(w.startswith(art) for w in wa) != any(w.startswith(art) for w in wb) for art in ("zubringer", "verbindung")):
+            return False
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)
         ohne_runde = (wa - {"runde"}), (wb - {"runde"})
@@ -148,11 +165,13 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
 
 
 def _naehe(b: Eintrag, e: Eintrag) -> tuple:
-    """Rangfolge unter passenden Eintraegen: gleicher Name, gleiche Nummern, aehnlichster Schluessel, kleinster Abstand."""
+    """Rangfolge unter passenden Eintraegen: gleicher Name, gleiche Nummern, aehnlichster Schluessel, kleinster Abstand,
+    kleinster Laengenunterschied (P64: zwei Ziegenhellenloipen, 7,0 und 8,7 km, ohne Koordinate)."""
+    laenge = abs(b.laenge_km - e.laenge_km) if None not in (b.laenge_km, e.laenge_km) else 1e9
     abstand = _km(b, e)
     return (kurzname(b.name).lower() == kurzname(e.name).lower(), nummern(b.name) == nummern(e.name),
             SequenceMatcher(None, schluessel(b.name, b.gebiet_name), schluessel(e.name, e.gebiet_name)).ratio(),
-            -(abstand if abstand is not None else 1e9))
+            -(abstand if abstand is not None else 1e9), -laenge)
 
 
 LAT_KM = 111.2

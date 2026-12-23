@@ -149,8 +149,8 @@ Testband, `nur_test` sichtbar, noindex) und lädt sie auf dieses Ziel hoch.
 
 Die Seite bringt `.htaccess` (HTTPS-Umleitung, Sicherheits- und Cache-Header), `404.html`,
 `robots.txt`, Impressum, Datenschutz (Vorlage, eigener Text über `LOIPEN_DATENSCHUTZ_DATEI`) und
-die Seite „Hinweise und Betreiber“ mit. Die Karte lädt die Kacheln von OpenStreetMap erst nach
-einem Klick (B23). Eine Quelle schaltest du mit `enabled: false` in `config/sources.yaml` ab, ihre
+die Seite „Hinweise und Betreiber“ mit. Die Karte lädt die Kacheln von OpenStreetMap ohne
+Abfrage; die Datenschutzerklärung nennt das (B23). Eine Quelle schaltest du mit `enabled: false` in `config/sources.yaml` ab, ihre
 Loipen verschwinden mit dem nächsten Lauf (B16).
 
 Spendenlink (U46, E-28): `LOIPEN_SPENDEN_URL=https://paypal.me/DeinName` (oder eine Buy-Me-a-Coffee-Adresse)

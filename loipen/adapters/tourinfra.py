@@ -106,6 +106,26 @@ def _rundkurs(coords: list) -> bool | None:
     return False if abstand > 1.0 else None
 
 
+# Der Betreiber nennt einen befahrbaren Teil; "nur bei Schneelage befahrbar" oder "nicht befahrbar" zaehlt nicht
+NUR_TEIL = re.compile(r"\bnur (?:der |die |das |im )?(?:bereich|teil|teilst[uü]ck|teilbereich|abschnitt)\b(?:(?!\bnicht\b)[^.;]){1,80}\bbefahrbar",
+                      re.I)
+
+
+def _betriebszustand(d: LoipenDaten, e: dict) -> None:
+    """P41 AK 7 (23.12.2026): Neben der Qualitaet ("Top" ... "Unbekannt") fuehrt der Loipenmanager den Betriebszustand
+    (bzustand_text "Offen" oder "Geschlossen"). Ist die Qualitaet unbekannt, zaehlt er. Schreibt der Betreiber dazu, dass
+    ein Teil befahrbar ist ("nur Bereich Finsterau befahrbar"), gilt die Loipe als eingeschraenkt."""
+    betrieb = (e.get("bzustand_text") or "").strip().lower()
+    status = {"offen": Status.OFFEN, "geschlossen": Status.GESCHLOSSEN}.get(betrieb)
+    if status is None:
+        return
+    if status == Status.GESCHLOSSEN and re.search(NUR_TEIL, str(e.get("infotext") or "")):
+        status = Status.EINGESCHRAENKT
+    d.status = status
+    d.status_klassisch = d.status_skating = None  # ableitung setzt sie aus Gesamtstatus und Technik
+    d.status_rohtext = f"Qualität {e.get('status_text')}, Betrieb: {e.get('bzustand_text')}"
+
+
 class TourinfraAdapter:
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
@@ -151,6 +171,8 @@ class TourinfraAdapter:
                 if not ok:
                     d.unbekannte_begriffe.append((feld, str(roh)))
             d.status = gesamt or Status.UNBEKANNT
+            if d.status == Status.UNBEKANNT:
+                _betriebszustand(d, e)
             d.technik = TECHNIK.get((e.get("typ_text") or "").strip().lower(), Technik.UNBEKANNT)
             if d.technik == Technik.UNBEKANNT and e.get("typ_text"):
                 d.unbekannte_begriffe.append(("technik", e["typ_text"]))
@@ -193,7 +215,7 @@ class TourinfraAdapter:
             d.startpunkt = (e.get("startort_detail") or "").strip() or None
             d.rohtext = json.dumps(
                 {k: e.get(k) for k in ("status_text", "status_klassisch_text", "status_skating_text",
-                                       "geschlossen_typ_text", "praep_datum", "infotext", "lbedingungen")},
+                                       "bzustand_text", "geschlossen_typ_text", "praep_datum", "infotext", "lbedingungen")},
                 ensure_ascii=False,
             )
             ergebnis.loipen.append(d)
