@@ -108,6 +108,11 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
     }
 
 
+ZUSTAND_FELDER = ("status", "status_klassisch", "status_skating", "gespurt_km", "gespurt_klassisch_km", "gespurt_skating_km",
+                  "quelle_stand", "ohne_datum", "ohne_zustand", "abgerufen", "veraltet", "quelle_fehler", "historie",
+                  "hinweis", "sperrgrund", "hinweis_titel")
+
+
 def _details(loipe: Loipe) -> dict | None:
     """U49: Zusatzangaben einer Loipe, nur gesetzte Felder; je Feld Herkunft und Pruefdatum (D21 AK 1)."""
     d = {f: getattr(loipe, f) for f in ("hoehenmeter", "hoechster_punkt_m", "tiefster_punkt_m", "dauer_min",
@@ -327,6 +332,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
     ohne_schnee: dict[int, list[str]] = {}  # E-24: Ortsseiten, die an der Loipe 0 cm Schnee melden
     bestaetigt: dict[int, list[str]] = {}  # D19 AK 7: andere Quellen, die dieselbe Loipe aktuell offen melden
+    ersatz: dict[int, Loipe] = {}  # D19 AK 13: verdeckte Dublette mit Zustand, falls die fuehrende Quelle keinen meldet
     webcam_heute = webcam.befunde_heute(session, jetzt)  # D19 AK 10: Indiz fuer fragliche Loipen
     stationshoehe = {g.get("slug"): (g.get("wetterstation") or {}).get("hoehe_m")
                      for g in (gebiete_yaml or {}).get("gebiete") or []}  # D19 AK 7
@@ -366,13 +372,18 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if (quer and zv and zv[-1].schneehoehe_cm == 0
                 and v.quelle.name not in ohne_schnee.get(fuehrend, [])):
             ohne_schnee.setdefault(fuehrend, []).append(v.quelle.name)
+        aktuell = (bool(zv) and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
+                   and (zv[-1].quelle_aktualisiert_at is None
+                        or jetzt - zv[-1].quelle_aktualisiert_at <= timedelta(days=plausibel.STAND_MAX_TAGE)))
+        # D19 AK 13: der Zustand der verdeckten Quelle mit dem kleinsten Rang springt ein
+        if aktuell and zv[-1].status != Status.UNBEKANNT.value and (
+                fuehrend not in ersatz
+                or int(vcfg.get("rang", 10)) < int((ersatz[fuehrend].quelle.config or {}).get("rang", 10))):
+            ersatz[fuehrend] = v
         # D19 AK 7: eine zweite Quelle bestaetigt die Offen-Meldung, wenn sie die Loipe noch fuehrt (frisch abgerufen)
         # und ihre eigene Meldung nicht veraltet ist
         # Eine Quelle, die selbst 0 cm an der Loipe meldet, bestaetigt nicht (Code-Review PR 254)
-        if (zv and zv[-1].status in plausibel.BEFAHRBAR and zv[-1].schneehoehe_cm != 0
-                and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
-                and (zv[-1].quelle_aktualisiert_at is None
-                     or jetzt - zv[-1].quelle_aktualisiert_at <= timedelta(days=plausibel.STAND_MAX_TAGE))
+        if (aktuell and zv[-1].status in plausibel.BEFAHRBAR and zv[-1].schneehoehe_cm != 0
                 and v.quelle.name not in bestaetigt.get(fuehrend, [])):
             bestaetigt.setdefault(fuehrend, []).append(v.quelle.name)
         liste = auch_bei.setdefault(fuehrend, [])
@@ -396,6 +407,28 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if b is None or rang(l) < int((b.config or {}).get("rang", 10)):
             bericht[l.gebiet_id] = l.quelle
 
+    # D19 AK 11: Haelt eine Quelle ihren Bericht im Gebiet aktuell (mehrere Loipen mit frischem Stand), ist ein aelterer Stand
+    # nur das Datum der letzten Aenderung (Davos "Koenigsetappe", Goms "Rottenloipe", 23.12.2026)
+    frische: dict[tuple[int, int], int] = {}
+    for l in aktive:
+        zl = zustaende.get(l.id)
+        stand = zl[-1].quelle_aktualisiert_at if zl else None
+        if stand is not None and jetzt - stand <= timedelta(hours=plausibel.FRISCH_STUNDEN):
+            frische[(l.quelle_id, l.gebiet_id)] = frische.get((l.quelle_id, l.gebiet_id), 0) + 1
+
+    def betreiber_pflegt(l: Loipe) -> bool:
+        return (bool((l.quelle.config or {}).get("stand_ist_aenderung"))
+                or frische.get((l.quelle_id, l.gebiet_id), 0) >= plausibel.PFLEGT_AB_LOIPEN)
+
+    # D19 AK 12: alle Schneemessungen mit bekannter Stationshoehe, Ersatz fuer Gebiete ohne eigene Aussage
+    schnee_je_gebiet: dict[int, dict] = {}
+    messungen: list[dict] = []
+    for g in session.scalars(select(Gebiet).order_by(Gebiet.id)):
+        s = schnee_je_gebiet[g.id] = schnee_uebersicht(session, g)
+        pos, hoehe = gebiet_position(g), s.get("station_hoehe_m") or stationshoehe.get(g.slug)
+        if pos is not None and hoehe is not None and s["messtag"] and s["schneehoehe_cm"] is not None:
+            messungen.append({"lat": pos[0], "lon": pos[1], "station_hoehe_m": hoehe, "schnee": s})
+
     regionen: dict[str, dict] = {}
     strecken: dict[str, dict] = {}
     abdeckung: list[dict] = []
@@ -403,6 +436,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     veraltet = 0
     gesamt = 0
     unplausibel: list[int] = []
+    unplausibel_ids: set[int] = set()  # dazu die einspringende Quelle (AK 13): auch ihr Ereignis wird nicht gemeldet
     ohne_meldung: list[int] = []  # D19 AK 9: geschlossen, weil keine Meldung und Wetter dagegen
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
@@ -424,7 +458,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             if g.slug in gebiete_aus:
                 continue
             pos = gebiet_position(g)
-            schnee = schnee_uebersicht(session, g)
+            schnee = schnee_je_gebiet[g.id]
             vorhersage = _vorhersage(session, g, heute)
             tmax_heute = next((v["tmax"] for v in vorhersage if v["datum"] == heute.isoformat()), None)
             loipen = []
@@ -433,6 +467,14 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     continue
                 d = _loipe(l, zustaende.get(l.id, []), l.quelle, jetzt, stale_days)
                 d["auch_bei"] = auch_bei.get(l.id, [])
+                # D19 AK 13: ohne Zustand der fuehrenden Quelle gilt der Zustand der zweiten Quelle, mit deren Stand und Namen
+                melder = l
+                d["zustand_von"] = None
+                if d["status"] == Status.UNBEKANNT.value and l.id in ersatz:
+                    melder = ersatz[l.id]
+                    e = _loipe(melder, zustaende[melder.id], melder.quelle, jetzt, stale_days)
+                    d.update({feld: e[feld] for feld in ZUSTAND_FELDER})
+                    d["zustand_von"] = melder.quelle.name
                 # D28: Herkunft von Angaben, die nicht aus der Loipenquelle stammen (Hand, OSM, berechnet)
                 d["kern_von"] = {k: v for k, v in (l.herkunft or {}).items() if k in KERN_FELDER} or None
                 # B30 AK 5: nur in der Testversion sichtbar, mit Grund
@@ -441,30 +483,40 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 d["nicht_im_bericht"] = None
                 # Nur ueberregionale Quellen (Rang ab 3, z. B. tirol.at) werden so zurueckgestuft; zwei oertliche
                 # Berichte desselben Verbands (Seefeld: tourinfra Rang 1, Loipenbericht Rang 2) gelten beide.
+                # Eine Ortsseite (querpruefung) wird nie zurueckgestuft, nur weil das Landesportal die Loipe nicht fuehrt:
+                # der Betreiber vor Ort geht vor (Regelkonzept 19.12.2026; Paznaun, Nauders, Pitztal, Oetztal am 23.12.2026)
                 if (b is not None and b.id != l.quelle_id and rang(l) >= UEBERREGIONAL_AB_RANG
+                        and not (melder.quelle.config or {}).get("querpruefung")
+                        and not (melder.quelle.config or {}).get("eigener_bericht")  # Verbund der Betreiber selbst (P64)
                         and rang(l) > int((b.config or {}).get("rang", 10))):
                     d["nicht_im_bericht"] = b.name
                     if d["status"] in (Status.OFFEN.value, Status.EINGESCHRAENKT.value):
                         d["status_laut_quelle"] = d["status"]
                         d["status"] = Status.UNBEKANNT.value
                 # D19, E-23: offensichtliche Fehlmeldungen erscheinen geschlossen, mit Grund
-                zl = zustaende.get(l.id) or []
-                if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
+                zl = zustaende.get(melder.id) or []
+                # die einspringende Quelle bestaetigt sich nicht selbst
+                zweite = [q for q in bestaetigt.get(l.id, []) if q != d["zustand_von"]]
+                if (d["status"] in plausibel.BEFAHRBAR and not (melder is l and hauptseite(l)) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
                         tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []),
-                        bestaetigt=bestaetigt.get(l.id), station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"),
+                        bestaetigt=zweite, betreiber_pflegt=betreiber_pflegt(melder), station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug),
                         loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m,
                         # beschneit laut Namen oder Merkmal "kunstschnee" der Quelle (Kitzbuehel Golfclub, 19.12.2026)
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")),
                         vor_ort_geschlossen=bool(widerspruch.get(l.id)))):
                     unplausibel.append(l.id)
+                    unplausibel_ids.update((l.id, melder.id))
                 # D19 AK 9: keine Meldung der Quelle, das Wetter spricht klar dagegen -> geschlossen mit Grund
-                elif (d["status"] == Status.UNBEKANNT.value and not d.get("nicht_im_bericht") and not d["veraltet"]
-                        and not d.get("quelle_fehler") and not d.get("status_laut_quelle") and not hauptseite(l)):
+                # Ob die Quelle stockt, veraltet ist oder ein Bericht die Loipe nicht fuehrt, aendert daran nichts: der Beleg ist
+                # die Schneemessung, nicht die Quelle (23.12.2026)
+                elif (d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)):
+                    hoehe = l.hoechster_punkt_m or g.hoehe_m
                     gruende_ohne = plausibel.ohne_meldung(
                         schnee if schnee["messtag"] else None, tmax_heute, jetzt, sonder=d["sonder"],
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else ""),
-                        station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"), loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m)
+                        station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug), loipe_hoehe_m=hoehe,
+                        nachbar=plausibel.nachbar_schnee(hoehe, (l.lat, l.lon) if l.lat is not None else pos, messungen, jetzt))
                     if gruende_ohne:
                         d["status"] = Status.GESCHLOSSEN.value
                         for feld in ("status_klassisch", "status_skating"):
@@ -617,4 +669,4 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                        "sonder_offen": _sonder_offen(regionen), **kennzahl},
     }
     return {"index": index, "regionen": regionen, "strecken": strecken, "verdeckt": verdeckt,
-            "unplausibel": unplausibel}
+            "unplausibel": sorted(unplausibel_ids)}

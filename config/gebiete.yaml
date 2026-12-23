@@ -5701,6 +5701,19 @@ gebiete:
     name: Sankt Blasien-Menzenschwand
     hoehe_m: 882
     automatisch: true
+- slug: hohtann-belchen
+  name: Hohtann-Belchen (Aitern, Wieden)
+  hoehe_m: 1100
+  region: hochschwarzwald
+  # Passhoehe Hohtann laut OpenStreetMap, Hoehe rund (23.12.2026)
+  lat: 47.829
+  lon: 7.86
+  tourist_url: https://www.hohtann-belchen.de/
+  wetterstation:
+    id: '00684'
+    name: Breitnau
+    hoehe_m: 1000
+    automatisch: true
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
   name: Roth
@@ -6674,6 +6687,19 @@ gebiete:
     id: '02744'
     name: Kreuztal-Eichen
     hoehe_m: 305
+    automatisch: true
+- slug: sl-giller
+  name: Giller (Hilchenbach-Lützel)
+  # Ortslage Lützel laut OpenStreetMap, Hoehe rund (23.12.2026)
+  hoehe_m: 600
+  region: sauerland
+  lat: 50.968
+  lon: 8.172
+  tourist_url: https://www.wintersport-arena.de/nordisch/loipengebiete-und-schneehoehen
+  wetterstation:
+    id: '00390'
+    name: Bad Berleburg-Stünzel
+    hoehe_m: 611
     automatisch: true
 - slug: sl-brilon
   name: Brilon

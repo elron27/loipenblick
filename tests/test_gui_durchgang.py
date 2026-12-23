@@ -104,6 +104,9 @@ def test_buendel_zeigt_anteile_statt_nur_den_besten_zustand(oeffne):
     p.wait_for_selector("#map .mkc")
     stil = p.locator("#map .mkc").evaluate_all("els => els.map(e => e.style.background)")
     assert all(s.startswith("conic-gradient(") for s in stil)
+    # volle Torte ohne helle Mitte (Stefan 23.12.); ohne befahrbare Loipe kleiner
+    assert set(p.locator("#map .mkc b").evaluate_all("els => els.map(e => getComputedStyle(e).backgroundColor)")) == {"rgba(0, 0, 0, 0)"}
+    assert p.evaluate("[...document.querySelectorAll('#map .mkc')].every(e => e.classList.contains('zu') === !['offen', 'eingeschraenkt'].includes(e.dataset.s))")
     assert re.search(r"Loipen, davon \d+ offen", p.locator("#map .mkw:has(.mkc)").first.text_content())
     # Leaflet macht das aeussere Element zum Knopf; innen darf kein zweiter stecken
     assert p.locator("#map .mkw [role=button], #map .mkw [tabindex]").count() == 0
@@ -178,9 +181,17 @@ def test_loipenseite_stand_wetter_und_verlauf_mit_tagen(oeffne):
     p.locator("#gloipen a[data-h^='#/loipe/']").first.click()
     p.wait_for_selector("#stand-zeile")
     assert re.match(r"(Stand|Geprüft) .+", p.locator("#stand-zeile").inner_text())
-    assert p.locator(".hist.tage small").count() == 14
+    assert p.locator(".hist span small").count() == 14
     karte, verlauf = p.locator(".kartehist > div").nth(0).bounding_box(), p.locator(".kartehist > div").nth(1).bounding_box()
     assert verlauf["x"] > karte["x"] + karte["width"] - 1  # am Rechner nebeneinander
+    # Verlauf etwa so hoch wie die Karte, Tage untereinander, der neueste oben; Schnee und Wetter erst unter den Loipendaten (Stefan 23.12.)
+    hoehe_karte, hoehe_verlauf = p.locator("#minimap").bounding_box()["height"], verlauf["height"]
+    assert abs(hoehe_karte - hoehe_verlauf) < 40
+    tage = p.locator(".hist span").evaluate_all("els => els.map(e => e.getBoundingClientRect().top)")
+    assert tage == sorted(tage, reverse=True) and len(set(tage)) == 14
+    assert p.locator("#wetter-kurz").bounding_box()["y"] > karte["y"] + karte["height"] - 1
+    p.set_viewport_size({"width": 390, "height": 844})
+    assert len(set(p.locator(".hist span").evaluate_all("els => els.map(e => e.getBoundingClientRect().top)"))) == 1
 
 
 @pytest.mark.req("U8")

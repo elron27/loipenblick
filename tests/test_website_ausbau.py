@@ -133,7 +133,7 @@ def test_p13_abdeckung_je_region(seite):
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
     assert len(zeilen) == 84  # P63 Bregenzerwald, P62 Montafon; P60 Thueringer Wald, Sauerland, P61 Erzgebirge (17.12.);  Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land"))
-    assert "5 von 5 Gebieten mit Zustand · 1 mit offener Loipe" in berchtesgaden  # seit P59 mit Zustand (nur Testversion)
+    assert "Alle 5 Gebiete melden, ob die Loipen offen sind. Heute ist in 1 Gebiet etwas offen." in berchtesgaden  # seit P59 mit Zustand (nur Testversion)
     assert "Tirol Werbung (tirol.at)" in text(seite)
 
 

@@ -931,14 +931,15 @@ function buendelIcon(stati) {
   stati.forEach(function (s) { z[s] = (z[s] || 0) + 1; });
   ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].forEach(function (s) {
     if (!z[s]) return;
-    /* jeder vorhandene Zustand bleibt sichtbar: mindestens 8 % des Rings */
+    /* jeder vorhandene Zustand bleibt sichtbar: mindestens 8 % der Torte */
     teile.push({s: s, a: Math.max(z[s] / n, .08)});
   });
   var summe = teile.reduce(function (a, t) { return a + t.a; }, 0);
-  var ring = teile.map(function (t) { var von = ab; ab += t.a / summe * 100; return FARBE[t.s] + " " + von.toFixed(1) + "% " + ab.toFixed(1) + "%"; }).join(",");
+  var torte = teile.map(function (t) { var von = ab; ab += t.a / summe * 100; return (t.s === "unbekannt" ? "#cbd6de" : FARBE[t.s]) + " " + von.toFixed(1) + "% " + ab.toFixed(1) + "%"; }).join(",");
   var auf = (z.offen || 0) + (z.eingeschraenkt || 0);
+  /* volle Torte wie bei Skitourenguru (Stefan 23.12.); Buendel ohne befahrbare Loipe sind kleiner, damit die offenen herausstechen */
   return L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [22, 22],
-    html: '<span class="mkc" data-s="' + besterStatus(stati) + '" style="background:conic-gradient(' + ring + ')"><b>' + n + '</b></span><span class="vh">Loipen, davon ' + (z.offen || 0) + " offen" + (z.eingeschraenkt ? " und " + z.eingeschraenkt + " eingeschränkt" : "") + (auf ? "" : ", keine befahrbar") + ", hineinzoomen</span>"});
+    html: '<span class="mkc' + (auf ? "" : " zu") + '" data-s="' + besterStatus(stati) + '" style="background:conic-gradient(' + torte + ')"><b>' + n + '</b></span><span class="vh">Loipen, davon ' + (z.offen || 0) + " offen" + (z.eingeschraenkt ? " und " + z.eingeschraenkt + " eingeschränkt" : "") + (auf ? "" : ", keine befahrbar") + ", hineinzoomen</span>"});
 }
 function miniKarte(l) {
   var reg = l.gebiet.region, pts = ((S.strecken[reg] || {})[String(l.id)] || []);
@@ -1161,7 +1162,9 @@ function tagUhr(iso) {
   return tag + (iso.length > 10 ? " " + d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) : "");
 }
 function standZeile(l) {
-  var q = '<a href="' + esc(safeUrl(l.quelle.url)) + '" rel="noopener">' + esc(l.quelle.name) + "</a>";
+  /* zustand_von: der Zustand kommt aus der Zweitquelle, dann nennt die Zeile auch diese */
+  var von = (l.zustand_von && (l.auch_bei || []).filter(function (a) { return a.quelle === l.zustand_von; })[0]) || {quelle: l.quelle.name, url: l.quelle.url};
+  var q = '<a href="' + esc(safeUrl(von.url)) + '" rel="noopener">' + esc(von.quelle) + "</a>";
   var t = l.ohne_zustand ? q + " meldet keinen Zustand" : l.quelle_stand ? "Stand " + esc(tagUhr(l.quelle_stand)) + ", " + q :
     (l.abgerufen ? "Geprüft " + esc(tagUhr(l.abgerufen)) : "Noch nicht geprüft") + ", " + q + " nennt keinen Zeitpunkt";
   var ab = (l.auch_bei || []).filter(function (a) { return a.status && a.status !== l.status && a.status !== "unbekannt"; }).map(function (a) { return esc(a.quelle) + " meldet dagegen " + esc(WORT[a.status].toLowerCase()); });
@@ -1188,22 +1191,26 @@ function histText(hist) {
 function zeichneLoipe(l) {
   (function () {
     var g = l.gebiet;
-    var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
-    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" + standZeile(l) + wetterZeile(g) +
-      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
+    /* Ein Eintrag je Tag: am Handy 14 schmale Spalten, am Rechner Zeilen untereinander, der neueste Tag oben (Stefan 23.12.) */
+    var hist = l.historie.map(function (t) {
+      var d = new Date(t.tag + "T12:00:00"), wort = t.status ? WORT[t.status] : "Keine Daten";
+      return '<span data-s="' + (t.status || "keine") + '" title="' + esc(t.tag + ": " + wort) + '"><small><em>' + TAGE[d.getDay()] + "</em> " + d.getDate() + ".<b>" + (d.getMonth() + 1) + ".</b></small><i>" + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "<b>" + wort + "</b></i></span>";
+    }).join("");
+    view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" + standZeile(l) +
+      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.zustand_von || l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       webcamHinweis(l) +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
       '<div class="kv k8"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div>' + gebuehrKachel(g) + "</div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>' + esc(l.hinweis_titel || "Hinweis des Betreibers") + ':</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
-      lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + '<div class="kartehist"><div>' + miniKarte(l) + '</div><div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage: ' + esc(histText(l.historie)) + '">' + hist + '</div><div class="hist tage" aria-hidden="true">' + l.historie.map(function (t) { var d = new Date(t.tag + "T12:00:00"); return "<small>" + TAGE[d.getDay()] + "<br>" + d.getDate() + ".</small>"; }).join("") + "</div></div></div>" +
+      lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + '<div class="kartehist"><div>' + miniKarte(l) + '</div><div><h2 class="sec">Letzte 14 Tage</h2><div class="hist" role="img" aria-label="Status der letzten 14 Tage: ' + esc(histText(l.historie)) + '">' + hist + '</div></div></div>' + wetterZeile(g) +
       anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div>' +
       '<h2 class="sec">Quelle und Stand</h2><ul class="plain"><li class="glass"><span>Quelle</span><a href="' + esc(safeUrl(l.quelle.url)) + '" rel="noopener">' + esc(l.quelle.name) + "</a></li><li class=\"glass\"><span>Stand laut Quelle</span><b>" + esc(l.ohne_zustand ? "Quelle meldet keinen Zustand" : l.quelle_stand ? datum(l.quelle_stand) : l.ohne_datum ? "Quelle nennt nur den Status, kein Präparierdatum" : "nicht angegeben") + '</b></li><li class="glass"><span>Zuletzt von uns geprüft</span><b>' + esc(l.abgerufen ? datum(l.abgerufen) + " (" + alter(l.abgerufen) + ")" : "noch nie") + "</b></li>" +
       (l.auch_bei && l.auch_bei.length ? '<li class="glass"><span>Auch gemeldet von</span><span>' + l.auch_bei.map(function (a) {
         /* D18: weicht die verdeckte Quelle ab, steht ihr Status dabei; es zaehlt die oben gezeigte, genauere Quelle */
         var ab = a.status && a.status !== l.status && a.status !== "unbekannt";
-        return '<a href="' + esc(safeUrl(a.url)) + '" rel="noopener">' + esc(a.quelle) + "</a>" + (ab ? ' <span class="badge abw">meldet ' + esc(WORT[a.status]) + ", abweichend</span>" : "");
+        return '<a href="' + esc(safeUrl(a.url)) + '" rel="noopener">' + esc(a.quelle) + "</a>" + (ab ? ' <span class="badge abw">meldet ' + esc(WORT[a.status]) + ", abweichend</span>" : a.quelle === l.zustand_von ? " (Zustand von hier)" : "");
       }).join(", ") + "</span></li>" : "") +
       /* P22 AK 3: Gebiet mit eigenem Loipenbericht, der diese Loipe nicht nennt */
       (l.nicht_im_bericht ? '<li class="glass" id="nicht-im-bericht"><span>Loipenbericht vor Ort</span><span>' + esc(l.nicht_im_bericht) +
@@ -1429,14 +1436,15 @@ function seiteAbdeckung() {
   S.gebiete.forEach(function (g) { if (g.loipen.some(function (l) { return l.status === "offen" || l.status === "eingeschraenkt"; })) je[g.region] = (je[g.region] || 0) + 1; });
   var zeilen = {};
   (S.idx.abdeckung || []).forEach(function (a) { zeilen[a.region] = a; });
-  /* 33: je Region ein Satz statt fuenf Zahlenspalten, deren Bedeutung nur im Tooltip stand */
-  var h = '<h1>Abdeckung</h1><p class="fine">Für wie viele Gebiete einer Region uns eine Quelle den Zustand der Loipen meldet. Neue Regionen kommen in Stufen dazu.</p>';
+  /* 33: je Region zwei einfache Saetze statt fuenf Zahlenspalten (Stefan 23.12.) */
+  var h = '<h1>Abdeckung</h1><p class="fine">Hier siehst du, aus welchen Gebieten wir wissen, ob die Loipen offen sind. Von den übrigen Gebieten kennen wir meist nur Lage und Länge der Loipen.</p>';
   gruppen().forEach(function (gr) {
     h += '<h2 class="sec">' + esc(gr.name) + '</h2><ul class="abd">' + gr.regionen.map(function (r) {
-      var a = zeilen[r.name] || {}, n = a.angebunden || 0, rest = [];
-      if (a.nur_stammdaten) rest.push(a.nur_stammdaten + " nur mit Lage und Länge");
-      if (a.ohne_quelle) rest.push(a.ohne_quelle + " ohne Quelle");
-      return '<li><a href="#/loipen?region=' + esc(r.slug) + '">' + esc(r.name) + "</a><span><b>" + n + " von " + r.gebiete + (r.gebiete === 1 ? " Gebiet" : " Gebieten") + "</b> mit Zustand · " + (je[r.slug] || 0) + " mit offener Loipe" + (rest.length ? '<small class="fine">' + rest.join(", ") + "</small>" : "") + "</span></li>";
+      var a = zeilen[r.name] || {}, n = a.angebunden || 0, auf = je[r.slug] || 0, mehr = r.gebiete > 1;
+      var satz = !n ? (mehr ? "Keines der " + r.gebiete + " Gebiete meldet" : "Das Gebiet meldet nicht") + (mehr ? "" : ",") + (mehr ? ", ob die Loipen offen sind." : " ob die Loipen offen sind.")
+        : (!mehr ? "Das Gebiet meldet" : n === r.gebiete ? "Alle " + n + " Gebiete melden" : n + " von " + r.gebiete + " Gebieten " + (n === 1 ? "meldet" : "melden")) + ", ob die Loipen offen sind. " +
+          (!mehr ? (auf ? "Heute ist dort etwas offen." : "Heute ist dort nichts offen.") : auf ? "Heute ist in " + auf + (auf === 1 ? " Gebiet" : " Gebieten") + " etwas offen." : "Heute ist nirgends etwas offen.");
+      return '<li><a href="#/loipen?region=' + esc(r.slug) + '">' + esc(r.name) + "</a><span>" + satz + "</span></li>";
     }).join("") + "</ul>";
   });
   h += '<h2 class="sec">Quellen</h2><ul class="plain">' + S.idx.quellen.map(function (x) {
