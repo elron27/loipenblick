@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1263491374
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/297101477
+      name: null
+      lat: 46.456873
+      lon: 8.218257
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/297101477
+      herkunft: osm
+    - id: way/443056127
+      name: null
+      lat: 46.456827
+      lon: 8.221134
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/443056127
       herkunft: osm
     verleih:
     - name: Skiverleih

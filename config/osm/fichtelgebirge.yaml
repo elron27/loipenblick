@@ -383,6 +383,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/321974720
       herkunft: osm
+    - id: node/1025023363
+      name: null
+      lat: 50.014996
+      lon: 11.791045
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1025023363
+      herkunft: osm
     verleih: []
   steinwald:
     haltestellen:

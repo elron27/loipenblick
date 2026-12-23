@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -42,6 +42,20 @@ gebiete:
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
+    - id: way/169883530
+      name: Skilift Kaiserau
+      lat: 47.528802
+      lon: 14.484986
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/169883530
+      herkunft: osm
+    - id: way/456695241
+      name: null
+      lat: 47.605095
+      lon: 14.44657
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/456695241
+      herkunft: osm
     verleih: []
   ardning:
     haltestellen:
@@ -83,6 +97,13 @@ gebiete:
       fuss_min: 3
       gebuehr_text: null
       herkunft: osm
+    - id: way/339350901
+      name: Parkplatz Pürgschachen Moos
+      lat: 47.586023
+      lon: 14.35073
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/339350901
+      herkunft: osm
     verleih: []
   liezen:
     haltestellen:
@@ -123,5 +144,12 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/7568513630
+      name: null
+      lat: 47.60129
+      lon: 14.28462
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/7568513630
       herkunft: osm
     verleih: []

@@ -45,6 +45,10 @@ MESSUNG_TAGE = 14
 # gefragt, und je Lauf hoechstens VORHERSAGE_MAX_JE_LAUF Gebiete, die aeltesten zuerst (so verteilt sich die Last).
 VORHERSAGE_FRISCH_H = 3
 VORHERSAGE_MAX_JE_LAUF = 80
+# Die DWD-Tageswerte aendern sich nur einmal am Tag, je Station ein eigener Abruf mit 5 s Pause (22.12.2026: 127
+# Stationen, 11 Minuten in jedem Lauf). Wie bei der Vorhersage: erst nach 4 Stunden wieder, die aeltesten zuerst.
+MESSUNG_FRISCH_H = 4
+STATIONEN_MAX_JE_LAUF = 40
 
 
 @dataclass
@@ -212,13 +216,12 @@ class WetterLauf:
     warnungen: list[str] = field(default_factory=list)
 
 
-def _speichere(session: Session, gebiet: Gebiet, art: WetterArt, datum: date, werte: dict, station: str | None,
-               quelle: str, jetzt: datetime) -> None:
-    zeile = session.scalar(
-        select(Wetter).where(Wetter.gebiet_id == gebiet.id, Wetter.datum == datum, Wetter.art == art.value)
-    )
+def _speichere(session: Session, vorhanden: dict[tuple, Wetter], gebiet: Gebiet, art: WetterArt, datum: date,
+               werte: dict, station: str | None, quelle: str, jetzt: datetime) -> None:
+    zeile = vorhanden.get((gebiet.id, datum, art.value))
     if zeile is None:
-        zeile = Wetter(gebiet_id=gebiet.id, datum=datum, art=art.value, quelle=quelle)
+        zeile = vorhanden[gebiet.id, datum, art.value] = Wetter(
+            gebiet_id=gebiet.id, datum=datum, art=art.value, quelle=quelle)
         session.add(zeile)
     for k, v in werte.items():
         setattr(zeile, k, v)
@@ -227,12 +230,36 @@ def _speichere(session: Session, gebiet: Gebiet, art: WetterArt, datum: date, we
     zeile.abgerufen_at = jetzt
 
 
+def _faellige_stationen(session: Session, gebiete: list[Gebiet], jetzt: datetime) -> set[str]:
+    """DWD-Stationen dieses Laufs: ohne Messwert immer, sonst die aeltesten, hoechstens STATIONEN_MAX_JE_LAUF."""
+    letzte = {gid: at if at.tzinfo else at.replace(tzinfo=timezone.utc) for gid, at in session.execute(
+        select(Wetter.gebiet_id, func.max(Wetter.abgerufen_at))
+        .where(Wetter.art == WetterArt.MESSUNG.value, Wetter.quelle == QUELLE_DWD).group_by(Wetter.gebiet_id))}
+    stand: dict[str, datetime | None] = {}
+    for g in gebiete:
+        if not g.wetterstation_id or g.wetterdienst == "geosphere":
+            continue
+        at = letzte.get(g.id)
+        if g.wetterstation_id in stand:
+            bisher = stand[g.wetterstation_id]
+            at = None if at is None or bisher is None else min(at, bisher)
+        stand[g.wetterstation_id] = at
+    grenze = jetzt - timedelta(hours=MESSUNG_FRISCH_H)
+    alt = sorted((at, s) for s, at in stand.items() if at is not None and at <= grenze)
+    return {s for s, at in stand.items() if at is None} | {s for _, s in alt[:STATIONEN_MAX_JE_LAUF]}
+
+
 def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None, tage: int = MESSUNG_TAGE) -> WetterLauf:
     """Holt Messwerte je Station und Vorhersage je Gebiet. Ein Fehler stoppt nie die anderen Quellen."""
     jetzt = jetzt or utcnow()
     heute = jetzt.astimezone(BERLIN).date()
     lauf = WetterLauf()
     gebiete = session.scalars(select(Gebiet)).all()
+
+    vorhanden = {(w.gebiet_id, w.datum, w.art): w for w in session.scalars(
+        select(Wetter).where(Wetter.datum >= heute - timedelta(days=tage)))}
+    faellige_stationen = (_faellige_stationen(session, gebiete, jetzt) if tage <= MESSUNG_TAGE
+                          else {g.wetterstation_id for g in gebiete})  # fruehere Winter nachladen: alle Stationen
 
     cache: dict[str, list[Messung] | None] = {}
     geo = sorted({g.wetterstation_id for g in gebiete if g.wetterstation_id and g.wetterdienst == "geosphere"})
@@ -252,10 +279,12 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
                 lauf.warnungen.append(f"GeoSphere-Station {station}: keine Daten")
             for m in geo_messungen.get(station, []):
                 if m.datum >= heute - timedelta(days=tage):
-                    _speichere(session, g, WetterArt.MESSUNG, m.datum, {
+                    _speichere(session, vorhanden, g, WetterArt.MESSUNG, m.datum, {
                         "niederschlag_mm": m.niederschlag_mm, "schneehoehe_cm": m.schneehoehe_cm,
                         "neuschnee_cm": m.neuschnee_cm}, station, QUELLE_GEOSPHERE, jetzt)
                     lauf.messungen += 1
+            continue
+        if station not in faellige_stationen:
             continue
         if station not in cache:
             try:
@@ -265,7 +294,7 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
                 lauf.warnungen.append(f"DWD-Station {station}: {type(e).__name__}: {e}")
         for m in cache[station] or []:
             if m.datum >= heute - timedelta(days=tage):
-                _speichere(session, g, WetterArt.MESSUNG, m.datum, {
+                _speichere(session, vorhanden, g, WetterArt.MESSUNG, m.datum, {
                     "niederschlag_mm": m.niederschlag_mm, "schneehoehe_cm": m.schneehoehe_cm,
                     "neuschnee_cm": m.neuschnee_cm}, station, QUELLE_DWD, jetzt)
                 lauf.messungen += 1
@@ -303,7 +332,7 @@ def aktualisiere_wetter(session: Session, fetcher, jetzt: datetime | None = None
             lauf.warnungen.append(f"Vorhersage {g.slug}: {type(e).__name__}: {e}")
             continue
         for v in vorhersagen:
-            _speichere(session, g, WetterArt.VORHERSAGE, v.datum, {
+            _speichere(session, vorhanden, g, WetterArt.VORHERSAGE, v.datum, {
                 "temp_min_c": v.temp_min_c, "temp_max_c": v.temp_max_c, "niederschlag_mm": v.niederschlag_mm,
                 # Schneefall laut Vorhersage; Menge liefert Bright Sky nicht
                 "neuschnee_cm": None, "sonne_h": v.sonne_h, "symbol": v.symbol}, None, QUELLE_VORHERSAGE, jetzt)

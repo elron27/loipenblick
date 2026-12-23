@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -345,5 +345,40 @@ gebiete:
       url: https://www.openstreetmap.org/way/1537973213
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1430943971
+      name: null
+      lat: 47.193774
+      lon: 9.286311
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1430943971
+      herkunft: osm
+    - id: way/1558087981
+      name: null
+      lat: 47.20042
+      lon: 9.34764
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1558087981
+      herkunft: osm
+    - id: way/219964157
+      name: null
+      lat: 47.243922
+      lon: 9.236098
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/219964157
+      herkunft: osm
+    - id: way/23072261
+      name: null
+      lat: 47.200024
+      lon: 9.346823
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/23072261
+      herkunft: osm
+    - id: way/27648468
+      name: null
+      lat: 47.242835
+      lon: 9.234788
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/27648468
       herkunft: osm
     verleih: []

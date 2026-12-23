@@ -61,7 +61,7 @@ def lies_nordisch(pfad: str, alle_wege: list | None = None) -> list[dict]:
         if not namen or not linien:
             continue
         verwendet.update(m for m in member if m in s.wege)
-        eigene = {**{k: v for m in member if m in s.wege for k, v in s.wege[m][0].items() if k in WEGTAGS}, **t}
+        eigene = {**_wegtags_mehrheit([s.wege[m] for m in member if m in s.wege]), **t}
         liste.append(_eintrag(f"relation/{rid}", namen, linien, eigene))
     if alle_wege is not None:
         alle_wege.extend(_eintrag(f"way/{wid}", [], [pkte], t) for wid, (t, pkte) in s.wege.items()
@@ -76,6 +76,20 @@ def lies_nordisch(pfad: str, alle_wege: list | None = None) -> list[dict]:
 
 
 WEGTAGS = ("piste:grooming", "piste:difficulty", "lit", "piste:lit", "piste:type")
+
+
+def _wegtags_mehrheit(wege: list[tuple[dict, list]]) -> dict:
+    """Tags der Teilwege fuer die ganze Route, aber nur, wenn sie auf mindestens MEHRHEIT der Streckenlaenge stehen:
+    Ein einzelnes beleuchtetes oder schweres Teilstueck sagt nichts ueber die ganze Loipe."""
+    gesamt = 0.0
+    laengen: dict[tuple[str, str], float] = {}
+    for t, pkte in wege:
+        km = osm.laenge_km([pkte])
+        gesamt += km
+        for k in WEGTAGS:
+            if k in t:
+                laengen[(k, t[k])] = laengen.get((k, t[k]), 0.0) + km
+    return {k: v for (k, v), km in laengen.items() if gesamt and km / gesamt >= MEHRHEIT}
 
 
 def _eintrag(oid: str, namen: list[str], linien: list, t: dict) -> dict:
@@ -110,9 +124,15 @@ def stammdaten_aus(o: dict) -> dict:
 def zuordnen(loipe: dict, gebiet: dict, kandidaten: list[dict]) -> dict | None:
     """Stammdaten fuer eine Loipe (dict mit name, lat, lon, laenge_km) oder None, wenn keine OSM-Loipe belegbar passt."""
     o = osm.strecke_fuer(loipe, gebiet, kandidaten)
-    return stammdaten_aus(o) if o else None
+    if not o:
+        return None
+    km, osm_km = loipe.get("laenge_km"), o.get("laenge_km")
+    if km and osm_km and max(km, osm_km) / min(km, osm_km) > LAENGE_FAKTOR:
+        return None     # gleicher Name, aber eine andere Strecke (z. B. nur ein Teilstueck)
+    return stammdaten_aus(o)
 
 
+LAENGE_FAKTOR = 1.5  # so stark darf die OSM-Laenge hoechstens von der Laenge der Quelle abweichen
 NAH_KM = 0.3        # Weg fuehrt hoechstens so weit am Start der Loipe vorbei
 MEHRHEIT = 2 / 3    # Anteil der markierten Weglaenge, der dasselbe sagen muss
 IN_DER_NAEHE = "laut OpenStreetMap, Wege in der Nähe"

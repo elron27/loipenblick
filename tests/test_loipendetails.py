@@ -197,6 +197,32 @@ def test_d21_stammdaten_aus_yaml(session, tmp_path: Path):
     assert lade_stammdaten(session, tmp_path / "fehlt") == 0
 
 
+@pytest.mark.req("D21", ak=4)
+def test_d21_berichtigte_und_entfernte_osm_werte_kommen_an(session, tmp_path: Path):
+    """Regression 22.12.2026: Stammdaten fuellen nur Luecken, ein falscher OSM-Wert blieb deshalb dauerhaft stehen."""
+    lade_und_abgleichen(session)
+    quelle = session.scalar(select(Quelle).where(Quelle.key == "chiemgau"))
+    rufe_quelle_ab(session, quelle, fetcher("chiemgau"))
+    l = session.scalar(select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == "45988"))
+    l.nachtloipe, l.schwierigkeit, l.rundkurs = True, "schwer", True
+    l.herkunft = {"nachtloipe": {"herkunft": "osm"}, "schwierigkeit": {"herkunft": "osm"}, "rundkurs": {"herkunft": "hand"}}
+
+    def schreibe(werte: dict) -> None:
+        # ein zweiter Eintrag haelt die Datei gefuellt, auch wenn die Loipe selbst nichts mehr hat
+        (tmp_path / "osm.yaml").write_text(yaml.safe_dump({"herkunft": "osm", "quellen": {"chiemgau": {
+            "45988": werte, "andere": {"laenge_km": 1.0}}}}), encoding="utf-8")
+
+    assert lade_stammdaten(session, tmp_path / "fehlt") == 0 and l.nachtloipe is True    # ohne Ordner nichts zuruecknehmen
+    schreibe({"schwierigkeit": "leicht"})
+    lade_stammdaten(session, tmp_path)
+    assert (l.nachtloipe, l.schwierigkeit, l.rundkurs) == (None, "leicht", True)         # Handangaben bleiben
+    assert "nachtloipe" not in l.herkunft and l.herkunft["schwierigkeit"]["herkunft"] == "osm"
+    (tmp_path / "osm.yaml").unlink()
+    schreibe({})
+    lade_stammdaten(session, tmp_path)
+    assert l.schwierigkeit == "unbekannt" and "schwierigkeit" not in l.herkunft
+
+
 # --- P42: Detailseiten (Schnappschuss 24.11.2026) -------------------------------------------------------------
 
 from loipen.adapters.tourinfra import parse_details  # noqa: E402

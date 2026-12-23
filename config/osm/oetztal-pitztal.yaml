@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -42,6 +42,20 @@ gebiete:
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/211444882
+      name: null
+      lat: 47.241153
+      lon: 10.723731
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/211444882
+      herkunft: osm
+    - id: way/211444883
+      name: null
+      lat: 47.24079
+      lon: 10.719873
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/211444883
+      herkunft: osm
     verleih: []
   obergurgl:
     haltestellen:
@@ -82,6 +96,20 @@ gebiete:
       url: null
       fuss_min: 5
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1085508826
+      name: Parkgarage P2 Zentrum
+      lat: 46.870784
+      lon: 11.026536
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1085508826
+      herkunft: osm
+    - id: way/534973276
+      name: null
+      lat: 46.870238
+      lon: 11.02652
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/534973276
       herkunft: osm
     verleih: []
   pitztal:
@@ -131,6 +159,27 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/12506844876
+      name: Wiese 2
+      lat: 47.11241
+      lon: 10.798074
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/12506844876
+      herkunft: osm
+    - id: way/1092818531
+      name: null
+      lat: 47.10812
+      lon: 10.804532
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1092818531
+      herkunft: osm
+    - id: way/1425650179
+      name: null
+      lat: 47.113052
+      lon: 10.798692
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1425650179
       herkunft: osm
     verleih:
     - name: Schiverleih Kirschner
@@ -182,6 +231,20 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: way/128118597
+      name: Plangeroß
+      lat: 46.991973
+      lon: 10.86773
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/128118597
+      herkunft: osm
+    - id: way/156106319
+      name: null
+      lat: 46.969206
+      lon: 10.869301
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/156106319
+      herkunft: osm
     verleih:
     - name: Schiverleih Kirschner
       lat: 47.055775
@@ -215,6 +278,13 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1117313404
+      name: Sportplatz
+      lat: 46.935198
+      lon: 11.021634
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1117313404
       herkunft: osm
     verleih: []
   vent:
@@ -297,5 +367,54 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1210021093
+      name: null
+      lat: 47.07266
+      lon: 10.966502
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1210021093
+      herkunft: osm
+    - id: way/124079867
+      name: null
+      lat: 47.044957
+      lon: 10.969277
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/124079867
+      herkunft: osm
+    - id: way/1294618534
+      name: null
+      lat: 47.074882
+      lon: 10.96977
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1294618534
+      herkunft: osm
+    - id: way/439220560
+      name: null
+      lat: 47.041717
+      lon: 10.96358
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/439220560
+      herkunft: osm
+    - id: way/577551842
+      name: null
+      lat: 47.071166
+      lon: 10.970136
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/577551842
+      herkunft: osm
+    - id: way/27757306
+      name: Parkplatz Geolehrpfad
+      lat: 47.100402
+      lon: 10.951274
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27757306
+      herkunft: osm
+    - id: way/296542161
+      name: null
+      lat: 47.078265
+      lon: 10.948961
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/296542161
       herkunft: osm
     verleih: []

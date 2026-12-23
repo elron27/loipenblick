@@ -120,6 +120,13 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/919974965
       herkunft: osm
+    - id: way/320567410
+      name: null
+      lat: 47.69114
+      lon: 10.04367
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/320567410
+      herkunft: osm
     verleih: []
   leutkirch:
     haltestellen:
@@ -240,5 +247,19 @@ gebiete:
       url: https://www.openstreetmap.org/node/7279435703
       fuss_min: 9
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: node/434673611
+      name: null
+      lat: 47.82579
+      lon: 10.03615
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/434673611
+      herkunft: osm
+    - id: way/34778307
+      name: null
+      lat: 47.830704
+      lon: 10.041818
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/34778307
       herkunft: osm
     verleih: []

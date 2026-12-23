@@ -182,4 +182,11 @@ gebiete:
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm
+    - id: way/166805616
+      name: Rathausplatz
+      lat: 47.605677
+      lon: 12.985311
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/166805616
+      herkunft: osm
     verleih: []

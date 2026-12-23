@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -122,6 +122,34 @@ gebiete:
       fuss_min: 10
       gebuehr_text: null
       herkunft: osm
+    - id: way/1349024700
+      name: Parkplatz Aue (Huberts Stüberl)
+      lat: 47.363176
+      lon: 11.139416
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1349024700
+      herkunft: osm
+    - id: way/71234484
+      name: Parkplatz Gaistal Salzbach
+      lat: 47.363964
+      lon: 11.095522
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/71234484
+      herkunft: osm
+    - id: way/754029195
+      name: Parkplatz Gaistal Salzbach
+      lat: 47.363541
+      lon: 11.098097
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/754029195
+      herkunft: osm
+    - id: way/1034124928
+      name: Parkplatz Weidachbrücke
+      lat: 47.37296
+      lon: 11.162419
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1034124928
+      herkunft: osm
     verleih: []
   mieming:
     haltestellen:
@@ -243,6 +271,27 @@ gebiete:
       fuss_min: 5
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/197403381
+      name: null
+      lat: 47.307958
+      lon: 10.863222
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/197403381
+      herkunft: osm
+    - id: way/27589849
+      name: null
+      lat: 47.311961
+      lon: 10.902784
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27589849
+      herkunft: osm
+    - id: way/991062366
+      name: null
+      lat: 47.308627
+      lon: 10.984271
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/991062366
+      herkunft: osm
     verleih: []
   seefeld:
     haltestellen:
@@ -363,5 +412,40 @@ gebiete:
       url: https://www.openstreetmap.org/way/1308462872
       fuss_min: 6
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1341029190
+      name: Parkplatz Neuleutasch
+      lat: 47.352469
+      lon: 11.181601
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1341029190
+      herkunft: osm
+    - id: way/153089768
+      name: null
+      lat: 47.326998
+      lon: 11.133539
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/153089768
+      herkunft: osm
+    - id: way/35089402
+      name: null
+      lat: 47.327093
+      lon: 11.136148
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/35089402
+      herkunft: osm
+    - id: way/627790568
+      name: null
+      lat: 47.323724
+      lon: 11.127744
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/627790568
+      herkunft: osm
+    - id: way/941578229
+      name: Neuleutasch Skilift
+      lat: 47.355437
+      lon: 11.181471
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/941578229
       herkunft: osm
     verleih: []

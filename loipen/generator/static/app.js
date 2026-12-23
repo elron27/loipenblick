@@ -915,36 +915,9 @@ function standortGesetzt(q) {
 function grundkarte(el, opts) {
   var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, maxZoom: 18}, opts || {}));
   KARTEN.push(m); window.__map = m;
-  /* B23: Kacheln von fremden Servern erst nach Klick (Einwilligung), eigene Kacheln sofort */
-  if (!kachelnFremd() || speicher("karte_ok") === true) kachelnLaden(m);
-  else kartenFrage(el);
-  return m;
-}
-function kachelnFremd() { return !S.idx.kacheln || S.idx.kacheln.fremd !== false; }
-function kachelnLaden(m) {
-  if (m.__kacheln) return;
   var k = S.idx.kacheln || {url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap-Mitwirkende"};
-  m.__kacheln = L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
-}
-var frageFeld = null;
-function kartenFrage(el) {
-  /* Zeichnet das Nachladen die Karte neu, bleibt das Feld samt Haekchen dasselbe: ein abgewaehltes "immer laden" darf nicht zurueckspringen */
-  if (S.still && frageFeld) { el.appendChild(frageFeld); return; }
-  var d = frageFeld = document.createElement("div");
-  d.className = "kartefrage glass";
-  d.innerHTML = '<p>Die Hintergrundkarte kommt von OpenStreetMap. Beim Laden sieht deren Server deine IP-Adresse (<a href="datenschutz.html">Datenschutz</a>).</p>' +
-    '<p><button type="button" class="btn">Karte laden</button> <label class="fine"><input type="checkbox" checked> künftig immer laden</label></p>';
-  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-  el.appendChild(d);
-  d.querySelector("button").addEventListener("click", function () {
-    if (d.querySelector("input").checked) { speicher("karte_ok", true); widerrufZeigen(); }
-    document.querySelectorAll(".kartefrage").forEach(function (x) { x.remove(); });
-    KARTEN.forEach(function (m) { kachelnLaden(m); m.fire("kacheln"); });
-  });
-}
-function widerrufZeigen() {
-  var b = document.getElementById("karte-widerruf");
-  if (b) b.hidden = !(kachelnFremd() && speicher("karte_ok") === true);
+  L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
+  return m;
 }
 /* Leaflet macht das aeussere Element schon zum Knopf (role, tabindex); innen steht deshalb nur noch der Name dazu */
 function punktIcon(status, titel) {
@@ -996,10 +969,9 @@ function miniKarteZeichnen(l) {
   var gr = L.featureGroup(gruppe), b = gr.getBounds();
   function passend() {
     if (KARTEN.indexOf(m) < 0) return;
-    var f = el.querySelector(".kartefrage");  /* die Strecke liegt ueber der Frage zur Hintergrundkarte, nicht dahinter */
-    m.invalidateSize(); m.fitBounds(b, {maxZoom: 15, paddingTopLeft: [30, 30], paddingBottomRight: [30, f ? Math.min(el.offsetHeight * .6, f.offsetHeight + 24) : 30]});
+    m.invalidateSize(); m.fitBounds(b, {maxZoom: 15, padding: [30, 30]});
   }
-  setTimeout(passend, 0); m.on("kacheln", passend);
+  setTimeout(passend, 0);
 }
 /* P40 AK 3: Herkunft eines Streckenverlaufs, der nicht von der Quelle der Loipe stammt */
 function streckeHerkunft(l) {
@@ -1279,10 +1251,6 @@ function seiteKarte(q) {
     function alleAus() { return ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].every(function (s) { return KARTE_FILTER[s] === false; }); }
     /* Ein Feld unten: leere Karte, Loipenauswahl oder Hinweis (Issues #97, #98, #99) */
     function zeigeSel() {
-      /* 9: nie zwei Felder uebereinander. Solange die Frage zur Hintergrundkarte offen ist, entfaellt der Hinweis; eine Auswahl geht vor */
-      var frage = m.getContainer().querySelector(".kartefrage");
-      if (frage) frage.hidden = !!gewaehlt || alleAus();
-      if (frage && !gewaehlt && !alleAus()) { sel.innerHTML = ""; sel.hidden = true; return; }
       if (alleAus()) {
         sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
       } else if (gewaehlt) {
@@ -1295,7 +1263,6 @@ function seiteKarte(q) {
       /* Am Handy liegt das Auswahlfeld sonst unter der Tab-Leiste: der Tipp auf den Marker schien nichts zu tun */
       if (gewaehlt && unterTabs(sel) > 0 && sel.scrollIntoView) sel.scrollIntoView({block: "nearest"});
     }
-    m.on("kacheln", zeigeSel);
     function waehle(l, ziel) { gewaehlt = l; S.karteWahl = l.id; fokusZiel = ziel || null; zeigeSel(); }
     function schliesseAuswahl() {
       if (!gewaehlt) return false;
@@ -1428,8 +1395,7 @@ function seiteKarte(q) {
       return L.latLngBounds(nah.concat([[o.lat, o.lon]]));
     }
     function unteresFeld() {
-      var f = m.getContainer().querySelector(".kartefrage");
-      return !sel.hidden ? sel.offsetHeight + 28 : f && !f.hidden ? f.offsetHeight + 28 : 0;
+      return sel.hidden ? 0 : sel.offsetHeight + 46;
     }
     function passend(mitStandort) {
       m.invalidateSize();
@@ -2202,8 +2168,6 @@ function start() {
     dk.hidden = !S.demo; /* Einstieg nur noch per ?demo=1; der Knopf erscheint nur, um die Beispielansicht zu beenden */
     dk.textContent = "Beispielansicht beenden";
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
-    var kw = document.getElementById("karte-widerruf");
-    if (kw) { widerrufZeigen(); kw.addEventListener("click", function () { try { localStorage.removeItem("karte_ok"); } catch (e) {} kw.hidden = true; route(); }); }
     externeLinksBeobachten();
     window.addEventListener("hashchange", route);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) auffrischen(); });

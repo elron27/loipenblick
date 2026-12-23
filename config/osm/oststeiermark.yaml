@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -26,6 +26,20 @@ gebiete:
       url: null
       fuss_min: 10
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1154339345
+      name: null
+      lat: 47.47895
+      lon: 15.751076
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1154339345
+      herkunft: osm
+    - id: way/794831567
+      name: null
+      lat: 47.47947
+      lon: 15.75027
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/794831567
       herkunft: osm
     verleih: []
   teichalm:

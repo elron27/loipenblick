@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -552,6 +552,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/138166713
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/305391194
+      name: Volksschule Neder
+      lat: 47.119963
+      lon: 11.326233
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305391194
+      herkunft: osm
+    - id: way/669477982
+      name: null
+      lat: 47.11762
+      lon: 11.325237
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/669477982
       herkunft: osm
     verleih: []
   wipptal:

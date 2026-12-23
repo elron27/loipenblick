@@ -329,6 +329,13 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1340603239
       herkunft: osm
+    - id: way/722149611
+      name: null
+      lat: 48.409834
+      lon: 9.490061
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/722149611
+      herkunft: osm
     verleih: []
   roemerstein:
     haltestellen: []

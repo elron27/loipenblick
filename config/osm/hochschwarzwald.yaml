@@ -794,6 +794,160 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/991985998
       herkunft: osm
+    - id: node/440662012
+      name: Am Bahnbergle
+      lat: 47.883423
+      lon: 8.342911
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/440662012
+      herkunft: osm
+    - id: way/122010134
+      name: Rotenbacher Rank
+      lat: 47.858652
+      lon: 7.997387
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122010134
+      herkunft: osm
+    - id: way/130575985
+      name: null
+      lat: 47.747479
+      lon: 8.3126
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130575985
+      herkunft: osm
+    - id: way/1492847819
+      name: null
+      lat: 47.721704
+      lon: 8.320394
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1492847819
+      herkunft: osm
+    - id: way/163640408
+      name: Wanderparkplatz Schildwende
+      lat: 47.935159
+      lon: 8.174386
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/163640408
+      herkunft: osm
+    - id: way/277988011
+      name: null
+      lat: 47.821778
+      lon: 8.070363
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/277988011
+      herkunft: osm
+    - id: way/28304450
+      name: Parkplatz am Klosterweier
+      lat: 48.121164
+      lon: 8.332287
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/28304450
+      herkunft: osm
+    - id: way/372807021
+      name: null
+      lat: 48.108212
+      lon: 8.201014
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/372807021
+      herkunft: osm
+    - id: way/403130437
+      name: null
+      lat: 47.861627
+      lon: 8.202462
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/403130437
+      herkunft: osm
+    - id: way/488812883
+      name: Parken Halde
+      lat: 47.889911
+      lon: 7.892109
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/488812883
+      herkunft: osm
+    - id: way/637346690
+      name: null
+      lat: 48.040486
+      lon: 8.171183
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/637346690
+      herkunft: osm
+    - id: way/894039067
+      name: Hirschbühl
+      lat: 48.030341
+      lon: 8.060174
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/894039067
+      herkunft: osm
+    - id: way/916030516
+      name: null
+      lat: 47.898262
+      lon: 8.365625
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/916030516
+      herkunft: osm
+    - id: way/98577327
+      name: null
+      lat: 47.88597
+      lon: 7.896022
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/98577327
+      herkunft: osm
+    - id: way/98577328
+      name: Skilift Haldenköpfle
+      lat: 47.884272
+      lon: 7.896121
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/98577328
+      herkunft: osm
+    - id: node/12133374936
+      name: null
+      lat: 47.876613
+      lon: 8.114308
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12133374936
+      herkunft: osm
+    - id: node/465546562
+      name: null
+      lat: 47.962719
+      lon: 8.1524
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/465546562
+      herkunft: osm
+    - id: way/193412810
+      name: Parkplatz Sportplatz Neustadt
+      lat: 47.922296
+      lon: 8.195579
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/193412810
+      herkunft: osm
+    - id: way/895715899
+      name: null
+      lat: 47.875949
+      lon: 8.112473
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/895715899
+      herkunft: osm
+    - id: way/911866706
+      name: null
+      lat: 47.910156
+      lon: 8.166248
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/911866706
+      herkunft: osm
+    - id: way/1417040494
+      name: null
+      lat: 47.89138
+      lon: 8.178778
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1417040494
+      herkunft: osm
+    - id: way/885700927
+      name: null
+      lat: 47.820444
+      lon: 8.013148
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/885700927
+      herkunft: osm
     verleih:
     - name: Intersport Ski-Hirt Service Center am Notschrei
       lat: 47.875703
@@ -1034,6 +1188,69 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/896663344
       herkunft: osm
+    - id: node/3139149058
+      name: Wanderparkplatz
+      lat: 47.96501
+      lon: 8.381161
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/3139149058
+      herkunft: osm
+    - id: way/1514031541
+      name: null
+      lat: 48.14223
+      lon: 8.32855
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1514031541
+      herkunft: osm
+    - id: way/224010567
+      name: null
+      lat: 47.949132
+      lon: 8.255393
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/224010567
+      herkunft: osm
+    - id: way/320322538
+      name: null
+      lat: 47.970354
+      lon: 8.216674
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/320322538
+      herkunft: osm
+    - id: way/372807021
+      name: null
+      lat: 48.108212
+      lon: 8.201014
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/372807021
+      herkunft: osm
+    - id: way/409275971
+      name: Dreitälerblick
+      lat: 48.08136
+      lon: 8.159309
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/409275971
+      herkunft: osm
+    - id: way/457956148
+      name: Moosmättle
+      lat: 48.125843
+      lon: 8.151371
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/457956148
+      herkunft: osm
+    - id: way/372624965
+      name: null
+      lat: 48.142474
+      lon: 8.192216
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/372624965
+      herkunft: osm
+    - id: way/1552646884
+      name: null
+      lat: 48.14248
+      lon: 8.423512
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1552646884
+      herkunft: osm
   suedschwarzwald:
     parkplaetze:
     - id: node/13605362201
@@ -1238,4 +1455,46 @@ gebiete:
       lon: 8.322587
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/991985998
+      herkunft: osm
+    - id: way/1344776393
+      name: null
+      lat: 47.796198
+      lon: 8.082646
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1344776393
+      herkunft: osm
+    - id: way/1344776807
+      name: null
+      lat: 47.763364
+      lon: 8.07548
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1344776807
+      herkunft: osm
+    - id: way/179967330
+      name: null
+      lat: 47.816042
+      lon: 8.212
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/179967330
+      herkunft: osm
+    - id: way/280873717
+      name: null
+      lat: 47.742806
+      lon: 8.067146
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/280873717
+      herkunft: osm
+    - id: way/289799999
+      name: null
+      lat: 47.715202
+      lon: 8.085433
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/289799999
+      herkunft: osm
+    - id: way/818016355
+      name: null
+      lat: 47.73916
+      lon: 8.217258
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/818016355
       herkunft: osm

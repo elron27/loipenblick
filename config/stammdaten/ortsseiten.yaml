@@ -1,0 +1,139 @@
+# D28: Einzelangaben aus Loipenplaenen und Langlaufseiten der Orte, von Hand nachgelesen.
+herkunft: hand
+quellen:
+  oberstdorf:
+    an-der-halde-h:
+      hinweise:
+        rundkurs: laut oberstdorf.de
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+    faistenoy-birgsau-e:
+      hinweise:
+        schwierigkeit: laut oberstdorf.de
+        rundkurs: laut oberstdorf.de
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+    rohrmoos-g:
+      hinweise:
+        schwierigkeit: laut oberstdorf.de
+        rundkurs: laut oberstdorf.de
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.oberstdorf.de/langlaufen
+      geprueft_am: '2026-12-22'
+  myswitzerland:
+    mys_2_Pista Diga:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Diga CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fornas:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fornas CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Fracch CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Lido:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: schwer
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista Lido CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: schwer
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista NOTTURNA Fornas:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+    mys_2_Pista NOTTURNA Fornas CL:
+      hinweise:
+        schwierigkeit: laut Loipenplan San Bernardino
+      schwierigkeit: leicht
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-22'
+  kitzbueheler-alpen:
+    loipe-itter:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+        rundkurs: gleicher Start- und Zielpunkt laut kitzbueheler-alpen.com
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-itter.html
+      geprueft_am: '2026-12-22'
+    loipe-kelchsau:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+        rundkurs: gleicher Start- und Zielpunkt laut kitzbueheler-alpen.com
+      schwierigkeit: leicht
+      rundkurs: true
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-kelchsau.html
+      geprueft_am: '2026-12-22'
+    loipe-kurzer-grund:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+        rundkurs: gleicher Start- und Zielpunkt laut kitzbueheler-alpen.com
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-kurzer-grund.html
+      geprueft_am: '2026-12-22'
+    loipe-penningberg:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+        rundkurs: gleicher Start- und Zielpunkt laut kitzbueheler-alpen.com
+      schwierigkeit: mittel
+      rundkurs: true
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-penningberg.html
+      geprueft_am: '2026-12-22'
+    verbindungsloipe-niederau:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+      schwierigkeit: mittel
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/verbindungsloipe-niederau.html
+      geprueft_am: '2026-12-22'
+    verbindungsloipe-roggenboden-und-loipe-penningberg:
+      hinweise:
+        schwierigkeit: laut kitzbueheler-alpen.com
+      schwierigkeit: mittel
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/verbindungsloipe-roggenboden-und-loipe-penningberg.html
+      geprueft_am: '2026-12-22'
+  tirol:
+    addressbase_20816:
+      hinweise:
+        rundkurs: gleicher Start- und Zielpunkt laut kitzbueheler-alpen.com
+      rundkurs: true
+      url: https://www.kitzbueheler-alpen.com/de/pital/touren/l15-dorf-loipe-waidring.html
+      geprueft_am: '2026-12-22'

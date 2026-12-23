@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/1552943358
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: node/892439406
+      name: Parkplatz Würfelehütte
+      lat: 46.996375
+      lon: 12.453681
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/892439406
       herkunft: osm
     verleih: []
   kals:
@@ -316,6 +323,20 @@ gebiete:
       fuss_min: 7
       gebuehr_text: null
       herkunft: osm
+    - id: node/2122989864
+      name: null
+      lat: 46.775681
+      lon: 12.922968
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/2122989864
+      herkunft: osm
+    - id: way/978261349
+      name: null
+      lat: 46.819276
+      lon: 12.839104
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/978261349
+      herkunft: osm
     verleih: []
   matrei:
     haltestellen:
@@ -375,6 +396,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1479148117
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1187634543
+      name: null
+      lat: 46.705084
+      lon: 12.734898
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1187634543
+      herkunft: osm
+    - id: way/138974406
+      name: Seilbahn Golzentipp
+      lat: 46.710227
+      lon: 12.618821
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/138974406
       herkunft: osm
     verleih:
     - name: Sport Sunny 2000
@@ -504,6 +539,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/300571733
       fuss_min: 6
       gebuehr_text: null
+      herkunft: osm
+    - id: way/122494986
+      name: null
+      lat: 46.746968
+      lon: 12.417506
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122494986
+      herkunft: osm
+    - id: way/1424771702
+      name: null
+      lat: 46.744229
+      lon: 12.412065
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1424771702
       herkunft: osm
     verleih:
     - name: Sport Sunny 2000

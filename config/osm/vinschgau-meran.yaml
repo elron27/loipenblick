@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -244,6 +244,13 @@ gebiete:
       fuss_min: 8
       gebuehr_text: null
       herkunft: osm
+    - id: way/235686322
+      name: null
+      lat: 46.77472
+      lon: 10.534645
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/235686322
+      herkunft: osm
     verleih: []
   passeier:
     haltestellen:
@@ -364,6 +371,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/224766915
       fuss_min: 7
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/504236507
+      name: null
+      lat: 46.812318
+      lon: 11.139622
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/504236507
       herkunft: osm
     verleih:
     - name: Skiverleih Gufler

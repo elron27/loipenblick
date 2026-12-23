@@ -1,0 +1,20 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  osm-schwarzenbach-am-wald:
+    parkplaetze:
+    - id: way/157473476
+      name: null
+      lat: 50.276084
+      lon: 11.65608
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/157473476
+      herkunft: osm
+    - id: way/157473477
+      name: null
+      lat: 50.276239
+      lon: 11.655436
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/157473477
+      herkunft: osm

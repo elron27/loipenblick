@@ -212,10 +212,6 @@ def test_u42_karte_marker_nicht_unter_dem_auswahlfeld(browser, basis):
     ctx = browser.new_context(viewport={"width": 412, "height": 839}, is_mobile=True, has_touch=True, locale="de-DE")
     p = ctx.new_page()
     p.goto(f"{basis}/#/karte?region=seefeld-mieming")
-    p.wait_for_selector(".kartefrage")
-    assert not p.locator("#sel").is_visible()  # nie zwei Felder uebereinander
-    p.route(lambda u: "127.0.0.1" not in u, lambda r: r.abort())
-    p.locator(".kartefrage button").tap()
     p.wait_for_selector("#sel:not([hidden])")
     p.wait_for_selector(".leaflet-marker-icon")
     p.wait_for_timeout(400)

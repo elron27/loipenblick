@@ -1,0 +1,13 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  osm-hogen:
+    parkplaetze:
+    - id: node/1696635458
+      name: Wanderparkplatz Ammerried
+      lat: 49.472353
+      lon: 11.605026
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1696635458
+      herkunft: osm

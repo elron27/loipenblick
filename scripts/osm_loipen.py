@@ -110,7 +110,14 @@ def main() -> int:
     alt = yaml.safe_load(ZIEL.read_text(encoding="utf-8")) if ZIEL.exists() else {}
     quellen = (alt or {}).get("quellen") or {}
     for q, eintraege in neu.items():
-        quellen.setdefault(q, {}).update(eintraege)
+        ziel = quellen.setdefault(q, {})
+        for sk, w in eintraege.items():
+            # Werte frueherer Laeufe bleiben (nach strengeren Regeln in loipen/osmloipen.py die Datei vorher bereinigen): sie sind schon gefuellt und kommen deshalb hier nicht noch einmal vor
+            vorher = ziel.get(sk, {})
+            ziel[sk] = {**vorher, **w}
+            ziel[sk].pop("hinweise", None)
+            if hinweise := {**{f: h for f, h in (vorher.get("hinweise") or {}).items() if f not in w}, **(w.get("hinweise") or {})}:
+                ziel[sk]["hinweise"] = hinweise
     ZIEL.parent.mkdir(parents=True, exist_ok=True)
     kopf = ("# D28: Loipen-Stammdaten aus OpenStreetMap-Wegen mit piste:type=nordic, erzeugt von scripts/osm_loipen.py.\n"
             "# Nur Fakten, ODbL 1.0, © OpenStreetMap-Mitwirkende. Nicht von Hand aendern (Handangaben: config/stammdaten/hand.yaml).\n")

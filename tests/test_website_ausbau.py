@@ -152,7 +152,11 @@ def test_u32_karte_laedt_strecken_nur_fuer_die_gewaehlte_region(seite):
     seite.open("#/karte")  # ohne Wahl: nur Regionen mit Streckenverlauf (U36), nicht alle
     seite.wait_for_selector("#map .mk, #map .mkc")
     seite.wait_for_timeout(500)
-    assert 0 < len(strecken_abrufe(seite)) < 60  # nur Regionen mit Strecken (U36), nicht alle 79 Regionen; mit D28 und den Strecken aus Loipenportal/GPX (15.12.2026) sind es 41
+    regionen = seite.evaluate("fetch('daten.json').then(r => r.json())")["regionen"]
+    mit_strecken = sorted(r["slug"] for r in regionen if r["strecken_anzahl"] > 0)
+    assert 0 < len(mit_strecken) < len(regionen)            # sonst prueft der Vergleich nichts
+    # P21: alle Regionen mit Strecken, U32: keine ohne; Chiemgau ist von oben schon geladen und wird nicht noch einmal geholt
+    assert strecken_abrufe(seite) == [r for r in mit_strecken if r != "chiemgau"]
 
 
 # ---------- U32 AK 1: 750 Loipen ----------

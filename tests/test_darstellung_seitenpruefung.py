@@ -38,25 +38,28 @@ def test_u51_suchvorschlaege_am_handy_breit(browser, basis):
     ctx.close()
 
 
-@pytest.mark.req("U51", ak=3)
+@pytest.mark.req("B23", ak=2)
 @pytest.mark.parametrize("breite,hoehe,kopf", [(390, 844, 0), (390, 844, 80), (360, 640, 0), (1280, 900, 0)])
-def test_u51_legende_ueberdeckt_kartenfrage_nicht(browser, basis, breite, hoehe, kopf):
+def test_b23_kartenhinweis_verdeckt_weder_legende_noch_quelle(browser, basis, breite, hoehe, kopf):
     ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
     p = ctx.new_page()
-    if kopf:  # hoeherer Kopf wie mit breiter Systemschrift oder Testhinweis: die Tab-Leiste darf den Knopf nicht verdecken
+    if kopf:  # hoeherer Kopf wie mit breiter Systemschrift oder Testhinweis: die Tab-Leiste darf die Karte nicht verdecken
         p.add_init_script("document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('afterbegin', "
                           f"'<p style=\"margin:0;height:{kopf}px\">Hinweis</p>'))")
     p.goto(f"{basis}/#/karte")
     p.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")  # weiter entfernte Regionen sind nachgeladen
-    p.wait_for_selector(".kartefrage")
-    f = p.locator(".kartefrage").bounding_box()
+    p.wait_for_selector("#sel:not([hidden])")
+    s = p.locator("#sel").bounding_box()
     lg = p.locator(".mapw .legende").bounding_box()
-    getrennt = f["y"] >= lg["y"] + lg["height"] or lg["y"] >= f["y"] + f["height"] or f["x"] >= lg["x"] + lg["width"] or lg["x"] >= f["x"] + f["width"]
-    assert getrennt, (f, lg)
-    p.locator(".kartefrage button").scroll_into_view_if_needed()
-    b = p.locator(".kartefrage button").bounding_box()
-    treffer = p.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('.kartefrage button') !== null", [b["x"] + b["width"] / 2, b["y"] + b["height"] / 2])
-    assert treffer  # Knopf nicht von Legende oder Hinweis verdeckt
+    assert s["y"] >= lg["y"] + lg["height"], (s, lg)
+    if breite >= 980:  # am Rechner darf die Karte unter den Bildschirmrand reichen, dort verdeckt keine Leiste etwas
+        p.locator(".leaflet-control-attribution").scroll_into_view_if_needed()
+    # B23: die Quellenangabe der Karte ist ganz zu sehen (Hinweis, Tab-Leiste und Bildschirmrand verdecken nichts)
+    frei = p.evaluate("""() => { const r = document.querySelector('.leaflet-control-attribution').getBoundingClientRect();
+      return [[r.left + 3, r.top + 3], [r.left + r.width / 2, r.top + r.height / 2], [r.right - 3, r.bottom - 3]]
+        .map(([x, y]) => { const e = document.elementFromPoint(x, y); return !!(e && e.closest('.leaflet-control-attribution')); }); }""")
+    # die rechte untere Ecke darf der runde Kartenrand anschneiden
+    assert frei[0] and frei[1], frei
     ctx.close()
 
 

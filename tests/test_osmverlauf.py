@@ -65,3 +65,36 @@ def test_d28_neuer_osm_auszug_behaelt_parkplaetze_entlang_der_strecke(tmp_path):
 def test_p48_beleuchtung_verneint(satz, erwartet):
     from loipen.adapters.normalisierung import nennt_beleuchtung
     assert nennt_beleuchtung(satz) is erwartet
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_d28_naechster_parkplatz_mit_gebuehrangabe():
+    from loipen.osmverlauf import parkplatz_mit_gebuehr
+    r = Raster()
+    for i, (lat, geb) in enumerate([(47.001, None), (47.004, "kostenlos"), (47.008, "gebührenpflichtig"), (47.05, "kostenlos")]):
+        r.lege((lat, 11.0), {"id": f"node/{i}", "lat": lat, "lon": 11.0, "gebuehr_text": geb})
+    assert parkplatz_mit_gebuehr([], (47.0, 11.0), r)["id"] == "node/1"
+    assert parkplatz_mit_gebuehr([[(47.0, 11.1), (47.01, 11.1)]], None, r) is None
+
+
+def test_d28_gebuehr_geht_nie_an_den_nachbarparkplatz(tmp_path):
+    """Regression: ein Platz mit eigener OSM-Nummer bekam die Gebuehr des Nachbarn, der keine 50 m entfernt liegt."""
+    import sys
+    from pathlib import Path
+
+    import yaml
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from osm_verlauf import ergaenze_parkplaetze
+
+    datei = tmp_path / "r.yaml"
+    platz = {"name": None, "lat": 47.0, "lon": 11.0, "gebuehr_text": None}
+    datei.write_text(yaml.safe_dump({"gebiete": {
+        "a": {"parkplaetze": [{**platz, "id": "way/1"}, {**platz, "id": "way/2"}]},
+        "b": {"parkplaetze": [dict(platz)]}}}), encoding="utf-8")
+    neu = {"way/2": {**platz, "gebuehr_text": "kostenlos laut OpenStreetMap"}, "way/3": {**platz, "gebuehr_text": "gebührenpflichtig laut OpenStreetMap"}}
+    ergaenze_parkplaetze(datei, {"a": neu, "b": {"way/2": neu["way/2"]}}, "2026-12-22")
+    g = yaml.safe_load(datei.read_text(encoding="utf-8"))["gebiete"]
+    assert [(p["id"], p["gebuehr_text"]) for p in g["a"]["parkplaetze"]] == [
+        ("way/1", None), ("way/2", "kostenlos laut OpenStreetMap"), ("way/3", "gebührenpflichtig laut OpenStreetMap")]
+    assert len(g["b"]["parkplaetze"]) == 1 and g["b"]["parkplaetze"][0]["gebuehr_text"] == "kostenlos laut OpenStreetMap"

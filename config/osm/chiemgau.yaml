@@ -42,6 +42,13 @@ gebiete:
       fuss_min: 3
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: node/1506466383
+      name: null
+      lat: 47.805042
+      lon: 12.611175
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1506466383
+      herkunft: osm
     verleih:
     - name: Ski- und Snowboardschule Ruhpolding
       lat: 47.764035
@@ -91,6 +98,13 @@ gebiete:
       fuss_min: 4
       gebuehr_text: null
       herkunft: osm
+    - id: way/1384757546
+      name: null
+      lat: 47.8999
+      lon: 12.539028
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1384757546
+      herkunft: osm
     verleih: []
   inzell:
     haltestellen:
@@ -131,6 +145,48 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/1181073599
+      name: Wanderparkplatz Moor-Erlebnis-Pfad
+      lat: 47.777498
+      lon: 12.740662
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1181073599
+      herkunft: osm
+    - id: way/1239478972
+      name: null
+      lat: 47.762531
+      lon: 12.723966
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1239478972
+      herkunft: osm
+    - id: way/1416554515
+      name: P4
+      lat: 47.762172
+      lon: 12.751774
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1416554515
+      herkunft: osm
+    - id: way/29897920
+      name: P 3
+      lat: 47.766093
+      lon: 12.751423
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/29897920
+      herkunft: osm
+    - id: way/487373320
+      name: Wanderparkplatz Falkenstein
+      lat: 47.759562
+      lon: 12.763437
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/487373320
+      herkunft: osm
+    - id: way/974031393
+      name: null
+      lat: 47.768209
+      lon: 12.780636
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/974031393
       herkunft: osm
     verleih:
     - name: Ski- und Snowboardschule Ruhpolding
@@ -180,6 +236,48 @@ gebiete:
       url: null
       fuss_min: 3
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/100035401
+      name: null
+      lat: 47.773138
+      lon: 12.460087
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/100035401
+      herkunft: osm
+    - id: way/111394763
+      name: Parkplatz am Baumgarten
+      lat: 47.725737
+      lon: 12.40815
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/111394763
+      herkunft: osm
+    - id: way/127091028
+      name: null
+      lat: 47.784282
+      lon: 12.463183
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/127091028
+      herkunft: osm
+    - id: way/1546798719
+      name: null
+      lat: 47.776988
+      lon: 12.436173
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1546798719
+      herkunft: osm
+    - id: way/171547081
+      name: Hochplattenbahn Parkplatz
+      lat: 47.761109
+      lon: 12.435871
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/171547081
+      herkunft: osm
+    - id: way/338163221
+      name: null
+      lat: 47.786274
+      lon: 12.42013
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/338163221
       herkunft: osm
     verleih:
     - name: Nordic Center
@@ -271,6 +369,27 @@ gebiete:
       lon: 12.53906
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/591382741
+      herkunft: osm
+    - id: node/3340639790
+      name: null
+      lat: 47.665789
+      lon: 12.466918
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/3340639790
+      herkunft: osm
+    - id: way/10511216
+      name: Wanderparkplatz Blindau
+      lat: 47.661131
+      lon: 12.478889
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/10511216
+      herkunft: osm
+    - id: way/297514815
+      name: null
+      lat: 47.675876
+      lon: 12.465924
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/297514815
       herkunft: osm
     verleih:
     - name: Hausberg Skischule
@@ -379,6 +498,13 @@ gebiete:
       lon: 12.663949
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/95453307
+      herkunft: osm
+    - id: way/295712939
+      name: null
+      lat: 47.741232
+      lon: 12.667761
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/295712939
       herkunft: osm
     verleih:
     - name: Ski- und Snowboardschule Ruhpolding
@@ -500,6 +626,13 @@ gebiete:
       fuss_min: 6
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
+    - id: way/541108890
+      name: null
+      lat: 47.815984
+      lon: 12.692536
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/541108890
+      herkunft: osm
     verleih:
     - name: Ski- und Snowboardschule Ruhpolding
       lat: 47.764035
@@ -548,6 +681,20 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: way/239393547
+      name: null
+      lat: 47.734425
+      lon: 12.458776
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/239393547
+      herkunft: osm
+    - id: way/256446935
+      name: Achenbrücke Raiten
+      lat: 47.73828
+      lon: 12.444366
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/256446935
       herkunft: osm
     verleih:
     - name: Hausberg Skischule

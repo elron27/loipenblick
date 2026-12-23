@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,20 @@ gebiete:
       url: https://www.openstreetmap.org/node/8328827190
       fuss_min: 8
       gebuehr_text: null
+      herkunft: osm
+    - id: way/656334532
+      name: null
+      lat: 47.325524
+      lon: 11.8541
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/656334532
+      herkunft: osm
+    - id: way/89825271
+      name: null
+      lat: 47.348259
+      lon: 11.8492
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/89825271
       herkunft: osm
     verleih:
     - name: Schischule und Schiverleih Kostenzer
@@ -259,6 +273,20 @@ gebiete:
       url: https://www.openstreetmap.org/node/1536813711
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1189490961
+      name: null
+      lat: 47.159963
+      lon: 11.85905
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1189490961
+      herkunft: osm
+    - id: way/122671522
+      name: null
+      lat: 47.160609
+      lon: 11.860456
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122671522
       herkunft: osm
     verleih:
     - name: Snowsports Mayrhofen
@@ -518,6 +546,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/1040058669
       fuss_min: 5
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1040058674
+      name: null
+      lat: 47.265076
+      lon: 11.896396
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1040058674
       herkunft: osm
     verleih:
     - name: Snowsports Mayrhofen

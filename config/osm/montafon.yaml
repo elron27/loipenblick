@@ -1,0 +1,193 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-22'
+gebiete:
+  montafon-gaschurn:
+    parkplaetze:
+    - id: way/1222062602
+      name: null
+      lat: 46.968142
+      lon: 10.065294
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1222062602
+      herkunft: osm
+    - id: way/130652474
+      name: null
+      lat: 47.014672
+      lon: 9.988386
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130652474
+      herkunft: osm
+    - id: way/130652483
+      name: Mountain Beach
+      lat: 46.993527
+      lon: 10.0177
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130652483
+      herkunft: osm
+    - id: way/148310025
+      name: Vermuntbahn Talstation
+      lat: 46.968578
+      lon: 10.057069
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/148310025
+      herkunft: osm
+    - id: way/237332463
+      name: Explorer Hotel Montafon
+      lat: 46.993112
+      lon: 10.019078
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/237332463
+      herkunft: osm
+    - id: way/82528970
+      name: Versettlabahn Parkplatz
+      lat: 46.983726
+      lon: 10.027439
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/82528970
+      herkunft: osm
+  montafon-schruns:
+    parkplaetze:
+    - id: node/473699096
+      name: null
+      lat: 47.078934
+      lon: 9.919789
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/473699096
+      herkunft: osm
+    - id: way/122920861
+      name: null
+      lat: 47.077587
+      lon: 9.901244
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/122920861
+      herkunft: osm
+    - id: way/402969655
+      name: null
+      lat: 47.078964
+      lon: 9.905252
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/402969655
+      herkunft: osm
+    - id: way/67262532
+      name: Sternen Parkplatz
+      lat: 47.080563
+      lon: 9.921034
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/67262532
+      herkunft: osm
+  montafon-silbertal:
+    parkplaetze:
+    - id: way/131654408
+      name: Wühre
+      lat: 47.093118
+      lon: 9.987312
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131654408
+      herkunft: osm
+  montafon-silvretta:
+    parkplaetze:
+    - id: way/1231622731
+      name: null
+      lat: 46.917102
+      lon: 10.088226
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1231622731
+      herkunft: osm
+    - id: way/128493933
+      name: null
+      lat: 46.918044
+      lon: 10.096046
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/128493933
+      herkunft: osm
+    - id: way/128493935
+      name: null
+      lat: 46.917397
+      lon: 10.092255
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/128493935
+      herkunft: osm
+    - id: way/128493936
+      name: null
+      lat: 46.919022
+      lon: 10.089886
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/128493936
+      herkunft: osm
+    - id: way/128493937
+      name: null
+      lat: 46.91829
+      lon: 10.089887
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/128493937
+      herkunft: osm
+    - id: way/843627661
+      name: null
+      lat: 46.918594
+      lon: 10.098263
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/843627661
+      herkunft: osm
+  montafon-st-gallenkirch:
+    parkplaetze:
+    - id: way/130652483
+      name: Mountain Beach
+      lat: 46.993527
+      lon: 10.0177
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/130652483
+      herkunft: osm
+    - id: way/48310490
+      name: null
+      lat: 47.022674
+      lon: 9.964615
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/48310490
+      herkunft: osm
+    - id: way/52465568
+      name: null
+      lat: 47.009086
+      lon: 10.001938
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/52465568
+      herkunft: osm
+  montafon-tschagguns:
+    parkplaetze:
+    - id: way/126440958
+      name: null
+      lat: 47.072842
+      lon: 9.913889
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/126440958
+      herkunft: osm
+    - id: way/126546034
+      name: null
+      lat: 47.071798
+      lon: 9.915655
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/126546034
+      herkunft: osm
+  montafon-vandans:
+    parkplaetze:
+    - id: way/1127603361
+      name: null
+      lat: 47.11515
+      lon: 9.863038
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1127603361
+      herkunft: osm
+    - id: way/1433069353
+      name: Parkplatz Schwimmbad
+      lat: 47.094606
+      lon: 9.868906
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1433069353
+      herkunft: osm
+    - id: way/330018920
+      name: null
+      lat: 47.098561
+      lon: 9.868666
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/330018920
+      herkunft: osm

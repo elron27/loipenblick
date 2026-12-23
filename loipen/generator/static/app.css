@@ -183,7 +183,8 @@ main:empty{min-height:100vh}main:empty::before{content:"Loipen werden geladen â€
 .mapw{position:relative;isolation:isolate;height:calc(100vh - 64px - 100px);min-height:420px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
 @media(min-width:980px){.mapw{height:calc(100vh - 64px - 90px)}}
 .mapw #map{position:absolute;inset:0;z-index:0}
-.mapw .sel{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;padding:14px 16px;background:var(--solid);z-index:1000}
+/* 30px: die Quellenangabe von OpenStreetMap darunter bleibt sichtbar (B23 AK 2) */
+.mapw .sel{position:absolute;left:12px;right:12px;bottom:30px;max-width:440px;padding:14px 16px;background:var(--solid);z-index:1000}
 .mapw .sel{scroll-margin-bottom:96px}
 .mapw .sel{animation:none}/* #99: Einblend-Animation liess die Schliessen-Flaeche kurz auf 43,99 px schrumpfen */
 .mapw .sel[hidden]{display:none}
@@ -258,10 +259,7 @@ h2.sec.land{margin-top:34px}
 .ortwahl button.gps{background:var(--unk-bg);font-weight:600}
 #ortliste{max-height:46vh;overflow:auto}
 .badge.abw{background:var(--unk-bg);color:var(--unk);font-weight:600}
-/* B23: Frage vor dem Laden fremder Kartenkacheln */
-.kartefrage a,.leaflet-container .leaflet-control-attribution a{color:var(--cy)}.leaflet-container .leaflet-control-attribution{background:var(--solid);color:var(--ink);font-size:12px}
-.kartefrage{position:absolute;bottom:12px;left:12px;right:12px;max-width:440px;padding:12px 14px;background:var(--solid);z-index:1001;font-size:14px;cursor:auto}
-.kartefrage p{margin:0 0 8px}.kartefrage p:last-child{margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.leaflet-container .leaflet-control-attribution a{color:var(--cy)}.leaflet-container .leaflet-control-attribution{background:var(--solid);color:var(--ink);font-size:12px}
 /* B6, B16, B25: Textseiten */
 .text{padding-bottom:32px}.text h2{margin:28px 0 8px;font-size:19px}.text p,.text li{line-height:1.6;max-width:90ch}
 /* Textseiten (Hinweise, Datenschutz, Impressum) nutzen die Breite der anderen Seiten; Quellenliste mehrspaltig */

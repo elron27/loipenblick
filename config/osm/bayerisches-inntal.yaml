@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-02'
 gebiete:
@@ -49,6 +49,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/144323923
       fuss_min: 4
       gebuehr_text: null
+      herkunft: osm
+    - id: way/167503567
+      name: null
+      lat: 47.627013
+      lon: 12.18418
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/167503567
       herkunft: osm
     verleih:
     - name: Schuler Sports
@@ -106,6 +113,13 @@ gebiete:
       url: https://www.openstreetmap.org/way/459865321
       fuss_min: 8
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: way/117088392
+      name: null
+      lat: 47.642431
+      lon: 12.18072
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/117088392
       herkunft: osm
     verleih:
     - name: Brandauer Skiverleih

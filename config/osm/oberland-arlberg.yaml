@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -49,6 +49,90 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: kostenlos laut OpenStreetMap
+      herkunft: osm
+    - id: node/6329098652
+      name: Bauernhof Stanahof
+      lat: 46.971057
+      lon: 10.195208
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/6329098652
+      herkunft: osm
+    - id: way/1149754549
+      name: null
+      lat: 46.968148
+      lon: 10.179737
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1149754549
+      herkunft: osm
+    - id: way/1166163094
+      name: null
+      lat: 46.985377
+      lon: 10.236175
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1166163094
+      herkunft: osm
+    - id: way/1176123522
+      name: null
+      lat: 46.968122
+      lon: 10.18054
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1176123522
+      herkunft: osm
+    - id: way/131851710
+      name: P1
+      lat: 46.964496
+      lon: 10.161604
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/131851710
+      herkunft: osm
+    - id: way/135319305
+      name: null
+      lat: 46.968776
+      lon: 10.18849
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/135319305
+      herkunft: osm
+    - id: way/137093967
+      name: Silvrettaparkplatz West P1
+      lat: 47.010614
+      lon: 10.286667
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/137093967
+      herkunft: osm
+    - id: way/157811084
+      name: null
+      lat: 46.966936
+      lon: 10.189586
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/157811084
+      herkunft: osm
+    - id: way/23166919
+      name: P3
+      lat: 46.965711
+      lon: 10.164725
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/23166919
+      herkunft: osm
+    - id: way/54793985
+      name: Silvrettaparkplatz Ost (P2)
+      lat: 47.011656
+      lon: 10.287883
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/54793985
+      herkunft: osm
+    - id: way/819549532
+      name: null
+      lat: 46.976772
+      lon: 10.124562
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/819549532
+      herkunft: osm
+    - id: way/819549533
+      name: null
+      lat: 46.975801
+      lon: 10.125114
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/819549533
       herkunft: osm
     verleih:
     - name: Schi- und Snowboardschule Silvretta Galtür - Center Wirl
@@ -109,6 +193,13 @@ gebiete:
       fuss_min: 2
       gebuehr_text: null
       herkunft: osm
+    - id: way/306725125
+      name: null
+      lat: 47.055968
+      lon: 10.753318
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/306725125
+      herkunft: osm
     verleih: []
   landeck:
     haltestellen:
@@ -149,6 +240,27 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: null
+      herkunft: osm
+    - id: node/1207418593
+      name: null
+      lat: 47.204017
+      lon: 10.682473
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1207418593
+      herkunft: osm
+    - id: way/915903803
+      name: null
+      lat: 47.199747
+      lon: 10.665067
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/915903803
+      herkunft: osm
+    - id: way/915903804
+      name: null
+      lat: 47.199986
+      lon: 10.665695
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/915903804
       herkunft: osm
     verleih: []
   tiroler-oberland:
@@ -191,6 +303,55 @@ gebiete:
       fuss_min: 1
       gebuehr_text: null
       herkunft: osm
+    - id: way/1388485395
+      name: null
+      lat: 46.874101
+      lon: 10.508174
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1388485395
+      herkunft: osm
+    - id: way/1525811335
+      name: null
+      lat: 46.891157
+      lon: 10.501532
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1525811335
+      herkunft: osm
+    - id: way/237237020
+      name: null
+      lat: 46.967845
+      lon: 10.543022
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/237237020
+      herkunft: osm
+    - id: way/263926091
+      name: null
+      lat: 46.962581
+      lon: 10.59111
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/263926091
+      herkunft: osm
+    - id: way/51005587
+      name: Seilbahncenter Nauders
+      lat: 46.875017
+      lon: 10.508285
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/51005587
+      herkunft: osm
+    - id: way/570769363
+      name: Parkplatz Brandplatz
+      lat: 46.967743
+      lon: 10.534576
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/570769363
+      herkunft: osm
+    - id: way/1016965061
+      name: null
+      lat: 46.968384
+      lon: 10.537748
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1016965061
+      herkunft: osm
     verleih: []
   serfaus-fiss-ladis:
     haltestellen:
@@ -231,6 +392,13 @@ gebiete:
       url: null
       fuss_min: 8
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/1047382337
+      name: Tagesparkplatz Seilbahn Serfaus
+      lat: 47.039963
+      lon: 10.614439
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1047382337
       herkunft: osm
     verleih:
     - name: Patscheider Take Off Snow & Fun Center
@@ -298,5 +466,47 @@ gebiete:
       url: null
       fuss_min: 1
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1316845576
+      name: null
+      lat: 47.123946
+      lon: 10.248566
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1316845576
+      herkunft: osm
+    - id: way/1484042718
+      name: P2
+      lat: 47.131827
+      lon: 10.27257
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1484042718
+      herkunft: osm
+    - id: way/37892724
+      name: Arlbergpass
+      lat: 47.130364
+      lon: 10.210048
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/37892724
+      herkunft: osm
+    - id: way/48199777
+      name: Parkplatz Nasserein
+      lat: 47.135297
+      lon: 10.275849
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/48199777
+      herkunft: osm
+    - id: way/93396245
+      name: null
+      lat: 47.123398
+      lon: 10.24772
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/93396245
+      herkunft: osm
+    - id: way/960766265
+      name: Parkplatz Bergbau Gand
+      lat: 47.143426
+      lon: 10.307454
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/960766265
       herkunft: osm
     verleih: []

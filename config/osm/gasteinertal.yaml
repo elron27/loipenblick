@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -41,6 +41,62 @@ gebiete:
       url: null
       fuss_min: 2
       gebuehr_text: kostenpflichtig laut OpenStreetMap
+      herkunft: osm
+    - id: way/227900746
+      name: null
+      lat: 47.112713
+      lon: 13.136057
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/227900746
+      herkunft: osm
+    - id: way/237957356
+      name: null
+      lat: 47.125436
+      lon: 13.14048
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/237957356
+      herkunft: osm
+    - id: way/33827844
+      name: Am Wasserfall
+      lat: 47.11393
+      lon: 13.135586
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/33827844
+      herkunft: osm
+    - id: way/34075629
+      name: null
+      lat: 47.061151
+      lon: 13.057504
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/34075629
+      herkunft: osm
+    - id: way/646316588
+      name: null
+      lat: 47.252487
+      lon: 13.09998
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/646316588
+      herkunft: osm
+    - id: way/661491421
+      name: null
+      lat: 47.061298
+      lon: 13.056771
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/661491421
+      herkunft: osm
+    - id: way/83080017
+      name: Parkhaus
+      lat: 47.133662
+      lon: 13.082517
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/83080017
+      herkunft: osm
+    - id: way/32479739
+      name: Tagesparkplatz
+      lat: 47.244283
+      lon: 13.109408
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/32479739
       herkunft: osm
     verleih:
     - name: Skiverleih
