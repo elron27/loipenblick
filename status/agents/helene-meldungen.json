@@ -1,0 +1,15 @@
+{
+  "id": "helene-meldungen",
+  "title": "Meldungs-Übersicht zum Wischen (Helene)",
+  "role": "agent",
+  "started_by": "klaus",
+  "state": "review-ready",
+  "needs": "Bilder der Übersicht und des Formulars freigeben",
+  "confirmed": false,
+  "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7cDDLu59jxU9UZPMTGgbZP",
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/306",
+    "state": "open"
+  },
+  "updated": "2026-12-23T22:00:04.470Z"
+}
