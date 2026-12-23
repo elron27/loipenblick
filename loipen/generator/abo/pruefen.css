@@ -1,4 +1,4 @@
-/* Uebersicht des Betreibers (M11): Farben, Knoepfe und Glasflaechen kommen aus app.css */
+/* Betreiber-Bereich (M11 bis M13): Farben, Knoepfe und Glasflaechen kommen aus app.css */
 body.pruefen{padding-bottom:0;overflow-x:hidden}
 .pruefen header.top{position:static}
 .pruefen #abmelden{margin-left:auto;order:2}
@@ -70,4 +70,35 @@ kbd{font:inherit;font-weight:700;padding:0 6px;border:1px solid var(--line);bord
 .anmelden{max-width:420px;margin:6vh auto 0;padding:24px;display:grid;gap:14px}
 .anmelden h1{font-size:26px;margin:0}
 .anmelden p{margin:0}
-@media (prefers-reduced-motion:reduce){.karte.zurueckfedern,.karte.fliegt{transition:none}}
+/* Ansichten Meldungen, Besucher, Push */
+.bereiche{display:flex;gap:4px;padding-bottom:8px}
+.bereiche[hidden]{display:none}
+.bereiche a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--mute);font-weight:600;text-decoration:none}
+.bereiche a[aria-current=page]{background:var(--solid);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+@media (min-width:640px){.bereiche a{flex:none;padding:0 18px}}
+.pruefen main>h1{margin:8px 0 14px}
+.stats.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pruefen .stat span{display:block;margin-top:6px;line-height:1.3}
+.pruefen .stat:hover{border-color:var(--line)}
+.monatwahl{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.monatwahl label{font-weight:700}
+.monatwahl select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}
+.listen{display:grid;gap:28px;margin:28px 0 20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){.listen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.listen .tab td:first-child{overflow-wrap:anywhere}
+#tage td:last-child{width:40%;text-align:left}
+.zbar{display:block;height:8px;border-radius:4px;background:var(--cy);min-width:2px}
+.einstellungen{max-width:640px}
+.schalterzeile{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.einstellungen .schalterzeile:first-child{border-top:0}
+.schalterzeile p{margin:4px 0 0}
+.schalter{position:relative;flex:none;width:76px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.schalter::before{content:"";position:absolute;left:0;top:6px;width:76px;height:32px;box-sizing:border-box;border-radius:999px;border:2px solid var(--mute);background:var(--solid)}
+.schalter::after{content:"";position:absolute;left:6px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:left .15s}
+.schalter span{position:relative;display:block;padding-left:28px}
+.schalter[aria-checked=true]{color:var(--cy-ink)}
+.schalter[aria-checked=true]::before{background:var(--cy);border-color:var(--cy)}
+.schalter[aria-checked=true]::after{left:50px;background:var(--cy-ink)}
+.schalter[aria-checked=true] span{padding:0 28px 0 0}
+.schalter:disabled{opacity:.5}
+@media (prefers-reduced-motion:reduce){.karte.zurueckfedern,.karte.fliegt,.schalter::after{transition:none}}
