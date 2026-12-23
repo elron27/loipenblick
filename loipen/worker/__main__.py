@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
-from loipen import betriebsstatus, generator, offene_meldungen, osm, webcam
+from loipen import betriebsstatus, generator, meldewege, offene_meldungen, osm, webcam
 from loipen.ablauf import rufe_quelle_ab
 from loipen.benachrichtigung import PushKonfig, entprelle
 from loipen.betriebslog import Betriebslog, smtp_mailer
@@ -154,7 +154,8 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
         ereignisse = entprelle(session, ereignisse)
     log.info("Seite erzeugt in %s", settings.site_dir)
     betriebsstatus.schreibe(settings.site_dir, settings.backup_dir, beginn, datetime.now(timezone.utc),
-                            quellen_fehler, settings.version, log_dir=settings.log_dir, sammler=sammler)
+                            quellen_fehler, settings.version, log_dir=settings.log_dir, sammler=sammler,
+                            meldewege=meldewege.kanaele(settings), abo_vorher=meldewege.abo_vorher(settings.backup_dir))
     meldung = hochladen(settings)
     if meldung:
         meldungen.append(meldung)
@@ -165,17 +166,30 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
     melde_waechter(settings, sender, waechter)
 
 
+def smtp_einzeln(settings):
+    """Eine Mail ueber den SMTP-Zugang des Abos; wirft bei Ablehnung. None ohne LOIPEN_SMTP_HOST."""
+    if not settings.smtp_host:
+        return None
+    versand = smtp_versand(AboKonfig.aus_settings(settings))
+
+    def mail(m):
+        fehler = versand([m])[0]
+        if fehler:
+            raise fehler
+    return mail
+
+
+def testmeldung() -> None:
+    """B38: nach dem Einrichten einmal pruefen, ob Push und Mail des NAS ankommen."""
+    settings = get_settings()
+    meldewege.testmeldung(settings, ntfy_sender(settings.ntfy_url), smtp_einzeln(settings))
+
+
 def melde_waechter(settings, sender, meldungen, mail=None) -> dict:
     """B26: nach dem Commit, damit ein Versandfehler nie Daten gefaehrdet."""
     an = settings.waechter_mail or settings.impressum_email
     absender = settings.abo_absender or an
-    if mail is None and settings.smtp_host:
-        versand = smtp_versand(AboKonfig.aus_settings(settings))
-
-        def mail(m):
-            fehler = versand([m])[0]
-            if fehler:
-                raise fehler
+    mail = mail or smtp_einzeln(settings)
     try:
         return waechter_melde(meldungen, sender, mail, an, absender)
     except Exception:
@@ -328,10 +342,15 @@ def _melde(settings, sender, ereignisse, meldungen) -> None:
         log.info("%d Ereignisse, %d Alarme gesendet", len(ereignisse), n)
     except Exception:
         log.exception("Benachrichtigung fehlgeschlagen")
+    abo = AboKonfig.aus_settings(settings)
+    abo_ok = False
     try:  # E-18: Abgleich mit dem Webspace, Meldungen als Push, Abo-Mails per SMTP
-        lauf_abo(session_scope, AboKonfig.aus_settings(settings), ereignisse, sender)
+        abgleich, _ = lauf_abo(session_scope, abo, ereignisse, sender)
+        abo_ok = abgleich is not None and not abgleich.versand_fehler
     except Exception:
         log.exception("E-Mail-Abo fehlgeschlagen")
+    if abo.aktiv:
+        meldewege.merke_abo(settings.backup_dir, abo_ok)
     push = PushKonfig.aus_settings(settings)
     if push.aktiv and ereignisse:
         try:  # N10: oeffentliche ntfy-Themen je Loipe und Gebiet
@@ -392,6 +411,7 @@ def job(fn, betrieb: Betriebslog | None):
 def starte(betrieb: Betriebslog | None = None, scheduler_klasse=BlockingScheduler) -> None:
     settings = get_settings()
     log.info("Loipenblick Version %s startet", settings.version)
+    job(testmeldung, betrieb)()
     # Beim Start einmal, damit die Vorschau sofort etwas zeigt. B34: Ein Fehler hier (z. B. Datenbank noch
     # nicht bereit) beendete frueher den ganzen Container; jetzt laeuft der Zeitplan trotzdem an.
     # Nach einem Update liegen die Daten schon in der Datenbank: nur Faelliges und Neues abrufen, dann erscheint

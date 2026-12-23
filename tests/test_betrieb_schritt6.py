@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from loipen.ablauf import rufe_quelle_ab
 from loipen.ereignisse import (
-    Ereignis, benachrichtige, betriebsmeldung, erkenne, lade_abos, ntfy_sender, passt, pruefe_abos,
+    Ereignis, benachrichtige, betriebsmeldung, erkenne, ist_berichtsstempel, lade_abos, ntfy_sender, passt, pruefe_abos,
 )
 from loipen.konfig import lade_und_abgleichen, lade_yaml
 from loipen.models import Quelle, Zustand
@@ -269,3 +269,22 @@ def test_b14_backup_ordner_kommt_aus_der_env_und_ist_dokumentiert():
     assert any(str(v).startswith("${BACKUP_DIR") for v in compose["services"]["worker"]["volumes"])
     assert "BACKUP_DIR=" in (ROOT / ".env.example").read_text(encoding="utf-8")
     assert "NAS-Backup" in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.req("N1", ak=3)
+def test_n1_stand_des_ganzen_berichts_ist_kein_frisches_spuren():
+    """Viele Quellen stempeln alle Loipen mit dem Stand ihres Berichts: ein neuer Bericht ist kein Spuren."""
+    spaeter = T0 + timedelta(hours=24)
+    assert ist_berichtsstempel([spaeter] * 9) and ist_berichtsstempel([spaeter] * 23 + [T0] * 2)
+    assert not ist_berichtsstempel([spaeter, T0, T0 + timedelta(hours=1)])  # je Loipe verschieden
+    assert not ist_berichtsstempel([spaeter]) and not ist_berichtsstempel([None, None])
+    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, spaeter), berichtsstempel=True) is None
+    assert erkenne(zustand("offen", 5, T0), zustand("offen", 8, spaeter), berichtsstempel=True) == "frisch_gespurt"
+    assert erkenne(zustand("geschlossen", None, T0), zustand("offen", None, spaeter), berichtsstempel=True) == "oeffnet"
+
+
+@pytest.mark.req("N1", ak=3)
+def test_n1_auftauchende_angabe_ist_kein_zuwachs():
+    assert erkenne(zustand("offen"), zustand("offen", 8)) is None
+    assert erkenne(zustand("offen"), zustand("offen", None, T0)) is None
+    assert erkenne(zustand("offen", 0), zustand("offen", 8)) == "frisch_gespurt"

@@ -14,7 +14,7 @@ from loipen.adapters import ADAPTERS
 from loipen.adapters.base import Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import bereinige_text
 from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik, Zustand, utcnow
-from loipen.ereignisse import Ereignis, ereignis_fuer
+from loipen.ereignisse import Ereignis, ereignis_fuer, ist_berichtsstempel
 from loipen.details import uebernimm_stammdaten, wende_gepflegte_an
 from loipen.waechter import Meldung, pruefe
 from loipen.zustand import letzte_zustaende, letzter_zustand, speichere_zustand
@@ -134,6 +134,7 @@ def rufe_quelle_ab(
     gesehen: set[str] = set()
     nicht_gespeichert = 0
     beleg_pflicht = (quelle.config or {}).get("offen_beleg") == "pflicht"
+    berichtsstempel = ist_berichtsstempel([d.quelle_aktualisiert_at for d in ergebnis.loipen])
     for d in ergebnis.loipen:
         gesehen.add(d.source_key)
         if beleg_pflicht:
@@ -145,7 +146,8 @@ def rufe_quelle_ab(
         verwirf_unmoegliche_laenge(d, lauf)
         try:  # eigener Savepoint: ein Wert, den die Datenbank ablehnt, kostet nur diese eine Loipe
             with session.begin_nested():
-                neu, ereignis = _speichere_loipe(session, quelle, d, gebiet, ergebnis.vollstaendig, jetzt, bestand, letzte)
+                neu, ereignis = _speichere_loipe(session, quelle, d, gebiet, ergebnis.vollstaendig, jetzt, bestand,
+                                                 letzte, berichtsstempel)
         except SQLAlchemyError as e:
             log.exception("Quelle %s: Loipe %r nicht gespeichert", quelle.key, d.name[:80])
             lauf.warnungen.append(f"{d.name[:80]}: nicht gespeichert ({type(e).__name__})")
@@ -166,8 +168,8 @@ def rufe_quelle_ab(
 
 
 def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: Gebiet, vollstaendig: bool,
-                     jetzt: datetime, bestand: dict[str, Loipe],
-                     letzte: dict[int, Zustand]) -> tuple[bool, Ereignis | None]:
+                     jetzt: datetime, bestand: dict[str, Loipe], letzte: dict[int, Zustand],
+                     berichtsstempel: bool = False) -> tuple[bool, Ereignis | None]:
     """Eine Loipe samt Zustand speichern. Gibt (neuer Zustand?, Ereignis) zurueck. bestand und letzte werden
     fortgeschrieben, weil eine Quelle dieselbe Loipe zweimal nennen kann."""
     loipe = bestand.get(d.source_key)
@@ -209,7 +211,7 @@ def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: G
         alt,
     )
     bestand[d.source_key], letzte[loipe.id] = loipe, zustand
-    return neu, ereignis_fuer(loipe, alt, zustand) if neu else None
+    return neu, ereignis_fuer(loipe, alt, zustand, berichtsstempel) if neu else None
 
 
 def _aware(dt: datetime) -> datetime:

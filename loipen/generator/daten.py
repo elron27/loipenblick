@@ -15,7 +15,7 @@ from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel, webcam
+from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -312,6 +312,13 @@ def _zustaende(session: Session, heute: date) -> dict[int, list[Zustand]]:
                              .order_by(Zustand.abgerufen_at, Zustand.id)):
         zustaende.setdefault(z.loipe_id, []).append(z)
     return zustaende
+
+
+def _alarm(session: Session, q: Quelle) -> dict:
+    """Bestaetigter Alarm des Quellen-Waechters (B26) mit dem ueblichen Wert, fuer die Ausfall-Wache (B37)."""
+    if not q.waechter_alarm:
+        return {}
+    return {"alarm": q.waechter_alarm, "alarm_seit": _iso(q.waechter_seit), "ueblich": waechter.grundwert(session, q)}
 
 
 def _stoerung(quelle: Quelle) -> str | None:
@@ -690,7 +697,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "standard_ort": _standard_ort(standard, orte, regionen),
         "quellen": [
             {"key": q.key, "name": q.name, "status": q.last_status, "letzter_lauf": _iso(q.last_run_at),
-             "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": _stoerung(q)}
+             "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": _stoerung(q),
+             **_alarm(session, q)}
             for q in session.scalars(select(Quelle).order_by(Quelle.key))
             if q.enabled and (q.config or {}).get("erlaubnis") != "abgelehnt"  # abgeschaltete Quellen (z. B. chiemgau) nicht mehr melden
             and not (oeffentlich and (q.config or {}).get("erlaubnis") == "nur_test")
