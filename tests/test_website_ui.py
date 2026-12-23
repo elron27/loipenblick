@@ -627,7 +627,14 @@ def belegt(browser, belegte_basis):
     ctx.close()
 
 
+def _liste_ganz(page) -> None:
+    """Die Liste zeigt 50 Loipen je Schritt; seit PR 295 haben mehr als 50 eine Preisangabe."""
+    while (mehr := page.locator("#mehr")).count():
+        mehr.click()
+
+
 def _liste_ids(page) -> set[int]:
+    _liste_ganz(page)
     return set(page.locator(".lp").evaluate_all("els => els.map(e => +e.dataset.h.split('/').pop())"))
 
 
@@ -698,6 +705,7 @@ def test_u52_schwierigkeit_filter_und_leicht_schalter_sind_ein_zustand(belegt):
 def test_u52_schwierigkeit_kosten_hoehenmeter_in_zeile_und_kartenauswahl(belegt):
     page, b = belegt
     page.open("#/loipen?kosten=15&sort=entfernung")
+    _liste_ganz(page)
     text = " ".join(page.locator(".lp .d").all_inner_texts())
     assert "kostenlos" in text and "Tageskarte 8 €" in text and "120 Höhenmeter" in text and "mittel" in text
     page.open("#/karte?kosten=15")

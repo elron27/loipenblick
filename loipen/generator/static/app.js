@@ -403,6 +403,10 @@ function beschriftung(punkte) {
     function eigene(bx) {
       var k0 = koepfe[i], mx = (k0.l + k0.r) / 2;
       if (mx < bx.l || mx > bx.r || k0.o - bx.u > 40) return false;
+      /* der eigene Kopf muss der naechste sein: am Handy steht ein hoher Nachbar sonst dichter am Namen */
+      var bmx = (bx.l + bx.r) / 2, bmy = (bx.o + bx.u) / 2;
+      function weg(p) { return Math.hypot(p.x - bmx, p.kopf - bmy); }
+      if (punkte.some(function (p, j) { return j !== i && weg(p) <= weg(punkte[i]); })) return false;
       /* kein fremder Kopf in der Breite des Namens zwischen Name und eigenem Kopf, und keiner direkt darueber
          (sonst liest sich der Name als Beschriftung des darueberliegenden Kopfs) */
       return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l - 6 || x > bx.r + 6 || k.u < bx.o - 34 || k.o > k0.o; });
