@@ -207,18 +207,24 @@ function vorWert(vor, g, region) {
   return vor.gesamt.beobachtet ? vor.gesamt.tage : null;
 }
 
-/* ---------- Abschnitt auf der Loipen-Seite (U19) ---------- */
+/* ---------- Leiste auf der Loipen-Seite (U19): laufender Winter in Feldern, fruehere Winter aufklappbar ---------- */
+function tagKurz(iso) { return iso === new Date().toLocaleDateString("sv-SE") ? "heute" : kurz(iso); }
 function saisonLoipe(l, box) {
   lade().then(function (st) {
     if (!box.isConnected) return;
     var zeilen = (st ? st.winter : []).filter(function (w) { return w.loipen[l.id]; });
-    if (!zeilen.length) { box.innerHTML = '<p class="fine">Noch keine Saisondaten für diese Loipe. Gezählt wird ab dem ersten Abruf im Winter. <a href="#/statistik">Zur Statistik</a></p>'; return; }
-    box.innerHTML = (st.beispiel ? '<p class="demo">Beispielwinter mit erfundenen Werten.</p>' : "") +
-      '<div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="saison-tab"><thead><tr><th scope="col">Winter</th><th scope="col">befahrbar</th><th scope="col">davon offen</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
-      zeilen.map(function (w, i) {
-        var s = w.loipen[l.id], v = zeilen[i + 1] && zeilen[i + 1].loipen[l.id], diff = v ? s.tage - v.tage : null;
-        return '<tr><th scope="row">' + esc(w.name) + (w.bis < w.ende ? ' <span class="fine">läuft</span>' : "") + "</th><td><b>" + s.tage + " Tage</b>" + (diff != null ? '<br><span class="fine">' + (diff >= 0 ? "+" : "−") + Math.abs(diff) + " zum Vorwinter</span>" : "") + "</td><td>" + s.offen + "</td><td>" + s.beobachtet + "</td><td>" + esc(kurz(s.erster)) + "</td><td>" + esc(kurz(s.letzter)) + "</td></tr>";
-      }).join("") + '</tbody></table></div><p class="fine">' + esc(st.regel) + ' <a href="' + link({gebiet: l.gebiet.slug}) + '">Statistik für ' + esc(l.gebiet.name) + "</a></p>";
+    if (!zeilen.length) { box.innerHTML = '<p class="fine">Noch keine Saisondaten für diese Loipe. Gezählt wird ab dem ersten Abruf im Winter.</p>'; return; }
+    var w = zeilen[0], s = w.loipen[l.id], vor = zeilen[1] && zeilen[1].loipen[l.id], feld = LB.feldHtml;
+    var unterschied = function (a, b) { return (a.tage >= b.tage ? "+" : "−") + Math.abs(a.tage - b.tage); };
+    box.innerHTML = (st.beispiel ? '<p class="demo">Beispielwinter mit erfundenen Werten.</p>' : "") + '<div class="felder">' +
+      feld("Winter " + esc(w.name), "<b>" + s.tage + (s.tage === 1 ? " Tag" : " Tage") + "</b>", "befahrbar" + (s.offen !== s.tage ? ", davon " + s.offen + " offen" : "")) +
+      feld("Erster Tag", "<b>" + esc(tagKurz(s.erster)) + "</b>") + feld("Letzter Tag", "<b>" + esc(tagKurz(s.letzter)) + "</b>") +
+      (vor ? feld("Winter " + esc(zeilen[1].name), "<b>" + vor.tage + (vor.tage === 1 ? " Tag" : " Tage") + "</b>", "jetzt " + unterschied(s, vor)) : feld("Tage mit Daten", "<b>" + s.beobachtet + "</b>", "seit " + esc(kurz(w.start)))) + "</div>" +
+      (vor ? '<details class="werte"><summary>Alle Winter als Tabelle</summary><div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="saison-tab"><thead><tr><th scope="col">Winter</th><th scope="col">befahrbar</th><th scope="col">davon offen</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
+      zeilen.map(function (x, i) {
+        var e = x.loipen[l.id], v = zeilen[i + 1] && zeilen[i + 1].loipen[l.id];
+        return '<tr><th scope="row">' + esc(x.name) + (x.bis < x.ende ? ' <span class="fine">läuft</span>' : "") + "</th><td><b>" + e.tage + " Tage</b>" + (v ? '<br><span class="fine">' + unterschied(e, v) + " zum Vorwinter</span>" : "") + "</td><td>" + e.offen + "</td><td>" + e.beobachtet + "</td><td>" + esc(kurz(e.erster)) + "</td><td>" + esc(kurz(e.letzter)) + "</td></tr>";
+      }).join("") + '</tbody></table></div><p class="fine">' + esc(st.regel) + "</p></details>" : "");
   }).catch(function () { if (box.isConnected) box.innerHTML = '<p class="fine">Die Saisonstatistik konnte nicht geladen werden.</p>'; });
 }
 

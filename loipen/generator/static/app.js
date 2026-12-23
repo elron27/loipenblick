@@ -1214,17 +1214,31 @@ function standZeile(l) {
   if (l.nicht_im_bericht) ab.push("im Bericht von " + esc(l.nicht_im_bericht) + " fehlt diese Loipe");
   return '<p class="standz" id="stand-zeile">' + [t].concat(ab).join(". ") + ".</p>";
 }
-/* 18: Schnee und Wetter kurz, die ganze Vorhersage steht beim Gebiet */
-function wetterZeile(g) {
-  var s = g.schnee || {}, v = (g.vorhersage || []).filter(function (t) { return t.datum >= heuteIso(); }).slice(0, 3), h = "";
-  if (s.schneehoehe_cm != null) h += "<span><small>Schneehöhe</small><b>" + zahl(s.schneehoehe_cm, 0) + ' cm</b><small>' + esc((s.station_name || s.station_id || g.name) + ", " + datum(s.messtag).slice(0, 6)) + "</small></span>";
-  if (s.neuschnee_48h_cm != null) h += "<span><small>Neuschnee</small><b>" + zahl(s.neuschnee_48h_cm, 0) + " cm</b><small>in 48 Stunden</small></span>";
-  h += v.map(function (t) {
-    var d = new Date(t.datum + "T12:00:00");
-    return "<span><small>" + TAGE[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + ".</small><b>" + (t.tmin == null ? "–" : Math.round(t.tmin)) + " / " + (t.tmax == null ? "–" : Math.round(t.tmax)) + " °C</b><small>" + (t.symbol ? WX_NAME[t.symbol] : "") + "</small></span>";
-  }).join("");
-  if (!h) return "";
-  return '<div class="wzeile glass" id="wetter-kurz">' + h + "<a " + gk(g) + ">Schnee und Wetter in " + esc(g.name) + "</a></div>";
+/* Leiste unter Karte und Kalender: links die Saison (statistik.js), rechts Schnee und Wetter kurz; die ganze Vorhersage
+   steht beim Gebiet. Gleich breite Felder, die Haelften fluchten mit Karte und Kalender (Stefan 23.12., Entwurf C) */
+function feldHtml(name, wert, zusatz) { return "<div><small>" + name + "</small>" + wert + "<small>" + (zusatz || "") + "</small></div>"; }
+function wetterFelder(g) {
+  var s = g.schnee || {}, f = [], ort = "";
+  if (s.schneehoehe_cm != null) {
+    f.push(feldHtml("Schneehöhe", "<b>" + zahl(s.schneehoehe_cm, 0) + " cm</b>", s.neuschnee_48h_cm != null ? zahl(s.neuschnee_48h_cm, 0) + " cm neu" : ""));
+    ort = '<p class="fine">Schnee gemessen in ' + esc((s.station_name || s.station_id || g.name) + " am " + datum(s.messtag).slice(0, 6)) + (s.neuschnee_48h_cm != null ? " Neuschnee der letzten 48 Stunden." : "") + "</p>";
+  }
+  (g.vorhersage || []).filter(function (t) { return t.datum >= heuteIso(); }).slice(0, f.length ? 3 : 4).forEach(function (t) {
+    f.push(feldHtml(t.datum === heuteIso() ? "Heute" : tagText(t.datum), t.symbol ? wxIcon(t.symbol) : "<b>–</b>", (t.tmin == null ? "–" : Math.round(t.tmin)) + " / " + (t.tmax == null ? "–" : Math.round(t.tmax)) + " °C"));
+  });
+  if (!f.length) return "";
+  return '<section id="wetter-kurz"><h2>Schnee und Wetter <a ' + gk(g) + ' aria-label="Schnee und Vorhersage in ' + esc(g.name) + '">Vorhersage</a></h2><div class="felder">' + f.join("") + "</div>" + ort + "</section>";
+}
+function tagText(iso) { var d = new Date(iso + "T12:00:00"); return TAGE[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; }
+function leisteHtml(l) {
+  var g = l.gebiet;
+  return '<div class="leiste"><section><h2>Saisonstatistik <a href="#/statistik?gebiet=' + esc(g.slug) + '" aria-label="Statistik für ' + esc(g.name) + '">Ganzes Gebiet</a></h2><div id="saison"><p class="fine">Lädt …</p></div></section>' + wetterFelder(g) + "</div>";
+}
+/* Wie oft befahrbar (offen oder eingeschraenkt, wie in der Saisonstatistik); Tage ohne Angabe zaehlen nicht mit */
+function histKopf(hist) {
+  var mit = hist.filter(function (t) { return t.status && t.status !== "unbekannt"; });
+  var bef = mit.filter(function (t) { return t.status !== "geschlossen"; }).length;
+  return mit.length ? "An " + bef + " von " + mit.length + (mit.length === hist.length ? " Tagen" : " Tagen mit Angabe") + " befahrbar" : "Letzte " + hist.length + " Tage: keine Angabe";
 }
 function heuteIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function histText(hist) {
@@ -1249,8 +1263,8 @@ function zeichneLoipe(l) {
       '<div class="kv k8"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div>' + gebuehrKachel(g) + "</div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>' + esc(l.hinweis_titel || "Hinweis des Betreibers") + ':</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
-      lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + '<div class="kartehist"><div>' + miniKarte(l) + '</div><div class="verlauf"><h2 class="sec">Letzte ' + (l.historie.length === 21 ? "3 Wochen" : l.historie.length + " Tage") + '</h2><div class="hist" role="img" aria-label="Status der letzten ' + l.historie.length + ' Tage: ' + esc(histText(l.historie)) + '">' + hist + '</div><p class="histleg" aria-hidden="true">' + histLeg + '</p></div></div>' + wetterZeile(g) +
-      anreiseHtml(l) + webcamsHtml(l.gebiet) + '<h2 class="sec">Saisonstatistik</h2><div id="saison"><p class="fine">Lädt …</p></div>' +
+      lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + '<div class="kartehist"><div>' + miniKarte(l) + '</div><div class="verlauf"><h2 class="sec">' + histKopf(l.historie) + '</h2><div class="hist" role="img" aria-label="Status der letzten ' + l.historie.length + ' Tage: ' + esc(histText(l.historie)) + '">' + hist + '</div><p class="histleg" aria-hidden="true">' + histLeg + '</p></div></div>' + leisteHtml(l) +
+      anreiseHtml(l) + webcamsHtml(l.gebiet) +
       '<h2 class="sec">Quelle und Stand</h2><ul class="plain"><li class="glass"><span>Quelle</span><a href="' + esc(safeUrl(l.quelle.url)) + '" rel="noopener">' + esc(l.quelle.name) + "</a></li><li class=\"glass\"><span>Stand laut Quelle</span><b>" + esc(l.ohne_zustand ? "Quelle meldet keinen Zustand" : l.quelle_stand ? datum(l.quelle_stand) : l.ohne_datum ? "Quelle nennt nur den Status, kein Präparierdatum" : "nicht angegeben") + '</b></li><li class="glass"><span>Zuletzt von uns geprüft</span><b>' + esc(l.abgerufen ? datum(l.abgerufen) + " (" + alter(l.abgerufen) + ")" : "noch nie") + "</b></li>" +
       (l.auch_bei && l.auch_bei.length ? '<li class="glass"><span>Auch gemeldet von</span><span>' + l.auch_bei.map(function (a) {
         /* D18: weicht die verdeckte Quelle ab, steht ihr Status dabei; es zaehlt die oben gezeigte, genauere Quelle */
@@ -1984,7 +1998,7 @@ function lmNeu(m) {
   if (alt) alt.replaceWith(liste); else el.insertBefore(liste, el.firstChild);
 }
 /* Schnittstelle fuer weitere Seiten-Skripte (statistik.js), damit app.js klein bleibt */
-var LB = window.LB = {S: S, view: view, esc: esc, zahl: zahl, holeJson: holeJson, gruppen: gruppen, queryStr: queryStr, seiten: {}, mache: mache, empfehlung: empfehlung};
+var LB = window.LB = {S: S, view: view, esc: esc, zahl: zahl, holeJson: holeJson, gruppen: gruppen, queryStr: queryStr, seiten: {}, mache: mache, empfehlung: empfehlung, feldHtml: feldHtml};
 
 /* ---------- U41: Offline-Hinweis ---------- */
 function netzZeigen() {
