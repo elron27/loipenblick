@@ -148,11 +148,17 @@ function uebernimm() {
   mache(alle);
   if (S.demo) demoAnwenden();
 }
+/* Eine fehlende Regionsdatei nimmt die uebrigen nicht mit; erst wenn keine einzige kommt, ist es ein Fehler */
 function holeRegionen(liste) {
+  var fehler = null;
   return Promise.all(liste.map(function (r) { return holeJson(r.datei).then(function (d) {
     d.gebiete.forEach(function (g) { g.region = d.region.slug; g.region_name = d.region.name; });
     return d;
-  }); }));
+  }).catch(function (e) { fehler = e; return null; }); })).then(function (alle) {
+    var da = alle.filter(Boolean);
+    if (fehler && !da.length) throw fehler;
+    return {regionen: da, fehler: fehler};
+  });
 }
 function laden() {
   var nr = ++ladung;
@@ -164,21 +170,25 @@ function laden() {
         .sort(function (a, b) { return a.d - b.d; }).filter(function (x, i) { return i < NAH_REGIONEN || x.d <= NAH_REGIONEN_KM; }).map(function (x) { return x.r; });
       rest = idx.regionen.filter(function (r) { return nah.indexOf(r) < 0; });
     }
-    return holeRegionen(nah).then(function (regs) {
+    return holeRegionen(nah).then(function (erg) {
       if (nr !== ladung) return;
-      S.regionen = {}; regs.forEach(function (d) { S.regionen[d.region.slug] = d; });
+      S.regionen = {}; erg.regionen.forEach(function (d) { S.regionen[d.region.slug] = d; });
       try { if (q.demo === "1") sessionStorage.setItem("demo", "1"); if (q.demo === "0") sessionStorage.removeItem("demo"); S.demo = sessionStorage.getItem("demo") === "1"; } catch (e) { S.demo = q.demo === "1"; }
-      S.teil = rest.length > 0; S.restFehler = false;
+      if (!idx.testversion) S.demo = false; // Beispielwerte nur auf der Testseite
+      S.teil = rest.length > 0; S.restFehler = !!erg.fehler;
       uebernimm();
       var gespeichert = speicher("ort");
       S.ortGeraten = !ortAusName(q.ort) && !gespeichert;
       S.ort = ortAusName(q.ort) || gespeichert || ortAusName(S.idx.standardort) || S.idx.standard_ort || (S.gebiete[0] && {name: S.gebiete[0].name, lat: S.gebiete[0].lat, lon: S.gebiete[0].lon});
       S.rest = rest.length ? holeRegionen(rest).then(function (mehr) {
         if (nr !== ladung) return;
-        mehr.forEach(function (d) { S.regionen[d.region.slug] = d; });
+        if (mehr.fehler) S.restFehler = true;
+        mehr.regionen.forEach(function (d) { S.regionen[d.region.slug] = d; });
         S.teil = false; uebernimm(); standZeigen(); route(true);
         var s = document.getElementById("q"); if (s && s.value && document.activeElement === s) s.dispatchEvent(new Event("input"));
+        if (mehr.fehler) datenFehler(mehr.fehler);
       }).catch(function (e) { if (nr === ladung) { S.teil = false; S.restFehler = true; route(true); datenFehler(e); } }) : null;
+      if (erg.fehler) datenFehler(erg.fehler);
     });
   });
 }
@@ -199,10 +209,12 @@ function ortAusName(n) {
 }
 
 /* ---------- Filter, Sortierung, URL (U2, U3, U4, U16, U24) ---------- */
+/* Ein beschaedigter Link (einzelnes "%") darf die Seite nicht leer lassen */
+function entschluesseln(t) { try { return decodeURIComponent(t); } catch (e) { return t; } }
 function parseQuery(h) {
   var i = h.indexOf("?"), q = {};
   if (i < 0) return q;
-  h.slice(i + 1).split("&").forEach(function (p) { var kv = p.split("="); if (kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/\+/g, " ")); });
+  h.slice(i + 1).split("&").forEach(function (p) { var kv = p.split("="); if (kv[0]) q[entschluesseln(kv[0])] = entschluesseln((kv[1] || "").replace(/\+/g, " ")); });
   return q;
 }
 function pfad(h) { var p = h.replace(/^#/, ""); var i = p.indexOf("?"); return i < 0 ? p : p.slice(0, i); }
@@ -2098,8 +2110,8 @@ function zaehlen(p) {
   if (["heute", "karte", "loipen", "gebiet", "loipe", "statistik", "abdeckung", "meine"].indexOf(seite) < 0) seite = "sonst";
   var d = new FormData();
   d.append("s", seite);
-  if (seite === "gebiet") d.append("g", decodeURIComponent(p.slice(8)));
-  if (seite === "loipe") d.append("l", decodeURIComponent(p.slice(7)));
+  if (seite === "gebiet") d.append("g", entschluesseln(p.slice(8)));
+  if (seite === "loipe") d.append("l", entschluesseln(p.slice(7)));
   if (!eingestiegen) {  /* nur beim ersten Aufruf je Seitenladen: woher (nur der Name der Seite) und welches Geraet */
     eingestiegen = true;
     var r = "", intern = false;
@@ -2130,7 +2142,7 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 window.addEventListener("scroll", function () { if (aktHash != null && aktHash === location.hash) POS[aktHash] = window.scrollY; }, {passive: true});
 /* still: nachgeladene Regionen, die Ansicht bleibt fuer den Nutzer dieselbe */
 function nahDa(p) {
-  var t = p.split("/"), id = decodeURIComponent(t[2] || "");
+  var t = p.split("/"), id = entschluesseln(t[2] || "");
   return t[1] === "loipe" ? S.loipen.some(function (l) { return String(l.id) === id; }) : t[1] === "gebiet" ? S.gebiete.some(function (g) { return g.slug === id; }) : false;
 }
 function route(still) {
@@ -2141,7 +2153,7 @@ function route(still) {
   if (still && /^\/(loipe|gebiet)\//.test(p)) return;
   var tab = p.indexOf("/karte") === 0 ? "karte" : p === "/statistik" ? "statistik" : p.indexOf("/loipen") === 0 || p === "/meine" || p.indexOf("/loipe/") === 0 || p.indexOf("/gebiet/") === 0 ? "loipen" : "heute";
   document.querySelectorAll(".tabs a").forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  if (q.demo && (q.demo === "1") !== S.demo) { location.reload(); return; }
+  if (q.demo && S.idx.testversion && (q.demo === "1") !== S.demo) { location.reload(); return; }
   filterMerken(p, q);
   var bleibt = p === letzterPfad, fokus = fokusMerken(), y = window.scrollY, zurueck = !!(history.state && history.state.besucht);
   kartenAbbauen();
@@ -2155,8 +2167,8 @@ function route(still) {
     else if (p === "/abdeckung") seiteAbdeckung();
     else if (p === "/meine") seiteMeine(q);
     else if (LB.seiten[p]) LB.seiten[p](q);  /* z. B. /statistik aus statistik.js */
-    else if (p.indexOf("/gebiet/") === 0) seiteGebiet(decodeURIComponent(p.slice(8)));
-    else if (p.indexOf("/loipe/") === 0) seiteLoipe(decodeURIComponent(p.slice(7)));
+    else if (p.indexOf("/gebiet/") === 0) seiteGebiet(entschluesseln(p.slice(8)));
+    else if (p.indexOf("/loipe/") === 0) seiteLoipe(entschluesseln(p.slice(7)));
     else seiteHeute(q);
   } catch (e) { ansichtFehler(e); }
   if (p === "/" && (installAngebot || istIos()) && !alsApp() && !document.getElementById("app-hinweis")) { var ih = installHinweis(false); if (ih) view.insertAdjacentHTML("afterbegin", ih); }
@@ -2218,7 +2230,7 @@ function start() {
     gpsBeimStart(parseQuery(location.hash));
     /* Suchfeld der statischen Seiten (/<gebiet>/<loipe>/): "./?suche=Text" fuellt das Feld und zeigt die Vorschlaege */
     var such = /[?&]suche=([^&#]*)/.exec(location.search);
-    if (such) { var qf = document.getElementById("q"); qf.value = decodeURIComponent(such[1].replace(/\+/g, " ")); qf.dispatchEvent(new Event("input")); qf.focus(); }
+    if (such) { var qf = document.getElementById("q"); qf.value = entschluesseln(such[1].replace(/\+/g, " ")); qf.dispatchEvent(new Event("input")); qf.focus(); }
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
   }).catch(function (e) {
     view.innerHTML = '<p class="leer glass">Die Daten konnten nicht geladen werden (' + esc(e.message) + "). Bitte später noch einmal versuchen.</p>";

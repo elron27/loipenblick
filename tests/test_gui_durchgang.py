@@ -233,3 +233,54 @@ def test_startseite_tippen_im_tal_zeigt_den_ort(oeffne):
     assert p.evaluate("document.activeElement.dataset.ort") == slug  # Fokus bleibt am Kopf
     p.locator(f".sky a[data-ort='{bester}'] .kopf").click()
     p.wait_for_selector(f"#ortpanel[data-ort='{bester}'] .marke")
+
+
+def _region_fehlt(*welche):
+    """Diese Regionsdateien antworten mit 404 (welche = Stellen in der Liste der Regionen nach Entfernung vom Ort)."""
+    def vorher(page):
+        page.route(re.compile(r"/daten/(" + "|".join(welche) + r")(\.[0-9a-f]+)?\.json"), lambda r: r.fulfill(status=404, body=""))
+    return vorher
+
+
+@pytest.mark.parametrize("fehlt", ["tegernseer-tal", "tessin"])  # nahe Region (erster Schritt), ferne Region (zweiter Schritt)
+def test_fehlende_regionsdatei_nimmt_die_anderen_nicht_mit(oeffne, basis, fehlt):  # noqa: F811
+    slugs = [r["slug"] for r in json.loads((basis.ordner / "daten.json").read_text())["regionen"]]
+    assert fehlt in slugs
+    p = oeffne("#/loipen", vorher=_region_fehlt(fehlt))
+    assert sorted(p.evaluate("Object.keys(LB.S.regionen)")) == sorted(s for s in slugs if s != fehlt)
+    assert p.locator("#view tbody tr").count() > 0
+    assert "ein Teil der Gebiete ließ sich nicht laden" in p.locator("#view").inner_text()
+
+
+def test_ohne_jede_regionsdatei_erscheint_die_fehlermeldung(browser, basis):  # noqa: F811
+    ctx = browser.new_context(locale="de-DE", service_workers="block")
+    page = ctx.new_page()
+    _region_fehlt("[^/]+")(page)
+    page.goto(f"{basis}/#/")
+    page.wait_for_selector("#view .leer")
+    assert "konnten nicht geladen werden" in page.locator("#view").inner_text()
+    ctx.close()
+
+
+@pytest.mark.parametrize("pfad", ["#/loipen?text=100%", "#/gebiet/50%", "#/loipe/50%", "?suche=100%#/"])
+def test_beschaedigter_link_laesst_die_seite_nicht_leer(oeffne, pfad):
+    p = oeffne(pfad)
+    assert p.locator("#ansicht-fehler").count() == 0
+    assert "nicht geladen" not in p.locator("#view").inner_text()
+
+
+def test_beispielwerte_nur_auf_der_testseite(oeffne, basis):  # noqa: F811
+    daten = json.loads((basis.ordner / "daten.json").read_text())
+    assert daten["testversion"] is True
+    daten["testversion"] = False
+
+    def oeffentlich(page):
+        page.route(re.compile(r"/daten\.json"), lambda r: r.fulfill(json=daten))
+
+    p = oeffne("#/loipen?demo=1", vorher=oeffentlich)
+    r0 = p.evaluate("performance.getEntriesByType('navigation').length && performance.timeOrigin")
+    p.wait_for_timeout(500)
+    assert p.evaluate("performance.timeOrigin") == r0  # keine Neulade-Schleife
+    assert p.evaluate("LB.S.demo") is False
+    assert p.locator(".demo").count() == 0
+    assert oeffne("#/loipen?demo=1").evaluate("LB.S.demo") is True
