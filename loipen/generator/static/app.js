@@ -1441,8 +1441,8 @@ function seiteAbdeckung() {
   gruppen().forEach(function (gr) {
     h += '<h2 class="sec">' + esc(gr.name) + '</h2><ul class="abd">' + gr.regionen.map(function (r) {
       var a = zeilen[r.name] || {}, n = a.angebunden || 0, auf = je[r.slug] || 0, mehr = r.gebiete > 1;
-      var satz = !n ? (mehr ? "Keines der " + r.gebiete + " Gebiete meldet" : "Das Gebiet meldet nicht") + (mehr ? "" : ",") + (mehr ? ", ob die Loipen offen sind." : " ob die Loipen offen sind.")
-        : (!mehr ? "Das Gebiet meldet" : n === r.gebiete ? "Alle " + n + " Gebiete melden" : n + " von " + r.gebiete + " Gebieten " + (n === 1 ? "meldet" : "melden")) + ", ob die Loipen offen sind. " +
+      var satz = !n ? (mehr ? "Keines der " + r.gebiete + " Gebiete meldet" : "Das Gebiet meldet nicht") + ", ob die Loipen offen sind."
+        : (!mehr ? "Das Gebiet meldet" : n === r.gebiete ? (n === 2 ? "Beide" : "Alle " + n) + " Gebiete melden" : n + " von " + r.gebiete + " Gebieten " + (n === 1 ? "meldet" : "melden")) + ", ob die Loipen offen sind. " +
           (!mehr ? (auf ? "Heute ist dort etwas offen." : "Heute ist dort nichts offen.") : auf ? "Heute ist in " + auf + (auf === 1 ? " Gebiet" : " Gebieten") + " etwas offen." : "Heute ist nirgends etwas offen.");
       return '<li><a href="#/loipen?region=' + esc(r.slug) + '">' + esc(r.name) + "</a><span>" + satz + "</span></li>";
     }).join("") + "</ul>";

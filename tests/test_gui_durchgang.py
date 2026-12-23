@@ -185,7 +185,8 @@ def test_loipenseite_stand_wetter_und_verlauf_mit_tagen(oeffne):
     karte, verlauf = p.locator(".kartehist > div").nth(0).bounding_box(), p.locator(".kartehist > div").nth(1).bounding_box()
     assert verlauf["x"] > karte["x"] + karte["width"] - 1  # am Rechner nebeneinander
     # Verlauf etwa so hoch wie die Karte, Tage untereinander, der neueste oben; Schnee und Wetter erst unter den Loipendaten (Stefan 23.12.)
-    hoehe_karte, hoehe_verlauf = p.locator("#minimap").bounding_box()["height"], verlauf["height"]
+    liste = p.locator(".hist").bounding_box()
+    hoehe_karte, hoehe_verlauf = p.locator("#minimap").bounding_box()["height"], liste["y"] + liste["height"] - verlauf["y"]
     assert abs(hoehe_karte - hoehe_verlauf) < 40
     tage = p.locator(".hist span").evaluate_all("els => els.map(e => e.getBoundingClientRect().top)")
     assert tage == sorted(tage, reverse=True) and len(set(tage)) == 14
