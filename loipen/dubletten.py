@@ -37,6 +37,8 @@ KENNUNG_NAH_KM = 0.5
 KENNUNG_LAENGE_ANTEIL = 0.2
 SELBE_QUELLE_GEBIET_KM = 3.0
 NAME_OHNE_NUMMER_AB = 3  # so viele Woerter muss ein Name haben, damit er trotz anderer Nummer zaehlt
+# P24 AK 5: Teilstueck von Ort zu Ort ("Binta Pub – Hotel Tyrol"), nur dann entscheidet der Name statt der Nummer
+VON_BIS = re.compile(r"[^\W\d_]{3,}[^–-]*\s[–-]\s+[^\W\d_]{3,}")
 NUMMER = re.compile(r"(nr)?\d+[a-z]?")  # "nr1", "2", "8a"
 # Loipennummern der Verbaende ("P4", "SC3a", "KU1"): im selben Gebiet eindeutig (P22)
 KENNUNG = re.compile(r"[a-z]{1,2}\d{1,2}[a-z]?")
@@ -148,7 +150,8 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
             # P24 AK 5: Nummeriert ein Verband seine Teilstuecke je Quelle anders, entscheidet der ausfuehrliche Name in
             # gleicher Reihenfolge ("05 Teilstück Gsiesertal Loipe: Binta Pub – Hotel Tyrol" = "01/3 Teilstück ...")
             wa, wb = woerter(a.name, a.gebiet_name), woerter(b.name, b.gebiet_name)
-            return a.gebiet == b.gebiet and len(wa) >= NAME_OHNE_NUMMER_AB and wa == wb
+            return (a.gebiet == b.gebiet and len(wa) >= NAME_OHNE_NUMMER_AB and wa == wb
+                    and bool(VON_BIS.search(a.name) and VON_BIS.search(b.name)))
         # P24: liegen die Eintraege in verschiedenen Gebieten derselben Region, fallen beide Ortsnamen weg
         # ("25 Niederdorf - Marathonloipe" in Prags und in Niederdorf)
         orte = f"{a.gebiet_name} {b.gebiet_name}"

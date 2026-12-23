@@ -410,6 +410,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         zv = zustaende.get(versteckt) or []
         eintrag = {"quelle": v.quelle.name, "name": v.name, "url": v.source_url,
                    "status": zv[-1].status if zv else None}
+        if vom_vorwinter(v, eintrag["status"]):
+            eintrag["status"] = Status.UNBEKANNT.value  # AK 14: keine Meldung, also auch keine Abweichung
         # D18: fuehrt eine Quelle ohne Koordinaten (Seefeld), kommt die Lage von der verdeckten Loipe
         if v.lat is not None and fuehrend not in lage:
             lage[fuehrend] = (v.lat, v.lon)
@@ -426,7 +428,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             strecke[fuehrend] = (v.verlauf, v.quelle.name)
         vcfg = v.quelle.config or {}
         quer = bool(vcfg.get("querpruefung"))  # E-24: Ortsseite, die nur zum Gegenpruefen dient
-        if (eintrag["status"] == Status.GESCHLOSSEN.value and not vom_vorwinter(v, eintrag["status"])
+        if (eintrag["status"] == Status.GESCHLOSSEN.value
                 and (quer or int(vcfg.get("rang", 10)) <= plausibel.OERTLICH_BIS_RANG)
                 and v.quelle.name not in widerspruch.get(fuehrend, [])):
             widerspruch.setdefault(fuehrend, []).append(v.quelle.name)

@@ -255,7 +255,8 @@ def test_p24_gleicher_ausfuehrlicher_name_mit_anderer_nummer_ist_dieselbe_loipe(
     assert gleich(a, g("01/3 Teilstück Gsiesertal Loipe: Binta Pub – Hotel Tyrol", "odh"))
     hin, rueck = "Brückenwirt – Untersinnerhof", "Untersinnerhof – Brückenwirt"
     assert not gleich(g(f"03 Teilstück Gsiesertal Loipe: {hin}", "dns"), g(f"01/12 Teilstück Gsiesertal Loipe: {rueck}", "odh"))
-    # kurze Namen: die Nummer entscheidet weiter
+    # kurze Namen und Namen ohne "von Ort zu Ort": die Nummer entscheidet weiter
+    assert not gleich(g("Panoramaloipe Runde 1 blau", "dns"), g("Panoramaloipe Runde 2 blau", "odh"))
     assert not gleich(g("1B Loipe Biathlonzentrum", "dns"), g("Loipe Biathlonzentrum 2B", "odh"))
     assert not gleich(g("13 Innichen Sessellift Haunold - Richtung Toblach (Wald)", "dns"),
                       g("13a Innichen Sessellift Haunold - Richtung Toblach (Wiese)", "odh"))
@@ -289,6 +290,9 @@ def test_d19_suedtirol_im_dezember_ohne_falsches_geschlossen(session, tmp_path):
     # seit dem 05.03.2026 nicht angefasst, der Verein hat in diesem Winter nur eine Loipe umgestellt
     erl = nach[("gossensass", "Pflerschtal Rundloipe Erl")]
     assert erl["status"] == "unbekannt" and erl["hinweis_titel"] == "Geschlossen gemeldet seit dem 05.03.2026"
+    # die alte Meldung des Open Data Hub steht auch nicht als "meldet dagegen geschlossen" bei der offenen Loipe
+    nacht = nach[("toblach", "01 Toblacher Nachtloipe")]
+    assert nacht["status"] == "offen" and [a["status"] for a in nacht["auch_bei"]] == ["unbekannt"]
     # Alta Badia und Eggental stellen in diesem Winter um; ihre Ortsseiten nannten am 23.12.2026 denselben Zustand
     assert nach[("alta-badia", "Loipe San Cassiano - Saré")]["status"] == "geschlossen"
     assert nach[("deutschnofen-welschnofen", "Wölflrunde")]["status"] == "geschlossen"

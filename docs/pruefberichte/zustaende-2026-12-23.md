@@ -26,6 +26,10 @@ Geprüft von Merle, Stand der Seite 23.12.2026, 22:06 Uhr (2.988 Loipen: 2.174 g
 - **Neue Regel (D19 AK 14):** Ein „geschlossen“ vom letzten Winter zählt von Dezember bis April nur, wenn der Betreiber in diesem Winter mindestens zwei Loipen im Gebiet umgestellt hat. Sonst gilt es wie „keine Meldung“. Am 23.12. trifft das 43 Loipen: 32 bleiben wegen 0 cm Schnee geschlossen, 11 ohne Schneemessung werden grau (10 in Südtirol, 1 am Simplon). Alta Badia und Eggental (je zwei Umstellungen) bleiben geschlossen; ihre Ortsseiten zeigten am 23.12. denselben Zustand. Diese Seiten könnten dieselben Daten nutzen, sind also kein ganz unabhängiger Beleg.
 - **„Offen“ aus diesem Winter stimmt.** 38 von 39 Meldungen bestätigt Dolomiti NordicSki, auch wenn sie älter als eine Woche sind. Beispiel Rundloipe Ridnauntal (Stand 04.12.): ratschings.info nennt sie am 23.12. um 15:43 Uhr präpariert. D19 AK 11 bleibt deshalb.
 
+## Prüfung durch ein zweites Modell
+
+Sonnet fand drei kleinere Lücken, alle behoben und getestet: ein wirkungsloser Filter „geschlossen“ bei wenigen offenen Loipen (tirol.at), die Namensregel gilt nur für Teilstücke von Ort zu Ort, und eine Meldung vom letzten Winter steht nicht mehr als „meldet dagegen geschlossen“ bei einer offenen Loipe.
+
 ## Offen
 
 - Moasloipe Nauders: tirol.at nennt sie teilweise geöffnet, nauders.com „in Vorbereitung“. Die Seite zeigt sie geschlossen, bis die Ortsseite sie freigibt.

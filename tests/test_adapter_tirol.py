@@ -1,6 +1,8 @@
 """Adapter D: Landesportal tirol.at. P14, P18, U30 (Adapterseite), Schnappschuss 12.11.2026."""
 
 import copy
+import html
+import json
 
 import pytest
 
@@ -271,7 +273,7 @@ def test_wirkungsloser_offen_filter_macht_nicht_alles_offen():
     e = TirolAtAdapter(uhr=lambda: 0).run(Q["base_url"], konfig(details_pro_lauf=0), OhneFilter())
     assert len(e.loipen) > 100 and {d.status for d in e.loipen} == {Status.UNBEKANNT}
     assert not e.vollstaendig  # der Ablauf behaelt dann den letzten bekannten Zustand (B28)
-    assert any("Filter für geöffnete Loipen wirkt nicht" in w for w in e.warnungen)
+    assert any("Filter nach Zustand wirkt nicht" in w for w in e.warnungen)
 
 
 WINTER = {f"aktivitaeten/sport/langlaufen/loipen{q}": f"2026-12-23/{datei}.html" for q, datei in (
@@ -306,3 +308,15 @@ def test_wirkungsloser_filter_fuer_geschlossene_wird_erkannt():
     alle = fetcher().seite("2026-12-23/loipen.html")
     erg = winterlauf({"aktivitaeten/sport/langlaufen/loipen?addressbaseOpened%5B209%5D%5B%5D=CLOSED": alle})
     assert not erg.vollstaendig and {l.status for l in erg.loipen} == {Status.UNBEKANNT}
+
+
+@pytest.mark.req("B28")
+def test_wirkungsloser_filter_fuer_geschlossene_wird_auch_bei_wenigen_offenen_erkannt():
+    """Saisonanfang: nur eine Loipe teilweise offen, der Filter "geschlossen" liefert trotzdem alle (Review PR 308)."""
+    alle = fetcher().seite("2026-12-23/loipen.html")
+    leer = fetcher().seite("2026-11-13/loipen_teilweise_abgeleitet.html")
+    assert not marker(leer)
+    eine = json.dumps([marker(alle)[0]])
+    basis = "aktivitaeten/sport/langlaufen/loipen?addressbaseOpened%5B209%5D%5B%5D="
+    f = winterlauf({basis + "CLOSED": alle, basis + "OPEN": leer, basis + "PARTIALLY_OPEN": leer.replace("[]", html.escape(eine))})
+    assert not f.vollstaendig and {l.status for l in f.loipen} == {Status.UNBEKANNT}

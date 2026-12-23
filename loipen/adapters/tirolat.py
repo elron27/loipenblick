@@ -280,13 +280,14 @@ class TirolAtAdapter:
         offen, teil, zu = ({m["ident"] for m in marker(s)} for s in (offen_seite, teil_seite, zu_seite))
         kennungen = {m["ident"] for m in alle if m.get("ident")}
         doppelt = len(offen & teil | offen & zu | teil & zu)
+        # Stehen alle Loipen unter "geschlossen", obwohl einige offen sind, wirkt dieser Filter nicht (auch bei wenigen offenen)
         filter_defekt = (len(kennungen) >= FILTER_VERDACHT_AB
                          and (len((offen | teil) & kennungen) >= FILTER_VERDACHT_ANTEIL * len(kennungen)
-                              or doppelt > FILTER_DOPPELT_MAX))
+                              or doppelt > FILTER_DOPPELT_MAX or (bool(offen | teil) and kennungen <= zu)))
         if filter_defekt:
             ergebnis.vollstaendig = False  # B28: der letzte bekannte Zustand bleibt stehen
             ergebnis.warnungen.append(
-                f"Filter für geöffnete Loipen wirkt nicht ({len((offen | teil) & kennungen)} von {len(kennungen)} offen "
+                f"Filter nach Zustand wirkt nicht ({len((offen | teil) & kennungen)} von {len(kennungen)} offen "
                 f"oder teilweise offen, {doppelt} in zwei Listen), Status nicht übernommen")
         # Listeneintraege: erste Seite der Gesamtliste und alle Seiten der geoeffneten Loipen
         aus_liste = {**listen_daten(liste), **listen_daten(zu_seite), **listen_daten(teil_seite), **listen_daten(offen_seite)}
@@ -342,7 +343,7 @@ class TirolAtAdapter:
             else:
                 d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: kein Zustand angegeben"
             if filter_defekt:
-                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter für geöffnete Loipen wirkt nicht"
+                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter nach Zustand wirkt nicht"
             self._liste(d, aus_liste.get(m["ident"]))
             if config.get("verlauf_datei") and (v := gespeicherte_verlaeufe(config["verlauf_datei"]).get(m["ident"])):
                 d.verlauf = [tuple(p) for p in v]
