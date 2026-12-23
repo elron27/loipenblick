@@ -472,7 +472,7 @@ function talWischen(zeig, wahl) {
    Schnee, Regen aus der Vorhersage), am Handy bleibt er ruhig ohne Sonne und Wolken. Sanfte Huegel, keine Gipfel. Er steht beim
    Wischen still. Im dunklen Modus stehen dort Mond und Sterne, das schaltet app.css um. frei = Breite der Ueberschrift. */
 function wolke(x, y, s, o) { return '<path class="h-wo" opacity="' + o + '" transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + s + ')" d="M8 30h86a15 15 0 0 0 1-30 13 13 0 0 0-11-2A24 24 0 0 0 40-12 19 19 0 0 0 20 4 13 13 0 0 0 8 30z"/>'; }
-function himmel(H, schmal, wx, frei) {
+function himmel(H, schmal, wx, frei, relief) {
   var W = TALB, q = schmal ? .62 : 1, sx = W * (schmal ? .88 : .8), sy = H - (schmal ? 175 : 245), mr = 16, z = 77, sterne = "", oben = "";
   var klar = wx === "sonne" || wx === "wolkig", trueb = !schmal && !!wx && !klar;
   function zufall() { z = (z * 16807) % 2147483647; return z / 2147483647; }  /* fester Startwert: der Himmel sieht immer gleich aus */
@@ -489,11 +489,23 @@ function himmel(H, schmal, wx, frei) {
   function verlauf(id, farbe) { return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--' + farbe + ')"/><stop offset="1" stop-color="var(--h-dunst)"/></linearGradient>'; }
   /* Drei Huegelketten, jede bleibt unter der dahinter (weiches Maximum) */
   function unter(vorher, y) { return Math.log(Math.exp(vorher / 9) + Math.exp(y / 9)) * 9; }
-  function a(x) { x /= q; return H * .55 - H * .075 * Math.sin(x / 210 + 2.2) - H * .035 * Math.sin(x / 97 + .4); }
-  function b(x) { var u = x / q; return unter(a(x) + 16, H * .68 - H * .07 * Math.sin(u / 165 + .3) - H * .03 * Math.sin(u / 71 + 1.1)); }
-  function c(x) { var u = x / q; return unter(b(x) + 14, H * .79 - H * .055 * Math.sin(u / 140 + 4.1) - H * .02 * Math.sin(u / 59)); }
+  /* Je bergiger die Gegend (Hoehenspanne im Umkreis, relief_m), desto hoeher und steiler die hinteren Ketten: Schwarzwald und
+     Alpenvorland bleiben Huegel, Achensee und Schweiz werden Berge mit runden Kuppen, keine Zacken (Stefan 23.12.) */
+  var berg = Math.max(0, Math.min(1, ((relief == null ? 500 : relief) - 450) / 1100)), flach = Math.min(1, .45 + (relief == null ? 500 : relief) / 900);
+  /* Bergkette aus einzelnen Gipfeln mit runder Kuppe; Hoehe 0 bis 1 ueber dem Tal, dazwischen weiche Sattel */
+  function berge(abstand, start) {
+    var g = [], n = start;
+    function wert() { n = (n * 16807) % 2147483647; return n / 2147483647; }
+    for (var m = -abstand * wert(); m < W / q + abstand; m += abstand * (.6 + .7 * wert())) g.push([m, .38 + .62 * wert(), abstand * (.62 + .3 * wert())]);
+    return function (x) { return Math.log(g.reduce(function (z, k) { var d = (x - k[0]) / k[2]; return z + Math.exp(14 * (k[1] - Math.sqrt(d * d + .009) * .95)); }, 1)) / 14; };
+  }
+  var hinten = berge(210, 90125), vorn = berge(150, 2112);
+  function kette(welle, gipfel) { return (1 - berg) * flach * welle + berg * gipfel; }
+  function a(x) { x /= q; return H * (.55 + .1 * berg) - H * kette(.075 * Math.sin(x / 210 + 2.2) + .035 * Math.sin(x / 97 + .4), .34 * hinten(x)); }
+  function b(x) { var u = x / q; return unter(a(x) + 16 * (1 - .6 * berg), H * (.68 + .06 * berg) - H * kette(.07 * Math.sin(u / 165 + .3) + .03 * Math.sin(u / 71 + 1.1), .2 * vorn(u))); }
+  function c(x) { var u = x / q; return unter(b(x) + 14, H * .79 - H * flach * (.055 * Math.sin(u / 140 + 4.1) + .02 * Math.sin(u / 59))); }
   function huegel(id, f) { var d = "M0 " + H; for (var x = 0; x <= W + 6; x += 6) d += "L" + x + " " + f(x).toFixed(1); return '<path fill="url(#' + id + ')" d="' + d + "V" + H + 'z"/>'; }
-  return '<svg class="himmel' + (trueb ? " trueb" : "") + '" data-wetter="' + esc(schmal ? "" : wx || "") + '" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 ' + W + " " + H + '"><defs><linearGradient id="h-luft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--h-1)"/><stop offset=".34" stop-color="var(--h-2)"/><stop offset=".66" stop-color="var(--h-3)"/></linearGradient>' +
+  return '<svg class="himmel' + (trueb ? " trueb" : "") + '" data-relief="' + (relief == null ? "" : Math.round(relief)) + '" data-wetter="' + esc(schmal ? "" : wx || "") + '" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 ' + W + " " + H + '"><defs><linearGradient id="h-luft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--h-1)"/><stop offset=".34" stop-color="var(--h-2)"/><stop offset=".66" stop-color="var(--h-3)"/></linearGradient>' +
     verlauf("h-a", "h-hu1") + verlauf("h-b", "h-hu2") + verlauf("h-c", "h-hu3") + '<radialGradient id="h-sch"><stop offset="0" stop-color="var(--h-schein)" stop-opacity=".95"/><stop offset=".2" stop-color="var(--h-schein)" stop-opacity=".6"/><stop offset="1" stop-color="var(--h-schein)" stop-opacity="0"/></radialGradient></defs>' +
     '<rect width="' + W + '" height="' + H + '" fill="url(#h-luft)"/>' + sterne + '<circle cx="' + sx + '" cy="' + sy + '" r="' + (schmal ? 95 : 170) + '" fill="url(#h-sch)"' + (trueb ? ' opacity=".5"' : "") + "/>" +
     huegel("h-a", a) + huegel("h-b", b) + huegel("h-c", c) + oben + "</svg>";
@@ -654,9 +666,13 @@ function seiteHeute(q) {
   var anzahl = S.teil ? kz.befahrbar : offene.length;
   var zahlLink = '<a class="btn" id="k-offen" href="#/loipen?offen=1&amp;sort=entfernung"><span>' + (anzahl == null ? "Alle" : "<b>" + anzahl + "</b>") + (anzahl == null ? " befahrbaren Loipen" : " befahrbare Loipen") + "</span></a>";
   var sonder = S.teil ? kz.sonder_offen : S.loipen.filter(function (l) { return l.sonder && offenGemeldet(l); }).length;  /* U44 AK 2 */
+  /* Wie bergig: Mittel aus dem naechsten Ort und dem mittleren aller gezeigten Orte. Tippen auf einen Ort aendert die Berge nicht. */
+  var hs = zeig.map(function (g) { return g.relief_m; }).filter(function (r) { return r != null; }), nahR = zeig[0] && zeig[0].relief_m;
+  var relief = hs.length ? hs.sort(function (a, b) { return a - b; })[Math.floor(hs.length / 2)] : null;
+  if (nahR != null) relief = (relief + nahR) / 2;
   var oben = talKopf(wahl, o, e, schmal), platz = talPlatz(oben, schmal), wx = wetterAm(wahl || zeig[0], 0); TALH += platz.mehr;
   var h = '<div class="heute">' + (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") +
-    '<section class="sky">' + himmel(TALH, schmal, wx && wx.symbol, platz.breit) + '<div class="scr">' + talprofil(zeig, wahl, schmal) + '</div><div class="talk" aria-live="polite">' + oben + "</div></section>" +
+    '<section class="sky">' + himmel(TALH, schmal, wx && wx.symbol, platz.breit, relief) + '<div class="scr">' + talprofil(zeig, wahl, schmal) + '</div><div class="talk" aria-live="polite">' + oben + "</div></section>" +
     legende(zeig.reduce(function (z, g) { z[gebietStatus(g)] = 1; return z; }, {})) +
     (wahl ? ortPanel(wahl, e, zahlLink) : "") + (S.ortGeraten ? ortFrageHtml(o, zahlLink, !!wahl) : "") + meineKurz();
   var wetterOrt = wahl || nah[0];

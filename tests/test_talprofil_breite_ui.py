@@ -137,6 +137,30 @@ def test_ueberschrift_steht_frei_im_himmel(browser, basis, breite):
     assert r == {"titel": "Hohenbogen, Furth im Wald und Waldmünchen", "raus": False, "treffer": 0}
 
 
+KETTE = """r => { LB.S.gebiete.forEach(g => { g.relief_m = r; }); LB.S.heuteHtml = null; dispatchEvent(new Event('hashchange')); }"""
+KAMM = """() => { const y = document.querySelector('.himmel path[fill="url(#h-a)"]').getAttribute('d').match(/L\\S+ (\\S+?)(?=L|V)/g).map(t => +t.split(' ')[1]);
+  let knick = 0; for (let i = 1; i < y.length - 1; i++) knick = Math.max(knick, Math.abs(y[i - 1] - 2 * y[i] + y[i + 1]));
+  let steil = 0; for (let i = 1; i < y.length; i++) steil = Math.max(steil, Math.abs(y[i] - y[i - 1]) / 6);
+  return {oben: Math.min(...y), steil, knick, n: y.length}; }"""
+
+
+@pytest.mark.req("U54", ak=9)
+@pytest.mark.parametrize("breite", [390, 1440])
+def test_berge_je_nach_gegend(browser, basis, breite):
+    ctx, p, _ = _lade(browser, basis, breite, 850, handy=breite < 700)
+    r = {}
+    for relief in (200, 550, 1000, 1400):
+        p.evaluate(KETTE, relief)
+        p.wait_for_function("r => document.querySelector('.himmel').dataset.relief === String(r)", arg=relief)
+        r[relief] = p.evaluate(KAMM)
+    ctx.close()
+    assert all(x["n"] > 50 for x in r.values()), r
+    werte = [r[k] for k in sorted(r)]
+    assert all(a["oben"] > b["oben"] for a, b in zip(werte, werte[1:])), r  # bergiger = hoeher (kleineres y)
+    assert all(a["steil"] < b["steil"] for a, b in zip(werte, werte[1:])) and r[1400]["steil"] > 2 * r[200]["steil"], r  # und steiler
+    assert all(x["knick"] < 6 for x in r.values()), r  # runde Kuppen, keine Zacken
+
+
 def test_screenshots(browser, basis):
     ziel = os.environ.get("SCREENSHOT_DIR")
     if not ziel:
