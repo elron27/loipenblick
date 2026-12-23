@@ -346,7 +346,6 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                         "geschwister": [{"name": x["name"], "pfad": l_pfad[x["id"]],
                                          "wort": WORT.get(x["status"], x["status"]), "status": x["status"]}
                                         for x in loipen if x["id"] != l["id"]][:12],
-                        "gebuehr": g.get("loipengebuehr") or {},
                         "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
                                      if n in alle_gebiete and alle_gebiete[n]["loipen"]],
                     },

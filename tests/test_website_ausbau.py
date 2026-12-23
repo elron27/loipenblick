@@ -27,6 +27,11 @@ PIXEL_7 = {"viewport": {"width": 412, "height": 839}, "device_scale_factor": 2.6
                          "Chrome/131.0.0.0 Mobile Safari/537.36"}
 
 
+def alle_zeigen(page) -> None:
+    """Die Liste zeigt 50 Loipen je Schritt (U55); fuer Aussagen ueber die ganze Liste alles aufklappen."""
+    page.evaluate("LB.S.mehr[location.hash] = 1e5; dispatchEvent(new Event('hashchange'))")
+
+
 def text(page) -> str:
     return page.locator("#view").inner_text()
 
@@ -34,6 +39,7 @@ def text(page) -> str:
 @pytest.mark.req("D16", ak=2)
 def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     seite.open("#/loipen?sort=region")
+    alle_zeigen(seite)
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
@@ -74,6 +80,7 @@ def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
 @pytest.mark.req("U30", ak=1)
 def test_u30_ohne_datum_steht_bei_letzter_praeparierung_hinten(seite):
     seite.open("#/loipen?demo=1&sort=praeparierung")
+    alle_zeigen(seite)
     ohne = ["Quelle nennt kein Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
     assert any(ohne) and not all(ohne)
     erste = ohne.index(True)
@@ -120,13 +127,13 @@ def test_d15_dublette_einmal_mit_auch_gemeldet_von(seite):
 def test_p13_abdeckung_je_region(seite):
     seite.open("#/")
     seite.get_by_role("link", name="Abdeckung und Quellen").click()
-    seite.wait_for_selector("table.tab")
-    zeilen = seite.locator("table.tab tbody tr").all_inner_texts()
+    seite.wait_for_selector(".abd")
+    zeilen = seite.locator(".abd li").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
     assert len(zeilen) == 84  # P63 Bregenzerwald, P62 Montafon; P60 Thueringer Wald, Sauerland, P61 Erzgebirge (17.12.);  Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
-    berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land")).split("\t")
-    assert berchtesgaden[1:] == ["5", "5", "1", "0", "0"]  # seit P59 mit Zustand (nur Testversion)
+    berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land"))
+    assert "Alle 5 Gebiete melden, ob die Loipen offen sind. Heute ist in 1 Gebiet etwas offen." in berchtesgaden  # seit P59 mit Zustand (nur Testversion)
     assert "Tirol Werbung (tirol.at)" in text(seite)
 
 
@@ -213,14 +220,14 @@ def test_u32_startseite_mit_750_loipen_auf_dem_handy_unter_4_s(browser, basis_75
     page.goto(url + "/#/")
     page.wait_for_selector("#view .sky")
     dauer = time.monotonic() - t0
-    assert f"{n}" in page.locator(".stat").nth(1).inner_text()
+    assert f"{n}" in page.locator("#zahlen").inner_text()
     print(f"U32: Startseite mit {n} Loipen in {dauer:.2f} s")
     assert dauer < 4.0, f"{dauer:.2f} s"  # 29.11.: Runner schwankt um 3,0 s, Grenzwert von 3 auf 4 s (Stefan)
     # Liste und Karte bleiben bedienbar
     t0 = time.monotonic()
     page.goto(url + "/#/loipen")
     page.wait_for_selector(".lp")
-    assert page.locator(".lp").count() == n
+    assert page.locator(".lp").count() == 50 and f"von {n} Loipen" in page.locator("#view").inner_text()
     assert time.monotonic() - t0 < 3.0
     assert fehler == []
     ctx.close()

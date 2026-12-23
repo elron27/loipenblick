@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Loipenblick">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="daten.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="stylesheet" href="app.css?v=__STAND__">
@@ -46,6 +47,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><strong>Alle Angaben ohne Gewähr.</strong> Die Daten stammen von den Tourismusverbänden, vom Deutschen Wetterdienst und von GeoSphere Austria (CC BY 4.0); maßgeblich ist immer die Quelle vor Ort. Die Quelle und der Stand stehen bei jeder Loipe.</p>
+    <p id="zahlen" class="fine"></p>
     <p id="stand" class="fine"></p>
     <p class="fine rechtlich"><a href="#/meine">Meine Loipen</a> · <a href="gebiete/">Alle Gebiete</a> · <a href="#/abdeckung">Abdeckung und Quellen</a> · <a href="hinweise.html">Hinweise und Betreiber</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     <p id="spenden" class="fine spenden" hidden></p>

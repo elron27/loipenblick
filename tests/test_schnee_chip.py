@@ -94,9 +94,9 @@ def startseite(browser, seiten, name):  # noqa: F811
     fehler = []
     page.on("pageerror", lambda e: fehler.append(str(e)))
     page.goto(f"{seiten}/{name}/#/?ort=Fischbachau")
-    page.wait_for_selector(".reco")
-    karte = {"titel": page.locator(".reco h2").inner_text(), "loipe": page.locator(".reco .big").inner_text(),
-             "zeile": page.locator(".reco p").inner_text(), "chip": page.locator("#reco-schnee").inner_text()}
+    page.wait_for_selector("#ortpanel")
+    karte = {"marke": page.locator("#ortpanel .marke").inner_text(), "ort": page.locator("#ortpanel h1").inner_text(), "loipe": "".join(page.locator("#reco-link b").all_inner_texts()),
+             "zeile": page.locator("#ortpanel .lage").inner_text(), "chip": page.locator("#ort-schnee").inner_text().replace("\n", " ")}
     ctx.close()
     assert fehler == []
     return karte
@@ -105,23 +105,23 @@ def startseite(browser, seiten, name):  # noqa: F811
 @pytest.mark.req("U48", ak=1)
 def test_u48_chip_zeigt_station_der_empfohlenen_loipe(browser, seiten):  # noqa: F811
     k = startseite(browser, seiten, "schnee")
-    assert k["loipe"] == "Langlaufen: Ginzling Loipe"
+    assert k["loipe"].endswith("Ginzling Loipe")
     assert "Fischbachau" not in k["chip"]
-    assert re.fullmatch(r"Schnee Station Mayrhofen: 15 cm \(\d\d\.\d\d\.\)", k["chip"]), k["chip"]
+    assert re.fullmatch(r"15 cm\s+Schnee, Mayrhofen \(\d\d\.\d\d\.\)", k["chip"]), k["chip"]
 
 
 @pytest.mark.req("U48", ak=2)
 def test_u48_ohne_messung_kein_fremder_wert(browser, seiten):  # noqa: F811
     k = startseite(browser, seiten, "ohne")
-    assert k["loipe"] == "Langlaufen: Ginzling Loipe"
-    assert k["chip"] == "Schneehöhe Mayrhofen und Hippach: keine Messung"
+    assert k["loipe"].endswith("Ginzling Loipe")
+    assert k["ort"] == "Mayrhofen und Hippach" and re.fullmatch(r"–\s+Schnee: keine Messung", k["chip"]), k
 
 
 @pytest.mark.req("U48", ak=3)
 def test_u48_weit_entfernte_empfehlung_nennt_die_entfernung(browser, seiten):  # noqa: F811
     k = startseite(browser, seiten, "schnee")
-    assert k["titel"].lower() == "nächste offene loipe"
-    assert re.fullmatch(r"Mayrhofen und Hippach · Offen · \d+ km entfernt", k["zeile"]), k["zeile"]
+    assert k["marke"] == "Nächster Ort mit offener Loipe"
+    assert re.fullmatch(r".*\d+ km entfernt · Stand .*", k["zeile"]), k["zeile"]
 
 
 @pytest.mark.req("U48", ak=1)
@@ -130,6 +130,5 @@ def test_u48_bei_0_cm_in_mayrhofen_keine_empfehlung(browser, seiten):  # noqa: F
     """Mit 0 cm an der Station Mayrhofen ist die Ginzling-Meldung unplausibel (E-23): keine Empfehlung, der
     Chip gehoert dann zum Gebiet am Standort und nennt dessen Station."""
     k = startseite(browser, seiten, "null")
-    assert k["loipe"] == "Heute keine offene Loipe"
-    assert k["titel"].lower() == "heute in deiner nähe"
-    assert k["chip"].startswith("Schnee Station Kreuth-Glashütte: 0 cm")
+    assert k["marke"] == "Heute keine offene Loipe" and k["loipe"] == ""
+    assert re.match(r"0 cm\s+Schnee, Kreuth-Glashütte", k["chip"])

@@ -15,14 +15,14 @@ BERLIN = ZoneInfo("Europe/Berlin")
 
 
 @pytest.mark.req("U5", ak=1)
-def test_u5_nur_14_tage_und_der_letzte_zustand_davor(session):
+def test_u5_nur_der_gezeigte_zeitraum_und_der_letzte_zustand_davor(session):
     lade_und_abgleichen(session)
     quelle, gebiet = session.scalar(select(Quelle).limit(1)), session.scalar(select(Gebiet).limit(1))
     loipen = [Loipe(quelle=quelle, gebiet=gebiet, source_key=k, name=k, source_url="https://x") for k in ("a", "b")]
     session.add_all(loipen)
     session.flush()
     heute = date(2026, 12, 23)
-    beginn = datetime(2026, 12, 10, 0, 0, tzinfo=BERLIN)  # erster der 14 gezeigten Tage
+    beginn = datetime(2026, 12, 3, 0, 0, tzinfo=BERLIN)  # erster der 21 gezeigten Tage
     zeiten = [beginn - timedelta(days=30), beginn - timedelta(days=5), beginn - timedelta(seconds=1), beginn,
               beginn + timedelta(days=3)]
     for i, t in enumerate(zeiten):

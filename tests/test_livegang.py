@@ -104,7 +104,7 @@ def test_online_ortssuche_erlaubt_und_in_der_datenschutzerklaerung(site):
     assert 'GEO_URL = "https://photon.komoot.io/api/"' in app
     ds = (site / "datenschutz.html").read_text(encoding="utf-8")
     assert "Ortssuche im Internet" in ds and "photon.komoot.io" in ds and "komoot betreibt" in ds
-    assert "Beim ersten Besuch fragt die Seite einmal" in ds
+    assert "nur ab, wenn du auf „Mein Standort“ tippst" in ds and "Ort … suchen" in ds
     assert "photon.komoot.io" in (site / "hinweise.html").read_text(encoding="utf-8")
 
 

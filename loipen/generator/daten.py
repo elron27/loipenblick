@@ -22,7 +22,7 @@ from loipen.wetter import gebiet_position, schnee_uebersicht
 
 BERLIN = ZoneInfo("Europe/Berlin")
 VERALTET_STUNDEN = 48  # U6
-HISTORIE_TAGE = 14  # U5
+HISTORIE_TAGE = 21  # U5: drei Wochen als Kalender (Stefan 23.12.)
 UEBERREGIONAL_AB_RANG = 3  # P22 AK 3: ab diesem Rang ist eine Quelle ein ueberregionales Portal
 LAND_REIHENFOLGE = {"DE": 0, "AT": 1, "IT": 2, "CH": 3, "LI": 4}
 
@@ -46,7 +46,7 @@ def _abruf_iso(dt: datetime | None) -> str | None:
 
 
 def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
-    """Status am Ende jedes der letzten 14 Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
+    """Status am Ende jedes der letzten HISTORIE_TAGE Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
     verlauf = []
     for i in range(HISTORIE_TAGE - 1, -1, -1):
         tag = heute - timedelta(days=i)
@@ -268,6 +268,28 @@ def _mitte(gebiete: list[dict]) -> list[float] | None:
     if not punkte:
         return None
     return [round(sum(p[0] for p in punkte) / len(punkte), 3), round(sum(p[1] for p in punkte) / len(punkte), 3)]
+
+
+def _standard_ort(name: str | None, orte: list[dict], regionen: dict[str, dict]) -> dict | None:
+    """Koordinaten des Standard-Orts im Index: Die Seite laedt damit zuerst die Regionen in seiner Naehe, statt alle
+    Regionsdateien abzuwarten (GUI-Durchgang 22.12.2026, Befund 28)."""
+    kandidaten = [*orte, *(g for r in regionen.values() for g in r["gebiete"])]
+    for ort in kandidaten:
+        if name and ort["name"] == name and ort.get("lat") is not None:
+            return {"name": name, "lat": ort["lat"], "lon": ort["lon"]}
+    return None
+
+
+def _befahrbar(regionen: dict[str, dict]) -> int:
+    """Befahrbare Loipen wie auf der Startseite: offen oder eingeschraenkt, ohne Sonderloipen (app.js befahrbar)."""
+    return sum(1 for r in regionen.values() for g in r["gebiete"] for l in g["loipen"]
+               if l["status"] in ("offen", "eingeschraenkt") and not l.get("sonder"))
+
+
+def _sonder_offen(regionen: dict[str, dict]) -> int:
+    """Offene Sonderloipen, die die Startseite getrennt nennt (U44 AK 2)."""
+    return sum(1 for r in regionen.values() for g in r["gebiete"] for l in g["loipen"]
+               if l["status"] in ("offen", "eingeschraenkt") and l.get("sonder"))
 
 
 def sichtbar(quelle: Quelle, oeffentlich: bool) -> bool:
@@ -665,6 +687,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         ],
         "orte": orte,
         "standardort": standard,
+        "standard_ort": _standard_ort(standard, orte, regionen),
         "quellen": [
             {"key": q.key, "name": q.name, "status": q.last_status, "letzter_lauf": _iso(q.last_run_at),
              "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": _stoerung(q)}
@@ -684,7 +707,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "testversion": not oeffentlich,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
                        "veraltet": veraltet, "unplausibel": len(unplausibel),
-                       "ohne_meldung": len(ohne_meldung), **kennzahl},
+                       "ohne_meldung": len(ohne_meldung), "befahrbar": _befahrbar(regionen),
+                       "sonder_offen": _sonder_offen(regionen), **kennzahl},
     }
     return {"index": index, "regionen": nur_weblinks(regionen), "strecken": strecken, "verdeckt": verdeckt,
             "unplausibel": sorted(unplausibel_ids)}

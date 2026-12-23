@@ -115,6 +115,10 @@ def test_u44_sonderloipen_am_namen_erkannt(name, art):
 
 # ---------- Oberflaeche ----------
 
+def _alle_zeigen(seite) -> None:
+    seite.evaluate("() => { let b, i = 0; while ((b = document.getElementById('mehr')) && i++ < 500) b.click(); }")
+
+
 def _hrefs(seite) -> list[str]:
     return seite.locator("#view a[data-h^='#/loipe/']").evaluate_all("els => els.map(e => e.getAttribute('data-h'))")
 
@@ -122,6 +126,9 @@ def _hrefs(seite) -> list[str]:
 @pytest.mark.req("U42", ak=1)
 def test_u42_jeder_loipenlink_zeigt_auf_eine_loipe(seite):
     seite.open("#/loipen")
+    seite.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")
+    # Die Liste zeigt 50 auf einmal; Schritt fuer Schritt muss jede Loipe erreichbar sein
+    _alle_zeigen(seite)
     hrefs = _hrefs(seite)
     ids = seite.evaluate("() => { const ids = new Set(); document.querySelectorAll('.lp').forEach(a => ids.add(a.getAttribute('data-h'))); return ids.size; }")
     gesamt = int(re.search(r"von (\d+) Loipen", seite.locator("#view .fine").first.inner_text()).group(1))
@@ -156,7 +163,7 @@ def test_u42_klick_und_tippen_oeffnen_die_loipe(browser, basis, handy):
     (a.tap if handy else a.click)()
     p.wait_for_function("n => (document.querySelector('#view h1') || {}).textContent === n", arg=name)
     # Startseite: jede genannte Loipe fuehrt direkt zur Loipe, der Kopf zum Gebiet
-    p.goto(f"{basis}/#/?ort=Seefeld")
+    p.goto(f"{basis}/#/?ort=Seefeld&demo=1")  # Beispielansicht: genannt werden nur befahrbare Loipen
     p.wait_for_selector(".gc .r")
     assert p.locator(".gc a.gk").first.get_attribute("data-h").startswith("#/gebiet/")
     r = p.locator(".gc a.r").first
@@ -205,6 +212,7 @@ def test_u42_karte_marker_nicht_unter_dem_auswahlfeld(browser, basis):
     ctx = browser.new_context(viewport={"width": 412, "height": 839}, is_mobile=True, has_touch=True, locale="de-DE")
     p = ctx.new_page()
     p.goto(f"{basis}/#/karte?region=seefeld-mieming")
+    p.wait_for_selector("#sel:not([hidden])")
     p.wait_for_selector(".leaflet-marker-icon")
     p.wait_for_timeout(400)
     sel = p.locator("#sel").bounding_box()
@@ -250,17 +258,21 @@ def test_u44_sonderloipe_mit_kennzeichen_und_erklaerung(seite):
 @pytest.mark.req("U44", ak=2)
 def test_u44_sonderloipen_zaehlen_nicht_als_befahrbar(seite):
     seite.open("#/loipen?offen=1&sort=status&demo=1")  # Beispielansicht: einige gewoehnliche Loipen offen
+    seite.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")
+    _alle_zeigen(seite)
     karten = seite.locator(".lp").evaluate_all(
         "els => els.map(e => [e.classList.contains('sonderlp'), e.querySelector('.st').className])")
     normal_offen = [i for i, (s, st) in enumerate(karten) if not s and "offen" in st.split()]
     sonder = [i for i, (s, _) in enumerate(karten) if s]
     assert sonder and normal_offen and max(normal_offen) < min(sonder)
     seite.open("#/")
-    stat = seite.locator("#k-offen").inner_text().replace("\xad", "")
-    zahl = int(re.match(r"\s*(\d+)", stat).group(1))
-    befahrbar = seite.evaluate("() => window.__LB_befahrbar()")
-    assert zahl == befahrbar and "Sonderloipe" in stat
-    h1 = seite.locator(".herotxt h1").inner_text()
+    seite.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")
+    zahl = int(re.match(r"\s*(\d+)", seite.locator("#k-offen").inner_text()).group(1))
+    assert zahl == seite.evaluate("() => window.__LB_befahrbar()")
+    assert re.search(r"\d+ offene Sonderloipe", seite.locator("#k-sonder").inner_text())
+    seite.open("#/?ort=Kufstein"); seite.reload()  # der Ort aus der Adresse gilt beim Laden
+    seite.wait_for_selector("#reco-link")
+    h1 = seite.locator("#reco-link").inner_text()
     assert not any(w in h1 for w in ("Snow", "Opening", "Gletscher"))
 
 

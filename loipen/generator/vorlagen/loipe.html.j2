@@ -37,8 +37,7 @@
 <details class="agruppe glass" id="anreise-oev" open><summary>{{ ik("bus")|safe }}<span>Mit Bus und Bahn</span><span class="z">{{ anreise.anz_oev or "" }}</span></summary><ul class="plain">
 {{ zeilen(anreise.oev) }}</ul></details>
 </div></div>
-{% if anreise.ausruestung %}<h2 class="sec ausr-h">Ausrüstung</h2>
-<div id="ausruestung"><details class="agruppe glass" id="ausruestung-liste" open><summary>{{ ik("ski")|safe }}<span>Ausrüstung und Skischule</span><span class="z">{{ anreise.anz_ausr }}</span></summary><ul class="plain">
+{% if anreise.ausruestung %}<div id="ausruestung"><details class="agruppe glass" id="ausruestung-liste" open><summary>{{ ik("ski")|safe }}<span>Ausrüstung und Skischule</span><span class="z">{{ anreise.anz_ausr }}</span></summary><ul class="plain">
 {{ zeilen(anreise.ausruestung) }}</ul></details></div>{% endif %}
 {% endif %}
 

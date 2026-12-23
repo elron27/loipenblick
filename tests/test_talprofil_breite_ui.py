@@ -1,4 +1,4 @@
-"""Talprofil in Containerbreite (U54, 19.12.): gleich grosse Schrift auf jedem Bildschirm, mehr Gebiete bei viel Platz, Handy scrollt seitlich."""
+"""Talprofil in Containerbreite (U54, 19.12.): gleich grosse Schrift auf jedem Bildschirm, mehr Gebiete bei viel Platz, am Handy ganz im Bild (Stefan 23.12.)."""
 
 import os
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from tests.test_website_ui import basis, browser  # noqa: F401  (Fixtures)
 
 HEUTE = "#/?demo=1&ort=Schliersee"
-JS = """() => { const sky = document.querySelector('.sky'), svg = sky.querySelector('svg'), t = svg.querySelector('.s-t');
+JS = """() => { const sky = document.querySelector('.sky'), svg = sky.querySelector('.scr svg'), t = svg.querySelector('.s-t');
   const vb = svg.viewBox.baseVal;
   return {skyB: sky.getBoundingClientRect().width, svgH: svg.getBoundingClientRect().height, vbB: vb.width,
     schrift: t.getBoundingClientRect().height / t.querySelectorAll('tspan').length,
@@ -35,7 +35,7 @@ def test_tal_hat_festes_mass_auf_jedem_bildschirm(browser, basis):
         ctx.close()
     for w, x in r.items():
         assert x["heuteB"] <= 1400 + 1, (w, x)
-        assert 300 <= x["svgH"] <= 420, (w, x)  # Hoehe bleibt um 340 px
+        assert 270 <= x["svgH"] <= 290, (w, x)  # Hoehe bleibt um 280 px
         assert abs(x["vbB"] - x["skyB"]) <= 4, (w, x)  # Zeichnung 1:1 in Containerbreite
     schriften = [round(x["schrift"]) for x in r.values()]
     assert max(schriften) - min(schriften) <= 2, schriften  # Schrift gleich gross
@@ -53,11 +53,11 @@ def test_mehr_platz_mehr_gebiete(browser, basis):
 
 
 @pytest.mark.req("U54", ak=4)
-def test_handy_tal_scrollt_seitlich_und_startet_in_der_mitte(browser, basis):
+def test_handy_tal_passt_ganz_ins_bild(browser, basis):
     ctx, p, r = _lade(browser, basis, 390, 800, handy=True)
     ctx.close()
     assert r["seite"] == r["fenster"], "Seite scrollt nie waagerecht"
-    assert r["scrBreit"] > 100 and abs(r["scr"] - r["scrBreit"] / 2) <= 3, r
+    assert r["scrBreit"] <= 0 and r["koepfe"] == 5, r
 
 
 @pytest.mark.req("U54", ak=5)

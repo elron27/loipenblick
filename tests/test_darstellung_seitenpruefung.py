@@ -38,6 +38,31 @@ def test_u51_suchvorschlaege_am_handy_breit(browser, basis):
     ctx.close()
 
 
+@pytest.mark.req("B23", ak=2)
+@pytest.mark.parametrize("breite,hoehe,kopf", [(390, 844, 0), (390, 844, 80), (360, 640, 0), (1280, 900, 0)])
+def test_b23_kartenhinweis_verdeckt_weder_legende_noch_quelle(browser, basis, breite, hoehe, kopf):
+    ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
+    p = ctx.new_page()
+    if kopf:  # hoeherer Kopf wie mit breiter Systemschrift oder Testhinweis: die Tab-Leiste darf die Karte nicht verdecken
+        p.add_init_script("document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('afterbegin', "
+                          f"'<p style=\"margin:0;height:{kopf}px\">Hinweis</p>'))")
+    p.goto(f"{basis}/#/karte")
+    p.wait_for_function("() => window.LB && LB.S.idx && !LB.S.teil")  # weiter entfernte Regionen sind nachgeladen
+    p.wait_for_selector("#sel:not([hidden])")
+    s = p.locator("#sel").bounding_box()
+    lg = p.locator(".mapw .legende").bounding_box()
+    assert s["y"] >= lg["y"] + lg["height"], (s, lg)
+    if breite >= 980:  # am Rechner darf die Karte unter den Bildschirmrand reichen, dort verdeckt keine Leiste etwas
+        p.locator(".leaflet-control-attribution").scroll_into_view_if_needed()
+    # B23: die Quellenangabe der Karte ist ganz zu sehen (Hinweis, Tab-Leiste und Bildschirmrand verdecken nichts)
+    frei = p.evaluate("""() => { const r = document.querySelector('.leaflet-control-attribution').getBoundingClientRect();
+      return [[r.left + 3, r.top + 3], [r.left + r.width / 2, r.top + r.height / 2], [r.right - 3, r.bottom - 3]]
+        .map(([x, y]) => { const e = document.elementFromPoint(x, y); return !!(e && e.closest('.leaflet-control-attribution')); }); }""")
+    # die rechte untere Ecke darf der runde Kartenrand anschneiden
+    assert frei[0] and frei[1], frei
+    ctx.close()
+
+
 @pytest.mark.req("U51", ak=4)
 def test_u51_entitaeten_werden_bereinigt():
     assert bereinige_text("Fiesch - Fieschertal (Klassisch &amp;amp;amp; Skating)") == "Fiesch - Fieschertal (Klassisch & Skating)"
@@ -69,11 +94,11 @@ def test_u51_statistik_rangliste_ohne_sonderloipen(seite):
 @pytest.mark.req("U51", ak=6)
 def test_u51_quellenzaehler_zaehlt_nur_quellen_in_ordnung(seite):
     seite.open("#/")
-    seite.wait_for_selector(".stats")
+    seite.wait_for_selector("#zahlen a")
     ok = seite.evaluate("LB.S.idx.quellen.filter(q => q.status === 'ok').length")
     gesamt = seite.evaluate("LB.S.idx.quellen.length")
-    text = seite.locator(".stats .stat").nth(2).inner_text()
-    assert f"{ok}/{gesamt}" in text and "Quellen in Ordnung" in text
+    text = seite.locator("#zahlen").inner_text()
+    assert f"{ok} von {gesamt}" in text and "Quellen in Ordnung" in text
 
 
 @pytest.mark.req("U51", ak=7)

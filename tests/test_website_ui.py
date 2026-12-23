@@ -90,7 +90,8 @@ def seite(browser, basis):
     page = ctx.new_page()
     fehler = []
     page.on("pageerror", lambda e: fehler.append(str(e)))
-    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
+    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"),
+                                   page.wait_for_function("() => !window.LB || LB.S.teil === false"))
     yield page
     # laufende Route-Handler (z. B. Streckendateien) duerfen beim Schliessen keinen Fehler in den naechsten Test tragen
     page.unroute_all(behavior="ignoreErrors")
@@ -133,13 +134,18 @@ def test_u8_dark_mode_folgt_dem_system(browser, basis):
     assert farben["dark"] != farben["light"]
 
 
+def treffer(page) -> int:
+    """Zahl der Treffer aus der Zeile "n von m Loipen"; gezeichnet werden zuerst nur 50 (U55)."""
+    return int(re.search(r"(\d+) von \d+ Loipen", page.locator("#view").inner_text()).group(1))
+
+
 @pytest.mark.req("U3", ak=1)
 def test_u3_filter_schraenken_liste_ein_und_stehen_in_der_url(seite):
     seite.open("#/loipen?demo=1")
-    alle = seite.locator(".lp").count()
+    alle = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Nur offene").click())
     assert "offen=1" in seite.url
-    offen = seite.locator(".lp").count()
+    offen = treffer(seite)
     assert 0 < offen < alle
     assert all("Offen" in t or "Eingeschränkt" in t for t in seite.locator(".lp .st").all_inner_texts())
 
@@ -160,14 +166,14 @@ def test_u3_geteilte_url_zeigt_dieselbe_ansicht(seite, browser, basis):
 @pytest.mark.req("U24", ak=1)
 def test_u24_hoechstlaenge_leicht_rundkurs_lassen_sich_kombinieren(seite):
     seite.open("#/loipen?demo=1")
-    n0 = seite.locator(".lp").count()
+    n0 = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Leicht").click())
-    n1 = seite.locator(".lp").count()
+    n1 = treffer(seite)
     aktion(seite, lambda: seite.get_by_role("button", name="Rundkurs").click())
-    n2 = seite.locator(".lp").count()
+    n2 = treffer(seite)
     seite.fill("#f-max", "3")
     aktion(seite, lambda: seite.press("#f-max", "Enter"))
-    n3 = seite.locator(".lp").count()
+    n3 = treffer(seite)
     assert n0 > n1 >= n2 >= n3 > 0
     for d in seite.locator(".lp .d").all_inner_texts():
         assert "leicht" in d
@@ -181,6 +187,7 @@ def test_u2_sortierung_nach_entfernung_status_und_gespurten_km(seite):
     ent = [float(re.match(r"(\d+) km entfernt", t).group(1)) for t in seite.locator(".lp .d").all_inner_texts() if "entfernt" in t]
     assert ent == sorted(ent) and len(ent) > 20
     aktion(seite, lambda: seite.select_option("#f-sort", "status"))
+    seite.evaluate("LB.S.mehr[location.hash] = 1e5; dispatchEvent(new Event('hashchange'))")
     texte = seite.locator(".lp .st").all_inner_texts()
     assert "Offen" in texte[0] and "Geschlossen" in texte[-1] or "Unbekannt" in texte[-1]
     aktion(seite, lambda: seite.select_option("#f-sort", "gespurt"))
@@ -238,7 +245,7 @@ def test_u4_umkreis_zeigt_nur_loipen_im_radius_mit_entfernung(seite):
     ent = [int(re.match(r"(\d+) km", t).group(1)) for t in seite.locator(".lp .d").all_inner_texts()]
     assert ent and max(ent) <= 30
     seite.open("#/loipen?ort=Rosenheim&r=100")
-    assert seite.locator(".lp").count() > len(ent)
+    assert treffer(seite) > len(ent)
 
 
 def marker_summe(page) -> int:
@@ -329,7 +336,7 @@ def test_u5_detailseite_mit_minikarte_verlauf_quelle_navigation(seite):
     seite.open("#/loipen?demo=1&gebiet=rottach-egern&offen=1")
     seite.locator(".lp").first.click()
     seite.wait_for_selector(".hist")
-    assert seite.locator(".hist span").count() == 14
+    assert seite.locator(".hist span").count() == 21
     assert seite.locator("#minimap.leaflet-container").count() == 1
     assert seite.locator("#minimap .mk").count() == 1  # Start der Loipe
     # seit D22 kann die Anreise mehrere Parkplaetze mit Navigation zeigen (Hand und OpenStreetMap)
@@ -434,8 +441,8 @@ def test_talprofil_nadelhoehe_folgt_der_ortshoehe(seite):
     (die Liste zeigt nur die 10 naechsten Orte; Achensee faellt seit P48, Bayrischzell seit P52 heraus)."""
     seite.open("#/?demo=1")
     seite.wait_for_selector("svg circle.kopf", state="attached")
-    y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('svg a')].map(a =>
-        [a.querySelector('text').textContent, +a.querySelector('circle').getAttribute('cy')]))""")
+    y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.sky svg a')].map(a =>
+        [a.querySelector('text').textContent, +a.querySelector('line').getAttribute('y1')]))""")
     assert y["Kreuth"] < y["Bad Wiessee"]  # 780 m gegen 730 m
     assert y["Bad Wiessee"] < y["Valley"]  # 730 m gegen 620 m
 
@@ -614,12 +621,20 @@ def belegt(browser, belegte_basis):
     basis, b = belegte_basis
     ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE", service_workers="block")
     page = ctx.new_page()
-    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"))
+    page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"),
+                                   page.wait_for_function("() => !window.LB || LB.S.teil === false"))
     yield page, b
     ctx.close()
 
 
+def _liste_ganz(page) -> None:
+    """Die Liste zeigt 50 Loipen je Schritt; seit PR 295 haben mehr als 50 eine Preisangabe."""
+    while (mehr := page.locator("#mehr")).count():
+        mehr.click()
+
+
 def _liste_ids(page) -> set[int]:
+    _liste_ganz(page)
     return set(page.locator(".lp").evaluate_all("els => els.map(e => +e.dataset.h.split('/').pop())"))
 
 
@@ -690,6 +705,7 @@ def test_u52_schwierigkeit_filter_und_leicht_schalter_sind_ein_zustand(belegt):
 def test_u52_schwierigkeit_kosten_hoehenmeter_in_zeile_und_kartenauswahl(belegt):
     page, b = belegt
     page.open("#/loipen?kosten=15&sort=entfernung")
+    _liste_ganz(page)
     text = " ".join(page.locator(".lp .d").all_inner_texts())
     assert "kostenlos" in text and "Tageskarte 8 €" in text and "120 Höhenmeter" in text and "mittel" in text
     page.open("#/karte?kosten=15")

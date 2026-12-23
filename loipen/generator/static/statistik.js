@@ -89,7 +89,7 @@ function monatsTabelle(w, reihe, art) {
     var e = m[k] || (m[k] = {name: MONAT[d.getMonth()] + " " + d.getFullYear(), tage: 0, beob: 0, max: null});
     if (v != null) { e.beob++; if (v > 0) e.tage++; e.max = e.max == null ? v : Math.max(e.max, v); }
   });
-  return '<details class="werte"><summary>Werte als Tabelle</summary><div class="tabw"><table class="tab"><thead><tr><th scope="col">Monat</th><th scope="col">' + art.spalte + '</th><th scope="col">Tage mit Daten</th><th scope="col">Höchstwert</th></tr></thead><tbody>' +
+  return '<details class="werte"><summary>Werte als Tabelle</summary><div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab"><thead><tr><th scope="col">Monat</th><th scope="col">' + art.spalte + '</th><th scope="col">Tage mit Daten</th><th scope="col">Höchstwert</th></tr></thead><tbody>' +
     Object.keys(m).map(function (k) { var e = m[k]; return '<tr><th scope="row">' + e.name + "</th><td>" + e.tage + "</td><td>" + e.beob + "</td><td>" + (e.max == null ? "–" : e.max) + "</td></tr>"; }).join("") + "</tbody></table></div></details>";
 }
 
@@ -157,7 +157,7 @@ function zeichne(q, st) {
     .map(function (s) { return Object.assign({slug: s}, w.gebiete[s]); }).filter(function (x) { return x.beobachtet > 0; })
     .sort(function (a, b) { return b.tage - a.tage || b.loipen - a.loipen || a.name.localeCompare(b.name, "de"); });
   if (!g) {
-    h += '<h2 class="sec">Gebiete nach befahrbaren Tagen</h2>' + (gebiete.length ? '<div class="tabw"><table class="tab" id="s-gebiete"><thead><tr><th scope="col">Gebiet</th><th scope="col">Tage</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th>' + (vor ? '<th scope="col">' + esc(vor.name) + "</th>" : "") + "</tr></thead><tbody>" +
+    h += '<h2 class="sec">Gebiete nach befahrbaren Tagen</h2>' + (gebiete.length ? '<div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="s-gebiete"><thead><tr><th scope="col">Gebiet</th><th scope="col">Tage</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th>' + (vor ? '<th scope="col">' + esc(vor.name) + "</th>" : "") + "</tr></thead><tbody>" +
       gebiete.slice(0, 30).map(function (x) {
         var v = vor && vor.gebiete[x.slug];
         return '<tr><th scope="row"><a href="' + link({winter: q.winter, gebiet: x.slug}) + '">' + esc(x.name) + '</a><br><span class="fine">' + esc((LB.S.regionen[x.region] || {region: {name: ""}}).region.name) + "</span></th><td><b>" + x.tage + "</b></td><td>" + x.beobachtet + "</td><td>" + esc(kurz(x.erster)) + "</td><td>" + esc(kurz(x.letzter)) + "</td>" + (vor ? "<td>" + (v ? v.tage : "–") + "</td>" : "") + "</tr>";
@@ -169,18 +169,18 @@ function zeichne(q, st) {
     .map(function (l) { return {l: l, s: w.loipen[l.id]}; }).filter(function (e) { return g || e.s.tage > 0; })
     .sort(function (a, b) { return b.s.tage - a.s.tage || b.s.offen - a.s.offen || a.l.name.localeCompare(b.l.name, "de"); });
   var zeig = loipen.slice(0, g ? 200 : 20);
-  h += '<h2 class="sec">' + (g ? "Loipen in " + esc(name) : "Loipen mit den meisten befahrbaren Tagen") + "</h2>" + (zeig.length ? '<div class="tabw"><table class="tab" id="s-loipen"><thead><tr><th scope="col">Loipe</th><th scope="col">Tage</th><th scope="col" title="davon offen, nicht nur eingeschränkt">offen</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
+  h += '<h2 class="sec">' + (g ? "Loipen in " + esc(name) : "Loipen mit den meisten befahrbaren Tagen") + "</h2>" + (zeig.length ? '<div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="s-loipen"><thead><tr><th scope="col">Loipe</th><th scope="col">Tage</th><th scope="col" title="davon offen, nicht nur eingeschränkt">offen</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
     zeig.map(function (e) {
       return '<tr><th scope="row"><a href="#/loipe/' + e.l.id + '">' + esc(e.l.name) + "</a>" + (g ? "" : '<br><span class="fine">' + esc(e.l.gebiet.name) + "</span>") + (e.s.unbestaetigt ? ' <span class="badge abw">nur ' + esc(e.l.quelle.name) + "</span>" : "") + "</th><td><b>" + e.s.tage + "</b></td><td>" + e.s.offen + "</td><td>" + esc(kurz(e.s.erster)) + "</td><td>" + esc(kurz(e.s.letzter)) + "</td></tr>";
     }).join("") + "</tbody></table></div>" : '<p class="fine">Noch keine Loipe mit Daten.</p>');
 
   /* U39: Zuverlaessigkeit der Quellen */
   h += '<h2 class="sec">Wie verlässlich die Quellen melden</h2><p class="fine"><b>Tage mit Daten</b>: an wie vielen Tagen seit dem ersten Abruf die Quelle erreichbar war und Loipen lieferte. <b>Übereinstimmung</b>: Führen zwei Quellen dieselbe Loipe, wird pro Tag verglichen, ob beide sie als befahrbar melden oder beide nicht. Gezählt werden Loipentage.</p>' +
-    '<div class="tabw"><table class="tab" id="s-quellen"><thead><tr><th scope="col">Quelle</th><th scope="col">Tage mit Daten</th><th scope="col">Übereinstimmung</th></tr></thead><tbody>' +
+    '<details class="werte" id="s-quellen-auf"><summary>Alle ' + w.quellen.length + ' Quellen anzeigen</summary><div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="s-quellen"><thead><tr><th scope="col">Quelle</th><th scope="col">Tage mit Daten</th><th scope="col">Übereinstimmung</th></tr></thead><tbody>' +
     w.quellen.map(function (x) {
       var v = x.vergleich, p = x.paare.slice(0, 3);
       return '<tr><th scope="row">' + esc(x.name) + (p.length ? '<br><span class="fine">verglichen mit ' + p.map(function (y) { return esc(y.mit) + " " + prozent(y.gleich, y.tage); }).join(", ") + "</span>" : "") + "</th><td>" + prozent(x.tage_mit_daten, x.tage_moeglich) + '<br><span class="fine">' + x.tage_mit_daten + " von " + x.tage_moeglich + "</span></td><td>" + (v.tage ? "<b>" + prozent(v.gleich, v.tage) + '</b><br><span class="fine">' + v.tage + " Loipentage</span>" : '<span class="fine">kein Vergleich, keine gemeinsame Loipe</span>') + "</td></tr>";
-    }).join("") + "</tbody></table></div>";
+    }).join("") + "</tbody></table></div></details>";
   view.innerHTML = h;
 
   function malen() {
@@ -214,7 +214,7 @@ function saisonLoipe(l, box) {
     var zeilen = (st ? st.winter : []).filter(function (w) { return w.loipen[l.id]; });
     if (!zeilen.length) { box.innerHTML = '<p class="fine">Noch keine Saisondaten für diese Loipe. Gezählt wird ab dem ersten Abruf im Winter. <a href="#/statistik">Zur Statistik</a></p>'; return; }
     box.innerHTML = (st.beispiel ? '<p class="demo">Beispielwinter mit erfundenen Werten.</p>' : "") +
-      '<div class="tabw"><table class="tab" id="saison-tab"><thead><tr><th scope="col">Winter</th><th scope="col">befahrbar</th><th scope="col">davon offen</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
+      '<div class="tabw" role="region" aria-label="Tabelle" tabindex="0"><table class="tab" id="saison-tab"><thead><tr><th scope="col">Winter</th><th scope="col">befahrbar</th><th scope="col">davon offen</th><th scope="col" title="Tage mit Daten">Daten</th><th scope="col">erster</th><th scope="col">letzter</th></tr></thead><tbody>' +
       zeilen.map(function (w, i) {
         var s = w.loipen[l.id], v = zeilen[i + 1] && zeilen[i + 1].loipen[l.id], diff = v ? s.tage - v.tage : null;
         return '<tr><th scope="row">' + esc(w.name) + (w.bis < w.ende ? ' <span class="fine">läuft</span>' : "") + "</th><td><b>" + s.tage + " Tage</b>" + (diff != null ? '<br><span class="fine">' + (diff >= 0 ? "+" : "−") + Math.abs(diff) + " zum Vorwinter</span>" : "") + "</td><td>" + s.offen + "</td><td>" + s.beobachtet + "</td><td>" + esc(kurz(s.erster)) + "</td><td>" + esc(kurz(s.letzter)) + "</td></tr>";

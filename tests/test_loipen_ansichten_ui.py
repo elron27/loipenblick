@@ -118,13 +118,13 @@ def test_gebiete_zeigt_gewaehltes_gebiet(browser, basis):
     assert p.fehler == []
 
 
-def test_heute_fahrbar_drei_spalten(browser, basis):
+def test_heute_fahrbar_zwei_spalten(browser, basis):
     ctx, p = _seite(browser, basis, w=1600, query="&v=heute")
     p.wait_for_selector(".hsp")
     xs = p.eval_on_selector_all(".hsp", "els => els.map(e => Math.round(e.getBoundingClientRect().left))")
     nur_befahrbare = p.eval_on_selector_all(".hsp:first-child .bz .st", "els => els.map(e => e.textContent.trim())")
     ctx.close()
-    assert len(xs) == 3 and xs[0] < xs[1] < xs[2]
+    assert len(xs) == 2 and xs[0] < xs[1]
     assert nur_befahrbare and set(nur_befahrbare) == {"Offen"}
 
 

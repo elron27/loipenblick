@@ -1,4 +1,4 @@
-"""Der Link "Eigene Adresse dieser Loipe" (nur fuer Suchmaschinen/Teilen) steht unauffaellig unten, nicht neben dem Namen."""
+"""Der Link "Link zu dieser Loipe" (nur fuer Suchmaschinen/Teilen) steht unauffaellig unten, nicht neben dem Namen."""
 
 import shutil
 
@@ -23,7 +23,7 @@ def test_adresse_link_steht_unten(browser, webspace, handy, dunkel):
     page.wait_for_selector("#teilen-adresse")
     link = page.locator("#teilen-adresse")
     assert link.get_attribute("href")
-    assert link.inner_text() == "Eigene Adresse dieser Loipe"
+    assert link.inner_text() == "Link zu dieser Loipe"
     y_link = link.bounding_box()["y"]
     assert y_link > page.locator("h1").bounding_box()["y"] + 200
     # nicht mehr im Absatz mit dem Zustand direkt unter dem Namen

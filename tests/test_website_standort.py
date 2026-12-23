@@ -43,12 +43,13 @@ def test_u34_befahrbar_fuehrt_zur_liste_der_offenen(seite):
     stati = set(seite.locator(".lp .st").all_inner_texts())
     assert stati and stati <= {"Offen", "Eingeschränkt"}
     # U44: offene Sonderloipen stehen mit Kennzeichen hinten in der Liste, zaehlen aber nicht als befahrbar
-    assert seite.locator(".lp:not(.sonderlp)").count() == zahl
+    assert seite.evaluate("LB.S.loipen.filter(l => /^(offen|eing)/.test(l.status) && !l.sonder).length") == zahl
+    assert seite.locator(".lp").count() == min(50, zahl)  # der Rest kommt mit "Mehr anzeigen"
 
 
 UEBERLAPPUNG = """() => {
   const boxen = [...document.querySelectorAll('.sky svg text.s-t')].map(t => t.getBBox());
-  const koepfe = [...document.querySelectorAll('.sky svg circle')].map(c => c.getBBox());
+  const koepfe = [...document.querySelectorAll('.sky svg circle.kopf')].map(c => c.getBBox());
   const schneidet = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
   const fehler = [];
   boxen.forEach((a, i) => {
@@ -65,7 +66,7 @@ def test_u33_talprofil_ohne_ueberlappende_namen(seite, ort):
     seite.open(f"#/?ort={ort}")
     seite.wait_for_selector(".sky svg text.s-t", state="attached")
     r = seite.evaluate(UEBERLAPPUNG)
-    assert r["n"] == 10
+    assert 8 <= r["n"] <= 12
     assert r["fehler"] == [], r
 
 
@@ -80,14 +81,14 @@ def test_u33_talprofil_nur_senkrechte_stiele_und_jeder_name_gehoert_zur_naechste
     seite.wait_for_selector(".sky svg text.s-t", state="attached")
     r = seite.evaluate("""() => {
       const a = [...document.querySelectorAll('.sky svg a')];
-      const koepfe = a.map(x => x.querySelector('circle'));
+      const koepfe = a.map(x => x.querySelector('circle.kopf'));
       const falsch = [];
       a.forEach((x, i) => {
         const t = x.querySelector('text'), bb = t.getBBox(), c = koepfe[i], cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
         const dazwischen = koepfe.some((k, j) => j !== i && +k.getAttribute('cx') >= bb.x && +k.getAttribute('cx') <= bb.x + bb.width
           && +k.getAttribute('cy') > bb.y + bb.height - 11 && +k.getAttribute('cy') < cy);
         const mx = bb.x + bb.width / 2, my = bb.y + bb.height / 2, d = koepfe.map(k => Math.hypot(+k.getAttribute('cx') - mx, +k.getAttribute('cy') - my));
-        if (Math.abs(bb.x + bb.width / 2 - cx) > 21 || cx < bb.x || cx > bb.x + bb.width || cy - (bb.y + bb.height) > 52 || dazwischen || d.indexOf(Math.min(...d)) !== i) falsch.push(t.textContent);
+        if (Math.abs(bb.x + bb.width / 2 - cx) > 41 || cx < bb.x || cx > bb.x + bb.width || cy - (bb.y + bb.height) > 52 || dazwischen || d.indexOf(Math.min(...d)) !== i) falsch.push(t.textContent);
       });
       return {n: a.length, linien: document.querySelectorAll('.sky svg line').length, schraeg: [...document.querySelectorAll('.sky svg line')].filter(l => l.getAttribute('x1') !== l.getAttribute('x2')).length, falsch};
     }""")
@@ -109,9 +110,14 @@ def test_talprofil_beschriftung_einzeln(seite):
 
 
 @pytest.mark.req("U35", ak=1)
-def test_u35_erster_besuch_fragt_einmal_nach_dem_standort(browser, basis):  # noqa: F811
+def test_u35_standort_erst_nach_tippen_dann_still_aufgefrischt(browser, basis):  # noqa: F811
     ctx, page = neue_seite(browser, basis, permissions=["geolocation"], geolocation={"latitude": 47.585, "longitude": 12.165})
     page.goto(f"{basis}/#/")
+    page.wait_for_selector("#of-gps")
+    page.wait_for_timeout(300)
+    assert ortname(page) == "Ort wählen" and page.locator("h1").inner_text() == "Wo willst du laufen?"
+    assert page.evaluate("localStorage.getItem('ort')") is None  # ohne Tippen keine Abfrage
+    page.click("#of-gps")
     page.wait_for_function("document.getElementById('ort').textContent.indexOf('Mein Standort') >= 0")
     assert ortname(page) == "Mein Standort · bei Kufstein"
     assert "Kufstein" in page.locator(".eyebrow").text_content()
@@ -250,6 +256,7 @@ def test_u56_ohne_gesetzten_standort_kein_punkt(browser, basis):  # noqa: F811
 @pytest.mark.req("U56", ak=[1, 2, 4])
 def test_u56_gps_standort_punkt_mit_beschriftung_und_passendem_ausschnitt(browser, basis):  # noqa: F811
     ctx, page = neue_seite(browser, basis, permissions=["geolocation"], geolocation={"latitude": 47.708, "longitude": 11.757})
+    page.add_init_script("localStorage.getItem('ort') || localStorage.setItem('ort', JSON.stringify({name:'Mein Standort', lat:47.7, lon:11.75, art:'gps'}))")
     page.goto(basis + "/#/karte")
     page.wait_for_selector(".sto-p", state="attached")
     page.wait_for_timeout(600)

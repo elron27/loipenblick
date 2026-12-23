@@ -76,6 +76,7 @@ def test_u19_loipenseite_zeigt_saisonstatistik(seite):
 @pytest.mark.req("U39", ak=[2, 3])
 def test_u39_quellen_mit_uebereinstimmung_oder_hinweis(seite):
     seite.open("#/statistik?demo=1")
+    seite.locator("#s-quellen-auf summary").click()  # eingeklappt (22.12.)
     seite.wait_for_selector("#s-quellen")
     zellen = seite.locator("#s-quellen tbody td:nth-child(3)").all_inner_texts()
     assert any("%" in z for z in zellen)
