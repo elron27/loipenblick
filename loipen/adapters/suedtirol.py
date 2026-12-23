@@ -19,8 +19,11 @@ Befund (tests/fixtures/suedtirol/2026-11-13/opendatahub/loipen.json):
   (LTSTags), Beleuchtung; keine Laenge, kein Streckenverlauf. Die Schwierigkeit steht als Farbe in den ODHTags
   (blau, rot, schwarz; Vergleich vom 22.12.2026: bei 43 von 45 gleichnamigen Loipen wie bei Dolomiti NordicSki).
 - IsOpen/IsPrepared werden von manchen Vereinen nach der Saison nicht zurueckgesetzt (im November
-  7 Loipen "offen", LastChange teils Dezember 2024). Deshalb gilt "offen" nur, wenn LastChange hoechstens
-  config["frisch_stunden"] alt ist; aelter heisst "unbekannt" mit der Meldung im Rohtext.
+  7 Loipen "offen", LastChange teils Dezember 2024). Deshalb gilt "offen" nur, wenn LastChange in diesem Winter liegt
+  (ab 1. November) oder hoechstens config["frisch_stunden"] alt ist; sonst "unbekannt" mit der Meldung im Rohtext.
+- LastChange ist der Tag, an dem der Verein umgestellt hat, nicht der Tag der letzten Pruefung. Bis 22.12.2026 galten nur
+  48 Stunden, dadurch wurden 43 offene Loipen grau. Gegenprobe am 23.12.2026: 28 Loipen mit aelterem "offen" aus diesem
+  Winter stehen auch bei Dolomiti NordicSki, alle 28 dort offen (25) oder teilweise offen (3), keine geschlossen.
 - Der Datensatz enthaelt auch Engadin, Val Muestair, Nauders und Cadore. Jede Loipe gehoert zum
   naechsten Gebiet aus config["gebiete"] im Umkreis config["radius_km"]; liegt ein Punkt aus
   config["ausschluss"] naeher (Nauders, Schweiz: andere Quellen oder spaeter), faellt sie weg. Loipen mit
@@ -180,6 +183,11 @@ def _zeit(text: str | None) -> datetime | None:
         return None
 
 
+def winterbeginn(jetzt: datetime) -> datetime:
+    """1. November des laufenden Winters."""
+    return datetime(jetzt.year if jetzt.month >= 7 else jetzt.year - 1, 11, 1, tzinfo=timezone.utc)
+
+
 def _punkt(eintrag: dict, art: str) -> tuple[float, float] | None:
     p = (eintrag.get("GpsPoints") or {}).get(art)
     if not p or not p.get("Latitude") or not p.get("Longitude"):
@@ -265,9 +273,10 @@ class OpenDataHubAdapter:
             frisch = geaendert is not None and (jetzt - geaendert).total_seconds() <= frisch_h * 3600
             stand = geaendert.strftime("%d.%m.%Y") if geaendert else "ohne Datum"
             if e.get("IsOpen"):
-                if frisch:
+                if frisch or (geaendert is not None and geaendert >= winterbeginn(jetzt)):
                     d.status = Status.OFFEN
-                    d.status_rohtext = f"Open Data Hub: geöffnet{' und präpariert' if e.get('IsPrepared') else ''}"
+                    d.status_rohtext = (f"Open Data Hub: geöffnet{' und präpariert' if e.get('IsPrepared') else ''}"
+                                        + ("" if frisch else f", so gemeldet seit {stand}"))
                 else:
                     d.status = Status.UNBEKANNT
                     d.status_rohtext = f"Open Data Hub: geöffnet, aber zuletzt am {stand} geändert (unbestätigt)"

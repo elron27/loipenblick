@@ -669,6 +669,9 @@ quellen:
       default_gebiet: toblach
       # IsOpen gilt nur, wenn der Verein den Eintrag in diesem Zeitraum geaendert hat (Befund 13.11.2026)
       frisch_stunden: 48
+      # LastChange nennt den Tag, an dem der Verein umgeschaltet hat, nicht das Alter des Berichts (D19 AK 11). Abgleich
+      # 23.12.2026 mit Dolomiti NordicSki: 28 von 28 "offen" aus diesem Winter waren offen (3 davon teilweise)
+      stand_ist_aenderung: true
       auslassen_muster: "^TEST\\b"
       radius_km: 12
       # Loipen mit Suedtiroler Tourismusverein: weiterer Umkreis (Kasern liegt 17 km von der Gebietsmitte)
@@ -2212,7 +2215,7 @@ quellen:
 
   # Montafon (P62, 17.12.2026, Quellen-Durchgang Jonny): montafon.at zeigt im Akkordeon "Oeffnungsstatus" 37 Loipen mit
   # geoeffnet/geschlossen im HTML. vorarlberg.travel und bregenzerwald.at liefern Loipen nur ueber Outdooractive bzw. ein
-  # Widget (E-40, nicht anbindbar). Kein Stand: offen_beleg pflicht, "offen" erscheint als unbekannt.
+  # Widget (E-40, nicht anbindbar). Kein Stand, siehe offen_beleg.
   - key: montafon
     adapter: montafon
     name: Montafon Tourismus (Öffnungsstatus Loipen)
@@ -2226,7 +2229,9 @@ quellen:
     config:
       pfad: /de/weitere-erlebnisse/langlaufen
       default_gebiet: montafon-schruns
-      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+      # Seite nennt weder Stand noch gespurte km. Bewusste Ausnahme wie chiemgau-web: Betreiber pflegt die Liste (4 von 37
+      # Loipen wechselten zwischen 09.12. und 23.12.2026), D19 prueft weiter gegen Schnee und Waerme
+      offen_beleg: quelle_belegt
       # Erste passende Regel gilt (Reihenfolge wichtig: Verbindungsloipen nach dem ersten Ort)
       gebiet_regeln:
         - {muster: "Bielerh|Silvretta|Madlener", gebiet: montafon-silvretta}

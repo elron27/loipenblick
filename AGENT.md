@@ -119,7 +119,7 @@ Der Koordinator bleibt in beiden Fällen auf Opus 5.5.
 Münsingen zeigte Loipen grün, obwohl kein Schnee lag: Das toubiz-Feld `status` ist von Hand gesetzt und hat keinen Zeitstempel; `currentInformation` nannte „Schneehöhe: 0 cm, Stand: 07.01.2025“.
 
 1. **Jede Quelle erklärt in `sources.yaml` unter `config.offen_beleg`, wie sie „offen“ belegt:** `pflicht` (offen zählt nur mit eigenem Stand der letzten 7 Tage, gespurten Kilometern oder Schneehöhe > 0, sonst speichert der Abruf „unbekannt“; `loipen/ablauf.py`) oder `quelle_belegt` (die Quelle nennt je Loipe Stand oder Messwert, durch Fixture-Test belegt).
-2. **Neue Quellen starten mit `pflicht`.** `quelle_belegt` setzt man nur, wenn der Fixture-Test zeigt, dass Stand oder Messwert je Loipe mitkommt.
+2. **Neue Quellen starten mit `pflicht`.** `quelle_belegt` setzt man nur, wenn der Fixture-Test zeigt, dass Stand oder Messwert je Loipe mitkommt. Bewusste Ausnahmen ohne Stand: `chiemgau-web` (Stefan 20.12.2026) und `montafon` (23.12.2026: Betreiber pflegt die Liste nachweislich, 4 von 37 Loipen wechselten in zwei Wochen).
 3. **Automatische Prüfung:** `tests/test_offen_beleg.py` schlägt fehl, wenn eine Quelle die Angabe fehlt. Der Altbestand (`tests/offen_beleg_altbestand.txt`, 66 Quellen) ist noch ungeprüft; die Liste darf nur kleiner werden. Wer eine Quelle anfasst, prüft sie auf Beleg und streicht sie aus der Liste.
 4. Der Stand der Quelle muss im Adapter gelesen werden (`quelle_aktualisiert_at`), sonst greift auch die Plausibilitätsprüfung (D19) nicht.
 
