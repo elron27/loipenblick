@@ -50,17 +50,21 @@ def winterbeginn(jetzt: datetime) -> datetime:
     return datetime(jetzt.year if jetzt.month >= 7 else jetzt.year - 1, 11, 1, tzinfo=BERLIN)
 
 
-def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None) -> str | None:
+def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None, bis_cm: float = 0) -> str | None:
+    """bis_cm: so viel Schnee darf hoechstens liegen. Ohne Angabe zaehlt nur 0 cm ohne Neuschnee."""
     messtag = schnee.get("messtag")
     if isinstance(messtag, str):
         messtag = date.fromisoformat(messtag)
     if messtag is None or (heute - messtag).days > MESSUNG_MAX_TAGE:
         return None
-    if schnee.get("schneehoehe_cm") is None or schnee["schneehoehe_cm"] > 0:
+    if schnee.get("schneehoehe_cm") is None or schnee["schneehoehe_cm"] > bis_cm:
         return None
-    if (schnee.get("neuschnee_72h_cm") or 0) > 0:
+    neu = (schnee.get("neuschnee_72h_cm") or 0) > 0
+    if neu and not bis_cm:
         return None
     station = schnee.get("station_name") or schnee.get("station_id") or "des Gebiets"
+    if schnee["schneehoehe_cm"] > 0 or neu:
+        return f"Station {station} misst am {messtag:%d.%m.} nur {round(schnee['schneehoehe_cm'])} cm Schnee, zu wenig zum Spuren"
     grund = f"Station {station} misst am {messtag:%d.%m.} 0 cm Schnee, kein Neuschnee in 72 Stunden"
     if tmax_heute is not None and tmax_heute > 0:
         grund += f", heute bis {round(tmax_heute):+d} °C"
@@ -106,6 +110,7 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     return ergebnis
 
 
+SPUREN_AB_CM = 5  # AK 9: bis zu dieser Schneehoehe gilt eine Loipe ohne Meldung als geschlossen (Stefan 23.12.2026)
 WARM_AB_GRAD = 10  # AK 9: ab dieser Tageshoechsttemperatur gilt eine Loipe ohne Meldung als geschlossen (einstellbar)
 WARM_SCHNEE_BIS_CM = 30  # AK 9: liegen an der Station mehr, uebersteht die Loipe einen warmen Tag
 
@@ -136,7 +141,7 @@ def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime,
                  name: str = "", loipe_hoehe_m: float | None = None, station_hoehe_m: float | None = None,
                  nachbar: dict | None = None) -> list[str]:
     """D19 AK 9 (Stefan 19.12.2026): Meldet die Quelle keinen Zustand und spricht das Wetter klar dagegen (Station in
-    passender Hoehe misst 0 cm ohne Neuschnee, oder heute werden es WARM_AB_GRAD Grad oder mehr), ist die Loipe
+    passender Hoehe misst hoechstens SPUREN_AB_CM, oder heute werden es WARM_AB_GRAD Grad oder mehr), ist die Loipe
     geschlossen. Sonderloipen und beschneite Loipen sind ausgenommen."""
     if sonder or BESCHNEIT.search(name or ""):
         return []
@@ -144,12 +149,12 @@ def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime,
     hochlage = (loipe_hoehe_m is not None and station_hoehe_m is not None
                 and loipe_hoehe_m - station_hoehe_m > HOEHE_TOLERANZ_M)
     if schnee and not hochlage:
-        grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None)
+        grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None, SPUREN_AB_CM)
         if grund:
             ergebnis.append(grund)
     eigene = _aussage(schnee, jetzt)  # misst schon die tiefere eigene Station Schnee, liegt oben auch welcher
-    if not ergebnis and nachbar and (not eigene or (hochlage and schnee["schneehoehe_cm"] == 0)):
-        grund = _schnee_grund(nachbar, jetzt.astimezone(BERLIN).date(), None)
+    if not ergebnis and nachbar and (not eigene or (hochlage and schnee["schneehoehe_cm"] <= SPUREN_AB_CM)):
+        grund = _schnee_grund(nachbar, jetzt.astimezone(BERLIN).date(), None, SPUREN_AB_CM)
         if grund:
             ergebnis.append(grund)
     viel_schnee = bool(schnee and not hochlage and (schnee.get("schneehoehe_cm") or 0) >= WARM_SCHNEE_BIS_CM)

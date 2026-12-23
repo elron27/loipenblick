@@ -331,7 +331,8 @@ def test_d19_unplausibel_heisst_fraglich_nicht_geschlossen(session):
 
 
 @pytest.mark.req("D19", ak=9)
-@pytest.mark.parametrize("schnee_cm, tmax, erwartet", [(0.0, 3.0, "geschlossen"), (20.0, 11.0, "geschlossen"),
+@pytest.mark.parametrize("schnee_cm, tmax, erwartet", [(0.0, 3.0, "geschlossen"), (5.0, 3.0, "geschlossen"),
+                                                       (6.0, 3.0, "unbekannt"), (20.0, 11.0, "geschlossen"),
                                                        (40.0, 11.0, "unbekannt"), (20.0, 3.0, "unbekannt"),
                                                        (None, None, "unbekannt")])
 def test_d19_keine_meldung_und_wetter_dagegen_ist_geschlossen(session, schnee_cm, tmax, erwartet):

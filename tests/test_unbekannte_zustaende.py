@@ -198,6 +198,22 @@ def test_d19_nachbarstation_nur_wenn_die_eigene_nichts_sagt(eigene, hoehe_eigene
     assert not gruende or "Feldberg" in gruende[0]
 
 
+@pytest.mark.req("D19", ak=9)
+@pytest.mark.parametrize("cm, neu, text", [(4.0, 0.0, "nur 4 cm Schnee"), (0.0, 1.0, "nur 0 cm Schnee"), (0.0, 0.0, "kein Neuschnee"),
+                                           (6.0, 6.0, None)])
+def test_d19_bis_5_cm_ohne_meldung_geschlossen(cm, neu, text):
+    schnee = {**MESSUNG, "schneehoehe_cm": cm, "neuschnee_72h_cm": neu}
+    gruende = plausibel.ohne_meldung(schnee, None, JETZT, name="Loipe", loipe_hoehe_m=1000, station_hoehe_m=1000)
+    assert (text in gruende[0]) if text else gruende == []
+
+
+@pytest.mark.req("D19", ak=9)
+def test_d19_offen_meldung_bei_wenig_schnee_bleibt_offen():
+    """Die 5 cm gelten nur ohne Meldung; meldet der Betreiber offen, zaehlt weiter nur 0 cm dagegen."""
+    z = Zustand(status="offen", zuletzt_bestaetigt_at=JETZT)
+    assert plausibel.gruende(z, "offen", None, {**MESSUNG, "schneehoehe_cm": 4.0}, 3.0, [], JETZT) == []
+
+
 # ---------- Doppelte Eintraege ----------
 
 @pytest.mark.req("P22", ak=4)
