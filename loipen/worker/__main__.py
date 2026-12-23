@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
-from loipen import betriebsstatus, generator, osm, webcam
+from loipen import betriebsstatus, generator, offene_meldungen, osm, webcam
 from loipen.ablauf import rufe_quelle_ab
 from loipen.benachrichtigung import PushKonfig, entprelle
 from loipen.betriebslog import Betriebslog, smtp_mailer
@@ -31,6 +31,7 @@ from loipen.ereignisse import (
 from loipen.fetcher import HoeflicherFetcher
 from loipen.generator import abo as abo_vorlage
 from loipen.generator import zaehler as zaehler_vorlage
+from loipen.generator.daten import sichtbar
 from loipen.mailabo import AboKonfig, lauf_abo, smtp_versand
 from loipen.konfig import ausgeblendet, lade_und_abgleichen, lade_yaml
 from loipen.generator.daten import sichtbar
@@ -69,11 +70,12 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None, neue_m
 def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
     settings = get_settings()
     sender = sender or ntfy_sender(settings.ntfy_url)
-    ereignisse, meldungen, waechter = [], [], []
+    meldungen = []
     beginn, quellen_fehler = datetime.now(timezone.utc), 0
     with session_scope() as session:
         # Konfiguration bei jedem Lauf neu lesen: neue Quellen ohne Neustart (P2)
         lade_und_abgleichen(session, Path(settings.config_dir))
+        session.commit()
         quellen = session.scalars(select(Quelle).where(Quelle.enabled)).all()
         for quelle in quellen:
             if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at) \
@@ -81,30 +83,43 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
                 continue
             if quelle.config.get("erlaubnis") == "abgelehnt":  # B30: doppelt abgesichert, enabled ist schon aus
                 continue
-            log.info("Quelle %s wird abgerufen", quelle.key)
-            ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
-            ereignisse += ergebnis.ereignisse
+            key = quelle.key
+            log.info("Quelle %s wird abgerufen", key)
+            try:  # jede Quelle fuer sich festschreiben: ein Fehler oder Neustart kostet nie die anderen
+                ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
+                # B30 AK 5: nur_test-Quellen melden nichts nach aussen. B26: waechter statt der alten Meldung
+                # bei jedem Statuswechsel
+                offene_meldungen.merke(session, ergebnis.ereignisse if sichtbar(quelle, oeffentlich=True) else [],
+                                       ergebnis.waechter)
+                session.commit()
+            except Exception:
+                session.rollback()
+                log.exception("Quelle %s nicht gespeichert", key)
+                quellen_fehler += 1
+                continue
             quellen_fehler += 1 if ergebnis.fehler else 0
-            if ergebnis.waechter:  # B26 statt der alten Meldung bei jedem Statuswechsel
-                waechter.append(ergebnis.waechter)
             log.info(
                 "Quelle %s: %d Loipen, %d neue Zustaende%s",
-                quelle.key, ergebnis.gefunden, ergebnis.neu,
+                key, ergebnis.gefunden, ergebnis.neu,
                 f", Fehler: {ergebnis.fehler}" if ergebnis.fehler else "",
             )
         sammler.phase("abruf")
         try:
             wetter = aktualisiere_wetter(session, abrufer or fetcher())
+            session.commit()
             log.info("Wetter: %d Messwerte, %d Vorhersagewerte", wetter.messungen, wetter.vorhersagen)
             for w in wetter.warnungen:
                 log.warning("Wetter: %s", w)
         except Exception:  # Wetter darf den Lauf nie verhindern
+            session.rollback()
             log.exception("Wetter-Aktualisierung fehlgeschlagen")
         try:  # D19 AK 10: mittags Weissanteil der ausgesuchten Webcams, nur als Indiz
             n = webcam.aktualisiere(session, abrufer or fetcher(), datetime.now(timezone.utc))
+            session.commit()
             if n:
                 log.info("Webcams: %d ausgewertet", n)
         except Exception:
+            session.rollback()
             log.exception("Webcam-Auswertung fehlgeschlagen")
         if abrufer is None:  # P40/P39: OpenStreetMap einmal pro Woche je Region, eigener Fetcher mit langem Zeitlimit
             try:
@@ -112,11 +127,13 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
                                                 umleitung=settings.umleitung)
                 try:
                     o = osm.aktualisiere(session, osm_fetcher)
+                    session.commit()
                 finally:
                     osm_fetcher.close()
                 if o.abgerufen or o.fehler:
                     log.info("OpenStreetMap: %d Regionen aktualisiert, %d Fehler", len(o.abgerufen), len(o.fehler))
             except Exception:
+                session.rollback()
                 log.exception("OpenStreetMap-Aktualisierung fehlgeschlagen")
         sammler.phase("wetter")
         unplausibel: set[int] = set()
@@ -130,6 +147,7 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
         if test_aktiv(settings):
             baue_testseite(session, settings)
         sammler.phase("erzeugen")
+        ereignisse, waechter = offene_meldungen.uebernimm(session)  # auch Reste eines abgebrochenen Laufs
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         ereignisse = ohne_verborgene_quellen(session, ereignisse)

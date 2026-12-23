@@ -145,3 +145,107 @@ def test_unmoegliche_laenge_wird_gemeldet_und_nicht_uebernommen():
         verwirf_unmoegliche_laenge(d, lauf)
     assert lang.laenge_km == 141.06 and falsch.laenge_km is None
     assert lauf.warnungen == ["Verbindungsloipe: Länge 800 km ist unmöglich und wird nicht übernommen"]
+
+
+class EineQuelle:
+    """Adapter-Attrappe: liefert die uebergebenen Loipen."""
+
+    def __init__(self, *loipen):
+        self.loipen = loipen
+
+    def run(self, base_url, config, fetcher):
+        from loipen.adapters.base import AdapterErgebnis
+        return AdapterErgebnis(loipen=list(self.loipen))
+
+
+@pytest.mark.req("B2")
+def test_ein_wert_den_die_datenbank_ablehnt_kostet_nur_diese_loipe(db, monkeypatch):
+    """22.12.2026: ein Name mit 250 Zeichen (Spalte: 200) brach den ganzen Lauf ab, auch fuer alle anderen Quellen."""
+    from loipen import ablauf
+    q = quelle(db, "tegernsee")
+    gut1, lang, gut2 = (LoipenDaten("n1", "Gute Runde", "https://x", "kreuth"),
+                        LoipenDaten("n2", "x" * 250, "https://x", "kreuth"),
+                        LoipenDaten("n3", "Zweite Runde", "https://x", "kreuth"))
+    monkeypatch.setitem(ablauf.ADAPTERS, q.adapter, EineQuelle(gut1, lang, gut2))
+    lauf = rufe_quelle_ab(db, q, None, T0)
+    db.commit()
+    assert lauf.fehler is None and lauf.gefunden == 2 and q.last_status == "warnung"
+    assert any("nicht gespeichert" in w for w in lauf.warnungen)
+    assert {l.name for l in q.loipen} == {"Gute Runde", "Zweite Runde"}
+    assert anzahl(db, Zustand) == 2
+
+
+@pytest.mark.req("B2")
+def test_keine_loipe_speicherbar_ist_ein_fehler_der_quelle(db, monkeypatch):
+    from loipen import ablauf
+    q = quelle(db, "tegernsee")
+    monkeypatch.setitem(ablauf.ADAPTERS, q.adapter, EineQuelle(LoipenDaten("n2", "x" * 250, "https://x", "kreuth")))
+    lauf = rufe_quelle_ab(db, q, None, T0)
+    assert lauf.fehler and q.last_status == "fehler"
+
+
+@pytest.mark.req("B2")
+def test_lauf_schreibt_jede_quelle_fuer_sich_fest(db, monkeypatch, tmp_path):
+    """Bricht der Lauf spaeter ab (Generator, Neustart des Containers), bleiben die abgerufenen Zustaende erhalten."""
+    from contextlib import contextmanager
+
+    from loipen.config import Settings
+    from loipen.worker import __main__ as worker
+
+    stand = []
+
+    @contextmanager
+    def scope():
+        try:
+            yield db
+        except Exception:
+            db.rollback()
+            raise
+
+    def abruf(session, q, fetcher):
+        if q.key == "bayrischzell":
+            raise RuntimeError("unerwartet")
+        q.last_count = 4711
+        stand.append(q.key)
+        return QuellenLauf(quelle=q.key, gefunden=1)
+
+    def generator_kaputt(*a, **k):
+        raise RuntimeError("Generator kaputt")
+
+    monkeypatch.setattr(worker, "get_settings", lambda: Settings(site_dir=str(tmp_path), backup_dir=str(tmp_path)))
+    monkeypatch.setattr(worker, "session_scope", scope)
+    monkeypatch.setattr(worker, "rufe_quelle_ab", abruf)
+    monkeypatch.setattr(worker, "aktualisiere_wetter", generator_kaputt)  # auch das Wetter darf nichts mitreissen
+    monkeypatch.setattr(worker.webcam, "aktualisiere", lambda *a, **k: 0)
+    monkeypatch.setattr(worker.generator, "erzeuge", generator_kaputt)
+    with pytest.raises(RuntimeError, match="Generator kaputt"):
+        worker.lauf(abrufer=object(), sender=lambda t, x: None)
+    db.expire_all()
+    assert len(stand) > 50 and "bayrischzell" not in stand
+    assert all(quelle(db, k).last_count == 4711 for k in stand)
+    assert quelle(db, "bayrischzell").last_count != 4711
+
+
+@pytest.mark.req("B2")
+def test_ereignis_uebersteht_einen_abgebrochenen_lauf(db):
+    """Der Zustand ist festgeschrieben, der Versand kam nicht mehr: Der naechste Lauf holt die Nachricht nach."""
+    from loipen import offene_meldungen as om
+    from loipen.ereignisse import Ereignis
+    from loipen.waechter import Meldung
+
+    def e(art, loipe_id):
+        return Ereignis(art, "Runde", "kreuth", "Kreuth", "tegernseer-tal", "offen", 3.5, loipe_id)
+
+    alarm = Meldung("entwarnung", "tegernsee", "Tegernsee", "https://x", None, 5, None, T0)
+    om.merke(db, [e("oeffnet", 1), e("oeffnet", 2), e("frisch_gespurt", 2)], alarm, T0)
+    db.commit()
+    om.uebernimm(db, T0 + timedelta(hours=1))
+    db.rollback()  # Abbruch nach der Uebernahme, vor dem Commit: nichts verloren
+    om.merke(db, [e("schliesst", 1)], None, T0 + timedelta(hours=1))
+    ereignisse, waechter = om.uebernimm(db, T0 + timedelta(hours=1))
+    db.commit()
+    assert ereignisse == [e("oeffnet", 2), e("frisch_gespurt", 2), e("schliesst", 1)]  # Loipe 1: nur der letzte Wechsel
+    assert waechter == [alarm]
+    assert om.uebernimm(db, T0) == ([], [])
+    om.merke(db, [e("oeffnet", 1)], None, T0)
+    assert om.uebernimm(db, T0 + timedelta(hours=13)) == ([], [])  # zu alt

@@ -21,6 +21,7 @@ const ABO_GUELTIG_S = 48 * 3600;      // Bestaetigungslink
 const ABO_MAX_ZIELE = 20;
 const ABO_LIMIT_IP = 5;               // Anmeldungen je Anschluss und Stunde
 const ABO_LIMIT_MAIL = 3;             // Bestaetigungsmails je Adresse und Tag
+const ABO_LIMIT_GESAMT = 300;         // Bestaetigungsmails insgesamt am Tag, Schutz gegen Massenversand
 const ABO_SPERRE = "<?php exit; ?>\n";
 
 function abo_einstellungen(): array
@@ -124,27 +125,61 @@ function abo_ziele(): array
     return $z;
 }
 
-/** Datei im Datenordner unter Sperre lesen und aendern. $aendern bekommt die Zeilen ohne Kopf. */
+/** Anschluss fuer die Grenzen: IPv6 nur mit dem Netz (/64), sonst haette ein einziger Anschluss beliebig viele Adressen. */
+function abo_adresse(): string
+{
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $roh = @inet_pton($ip);
+    if ($roh === false || strlen($roh) !== 16 || str_starts_with($roh, str_repeat("\0", 10) . "\xff\xff")) {
+        return $ip;
+    }
+    return inet_ntop(substr($roh, 0, 8) . str_repeat("\0", 8)) . '/64';
+}
+
+/**
+ * Datei im Datenordner unter Sperre lesen und aendern. $aendern bekommt die Zeilen ohne Kopf.
+ * Geschrieben wird in eine zweite Datei, die die alte erst nach vollstaendigem Schreiben ersetzt: bei voller
+ * Platte bleibt der alte Stand. Die Sperre liegt darum auf einer eigenen Datei.
+ */
 function abo_datei(string $name, callable $aendern): mixed
 {
     $datei = abo_datenordner() . '/' . $name . '.php';
-    $f = fopen($datei, 'c+');
+    $f = fopen(abo_datenordner() . '/' . $name . '.sperre.php', 'c');
     if ($f === false || !flock($f, LOCK_EX)) {
         abo_antwort(500, 'Fehler', 'Die Abo-Daten sind gerade nicht erreichbar.');
     }
-    $inhalt = stream_get_contents($f);
+    $inhalt = is_file($datei) ? file_get_contents($datei) : '';
+    if ($inhalt === false) {  // nie mit leerem Stand weiterarbeiten, sonst ginge der alte verloren
+        abo_antwort(500, 'Fehler', 'Die Abo-Daten sind gerade nicht lesbar.');
+    }
     $zeilen = array_values(array_filter(explode("\n", $inhalt), fn($z) => $z !== '' && !str_starts_with($z, '<?php')));
     [$neu, $ergebnis] = $aendern($zeilen);
     if ($neu !== null) {
-        ftruncate($f, 0);
-        rewind($f);
-        fwrite($f, ABO_SPERRE . implode('', array_map(fn($z) => $z . "\n", $neu)));
-        fflush($f);
+        $roh = ABO_SPERRE . implode('', array_map(fn($z) => $z . "\n", $neu));
+        $tmp = abo_datenordner() . '/' . $name . '.neu.php';
+        if (@file_put_contents($tmp, $roh) !== strlen($roh) || !@chmod($tmp, 0600) || !@rename($tmp, $datei)) {
+            @unlink($tmp);
+            abo_antwort(500, 'Fehler', 'Das Speichern hat nicht geklappt. Bitte versuche es später noch einmal.');
+        }
     }
     flock($f, LOCK_UN);
     fclose($f);
-    @chmod($datei, 0600);
     return $ergebnis;
+}
+
+/** Abgemeldete IDs merken, solange ihr Bestaetigungslink noch gueltig waere (nur die ID, keine Adresse). */
+function abo_abgemeldet_merken(string $id): void
+{
+    abo_datei('abgemeldet', function (array $zeilen) use ($id) {
+        $frisch = array_values(array_filter($zeilen, fn($z) => (int)(explode(' ', $z)[1] ?? 0) > time() - ABO_GUELTIG_S));
+        $frisch[] = $id . ' ' . time();
+        return [$frisch, null];
+    });
+}
+
+function abo_ist_abgemeldet(string $id): bool
+{
+    return abo_datei('abgemeldet', fn(array $zeilen) => [null, (bool)array_filter($zeilen, fn($z) => explode(' ', $z)[0] === $id)]);
 }
 
 function abo_warteschlange_anhaengen(array $eintrag): void

@@ -42,7 +42,7 @@ $kontakt = trim((string)($_POST['email'] ?? ''));
 if ($kontakt !== '' && (strlen($kontakt) > 254 || filter_var($kontakt, FILTER_VALIDATE_EMAIL) === false || preg_match('/[\r\n,;]/', $kontakt))) {
     abo_antwort(400, 'Adresse prüfen', 'Die E-Mail-Adresse ist freiwillig, sieht aber nicht gültig aus.');
 }
-if (!abo_limit('melden', $_SERVER['REMOTE_ADDR'] ?? '', ABO_LIMIT_IP, 3600)) {
+if (!abo_limit('melden', abo_adresse(), ABO_LIMIT_IP, 3600)) {
     abo_antwort(429, 'Zu viele Meldungen', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 

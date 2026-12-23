@@ -281,3 +281,38 @@ def test_htaccess_gibt_genau_die_aufrufbaren_skripte_frei():
     assert skripte >= {"meldungen", "meldung", "beanstanden", "moderation"}
     for liste in listen:
         assert set(liste.split("|")) == skripte
+
+
+@pytest.mark.req("N6")
+def test_n6_obergrenze_fuer_bestaetigungsmails_am_tag(ws):
+    kern = ws.wurzel / "abo" / "_kern.php"
+    kern.write_text(kern.read_text().replace("ABO_LIMIT_GESAMT = 300", "ABO_LIMIT_GESAMT = 2"))
+    assert [ws.anmelden(email=f"ski{i}@example.org").status_code for i in range(3)] == [200, 200, 429]
+    assert len(ws.mail_liste()) == 2
+
+
+@pytest.mark.req("N2")
+def test_n2_bestaetigungslink_gilt_nach_dem_abmelden_nicht_mehr(ws):
+    ws.anmelden()
+    token = ws.bestaetigungslink().split("t=", 1)[1]
+    assert ws.post("/abo/bestaetigen.php", {"t": token}).status_code == 200
+    e = ws.export()["eintraege"][0]
+    assert ws.post("/abo/abmelden.php", {"id": e["id"], "t": e["abmelden"]}).status_code == 200
+    anzahl = ws.export()["anzahl"]
+    assert ws.post("/abo/bestaetigen.php", {"t": token}).status_code == 410
+    assert ws.export()["anzahl"] == anzahl
+    ws.anmelden()  # neu anmelden geht weiter
+    neu = ws.bestaetigungslink().split("t=", 1)[1]
+    assert ws.post("/abo/bestaetigen.php", {"t": neu}).status_code == 200
+
+
+@pytest.mark.req("N8")
+def test_n8_scheitert_das_schreiben_bleibt_der_alte_stand(ws):
+    ws.anmelden()
+    ws.post("/abo/bestaetigen.php", {"t": ws.bestaetigungslink().split("t=", 1)[1]})
+    daten = ws.wurzel / "abo" / "daten"
+    vorher = (daten / "warteschlange.php").read_bytes()
+    (daten / "warteschlange.neu.php").mkdir()  # wie eine volle Platte: die neue Datei laesst sich nicht schreiben
+    r = ws.post("/abo/melden.php", {"ziel": "l:1", "art": "geschlossen"})
+    assert r.status_code == 500
+    assert (daten / "warteschlange.php").read_bytes() == vorher

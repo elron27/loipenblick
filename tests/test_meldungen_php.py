@@ -392,7 +392,26 @@ def test_m9_freitext_mail_mit_beiden_links(tmp_path):
 @pytest.mark.req("M2", ak=3)
 def test_ipv6_zaehlt_je_netz_nicht_je_adresse():
     """Ein IPv6-Anschluss hat praktisch unbegrenzt viele Adressen; Grenzen und Beanstandungen gelten je /64."""
-    skript = ("require $argv[1]; foreach (array_slice($argv, 2) as $ip) { $_SERVER['REMOTE_ADDR'] = $ip; echo meldung_adresse(), \"\\n\"; }")
+    skript = ("require $argv[1]; foreach (array_slice($argv, 2) as $ip) { $_SERVER['REMOTE_ADDR'] = $ip; echo abo_adresse(), \"\\n\"; }")
     aus = subprocess.run(["php", "-r", skript, "--", str(PHP / "_meldungen.php"), "2001:db8:1:2::1", "2001:db8:1:2:ffff::9",
                           "2001:db8:1:3::1", "203.0.113.7", "::ffff:203.0.113.7"], capture_output=True, text=True, check=True).stdout.split()
     assert aus == ["2001:db8:1:2::/64", "2001:db8:1:2::/64", "2001:db8:1:3::/64", "203.0.113.7", "::ffff:203.0.113.7"]
+
+
+@pytest.mark.req("M6", ak=3)
+def test_m6_ausgeblendet_bleibt_ausgeblendet_auch_nach_einem_tag(ws):
+    """22.12.2026: die Anschluss-Hashes werden nach 24 h geloescht, danach war die Meldung wieder zu sehen."""
+    mid = ws.melden().json()["meldung"]["id"]
+    ws.beanstanden(mid, von="127.0.0.2")
+    ws.beanstanden(mid, von="127.0.0.3")
+    alt = ws.daten()
+    for m in alt:
+        m["t"] -= 90000
+        for b in m["b"]:
+            b["t"] -= 90000
+    ws.daten_schreiben(alt)
+    assert ws.liste().json()["meldungen"] == []
+    behalten = _link(ws.ntfy[-1], "Behalten")
+    q = {k: v[0] for k, v in parse_qs(urlparse(behalten).query).items()}
+    assert ws.client().post("/abo/moderation.php", data=q).status_code == 200
+    assert len(ws.liste().json()["meldungen"]) == 1

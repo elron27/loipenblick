@@ -52,6 +52,7 @@ $gefunden = meldungen_bearbeiten(function (array $liste) use ($id, $aktion) {
             array_splice($liste, $i, 1);
         } else {
             $liste[$i]['frei'] = true;
+            unset($liste[$i]['zu']);
             $liste[$i]['b'] = [];
         }
         return [$liste, true];
