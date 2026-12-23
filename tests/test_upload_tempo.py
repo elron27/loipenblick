@@ -324,5 +324,26 @@ def test_ftps_umbenennen_verliert_die_alte_datei_nie():
     with pytest.raises(ftplib.error_perm):
         ziel.benenne(".tmp-a.html", "a.html")
     assert ziel.ftp.dateien["web/a.html"] == "alt"
-    ziel.loesche("gibt-es-nicht.html")  # schon weg: kein Fehler
+    assert ziel.loesche("gibt-es-nicht.html") is False  # kein Abbruch, aber der naechste Upload versucht es wieder
     assert ziel.dateien(("daten", "strecken")) == {"daten/x.json"}  # fehlende Ordner stoeren nicht
+
+
+@pytest.mark.req("B21")
+def test_verweigertes_loeschen_wird_beim_naechsten_upload_wiederholt(tmp_path):
+    class Verweigert(OrdnerZiel):
+        erlaubt = False
+
+        def loesche(self, rel):
+            return super().loesche(rel) if self.erlaubt else False
+
+    _seite(tmp_path / "site", n=1)
+    (tmp_path / "site" / "abo").mkdir()
+    (tmp_path / "site" / "abo" / "anmelden.php").write_text("<?php")
+    ziel = Verweigert(tmp_path / "ziel")
+    lade_hoch(tmp_path / "site", ziel)
+    (tmp_path / "site" / "abo" / "anmelden.php").unlink()
+    assert lade_hoch(tmp_path / "site", ziel).geloescht == []
+    assert (tmp_path / "ziel" / "abo" / "anmelden.php").exists()
+    ziel.erlaubt = True
+    assert lade_hoch(tmp_path / "site", ziel).geloescht == ["abo/anmelden.php"]
+    assert not (tmp_path / "ziel" / "abo" / "anmelden.php").exists()

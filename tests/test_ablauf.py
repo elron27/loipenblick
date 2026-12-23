@@ -224,3 +224,28 @@ def test_lauf_schreibt_jede_quelle_fuer_sich_fest(db, monkeypatch, tmp_path):
     assert len(stand) > 50 and "bayrischzell" not in stand
     assert all(quelle(db, k).last_count == 4711 for k in stand)
     assert quelle(db, "bayrischzell").last_count != 4711
+
+
+@pytest.mark.req("B2")
+def test_ereignis_uebersteht_einen_abgebrochenen_lauf(db):
+    """Der Zustand ist festgeschrieben, der Versand kam nicht mehr: Der naechste Lauf holt die Nachricht nach."""
+    from loipen import offene_meldungen as om
+    from loipen.ereignisse import Ereignis
+    from loipen.waechter import Meldung
+
+    def e(art, loipe_id):
+        return Ereignis(art, "Runde", "kreuth", "Kreuth", "tegernseer-tal", "offen", 3.5, loipe_id)
+
+    alarm = Meldung("entwarnung", "tegernsee", "Tegernsee", "https://x", None, 5, None, T0)
+    om.merke(db, [e("oeffnet", 1), e("oeffnet", 2), e("frisch_gespurt", 2)], alarm, T0)
+    db.commit()
+    om.uebernimm(db, T0 + timedelta(hours=1))
+    db.rollback()  # Abbruch nach der Uebernahme, vor dem Commit: nichts verloren
+    om.merke(db, [e("schliesst", 1)], None, T0 + timedelta(hours=1))
+    ereignisse, waechter = om.uebernimm(db, T0 + timedelta(hours=1))
+    db.commit()
+    assert ereignisse == [e("oeffnet", 2), e("frisch_gespurt", 2), e("schliesst", 1)]  # Loipe 1: nur der letzte Wechsel
+    assert waechter == [alarm]
+    assert om.uebernimm(db, T0) == ([], [])
+    om.merke(db, [e("oeffnet", 1)], None, T0)
+    assert om.uebernimm(db, T0 + timedelta(hours=13)) == ([], [])  # zu alt

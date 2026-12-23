@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
-from loipen import betriebsstatus, generator, osm, webcam
+from loipen import betriebsstatus, generator, offene_meldungen, osm, webcam
 from loipen.ablauf import rufe_quelle_ab
 from loipen.benachrichtigung import PushKonfig, entprelle
 from loipen.betriebslog import Betriebslog, smtp_mailer
@@ -69,7 +69,7 @@ def lauf(nur_faellige: datetime | None = None, abrufer=None, sender=None, neue_m
 def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
     settings = get_settings()
     sender = sender or ntfy_sender(settings.ntfy_url)
-    ereignisse, meldungen, waechter = [], [], []
+    meldungen = []
     beginn, quellen_fehler = datetime.now(timezone.utc), 0
     with session_scope() as session:
         # Konfiguration bei jedem Lauf neu lesen: neue Quellen ohne Neustart (P2)
@@ -86,17 +86,17 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
             log.info("Quelle %s wird abgerufen", key)
             try:  # jede Quelle fuer sich festschreiben: ein Fehler oder Neustart kostet nie die anderen
                 ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
+                # B30 AK 5: nur_test-Quellen melden nichts nach aussen. B26: waechter statt der alten Meldung
+                # bei jedem Statuswechsel
+                offene_meldungen.merke(session, ergebnis.ereignisse if sichtbar(quelle, oeffentlich=True) else [],
+                                       ergebnis.waechter)
                 session.commit()
             except Exception:
                 session.rollback()
                 log.exception("Quelle %s nicht gespeichert", key)
                 quellen_fehler += 1
                 continue
-            if sichtbar(quelle, oeffentlich=True):  # B30 AK 5: nur_test-Quellen melden nichts nach aussen
-                ereignisse += ergebnis.ereignisse
             quellen_fehler += 1 if ergebnis.fehler else 0
-            if ergebnis.waechter:  # B26 statt der alten Meldung bei jedem Statuswechsel
-                waechter.append(ergebnis.waechter)
             log.info(
                 "Quelle %s: %d Loipen, %d neue Zustaende%s",
                 key, ergebnis.gefunden, ergebnis.neu,
@@ -146,6 +146,7 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
         if test_aktiv(settings):
             baue_testseite(session, settings)
         sammler.phase("erzeugen")
+        ereignisse, waechter = offene_meldungen.uebernimm(session)  # auch Reste eines abgebrochenen Laufs
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein

@@ -65,7 +65,7 @@ class Ziel(Protocol):
     def lies(self, rel: str) -> bytes | None: ...
     def schreibe(self, rel: str, inhalt: bytes) -> None: ...
     def benenne(self, von: str, nach: str) -> None: ...
-    def loesche(self, rel: str) -> None: ...
+    def loesche(self, rel: str) -> bool | None: ...  # False: liegt vielleicht noch da
     def schliesse(self) -> None: ...
 
 
@@ -243,17 +243,20 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1, uhr: Callable
         erg.hochgeladen.append(rel)
 
     # B17 AK 7: Seiten entfallener Gebiete und Loipen entfernen; die .htaccess leitet ihre Adresse weiter
+    bleibt: dict[str, str] = {}
     for rel in sorted(vorher["dateien"]):
         if (SEITE.match(rel) or SKRIPT.match(rel)) and rel not in lokal and rel in auf_server:
-            ziel.loesche(rel)
-            erg.geloescht.append(rel)
+            if ziel.loesche(rel) is False:
+                bleibt[rel] = ""  # im gemerkten Stand lassen, damit der naechste Upload es wieder versucht
+            else:
+                erg.geloescht.append(rel)
 
     # Stand merken, dann aufraeumen: alte Hash-Dateien des vorletzten Stands und fruehere Reste
     # Zweiter Versuch mit demselben Stand (Pruefung danach fehlgeschlagen): der wirkliche Vorgaenger bleibt behalten
     davor = vorher.get("verweise_davor", []) if vorher.get("erzeugt") == erg.erzeugt else vorher["verweise"]
     behalten = _verweise(index) | set(davor)
     stand = {"erzeugt": erg.erzeugt, "verweise": sorted(_verweise(index)), "verweise_davor": sorted(davor), "voll_am": voll_am,
-             "dateien": {r: _sha(i) for r, i in lokal.items() if not HASH_DATEI.match(r)}}
+             "dateien": {r: _sha(i) for r, i in lokal.items() if not HASH_DATEI.match(r)} | bleibt}
     _schreibe_stand(ziel, stand)
     for rel in sorted(auf_server):
         if HASH_DATEI.match(rel) and rel not in behalten:
@@ -468,6 +471,7 @@ class FtpsZiel:
             self.ftp.delete(self._abs(rel))
         except ftplib.error_perm as e:  # meist schon weg; ein Rest darf den Upload nicht verhindern
             log.warning("Upload: %s nicht gelöscht: %s", rel, e)
+            return False
 
     def klon(self):
         return FtpsZiel(*self._args)
