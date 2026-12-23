@@ -149,6 +149,9 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # gleiche Woerter in anderer Reihenfolge: "C9 - Plaik" = "Plaik Loipe (C9)"
         wa, wb = set(woerter(a.name, orte)), set(woerter(b.name, orte))
         klein, gross = sorted((wa, wb), key=len)
+        # P64: ein Zubringer oder eine Verbindung ist nicht die Loipe, zu der sie fuehrt ("Zubringer Alter Hagen", "Alter Hagen")
+        if any(any(w.startswith(art) for w in wa) != any(w.startswith(art) for w in wb) for art in ("zubringer", "verbindung")):
+            return False
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)
         ohne_runde = (wa - {"runde"}), (wb - {"runde"})
@@ -159,11 +162,13 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
 
 
 def _naehe(b: Eintrag, e: Eintrag) -> tuple:
-    """Rangfolge unter passenden Eintraegen: gleicher Name, gleiche Nummern, aehnlichster Schluessel, kleinster Abstand."""
+    """Rangfolge unter passenden Eintraegen: gleicher Name, gleiche Nummern, aehnlichster Schluessel, kleinster Abstand,
+    kleinster Laengenunterschied (P64: zwei Ziegenhellenloipen, 7,0 und 8,7 km, ohne Koordinate)."""
+    laenge = abs(b.laenge_km - e.laenge_km) if None not in (b.laenge_km, e.laenge_km) else 1e9
     abstand = _km(b, e)
     return (kurzname(b.name).lower() == kurzname(e.name).lower(), nummern(b.name) == nummern(e.name),
             SequenceMatcher(None, schluessel(b.name, b.gebiet_name), schluessel(e.name, e.gebiet_name)).ratio(),
-            -(abstand if abstand is not None else 1e9))
+            -(abstand if abstand is not None else 1e9), -laenge)
 
 
 LAT_KM = 111.2
