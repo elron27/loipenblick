@@ -69,3 +69,15 @@ def test_p61_nur_test_und_kontaktliste():
     assert nutzung["erlaubnis"] == "liegt_vor" and nutzung["robots"] == "erlaubt"
     assert "Disallow:\n" in (FIXTURES / KEY / "2026-12-17" / "robots.txt").read_text(encoding="utf-8")
     assert "P61" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.req("P61", ak=1)
+def test_p61_liste_wird_gepflegt():
+    """Beleg fuer offen_beleg quelle_belegt: zwischen 17.12. und 23.12.2026 wechselten zwei der zwoelf Loipen."""
+    vorher = {d.name: d.status for d in lauf().loipen}
+    nachher = {d.name: d.status for d in lauf(
+        {next(iter(SEITEN_QUELLEN[KEY])): (FIXTURES / KEY / "2026-12-23/langlauf.html").read_text(encoding="utf-8")}).loipen}
+    assert vorher.keys() == nachher.keys()
+    assert {n: nachher[n] for n in vorher if vorher[n] != nachher[n]} == {
+        "L2 Aussichtsloipe": Status.GESCHLOSSEN, "S2 Tellerhäuser Skiwanderweg": Status.OFFEN}
+    assert quelle()["config"]["offen_beleg"] == "quelle_belegt"

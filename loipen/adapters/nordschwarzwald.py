@@ -3,9 +3,10 @@
 Befund der Schnappschuesse vom 2.12.2026 (tests/fixtures/recherche-2026-12-02/bw/):
 - loipenportal.de/nordschwarzwald (Stiftung Sicherheit im Skisport, Pflege durch Kommunen und Vereine) liefert
   60 Eintraege als HTML (kein Skript noetig). Je Loipe ein div.track mit data-Attributen: data-sid (stabile Nummer),
-  data-status (-1 = geschlossen, 0 = unbekannt), data-lastset (Stand der Meldung), data-laenge (Meter),
+  data-status (-1 = geschlossen, 0 = unbekannt, 1 = geoeffnet), data-lastset (Stand der Meldung), data-laenge (Meter),
   data-schwierigkeit. Der Ort steht in h5.th5, die Technik als Klasse des div.icon_technik
-  (<schwierigkeit>_<technik>, z. B. mittel_klassisch, fernloipe_klassisch, mittel_skating). Die Attribute
+  (<schwierigkeit>_<technik>, z. B. mittel_klassisch, fernloipe_klassisch, mittel_skating); eine Loipe fuer beide
+  Techniken hat zwei dieser Symbole (Familien-Loipe, 23.12.2026). Die Attribute
   data-klassisch/data-skating stehen bei "unbekannt" immer auf 1 und taugen nicht. Verbindungsstuecke
   ("Verbindung A - B", je Richtung ein Eintrag) sind keine Loipen und werden ueber config["ueberspringen"] ausgelassen.
 - freudenstadt-loipen.de (Loipenfoerderverein Freudenstadt und Umgebung e.V.) ist eine Tabelle: Loipe, Zustand als
@@ -26,7 +27,8 @@ from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zust
 from loipen.models import Status, Technik
 
 # Wortlaut des Loipenportals (Tooltip am Status-Symbol), den die allgemeine Tabelle nicht kennt
-PORTAL_STATUS = {"loipe geschlossen": Status.GESCHLOSSEN, "status unbekannt": Status.UNBEKANNT}
+PORTAL_STATUS = {"loipe geschlossen": Status.GESCHLOSSEN, "status unbekannt": Status.UNBEKANNT,
+                 "loipe geöffnet": Status.OFFEN}
 
 
 def _technik_aus(text: str) -> Technik:
@@ -69,9 +71,10 @@ class LoipenportalNordschwarzwaldAdapter:
             d.status_rohtext = roh or None
             meter = parse_zahl(a.get("data-laenge"))
             d.laenge_km = round(meter / 1000, 1) if meter else None
-            klasse = el.css("div.icon_technik::attr(class)").get(default="").replace("icon_technik", "").strip()
-            grad, _, technik = klasse.partition("_")
-            d.technik = _technik_aus(technik)
+            klassen = [k.replace("icon_technik", "").strip() for k in el.css("div.icon_technik::attr(class)").getall()]
+            klasse = " ".join(klassen)
+            grad = klasse.partition("_")[0]
+            d.technik = _technik_aus(klasse)
             d.schwierigkeit, bekannt = normiere_schwierigkeit(grad)
             if not bekannt and grad not in ("verbindung", "fernloipe", ""):
                 d.unbekannte_begriffe.append(("schwierigkeit", grad))

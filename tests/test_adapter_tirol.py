@@ -61,7 +61,7 @@ def test_p14_kufsteinerland_aus_echtem_schnappschuss():
 def test_p14_ganz_tirol_alle_loipen_der_karte():
     """Alle 701 Loipen der Kartenliste landen in einem Gebiet aus sources.yaml."""
     erg, f = lauf(details_pro_lauf=0)
-    assert len(f.abgerufen) == 3  # Liste und Filter "geoeffnet" (2 Seiten mit je 6), keine Detailseite
+    assert len(f.abgerufen) == 5  # Liste, Filter "geoeffnet" (2 Seiten mit je 6), "teilweise" und "geschlossen"
     assert len(erg.loipen) == ALLE and not erg.warnungen
     assert len({l.source_key for l in erg.loipen}) == ALLE
     gebiete = {l.gebiet_slug for l in erg.loipen}
@@ -112,7 +112,7 @@ def test_p14_ein_gebiet_ohne_koordinate_meldet_warnung():
 @pytest.mark.req("U30", ak=1)
 @pytest.mark.req("P14", ak=1)
 def test_status_aus_filter_geoeffnet_und_ohne_datum():
-    """tirol.at kennt nur geoeffnet/gesperrt und kein Praeparierdatum."""
+    """tirol.at nennt den Zustand nur ueber den Filter und kein Praeparierdatum."""
     seite = fetcher().seite("2026-11-12/loipen_offen.html")
     alle = marker(fetcher().seite("2026-11-12/loipen.html"))
     offen = marker(seite)
@@ -125,7 +125,7 @@ def test_status_aus_filter_geoeffnet_und_ohne_datum():
     l = next(l for l in erg.loipen if l.name == "KU1 Weissach I")
     assert l.status == Status.OFFEN and l.status_rohtext == "tirol.at: geöffnet"
     andere = next(l for l in erg.loipen if l.name == "KU2 Weissach II")
-    assert andere.status == Status.GESCHLOSSEN and andere.status_rohtext == "tirol.at: nicht als geöffnet gemeldet"
+    assert andere.status == Status.GESCHLOSSEN and andere.status_rohtext == "tirol.at: geschlossen"
     assert all(l.quelle_aktualisiert_at is None for l in erg.loipen)
 
 
@@ -272,3 +272,37 @@ def test_wirkungsloser_offen_filter_macht_nicht_alles_offen():
     assert len(e.loipen) > 100 and {d.status for d in e.loipen} == {Status.UNBEKANNT}
     assert not e.vollstaendig  # der Ablauf behaelt dann den letzten bekannten Zustand (B28)
     assert any("Filter für geöffnete Loipen wirkt nicht" in w for w in e.warnungen)
+
+
+WINTER = {f"aktivitaeten/sport/langlaufen/loipen{q}": f"2026-12-23/{datei}.html" for q, datei in (
+    ("", "loipen"), ("?addressbaseOpened%5B209%5D%5B%5D=OPEN", "loipen_offen"),
+    ("?addressbaseOpened%5B209%5D%5B%5D=PARTIALLY_OPEN", "loipen_teilweise"),
+    ("?addressbaseOpened%5B209%5D%5B%5D=CLOSED", "loipen_geschlossen"))}
+
+
+def winterlauf(ersetze=None):
+    f = FixtureFetcher("tirol", Q["base_url"], seiten=WINTER, ersetze=ersetze)
+    return TirolAtAdapter(uhr=lambda: 0).run(Q["base_url"], konfig(details_pro_lauf=0, offen_seiten_max=1), f)
+
+
+@pytest.mark.req("P14", ak=3)
+def test_p14_teilweise_geoeffnet_und_ohne_zustand_sind_nicht_geschlossen():
+    """Schnappschuss vom 23.12.2026, mitten in der Saison: 17 Loipen "teilweise geöffnet" standen auf der Seite
+    geschlossen, ebenso rund 70 Loipen, fuer die tirol.at gar keinen Zustand nennt."""
+    erg = winterlauf()
+    assert erg.vollstaendig and not erg.warnungen
+    nach = {s: {l.name for l in erg.loipen if l.status == s} for s in Status}
+    assert {"Reithamloipe", "Gschnitztalloipe", "Dolomitenloipe", "Moasloipe Nauders"} <= nach[Status.EINGESCHRAENKT]
+    zahl = {s: sum(l.status == s for l in erg.loipen) for s in Status}
+    assert zahl[Status.EINGESCHRAENKT] == 17
+    assert zahl[Status.OFFEN] > 170 and zahl[Status.GESCHLOSSEN] > 340 and 40 < zahl[Status.UNBEKANNT] < 80
+    assert {l.status_rohtext for l in erg.loipen} == {
+        "tirol.at: geöffnet", "tirol.at: teilweise geöffnet", "tirol.at: geschlossen", "tirol.at: kein Zustand angegeben"}
+
+
+@pytest.mark.req("B28")
+def test_wirkungsloser_filter_fuer_geschlossene_wird_erkannt():
+    """Liefert der Filter "geschlossen" ploetzlich alle Loipen, stehen die offenen in zwei Listen: Zustand nicht uebernehmen."""
+    alle = fetcher().seite("2026-12-23/loipen.html")
+    erg = winterlauf({"aktivitaeten/sport/langlaufen/loipen?addressbaseOpened%5B209%5D%5B%5D=CLOSED": alle})
+    assert not erg.vollstaendig and {l.status for l in erg.loipen} == {Status.UNBEKANNT}

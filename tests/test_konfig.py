@@ -56,6 +56,34 @@ def test_p2_konfiguration_ist_widerspruchsfrei():
 
 
 @pytest.mark.req("P2")
+def test_p2_kein_eintrag_nennt_ein_feld_doppelt(tmp_path):
+    """Weyarn hiess live "Frankenwald": Ein verrutschter Block hatte name ein zweites Mal gesetzt, YAML nimmt still den letzten Wert."""
+    for datei in sorted(CONFIG_DIR.rglob("*.yaml")):
+        assert doppelte_felder(datei) == [], datei
+    (tmp_path / "x.yaml").write_text("- slug: weyarn\n  name: Weyarn\n  name: Frankenwald\n", encoding="utf-8")
+    assert doppelte_felder(tmp_path / "x.yaml") == ["name (Zeile 3)"]
+    namen = {g["slug"]: g["name"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert namen["weyarn"] == "Weyarn"
+
+
+def doppelte_felder(datei) -> list[str]:
+    doppelt: list[str] = []
+    offen = [yaml.compose(datei.read_text(encoding="utf-8"), Loader=yaml.SafeLoader)]
+    while offen:
+        knoten = offen.pop()
+        if isinstance(knoten, yaml.SequenceNode):
+            offen += knoten.value
+        elif isinstance(knoten, yaml.MappingNode):
+            gesehen = set()
+            for schluessel, wert in knoten.value:
+                if schluessel.value in gesehen:
+                    doppelt.append(f"{schluessel.value} (Zeile {schluessel.start_mark.line + 1})")
+                gesehen.add(schluessel.value)
+                offen.append(wert)
+    return doppelt
+
+
+@pytest.mark.req("P2")
 def test_p2_fehler_werden_gemeldet():
     sources = {"quellen": [{"key": "x", "adapter": "ats", "name": "x", "base_url": "https://x",
                             "config": {"default_gebiet": "gibtsnicht"}}]}

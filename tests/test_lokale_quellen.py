@@ -100,6 +100,20 @@ def test_p21_seefeld_loipenbericht_mit_gespurten_km():
     assert all(d.lat is None for d in r.loipen)  # die Lage kommt von tirol.at (D18 AK 2)
 
 
+@pytest.mark.req("P21", ak=2)
+def test_p21_seefeld_nur_skatingspur_geoeffnet():
+    """Schnappschuss vom 23.12.2026: C10 und C11 "Nur Skatingspur geöffnet" standen als unbekannt auf der Seite."""
+    q = quelle("seefeld")
+    r = SeefeldAdapter().run(q["base_url"], q["config"], FixtureFetcher(
+        "seefeld", q["base_url"], seiten={"de/loipenbericht.html": "2026-12-23/loipenbericht.html"}))
+    assert not [d.unbekannte_begriffe for d in r.loipen if d.unbekannte_begriffe]
+    nur = {d.name: (d.status, d.status_skating, d.status_klassisch) for d in r.loipen if d.status_rohtext.startswith("Nur")}
+    assert set(nur) == {"C10 - Mundeknie", "C11 - Lottensee"}
+    assert set(nur.values()) == {(Status.OFFEN, Status.OFFEN, Status.GESCHLOSSEN)}
+    zahl = {s: sum(d.status == s for d in r.loipen) for s in Status}
+    assert zahl[Status.OFFEN] > 15 and zahl[Status.EINGESCHRAENKT] >= 1 and zahl[Status.UNBEKANNT] == 0
+
+
 def test_seefeld_laengen():
     assert laengen("0 m / 2,80 km") == (0.0, 2.8)
     assert laengen("1,00 km / 1,00 km") == (1.0, 1.0)

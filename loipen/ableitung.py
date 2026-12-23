@@ -131,7 +131,8 @@ def ableiten(d: dict, punkte) -> dict:
             if d.get(feld) in leer:
                 d[feld] = "geschlossen"
                 von[feld] = "aus Gesamtstatus abgeleitet"
-        if d.get("gespurt_km") is None:
+        # Manche Seiten nennen bei "geschlossen" weiter die Gesamtlaenge als gespurt (Sachrang, Fischbachau, 23.12.2026)
+        if d.get("gespurt_km") != 0:
             d["gespurt_km"] = 0.0
             von["gespurt_km"] = "Loipe geschlossen"
     elif status == "offen" and d.get("gespurt_km") is None and d.get("laenge_km") is not None:

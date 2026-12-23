@@ -382,6 +382,26 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     strecke: dict[int, tuple[dict, str]] = {}  # P40: Streckenverlauf einer verdeckten Quelle
     grund: dict[int, dict[str, tuple]] = {}  # D28: Grundangaben verdeckter Dubletten, die der fuehrenden Quelle fehlen
     nach_id = {l.id: l for l in aktive}
+
+    # D19 AK 11: Haelt eine Quelle ihren Bericht im Gebiet aktuell (mehrere Loipen mit frischem Stand), ist ein aelterer Stand
+    # nur das Datum der letzten Aenderung (Davos "Koenigsetappe", Goms "Rottenloipe", 23.12.2026)
+    frische: dict[tuple[int, int], int] = {}
+    geaendert: dict[tuple[int, int], int] = {}
+    for l in aktive:
+        zl = zustaende.get(l.id)
+        stand = zl[-1].quelle_aktualisiert_at if zl else None
+        if stand is not None and jetzt - stand <= timedelta(hours=plausibel.FRISCH_STUNDEN):
+            frische[(l.quelle_id, l.gebiet_id)] = frische.get((l.quelle_id, l.gebiet_id), 0) + 1
+        # AK 14: Loipen, die der Betreiber in diesem Winter schon umgestellt hat
+        if stand is not None and stand >= plausibel.winterbeginn(jetzt.astimezone(BERLIN)):
+            geaendert[(l.quelle_id, l.gebiet_id)] = geaendert.get((l.quelle_id, l.gebiet_id), 0) + 1
+
+    def vom_vorwinter(l: Loipe, status: str | None) -> bool:
+        """D19 AK 14: "geschlossen" vom letzten Winter ohne gepflegten Bericht ist keine Meldung ueber heute."""
+        zl = zustaende.get(l.id)
+        return bool(zl) and not hauptseite(l) and plausibel.geschlossen_vom_vorwinter(
+            status, zl[-1].quelle_aktualisiert_at, jetzt, geaendert.get((l.quelle_id, l.gebiet_id), 0))
+
     for versteckt, fuehrend in sorted(verdeckt.items()):
         v = nach_id[versteckt]
         if v.quelle_id == nach_id[fuehrend].quelle_id:
@@ -406,7 +426,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
             strecke[fuehrend] = (v.verlauf, v.quelle.name)
         vcfg = v.quelle.config or {}
         quer = bool(vcfg.get("querpruefung"))  # E-24: Ortsseite, die nur zum Gegenpruefen dient
-        if (eintrag["status"] == Status.GESCHLOSSEN.value
+        if (eintrag["status"] == Status.GESCHLOSSEN.value and not vom_vorwinter(v, eintrag["status"])
                 and (quer or int(vcfg.get("rang", 10)) <= plausibel.OERTLICH_BIS_RANG)
                 and v.quelle.name not in widerspruch.get(fuehrend, [])):
             widerspruch.setdefault(fuehrend, []).append(v.quelle.name)
@@ -447,15 +467,6 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         b = bericht.get(l.gebiet_id)
         if b is None or rang(l) < int((b.config or {}).get("rang", 10)):
             bericht[l.gebiet_id] = l.quelle
-
-    # D19 AK 11: Haelt eine Quelle ihren Bericht im Gebiet aktuell (mehrere Loipen mit frischem Stand), ist ein aelterer Stand
-    # nur das Datum der letzten Aenderung (Davos "Koenigsetappe", Goms "Rottenloipe", 23.12.2026)
-    frische: dict[tuple[int, int], int] = {}
-    for l in aktive:
-        zl = zustaende.get(l.id)
-        stand = zl[-1].quelle_aktualisiert_at if zl else None
-        if stand is not None and jetzt - stand <= timedelta(hours=plausibel.FRISCH_STUNDEN):
-            frische[(l.quelle_id, l.gebiet_id)] = frische.get((l.quelle_id, l.gebiet_id), 0) + 1
 
     def betreiber_pflegt(l: Loipe) -> bool:
         return (bool((l.quelle.config or {}).get("stand_ist_aenderung"))
@@ -508,6 +519,19 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     continue
                 d = _loipe(l, zustaende.get(l.id, []), l.quelle, jetzt, stale_days)
                 d["auch_bei"] = auch_bei.get(l.id, [])
+                # D19 AK 14: "geschlossen" vom letzten Winter gilt wie "keine Meldung" (danach AK 13 und AK 9)
+                if vom_vorwinter(l, d["status"]):
+                    d["status"] = Status.UNBEKANNT.value
+                    for feld in ("status_klassisch", "status_skating"):
+                        if d.get(feld) == Status.GESCHLOSSEN.value:
+                            d[feld] = None
+                    seit = f"{zustaende[l.id][-1].quelle_aktualisiert_at.astimezone(BERLIN):%d.%m.%Y}"
+                    if d["hinweis"] or d["sperrgrund"]:
+                        d["hinweis_titel"] = HINWEIS_OHNE_ZUSTAND
+                        d["hinweis"] = ". ".join(x for x in (d["hinweis"], f"Geschlossen gemeldet seit dem {seit}") if x)
+                    else:
+                        d["hinweis_titel"] = f"Geschlossen gemeldet seit dem {seit}"
+                        d["hinweis"] = "Die Quelle hat diese Meldung im laufenden Winter noch nicht erneuert"
                 # D19 AK 13: ohne Zustand der fuehrenden Quelle gilt der Zustand der zweiten Quelle, mit deren Stand und Namen
                 melder = l
                 d["zustand_von"] = None
@@ -559,7 +583,14 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else ""),
                         station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug), loipe_hoehe_m=hoehe,
                         nachbar=plausibel.nachbar_schnee(hoehe, (l.lat, l.lon) if l.lat is not None else pos, messungen, jetzt))
-                    if gruende_ohne:
+                    if gruende_ohne and d["hinweis"] == plausibel.OFFEN_OHNE_BELEG and d["ohne_datum"]:
+                        # AK 8: die Quelle meldet heute offen, nur ohne Beleg. Das ist ein Widerspruch zum Schnee, keine fehlende
+                        # Meldung (Oberwiesenthal, 23.12.2026): fraglich statt geschlossen
+                        d["status"], d["hinweis"] = Status.OFFEN.value, None
+                        plausibel.anwenden(d, gruende_ohne)
+                        unplausibel.append(l.id)
+                        unplausibel_ids.update((l.id, melder.id))
+                    elif gruende_ohne:
                         d["status"] = Status.GESCHLOSSEN.value
                         for feld in ("status_klassisch", "status_skating"):
                             if d.get(feld) in (None, Status.UNBEKANNT.value):
