@@ -1,0 +1,73 @@
+/* Uebersicht des Betreibers (M11): Farben, Knoepfe und Glasflaechen kommen aus app.css */
+body.pruefen{padding-bottom:0;overflow-x:hidden}
+.pruefen header.top{position:static}
+.pruefen #abmelden{margin-left:auto;order:2}
+.pruefen main{padding-top:12px;padding-bottom:40px}
+.pruefen .kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:12px}
+.pruefen .kopf h1{margin:8px 0}
+.pruefen .kopf p{margin:0;color:var(--mute)}
+.pruefen .spalten{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){.pruefen .spalten{grid-template-columns:minmax(380px,460px) minmax(0,1fr);align-items:start}
+.pruefen .stapelteil{position:sticky;top:16px}}
+.pruefen h2{font-size:20px;letter-spacing:-.02em;margin:0 0 10px}
+
+/* Stapel: oben die Karte zum Wischen, dahinter schaut die naechste hervor */
+.stapel{position:relative;display:grid;margin-bottom:26px}
+.stapel>*{grid-area:1/1}
+.karte{position:relative;min-height:290px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--solid);display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform}
+.karte.zieht{cursor:grabbing}
+.karte.zurueckfedern{transition:transform .18s ease-out}
+.karte.fliegt{transition:transform .22s ease-in,opacity .22s ease-in;opacity:0}
+.karte.hinten{transform:translateY(12px) scale(.965);transform-origin:50% 100%;pointer-events:none;overflow:hidden;max-height:100%}
+.karte.hinten>*{visibility:hidden}
+.karte .wann{margin:0;font-size:14px;color:var(--mute)}
+.karte h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.karte h3 a{color:inherit;text-decoration-color:var(--line);text-underline-offset:4px}
+.karte .worte{margin:0;font-size:19px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-line}
+.karte .unten{margin:auto 0 0;font-size:14px;color:var(--mute)}
+.marken{display:flex;flex-wrap:wrap;gap:6px}
+.marke{padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--unk-bg);color:var(--ink)}
+.marke.neu{background:color-mix(in srgb,var(--cy) 18%,transparent)}
+.marke.weg,.marke.warn{background:var(--bad-bg);color:var(--bad)}
+.marke.gut{background:var(--ok-bg);color:var(--ok)}
+.warnzeile{margin:0;padding:10px 12px;border-radius:12px;background:var(--bad-bg);color:var(--bad);font-size:14px;font-weight:600}
+.stempel{position:absolute;top:16px;padding:6px 14px;border-radius:10px;border:3px solid;font-size:20px;font-weight:800;opacity:0;pointer-events:none;background:var(--solid)}
+.stempel.behalten{left:16px;color:var(--ok);transform:rotate(-8deg)}
+.stempel.loeschen{right:16px;color:var(--bad);transform:rotate(8deg)}
+.fertig{min-height:290px;padding:24px;display:grid;align-content:center;gap:6px;text-align:center}
+.fertig p{margin:0}
+.fertig b{font-size:20px}
+
+.tasten{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}
+.tasten .btn{min-height:56px;padding:0 14px}
+@media (max-width:479px){.tasten .btn{padding:0 8px;gap:6px;font-size:15px}}
+.tasten .btn:disabled{opacity:.45;cursor:default}
+.tasten svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.loeschen{background:var(--bad-bg);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.behalten{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.pruefen .fehlertext{margin:10px 0 0;color:var(--bad);font-weight:600}
+.pruefen .fehlertext:empty{display:none}
+kbd{font:inherit;font-weight:700;padding:0 6px;border:1px solid var(--line);border-radius:6px}
+@media (pointer:coarse){.nurtasten{display:none}}
+@media (pointer:fine){.nurwischen{display:none}}
+
+.auswahl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.auswahl .btn{padding:0 14px;font-size:15px}
+.auswahl .btn[aria-pressed=true]{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
+.zeilen{list-style:none;margin:0;padding:0}
+.zeilen li{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.zeilen li:first-child{border-top:0}
+.zeilen-inhalt{display:grid;gap:6px;align-content:start}
+.zeilen p{margin:0;overflow-wrap:anywhere}
+.zeilen .wer{font-weight:700}
+.zeilen .wann{font-size:14px;color:var(--mute)}
+.zeilen .worte{white-space:pre-line}
+.zeilen li.geloescht .worte,.zeilen li.geloescht .wer{color:var(--mute);text-decoration:line-through}
+.zeilen .tun{display:flex;gap:8px}
+.zeilen .tun .btn{padding:0 14px;font-size:14px}
+@media (min-width:640px){.zeilen li{grid-template-columns:minmax(0,1fr) auto;column-gap:16px}.zeilen .tun{align-items:start}}
+
+.anmelden{max-width:420px;margin:6vh auto 0;padding:24px;display:grid;gap:14px}
+.anmelden h1{font-size:26px;margin:0}
+.anmelden p{margin:0}
+@media (prefers-reduced-motion:reduce){.karte.zurueckfedern,.karte.fliegt{transition:none}}

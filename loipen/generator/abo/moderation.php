@@ -25,7 +25,7 @@ $wort = $aktion === 'loeschen' ? 'entfernen' : 'freigeben';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     $m = meldungen_bearbeiten(function (array $liste) use ($id) {
         foreach ($liste as $m) {
-            if ($m['id'] === $id) {
+            if ($m['id'] === $id && empty($m['weg'])) {
                 return [null, $m];
             }
         }
@@ -45,15 +45,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $gefunden = meldungen_bearbeiten(function (array $liste) use ($id, $aktion) {
     foreach ($liste as $i => $m) {
-        if ($m['id'] !== $id) {
+        if ($m['id'] !== $id || !empty($m['weg'])) {
             continue;
         }
         if ($aktion === 'loeschen') {
             array_splice($liste, $i, 1);
         } else {
             $liste[$i]['frei'] = true;
-            unset($liste[$i]['zu']);
+            unset($liste[$i]['zu'], $liste[$i]['gruende'], $liste[$i]['vor']);
             $liste[$i]['b'] = [];
+            $liste[$i]['geprueft'] = time();  // in der Uebersicht nicht noch einmal vorlegen (M11)
         }
         return [$liste, true];
     }

@@ -2,19 +2,12 @@
 /*
  * Falsche Angabe zu einer Loipe melden (N9). Die Meldung geht per Mail an den Betreiber der Seite
  * und ueber die Warteschlange als Push (ntfy) vom NAS. Sie aendert nie den angezeigten Status.
- * Gespeichert wird nur, was in der Warteschlange bis zur Abholung durch das NAS liegt.
+ * Gespeichert wird, was in der Warteschlange bis zur Abholung durch das NAS liegt, und ohne die Kontaktadresse
+ * ein Eintrag fuer die Uebersicht des Betreibers (pruefen.php, M11), hoechstens 30 Tage.
  * Eine E-Mail-Adresse ist freiwillig und nur fuer Rueckfragen.
  */
 declare(strict_types=1);
 require __DIR__ . '/_kern.php';
-
-const MELDE_ARTEN = [
-    'offen' => 'Loipe ist in Wirklichkeit offen',
-    'geschlossen' => 'Loipe ist in Wirklichkeit geschlossen',
-    'nicht_gespurt' => 'Loipe ist nicht gespurt',
-    'daten' => 'Länge, Lage oder andere Angaben stimmen nicht',
-    'sonstiges' => 'Sonstiges',
-];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
@@ -56,6 +49,10 @@ $eintrag = [
     'zeit' => gmdate('c'),
 ];
 abo_warteschlange_anhaengen($eintrag);
+if (($e['meldungen_aktiv'] ?? '') === '1' && ($e['pruefen_pbkdf2'] ?? '') !== '') {
+    require_once __DIR__ . '/_pruefen.php';
+    hinweis_merken($ziel, $art, $text, $kontakt !== '');
+}
 
 $an = (string)($e['meldungen_an'] ?? '');
 if ($an !== '') {

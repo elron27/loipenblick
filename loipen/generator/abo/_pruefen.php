@@ -1,0 +1,178 @@
+<?php
+/*
+ * Uebersicht des Betreibers ueber alle Meldungen von Besuchern (M11, E-49): Anmeldung, Liste, Behalten, Loeschen, Zurueck.
+ *
+ * Zwei Arten:
+ *   langlauf  Meldungen "Ich war heute da" (oeffentlich, _meldungen.php)
+ *   hinweis   "Angabe falsch? Melden" (nur fuer den Betreiber, hinweise_besucher.php im Datenordner)
+ *
+ * Anmeldung ohne Cookie: Das Passwort ergibt ein signiertes Token (30 Tage), das die Seite im Browser des Betreibers
+ * merkt und bei jeder Anfrage im POST-Rumpf mitschickt. Auf dem Webspace liegt nur ein PBKDF2-Wert des Passworts;
+ * signiert wird mit dem Geheimnis des Webspace. Ein neues Passwort macht alte Token ungueltig.
+ */
+declare(strict_types=1);
+require_once __DIR__ . '/_meldungen.php';
+
+const PRUEFEN_TOKEN_S = 30 * 86400;
+const PRUEFEN_VERSUCHE = 8;         // Anmeldungen je Anschluss und Stunde
+const PRUEFEN_VERSUCHE_ALLE = 60;   // ab so vielen Anmeldungen je Stunde nur noch ein Versuch je Anschluss
+const PRUEFEN_LISTE_MAX = 500;
+const HINWEIS_TAGE = 30;
+const HINWEIS_MAX = 1000;
+
+function pruefen_eingerichtet(): bool
+{
+    return meldungen_aktiv() && (abo_einstellungen()['pruefen_pbkdf2'] ?? '') !== '';
+}
+
+function pruefen_versuch_erlaubt(): bool
+{
+    $max = abo_limit('pruefen_alle', '', PRUEFEN_VERSUCHE_ALLE, 3600) ? PRUEFEN_VERSUCHE : 1;
+    return abo_limit('pruefen', abo_adresse(), $max, 3600);
+}
+
+function pruefen_passwort_ok(string $passwort): bool
+{
+    $e = abo_einstellungen();
+    if (($e['pruefen_pbkdf2'] ?? '') === '' || $passwort === '' || strlen($passwort) > 500) {
+        return false;
+    }
+    return hash_equals($e['pruefen_pbkdf2'], hash_pbkdf2('sha256', $passwort, $e['pruefen_salz'], (int)$e['pruefen_runden']));
+}
+
+function pruefen_signatur(string $bis): string
+{
+    return abo_hmac('pruefen', $bis . '|' . abo_einstellungen()['pruefen_pbkdf2']);
+}
+
+function pruefen_token(): string
+{
+    $bis = (string)(time() + PRUEFEN_TOKEN_S);
+    return $bis . '.' . pruefen_signatur($bis);
+}
+
+function pruefen_token_ok(string $token): bool
+{
+    return preg_match('/^(\d{9,12})\.([0-9a-f]{64})$/D', $token, $t) === 1
+        && (int)$t[1] >= time() && hash_equals(pruefen_signatur($t[1]), $t[2]);
+}
+
+// ---------------------------------------------------------------- Hinweise "Angabe falsch?"
+
+/** Wie meldungen_bearbeiten, fuer die Hinweise: nach 30 Tagen oder 24 h nach dem Loeschen weg. */
+function hinweise_bearbeiten(callable $aendern): mixed
+{
+    return abo_datei('hinweise_besucher', function (array $zeilen) use ($aendern) {
+        $liste = [];
+        foreach ($zeilen as $z) {
+            $h = json_decode($z, true);
+            if (is_array($h) && ($h['t'] ?? 0) > time() - HINWEIS_TAGE * 86400
+                && (empty($h['weg']) || $h['weg'] >= time() - MELDUNG_PAPIERKORB_S)) {
+                $liste[] = $h;
+            }
+        }
+        [$neu, $ergebnis] = $aendern($liste);
+        $neu = array_slice($neu ?? $liste, -HINWEIS_MAX);
+        $json = array_map(fn($h) => json_encode($h, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $neu);
+        return [$json === $zeilen ? null : $json, $ergebnis];
+    });
+}
+
+/** Die Kontaktadresse steht nur in der Mail an den Betreiber, hier nur, dass es eine gibt. */
+function hinweis_merken(string $ziel, string $art, string $text, bool $kontakt): void
+{
+    $h = ['id' => bin2hex(random_bytes(8)), 'ziel' => $ziel, 't' => time(), 'art' => $art, 'text' => $text, 'kontakt' => $kontakt];
+    hinweise_bearbeiten(function (array $liste) use ($h) {
+        $liste[] = $h;
+        return [$liste, null];
+    });
+}
+
+// ---------------------------------------------------------------- Liste und Entscheidung
+
+/** Eintrag fuer die Uebersicht. Der Anschluss-Hash geht auch an den Betreiber nicht hinaus. */
+function pruefen_eintrag(string $sorte, array $m): array
+{
+    $e = [
+        'sorte' => $sorte, 'id' => $m['id'], 'ziel' => $m['ziel'], 'name' => abo_ziele()[$m['ziel']] ?? 'Loipe nicht mehr auf der Seite',
+        'zeit' => gmdate('c', (int)$m['t']), 'text' => (string)($m['text'] ?? ''), 'geprueft' => !empty($m['geprueft']),
+        'geloescht' => !empty($m['weg']), 'zurueck' => isset($m['vor']),
+    ];
+    if ($sorte === 'hinweis') {
+        return $e + ['was' => MELDE_ARTEN[$m['art']] ?? '', 'kontakt' => !empty($m['kontakt'])];
+    }
+    return $e + [
+        'wann' => MELDUNG_WANN[$m['wann']] ?? '', 'spur' => MELDUNG_SPUR[$m['spur']] ?? '',
+        'schnee' => MELDUNG_SCHNEE[$m['schnee']] ?? '', 'technik' => MELDUNG_TECHNIK[$m['technik'] ?? ''] ?? '',
+        'sichtbar' => meldung_sichtbar($m), 'text_wartet' => ($m['text'] ?? '') !== '' && empty($m['frei']) && empty($m['zu']),
+        'gruende' => array_values(array_map(fn($g) => MELDUNG_GRUENDE[$g] ?? 'Sonstiges', $m['gruende'] ?? [])),
+    ];
+}
+
+/** Offene zuerst, dann die neuesten. */
+function pruefen_liste(): array
+{
+    $alle = array_merge(
+        array_map(fn($m) => pruefen_eintrag('langlauf', $m), meldungen_bearbeiten(fn(array $l) => [null, $l])),
+        array_map(fn($h) => pruefen_eintrag('hinweis', $h), hinweise_bearbeiten(fn(array $l) => [null, $l])),
+    );
+    $offen = fn(array $e): bool => !$e['geprueft'] && !$e['geloescht'];
+    usort($alle, fn($a, $b) => [$offen($b), $b['zeit']] <=> [$offen($a), $a['zeit']]);
+    return [
+        'stunden' => meldungen_stunden(), 'hinweis_tage' => HINWEIS_TAGE, 'gesamt' => count($alle),
+        'offen' => count(array_filter($alle, $offen)), 'meldungen' => array_slice($alle, 0, PRUEFEN_LISTE_MAX),
+    ];
+}
+
+/** Felder, die eine Entscheidung aendert. Ihr Stand davor steht in "vor", bis die naechste Entscheidung faellt. */
+const PRUEFEN_FELDER = ['frei', 'zu', 'b', 'gruende', 'geprueft', 'weg'];
+
+function pruefen_entscheiden(array $m, string $aktion): ?array
+{
+    if ($aktion === 'zurueck') {
+        if (!isset($m['vor'])) {
+            return null;
+        }
+        $vor = $m['vor'];
+        $m = array_diff_key($m, array_flip(PRUEFEN_FELDER), ['vor' => 1]);
+        return $m + $vor;
+    }
+    if ($aktion === 'behalten' ? (!empty($m['geprueft']) && empty($m['weg']) && empty($m['zu'])) : !empty($m['weg'])) {
+        return $m;  // schon so entschieden, z. B. eine wiederholte Anfrage
+    }
+    $m['vor'] = array_intersect_key($m, array_flip(PRUEFEN_FELDER));
+    if ($aktion === 'loeschen') {
+        $m['weg'] = time();
+        return $m;
+    }
+    unset($m['weg'], $m['zu'], $m['gruende']);
+    return array_merge($m, ['frei' => true, 'b' => [], 'geprueft' => time()]);
+}
+
+/** Fuehrt behalten, loeschen oder zurueck aus. Gibt den neuen Eintrag zurueck, null wenn es ihn nicht (mehr) gibt. */
+function pruefen_ausfuehren(string $sorte, string $id, string $aktion): ?array
+{
+    $f = function (array $liste) use ($id, $aktion) {
+        foreach ($liste as $i => $m) {
+            if ($m['id'] === $id) {
+                $neu = pruefen_entscheiden($m, $aktion);
+                if ($neu === null) {
+                    return [null, null];
+                }
+                $liste[$i] = $neu;
+                return [$liste, [$m, $neu]];
+            }
+        }
+        return [null, null];
+    };
+    $ergebnis = $sorte === 'hinweis' ? hinweise_bearbeiten($f) : meldungen_bearbeiten($f);
+    if ($ergebnis === null) {
+        return null;
+    }
+    [$alt, $neu] = $ergebnis;
+    if ($sorte === 'langlauf' && empty($alt['weg']) !== empty($neu['weg'])) {  // M8 AK 3: zaehlt am NAS nicht mehr bzw. wieder
+        abo_warteschlange_anhaengen(['typ' => empty($neu['weg']) ? 'langlauf_meldung_zurueck' : 'langlauf_meldung_entfernt',
+                                     'id' => $id, 'zeit' => gmdate('c')]);
+    }
+    return pruefen_eintrag($sorte, $neu);
+}

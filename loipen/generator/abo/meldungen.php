@@ -35,4 +35,4 @@ foreach (array_reverse($alle) as $m) {
         $treffer[] = $o;
     }
 }
-meldung_json(200, ['stunden' => meldungen_stunden(), 'meldungen' => $treffer], 60);
+meldung_json(200, ['stunden' => meldungen_stunden(), 'vorab' => meldungen_vorab(), 'meldungen' => $treffer], 60);

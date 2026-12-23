@@ -180,6 +180,11 @@ bestätigte Abos, Abmeldungen und Meldungen in einer Warteschlange. Das NAS holt
 verschickt die Alarme per SMTP, höchstens eine Mail je Abonnent und Lauf. Meldungen kommen sofort per
 Mail an `LOIPEN_ABO_MELDUNGEN_AN` und beim nächsten Lauf als Push; sie ändern nie einen Status.
 
+**Langläufer-Meldungen durchgehen (E-46, E-49, M11).** Meldungen „Ich war heute da“ erscheinen samt Text sofort. Unter
+`<Seite>/abo/pruefen.php` sieht der Betreiber alle Meldungen und die Hinweise „Angabe falsch? Melden“ und geht sie durch:
+links wischen löscht, rechts behält, „Zurück“ nimmt es zurück. Passwort: `LOIPEN_MELDUNGEN_PASSWORT`, leer = das des
+Besucherzählers. `LOIPEN_MELDUNGEN_VORAB_FREIGABE=true` ist die Notbremse (Text erst nach Freigabe).
+
 1. Beim Hoster ein Postfach für den Absender anlegen, z. B. `abo@<domain>`.
 2. In der `.env` die Werte unter „E-Mail-Abo“ aus `.env.example` eintragen, den Schlüssel einmal mit
    `openssl rand -hex 32` erzeugen. Ohne `LOIPEN_OEFFENTLICHE_URL`, Schlüssel und Absender gibt es

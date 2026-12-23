@@ -17,6 +17,13 @@
 declare(strict_types=1);
 
 const ABO_ARTEN = ['oeffnet' => 'öffnet', 'frisch_gespurt' => 'frisch gespurt', 'schliesst' => 'schließt'];
+const MELDE_ARTEN = [                 // "Angabe falsch? Melden" (N9)
+    'offen' => 'Loipe ist in Wirklichkeit offen',
+    'geschlossen' => 'Loipe ist in Wirklichkeit geschlossen',
+    'nicht_gespurt' => 'Loipe ist nicht gespurt',
+    'daten' => 'Länge, Lage oder andere Angaben stimmen nicht',
+    'sonstiges' => 'Sonstiges',
+];
 const ABO_GUELTIG_S = 48 * 3600;      // Bestaetigungslink
 const ABO_MAX_ZIELE = 20;
 const ABO_LIMIT_IP = 5;               // Anmeldungen je Anschluss und Stunde

@@ -60,8 +60,10 @@ class Settings(BaseSettings):
     # Auf der oeffentlichen Seite (oeffentlich=True) nur zusaetzlich mit meldungen_oeffentlich (M9 AK 3).
     meldungen_aktiv: bool = False
     meldungen_oeffentlich: bool = False
-    meldungen_vorab_freigabe: bool = True  # True = Freitext erst nach Freigabe sichtbar, Auswahlfelder sofort (M9 AK 2)
+    meldungen_vorab_freigabe: bool = False  # Notbremse: True = Freitext erst nach Freigabe sichtbar (M9 AK 2, E-49)
     meldungen_stunden: int = 168  # 7 Tage; so lange sichtbar, danach am Webspace geloescht (M7)
+    # E-49/M11: Passwort der Uebersicht <Seite>/abo/pruefen.php, mindestens 12 Zeichen. Leer = zaehler_passwort.
+    meldungen_passwort: str | None = None
     seitenname: str = "Loipenblick"
     # B13/E-42: Besucherzaehler ohne Cookies (PHP im Ordner zaehler/). Leer = aus. Mindestens 12 Zeichen.
     # Auf dem Webspace liegt nur ein PBKDF2-Wert; das Passwort oeffnet zaehler/auswertung.php.

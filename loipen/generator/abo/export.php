@@ -32,6 +32,13 @@ if ($soll === '' || !hash_equals($soll, $ist)) {
     export_ende(403, ['fehler' => 'Schluessel falsch']);
 }
 
+// Der Abgleich laeuft regelmaessig: Abgelaufenes auch dann loeschen, wenn gerade niemand die Seite oder Uebersicht oeffnet
+if ((abo_einstellungen()['meldungen_aktiv'] ?? '') === '1' && is_file(__DIR__ . '/_pruefen.php')) {
+    require_once __DIR__ . '/_pruefen.php';
+    meldungen_bearbeiten(fn(array $l) => [null, null]);
+    hinweise_bearbeiten(fn(array $l) => [null, null]);
+}
+
 if (isset($_POST['quittung'])) {
     $n = max(0, (int)$_POST['quittung']);
     $rest = abo_datei('warteschlange', function (array $zeilen) use ($n) {

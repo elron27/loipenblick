@@ -1909,7 +1909,7 @@ var LM = {
     abgefahren: '<path d="M3 17h18M5 13h4M11 13h3M16 13h3"/>',
     steine: '<path d="M3 18h18"/><ellipse cx="8" cy="15" rx="3" ry="2"/><ellipse cx="15" cy="15.5" rx="2.4" ry="1.5"/>'
   },
-  ziel: null, liste: [], stunden: 168, status: ""
+  ziel: null, liste: [], stunden: 168, vorab: false, status: ""
 };
 function lmWort(art, wert) { var t = LM[art].filter(function (x) { return x[0] === wert; })[0]; return t ? t[1] : ""; }
 function lmIcon(w, gr) { return '<svg viewBox="0 0 24 24" width="' + gr + '" height="' + gr + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LM.icon[w] || "") + "</svg>"; }
@@ -1928,7 +1928,7 @@ function lmLaden() {
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       if (LM.ziel !== ziel || document.getElementById("lm") !== el) return;
-      LM.liste = d.meldungen || []; LM.stunden = d.stunden || 168;
+      LM.liste = d.meldungen || []; LM.stunden = d.stunden || 168; LM.vorab = !!d.vorab;
       el.innerHTML = lmListeHtml() + lmFormular(ziel);
     })
     .catch(function () { /* M3 AK 6: Webspace nicht erreichbar oder Ziel unbekannt, dann fehlt der Bereich still */ });
@@ -1970,7 +1970,9 @@ function lmFormular(ziel) {
     seg("wann", "Wann warst du da?", LM.wann) + seg("spur", "Spur", LM.spur) + seg("technik", "Technik (freiwillig)", LM.technik, true) +
     '<fieldset class="lm-kach"><legend>Schnee</legend>' + LM.schnee.map(function (w) { return '<label><input type="radio" name="schnee" value="' + w[0] + '" required>' + lmIcon(w[0], 22) + "<span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>" +
     '<label class="feld">Was noch? (freiwillig)<textarea name="text" maxlength="200" rows="2" placeholder="z. B. oben Neuschnee, Abfahrt nach der Brücke eisig"></textarea><span class="fine zaehl">200 Zeichen übrig</span></label>' + HONIG +
-    '<p class="fine">Ohne Name und Mailadresse. Deine Auswahl ist sofort für alle sichtbar, ' + lmDauer() + ' lang. Ein Text erscheint erst, nachdem wir ihn geprüft haben. Bitte keine Personen nennen. <a href="hinweise.html#regeln-meldungen">Regeln</a> · <a href="datenschutz.html#langlaeufer-meldungen">Datenschutz</a></p>' +
+    '<div class="lm-regeln"><label class="wahl einw"><input type="checkbox" name="regeln" value="1" required> <span>Ich halte die Regeln ein.</span></label>' +
+    '<p class="fine">Nur was du selbst gesehen hast. Keine Namen oder Kennzeichen, keine Werbung und keine Links, nichts Beleidigendes. <a href="hinweise.html#regeln-meldungen">Alle Regeln</a></p></div>' +
+    '<p class="fine">Ohne Name und Mailadresse. Deine Meldung ist sofort für alle sichtbar, ' + lmDauer() + " lang." + (LM.vorab ? " Ein Text erscheint erst, nachdem wir ihn geprüft haben." : "") + ' <a href="datenschutz.html#langlaeufer-meldungen">Datenschutz</a></p>' +
     '<button class="btn prim" type="submit">Meldung senden</button><p class="antwort" role="status" aria-live="polite"></p></form></details>';
 }
 function lmNeu(m) {
