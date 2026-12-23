@@ -95,6 +95,28 @@ function alter(iso) {
   return "vor " + Math.round(min / 1440) + " Tagen";
 }
 function datum(iso) { if (!iso) return "unbekannt"; var d = new Date(iso); return d.toLocaleDateString("de-DE", {day: "2-digit", month: "2-digit", year: "numeric"}) + (iso.length > 10 ? ", " + d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}) + " Uhr" : ""); }
+/* U58: Alter und Herkunft des Zustands, ueberall gleich. Es zaehlt die Zeit der Quelle, nie die Zeit unseres Abrufs:
+   frisch = heute oder gestern gemeldet, alt = seit mehr als einem Tag nichts Neues, ohne = die Quelle nennt keine Zeit
+   (dann steht da, wann wir zuletzt geprueft haben), keine = die Quelle meldet gar keinen Zustand. */
+function tageHer(iso) {
+  var d = new Date(iso.length > 10 ? iso : iso + "T12:00:00"), h = new Date(jetztMs());
+  return Math.max(0, Math.round((new Date(h.getFullYear(), h.getMonth(), h.getDate(), 12) - new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12)) / 864e5));
+}
+/* "heute 7:12 Uhr"; Mitternacht heisst, dass die Quelle nur den Tag nennt */
+function wannText(iso) {
+  var n = tageHer(iso), d = new Date(iso), ohneZeit = iso.length <= 10 || iso.slice(11, 16) === "00:00";
+  return (n === 0 ? "heute" : n === 1 ? "gestern" : "vor " + n + " Tagen") + (n > 1 || ohneZeit ? "" : " " + d.getHours() + (d.getMinutes() ? ":" + ("0" + d.getMinutes()).slice(-2) : "") + " Uhr");
+}
+function herkunft(l) { return String(l.zustand_von || l.quelle.name).replace(/\s*\(.*$/, "").replace(/^Tourismusverband /, "TVB "); }
+function meldung(l) {
+  var von = herkunft(l), gep = l.abgerufen ? "geprüft " + wannText(l.abgerufen) : "noch nicht geprüft";
+  if (l.ohne_zustand) return {art: "keine", kurz: "keine Meldung", text: "meldet keinen Zustand, " + gep, von: von};
+  if (!l.quelle_stand && l.abgerufen && tageHer(l.abgerufen) > 1) return {art: "alt", kurz: wannText(l.abgerufen), text: "seit " + tageHer(l.abgerufen) + " Tagen nicht erreichbar", von: von};
+  if (!l.quelle_stand) return {art: "ohne", kurz: "ohne Uhrzeit", text: "nennt keine Uhrzeit, " + gep, von: von};
+  var n = tageHer(l.quelle_stand), w = wannText(l.quelle_stand);
+  return n <= 1 ? {art: "frisch", kurz: w, text: w + " gemeldet", von: von} : {art: "alt", kurz: w, text: n > 60 ? "seit Monaten nichts Neues" : "seit " + n + " Tagen nichts Neues", von: von};
+}
+window.__LB_meldung = meldung;  // fuer den Test U58
 function dist(a, b) {
   if (!a || !b || a.lat == null || b.lat == null) return null;
   var r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
@@ -524,19 +546,30 @@ function lesName(n) { return String(n || "").replace(/\s*\([^)]*\)/g, "").replac
 function nameOk(n) { return /[A-Za-zÄÖÜäöüß]{4,}/.test(n || ""); }
 /* Kurzform fuer Eyebrow und Kopfzeile: ohne Klammerzusatz und ohne "Mein Standort · ". */
 function ortKurz(n, mitPraefix) { n = String(n || "").replace(/\s*\([^)]*\)\s*$/, ""); return mitPraefix ? n : n.replace(/^Mein Standort · /, ""); }
-/* 13: Empfehlung nach Aufwand statt nur nach Zustand und Entfernung: jeder km Anfahrt kostet 1, jeder fehlende km bis
-   EMPF_LAENGE 5 (eine 1-km-Uebungsrunde ist keine Fahrt wert), eine veraltete Meldung 30. Unbekannte Laenge zaehlt wie 3 km.
-   Eine eingeschraenkte Loipe wird nur empfohlen, wenn im Umkreis von NAH_KM nichts offen ist; sonst steht die beste als Alternative da. */
-var EMPF_LAENGE = 6;
-function aufwand(l) { return (l.entf == null ? 1e6 : l.entf) + 5 * Math.max(0, EMPF_LAENGE - (l.laenge_km == null ? 3 : l.laenge_km)) + (l.veraltet ? 30 : 0); }
-function empfehlung(o, offene) {
-  offene.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
-  function beste(status) { return offene.filter(function (l) { return l.status === status; }).sort(function (a, b) { return aufwand(a) - aufwand(b) || a.id - b.id; })[0]; }
-  var offen = beste("offen"), eing = beste("eingeschraenkt");
-  function nah(l) { return l && l.entf != null && l.entf <= NAH_KM; }
-  if (eing && (!offen || (nah(eing) && !nah(offen)))) return {l: eing, alt: offen};
-  return {l: offen, alt: eing && offen && nah(eing) && (offen.entf == null || eing.entf < offen.entf) ? eing : null};
+/* U59 "Wohin heute?": alles zaehlt als km Anfahrt (Luftlinie). Jeder fehlende km bis EMPF_LAENGE kostet 7 (eine 1-km-Uebungsrunde
+   ist keine Fahrt wert, unbekannte Laenge zaehlt wie 3 km), jeder cm Neuschnee der letzten 48 Stunden spart 1 bis hoechstens 15.
+   Alte Meldungen kosten 15, ab einer Woche 40; ist unser Abruf veraltet, 30. */
+var EMPF_LAENGE = 6, WAHL_KM = 100;
+function aufwand(l) {
+  var n = l.quelle_stand ? tageHer(l.quelle_stand) : 0;
+  return (l.entf == null ? 1e6 : l.entf) + 7 * Math.max(0, EMPF_LAENGE - (l.laenge_km == null ? 3 : l.laenge_km)) - Math.min(Math.max(neu48(l), 0), 15) + (n > 7 ? 40 : n > 1 ? 15 : 0) + (l.veraltet ? 30 : 0);
 }
+/* offen gemeldet ohne Uhrzeit und an der Station kaum Schnee */
+function schwachBelegt(l) { var s = l.gebiet.schnee || {}; return !l.quelle_stand && s.schneehoehe_cm != null && s.schneehoehe_cm < 5; }
+/* Beste Loipe je Gebiet, die beste zuerst. Eingeschraenkte und schwach belegte kommen nur hinein, wenn es sonst im Umkreis
+   von WAHL_KM keine drei Gebiete gibt. */
+function wohinWahl(o, loipen) {
+  function gebiete(liste) { var g = {}; liste.forEach(function (l) { if (l.entf != null && l.entf <= WAHL_KM) g[l.gebiet.slug] = 1; }); return Object.keys(g).length; }
+  var alle = loipen.filter(befahrbar), offen, fest, da = {};
+  alle.forEach(function (l) { l.entf = dist(o, l.lat != null ? l : l.gebiet); });
+  offen = alle.filter(function (l) { return l.status === "offen"; });
+  fest = offen.filter(function (l) { return !schwachBelegt(l); });
+  function stufe(l) { return l.status !== "offen" ? 25 : schwachBelegt(l) ? 20 : 0; }
+  return (gebiete(fest) >= 3 ? fest : gebiete(offen) >= 3 ? offen : alle).sort(function (a, b) { return aufwand(a) + stufe(a) - aufwand(b) - stufe(b) || a.id - b.id; })
+    .filter(function (l) { var k = l.gebiet.slug; if (da[k]) return false; da[k] = 1; return true; });
+}
+function empfehlung(o, offene) { return {l: wohinWahl(o, offene)[0]}; }
+window.__LB_wohin = function (o) { return wohinWahl(o || S.ort, S.loipen); };  // fuer den Test U59
 /* Startseite, Entwurf C (Stefan 23.12.): unter dem Tal stehen die Angaben zu einem Ort. Vorgewaehlt ist der Ort der
    Empfehlung, ein Tippen auf einen Kopf im Tal waehlt einen anderen. */
 function leseName(l) { return nameOk(lesName(l.name)) ? lesName(l.name) : l.name; }
