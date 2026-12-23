@@ -123,6 +123,8 @@ def uebernimm_stammdaten(loipe: Loipe, werte: dict, herkunft: str, url: str | No
         bisher[feld] = {"herkunft": herkunft, "url": url or werte.get("url"), "geprueft_am": stand}
         if (werte.get("hinweise") or {}).get(feld):   # D28: eigener Satz zur Kennzeichnung ("Quelle nennt keine Beleuchtung")
             bisher[feld]["hinweis"] = werte["hinweise"][feld]
+        if werte.get("intern"):   # Stefan 23.12.2026: Herkunft nur fuer uns, die Seite zeigt weder Hinweis noch Adresse
+            bisher[feld]["intern"] = True
         gesetzt.append(feld)
     for feld in FELDER:
         wert = werte.get(feld)

@@ -1,0 +1,7 @@
+# Parkgebühr, nachgelesen am 23.12.2026: Hohenau, kostenloser Parkplatz an den Loipeneinstiegen.
+quellen:
+  bayerischer-wald:
+    '148491':  # Reschbach-Rundkurs
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '154925':  # Hohenau - Schönbrunn
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]

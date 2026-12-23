@@ -1,0 +1,15 @@
+# Parkgebühr, nachgelesen am 23.12.2026: Neureichenau und Jandelsbrunn, kostenloser Parkplatz an Start und Ziel.
+quellen:
+  bayerischer-wald:
+    '148460':  # Altreichenau-Duschlberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148459':  # Duschlberger Skatingloipe
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148464':  # Lackenhäuser
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '46625':  # Skatingpark Altreichenau
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148466':  # Jandelsbrunner
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148467':  # Hintereben (Jandelsbrunn)
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]

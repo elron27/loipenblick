@@ -1,0 +1,9 @@
+# Parken, nachgelesen am 23.12.2026. Loipenstart als Lage.
+quellen:
+  toelzerland:
+    'a-jachental-loipe':
+      parken:
+      - {name: 'Parkplatz am Schützenhaus (Ortsmitte)', gebuehr_text: gebührenpflichtig}
+      ersetze_im_gebiet: true
+      url: https://www.toelzer-land.de/a-jachental-loipe
+      geprueft_am: '2026-12-23'

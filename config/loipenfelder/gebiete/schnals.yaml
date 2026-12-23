@@ -1,0 +1,15 @@
+# Parken, nachgelesen am 23.12.2026: Parkplatz im Freien, 100 m von der Talstation.
+quellen:
+  opendatahub:
+    'smgpoi5771b552a23ab706de6e4c399abce922':  # Hochjoch
+      parken:
+      - {name: 'Parkplatz Kurzras (im Freien)', lat: 46.7556, lon: 10.7829, gebuehr_text: '60 Minuten frei, Tagesticket 6 €, jeder weitere Tag 12 €'}
+      ersetze_im_gebiet: true
+      url: https://www.schnalstal.com/de/anfahrt-schnalstal-suedtirol
+      geprueft_am: '2026-12-23'
+    'smgpoi618b7ea8679c4990babaef4465c28724':  # Lazaun
+      parken:
+      - {name: 'Parkplatz Kurzras (im Freien)', lat: 46.7556, lon: 10.7829, gebuehr_text: '60 Minuten frei, Tagesticket 6 €, jeder weitere Tag 12 €'}
+      ersetze_im_gebiet: true
+      url: https://www.schnalstal.com/de/anfahrt-schnalstal-suedtirol
+      geprueft_am: '2026-12-23'

@@ -1,0 +1,38 @@
+# Parken, nachgelesen am 23.12.2026. Riederalp und Bettmeralp sind autofrei, geparkt wird an der Talstation. Tarife der Aletsch Bahnen AG.
+quellen:
+  myswitzerland:
+    'mys_183_Bettmeralp (Klassisch)':
+      parken:
+      - {name: 'Parking Bettmeralp Talstation (dann Luftseilbahn)', lat: 46.371273, lon: 8.076861, gebuehr_text: 'CHF 13 pro Tag, ermäßigt CHF 11'}
+      ersetze_im_gebiet: true
+      url: https://www.aletscharena.ch/ueber-die-region/poi/parking-bettmeralp-talstation
+      geprueft_am: '2026-12-23'
+      hinweis: 'Tarifblatt der Aletsch Bahnen'
+    'mys_183_Bettmeralp (Skating)':
+      parken:
+      - {name: 'Parking Bettmeralp Talstation (dann Luftseilbahn)', lat: 46.371273, lon: 8.076861, gebuehr_text: 'CHF 13 pro Tag, ermäßigt CHF 11'}
+      ersetze_im_gebiet: true
+      url: https://www.aletscharena.ch/ueber-die-region/poi/parking-bettmeralp-talstation
+      geprueft_am: '2026-12-23'
+      hinweis: 'Tarifblatt der Aletsch Bahnen'
+    'mys_183_Riederalp (Klassisch)':
+      parken:
+      - {name: 'Parkhaus Mörel (dann Luftseilbahn zur Riederalp)', lat: 46.356625, lon: 8.046037, gebuehr_text: 'CHF 12 pro Tag, ermäßigt CHF 10'}
+      ersetze_im_gebiet: true
+      url: https://www.aletscharena.ch/ueber-die-region/poi/parkhaus-moerel-riederalp-ag
+      geprueft_am: '2026-12-23'
+      hinweis: 'Tarifblatt der Aletsch Bahnen'
+    'mys_183_Riederalp (Skating)':
+      parken:
+      - {name: 'Parkhaus Mörel (dann Luftseilbahn zur Riederalp)', lat: 46.356625, lon: 8.046037, gebuehr_text: 'CHF 12 pro Tag, ermäßigt CHF 10'}
+      ersetze_im_gebiet: true
+      url: https://www.aletscharena.ch/ueber-die-region/poi/parkhaus-moerel-riederalp-ag
+      geprueft_am: '2026-12-23'
+      hinweis: 'Tarifblatt der Aletsch Bahnen'
+    'mys_183_Fiesch - Fieschertal (Klassisch & Skating)':
+      parken:
+      - {name: 'Parking Luftseilbahnen Fiesch-Eggishorn', lat: 46.405942, lon: 8.136245, gebuehr_text: 'CHF 11 pro Tag, ermäßigt CHF 9'}
+      ersetze_im_gebiet: true
+      url: https://www.aletscharena.ch/ueber-die-region/poi/parking-luftseilbahnen-fiesch-eggishorn
+      geprueft_am: '2026-12-23'
+      hinweis: 'Tarifblatt der Aletsch Bahnen'

@@ -1,0 +1,9 @@
+# Parken, nachgelesen am 23.12.2026: Parkplatz P1 Monte Pana, Lage laut Ortsseite.
+quellen:
+  dolomiti-nordicski:
+    'dns_121964220':  # Saltria - Monte Pana
+      parken:
+      - {name: 'Parkplatz P1 Monte Pana', lat: 46.5515, lon: 11.7178, gebuehr_text: '7 bis 14 Uhr 2 € je Stunde, 10 € je Tag, ab 14 Uhr kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.valgardena.it/de/adressen-groeden/detail/base/poi/st-christina-groeden/parkplatz-p1-monte-pana/E1362E88CFED4D62BC8EE200D9549E7F/
+      geprueft_am: '2026-12-23'
