@@ -3,7 +3,6 @@
 Alles ohne Netz: Links werden ueber eine eingespielte lade_url geholt, ausser einem PHP-Test der Aktion `ziele`.
 """
 
-import json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -16,7 +15,7 @@ from loipen.loipenfelder import hand_verlauf, lade
 from loipen.mithilfe import HAND_DATEI, gpx_liste_zu_eintraege, uebernehmen
 from loipen.models import Loipe
 from tests.helpers import lade_alle_fixtures
-from tests.test_mithilfe import PASSWORT, anmelden, api, ohne_php, webspace
+from tests.test_mithilfe import anmelden, api, ohne_php, webspace
 
 JETZT = datetime(2026, 12, 15, 8, 0, tzinfo=ZoneInfo("Europe/Berlin"))
 GPX = ('<?xml version="1.0"?><gpx version="1.1"><trk><trkseg><trkpt lat="47.10" lon="11.10"/>'

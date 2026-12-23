@@ -5,7 +5,6 @@ Datei statt zu versenden. Ohne PHP (z. B. auf dem NAS) werden die Tests ueberspr
 GitHub-Runner hat PHP.
 """
 
-import os
 import re
 import shutil
 import socket

@@ -2,11 +2,12 @@
 Wetter und Strecken. Die Seite liest nur diese JSON-Dateien (B7), keine Datenbank."""
 
 import json
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from loipen.adapters.normalisierung import bereinige_text
@@ -272,13 +273,53 @@ def sichtbar(quelle: Quelle, oeffentlich: bool) -> bool:
             and not (oeffentlich and erlaubnis == "nur_test"))
 
 
+def _zustaende(session: Session, heute: date) -> dict[int, list[Zustand]]:
+    """Je Loipe die Zustaende der letzten HISTORIE_TAGE und den letzten davor (gilt am Anfang des Zeitraums).
+    Die ganze Historie bleibt in der Datenbank, die Seite braucht sie nicht."""
+    ab = heute - timedelta(days=HISTORIE_TAGE - 1)
+    beginn = datetime(ab.year, ab.month, ab.day, tzinfo=BERLIN)
+    letzter_davor = (select(Zustand.id).where(Zustand.abgerufen_at < beginn).distinct(Zustand.loipe_id)
+                     .order_by(Zustand.loipe_id, Zustand.abgerufen_at.desc(), Zustand.id.desc()))
+    zustaende: dict[int, list[Zustand]] = {}
+    for z in session.scalars(select(Zustand).where(or_(Zustand.abgerufen_at >= beginn, Zustand.id.in_(letzter_davor)))
+                             .order_by(Zustand.abgerufen_at, Zustand.id)):
+        zustaende.setdefault(z.loipe_id, []).append(z)
+    return zustaende
+
+
+def _stoerung(quelle: Quelle) -> str | None:
+    """Kurzer Grund fuer daten.json. Meldungstexte mit Adressen und Interna bleiben im Log und im Abrufprotokoll."""
+    if not quelle.last_error:
+        return None
+    if treffer := re.search(r"\bHTTP (\d{3})\b", quelle.last_error):
+        return f"HTTP {treffer[1]}"
+    if "RobotsVerbot" in quelle.last_error:
+        return "robots.txt verbietet den Abruf"
+    if quelle.last_status == "fehler":
+        return "Abruf fehlgeschlagen"
+    return "0 Loipen" if not quelle.last_count else "Warnung"
+
+
+def nur_weblinks(daten):
+    """Adressen aus Quellen erscheinen nur mit http oder https, sonst fehlt der Link. Aendert daten an Ort und Stelle."""
+    if isinstance(daten, dict):
+        for k, v in daten.items():
+            if isinstance(v, str) and (k == "url" or k.endswith("_url")):
+                if not re.match(r"https?://", v, re.I):
+                    daten[k] = None
+            else:
+                nur_weblinks(v)
+    elif isinstance(daten, list):
+        for v in daten:
+            nur_weblinks(v)
+    return daten
+
+
 def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 7, oeffentlich: bool = False) -> dict:
     """Gibt {"index": ..., "regionen": {slug: {...}}, "strecken": {slug: {...}}, "verdeckt": {id: fuehrend}} zurueck.
     "verdeckt" (Dubletten) braucht die Saisonstatistik fuer den Quellenvergleich (U39)."""
     heute = jetzt.astimezone(BERLIN).date()
-    zustaende: dict[int, list[Zustand]] = {}
-    for z in session.scalars(select(Zustand).order_by(Zustand.abgerufen_at, Zustand.id)):
-        zustaende.setdefault(z.loipe_id, []).append(z)
+    zustaende = _zustaende(session, heute)
 
     # D15: Dubletten ueber Quellen hinweg einmal zeigen, bei der fuehrenden Quelle
     # B16 AK 2: eine abgeschaltete Quelle verschwindet von der Seite
@@ -573,7 +614,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "standardort": standard,
         "quellen": [
             {"key": q.key, "name": q.name, "status": q.last_status, "letzter_lauf": _iso(q.last_run_at),
-             "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": q.last_error}
+             "anzahl": q.last_count, "dauer_s": q.last_dauer_s, "fehler": _stoerung(q)}
             for q in session.scalars(select(Quelle).order_by(Quelle.key))
             if q.enabled and (q.config or {}).get("erlaubnis") != "abgelehnt"  # abgeschaltete Quellen (z. B. chiemgau) nicht mehr melden
             and not (oeffentlich and (q.config or {}).get("erlaubnis") == "nur_test")
@@ -592,5 +633,5 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                        "veraltet": veraltet, "unplausibel": len(unplausibel),
                        "ohne_meldung": len(ohne_meldung), **kennzahl},
     }
-    return {"index": index, "regionen": regionen, "strecken": strecken, "verdeckt": verdeckt,
+    return {"index": index, "regionen": nur_weblinks(regionen), "strecken": strecken, "verdeckt": verdeckt,
             "unplausibel": unplausibel}

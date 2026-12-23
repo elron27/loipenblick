@@ -25,6 +25,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 
 STUNDEN = range(11, 15)  # mittags: Laeufe um 11, 12, 13 und 14 Uhr; der juengste Befund gilt
 MAX_BILDALTER = timedelta(hours=3)  # stehengebliebene Kameras (z. B. Oed seit Mai) zaehlen nicht
+MAX_PIXEL = 25_000_000  # groessere Bilder werden nicht entpackt (Speicher auf dem NAS)
 DUNKEL_UNTER = 70  # mittlere Helligkeit des ganzen Bildes (0-255)
 NEBEL_UNTER = 40  # Standardabweichung der Helligkeit des ganzen Bildes: Nebel oder Wolke vor der Linse
 WEISS_AB_HELL, WEISS_BIS_FARBE = 150, 35  # ein Pixel gilt als Schnee: hell und fast ohne Farbe
@@ -47,7 +48,10 @@ def bild_url(url: str) -> str | None:
 
 def auswerten(daten: bytes, bereich: list[float]) -> tuple[str, float | None]:
     """Gibt (befund, weissanteil) zurueck. Dunkle oder neblige Bilder sind nicht erkennbar."""
-    bild = Image.open(io.BytesIO(daten)).convert("RGB")
+    bild = Image.open(io.BytesIO(daten), formats=("JPEG", "PNG", "WEBP"))
+    if bild.width * bild.height > MAX_PIXEL:  # vor dem Entpacken pruefen, die Groesse steht im Dateikopf
+        return UNKLAR, None
+    bild = bild.convert("RGB")
     grau = ImageStat.Stat(bild.convert("L"))
     if grau.mean[0] < DUNKEL_UNTER or grau.stddev[0] < NEBEL_UNTER:
         return UNKLAR, None

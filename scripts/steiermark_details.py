@@ -11,7 +11,6 @@ leitet der Generator daraus ab (D28).
 import argparse
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 import yaml

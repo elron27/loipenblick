@@ -259,7 +259,7 @@ def test_gespeicherte_tirol_verlaeufe_passen_zur_liste():
 @pytest.mark.req("B28")
 def test_wirkungsloser_offen_filter_macht_nicht_alles_offen():
     """Zeigt die gefilterte Liste alle Loipen, wirkt der Filter nicht mehr: Status unbekannt statt 701-mal "offen"."""
-    from loipen.adapters.tirolat import LISTE, marker
+    from loipen.adapters.tirolat import LISTE
 
     class OhneFilter:
         def __init__(self):

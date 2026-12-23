@@ -4,7 +4,6 @@ Der Webspace ist hier durch httpx.MockTransport ersetzt, SMTP durch eine Attrapp
 Der echte PHP-Teil wird in test_abo_php.py geprueft, auch zusammen mit diesem Modul.
 """
 
-import json
 from contextlib import contextmanager
 from datetime import datetime, timezone
 

@@ -11,7 +11,7 @@ from loipen.ablauf import rufe_quelle_ab
 from loipen.adapters import ADAPTERS
 from loipen.adapters.tourinfra import TourinfraAdapter
 from loipen.konfig import CONFIG_DIR, lade_und_abgleichen, lade_yaml
-from loipen.models import Gebiet, Loipe, Quelle, Status, Technik
+from loipen.models import Gebiet, Quelle, Status, Technik
 from tests.helpers import FixtureFetcher
 
 Q = next(q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if q["key"] == "chiemgau")

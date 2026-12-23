@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   pytest:
     runs-on: ubuntu-24.04
@@ -28,6 +31,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
+      - name: Code-Pruefung (ruff.toml)
+        run: ruff check . --output-format github
       - name: Browser fuer die Oberflaechen-Tests
         run: playwright install --with-deps chromium
       # 21.12.2026: vier Worker mit je eigener Datenbank (tests/conftest.py); der Laufzeit-Test (Marke "zeit")

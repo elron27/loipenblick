@@ -34,11 +34,22 @@ def letzter_zustand(session: Session, loipe: Loipe) -> Zustand | None:
     )
 
 
+def letzte_zustaende(session: Session, quelle_id: int) -> dict[int, Zustand]:
+    """Der letzte Zustand aller Loipen einer Quelle in einer Abfrage, je Loipen-ID."""
+    letzte = (select(Zustand).join(Loipe).where(Loipe.quelle_id == quelle_id).distinct(Zustand.loipe_id)
+              .order_by(Zustand.loipe_id, Zustand.abgerufen_at.desc(), Zustand.id.desc()))
+    return {z.loipe_id: z for z in session.scalars(letzte)}
+
+
+_NACHSEHEN = object()
+
+
 def speichere_zustand(
-    session: Session, loipe: Loipe, werte: dict, jetzt: datetime | None = None
+    session: Session, loipe: Loipe, werte: dict, jetzt: datetime | None = None, alt=_NACHSEHEN
 ) -> tuple[Zustand, bool]:
     """Speichert einen Abruf. Gibt (Zustand, neu) zurueck.
 
+    alt: der letzte Zustand (None = keiner), falls der Aufrufer ihn schon kennt.
     Ist alles gleich wie beim letzten Abruf, wird nur zuletzt_bestaetigt_at fortgeschrieben.
     """
     jetzt = jetzt or utcnow()
@@ -46,7 +57,8 @@ def speichere_zustand(
     status = werte.get("status", Status.UNBEKANNT)
     werte["status"] = Status(status).value  # nur die vier erlaubten Werte (D3)
 
-    alt = letzter_zustand(session, loipe)
+    if alt is _NACHSEHEN:
+        alt = letzter_zustand(session, loipe)
     if alt is not None and all(getattr(alt, f) == werte.get(f) for f in VERGLEICHSFELDER):
         alt.zuletzt_bestaetigt_at = jetzt
         return alt, False

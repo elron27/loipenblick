@@ -1,9 +1,8 @@
 """Statische Loipenseite und App zeigen dieselben Felder und Begriffe (Stefan 15.12.2026, B17/E-44)."""
 
-import re
 from pathlib import Path
 
-from loipen.generator import ansicht, seiten
+from loipen.generator import ansicht
 
 APP = (Path(__file__).parent.parent / "loipen/generator/static/app.js").read_text(encoding="utf-8")
 LOIPE = {

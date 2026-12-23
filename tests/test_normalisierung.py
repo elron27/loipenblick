@@ -60,7 +60,8 @@ def test_p5_k_a_ist_bekannt_aber_ohne_aussage():
 @pytest.mark.req("P6", ak=1)
 @pytest.mark.parametrize(
     "text,erwartet",
-    [("9,0km", 9.0), ("12,7km", 12.7), ("8 km", 8.0), ("1.234,5 km", 1234.5), ("0,9 km", 0.9), ("k.A.", None), ("", None)],
+    [("9,0km", 9.0), ("12,7km", 12.7), ("8 km", 8.0), ("1.234,5 km", 1234.5), ("0,9 km", 0.9), ("12.5 km", 12.5), ("0.6 km", 0.6),
+     ("1.200 m", 1200.0), ("1.234.567", 1234567.0), ("5.123 km", 5.123), ("k.A.", None), ("", None)],
 )
 def test_p6_zahlen(text, erwartet):
     assert parse_zahl(text) == erwartet

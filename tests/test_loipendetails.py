@@ -296,7 +296,7 @@ import sys  # noqa: E402
 
 # --- P43: tirol.at-Stammdaten ----------------------------------------------------------------------------------
 
-from loipen.adapters.tirolat import TirolAtAdapter, parse_detail  # noqa: E402
+from loipen.adapters.tirolat import parse_detail  # noqa: E402
 from tests import test_adapter_tirol as tirol  # noqa: E402
 
 TIROL = Path(__file__).parent / "fixtures" / "tirol" / "2026-11-12"

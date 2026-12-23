@@ -1,6 +1,5 @@
 """Adapter B: Schneebericht von aschau.de (Sachrang). P1, P5, P6, P9."""
 
-import logging
 from datetime import datetime
 from zoneinfo import ZoneInfo
 

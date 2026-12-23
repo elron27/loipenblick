@@ -1,9 +1,7 @@
 """Wetter und Schnee: D11, D13, U15. Die Fixtures sind nach dem dokumentierten DWD- und
 Bright-Sky-Format gebaut (das Netz ist in der Cloud gesperrt); echte Antworten ersetzen sie spaeter."""
 
-import io
 import json
-import zipfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo

@@ -18,6 +18,8 @@ declare(strict_types=1);
 const Z_SPERRE = "<?php exit; ?>\n";
 const Z_SEITEN = ['heute', 'karte', 'loipen', 'gebiet', 'loipe', 'statistik', 'abdeckung', 'meine', 'sonst'];
 const Z_MAX_BESUCHER_TAG = 100000;   // Obergrenze der Pruefwerte pro Tag (Schutz vor Flut)
+const Z_MAX_BESUCHER_ANSCHLUSS = 50; // verschiedene Browser je Internetanschluss und Tag (Familie, Hotel, Mobilfunk)
+const Z_MAX_AUFRUFE_ANSCHLUSS = 2000; // Aufrufe je Internetanschluss und Tag
 const Z_BOTS = '/bot|crawl|spider|slurp|curl|wget|python|httpx|aiohttp|java\/|go-http|okhttp|libwww|headless|'
     . 'phantom|selenium|playwright|puppeteer|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|statuscake|'
     . 'preview|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|scan|check|feed|fetch/i';
@@ -34,7 +36,7 @@ const Z_HERKUNFT_GRUPPEN = [
     '/(^|\.)bergfex\.[a-z]+$/' => 'bergfex',
 ];
 const Z_LOGIN_VERSUCHE = 5;          // falsche Passwoerter je Anschluss und Stunde
-const Z_LOGIN_VERSUCHE_ALLE = 30;    // falsche Passwoerter insgesamt je Stunde
+const Z_LOGIN_VERSUCHE_ALLE = 30;    // ab so vielen falschen Passwoertern je Stunde nur noch ein Versuch je Anschluss
 const Z_SITZUNG_S = 3600;            // so lange gilt die Anmeldung auf der Auswertungsseite
 
 function z_einstellungen(): array
@@ -71,6 +73,17 @@ function z_datenordner(): string
     return $o;
 }
 
+/** Anschluss fuer die Grenzen: IPv6 nur mit dem Netz (/64), sonst haette ein einziger Anschluss beliebig viele Adressen. */
+function z_adresse(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    $roh = @inet_pton($ip);
+    if ($roh === false || strlen($roh) !== 16 || str_starts_with($roh, str_repeat("\0", 10) . "\xff\xff")) {
+        return $ip;
+    }
+    return inet_ntop(substr($roh, 0, 8) . str_repeat("\0", 8)) . '/64';
+}
+
 function z_heute(?int $zeit = null): string
 {
     $d = new DateTimeImmutable('@' . ($zeit ?? time()));
@@ -95,9 +108,14 @@ function z_lies(string $datei): ?array
 function z_schreibe(string $datei, array $daten): void
 {
     $tmp = $datei . '.tmp' . bin2hex(random_bytes(4));
-    file_put_contents($tmp, Z_SPERRE . json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT));
+    $inhalt = json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR);
+    // Erst wenn alles geschrieben ist, die alte Datei ersetzen: Bei voller Platte bleibt der alte Stand
+    $ok = @file_put_contents($tmp, Z_SPERRE . $inhalt) === strlen(Z_SPERRE) + strlen($inhalt);
     @chmod($tmp, 0600);
-    rename($tmp, $datei);
+    if (!$ok || !@rename($tmp, $datei)) {
+        @unlink($tmp);
+        throw new RuntimeException('Schreiben nicht moeglich: ' . basename($datei));
+    }
 }
 
 /** Fuehrt $f unter einer exklusiven Sperre aus, damit gleichzeitige Aufrufe nichts verlieren. */
@@ -179,10 +197,21 @@ function z_zaehle(string $seite, string $gebiet, string $loipe, string $ip, stri
         $ordner = z_datenordner();
         $tag = z_tagesdaten($heute);
         $pruefwert = substr(hash_hmac('sha256', $ip . '|' . $ua, hex2bin($tag['salz'])), 0, 16);
-        $neu = !isset($tag['besucher'][$pruefwert]);
-        if ($neu && count($tag['besucher']) < Z_MAX_BESUCHER_TAG) {
-            $tag['besucher'][$pruefwert] = 1;
+        // Grenze je Anschluss, damit ein Einzelner die Zahlen nicht beliebig hochtreiben kann
+        $a = substr(hash_hmac('sha256', $ip, hex2bin($tag['salz'])), 0, 16);
+        [$aufrufe, $browser] = $tag['anschluss'][$a] ?? [0, 0];
+        if ($aufrufe >= Z_MAX_AUFRUFE_ANSCHLUSS) {
+            return false;
         }
+        $neu = !isset($tag['besucher'][$pruefwert]);
+        if ($neu) {
+            if ($browser >= Z_MAX_BESUCHER_ANSCHLUSS || count($tag['besucher']) >= Z_MAX_BESUCHER_TAG) {
+                return false;
+            }
+            $tag['besucher'][$pruefwert] = 1;
+            $browser++;
+        }
+        $tag['anschluss'][$a] = [$aufrufe + 1, $browser];
         z_schreibe($ordner . '/heute.php', $tag);
 
         $monat = $ordner . '/monat-' . substr($heute, 0, 7) . '.php';
@@ -301,7 +330,10 @@ function z_login_erlaubt(string $ip, bool $zaehlen = false, ?int $zeit = null): 
             $d = ['stunde' => $stunde, 'alle' => 0, 'je' => []];
         }
         $k = substr(hash_hmac('sha256', $ip, z_geheimnis()), 0, 16);
-        $ok = $d['alle'] < Z_LOGIN_VERSUCHE_ALLE && ($d['je'][$k] ?? 0) < Z_LOGIN_VERSUCHE;
+        // Ist die gemeinsame Grenze erreicht, hat jeder Anschluss nur noch einen Versuch. Ganz gesperrt wird nicht,
+        // sonst koennte ein Fremder den Betreiber mit falschen Passwoertern aussperren
+        $je = $d['je'][$k] ?? 0;
+        $ok = $je < ($d['alle'] < Z_LOGIN_VERSUCHE_ALLE ? Z_LOGIN_VERSUCHE : 1);
         if ($zaehlen) {
             $d['alle']++;
             $d['je'][$k] = ($d['je'][$k] ?? 0) + 1;

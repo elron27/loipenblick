@@ -13,7 +13,6 @@ snow.myswitzerland.com und wird ausgelassen (config["auslassen"]). robots.txt sp
 """
 
 import json
-import re
 
 from parsel import Selector
 

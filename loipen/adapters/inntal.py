@@ -22,7 +22,6 @@ from parsel import Selector
 from loipen.adapters.base import AdapterErgebnis, Fetcher
 from loipen.adapters.handloipen import HandloipenAdapter
 from loipen.adapters.normalisierung import BERLIN, normiere_zustand, parse_datum, parse_zahl
-from loipen.models import Status
 
 MAX_ALTER_TAGE = 30
 KEINE_ANGABE = {"", "-", "–", "—"}

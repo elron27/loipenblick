@@ -13,7 +13,7 @@ from loipen.ereignisse import (
     Ereignis, benachrichtige, betriebsmeldung, erkenne, lade_abos, ntfy_sender, passt, pruefe_abos,
 )
 from loipen.konfig import lade_und_abgleichen, lade_yaml
-from loipen.models import Loipe, Quelle, Zustand
+from loipen.models import Quelle, Zustand
 from loipen.sicherung import aufraeumen, dump, sichere
 from tests.conftest import ROOT, SUFFIX, TEST_DATABASE_URL
 from tests.helpers import FixtureFetcher

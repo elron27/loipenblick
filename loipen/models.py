@@ -392,7 +392,7 @@ class Meldeprotokoll(Base):
 
 class OffeneMeldung(Base):
     """Erkannt, aber noch nicht zum Versand uebernommen (B2). Wird zusammen mit den Zustaenden der Quelle
-    gespeichert, damit ein Abbruch vor dem Versand (Generator, Neustart) keine Nachricht verschluckt."""
+    gespeichert, damit ein Abbruch bis zur Uebernahme (Wetter, Generator, Neustart) keine Nachricht verschluckt."""
 
     __tablename__ = "offene_meldungen"
 

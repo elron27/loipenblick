@@ -14,7 +14,6 @@ Schnappschuessen (Datenbank gefuellt):
 
 import argparse
 import logging
-import math
 import sys
 from datetime import date
 from pathlib import Path

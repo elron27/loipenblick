@@ -7,7 +7,6 @@ tirol.at erkennt der Generator am Namen im selben Gebiet (D15). Region -> Gebiet
 config["regionen"] (Wort in der Ueberschrift), einzelne Orte im Namen ueber config["gebiet_map"].
 """
 
-import re
 from urllib.parse import urljoin
 
 from parsel import Selector
