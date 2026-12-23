@@ -4,7 +4,6 @@ Mock: es gibt nichts abzurufen, die Daten stammen aus config/sources.yaml (Handr
 """
 
 import pytest
-from sqlalchemy import select
 
 from loipen.adapters import ADAPTERS
 from loipen.konfig import CONFIG_DIR, abgleichen, lade_yaml, pruefe

@@ -53,7 +53,6 @@ def test_d40_zuordnung_nach_name_und_naehe():
 
 def test_d28_werte_aus_wegen_in_der_naehe_auch_unbenannt(tmp_path):
     """Plan Datenluecken Stufe 2: alle nordischen Wege nahe am Start zaehlen, auch unbenannte; Mehrheit nach Laenge."""
-    import pytest
 
     from loipen.osmloipen import IN_DER_NAEHE, umgebung_werte, wege_in_der_naehe
 

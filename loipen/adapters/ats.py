@@ -181,7 +181,7 @@ def lese_schneebericht_uebersicht(html: str, base_url: str) -> dict[str, dict]:
     return seiten
 
 
-def technik_aus(titel: str, klassisch_km: float | None, skating_km: float | None) -> Technik:
+def technik_aus(titel: str) -> Technik:
     """'(4,2 km Skating u. klassisch)' -> beides, '(10,9 km klassisch)' -> klassisch."""
     t = titel.lower()
     skating, klassisch = "skating" in t, "klassisch" in t
@@ -357,7 +357,7 @@ class AtsAdapter:
         d.gespurt_gesamt_km = parse_laenge_km(infos.get("Loipenlänge gesamt gespurt"))
         d.gespurt_klassisch_km = parse_laenge_km(infos.get("Loipenlänge klassisch gespurt"))
         d.gespurt_skating_km = parse_laenge_km(infos.get("Loipenlänge Skating gespurt"))
-        d.technik = technik_aus(seite["name"], d.gespurt_klassisch_km, d.gespurt_skating_km)
+        d.technik = technik_aus(seite["name"])
         d.nachtloipe = parse_ja_nein(infos.get("Nachtloipe"))
         if tour is None:
             d.laenge_km = parse_laenge_km(infos.get("Loipenlänge gesamt"))

@@ -287,7 +287,7 @@ def _lade_alle_fixtures(session, jetzt, mit_wetter: bool = True) -> None:
     for q in session.scalars(select(Quelle).order_by(Quelle.key)).all():
         rufe_quelle_ab(session, q, FixtureFetcher(q.key, q.base_url, seiten=SEITEN_QUELLEN.get(q.key)), jetzt)
     if mit_wetter:
-        from datetime import date, timedelta
+        from datetime import timedelta
 
         from loipen.wetter import aktualisiere_wetter
         from tests.test_wetter import WetterFetcher

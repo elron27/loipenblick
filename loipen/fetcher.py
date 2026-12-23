@@ -6,6 +6,10 @@ Server eine ruhende Keep-Alive-Verbindung schliesst), laeuft die Zeit ab oder an
 wird die Seite bis zu WIEDERHOLUNGEN-mal erneut geholt. Die Wartezeit verdoppelt sich (2x, 4x der Abstand je Domain),
 Retry-After wird beachtet (hoechstens MAX_WARTEN_S).
 
+Dauerbetrieb: robots.txt gilt ROBOTS_GILT_S und wird dann neu gelesen, nach einem Netzfehler schon nach
+ROBOTS_NEUER_VERSUCH_S. Umleitungen werden einzeln verfolgt und gegen robots.txt geprueft. Cache und Antwortgroesse
+sind begrenzt.
+
 Testbetrieb: Mit `umleitung` (LOIPEN_UMLEITUNG, z. B. http://attrappe:8080) gehen alle Abrufe an
 diesen Server statt ins Netz, aus https://host/pfad?q wird <umleitung>/host/pfad?q. So laeuft der
 ganze Stack in der CI gegen die gespeicherten Beispielseiten (tests/stack, docs/testumgebung.md).
@@ -14,6 +18,7 @@ ganze Stack in der CI gegen die gespeicherten Beispielseiten (tests/stack, docs/
 import logging
 import time
 import urllib.robotparser
+from collections import OrderedDict
 from collections.abc import Callable
 from urllib.parse import urlsplit
 
@@ -24,6 +29,11 @@ log = logging.getLogger("loipen.fetcher")
 WIEDERHOLUNGEN = 2  # also hoechstens 3 Versuche je Seite
 WIEDERHOLEN_BEI = frozenset({429, 502, 503, 504})
 MAX_WARTEN_S = 120.0
+MAX_ANTWORT_BYTES = 100 * 1024 * 1024  # entpackt; auch die groessten Quellen (DWD, Overpass) liegen weit darunter
+MAX_CACHE_ZEICHEN = 100_000_000
+MAX_UMLEITUNGEN = 10
+ROBOTS_GILT_S = 24 * 3600.0
+ROBOTS_NEUER_VERSUCH_S = 3600.0
 
 
 class RobotsVerbot(Exception):
@@ -35,6 +45,14 @@ class HttpFehler(Exception):
         super().__init__(f"{url}: HTTP {status}")
         self.url = url
         self.status = status
+
+
+class AntwortZuGross(HttpFehler):
+    """Die Antwort ueberschreitet MAX_ANTWORT_BYTES und wurde abgebrochen."""
+
+    def __init__(self, url: str, status: int):
+        super().__init__(url, status)
+        self.args = (f"{url}: Antwort zu gross",)
 
 
 class HoeflicherFetcher:
@@ -62,12 +80,14 @@ class HoeflicherFetcher:
             headers={"User-Agent": user_agent},
             transport=transport,
             timeout=timeout_s,
-            follow_redirects=True,
+            follow_redirects=False,  # siehe _verfolge
         )
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots_bis: dict[str, float] = {}  # Zeit nach clock, ab der neu gelesen wird
         self._letzter_abruf: dict[str, float] = {}
         # url -> (etag, last_modified, text)
-        self._cache: dict[str, tuple[str | None, str | None, str]] = {}
+        self._cache: OrderedDict[str, tuple[str | None, str | None, str]] = OrderedDict()
+        self._cache_zeichen = 0
 
     def close(self) -> None:
         self._client.close()
@@ -93,14 +113,18 @@ class HoeflicherFetcher:
         self._letzter_abruf[host] = self._clock()
 
     def _robots_fuer(self, host: str) -> urllib.robotparser.RobotFileParser | None:
-        if host not in self._robots:
+        if self._clock() >= self._robots_bis.get(host, float("-inf")):
             self._warte(host, self.delay_s)
             parser = urllib.robotparser.RobotFileParser()
+            gilt = ROBOTS_GILT_S
             try:
-                antwort = self._senden(f"{host}/robots.txt")
-            except httpx.HTTPError as e:
-                log.warning("robots.txt von %s nicht lesbar: %s", host, e)
-                parser = None
+                antwort = self._senden(f"{host}/robots.txt", robots_datei=True)
+                if antwort.status_code >= 500:
+                    raise HttpFehler(f"{host}/robots.txt", antwort.status_code)
+            except (httpx.HTTPError, HttpFehler) as e:
+                log.warning("robots.txt von %s nicht lesbar, neuer Versuch in einer Stunde: %s", host, e)
+                parser = self._robots.get(host)  # die zuletzt gelesene gilt weiter
+                gilt = ROBOTS_NEUER_VERSUCH_S
             else:
                 if antwort.status_code in (401, 403):
                     parser.disallow_all = True
@@ -109,6 +133,7 @@ class HoeflicherFetcher:
                 else:
                     parser.parse(antwort.text.splitlines())
             self._robots[host] = parser
+            self._robots_bis[host] = self._clock() + gilt
         return self._robots[host]
 
     def abstand_fuer(self, host: str) -> float:
@@ -119,11 +144,14 @@ class HoeflicherFetcher:
 
     def _vorbereiten(self, url: str) -> None:
         """robots.txt pruefen und den Abstand pro Domain einhalten."""
+        self._pruefe_robots(url)
         host = self._host(url)
-        robots = self._robots_fuer(host)
+        self._warte(host, self.abstand_fuer(host))
+
+    def _pruefe_robots(self, url: str) -> None:
+        robots = self._robots_fuer(self._host(url))
         if robots is not None and not robots.can_fetch(self.user_agent, url):
             raise RobotsVerbot(f"robots.txt verbietet {url}")
-        self._warte(host, self.abstand_fuer(host))
 
     def _wartezeit(self, url: str, versuch: int, antwort: httpx.Response | None) -> float:
         """2x, dann 4x der Abstand der Domain (mindestens 1 s), bei Retry-After dessen Wert."""
@@ -133,15 +161,50 @@ class HoeflicherFetcher:
             warten = max(warten, float(nach))
         return min(warten, MAX_WARTEN_S)
 
-    def _senden(self, url: str, kopf: dict[str, str] | None = None, json_body: dict | None = None) -> httpx.Response:
+    def _lies(self, anfrage: httpx.Request) -> httpx.Response:
+        """Eine Anfrage ohne Umleitung; bricht ab, sobald die Antwort groesser als erlaubt wird."""
+        antwort = self._client.send(anfrage, stream=True)
+        try:
+            teile, groesse = [], 0
+            for teil in antwort.iter_bytes():
+                groesse += len(teil)
+                if groesse > MAX_ANTWORT_BYTES:
+                    raise AntwortZuGross(str(anfrage.url), antwort.status_code)
+                teile.append(teil)
+        finally:
+            antwort.close()
+        # Der Inhalt ist schon entpackt, die Angaben zur Uebertragung stimmen dafuer nicht mehr
+        # (Rohbytes: manche Server schicken Umlaute in Kopfzeilen)
+        kopf = [(k, v) for k, v in antwort.headers.raw
+                if k.lower() not in (b"content-encoding", b"content-length", b"transfer-encoding")]
+        fertig = httpx.Response(antwort.status_code, headers=kopf, content=b"".join(teile), request=anfrage)
+        fertig.next_request = antwort.next_request
+        return fertig
+
+    def _verfolge(self, anfrage: httpx.Request, robots_datei: bool) -> httpx.Response:
+        """Anfrage samt Umleitungen. Auch das Ziel einer Umleitung muss laut robots.txt erlaubt sein (P7)."""
+        for _ in range(MAX_UMLEITUNGEN + 1):
+            antwort = self._lies(anfrage)
+            if antwort.next_request is None:
+                return antwort
+            vorher, anfrage = anfrage, antwort.next_request
+            ziel = str(anfrage.url)
+            if robots_datei:
+                continue
+            if self._host(ziel) == self._host(str(vorher.url)):
+                self._pruefe_robots(ziel)
+            else:
+                self._vorbereiten(ziel)
+        raise httpx.TooManyRedirects("zu viele Umleitungen", request=anfrage)
+
+    def _senden(self, url: str, kopf: dict[str, str] | None = None, json_body: dict | None = None,
+                robots_datei: bool = False) -> httpx.Response:
         """Ein GET (mit json_body ein POST) mit Wiederholung bei Aussetzern (B28). Der letzte Fehler geht an den Aufrufer."""
         versuch = 0
         while True:
             try:
-                if json_body is None:
-                    antwort = self._client.get(url, headers=kopf)
-                else:
-                    antwort = self._client.post(url, json=json_body, headers=kopf)
+                anfrage = self._client.build_request("GET" if json_body is None else "POST", url, json=json_body, headers=kopf)
+                antwort = self._verfolge(anfrage, robots_datei)
             except (httpx.TransportError, httpx.TimeoutException) as e:
                 if versuch >= self.wiederholungen:
                     raise
@@ -200,11 +263,20 @@ class HoeflicherFetcher:
 
         antwort = self._senden(url, kopf)
         if antwort.status_code == 304 and zwischen:
+            self._cache.move_to_end(url)
             return zwischen[2]
         if antwort.status_code >= 400:
             raise HttpFehler(url, antwort.status_code)
         text = antwort.text
         etag, modified = antwort.headers.get("ETag"), antwort.headers.get("Last-Modified")
         if etag or modified:
-            self._cache[url] = (etag, modified, text)
+            self._merke(url, etag, modified, text)
         return text
+
+    def _merke(self, url: str, etag: str | None, modified: str | None, text: str) -> None:
+        """In den Cache legen; wird er zu gross, faellt die am laengsten nicht gebrauchte Seite heraus."""
+        alt = self._cache.pop(url, None)
+        self._cache_zeichen += len(text) - (len(alt[2]) if alt else 0)
+        self._cache[url] = (etag, modified, text)
+        while self._cache_zeichen > MAX_CACHE_ZEICHEN and self._cache:
+            self._cache_zeichen -= len(self._cache.popitem(last=False)[1][2])

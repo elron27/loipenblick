@@ -121,3 +121,87 @@ def test_p7_fehlerstatus_wird_gemeldet():
     with pytest.raises(HttpFehler) as e:
         f.get("https://www.beispiel.de/weg")
     assert e.value.status == 404
+
+
+@pytest.mark.req("P7", ak=2)
+def test_p7_robots_wird_taeglich_neu_gelesen_und_nach_netzfehler_bald_wieder():
+    stand = {"robots": None}  # None = nicht erreichbar
+
+    def handler(request):
+        if request.url.path != "/robots.txt":
+            return httpx.Response(200, text="seite")
+        if stand["robots"] is None:
+            raise httpx.ConnectError("weg")
+        return httpx.Response(200, text=stand["robots"])
+
+    f, uhr, _ = bauen(handler)
+    assert f.get("https://www.beispiel.de/a") == "seite"
+    stand["robots"] = "User-agent: *\nDisallow: /a"
+    uhr.t += 3601
+    with pytest.raises(RobotsVerbot):
+        f.get("https://www.beispiel.de/a")
+    stand["robots"] = None  # wieder nicht erreichbar: die zuletzt gelesene gilt weiter
+    uhr.t += 24 * 3600
+    with pytest.raises(RobotsVerbot):
+        f.get("https://www.beispiel.de/a")
+    stand["robots"] = "User-agent: *\nDisallow:"
+    uhr.t += 3601
+    assert f.get("https://www.beispiel.de/a") == "seite"
+
+
+@pytest.mark.req("P7", ak=2)
+def test_p7_umleitung_nur_auf_erlaubte_seiten():
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text=ROBOTS)
+        if request.url.path == "/neu":
+            return httpx.Response(302, headers={"Location": "https://www.anders.de/ziel"})
+        if request.url.path == "/heimlich":
+            return httpx.Response(302, headers={"Location": "/intern/geheim"})
+        if request.url.path == "/kreis":
+            return httpx.Response(302, headers={"Location": "/kreis"})
+        return httpx.Response(200, text=f"seite {request.url.path}")
+
+    f, _, anfragen = bauen(handler)
+    assert f.get("https://www.beispiel.de/neu") == "seite /ziel"
+    assert [str(a.url) for a in anfragen][-2:] == ["https://www.anders.de/robots.txt", "https://www.anders.de/ziel"]
+    with pytest.raises(RobotsVerbot):
+        f.get("https://www.beispiel.de/heimlich")
+    assert "/intern/geheim" not in [a.url.path for a in anfragen]
+    with pytest.raises(httpx.TooManyRedirects):
+        f.get("https://www.beispiel.de/kreis")
+
+
+@pytest.mark.req("P7")
+def test_p7_antwort_und_cache_sind_begrenzt(monkeypatch):
+    import gzip
+
+    from loipen import fetcher as modul
+
+    def handler(request):
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        if request.url.path == "/bombe":  # klein uebertragen, gross entpackt
+            return httpx.Response(200, content=gzip.compress(b"0" * 5000), headers={"Content-Encoding": "gzip"})
+        return httpx.Response(200, text=request.url.path[1] * 400, headers={"ETag": '"1"'})
+
+    monkeypatch.setattr(modul, "MAX_ANTWORT_BYTES", 1000)
+    monkeypatch.setattr(modul, "MAX_CACHE_ZEICHEN", 1000)
+    f, _, _ = bauen(handler)
+    with pytest.raises(HttpFehler, match="zu gross"):
+        f.get("https://www.beispiel.de/bombe")
+    for pfad in "abab":
+        f.get(f"https://www.beispiel.de/{pfad}")
+    f.get("https://www.beispiel.de/c")
+    assert [u[-1] for u in f._cache] == ["b", "c"] and f._cache_zeichen == 800
+
+
+@pytest.mark.req("P7")
+def test_p7_gepackte_antwort_mit_umlauten_bleibt_lesbar():
+    import gzip
+
+    f, _, _ = bauen(lambda r: httpx.Response(200, content=gzip.compress("Präparierte Loipe".encode("latin-1")), headers={
+        "Content-Encoding": "gzip", "Content-Type": "text/html; charset=iso-8859-1",
+        "Content-Disposition": 'inline; filename="Gröden.html"'.encode("latin-1")}) if r.url.path != "/robots.txt"
+        else httpx.Response(404))
+    assert f.get("https://www.beispiel.de/a") == "Präparierte Loipe"

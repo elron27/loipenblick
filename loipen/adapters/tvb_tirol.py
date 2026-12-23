@@ -189,8 +189,8 @@ class KufsteinToursAdapter:
             haupt = _text(sel.css("main")[0]) if sel.css("main") else ""
             kopf = haupt[haupt.find(name):].split("Auf Karte anzeigen")[0][:2500] if name in haupt else ""
             km = re.search(r"(\d[\d.,]*)\s*(km|m)\b", kopf)
-            d.laenge_km = (round((parse_zahl(km.group(1)) or 0) / (1000 if km.group(2) == "m" else 1), 3)
-                           if km and parse_zahl(km.group(1)) is not None else None)
+            d.laenge_km = (round((parse_zahl(km.group(0)) or 0) / (1000 if km.group(2) == "m" else 1), 3)
+                           if km and parse_zahl(km.group(0)) is not None else None)
             if not km:
                 ergebnis.warnungen.append(f"{slug}: keine Laenge gefunden")
             k, sk = "Klassisch" in kopf, "Skating" in kopf

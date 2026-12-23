@@ -7,7 +7,6 @@ die Quelle keinen Zustand meldet. Fehlende Werte stehen in config (laenge_km, st
 """
 
 import json
-import re
 
 from parsel import Selector
 

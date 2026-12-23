@@ -12,7 +12,7 @@ header('X-Robots-Tag: noindex, nofollow');
 header('Referrer-Policy: no-referrer');
 
 $e = z_einstellungen();
-$ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+$ip = z_adresse();
 $fehler = '';
 $sitzung = '';
 if (($e['passwort_pbkdf2'] ?? '') === '') {

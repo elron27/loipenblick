@@ -20,7 +20,7 @@ from loipen.adapters.base import AdapterErgebnis, LoipenDaten
 from loipen.adapters.tirolat import TOTE_DETAILS_TAGE, TirolAtAdapter
 from loipen.fetcher import HoeflicherFetcher, HttpFehler
 from loipen.konfig import CONFIG_DIR, lade_und_abgleichen, lade_yaml
-from loipen.models import Gebiet, Loipe, Quelle, Status, Technik
+from loipen.models import Gebiet, Loipe, Quelle, Status
 from loipen.wetter import aktualisiere_wetter
 from loipen.zustand import letzter_zustand
 from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher

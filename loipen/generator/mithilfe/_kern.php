@@ -15,7 +15,7 @@ declare(strict_types=1);
 const M_SPERRE = "<?php exit; ?>\n";
 const M_TOKEN_S = 30 * 86400;
 const M_LOGIN_VERSUCHE = 5;        // falsche Passwoerter je Anschluss und Stunde
-const M_LOGIN_VERSUCHE_ALLE = 30;  // falsche Passwoerter insgesamt je Stunde
+const M_LOGIN_VERSUCHE_ALLE = 30;  // ab so vielen falschen Passwoertern je Stunde nur noch ein Versuch je Anschluss
 const M_MAX_EINTRAEGE = 20000;
 const M_FELDER = ['schwierigkeit', 'technik', 'rundkurs', 'nachtloipe', 'laenge_km'];
 const M_ZUSATZ = ['gpx_url', 'gpx_datei', 'notiz'];   // nur von der Loipenseite der Testversion (Entwicklermodus)
@@ -50,6 +50,17 @@ function m_datenordner(): string
     return $o;
 }
 
+/** Anschluss fuer die Grenzen: IPv6 nur mit dem Netz (/64), sonst haette ein einziger Anschluss beliebig viele Adressen. */
+function m_adresse(): string
+{
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+    $roh = @inet_pton($ip);
+    if ($roh === false || strlen($roh) !== 16 || str_starts_with($roh, str_repeat("\0", 10) . "\xff\xff")) {
+        return $ip;
+    }
+    return inet_ntop(substr($roh, 0, 8) . str_repeat("\0", 8)) . '/64';
+}
+
 function m_heute(?int $zeit = null): string
 {
     $d = new DateTimeImmutable('@' . ($zeit ?? time()));
@@ -72,9 +83,14 @@ function m_lies(string $datei): ?array
 function m_schreibe(string $datei, array $daten): void
 {
     $tmp = $datei . '.tmp' . bin2hex(random_bytes(4));
-    file_put_contents($tmp, M_SPERRE . json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT));
+    $inhalt = json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR);
+    // Erst wenn alles geschrieben ist, die alte Datei ersetzen: Bei voller Platte bleibt der alte Stand
+    $ok = @file_put_contents($tmp, M_SPERRE . $inhalt) === strlen(M_SPERRE) + strlen($inhalt);
     @chmod($tmp, 0600);
-    rename($tmp, $datei);
+    if (!$ok || !@rename($tmp, $datei)) {
+        @unlink($tmp);
+        throw new RuntimeException('Schreiben nicht moeglich: ' . basename($datei));
+    }
 }
 
 function m_gesperrt(callable $f)
@@ -132,13 +148,15 @@ function m_login_erlaubt(string $ip, bool $zaehlen = false): bool
         if (($d['stunde'] ?? '') !== $stunde) {
             $d = ['stunde' => $stunde, 'ip' => [], 'alle' => 0];
         }
-        $k = substr(hash('sha256', $ip), 0, 16);
+        $k = substr(hash_hmac('sha256', $ip, (string) (m_einstellungen()['passwort_pbkdf2'] ?? '')), 0, 16);
         if ($zaehlen) {
             $d['ip'][$k] = ($d['ip'][$k] ?? 0) + 1;
             $d['alle'] = ($d['alle'] ?? 0) + 1;
             m_schreibe($datei, $d);
         }
-        return ($d['ip'][$k] ?? 0) < M_LOGIN_VERSUCHE && ($d['alle'] ?? 0) < M_LOGIN_VERSUCHE_ALLE;
+        // Ist die gemeinsame Grenze erreicht, hat jeder Anschluss nur noch einen Versuch. Ganz gesperrt wird nicht,
+        // sonst koennte ein Fremder den Betreiber mit falschen Passwoertern aussperren
+        return ($d['ip'][$k] ?? 0) < (($d['alle'] ?? 0) < M_LOGIN_VERSUCHE_ALLE ? M_LOGIN_VERSUCHE : 1);
     });
 }
 
@@ -172,15 +190,39 @@ function m_ziele(): array
 
 function m_eintraege(): array
 {
-    return m_lies(m_datenordner() . '/eintraege.php') ?? [];
+    $datei = m_datenordner() . '/eintraege.php';
+    $alle = m_lies($datei);
+    if ($alle === null && is_file($datei)) {   // nie mit leerem Stand weiterarbeiten, sonst ginge der alte verloren
+        throw new RuntimeException('eintraege.php nicht lesbar');
+    }
+    return $alle ?? [];
 }
 
-function m_antwort(int $code, array $daten): never
+function m_gpx_datei(string $id): string
+{
+    return m_datenordner() . '/gpx-' . preg_replace('/[^0-9a-f]/', '', $id) . '.php';
+}
+
+/** Eintrag mit Dateiinhalt fuer den Export. Aeltere Eintraege tragen den Inhalt noch selbst. */
+function m_mit_datei(string $id, array $e): array
+{
+    if (($e['feld'] ?? '') === 'gpx_datei' && is_array($e['wert'] ?? null) && !isset($e['wert']['daten'])) {
+        $e['wert']['daten'] = m_lies(m_gpx_datei($id))['daten'] ?? '';
+    }
+    return $e;
+}
+
+function m_kopf(int $code): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex, nofollow');
+}
+
+function m_antwort(int $code, array $daten): never
+{
+    m_kopf($code);
     echo json_encode($daten, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }

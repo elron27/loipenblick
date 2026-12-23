@@ -2,7 +2,8 @@
 
 **Warum „Stoppen und neu erstellen“ nicht reicht:** Der Container Manager nimmt dabei das Image, das schon
 auf dem NAS liegt. Die neue Version holt er nur, wenn das alte Image weg ist oder ausdrücklich
-`docker compose pull` läuft. GitHub baut nach jedem Merge ein neues Image (`ghcr.io/elron27/loipenblick:latest`).
+`docker compose pull` läuft. GitHub baut nach jedem Merge ein neues Image (`ghcr.io/elron27/loipenblick:latest`),
+aber erst, wenn die Tests auf `main` grün sind, also rund eine Stunde nach dem Merge.
 
 Die Daten (Ordner `data/`, `site/`, `backup/` neben der `docker-compose.yml`) bleiben bei beiden Wegen erhalten.
 

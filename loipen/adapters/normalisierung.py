@@ -157,20 +157,22 @@ def nennt_beleuchtung(text: str | None) -> bool:
     return False
 
 
-_ZAHL = re.compile(r"-?\d+(?:\.\d{3})*(?:,\d+)?|-?\d+(?:\.\d+)?")
+# Der Reihe nach: "1.234,5" und "1.234.567" (Punkte sind Tausender), "1.200 m" (nur bei Metern), sonst "12.5" oder "12,5"
+_ZAHL = re.compile(r"(-?\d{1,3}(?:\.\d{3})+(?:,\d+)|-?\d{1,3}(?:\.\d{3}){2,}|-?\d{1,3}(?:\.\d{3})+(?=\s*m\b))(?!\d)"
+                   r"|-?\d+(?:[.,]\d+)?", re.I)
 
 
 def parse_zahl(text: str | None) -> float | None:
-    """'9,0km' -> 9.0, '1.234,5 km' -> 1234.5, '8 km' -> 8.0. Ohne Zahl None (P6)."""
+    """'9,0km' -> 9.0, '1.234,5 km' -> 1234.5, '12.5 km' -> 12.5, '1.200 m' -> 1200.0. Ohne Zahl None (P6)."""
     if not text:
         return None
     treffer = _ZAHL.search(text.replace("\xa0", " "))
     if not treffer:
         return None
     zahl = treffer.group(0)
-    if "," in zahl:
-        zahl = zahl.replace(".", "").replace(",", ".")
-    return float(zahl)
+    if treffer.group(1):
+        zahl = zahl.replace(".", "")
+    return float(zahl.replace(",", "."))
 
 
 _METER = re.compile(r"\D*(\d+(?:\.\d{3})*(?:,\d+)?)\s*m\b", re.I)
