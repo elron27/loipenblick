@@ -254,3 +254,21 @@ def test_gespeicherte_tirol_verlaeufe_passen_zur_liste():
     for linie in v.values():
         assert 2 <= len(linie) <= 120
         assert all(46.0 < lat < 48.5 and 9.5 < lon < 13.5 for lat, lon in linie)
+
+
+@pytest.mark.req("B28")
+def test_wirkungsloser_offen_filter_macht_nicht_alles_offen():
+    """Zeigt die gefilterte Liste alle Loipen, wirkt der Filter nicht mehr: Status unbekannt statt 701-mal "offen"."""
+    from loipen.adapters.tirolat import LISTE, marker
+
+    class OhneFilter:
+        def __init__(self):
+            self.f = fetcher()
+
+        def get(self, url):
+            return self.f.get(Q["base_url"].rstrip("/") + LISTE) if "addressbaseOpened" in url else self.f.get(url)
+
+    e = TirolAtAdapter(uhr=lambda: 0).run(Q["base_url"], konfig(details_pro_lauf=0), OhneFilter())
+    assert len(e.loipen) > 100 and {d.status for d in e.loipen} == {Status.UNBEKANNT}
+    assert not e.vollstaendig  # der Ablauf behaelt dann den letzten bekannten Zustand (B28)
+    assert any("Filter für geöffnete Loipen wirkt nicht" in w for w in e.warnungen)

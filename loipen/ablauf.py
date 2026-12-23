@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from loipen.adapters import ADAPTERS
@@ -128,6 +129,7 @@ def rufe_quelle_ab(
     lauf.warnungen = list(ergebnis.warnungen)
     gebiete = {g.slug: g for g in session.scalars(select(Gebiet))}
     gesehen: set[str] = set()
+    nicht_gespeichert = 0
     beleg_pflicht = (quelle.config or {}).get("offen_beleg") == "pflicht"
     for d in ergebnis.loipen:
         gesehen.add(d.source_key)
@@ -137,58 +139,72 @@ def rufe_quelle_ab(
         if gebiet is None:
             lauf.warnungen.append(f"{d.name}: unbekanntes Gebiet {d.gebiet_slug}")
             continue
-        lauf.gefunden += 1
         verwirf_unmoegliche_laenge(d, lauf)
-        loipe = session.scalar(
-            select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
-        )
-        if loipe is None:
-            loipe = Loipe(quelle=quelle, source_key=d.source_key, name=bereinige_text(d.name), source_url=d.source_url)
-            session.add(loipe)
-        loipe.gebiet = gebiet
-        _stammdaten(loipe, d)
-        session.flush()
-        wende_gepflegte_an(loipe, quelle.key, STAMMDATEN_DIR)  # D21: auch fuer neue Loipen
-
-        for feld, roh in d.unbekannte_begriffe:
-            log.warning(
-                "Unbekannter Quelltext in Quelle %s, Loipe %s: Feld %s, Rohtext %r",
-                quelle.key, d.name, feld, roh,
-            )
-        alt = letzter_zustand(session, loipe)
-        if not ergebnis.vollstaendig and d.status == Status.UNBEKANNT and alt is not None:
-            # B28: Seite mit dem Zustand fehlt in diesem Teillauf, der letzte bekannte Zustand bleibt stehen
+        try:  # eigener Savepoint: ein Wert, den die Datenbank ablehnt, kostet nur diese eine Loipe
+            with session.begin_nested():
+                neu, ereignis = _speichere_loipe(session, quelle, d, gebiet, ergebnis.vollstaendig, jetzt)
+        except SQLAlchemyError as e:
+            log.exception("Quelle %s: Loipe %r nicht gespeichert", quelle.key, d.name[:80])
+            lauf.warnungen.append(f"{d.name[:80]}: nicht gespeichert ({type(e).__name__})")
+            nicht_gespeichert += 1
             continue
-        zustand, neu = speichere_zustand(
-            session,
-            loipe,
-            {
-                "status": d.status,
-                "status_klassisch": d.status_klassisch.value if d.status_klassisch else None,
-                "status_skating": d.status_skating.value if d.status_skating else None,
-                "gespurt_klassisch_km": d.gespurt_klassisch_km,
-                "gespurt_skating_km": d.gespurt_skating_km,
-                "gespurt_gesamt_km": d.gespurt_gesamt_km,
-                "schneehoehe_cm": d.schneehoehe_cm,
-                "schneehoehe_berg_cm": d.schneehoehe_berg_cm,
-                "hinweis": d.hinweis,
-                "sperrgrund": d.sperrgrund,
-                "quelle_aktualisiert_at": d.quelle_aktualisiert_at,
-                "rohtext": d.rohtext or d.status_rohtext,
-            },
-            jetzt,
-        )
+        lauf.gefunden += 1
         lauf.neu += neu
-        if neu:
-            ereignis = ereignis_fuer(loipe, alt, zustand)
-            if ereignis:
-                lauf.ereignisse.append(ereignis)
+        if ereignis:
+            lauf.ereignisse.append(ereignis)
     if ergebnis.vollstaendig and lauf.gefunden > 0:
         _blende_verschwundene_aus(session, quelle, gesehen, lauf, jetzt)
     elif not ergebnis.vollstaendig:
         lauf.warnungen.append("Nur ein Teil der Seiten lesbar; fehlende Loipen behalten ihren letzten Zustand")
+    if nicht_gespeichert and not lauf.gefunden:
+        lauf.fehler = f"Keine der {nicht_gespeichert} Loipen ließ sich speichern"
     _monitoring(session, quelle, lauf, jetzt, time.monotonic() - start)
     return lauf
+
+
+def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: Gebiet, vollstaendig: bool,
+                     jetzt: datetime) -> tuple[bool, Ereignis | None]:
+    """Eine Loipe samt Zustand speichern. Gibt (neuer Zustand?, Ereignis) zurueck."""
+    loipe = session.scalar(
+        select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
+    )
+    if loipe is None:
+        loipe = Loipe(quelle=quelle, source_key=d.source_key, name=bereinige_text(d.name), source_url=d.source_url)
+        session.add(loipe)
+    loipe.gebiet = gebiet
+    _stammdaten(loipe, d)
+    session.flush()
+    wende_gepflegte_an(loipe, quelle.key, STAMMDATEN_DIR)  # D21: auch fuer neue Loipen
+
+    for feld, roh in d.unbekannte_begriffe:
+        log.warning(
+            "Unbekannter Quelltext in Quelle %s, Loipe %s: Feld %s, Rohtext %r",
+            quelle.key, d.name, feld, roh,
+        )
+    alt = letzter_zustand(session, loipe)
+    if not vollstaendig and d.status == Status.UNBEKANNT and alt is not None:
+        # B28: Seite mit dem Zustand fehlt in diesem Teillauf, der letzte bekannte Zustand bleibt stehen
+        return False, None
+    zustand, neu = speichere_zustand(
+        session,
+        loipe,
+        {
+            "status": d.status,
+            "status_klassisch": d.status_klassisch.value if d.status_klassisch else None,
+            "status_skating": d.status_skating.value if d.status_skating else None,
+            "gespurt_klassisch_km": d.gespurt_klassisch_km,
+            "gespurt_skating_km": d.gespurt_skating_km,
+            "gespurt_gesamt_km": d.gespurt_gesamt_km,
+            "schneehoehe_cm": d.schneehoehe_cm,
+            "schneehoehe_berg_cm": d.schneehoehe_berg_cm,
+            "hinweis": d.hinweis,
+            "sperrgrund": d.sperrgrund,
+            "quelle_aktualisiert_at": d.quelle_aktualisiert_at,
+            "rohtext": d.rohtext or d.status_rohtext,
+        },
+        jetzt,
+    )
+    return neu, ereignis_fuer(loipe, alt, zustand) if neu else None
 
 
 def _aware(dt: datetime) -> datetime:

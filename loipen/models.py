@@ -390,6 +390,18 @@ class Meldeprotokoll(Base):
     befahrbar_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # oeffnet oder frisch_gespurt
 
 
+class OffeneMeldung(Base):
+    """Erkannt, aber noch nicht zum Versand uebernommen (B2). Wird zusammen mit den Zustaenden der Quelle
+    gespeichert, damit ein Abbruch vor dem Versand (Generator, Neustart) keine Nachricht verschluckt."""
+
+    __tablename__ = "offene_meldungen"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    art: Mapped[str] = mapped_column(String(16))  # ereignis oder waechter
+    daten: Mapped[dict] = mapped_column(JSON)
+    erkannt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class PushTag(Base):
     """Oeffentliche Push-Nachrichten je Tag (N10): ntfy.sh begrenzt die Nachrichten je Absender und Tag."""
 

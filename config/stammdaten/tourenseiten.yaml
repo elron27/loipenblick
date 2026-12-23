@@ -1,4 +1,4 @@
-# D28: Einzelangaben (Schwierigkeit, Rundkurs, Laenge, Technik) von Tourenseiten der Tourismusregionen, von Hand nachgelesen (E-40, 23.12.2026).
+# D28: Einzelangaben (Schwierigkeit, Rundkurs, Laenge, Technik, Flutlicht) von Tourenseiten der Tourismusregionen, von Hand nachgelesen (E-40, 23.12.2026).
 # Keine Texte, Bilder oder Strecken. intern: die Seite zeigt weder Hinweis noch Adresse,
 # die Adresse dient nur dazu, Aenderungen spaeter nachzuholen.
 herkunft: hand
@@ -190,6 +190,48 @@ quellen:
       rundkurs: true
       intern: true
       url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-sonnenloipe-in-wallgau
+      geprueft_am: '2026-12-23'
+  berchtesgaden-schneebericht:
+    langlaufzentrum-aschauerweiher-aschau-grosse-runde:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-aschau-kleine-runde:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-dietfeld-grosse-runde:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-dietfeld-kleine-runde:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-reitlehen-hochgart:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+      schwierigkeit: schwer
+    langlaufzentrum-aschauerweiher-stadionrunde-gross:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-stadionrunde-klein:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
+      geprueft_am: '2026-12-23'
+    langlaufzentrum-aschauerweiher-waldrandloipe:
+      technik: beides
+      intern: true
+      url: https://www.explorer-hotels.com/en/erlebnisse/langlaufzentrum-aschauerweiher-3939.html
       geprueft_am: '2026-12-23'
   lenggries:
     fall-vorderri:
@@ -384,6 +426,77 @@ quellen:
       intern: true
       url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-wildsteig
       geprueft_am: '2026-12-23'
+  loipenportal-mittelgebirge:
+    '10193':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10213':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10214':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10215':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10262':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10226':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10223':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10225':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10220':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10235':
+      nachtloipe: true
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10287':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10526':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10259':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
+    '10529':
+      nachtloipe: false
+      intern: true
+      url: https://snow-online.com/cross-country/winterberg.html
+      geprueft_am: '2026-12-23'
   oberwiesenthal:
     l1-kreuzbrueckfelsenloipe:
       rundkurs: true
@@ -405,20 +518,49 @@ quellen:
       intern: true
       url: https://www.oberwiesenthal.de/loipe-zur-skiarena-l4/
       geprueft_am: '2026-12-23'
-  kaiserwinkl:
-    beschneite-loipe-koessen:
-      rundkurs: true
-      intern: true
-      url: https://www.kaiserwinkl.com/de/touren/beschneite-loipe-koessen.html
-      geprueft_am: '2026-12-23'
-    dorfloipe-walchsee-nr-17:
-      schwierigkeit: leicht
-      rundkurs: true
+  nassfeld-nlw:
+    nlw_dellach-gailtal:
       technik: beides
       intern: true
-      url: https://www.kaiserwinkl.com/de/touren/dorfloipe-walchsee.html
+      url: https://www.nassfeld.at/de/Winter-World/Outdoor-Relax-World/Langlaufen/Alle-Loipen
+      geprueft_am: '2026-12-23'
+    nlw_gitschtal:
+      technik: beides
+      intern: true
+      url: https://www.nassfeld.at/de/Winter-World/Outdoor-Relax-World/Langlaufen/Alle-Loipen
+      geprueft_am: '2026-12-23'
+    nlw_hermagor:
+      technik: beides
+      intern: true
+      url: https://www.nassfeld.at/de/Winter-World/Outdoor-Relax-World/Langlaufen/Alle-Loipen
+      geprueft_am: '2026-12-23'
+    nlw_kirchbach:
+      laenge_km: 12.0
+      technik: beides
+      intern: true
+      url: https://www.nassfeld.at/de/Service/Nassfeld-A-Z/Loipen_az_18604
+      geprueft_am: '2026-12-23'
+    nlw_koetschach-mauthen:
+      technik: beides
+      intern: true
+      url: https://www.nassfeld.at/de/Winter-World/Outdoor-Relax-World/Langlaufen/Alle-Loipen
+      geprueft_am: '2026-12-23'
+  alpbachtal:
+    schoenauer-loipe:
+      schwierigkeit: mittel
+      laenge_km: 13.8
+      technik: beides
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/alpbachtal/
       geprueft_am: '2026-12-23'
   tirol:
+    addressbase_80515:
+      schwierigkeit: mittel
+      laenge_km: 3.7
+      technik: skating
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/lechtal-tannheimer-tal-zugspitz-arena/
+      geprueft_am: '2026-12-23'
     addressbase_55073:
       rundkurs: true
       intern: true
@@ -434,12 +576,82 @@ quellen:
       intern: true
       url: https://www.kitzbueheler-alpen.com/de/pital/touren/l7-sonnenloipe-st-jakob-ih-1.html
       geprueft_am: '2026-12-23'
+    addressbase_21652:
+      schwierigkeit: mittel
+      laenge_km: 35.0
+      technik: beides
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/lienzer-dolomiten-osttirol/
+      geprueft_am: '2026-12-23'
+    addressbase_21835:
+      technik: beides
+      nachtloipe: true
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/hochplateau-serfaus-fiss-ladis/
+      geprueft_am: '2026-12-23'
     addressbase_51273:
       schwierigkeit: leicht
       laenge_km: 2.0
       technik: beides
       intern: true
       url: https://www.imst.at/de/touren/hoch-imst-loipe.html
+      geprueft_am: '2026-12-23'
+    addressbase_23479:
+      schwierigkeit: leicht
+      laenge_km: 3.8
+      technik: beides
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/pitztal-und-oetztal/
+      geprueft_am: '2026-12-23'
+  innsbruck:
+    oberperfuss-1-voelsesgasse-skating-und-klassisch:
+      schwierigkeit: leicht
+      laenge_km: 3.2
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/innsbruck-hall-wattens-seefeld/
+      geprueft_am: '2026-12-23'
+    oberperfuss-3-kammerland-skating-und-klassisch-1000-m:
+      schwierigkeit: leicht
+      laenge_km: 1.0
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/innsbruck-hall-wattens-seefeld/
+      geprueft_am: '2026-12-23'
+    oberperfuss-4-aigling-skating-und-klassisch-1000-m:
+      schwierigkeit: leicht
+      laenge_km: 1.0
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/innsbruck-hall-wattens-seefeld/
+      geprueft_am: '2026-12-23'
+    praxmar-luesens-sport-loipe-klassisch-skating:
+      schwierigkeit: mittel
+      laenge_km: 11.0
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/innsbruck-hall-wattens-seefeld/
+      geprueft_am: '2026-12-23'
+  kaiserwinkl:
+    beschneite-loipe-koessen:
+      rundkurs: true
+      intern: true
+      url: https://www.kaiserwinkl.com/de/touren/beschneite-loipe-koessen.html
+      geprueft_am: '2026-12-23'
+    dorfloipe-walchsee-nr-17:
+      schwierigkeit: leicht
+      rundkurs: true
+      technik: beides
+      intern: true
+      url: https://www.kaiserwinkl.com/de/touren/dorfloipe-walchsee.html
+      geprueft_am: '2026-12-23'
+  kufsteinerland:
+    bad-haering-bh3-sprint-loipe:
+      schwierigkeit: leicht
+      nachtloipe: true
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/kufsteinerland-hohe-salve-wildschoenau/
+      geprueft_am: '2026-12-23'
+    bad-haering-bh4-panorama-loipe:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/kufsteinerland-hohe-salve-wildschoenau/
       geprueft_am: '2026-12-23'
   tiroler-oberland:
     baerenbadloipe:
@@ -483,7 +695,519 @@ quellen:
       intern: true
       url: https://www.vorarlberg.travel/route/loipe-unterdamuels-damuels/
       geprueft_am: '2026-12-23'
+  kleinwalsertal:
+    kwt-7642:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/schwendel-trail-ausserwald-route-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7641:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/schwende-trail-mountain-view-loop-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7640:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/schwendeloipe-hoernlepass-route-cl-sk/
+      geprueft_am: '2026-12-23'
+    kwt-7639:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/schwende-trail-straussberg-loop-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7637:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-birkenwies-loop-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7636:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-birkenwies-loop-classic/
+      geprueft_am: '2026-12-23'
+    kwt-7631:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-weiher-loop-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7632:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-weiher-loop-classic/
+      geprueft_am: '2026-12-23'
+    kwt-7630:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-wiesele-loop-classic-skating/
+      geprueft_am: '2026-12-23'
+    kwt-7634:
+      schwierigkeit: leicht
+      laenge_km: 0.16
+      intern: true
+      url: https://www.vorarlberg.travel/en/route/steinbockloipe-practice-area-classic-skating/
+      geprueft_am: '2026-12-23'
+  opendatahub:
+    smgpoiab1e65a386fc45750d1d91f61eadb263:
+      laenge_km: 13.0
+      intern: true
+      url: https://eggental.com/de/activity/lavaz-pass-auerleger_45786
+      geprueft_am: '2026-12-23'
+    smgpoi53e09f19860c5300cd97909467d474ba:
+      laenge_km: 11.1
+      intern: true
+      url: https://eggental.com/de/activity/lavaz-pass-lieg-alm_45787
+      geprueft_am: '2026-12-23'
+    smgpoiac090c617b8034e3949404245b4edfbf:
+      laenge_km: 4.9
+      intern: true
+      url: https://eggental.com/de/activity/neuh-tt-alm-auerleger-alm_45773
+      geprueft_am: '2026-12-23'
+    smgpoia4fab9e5118eb799036ad89094da71a4:
+      laenge_km: 5.8
+      intern: true
+      url: https://eggental.com/de/activity/rundloipe-varena-alm_6638
+      geprueft_am: '2026-12-23'
+    smgpoie0b37a893600086b0ac6adee202e1339:
+      laenge_km: 2.5
+      intern: true
+      url: https://eggental.com/de/activity/schmiederalm-k-sertal_6640
+      geprueft_am: '2026-12-23'
+    smgpoifd7b75ca2ad863a77a6b31e488bd0e1a:
+      laenge_km: 6.2
+      intern: true
+      url: https://eggental.com/de/activity/schmiederalm-k-sertal-neuh-tt_6670
+      geprueft_am: '2026-12-23'
+    smgpoic1ec64df1bcb386f2b3d45d47813da22:
+      schwierigkeit: mittel
+      laenge_km: 7.5
+      intern: true
+      url: https://eggental.com/de/activity/kesselmoos_6634
+      geprueft_am: '2026-12-23'
+    smgpoie0c79dfb488e5dc9a8949b1a3d5decec:
+      schwierigkeit: leicht
+      laenge_km: 1.3
+      intern: true
+      url: https://eggental.com/de/activity/kleine-w-lflrunde_43519
+      geprueft_am: '2026-12-23'
+    smgpoi8382663fe7afee51a0273f93734c664b:
+      laenge_km: 3.5
+      intern: true
+      url: https://eggental.com/de/activity/laab-alm-neuh-tt_45775
+      geprueft_am: '2026-12-23'
+    smgpoi4c8c9f736f0dfdccfa5389d8b654f89b:
+      laenge_km: 5.8
+      intern: true
+      url: https://eggental.com/de/activity/loipe-pf-sl_6653
+      geprueft_am: '2026-12-23'
+    smgpoi45f9c5ac7f1693ef0f49a53cba090291:
+      laenge_km: 2.5
+      intern: true
+      url: https://eggental.com/de/activity/maria-wei-enstein-schmiederalm_6668
+      geprueft_am: '2026-12-23'
+    smgpoibecb29dc3c11266df9d976b38a09bfd0:
+      laenge_km: 1.1
+      intern: true
+      url: https://eggental.com/de/activity/pf-sl_6635
+      geprueft_am: '2026-12-23'
+    smgpoic232c21ed764cc013d722c8f4a2acc85:
+      laenge_km: 3.3
+      intern: true
+      url: https://eggental.com/de/activity/rundkurs-angerle_5466
+      geprueft_am: '2026-12-23'
+    smgpoi1db7d071f8f0cf7d5a72c03dd4bdb30d:
+      laenge_km: 4.2
+      intern: true
+      url: https://eggental.com/de/activity/rundkurs-frin_5682
+      geprueft_am: '2026-12-23'
+    smgpoi00814886d489be4f848e6b928e19fc77:
+      laenge_km: 5.7
+      intern: true
+      url: https://eggental.com/de/activity/rundloipe-steinegg_5685
+      geprueft_am: '2026-12-23'
+    smgpoied73c663a6c4ec1b59717cec0b7fc66e:
+      laenge_km: 0.9
+      intern: true
+      url: https://eggental.com/de/activity/sportcenter-pf-sl_45797
+      geprueft_am: '2026-12-23'
+    smgpoi8c6ef198a1e2f503cf7c2cf43e162f2f:
+      laenge_km: 14.1
+      intern: true
+      url: https://eggental.com/de/activity/w-lflrunde_6639
+      geprueft_am: '2026-12-23'
+    smgpoidb195cc8703d1c23b936c8653f527b3b:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoidb195cc8703d1c23b936c8653f527b3b
+      geprueft_am: '2026-12-23'
+      laenge_km: 17.5
+    smgpoic807e477a9a30a12c53a5f805b257f5c:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoic807e477a9a30a12c53a5f805b257f5c
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.4
+    smgpoid0ba51c721daa1642b937701ce6bf23c:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoid0ba51c721daa1642b937701ce6bf23c
+      geprueft_am: '2026-12-23'
+      laenge_km: 0.81
+    smgpoi71f266d1b52170025f0b47691331ea1c:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi71f266d1b52170025f0b47691331ea1c
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.6
+    smgpoi4b7d2cf6124bb77500ee047dc92356e9:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi4b7d2cf6124bb77500ee047dc92356e9
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.6
+    smgpoib059512563f379353ad91fef5d0ae3a0:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoib059512563f379353ad91fef5d0ae3a0
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.5
+    smgpoibfa3bc4aee1b9df02bdd8c71fd82af50:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoibfa3bc4aee1b9df02bdd8c71fd82af50
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.3
+    smgpoi8e2512af4d751829b301fdb99975a181:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi8e2512af4d751829b301fdb99975a181
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.7
+    smgpoi4e916175f9dd10fe7f18ed7fd19b614d:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi4e916175f9dd10fe7f18ed7fd19b614d
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.8
+    smgpoif94c139ac013b2dda279fa5233af755e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif94c139ac013b2dda279fa5233af755e
+      geprueft_am: '2026-12-23'
+      laenge_km: 5.4
+    smgpoi5fe0755e59c9852c0ab0742ea5698978:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi5fe0755e59c9852c0ab0742ea5698978
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.1
+    smgpoi4f9f18128a7f1f78971d79b7bb39764b:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi4f9f18128a7f1f78971d79b7bb39764b
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.1
+    smgpoi933122ece8dc7245d4514efa48b29d91:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi933122ece8dc7245d4514efa48b29d91
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.0
+    smgpoi6223ce060b03be511be8f5d8accfff63:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi6223ce060b03be511be8f5d8accfff63
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.0
+    smgpoi34d0548a0772757fd880394b344c1dc2:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi34d0548a0772757fd880394b344c1dc2
+      geprueft_am: '2026-12-23'
+      laenge_km: 12.0
+    smgpoidffc552a5929721552ffbd8a13636fae:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoidffc552a5929721552ffbd8a13636fae
+      geprueft_am: '2026-12-23'
+      laenge_km: 8.0
+    smgpoifaa5c6de47dba12f5b5acc2273f27fd8:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoifaa5c6de47dba12f5b5acc2273f27fd8
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.5
+    smgpoi596e77bb6eb53a00c47c3ed9e77a9c90:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi596e77bb6eb53a00c47c3ed9e77a9c90
+      geprueft_am: '2026-12-23'
+      laenge_km: 6.4
+    smgpoif6d36340f026416247390a057f0af55f:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif6d36340f026416247390a057f0af55f
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.0
+    smgpoibd054ec3dadafba6699fcfa5bbf3fa6c:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoibd054ec3dadafba6699fcfa5bbf3fa6c
+      geprueft_am: '2026-12-23'
+      laenge_km: 18.8
+    smgpoid47759984bf75fb07bcf372680fa2bd0:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoid47759984bf75fb07bcf372680fa2bd0
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.9
+    smgpoi93b18f5131a3430d116c65d35cb96d0a:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi93b18f5131a3430d116c65d35cb96d0a
+      geprueft_am: '2026-12-23'
+      laenge_km: 8.7
+    smgpoi9cafe9a3d018d5b54f461af25048717e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi9cafe9a3d018d5b54f461af25048717e
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.6
+    smgpoi7ab47c8be5df18bfbb7afd60124efe35:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi7ab47c8be5df18bfbb7afd60124efe35
+      geprueft_am: '2026-12-23'
+      laenge_km: 20.0
+    smgpoi81677bc1914f40cb573ec4753c7906fa:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi81677bc1914f40cb573ec4753c7906fa
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.2
+    smgpoide2357352aab2e46b1cbd88406299aac:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoide2357352aab2e46b1cbd88406299aac
+      geprueft_am: '2026-12-23'
+      laenge_km: 5.0
+    smgpoi2f8a8ca8a908ab290dd2285ee7b06ee1:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi2f8a8ca8a908ab290dd2285ee7b06ee1
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.4
+    smgpoi2909926476f216a0562bfbeba209106d:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi2909926476f216a0562bfbeba209106d
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.7
+    smgpoi58e8078984741dbff29be8f700c81faf:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi58e8078984741dbff29be8f700c81faf
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.5
+    smgpoib79e482d2cc13ba6f3aaad7f38ee49e4:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoib79e482d2cc13ba6f3aaad7f38ee49e4
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.0
+    smgpoi7d6759dee1c749d3094ce538603fcf86:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi7d6759dee1c749d3094ce538603fcf86
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.5
+    smgpoi5681160659d60411f4a12b663b6cb8b6:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi5681160659d60411f4a12b663b6cb8b6
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.4
+    smgpoi1beebeca8d72603a97905983271f4736:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi1beebeca8d72603a97905983271f4736
+      geprueft_am: '2026-12-23'
+      laenge_km: 0.7
+    smgpoicbe52b8e03237a4d05228ca7f0381772:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoicbe52b8e03237a4d05228ca7f0381772
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.0
+    smgpoidec441456715a8d0a1bc64d3c46d11df:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoidec441456715a8d0a1bc64d3c46d11df
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.1
+    smgpoi57b28fcd35c4868657cf0113652658d1:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi57b28fcd35c4868657cf0113652658d1
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.0
+    smgpoi79defb8f11635e760933812d9c3f846e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi79defb8f11635e760933812d9c3f846e
+      geprueft_am: '2026-12-23'
+      laenge_km: 8.1
+    smgpoi73ba0d62d7c4dffec94e026a0138f5e8:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi73ba0d62d7c4dffec94e026a0138f5e8
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.8
+    smgpoi3f5482cb074d7160f531e80bd220004c:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi3f5482cb074d7160f531e80bd220004c
+      geprueft_am: '2026-12-23'
+      laenge_km: 11.7
+    smgpoiade2a177f42f58899d71150f650a19f4:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoiade2a177f42f58899d71150f650a19f4
+      geprueft_am: '2026-12-23'
+      laenge_km: 5.0
+    smgpoi53a97e6970b5a079d223349046ecb3ee:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi53a97e6970b5a079d223349046ecb3ee
+      geprueft_am: '2026-12-23'
+      laenge_km: 11.3
+    smgpoif3d7d4117bb54237a5526a2c296b4db0:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif3d7d4117bb54237a5526a2c296b4db0
+      geprueft_am: '2026-12-23'
+      laenge_km: 6.0
+    smgpoi50c183619335052da18e917012a62f09:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi50c183619335052da18e917012a62f09
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.8
+    smgpoia086037a7c6bf03d9e4ed895531d2896:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoia086037a7c6bf03d9e4ed895531d2896
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.6
+    smgpoib39d5131959b16775eb49c5eae8e25bb:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoib39d5131959b16775eb49c5eae8e25bb
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.1
+    smgpoid2d594b6f3397d433e38e1bc4f5c746e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoid2d594b6f3397d433e38e1bc4f5c746e
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.9
+    smgpoiccb12fe4b8415e9961f8f1497a273d1e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoiccb12fe4b8415e9961f8f1497a273d1e
+      geprueft_am: '2026-12-23'
+      laenge_km: 3.7
+    smgpoie796ce437eec039d96c04506d7219c68:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoie796ce437eec039d96c04506d7219c68
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.2
+    smgpoiee018d1451ad0e4fe0685658c4eb1a74:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoiee018d1451ad0e4fe0685658c4eb1a74
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.9
+    smgpoi9dd429ebe20da3080d0d0c432e84d7ce:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi9dd429ebe20da3080d0d0c432e84d7ce
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.2
+    smgpoi516f92ec4fa5cd873e9e3fe0d14e5686:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi516f92ec4fa5cd873e9e3fe0d14e5686
+      geprueft_am: '2026-12-23'
+      laenge_km: 9.2
+    smgpoid82e93da4f81f9d6b3ebd3d65e1f9b91:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoid82e93da4f81f9d6b3ebd3d65e1f9b91
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.0
+    smgpoida99725c9998cc7d159384d36eab2631:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoida99725c9998cc7d159384d36eab2631
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.1
+    smgpoic2d4d8b877d4dabce572b2e9ef1c5d8d:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoic2d4d8b877d4dabce572b2e9ef1c5d8d
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.5
+    smgpoi33f5dffa092931bb34c59e5844a42431:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi33f5dffa092931bb34c59e5844a42431
+      geprueft_am: '2026-12-23'
+      laenge_km: 6.1
+    smgpoi54f5164f1447c2811f78a767595d3031:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi54f5164f1447c2811f78a767595d3031
+      geprueft_am: '2026-12-23'
+      laenge_km: 7.0
+    smgpoia914aad67f35d102d325275f9a958f5d:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoia914aad67f35d102d325275f9a958f5d
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.5
+    smgpoi973bf9aba10915faaa197f5681d347f9:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi973bf9aba10915faaa197f5681d347f9
+      geprueft_am: '2026-12-23'
+      laenge_km: 2.7
+    smgpoif487f9ebc286d49ea3b7611fe2cb047d:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif487f9ebc286d49ea3b7611fe2cb047d
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.9
+    smgpoi893b322611a0d0db4755f809e42953bb:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi893b322611a0d0db4755f809e42953bb
+      geprueft_am: '2026-12-23'
+      laenge_km: 9.9
+    smgpoi18aa295e476400b0f7c0c93cd7f2e4da:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi18aa295e476400b0f7c0c93cd7f2e4da
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.5
+    smgpoi3112a3ddad610005b10d37d324c7d304:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi3112a3ddad610005b10d37d324c7d304
+      geprueft_am: '2026-12-23'
+      laenge_km: 7.5
+    smgpoia0af0809211ee7c53a27ac3b2475e994:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoia0af0809211ee7c53a27ac3b2475e994
+      geprueft_am: '2026-12-23'
+      laenge_km: 5.0
+    smgpoi5771b552a23ab706de6e4c399abce922:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi5771b552a23ab706de6e4c399abce922
+      geprueft_am: '2026-12-23'
+      laenge_km: 7.0
+    smgpoi618b7ea8679c4990babaef4465c28724:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi618b7ea8679c4990babaef4465c28724
+      geprueft_am: '2026-12-23'
+      laenge_km: 4.0
+    smgpoi610903c97912aff03c90dedfc032e9ea:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi610903c97912aff03c90dedfc032e9ea
+      geprueft_am: '2026-12-23'
+      laenge_km: 9.4
+    smgpoi0ef264c6577442cc9e34c9c6cf11615e:
+      intern: true
+      url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoi0ef264c6577442cc9e34c9c6cf11615e
+      geprueft_am: '2026-12-23'
+      laenge_km: 1.0
   myswitzerland:
+    mys_102_Boden (Nachtloipe) Klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/winter/langlaufen/nachtloipen
+      geprueft_am: '2026-12-23'
+    mys_102_Boden (Nachtloipe) Skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/winter/langlaufen/nachtloipen
+      geprueft_am: '2026-12-23'
+    mys_102_Unter dem Birg Klassisch:
+      schwierigkeit: mittel
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/winter/langlaufen/dorfloipen
+      geprueft_am: '2026-12-23'
+    mys_102_Unter dem Birg Skating:
+      schwierigkeit: mittel
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/winter/langlaufen/dorfloipen
+      geprueft_am: '2026-12-23'
+    mys_405_Spittelmatte Klassisch (rot):
+      rundkurs: true
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/tour/detail/hoehenloipe-sunnbueel-kandersteg
+      geprueft_am: '2026-12-23'
+      schwierigkeit: schwer
+    mys_405_Spittelmatte Skating (rot):
+      rundkurs: true
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/tour/detail/hoehenloipe-sunnbueel-kandersteg
+      geprueft_am: '2026-12-23'
+      schwierigkeit: schwer
+    mys_79_Boden:
+      schwierigkeit: leicht
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/winter/langlaufen/dorfloipen
+      geprueft_am: '2026-12-23'
     mys_94_Höhenloipe Hasler kurz Classic (ab 10.00 Uhr):
       schwierigkeit: mittel
       rundkurs: true
@@ -496,11 +1220,45 @@ quellen:
       intern: true
       url: https://lenk-simmental.ch/erlebnisse-touren/tour/detail/hoehenloipe-hasler-kurz-betelberg
       geprueft_am: '2026-12-23'
+    mys_94_Talboden Lenk - Simmenfälle - Lenk Classic:
+      schwierigkeit: leicht
+      rundkurs: false
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/tour/detail/talboden-lenk-simmenfaelle
+      geprueft_am: '2026-12-23'
+    mys_94_Talboden Lenk - Simmenfälle - Lenk Skating:
+      schwierigkeit: leicht
+      rundkurs: false
+      intern: true
+      url: https://adelboden-lenk-kandersteg.ch/aktivitaeten/tour/detail/talboden-lenk-simmenfaelle
+      geprueft_am: '2026-12-23'
+    mys_4_Piste nordique:
+      nachtloipe: true
+      intern: true
+      url: https://www.charmey.ch/en/activites/cross-country-skiing/
+      geprueft_am: '2026-12-23'
+    mys_66_FIS Loipe Bual / Nachtloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/bual-loipe
+      geprueft_am: '2026-12-23'
+    mys_66_Golfplatz Lantsch/Lenz:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/golfplatz-lantschlenz-skating
+      geprueft_am: '2026-12-23'
     mys_123_Herzloipe Isel:
       schwierigkeit: leicht
       rundkurs: true
       intern: true
       url: https://www.graubuenden.ch/de/touren/herzloipe-isel
+      geprueft_am: '2026-12-23'
+    mys_66_Lenzerheide - Valbella - Lenzerheide:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/lenzerheide-valbella-lenzerheide
       geprueft_am: '2026-12-23'
     mys_123_Maran Nachtloipe:
       schwierigkeit: mittel
@@ -519,6 +1277,11 @@ quellen:
       intern: true
       url: https://www.graubuenden.ch/de/touren/panoramaloipe-ochsenalp-6-km
       geprueft_am: '2026-12-23'
+    mys_66_Parpan-Mittelberg-Parpan:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/parpan-capfeders-loipe
+      geprueft_am: '2026-12-23'
     mys_66_Rundloipe auf dem See:
       schwierigkeit: leicht
       intern: true
@@ -534,6 +1297,12 @@ quellen:
       rundkurs: true
       intern: true
       url: https://www.graubuenden.ch/de/touren/sonnenloipe-uf-praetsch
+      geprueft_am: '2026-12-23'
+    mys_66_Valbella-Parpan-Valbella:
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/valbella-parpan-valbella
       geprueft_am: '2026-12-23'
     mys_123_Übungsgelände Maran:
       schwierigkeit: leicht
@@ -605,6 +1374,7 @@ quellen:
       url: https://www.graubuenden.ch/de/touren/gruesch-danusa-panoramaloipe
       geprueft_am: '2026-12-23'
     mys_67_Crestasee / Uaul Grond:
+      schwierigkeit: schwer
       rundkurs: true
       intern: true
       url: https://www.graubuenden.ch/de/touren/langlaufloipe-trin-crestasee-rundloipe
@@ -650,6 +1420,16 @@ quellen:
       intern: true
       url: https://www.graubuenden.ch/de/touren/loipe-samnaun-dorf-l1
       geprueft_am: '2026-12-23'
+    mys_2_Pista Pian Doss:
+      schwierigkeit: schwer
+      intern: true
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-23'
+    mys_2_Pista Pian Doss CL:
+      schwierigkeit: schwer
+      intern: true
+      url: https://www.visit-moesano.ch/sites/moesano/files/2022-12/DEFINITIVO_flyer_sci_nordico_online.pdf
+      geprueft_am: '2026-12-23'
     mys_129_2b Loipe Tinizong:
       schwierigkeit: leicht
       intern: true
@@ -664,6 +1444,116 @@ quellen:
       rundkurs: true
       intern: true
       url: https://www.graubuenden.ch/de/touren/rennloipe-rona
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 1 (LL-Zentrum – Aebi Brücke):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 1 (LL-Zentrum – Bi da Hüschera):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 1 (LL-Zentrum – Medels):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 1 (LL-Zentrum – Tamboboda):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 2 (Aebi Brücke – Tamboboden):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 2 (Bi da Hüschera – Underm Wald):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 2 (Medels – Hinterrheinbrücke):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 3 (Underm Wald – Chratzli):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 4 (Chratzli – Nidelböda):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 4 (Tamboboden – LL-Zentrum):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_84_Abschnitt 5 (Nidelböda – LL-Zentrum):
+      rundkurs: false
+      intern: true
+      url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+      geprueft_am: '2026-12-23'
+    mys_158_Alt St. Johann-Starkenbach-Alt St. Johann "412" - Klassisch:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Alt St. Johann-Starkenbach-Alt St. Johann "412" - Skating:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_204_Alt St. Johann-Starkenbach-Alt St.Johann:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Alt St. Johann-Unterwasser-Alt St. Johann "412" - Klassisch:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Alt St. Johann-Unterwasser-Alt St. Johann "412" Skating:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_204_Alt St.Johann-Unterwasser-Alt St.Johann:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Gamplüt:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Munzenriet "414":
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_204_Nachtloipe Alt St.Johann-Unterwasser-Alt St.Johann:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Nachtloipe Alt St.Johann-Unterwasser-Alt St.Johann - Klassisch:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_158_Nachtloipe Alt St.Johann-Unterwasser-Alt St.Johann - Skating:
+      rundkurs: true
+      intern: true
+      url: https://loipen-toggenburg.ch/loipenplaene
       geprueft_am: '2026-12-23'
     mys_183_Bettmeralp (Klassisch):
       schwierigkeit: mittel
@@ -716,6 +1606,158 @@ quellen:
       intern: true
       url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/daubensee-gemmi
       geprueft_am: '2026-12-23'
+    mys_270_Bidermatten - Saas-Grund (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Bidermatten - Saas-Grund (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Almagell - Zermeiggern (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Almagell - Zermeiggern (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Balen - Bidermatten (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Balen - Bidermatten (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Grund - Unter den Bodmen (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Saas-Grund - Unter den Bodmen (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Unter den Bodmen - Saas-Almagell (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Unter den Bodmen - Saas-Almagell (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Zermeiggern - Eiu (Klassisch):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_270_Zermeiggern - Eiu (Skating):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Bidermatten - Saas-Grund:
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Saas-Almagell - Zermeiggern:
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Saas-Balen - Bidermatten:
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Saas-Grund - Unter den Bodmen:
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Unter den Bodmen - Saas-Almagell:
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_175_Zermeiggern - Eiu (über Biele):
+      rundkurs: false
+      intern: true
+      url: https://www.valais.ch/en/explore/activities/ski-snowboard/cross-country-skiing/trail-saastal
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 1 klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-1
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 1 skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-1
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 2 klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-2
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 2 skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-2
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 3 klassisch:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-3
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 3 skating:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-3
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 4 klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-4
+      geprueft_am: '2026-12-23'
+    mys_111_Andermatt Runde 4 skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.luzern.com/de/tour/andermatt-runde-4
+      geprueft_am: '2026-12-23'
+    mys_111_Realp Runde 7 klassisch:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/realp-runde-7
+      geprueft_am: '2026-12-23'
+    mys_111_Realp Runde 7 skating:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/realp-runde-7
+      geprueft_am: '2026-12-23'
+    mys_111_Zumdorf - Realp 6 klassisch:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/zumdorf-realp-6
+      geprueft_am: '2026-12-23'
+      rundkurs: true
+    mys_111_Zumdorf - Realp 6 skating:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.luzern.com/de/tour/zumdorf-realp-6
+      geprueft_am: '2026-12-23'
+      rundkurs: true
     mys_73_Golfloipe:
       schwierigkeit: mittel
       rundkurs: true
@@ -733,6 +1775,17 @@ quellen:
       rundkurs: true
       intern: true
       url: https://www.luzern.com/de/tour/herz-loipe
+      geprueft_am: '2026-12-23'
+    mys_73_Kloster Erlen Loipe / Nachtloipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/kloster-erlen-loipe-/-nachtloipe
+      geprueft_am: '2026-12-23'
+    mys_73_Loipe Gerschnialp:
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/loipe-gerschnialp
       geprueft_am: '2026-12-23'
     mys_73_Schanzenloipe / Nachtloipe:
       schwierigkeit: mittel
@@ -758,11 +1811,26 @@ quellen:
       intern: true
       url: https://www.luzern.com/de/tour/rinderalp-loipe-moerlialp
       geprueft_am: '2026-12-23'
+    mys_21_Rigi First - Unterstetten:
+      rundkurs: false
+      intern: true
+      url: https://www.luzern.com/de/tour/langlaufloipe-panoramaweg
+      geprueft_am: '2026-12-23'
+    mys_21_Rigi Kaltbad - Rigi First:
+      rundkurs: false
+      intern: true
+      url: https://www.luzern.com/de/tour/langlaufloipe-panoramaweg
+      geprueft_am: '2026-12-23'
     mys_21_Seeboden:
       schwierigkeit: leicht
       rundkurs: true
       intern: true
       url: https://www.luzern.com/de/tour/langlaufloipe-seebodenalp
+      geprueft_am: '2026-12-23'
+    mys_21_Unterstetten - Scheidegg:
+      rundkurs: false
+      intern: true
+      url: https://www.luzern.com/de/tour/langlaufloipe-panoramaweg
       geprueft_am: '2026-12-23'
     mys_20_Nachtloipe:
       schwierigkeit: leicht
@@ -793,6 +1861,16 @@ quellen:
       rundkurs: true
       intern: true
       url: https://www.luzern.com/de/tour/loipe-dorf-soerenberg
+      geprueft_am: '2026-12-23'
+    'mys_107_Salwideli / Panoramaloipe (Infos: www.loipesalwideli.ch)':
+      schwierigkeit: schwer
+      intern: true
+      url: https://www.luzern.com/de/tour/panoramaloipe-salwideli
+      geprueft_am: '2026-12-23'
+    'mys_107_Verbindungsweg Rossweid - Salwideli (Infos: www.loipesalwideli.ch)':
+      schwierigkeit: leicht
+      intern: true
+      url: https://soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Tourismus/Broschueren_und_Prospekte/Langlaufprospekt.pdf
       geprueft_am: '2026-12-23'
   muensingen:
     muensingen-gomadingen-holzwiesen-loipe-6925f8009f:

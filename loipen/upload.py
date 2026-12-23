@@ -8,6 +8,9 @@ Ablauf in zwei Phasen, damit Besucher nie einen halben Stand sehen:
    daten.json, index.html und sw.js kommen ganz zum Schluss: erst jetzt sieht ein Besucher den
    neuen Stand.
 
+Alle Dateien werden erst nach vollstaendiger Uebertragung umbenannt, ein Abbruch hinterlaesst also nie eine halbe
+Datei unter dem richtigen Namen.
+
 Danach werden Hash-Dateien geloescht, auf die weder der neue noch der vorige Stand verweist.
 Der Stand des letzten Uploads liegt als .loipen-upload.json auf dem Server (die .htaccess sperrt
 versteckte Dateien). Nur das NAS baut Verbindungen auf.
@@ -44,6 +47,12 @@ ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfol
 # B17: eigene Seiten je Gebiet und Loipe (<gebiet>/index.html, <gebiet>/<loipe>/index.html)
 SEITE = re.compile(r"^(?!abo/|zaehler/|mithilfe/)[a-z0-9-]+/(?:[a-z0-9-]+/)?index\.html$")
 INDEXNOW = "https://api.indexnow.org/indexnow"
+HASH_ORDNER = ("daten", "strecken", "statistik")
+# Rund 3.000 Ordner per FTPS aufzulisten dauert viele Minuten (22.12.2026: 26 Minuten je Upload). Darum gilt fuer die
+# Seiten der gemerkte Stand; vollstaendig aufgelistet wird nur ohne Stand und einmal am Tag.
+VOLL_LISTE_S = 24 * 3600
+# E-18, B13, E-47: Skripte abgeschalteter Teile verschwinden vom Server, ihre Daten und .htaccess-Sperren bleiben
+SKRIPT = re.compile(r"^(abo|zaehler|mithilfe)/(?!daten/)[^/]+\.(php|js|css)$")
 LANGSAM_S = 300  # B17 AK 9: ein Upload ueber 5 Minuten gibt eine Warnung
 
 
@@ -52,11 +61,11 @@ class UploadFehler(Exception):
 
 
 class Ziel(Protocol):
-    def dateien(self) -> set[str]: ...
+    def dateien(self, ordner: tuple[str, ...] | None = None) -> set[str]: ...
     def lies(self, rel: str) -> bytes | None: ...
     def schreibe(self, rel: str, inhalt: bytes) -> None: ...
     def benenne(self, von: str, nach: str) -> None: ...
-    def loesche(self, rel: str) -> None: ...
+    def loesche(self, rel: str) -> bool | None: ...  # False: liegt vielleicht noch da
     def schliesse(self) -> None: ...
 
 
@@ -139,14 +148,35 @@ def _schreibe_alle(ziel: Ziel, auftraege: list[tuple[str, bytes, bool]], paralle
                     pass
 
     # n Verbindungen insgesamt: die offene und n-1 weitere
-    zusaetzlich = [ziel.klon() for _ in range(n - 1)]
+    zusaetzlich: list[Ziel] = []
+    try:
+        for _ in range(n - 1):
+            zusaetzlich.append(ziel.klon())
+    except BaseException:
+        for z in zusaetzlich:
+            z.schliesse()
+        raise
     teile = [auftraege[i::n] for i in range(n)]
     with ThreadPoolExecutor(max_workers=n) as pool:
         for f in [pool.submit(arbeite, z, t) for z, t in zip([ziel] + zusaetzlich, teile)]:
             f.result()
 
 
-def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
+def _lies_stand(ziel: Ziel) -> dict:
+    roh = ziel.lies(STAND_DATEI)
+    try:
+        stand = json.loads(roh) if roh else {}
+    except ValueError:  # beschaedigt: wie der erste Upload, mit vollstaendiger Liste
+        stand = {}
+    return {"dateien": {}, "verweise": [], **(stand if isinstance(stand, dict) else {})}
+
+
+def _schreibe_stand(ziel: Ziel, stand: dict) -> None:
+    ziel.schreibe(".tmp-" + STAND_DATEI, json.dumps(stand, ensure_ascii=False).encode())
+    ziel.benenne(".tmp-" + STAND_DATEI, STAND_DATEI)
+
+
+def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1, uhr: Callable[[], float] = time.time) -> Ergebnis:
     """Laedt site_dir nach ziel. Wirft bei einem Fehler; der alte Stand bleibt dann vollstaendig."""
     site = Path(site_dir)
     erg = Ergebnis()
@@ -167,9 +197,15 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
     if fehlende:
         raise UploadFehler(f"daten.json verweist auf fehlende Dateien: {sorted(fehlende)[:3]}")
 
-    vorher_roh = ziel.lies(STAND_DATEI)
-    vorher = json.loads(vorher_roh) if vorher_roh else {"dateien": {}, "verweise": []}
-    auf_server = ziel.dateien()
+    vorher = _lies_stand(ziel)
+    jetzt, voll_am = uhr(), vorher.get("voll_am")
+    if vorher["dateien"] and voll_am and 0 <= jetzt - voll_am < VOLL_LISTE_S:
+        auf_server = ziel.dateien(HASH_ORDNER) | set(vorher["dateien"])
+    else:
+        auf_server, voll_am = ziel.dateien(), jetzt
+        for rel in [r for r in auf_server if posixpath.basename(r).startswith(".tmp-")]:
+            ziel.loesche(rel)  # Rest eines abgebrochenen Uploads
+            auf_server.discard(rel)
 
     # Phase 1: Hash-Dateien, die es auf dem Server noch nicht gibt
     neu = []
@@ -178,9 +214,10 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
             if rel in auf_server:
                 erg.unveraendert += 1
                 continue
-            neu.append((rel, inhalt, False))
+            neu.append((rel, inhalt, True))
     _schreibe_alle(ziel, neu, parallel)
     erg.hochgeladen.extend(r for r, _, _ in neu)
+    auf_server.update(r for r, _, _ in neu)
 
     # Phase 2: alles andere per temporaerem Namen und Umbenennen, der Einstieg zuletzt
     def geaendert(rel: str) -> bool:
@@ -189,6 +226,13 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
     rest = [r for r in lokal if not HASH_DATEI.match(r) and r not in ZULETZT]
     erg.unveraendert += sum(1 for r in rest if not geaendert(r))
     neu = [(r, lokal[r], True) for r in rest if geaendert(r)]
+    if vorher["dateien"] and neu:
+        # Bricht der Upload ab, liegt von diesen Dateien ein unbekannter Stand auf dem Server: vorher im
+        # gemerkten Stand entwerten, damit der naechste Versuch sie sicher neu schreibt
+        # (leerer Hash = passt zu keinem Inhalt; der Eintrag bleibt, damit entfallene Seiten spaeter geloescht werden)
+        offen = {r for r, _, _ in neu} | set(ZULETZT)
+        _schreibe_stand(ziel, {**vorher, "voll_am": voll_am,
+                               "dateien": {r: "" if r in offen else s for r, s in vorher["dateien"].items()}})
     _schreibe_alle(ziel, neu, parallel)  # erst wenn alle fertig sind, folgt der Einstieg
     erg.hochgeladen.extend(r for r, _, _ in neu)
     for rel in [r for r in ZULETZT if r in lokal]:
@@ -199,18 +243,22 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1) -> Ergebnis:
         erg.hochgeladen.append(rel)
 
     # B17 AK 7: Seiten entfallener Gebiete und Loipen entfernen; die .htaccess leitet ihre Adresse weiter
+    bleibt: dict[str, str] = {}
     for rel in sorted(vorher["dateien"]):
-        if SEITE.match(rel) and rel not in lokal and rel in auf_server:
-            ziel.loesche(rel)
-            erg.geloescht.append(rel)
+        if (SEITE.match(rel) or SKRIPT.match(rel)) and rel not in lokal and rel in auf_server:
+            if ziel.loesche(rel) is False:
+                bleibt[rel] = ""  # im gemerkten Stand lassen, damit der naechste Upload es wieder versucht
+            else:
+                erg.geloescht.append(rel)
 
     # Stand merken, dann aufraeumen: alte Hash-Dateien des vorletzten Stands und fruehere Reste
-    behalten = _verweise(index) | set(vorher.get("verweise", []))
-    stand = {"erzeugt": erg.erzeugt, "verweise": sorted(_verweise(index)),
-             "dateien": {r: _sha(i) for r, i in lokal.items() if not HASH_DATEI.match(r)}}
-    ziel.schreibe(".tmp-" + STAND_DATEI, json.dumps(stand, ensure_ascii=False).encode())
-    ziel.benenne(".tmp-" + STAND_DATEI, STAND_DATEI)
-    for rel in sorted(ziel.dateien()):
+    # Zweiter Versuch mit demselben Stand (Pruefung danach fehlgeschlagen): der wirkliche Vorgaenger bleibt behalten
+    davor = vorher.get("verweise_davor", []) if vorher.get("erzeugt") == erg.erzeugt else vorher["verweise"]
+    behalten = _verweise(index) | set(davor)
+    stand = {"erzeugt": erg.erzeugt, "verweise": sorted(_verweise(index)), "verweise_davor": sorted(davor), "voll_am": voll_am,
+             "dateien": {r: _sha(i) for r, i in lokal.items() if not HASH_DATEI.match(r)} | bleibt}
+    _schreibe_stand(ziel, stand)
+    for rel in sorted(auf_server):
         if HASH_DATEI.match(rel) and rel not in behalten:
             ziel.loesche(rel)
             erg.geloescht.append(rel)
@@ -241,8 +289,9 @@ class OrdnerZiel:
         self.ordner = Path(ordner)
         self.ordner.mkdir(parents=True, exist_ok=True)
 
-    def dateien(self) -> set[str]:
-        return {p.relative_to(self.ordner).as_posix() for p in self.ordner.rglob("*") if p.is_file()}
+    def dateien(self, ordner=None) -> set[str]:
+        wurzeln = [self.ordner] if ordner is None else [self.ordner / o for o in ordner if (self.ordner / o).is_dir()]
+        return {p.relative_to(self.ordner).as_posix() for w in wurzeln for p in w.rglob("*") if p.is_file()}
 
     def lies(self, rel):
         p = self.ordner / rel
@@ -288,12 +337,18 @@ class SftpZiel:
     def _abs(self, rel):
         return posixpath.join(self.pfad, rel)
 
-    def dateien(self) -> set[str]:
+    def dateien(self, ordner=None) -> set[str]:
         import stat
-        gefunden, offen = set(), [""]
+        gefunden, offen = set(), [""] if ordner is None else list(ordner)
         while offen:
             rel = offen.pop()
-            for e in self.sftp.listdir_attr(self._abs(rel) if rel else self.pfad):
+            try:
+                eintraege = self.sftp.listdir_attr(self._abs(rel) if rel else self.pfad)
+            except FileNotFoundError:
+                if ordner is None:
+                    raise
+                continue  # diesen Ordner gibt es auf dem Server noch nicht
+            for e in eintraege:
                 r = posixpath.join(rel, e.filename) if rel else e.filename
                 if stat.S_ISDIR(e.st_mode or 0):
                     offen.append(r)
@@ -331,7 +386,10 @@ class SftpZiel:
         self.sftp.posix_rename(self._abs(von), self._abs(nach))  # ersetzt atomar
 
     def loesche(self, rel):
-        self.sftp.remove(self._abs(rel))
+        try:
+            self.sftp.remove(self._abs(rel))
+        except FileNotFoundError:
+            pass  # schon weg, z. B. nach einem abgebrochenen Aufraeumen
 
     def klon(self):
         return SftpZiel(*self._args)
@@ -341,8 +399,8 @@ class SftpZiel:
 
 
 class FtpsZiel:
-    """FTP ueber TLS (explizit), fuer Webspace ohne SSH. Umbenennen ersetzt je nach Server nicht,
-    darum wird das Ziel vorher geloescht; die Luecke ist eine einzelne Datei lang."""
+    """FTP ueber TLS (explizit), fuer Webspace ohne SSH. Umbenennen ersetzt je nach Server nicht; dann weicht
+    die alte Datei kurz auf einen Zwischennamen aus und kommt zurueck, wenn das Umbenennen scheitert."""
 
     def __init__(self, host, port, benutzer, pfad, passwort):
         self._args = (host, port, benutzer, pfad, passwort)
@@ -356,11 +414,17 @@ class FtpsZiel:
     def _abs(self, rel):
         return posixpath.join(self.pfad, rel)
 
-    def dateien(self) -> set[str]:
-        gefunden, offen = set(), [""]
+    def dateien(self, ordner=None) -> set[str]:
+        gefunden, offen = set(), [""] if ordner is None else list(ordner)
         while offen:
             rel = offen.pop()
-            for name, fakten in self.ftp.mlsd(self._abs(rel) if rel else self.pfad, facts=["type"]):
+            try:
+                eintraege = list(self.ftp.mlsd(self._abs(rel) if rel else self.pfad, facts=["type"]))
+            except ftplib.error_perm:
+                if ordner is None:
+                    raise
+                continue  # diesen Ordner gibt es auf dem Server noch nicht
+            for name, fakten in eintraege:
                 if name in (".", ".."):
                     continue
                 r = posixpath.join(rel, name) if rel else name
@@ -392,11 +456,22 @@ class FtpsZiel:
         try:
             self.ftp.rename(self._abs(von), self._abs(nach))
         except ftplib.error_perm:
-            self.ftp.delete(self._abs(nach))
-            self.ftp.rename(self._abs(von), self._abs(nach))
+            kopf, name = posixpath.split(nach)
+            alt = self._abs(posixpath.join(kopf, f".tmp-alt-{name}"))
+            self.ftp.rename(self._abs(nach), alt)
+            try:
+                self.ftp.rename(self._abs(von), self._abs(nach))
+            except Exception:
+                self.ftp.rename(alt, self._abs(nach))
+                raise
+            self.ftp.delete(alt)
 
     def loesche(self, rel):
-        self.ftp.delete(self._abs(rel))
+        try:
+            self.ftp.delete(self._abs(rel))
+        except ftplib.error_perm as e:  # meist schon weg; ein Rest darf den Upload nicht verhindern
+            log.warning("Upload: %s nicht gelöscht: %s", rel, e)
+            return False
 
     def klon(self):
         return FtpsZiel(*self._args)

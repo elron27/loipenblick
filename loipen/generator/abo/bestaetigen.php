@@ -24,6 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 // Dieselbe Bestaetigung ergibt dieselbe ID: doppeltes Klicken legt kein zweites Abo an.
 $id = substr(abo_hmac('id', $token), 0, 24);
+if (abo_ist_abgemeldet($id)) {
+    abo_antwort(410, 'Abo ist beendet', 'Dieses Abo hast du schon abgemeldet. Wenn du wieder Mails möchtest, melde dich bitte neu an.');
+}
 abo_warteschlange_anhaengen([
     'typ' => 'bestaetigt',
     'id' => $id,
