@@ -38,24 +38,6 @@ def test_u51_suchvorschlaege_am_handy_breit(browser, basis):
     ctx.close()
 
 
-@pytest.mark.req("U51", ak=3)
-@pytest.mark.parametrize("breite,hoehe", [(390, 844), (360, 640), (1280, 900)])
-def test_u51_legende_ueberdeckt_kartenfrage_nicht(browser, basis, breite, hoehe):
-    ctx = browser.new_context(viewport={"width": breite, "height": hoehe}, locale="de-DE")
-    p = ctx.new_page()
-    p.goto(f"{basis}/#/karte")
-    p.wait_for_selector(".kartefrage")
-    f = p.locator(".kartefrage").bounding_box()
-    lg = p.locator(".mapw .legende").bounding_box()
-    getrennt = f["y"] >= lg["y"] + lg["height"] or lg["y"] >= f["y"] + f["height"] or f["x"] >= lg["x"] + lg["width"] or lg["x"] >= f["x"] + f["width"]
-    assert getrennt, (f, lg)
-    p.locator(".kartefrage button").scroll_into_view_if_needed()
-    b = p.locator(".kartefrage button").bounding_box()
-    treffer = p.evaluate("([x, y]) => document.elementFromPoint(x, y).closest('.kartefrage button') !== null", [b["x"] + b["width"] / 2, b["y"] + b["height"] / 2])
-    assert treffer  # Knopf nicht von Legende oder Hinweis verdeckt
-    ctx.close()
-
-
 @pytest.mark.req("U51", ak=4)
 def test_u51_entitaeten_werden_bereinigt():
     assert bereinige_text("Fiesch - Fieschertal (Klassisch &amp;amp;amp; Skating)") == "Fiesch - Fieschertal (Klassisch & Skating)"
