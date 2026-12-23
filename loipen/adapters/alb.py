@@ -16,7 +16,7 @@ import re
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
-from loipen.adapters.normalisierung import parse_datum, parse_zahl
+from loipen.adapters.normalisierung import parse_datum
 from loipen.models import Status, Technik
 
 SPUR = {"nein": Status.GESCHLOSSEN, "ja": Status.OFFEN}

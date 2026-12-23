@@ -13,6 +13,11 @@
 declare(strict_types=1);
 require __DIR__ . '/_kern.php';
 
+set_exception_handler(function (Throwable $e): void {
+    error_log('Loipenblick-Mithilfe: ' . $e->getMessage());
+    m_antwort(500, ['fehler' => 'Speichern oder Lesen auf dem Webspace nicht möglich. Es wurde nichts geändert.']);
+});
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     m_antwort(405, ['fehler' => 'nur POST']);
 }
@@ -32,7 +37,7 @@ if (($in['aktion'] ?? '') !== 'anmelden' && (m_einstellungen()['passwort_pbkdf2'
 
 switch ($in['aktion'] ?? '') {
     case 'anmelden':
-        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+        $ip = m_adresse();
         if (!m_login_erlaubt($ip)) {
             m_antwort(429, ['fehler' => 'Zu viele falsche Versuche. Bitte in einer Stunde noch einmal.']);
         }
@@ -100,21 +105,35 @@ switch ($in['aktion'] ?? '') {
             m_antwort(422, ['gespeichert' => 0, 'fehler' => $fehler]);
         }
         $n = m_gesperrt(function () use ($neu) {
-            $datei = m_datenordner() . '/eintraege.php';
-            $alle = m_lies($datei) ?? [];
+            $alle = m_eintraege();
+            $weg = [];
+            $gpx = [];   // GPX-Inhalte liegen je in einer eigenen Datei, sonst passt die Sammeldatei nicht mehr in den Speicher
             foreach ($neu as $e) {
                 foreach ($alle as $id => $alt) {   // derselbe Wert wird ersetzt, nicht verdoppelt
                     if (($alt['schluessel'] ?? '') === $e['schluessel']) {
-                        unset($alle[$id]);
+                        unset($alle[$id], $gpx[$id]);
+                        $weg[] = (string) $id;
                     }
                 }
                 $e['id'] = bin2hex(random_bytes(6));
-                $alle[$e['id']] = $e;
+                if ($e['feld'] === 'gpx_datei') {
+                    $gpx[$e['id']] = $e['wert']['daten'];
+                }
+                $alle[$e['id']] = m_ohne_datei($e);
             }
             if (count($alle) > M_MAX_EINTRAEGE) {
                 m_antwort(507, ['fehler' => 'zu viele Eintraege, bitte exportieren und aufraeumen']);
             }
-            m_schreibe($datei, $alle);
+            try {
+                foreach ($gpx as $id => $daten) {
+                    m_schreibe(m_gpx_datei((string) $id), ['daten' => $daten]);
+                }
+                m_schreibe(m_datenordner() . '/eintraege.php', $alle);
+            } catch (Throwable $f) {
+                array_map(fn($id) => @unlink(m_gpx_datei((string) $id)), array_keys($gpx));
+                throw $f;
+            }
+            array_map(fn($id) => @unlink(m_gpx_datei($id)), $weg);   // erst jetzt verweist nichts mehr darauf
             return count($neu);
         });
         m_antwort(200, ['gespeichert' => $n, 'fehler' => []]);
@@ -132,13 +151,13 @@ switch ($in['aktion'] ?? '') {
     case 'loeschen':
         $id = (string) ($in['id'] ?? '');
         $weg = m_gesperrt(function () use ($id) {
-            $datei = m_datenordner() . '/eintraege.php';
-            $alle = m_lies($datei) ?? [];
+            $alle = m_eintraege();
             if (!isset($alle[$id])) {
                 return 0;
             }
             unset($alle[$id]);
-            m_schreibe($datei, $alle);
+            m_schreibe(m_datenordner() . '/eintraege.php', $alle);
+            @unlink(m_gpx_datei($id));
             return 1;
         });
         m_antwort(200, ['geloescht' => $weg]);
@@ -148,6 +167,16 @@ switch ($in['aktion'] ?? '') {
         m_antwort(200, m_ziele());
 
     case 'export':
-        m_antwort(200, ['version' => 1, 'exportiert' => gmdate('c'), 'eintraege' => array_values(m_eintraege())]);
+        // Eintrag fuer Eintrag ausgeben, damit nie alle GPX-Dateien zugleich im Speicher liegen
+        $alle = m_eintraege();
+        m_kopf(200);
+        echo '{"version":1,"exportiert":' . json_encode(gmdate('c')) . ',"eintraege":[';
+        $komma = '';
+        foreach ($alle as $id => $e) {
+            echo $komma, json_encode(m_mit_datei((string) $id, $e), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $komma = ',';
+        }
+        echo ']}';
+        exit;
 }
 m_antwort(400, ['fehler' => 'unbekannte Aktion']);

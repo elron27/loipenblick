@@ -20,7 +20,6 @@ Lizenz: ODbL 1.0, Quellenvermerk "© OpenStreetMap-Mitwirkende" (D22 AK 2).
 import argparse
 import json
 import logging
-import math
 import subprocess
 import sys
 import time

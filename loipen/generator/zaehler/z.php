@@ -21,7 +21,7 @@ try {
         substr((string) ($_POST['s'] ?? ''), 0, 20),
         substr((string) ($_POST['g'] ?? ''), 0, 80),
         substr((string) ($_POST['l'] ?? ''), 0, 12),
-        (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+        z_adresse(),
         (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''),
         null,
         ($_POST['e'] ?? '') === '1'

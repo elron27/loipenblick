@@ -68,7 +68,26 @@ def test_b4_image_traegt_den_commit_stand():
     assert "ARG LOIPEN_VERSION" in docker and "ENV LOIPEN_VERSION=${LOIPEN_VERSION}" in docker
     workflow = yaml.safe_load((ROOT / ".github/workflows/image.yml").read_text(encoding="utf-8"))
     bauen = [s for s in workflow["jobs"]["image"]["steps"] if s.get("uses", "").startswith("docker/build-push-action")]
-    assert "LOIPEN_VERSION=${{ github.sha }}" in bauen[0]["with"]["build-args"]
+    # Stand ist der Commit, dessen Tests gruen waren, nicht der, der inzwischen auf main liegt
+    assert workflow["env"]["STAND"] == "${{ github.event.workflow_run.head_sha || github.sha }}"
+    assert "LOIPEN_VERSION=${{ env.STAND }}" in bauen[0]["with"]["build-args"]
+    assert next(s for s in workflow["jobs"]["image"]["steps"] if "checkout" in s.get("uses", ""))["with"]["ref"] == "${{ env.STAND }}"
+
+
+@pytest.mark.req("B4")
+def test_b4_image_von_main_erst_nach_gruenen_tests():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/image.yml").read_text(encoding="utf-8"))
+    ausloeser = workflow.get("on") or workflow.get(True)  # YAML liest "on" als True
+    tests = yaml.safe_load((ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8"))
+    assert ausloeser["workflow_run"]["workflows"] == [tests["name"]] and "branches" not in ausloeser["push"]
+    bedingung = workflow["jobs"]["image"]["if"]
+    assert "conclusion == 'success'" in bedingung and "workflow_run.event == 'push'" in bedingung
+
+
+@pytest.mark.req("P9")
+def test_p9_workflows_haben_ausdrueckliche_rechte():
+    for datei in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        assert "permissions" in yaml.safe_load(datei.read_text(encoding="utf-8")), datei.name
 
 
 @pytest.mark.req("B4", ak=3)

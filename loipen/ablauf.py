@@ -13,11 +13,11 @@ from sqlalchemy.orm import Session
 from loipen.adapters import ADAPTERS
 from loipen.adapters.base import Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import bereinige_text
-from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik, utcnow
+from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik, Zustand, utcnow
 from loipen.ereignisse import Ereignis, ereignis_fuer
 from loipen.details import uebernimm_stammdaten, wende_gepflegte_an
 from loipen.waechter import Meldung, pruefe
-from loipen.zustand import letzter_zustand, speichere_zustand
+from loipen.zustand import letzte_zustaende, letzter_zustand, speichere_zustand
 
 log = logging.getLogger("loipen.ablauf")
 
@@ -128,6 +128,9 @@ def rufe_quelle_ab(
 
     lauf.warnungen = list(ergebnis.warnungen)
     gebiete = {g.slug: g for g in session.scalars(select(Gebiet))}
+    # Loipen und letzte Zustaende der Quelle auf einmal, nicht je Loipe eine Abfrage
+    bestand = {l.source_key: l for l in session.scalars(select(Loipe).where(Loipe.quelle_id == quelle.id))}
+    letzte = letzte_zustaende(session, quelle.id)
     gesehen: set[str] = set()
     nicht_gespeichert = 0
     beleg_pflicht = (quelle.config or {}).get("offen_beleg") == "pflicht"
@@ -142,7 +145,7 @@ def rufe_quelle_ab(
         verwirf_unmoegliche_laenge(d, lauf)
         try:  # eigener Savepoint: ein Wert, den die Datenbank ablehnt, kostet nur diese eine Loipe
             with session.begin_nested():
-                neu, ereignis = _speichere_loipe(session, quelle, d, gebiet, ergebnis.vollstaendig, jetzt)
+                neu, ereignis = _speichere_loipe(session, quelle, d, gebiet, ergebnis.vollstaendig, jetzt, bestand, letzte)
         except SQLAlchemyError as e:
             log.exception("Quelle %s: Loipe %r nicht gespeichert", quelle.key, d.name[:80])
             lauf.warnungen.append(f"{d.name[:80]}: nicht gespeichert ({type(e).__name__})")
@@ -163,11 +166,11 @@ def rufe_quelle_ab(
 
 
 def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: Gebiet, vollstaendig: bool,
-                     jetzt: datetime) -> tuple[bool, Ereignis | None]:
-    """Eine Loipe samt Zustand speichern. Gibt (neuer Zustand?, Ereignis) zurueck."""
-    loipe = session.scalar(
-        select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.source_key == d.source_key)
-    )
+                     jetzt: datetime, bestand: dict[str, Loipe],
+                     letzte: dict[int, Zustand]) -> tuple[bool, Ereignis | None]:
+    """Eine Loipe samt Zustand speichern. Gibt (neuer Zustand?, Ereignis) zurueck. bestand und letzte werden
+    fortgeschrieben, weil eine Quelle dieselbe Loipe zweimal nennen kann."""
+    loipe = bestand.get(d.source_key)
     if loipe is None:
         loipe = Loipe(quelle=quelle, source_key=d.source_key, name=bereinige_text(d.name), source_url=d.source_url)
         session.add(loipe)
@@ -181,7 +184,7 @@ def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: G
             "Unbekannter Quelltext in Quelle %s, Loipe %s: Feld %s, Rohtext %r",
             quelle.key, d.name, feld, roh,
         )
-    alt = letzter_zustand(session, loipe)
+    alt = letzte.get(loipe.id)
     if not vollstaendig and d.status == Status.UNBEKANNT and alt is not None:
         # B28: Seite mit dem Zustand fehlt in diesem Teillauf, der letzte bekannte Zustand bleibt stehen
         return False, None
@@ -203,7 +206,9 @@ def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: G
             "rohtext": d.rohtext or d.status_rohtext,
         },
         jetzt,
+        alt,
     )
+    bestand[d.source_key], letzte[loipe.id] = loipe, zustand
     return neu, ereignis_fuer(loipe, alt, zustand) if neu else None
 
 

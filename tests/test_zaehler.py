@@ -115,7 +115,7 @@ def test_b13_pruefwerte_verfallen_am_naechsten_tag(tmp_path):
 
 
 @ohne_php
-@pytest.mark.req("B13", ak=4)
+@pytest.mark.req("B13")
 def test_b13_bots_und_unbekannte_werte_zaehlen_nicht(tmp_path):
     o = zaehler_ordner(tmp_path)
     for ua in ("", "Googlebot/2.1 (+http://www.google.com/bot.html)", "curl/8.5.0", "python-httpx/0.27",
@@ -276,3 +276,39 @@ def test_b13_herkunft_per_http_und_in_der_auswertung(tmp_path):
         r = http.post("/zaehler/auswertung.php", data={"passwort": PASSWORT})
         assert "Woher die Besucher kommen" in r.text and "Google" in r.text and "Handy" in r.text
         assert "spam.example" not in r.text
+
+
+@ohne_php
+@pytest.mark.req("B13", ak=2)
+def test_b13_ein_anschluss_kann_die_zahlen_nicht_hochtreiben(tmp_path):
+    o = zaehler_ordner(tmp_path)
+    php(o, f"for ($i = 0; $i < 70; $i++) z_zaehle('heute', '', '', '203.0.113.7', 'Mozilla/5.0 Firefox/' . $i, {TAG1});")
+    t = monat(o)["2026-12-10"]
+    assert t["besucher"] == t["aufrufe"] == 50
+    assert zaehle(o, ip="198.51.100.4") and monat(o)["2026-12-10"]["besucher"] == 51  # andere zaehlen weiter
+    assert "203.0.113" not in (o / "daten" / "heute.php").read_text()
+    # IPv6: nur das Netz zaehlt, die alte Schreibweise fuer IPv4 bleibt eine eigene Adresse
+    adressen = php(o, "foreach (['2001:db8:1:2:a::1', '2001:db8:1:2:b::9', '::ffff:203.0.113.7', '203.0.113.7'] as $ip) {"
+                      "$_SERVER['REMOTE_ADDR'] = $ip; echo z_adresse(), ' '; }").split()
+    assert adressen == ["2001:db8:1:2::/64", "2001:db8:1:2::/64", "::ffff:203.0.113.7", "203.0.113.7"]
+
+
+@ohne_php
+@pytest.mark.req("B13")
+def test_b13_fremde_fehlversuche_sperren_den_betreiber_nicht_aus(tmp_path):
+    o = zaehler_ordner(tmp_path)
+    php(o, "for ($i = 0; $i < 40; $i++) z_login_erlaubt('198.51.100.' . $i, true, 1000);")
+    assert php(o, "echo z_login_erlaubt('203.0.113.7', false, 1000) ? 'ja' : 'nein';") == "ja"
+    php(o, "z_login_erlaubt('203.0.113.7', true, 1000);")  # unter Beschuss nur ein Versuch je Anschluss
+    assert php(o, "echo z_login_erlaubt('203.0.113.7', false, 1000) ? 'ja' : 'nein';") == "nein"
+
+
+@ohne_php
+@pytest.mark.req("B13")
+def test_b13_misslungenes_schreiben_laesst_den_alten_stand(tmp_path):
+    o = zaehler_ordner(tmp_path)
+    zaehle(o)
+    vorher = (o / "daten" / "heute.php").read_bytes()
+    aus = php(o, "try { z_schreibe(z_datenordner() . '/fehlt/heute.php', ['x' => 1]); echo 'ja'; } "
+                 "catch (RuntimeException $e) { echo 'nein'; }")
+    assert aus == "nein" and (o / "daten" / "heute.php").read_bytes() == vorher

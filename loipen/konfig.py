@@ -164,6 +164,11 @@ def abgleichen(session: Session, sources: dict, gebiete: dict, config_dir: Path 
     for g in gebiete.get("gebiete", []):
         gebiet = alle[g["slug"]]
         gebiet.nachbarn = [alle[n] for n in g.get("nachbarn", [])]
+        # Aus der Konfiguration entfernte oder umbenannte Parkplaetze nicht weiter zeigen
+        namen = {p["name"] for p in g.get("parkplaetze", [])}
+        for weg in [p for p in gebiet.parkplaetze if p.herkunft == Herkunft.HAND and p.name not in namen]:
+            gebiet.parkplaetze.remove(weg)
+            session.delete(weg)
         for p in g.get("parkplaetze", []):
             park = _get_or_new(session, Parkplatz, gebiet_id=gebiet.id, name=p["name"])
             park.lat = p["lat"]

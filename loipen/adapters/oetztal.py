@@ -18,7 +18,7 @@ import re
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
-from loipen.adapters.tirol_orte import gebiet, km, nacht, schluessel, setze_schwierigkeit, setze_status, technik
+from loipen.adapters.tirol_orte import gebiet, km, nacht, setze_schwierigkeit, setze_status, technik
 from loipen.models import Status
 
 PUNKT = {"open": Status.OFFEN, "opened": Status.OFFEN, "closed": Status.GESCHLOSSEN}

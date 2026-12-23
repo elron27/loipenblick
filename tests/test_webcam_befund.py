@@ -162,3 +162,9 @@ def test_d19_nebel_spaeter_loescht_klaren_befund_nicht_und_erste_kamera_gilt(ses
     spaeter = MITTAG + timedelta(hours=1)
     webcam.aktualisiere(session, Zwei(nebel, nebel, spaeter - timedelta(minutes=5)), spaeter)
     assert webcam.befunde_heute(session, spaeter)["sachrang"]["befund"] == webcam.SCHNEE
+
+
+@pytest.mark.req("D19", ak=10)
+def test_d19_riesiges_webcambild_wird_nicht_entpackt(monkeypatch):
+    monkeypatch.setattr(webcam, "MAX_PIXEL", 100)
+    assert webcam.auswerten(bild(), BEREICH) == (webcam.UNKLAR, None)

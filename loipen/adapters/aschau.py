@@ -18,7 +18,6 @@ from loipen.adapters.normalisierung import (
     parse_datum,
     parse_zahl,
 )
-from loipen.models import Schwierigkeit
 
 log = logging.getLogger("loipen.adapters.aschau")
 

@@ -65,19 +65,22 @@ def _ohne_loipe(t: str) -> str:
     return t
 
 
-@lru_cache(maxsize=None)
+NAMEN_MERKEN = 20_000  # reichlich fuer alle Loipennamen, aber nicht unbegrenzt
+
+
+@lru_cache(maxsize=NAMEN_MERKEN)
 def woerter(name: str, gebiet_name: str = "") -> tuple[str, ...]:
     ort = set(slugify(gebiet_name).split("-")) if gebiet_name else set()
     return tuple(_ohne_loipe(t) for t in slugify(name).split("-") if t and t not in FUELLWOERTER and t not in ort
                  and not NUMMER.fullmatch(t) and not KENNUNG.fullmatch(t))
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=NAMEN_MERKEN)
 def kennungen(name: str) -> set[str]:
     return frozenset(t for t in slugify(name).split("-") if KENNUNG.fullmatch(t) and not NUMMER.fullmatch(t))
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=NAMEN_MERKEN)
 def nummern(name: str) -> set[str]:
     """Loipennummern im Namen: '01 Toblacher Stadionrunde' -> {'1'}, 'Loipe Biathlonzentrum 1B' -> {'1b'}.
 
@@ -88,7 +91,7 @@ def nummern(name: str) -> set[str]:
     return frozenset(re.sub(r"^(nr)?0*(?=\d)", "", x) for x in t if NUMMER.fullmatch(x))
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=NAMEN_MERKEN)
 def schluessel(name: str, gebiet_name: str = "") -> str:
     return "".join(woerter(name, gebiet_name))
 
@@ -211,6 +214,6 @@ def finde_dubletten(eintraege: list[Eintrag]) -> dict[int, int]:
     return fuehrend
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=NAMEN_MERKEN)
 def kurzname(name: str) -> str:
     return re.sub(r"\s+", " ", name).strip()

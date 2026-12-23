@@ -14,7 +14,7 @@ from loipen.konfig import lade_und_abgleichen
 from loipen.models import Gebiet, Wetter
 from loipen.upload import OrdnerZiel, lade_hoch
 from loipen.wetter import (
-    VORHERSAGE_FRISCH_H, VORHERSAGE_MAX_JE_LAUF, WetterLauf, aktualisiere_wetter,
+    VORHERSAGE_FRISCH_H, VORHERSAGE_MAX_JE_LAUF, aktualisiere_wetter,
 )
 from tests.test_wetter import JETZT, WetterFetcher
 from tests.wetterformat import dwd_zip

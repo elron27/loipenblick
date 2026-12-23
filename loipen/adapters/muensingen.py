@@ -11,7 +11,6 @@ GPX (15.12.2026): 21 der 22 Detailseiten nennen im eingebetteten JSON eine GPX-D
 robots.txt sperrt dort nur /storage/); sie liefert den Streckenverlauf, Quelle bleibt muensingen.com (nur_test).
 """
 
-import html as htmllib
 import json
 import re
 from datetime import datetime, timezone

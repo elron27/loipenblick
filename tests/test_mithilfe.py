@@ -430,7 +430,7 @@ GPX = "<?xml version='1.0'?><gpx version='1.1'><trk><trkseg><trkpt lat='47.1' lo
 def test_gpx_datei_hochladen_export_und_handschicht(tmp_path):
     import base64
     daten = base64.b64encode(GPX.encode()).decode()
-    with webspace(tmp_path) as (_, http):
+    with webspace(tmp_path) as (ordner, http):
         token = anmelden(http)
         e = {"art": "loipe", "gebiet": "fertig", "loipe_id": 5, "feld": "gpx_datei", "wert": {"name": "../runde 1.gpx", "daten": daten},
              "quelle": "GPX-Datei hochgeladen: runde 1.gpx"}
@@ -444,6 +444,24 @@ def test_gpx_datei_hochladen_export_und_handschicht(tmp_path):
         assert len(liste) == 1 and "daten" not in liste[0]["wert"] and liste[0]["wert"]["bytes"] == len(GPX)
         ex = api(http, "export", token=token)[1]["eintraege"]
         assert ex[0]["wert"]["daten"] == daten
+        # Der Inhalt liegt in einer eigenen, gesperrten Datei; ersetzen und loeschen raeumt sie auf
+        ablage = ordner / "daten"
+        einzeln = list(ablage.glob("gpx-*.php"))
+        assert len(einzeln) == 1 and einzeln[0].read_text().startswith("<?php exit; ?>")
+        assert daten not in (ablage / "eintraege.php").read_text()
+        api(http, "speichern", token=token, eintraege=[e])
+        neu = api(http, "loipe", token=token, id=5)[1]["eintraege"][0]
+        assert [p.name for p in ablage.glob("gpx-*.php")] == [f"gpx-{neu['id']}.php"]
+        assert api(http, "loeschen", token=token, id=neu["id"])[0] == 200 and not list(ablage.glob("gpx-*.php"))
+        # Eintraege von vor der Umstellung tragen den Inhalt noch selbst
+        alt = {neu["id"]: {**neu, "wert": {**neu["wert"], "daten": daten}}}
+        (ablage / "eintraege.php").write_text("<?php exit; ?>\n" + json.dumps(alt))
+        assert api(http, "export", token=token)[1]["eintraege"][0]["wert"]["daten"] == daten
+        assert "daten" not in api(http, "loipe", token=token, id=5)[1]["eintraege"][0]["wert"]
+        # Unlesbare Sammeldatei: Fehler melden, nie mit leerem Stand ueberschreiben
+        (ablage / "eintraege.php").write_text("<?php exit; ?>\n{kaputt")
+        assert api(http, "speichern", token=token, eintraege=[e])[0] == 500
+        assert (ablage / "eintraege.php").read_text().endswith("{kaputt") and not list(ablage.glob("gpx-*.php"))
         erg = uebernehmen(ex, tmp_path / HAND_DATEI)
         assert erg["uebernommen"] == 1 and erg["abgelehnt"] == []
         datei = tmp_path / "gpx" / "quelle-a-e.gpx"

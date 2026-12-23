@@ -6,7 +6,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
-from sqlalchemy import select
 
 from loipen import generator, osm
 from loipen.bestandsaufnahme import als_markdown, lies_seite

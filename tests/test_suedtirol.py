@@ -8,7 +8,7 @@ Schnappschuesse vom 13.11.2026 (Workflow Schnappschuss, Runde 9):
 """
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 

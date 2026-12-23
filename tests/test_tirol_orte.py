@@ -24,7 +24,7 @@ from loipen.adapters.serfaus import SerfausAdapter
 from loipen.adapters.tirol_orte import km, technik
 from loipen.adapters.tiroler_oberland import TirolerOberlandAdapter
 from loipen.generator.daten import baue
-from loipen.konfig import CONFIG_DIR, lade_yaml, nur_test_quellen, pruefe
+from loipen.konfig import CONFIG_DIR, lade_yaml, pruefe
 from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
 from tests.test_plausibel import JETZT, Welt, loipen_nach_name

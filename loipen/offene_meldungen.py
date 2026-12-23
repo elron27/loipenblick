@@ -1,7 +1,7 @@
 """Ausgangskorb fuer Meldungen eines Laufs (B2).
 
 Jede Quelle wird fuer sich festgeschrieben, versendet wird erst am Ende des Laufs. Dazwischen liegen
-Wetter, Generator und Upload. Ein Ereignis entsteht nur, wenn sich ein Zustand aendert (D4); ginge es bei
+Wetter und Generator. Ein Ereignis entsteht nur, wenn sich ein Zustand aendert (D4); ginge es bei
 einem Abbruch verloren, kaeme es nie wieder. Deshalb liegt es bis zur Uebernahme in der Datenbank.
 """
 
