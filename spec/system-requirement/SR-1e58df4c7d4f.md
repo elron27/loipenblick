@@ -12,7 +12,6 @@ acceptance-criteria:
   - Eine Quelle mit erlaubnis nur_test erscheint in der Testversion, auf der öffentlichen Seite (LOIPEN_OEFFENTLICH=true) fehlen ihre Loipen, ihr Eintrag in der Quellenliste und im Impressum.
   - Die Konfigurationsprüfung lehnt andere Werte als liegt_vor, ausstehend und nur_test ab; ohne Angabe gilt ausstehend.
   - Die Livegang-Checkliste verlangt vor der Freigabe, alle nur_test-Quellen zu prüfen, und verweist auf die Kontaktliste (docs/kontaktliste.md) mit Stelle, Zweck, Kontakt und Stand je Quelle.
-  - "Push und E-Mail-Abo melden nichts, was nur eine Quelle mit erlaubnis nur_test oder abgelehnt sagt, weil es auch auf der öffentlichen Seite nicht steht."
 packages:
   - { id: a1e07cef-f067-4f3b-a290-7b0bc167bcfa, version: n2:22b0303ec030d854, title: Betrieb }
 based-on:

@@ -34,8 +34,7 @@ from loipen.generator import zaehler as zaehler_vorlage
 from loipen.generator.daten import sichtbar
 from loipen.mailabo import AboKonfig, lauf_abo, smtp_versand
 from loipen.konfig import ausgeblendet, lade_und_abgleichen, lade_yaml
-from loipen.generator.daten import sichtbar
-from loipen.models import Loipe, Quelle, utcnow
+from loipen.models import Quelle, utcnow
 from loipen.sicherung import sichere
 from loipen.waechter import melde as waechter_melde
 from loipen.upload import UploadFehler, upload_meldung, veroeffentliche
@@ -150,7 +149,6 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
         ereignisse, waechter = offene_meldungen.uebernimm(session)  # auch Reste eines abgebrochenen Laufs
         ereignisse = ohne_unplausible(ereignisse, unplausibel)
         ereignisse = ohne_ausgeblendete(ereignisse, Path(settings.config_dir))
-        ereignisse = ohne_verborgene_quellen(session, ereignisse)
         # N11: Wiederholungen zurueckhalten, fuer alle Kanaele. Eingetragen wird vor dem Versand: Ein
         # Versandfehler holt eine Nachricht nicht nach, sonst kaemen bei einer Stoerung spaeter Doppelte.
         ereignisse = entprelle(session, ereignisse)
@@ -302,14 +300,6 @@ def ohne_ausgeblendete(ereignisse: list, config_dir: Path) -> list:
     nach aussen, deshalb gilt hier immer die oeffentliche Seite; nur_test-Gebiete melden auch in der Testversion nichts."""
     gebiete_aus, loipen_aus = ausgeblendet(lade_yaml(config_dir / "gebiete.yaml"))
     return [e for e in ereignisse if e.gebiet not in gebiete_aus and (e.gebiet, e.loipe) not in loipen_aus]
-
-
-def ohne_verborgene_quellen(session, ereignisse: list) -> list:
-    """B27: Was eine Quelle ohne Zustimmung (nur_test) oder eine abgelehnte meldet, steht nicht auf der oeffentlichen Seite
-    und geht deshalb auch nicht als Push oder Abo-Mail hinaus."""
-    ids = {e.loipe_id for e in ereignisse if e.loipe_id is not None}
-    verborgen = {l.id for l in session.scalars(select(Loipe).where(Loipe.id.in_(ids))) if not sichtbar(l.quelle, True)} if ids else set()
-    return [e for e in ereignisse if e.loipe_id not in verborgen]
 
 
 def ohne_unplausible(ereignisse: list, unplausibel: set[int]) -> list:

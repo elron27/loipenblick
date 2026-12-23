@@ -14,11 +14,9 @@ import pytest
 from loipen.adapters import ADAPTERS
 from loipen.adapters.hohtann import BERLIN, HohtannAdapter
 from loipen.dubletten import Eintrag, finde_dubletten, gleich
-from loipen.ereignisse import Ereignis
 from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Status
-from loipen.worker.__main__ import ohne_verborgene_quellen
 from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
 from tests.test_plausibel import JETZT, Welt, loipen_nach_name
 
@@ -205,15 +203,6 @@ def test_d19_vorrang_der_hauptseite_gilt_nicht_fuer_die_einspringende_quelle(ses
     w.loipe(g, "Sonnenloipe", "portal", 4, status="unbekannt", hauptseite=["gebiet"])
     w.loipe(g, "Sonnenloipe", "arena", 5, status="offen")
     assert zeige(session)["unplausibel"]
-
-
-@pytest.mark.req("B27", ak=4)
-@pytest.mark.parametrize("erlaubnis, bleibt", [("nur_test", False), ("abgelehnt", False), ("liegt_vor", True)])
-def test_b27_nur_test_quelle_loest_keine_meldung_aus(session, erlaubnis, bleibt):
-    w, _, arena = zwei(session, "unbekannt", "offen", km=3.6)
-    w.quellen["arena"].config = {**w.quellen["arena"].config, "erlaubnis": erlaubnis}
-    e = Ereignis("oeffnet", "Sonnenloipe", "gebiet", "Gebiet", "test-region", "offen", loipe_id=arena.id)
-    assert bool(ohne_verborgene_quellen(session, [e])) == bleibt
 
 
 @pytest.mark.req("P64", ak=4)
