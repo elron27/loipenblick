@@ -1,0 +1,9 @@
+# Nachgelesen am 23.12.2026: Schwierigkeit und Rundkurs laut Tourenseite der Region.
+quellen:
+  myswitzerland:
+    'mys_150_Saignelégier - Le Cernil (9.7 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/saignelegier-150/', geprueft_am: '2026-12-23'}
+    'mys_150_Saignelégier - Le Noirmont - Le Peu-Péquignot (10 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/saignelegier-150/', geprueft_am: '2026-12-23'}
+    'mys_150_Saignelégier - Montfaucon (8 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/saignelegier-150/', geprueft_am: '2026-12-23'}
+    'mys_150_Saignelégier - centre de Loisirs (1.9 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/saignelegier-150/', geprueft_am: '2026-12-23'}
+    'mys_150_Le Peu Péquignot - Les Breuleux (6.9 km)': {schwierigkeit: schwer, rundkurs: false, url: 'https://ajsf.ch/ski-de-fond/', geprueft_am: '2026-12-23'}
+    'mys_150_Le Peu-Péquignot - Les Bois - La Ferrière (12.4 km)': {schwierigkeit: mittel, rundkurs: false, url: 'https://ajsf.ch/ski-de-fond/', geprueft_am: '2026-12-23'}

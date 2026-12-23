@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Parkplatz an der Schwebebahn'], text: 'bei Skibetrieb kostenlos, sonst 1,50 € je Stunde, Tagesticket 9 €', url: 'https://www.oberwiesenthal.com/skigebiet/parkplaetze.php', geprueft_am: '2026-12-23'}

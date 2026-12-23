@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Scheiben-Langlaufzentrum'], text: '4 € am Tag, für Gäste aus Arrach, Lam und Lohberg kostenlos', url: 'https://www.langlaufzentrum-scheiben.de/langlaufzentrum/parkgeb%C3%BChr/', geprueft_am: '2026-12-23'}

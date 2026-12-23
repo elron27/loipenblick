@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Steinach Skizentrum P1', 'Steinach Skizentrum P2', 'Steinach Skizentrum P3', 'Röfleuten Wanderparkplatz'], text: '1 € je Stunde, ab 5 Stunden 5 € am Tag (7 bis 19 Uhr)', url: 'https://rathaus.pfronten.de/fileadmin/user_upload/Rathaus/Mobilitaet_und_Verkehr/Parkraumkonzeption/UEbersicht_Parkgebuehren.pdf', geprueft_am: '2026-12-23'}
+    - {gilt_fuer: ['Heitlern Eissporthalle P1 Vilstalstraße'], text: 'bis 4 Stunden kostenlos, dann 1 € je Stunde, ab 9 Stunden 5 €', url: 'https://rathaus.pfronten.de/fileadmin/user_upload/Rathaus/Mobilitaet_und_Verkehr/Parkraumkonzeption/UEbersicht_Parkgebuehren.pdf', geprueft_am: '2026-12-23'}

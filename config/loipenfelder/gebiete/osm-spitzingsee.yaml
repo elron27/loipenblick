@@ -2,6 +2,9 @@
 # Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
 # Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Parkplatz Kurvenlift Spitzingsee'], text: 'bei Skibetrieb Tagesticket 15 €, mit Skipass kostenlos; sonst 5 €', url: 'https://www.spitzingsee-schliersee.de/parkplatz-kurvenlift-stueberl/', geprueft_am: '2026-12-23'}
 quellen:
   osm-lage-bayern:
     # Loipennetze aus OpenStreetMap (Lage ohne Status), Parkplaetze und Gebuehr nach Gemeinde-/Gebietsseiten, 10.12.2026

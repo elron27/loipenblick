@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Parkplatz Grenzadler (LOTTO Thüringen ARENA am Rennsteig)'], text: '1 € je 30 Minuten, Tageskarte 8 € (täglich 7 bis 20 Uhr)', url: 'https://www.stadt-oberhof.de/wp-content/uploads/Parkgebuehrenordnung-zum-15.07.2026_signiert.pdf', geprueft_am: '2026-12-23'}

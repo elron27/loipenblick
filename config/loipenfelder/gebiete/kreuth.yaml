@@ -7,3 +7,10 @@ gebiet:
   hinweis: Tegernseer Tal Tourismus nennt die Loipen fuer klassisch und Skating
   url: https://www.tegernsee.com/en/cross-country-skiing
   geprueft_am: '2026-12-09'
+quellen:
+  regionalentwicklung-oberland:
+    '48415': {rundkurs: false, url: 'https://www.regionalentwicklung-oberland.de/schneebericht', geprueft_am: '2026-12-23'}
+    '48293': {rundkurs: false, url: 'https://www.regionalentwicklung-oberland.de/schneebericht', geprueft_am: '2026-12-23'}
+  tegernsee:
+    'a-loipe-klamm-bayerwald-glashuette': {rundkurs: false, url: 'https://www.tegernsee.com/a-klamm-bayerwald-glashuette-109-km-klassisch', geprueft_am: '2026-12-23'}
+    'a-loipe-kreuth-wildbad-kreuth': {rundkurs: false, url: 'https://www.tegernsee.com/a-kreuth-wildbad-kreuth-klassisch', geprueft_am: '2026-12-23'}

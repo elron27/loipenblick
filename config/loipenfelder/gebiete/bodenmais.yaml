@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Parkplatz Bretterschachten'], text: 'Tageskarte 12 €, auch mit Gästekarte', url: 'https://www.sport-alm-bodenmais.de/parken-am-langlaufzentrum-bretterschachten/', geprueft_am: '2026-12-23'}

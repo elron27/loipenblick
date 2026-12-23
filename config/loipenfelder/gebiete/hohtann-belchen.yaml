@@ -1,0 +1,5 @@
+# Nachgelesen am 23.12.2026: Drescherspur "für Einsteiger, der Rundkurs verläuft an der Hohtann-Hütte vorbei", Kostloipe "Rundkurs".
+quellen:
+  hohtann-belchen:
+    'drescherspur': {schwierigkeit: leicht, rundkurs: true, url: 'https://schwarzwald-belchen.de/langlauf/', geprueft_am: '2026-12-23'}
+    'kostloipe': {rundkurs: true, url: 'https://schwarzwald-belchen.de/langlauf/', geprueft_am: '2026-12-23'}

@@ -146,6 +146,21 @@ def test_d28_parkgebuehr_je_gebiet_fuellt_nur_fehlende_gebuehren():
     assert d["parken"][2]["gebuehr_text"].startswith("kostenpflichtig")  # vorhandene Angabe bleibt
 
 
+@pytest.mark.req("D28", ak=[1])
+def test_d28_nachgelesener_betrag_ersetzt_osm_angabe_ohne_betrag():
+    def parken(regel):
+        d = {"parken": [{"name": "A", "gebuehr_eur_tag": None, "gebuehr_text": "gebührenpflichtig laut OpenStreetMap"},
+                        {"name": "A", "gebuehr_eur_tag": None, "gebuehr_text": "Tagesticket 5 €"},
+                        {"name": "B", "gebuehr_eur_tag": None, "gebuehr_text": "kostenpflichtig laut OpenStreetMap"}]}
+        hand = {("gebiete", "g"): {"parkgebuehr": [{**regel, "url": "https://x", "geprueft_am": "2026-12-23"}]}}
+        loipenfelder.ergaenze(d, "q", "k", None, hand, gebiet_slug="g")
+        return [p["gebuehr_text"] for p in d["parken"]]
+    osm_a, eigen, osm_b = "gebührenpflichtig laut OpenStreetMap", "Tagesticket 5 €", "kostenpflichtig laut OpenStreetMap"
+    assert parken({"gilt_fuer": ["A"], "text": "8 € am Tag"}) == ["8 € am Tag", eigen, osm_b]
+    assert parken({"gilt_fuer": "alle", "text": "8 € am Tag"}) == [osm_a, eigen, osm_b]        # gilt nicht sicher fuer jeden Parkplatz
+    assert parken({"gilt_fuer": ["A"], "text": "gebührenpflichtig"}) == [osm_a, eigen, osm_b]  # nicht genauer
+
+
 def test_d28_keine_angabe_mit_beleg_zaehlt_im_pruefskript_als_gefuellt():
     from loipen.pflichtfelder import unbekannte
     d = {"schwierigkeit": "unbekannt", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,

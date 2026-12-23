@@ -1,0 +1,5 @@
+# Nachgelesen am 23.12.2026: Strecke von Ort zu Ort laut Name beim Betreiber, kein Rundkurs.
+quellen:
+  myswitzerland:
+    'mys_208_Les Genevez - Lajoux (5.2 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/les-genevez-208/', geprueft_am: '2026-12-23'}
+    'mys_208_Les Genevez - Le Cernil (6.9 km)': {rundkurs: false, url: 'https://snow.myswitzerland.com/schneebericht/les-genevez-208/', geprueft_am: '2026-12-23'}
