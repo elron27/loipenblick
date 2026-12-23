@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026. Einzelangabe einer Tourenseite für die Parkplätze auf der Mörlialp.
+quellen:
+  myswitzerland:
+    'mys_23_Rinderalp':
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, beleg_intern: 'https://www.luzern.com/de/tour/rinderalp-loipe-moerlialp', geprueft_am: '2026-12-23'}]

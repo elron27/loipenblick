@@ -331,6 +331,21 @@ quellen:
       url: https://www.allgaeu.de/touren/weidach-loipe-langlaufen-in-fischen
       geprueft_am: '2026-12-23'
   loipenportal:
+    '1075':
+      nachtloipe: true
+      intern: true
+      url: https://hochschwarzwald.loipenportal.de/index.php?p=flutlicht
+      geprueft_am: '2026-12-23'
+    '21059':
+      nachtloipe: true
+      intern: true
+      url: https://www.alpsee-gruenten.de/tour/obere-loipe-beilenberg
+      geprueft_am: '2026-12-23'
+    '21061':
+      nachtloipe: true
+      intern: true
+      url: https://www.alpsee-gruenten.de/tour/untere-loipe-beilenberg
+      geprueft_am: '2026-12-23'
     '25751':
       schwierigkeit: mittel
       intern: true
@@ -545,14 +560,46 @@ quellen:
       intern: true
       url: https://www.nassfeld.at/de/Winter-World/Outdoor-Relax-World/Langlaufen/Alle-Loipen
       geprueft_am: '2026-12-23'
+    nlw_weissensee-techendorf:
+      laenge_km: 40.0
+      technik: beides
+      intern: true
+      url: https://www.weissensee.com/en/Winter-World/Outdoor-Relax-World/Cross-Country-Skiing
+      geprueft_am: '2026-12-23'
+  langlaufdorf:
+    dorf-loipe:
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.salzkammergut.at/oesterreich-tour/detail/430000801/faistenau-dorfloipe.html
+      geprueft_am: '2026-12-23'
+    kugelberg-nachtloipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.salzkammergut.at/oesterreich-tour/detail/430000800/faistenau-kugelberg-loipe-nachtloipe.html
+      geprueft_am: '2026-12-23'
+    loipe-hintersee:
+      schwierigkeit: mittel
+      technik: klassisch
+      intern: true
+      url: https://www.salzkammergut.at/oesterreich-tour/detail/430000810/hintersee-dorfloipe.html
+      geprueft_am: '2026-12-23'
   alpbachtal:
+    loipen-brandenberg:
+      laenge_km: 17.0
+      technik: beides
+      intern: true
+      url: https://www.alpbachtal.at/Alpbachtal/_14.%20PDF%20Files/Winter/loipenplan%20brandenberg_langlaufloipe_langlaufen.pdf
+      geprueft_am: '2026-12-23'
     schoenauer-loipe:
       schwierigkeit: mittel
       laenge_km: 13.8
       technik: beides
       intern: true
-      url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/alpbachtal/
+      url: https://www.alpbachtal.at/en/search-and-book/tours/Schonau-trail-Breitenbach_tour_10604
       geprueft_am: '2026-12-23'
+      rundkurs: true
   tirol:
     addressbase_80515:
       schwierigkeit: mittel
@@ -652,6 +699,17 @@ quellen:
       schwierigkeit: mittel
       intern: true
       url: https://www.tirol.tl/de/freizeit-aktiv/wintersport/langlaufen/kufsteinerland-hohe-salve-wildschoenau/
+      geprueft_am: '2026-12-23'
+  nauders:
+    arsangsloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.nauders.com/en/Your-Nauders/Places-Sights/Tour-Portal/Arsangsloipe_t-18047
+      geprueft_am: '2026-12-23'
+    libaneresloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.nauders.com/en/Your-Nauders/Places-Sights/Tour-Portal/Libaneresloipe_t-21257
       geprueft_am: '2026-12-23'
   tiroler-oberland:
     baerenbadloipe:
@@ -1554,6 +1612,16 @@ quellen:
       rundkurs: true
       intern: true
       url: https://loipen-toggenburg.ch/loipenplaene
+      geprueft_am: '2026-12-23'
+    mys_14_Boucle du Sollier:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.lacote-tourisme.ch/en/V1159
+      geprueft_am: '2026-12-23'
+    mys_14_La Givrine - St-Cergue:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.lacote-tourisme.ch/en/V769
       geprueft_am: '2026-12-23'
     mys_183_Bettmeralp (Klassisch):
       schwierigkeit: mittel

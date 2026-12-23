@@ -1,0 +1,21 @@
+# Parken, nachgelesen am 23.12.2026. Stoos ist autofrei. Lage = Haltestelle der Talstation (Fahrplanauskunft Schweiz).
+quellen:
+  myswitzerland:
+    'mys_19_Loipe Chruteren-Bawangli-Seilstock (klassisch/skating)':
+      parken:
+      - {name: 'Parkplatz Talstation Stoosbahn', lat: 46.991348, lon: 8.673432, geschaetzt: true, gebuehr_text: 'bis 1 Stunde frei, Tageskarte CHF 13 vor Ort, CHF 14 online (bis 30.4.2027)'}
+      ersetze_im_gebiet: true
+      url: https://www.stoos.ch/en/pages/prices-parking
+      geprueft_am: '2026-12-23'
+    'mys_19_Loipe Dorf Stoos (klassisch/skating)':
+      parken:
+      - {name: 'Parkplatz Talstation Stoosbahn', lat: 46.991348, lon: 8.673432, geschaetzt: true, gebuehr_text: 'bis 1 Stunde frei, Tageskarte CHF 13 vor Ort, CHF 14 online (bis 30.4.2027)'}
+      ersetze_im_gebiet: true
+      url: https://www.stoos.ch/en/pages/prices-parking
+      geprueft_am: '2026-12-23'
+    'mys_19_Loipe Frontal (klassisch/skating)':
+      parken:
+      - {name: 'Parkplatz Talstation Stoosbahn', lat: 46.991348, lon: 8.673432, geschaetzt: true, gebuehr_text: 'bis 1 Stunde frei, Tageskarte CHF 13 vor Ort, CHF 14 online (bis 30.4.2027)'}
+      ersetze_im_gebiet: true
+      url: https://www.stoos.ch/en/pages/prices-parking
+      geprueft_am: '2026-12-23'

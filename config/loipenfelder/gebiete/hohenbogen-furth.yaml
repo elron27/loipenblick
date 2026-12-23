@@ -1,0 +1,11 @@
+# Parkgebühr, nachgelesen am 23.12.2026: DSV Nordic Aktiv Zentrum Althütte, ausreichend kostenlose Parkplätze. Capartice: Parkplatz im Ort kostenlos (Berghütte Čerchov).
+quellen:
+  bayerischer-wald:
+    '150486':  # Verbindungsloipe Čerchov - Grüß-Gott
+      parkgebuehr: [{gilt_fuer: ['Parkplatz Aktivzentrum Althütte'], text: kostenlos, url: 'https://www.waldmuenchen.de/tourismus-freizeit-kultur/natur-aktivregion/dsv-nordic-aktiv-zentrum', geprueft_am: '2026-12-23'}]
+    '150482':  # Capartice
+      parkgebuehr: [{gilt_fuer: alle, text: 'kostenlos', url: 'https://www.chata-cerchov.cz/cs', geprueft_am: '2026-12-23'}]
+    '151896':  # Sádek
+      parkgebuehr: [{gilt_fuer: alle, text: 'kostenlos', url: 'https://www.chata-cerchov.cz/cs', geprueft_am: '2026-12-23'}]
+    '151857':  # Capartice - Čerchov
+      parkgebuehr: [{gilt_fuer: alle, text: 'kostenlos', url: 'https://www.chata-cerchov.cz/cs', geprueft_am: '2026-12-23'}]

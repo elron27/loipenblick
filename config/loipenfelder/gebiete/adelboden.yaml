@@ -1,0 +1,64 @@
+# Unter dem Birg: Bergbahnen Engstligenalp, Lage = Talstation (swisstopo).
+# Parken, nachgelesen am 23.12.2026. Tarifblatt der Gemeinde. Lage = Obere Bodenstrasse (swisstopo).
+quellen:
+  myswitzerland:
+    'mys_102_Boden (Nachtloipe) Klassisch':
+      parken:
+      - {name: 'Parkplatz Boden (Wendeplatz)', lat: 46.48139, lon: 7.55838, geschaetzt: true, gebuehr_text: 'erste Stunde frei, 2 Std. CHF 2, 5 Std. CHF 5, Tag CHF 14 (Tarif ab Mai 2021)'}
+      ersetze_im_gebiet: true
+      url: https://www.3715.ch/public/upload/assets/788/Parktarife_per_01.05.2021.pdf
+      geprueft_am: '2026-12-23'
+    'mys_102_Boden (Nachtloipe) Skating':
+      parken:
+      - {name: 'Parkplatz Boden (Wendeplatz)', lat: 46.48139, lon: 7.55838, geschaetzt: true, gebuehr_text: 'erste Stunde frei, 2 Std. CHF 2, 5 Std. CHF 5, Tag CHF 14 (Tarif ab Mai 2021)'}
+      ersetze_im_gebiet: true
+      url: https://www.3715.ch/public/upload/assets/788/Parktarife_per_01.05.2021.pdf
+      geprueft_am: '2026-12-23'
+    'mys_102_Boden Klassisch':
+      parken:
+      - {name: 'Parkplatz Boden (Wendeplatz)', lat: 46.48139, lon: 7.55838, geschaetzt: true, gebuehr_text: 'erste Stunde frei, 2 Std. CHF 2, 5 Std. CHF 5, Tag CHF 14 (Tarif ab Mai 2021)'}
+      ersetze_im_gebiet: true
+      url: https://www.3715.ch/public/upload/assets/788/Parktarife_per_01.05.2021.pdf
+      geprueft_am: '2026-12-23'
+    'mys_102_Boden Skating':
+      parken:
+      - {name: 'Parkplatz Boden (Wendeplatz)', lat: 46.48139, lon: 7.55838, geschaetzt: true, gebuehr_text: 'erste Stunde frei, 2 Std. CHF 2, 5 Std. CHF 5, Tag CHF 14 (Tarif ab Mai 2021)'}
+      ersetze_im_gebiet: true
+      url: https://www.3715.ch/public/upload/assets/788/Parktarife_per_01.05.2021.pdf
+      geprueft_am: '2026-12-23'
+    'mys_102_Groppiloipe Classic':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
+    'mys_102_Groppiloipe Skating':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
+    'mys_102_Lägerloipe Classic':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
+    'mys_102_Lägerloipe Skating':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
+    'mys_102_Unter dem Birg Klassisch':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
+    'mys_102_Unter dem Birg Skating':  # Engstligenalp
+      parken:
+      - {name: 'Parkplatz Talstation Unter dem Birg', lat: 46.459442, lon: 7.565538, geschaetzt: true, gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://engstligenalp.ch/anreise/
+      geprueft_am: '2026-12-23'
