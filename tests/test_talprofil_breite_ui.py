@@ -35,7 +35,7 @@ def test_tal_hat_festes_mass_auf_jedem_bildschirm(browser, basis):
         ctx.close()
     for w, x in r.items():
         assert x["heuteB"] <= 1400 + 1, (w, x)
-        assert 270 <= x["svgH"] <= 290, (w, x)  # Hoehe bleibt um 280 px
+        assert 340 <= x["svgH"] <= 360, (w, x)  # Hoehe bleibt um 350 px
         assert abs(x["vbB"] - x["skyB"]) <= 4, (w, x)  # Zeichnung 1:1 in Containerbreite
     schriften = [round(x["schrift"]) for x in r.values()]
     assert max(schriften) - min(schriften) <= 2, schriften  # Schrift gleich gross
@@ -89,6 +89,52 @@ def test_tal_ohne_zeichen_und_rot(browser, basis):
     r = p.evaluate("() => ({text: document.querySelectorAll('.sky svg a text').length, kopfText: document.querySelectorAll('.sky svg circle.kopf ~ text.k').length, rot: [...document.querySelectorAll('.sky svg circle.kopf')].filter(c => /c9585a|#c0|rgb\\(2[0-9]{2}, ?[0-9]{1,2}, ?[0-9]{1,2}\\)/i.test(c.getAttribute('fill')||'')).length})")
     ctx.close()
     assert r["rot"] == 0 and r["kopfText"] == 0
+
+
+WETTER = """w => { const d = new Date(), heute = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  LB.S.gebiete.forEach(g => { g.vorhersage = [{datum: heute, symbol: w, tmin: -5, tmax: 1}]; }); LB.S.heuteHtml = null; dispatchEvent(new Event('hashchange')); }"""
+HIMMEL = """() => { const h = document.querySelector('.himmel'), n = s => [...h.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== 'none').length;
+  return {wetter: h.dataset.wetter, sonne: n('.h-sonne'), mond: n('path.h-nacht'), wolken: n('.h-wo'), flocken: n('.h-flocken'), regen: n('.h-regen')}; }"""
+
+
+@pytest.mark.req("U54", ak=7)
+@pytest.mark.parametrize("wetter,sonne,wolken,flocken,regen", [("sonne", 1, 0, 0, 0), ("wolkig", 1, 1, 0, 0), ("bedeckt", 0, 1, 0, 0),
+                                                              ("schnee", 0, 1, 1, 0), ("regen", 0, 1, 0, 1), ("schneeregen", 0, 1, 1, 1)])
+def test_himmel_zeigt_das_wetter_von_heute(browser, basis, wetter, sonne, wolken, flocken, regen):
+    """Stefan 23.12.: Sonne und Wolken passen am PC, wenn sie das Wetter zeigen; am Handy sind sie ihm zu viel."""
+    ctx, p, _ = _lade(browser, basis, 1440, 900)
+    p.evaluate(WETTER, wetter)
+    p.wait_for_function("w => document.querySelector('.himmel').dataset.wetter === w", arg=wetter)
+    h = p.evaluate(HIMMEL)
+    assert (h["sonne"], min(h["wolken"], 1), h["flocken"], h["regen"]) == (sonne, wolken, flocken, regen), h
+    p.emulate_media(color_scheme="dark")
+    h = p.evaluate(HIMMEL)
+    assert (h["sonne"], h["mond"]) == (0, sonne), h
+    ctx.close()
+
+
+@pytest.mark.req("U54", ak=7)
+def test_himmel_am_handy_ruhig(browser, basis):
+    ctx, p, _ = _lade(browser, basis, 390, 800, handy=True)
+    p.evaluate(WETTER, "schnee")
+    p.wait_for_timeout(300)
+    assert p.evaluate(HIMMEL) == {"wetter": "", "sonne": 0, "mond": 0, "wolken": 0, "flocken": 0, "regen": 0}
+    ctx.close()
+
+
+@pytest.mark.req("U54", ak=8)
+@pytest.mark.parametrize("breite", [320, 390, 1000, 1440])
+def test_ueberschrift_steht_frei_im_himmel(browser, basis, breite):
+    """Auch ein langer Ortsname laeuft weder in die Ortsnamen des Tals noch aus dem Bild."""
+    ctx, p, _ = _lade(browser, basis, breite, 850, handy=breite < 700)
+    r = p.evaluate("""() => { const S = LB.S, slug = document.querySelector('#ortpanel').dataset.ort; S.gebiete.filter(g => g.slug === slug)[0].name = 'Hohenbogen, Furth im Wald und Waldmünchen';
+      S.heuteHtml = null; dispatchEvent(new Event('hashchange'));
+      const sky = document.querySelector('.sky').getBoundingClientRect(), box = e => { const m = document.createRange(); m.selectNodeContents(e); return m.getBoundingClientRect(); };
+      const texte = [...document.querySelectorAll('.talk > *')].map(box), namen = [...document.querySelectorAll('.s-t')].map(e => e.getBoundingClientRect()).filter(n => n.right > sky.left && n.left < sky.right);
+      return {titel: document.querySelector('.sky h1').textContent, raus: texte.some(t => t.right > sky.right || t.bottom > sky.bottom),
+        treffer: namen.filter(n => texte.some(t => n.left < t.right && n.right > t.left && n.top < t.bottom && n.bottom > t.top)).length}; }""")
+    ctx.close()
+    assert r == {"titel": "Hohenbogen, Furth im Wald und Waldmünchen", "raus": False, "treffer": 0}
 
 
 def test_screenshots(browser, basis):

@@ -120,7 +120,6 @@ def test_u35_standort_erst_nach_tippen_dann_still_aufgefrischt(browser, basis): 
     page.click("#of-gps")
     page.wait_for_function("document.getElementById('ort').textContent.indexOf('Mein Standort') >= 0")
     assert ortname(page) == "Mein Standort · bei Kufstein"
-    assert "Kufstein" in page.locator(".eyebrow").text_content()
     gespeichert = page.evaluate("JSON.parse(localStorage.getItem('ort'))")
     assert gespeichert["art"] == "gps" and round(gespeichert["lat"], 2) == 47.59
     # beim naechsten Besuch frischt die Seite den Standort still auf
@@ -170,7 +169,6 @@ def test_u35_ortssuche_lokal_und_online(browser, basis):  # noqa: F811
     eintrag.click()
     assert page.locator("#ortwahl").is_hidden()
     assert ortname(page) == "Holzkirchen"
-    assert "Holzkirchen" in page.locator(".eyebrow").text_content()
     assert page.fehler == []
     ctx.close()
 
