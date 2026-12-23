@@ -269,8 +269,10 @@ def eigener_text(eintrag: dict | None, messung: dict | None) -> dict | None:
     if "{tage}" in eintrag["text"]:
         name, url = DIENST[m["dienst"]]
         quellen.append({"name": name, "url": url})
+    # Hoehen wie im uebrigen Text mit Tausenderpunkt: "auf 1.560 m"
+    hoehe = f"{m['hoehe_m']:,}".replace(",", ".") if m.get("hoehe_m") else None
     text = eintrag["text"].format(tage=m.get("tage"), min=m.get("min"), station=m.get("station"),
-                                  hoehe=m.get("hoehe_m"), winter=m.get("winter"))
+                                  hoehe=hoehe, winter=m.get("winter"))
     return {"text": text, "quellen": quellen, "stand": eintrag["stand"].strftime("%d.%m.%Y")}
 
 

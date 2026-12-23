@@ -142,6 +142,8 @@ def test_text_ohne_messreihe_bleibt_weg():
     t = seiten.eigener_text(eintrag, messung(90))
     assert t["text"] == "An Station lagen 90 Tage." and t["quellen"][0]["name"] == "Deutscher Wetterdienst"
     assert seiten.eigener_text(None, messung(90)) is None
+    hoch = seiten.eigener_text({**eintrag, "text": "Auf {hoehe} m."}, {**messung(90), "hoehe_m": 1560})
+    assert hoch["text"] == "Auf 1.560 m."
 
 
 @pytest.mark.req("B17", ak=11)
