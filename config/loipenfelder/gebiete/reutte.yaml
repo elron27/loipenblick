@@ -1,0 +1,15 @@
+# Parken, nachgelesen am 23.12.2026. Loipenstart als Lage.
+quellen:
+  tirol:
+    'addressbase_23415':
+      parken:
+      - {name: Gasthaus Bärenfalle, gebuehr_text: kostenlos}
+      ersetze_im_gebiet: true
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/3-rundkurs-musau
+      geprueft_am: '2026-12-23'
+    'addressbase_23405':
+      parken:
+      - {name: 'Gemeindeamt Pinswang, Mehrzweckgebäude', gebuehr_text: kostenlos}
+      ersetze_im_gebiet: true
+      url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/5-rundkurs-pinswang
+      geprueft_am: '2026-12-23'

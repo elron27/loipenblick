@@ -19,6 +19,7 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
             url: <Beleg>
             geprueft_am: '2026-12-09'
             hinweis: kurzer Zusatz zur Herkunft
+            beleg_intern: <Beleg>            # statt url, wenn die Seite keine Adresse zeigen soll (Stefan 23.12.2026), auch in parkgebuehr
             keine_angabe: [parkgebuehr, schwierigkeit, ...]   # Quelle (url) nennt das Feld nicht, geprueft_am gilt als Beleg
             belege:                          # optional, Beleg je Feld statt einer url fuer die ganze Loipe (Mitmach-Seite)
               schwierigkeit: {url: ..., geprueft_am: '2026-12-10', hinweis: 'Telefonat Tourist-Info'}

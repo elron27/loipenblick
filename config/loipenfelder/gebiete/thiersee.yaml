@@ -1,0 +1,11 @@
+# Parken, nachgelesen am 23.12.2026: Region Kufstein nennt Lage und Tagesgebühr.
+quellen:
+  tirol:
+    'addressbase_23528':  # HT1
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € je Tag (Parkplatz Bergbahn Hinterthiersee)', url: 'https://www.kufstein.com/en/thiersee/info/parking-bergbahn-hinterthiersee.html', geprueft_am: '2026-12-23'}]
+    'addressbase_23525':  # HT2
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € je Tag (Parkplatz Bergbahn Hinterthiersee)', url: 'https://www.kufstein.com/en/thiersee/info/parking-bergbahn-hinterthiersee.html', geprueft_am: '2026-12-23'}]
+    'addressbase_20466':  # HT3
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € je Tag (Parkplatz Bergbahn Hinterthiersee)', url: 'https://www.kufstein.com/en/thiersee/info/parking-bergbahn-hinterthiersee.html', geprueft_am: '2026-12-23'}]
+    'addressbase_20467':  # HT4
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € je Tag (Parkplatz Bergbahn Hinterthiersee)', url: 'https://www.kufstein.com/en/thiersee/info/parking-bergbahn-hinterthiersee.html', geprueft_am: '2026-12-23'}]

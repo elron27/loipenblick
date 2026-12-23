@@ -130,7 +130,7 @@ def _details(loipe: Loipe) -> dict | None:
     if not d:
         return None
     if loipe.herkunft:
-        d["herkunft"] = {k: v for k, v in loipe.herkunft.items() if k in d}
+        d["herkunft"] = {k: v for k, v in loipe.herkunft.items() if k in d and not v.get("intern")}
     return d
 
 
@@ -495,7 +495,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     d.update({feld: e[feld] for feld in ZUSTAND_FELDER})
                     d["zustand_von"] = melder.quelle.name
                 # D28: Herkunft von Angaben, die nicht aus der Loipenquelle stammen (Hand, OSM, berechnet)
-                d["kern_von"] = {k: v for k, v in (l.herkunft or {}).items() if k in KERN_FELDER} or None
+                # (Eintraege mit "intern" bleiben in der Datenbank: kein Hinweis und keine Adresse in den Seitendaten)
+                d["kern_von"] = {k: v for k, v in (l.herkunft or {}).items() if k in KERN_FELDER and not v.get("intern")} or None
                 # B30 AK 5: nur in der Testversion sichtbar, mit Grund
                 d["nur_test"] = test_gebiete.get(g.slug) or test_loipen.get((g.slug, l.name))
                 b = bericht.get(l.gebiet_id)

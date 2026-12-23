@@ -15,6 +15,7 @@ from sqlalchemy import select
 from loipen.ablauf import rufe_quelle_ab
 from loipen.adapters.tourinfra import TourinfraAdapter
 from loipen.details import MERKMALE, lade_stammdaten, merkmale_aus, uebernimm_stammdaten
+from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR, lade_und_abgleichen, lade_yaml
 from loipen.models import Loipe, Quelle, Status
 from loipen.zustand import letzter_zustand
@@ -195,6 +196,26 @@ def test_d21_stammdaten_aus_yaml(session, tmp_path: Path):
     assert (l.hoehenmeter, l.dauer_min, l.merkmale) == (109, 80, ["einkehr", "bergbahn"])
     assert l.herkunft["dauer_min"]["herkunft"] == "quelle"
     assert lade_stammdaten(session, tmp_path / "fehlt") == 0
+
+
+@pytest.mark.req("D28", ak=[10])
+def test_d28_interne_herkunft_erscheint_nicht_in_den_seitendaten(session):
+    """Stefan 23.12.2026: der Wert ist sichtbar, Hinweis und Adresse bleiben in Stammdaten und Datenbank."""
+    lade_und_abgleichen(session)
+    quelle = session.scalar(select(Quelle).where(Quelle.key == "tannheimer"))
+    rufe_quelle_ab(session, quelle, fetcher("tannheimer"))
+    l = session.scalars(select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.active).order_by(Loipe.id)).first()
+    l.schwierigkeit, l.rundkurs, l.herkunft = "unbekannt", None, None
+    adresse = "https://region.example/tour/1"
+    uebernimm_stammdaten(l, {"schwierigkeit": "mittel", "url": adresse, "intern": True}, "hand")
+    uebernimm_stammdaten(l, {"rundkurs": True, "url": "https://ort.example/2"}, "hand")
+    session.flush()
+    assert l.herkunft["schwierigkeit"]["url"] == adresse and l.herkunft["schwierigkeit"]["intern"] is True
+    daten = baue(session, datetime(2026, 11, 24, 12, tzinfo=ZoneInfo("Europe/Berlin")), CONFIG_DIR)
+    d = next(x for r in daten["regionen"].values() for g in r["gebiete"] for x in g["loipen"] if x["id"] == l.id)
+    assert (d["schwierigkeit"], d["rundkurs"]) == ("mittel", True)
+    assert set(d["kern_von"]) == {"rundkurs"}
+    assert adresse not in json.dumps(daten, default=str)
 
 
 @pytest.mark.req("D21", ak=4)
