@@ -1,0 +1,9 @@
+# Parkgebühr, nachgelesen am 23.12.2026: Parkplatzkonzept der Gemeinde (Dez. 2026) und Hinweis zum Snowfarming-Gelände.
+quellen:
+  davos-klosters:
+    '227320':  # Snowfarming Flüela
+      parkgebuehr: [{gilt_fuer: alle, text: 'gebührenpflichtig, digital zu bezahlen', url: 'https://davos-urlaub.de/langlauf-davos/', geprueft_am: '2026-12-23'}]
+    '114524':  # Dischmatal Warm-Up
+      parkgebuehr: [{gilt_fuer: ['Langlaufzentrum Dario Cologna'], text: 'Einstellhalle: 1. bis 8. Stunde CHF 1.50 je Stunde, danach CHF 1 je Stunde', url: 'https://www.gemeindedavos.ch/_docn/7395898/Parkplatzkonzept_Davos.pdf', geprueft_am: '2026-12-23'}]
+    '283967':  # Dischmatal Uphill
+      parkgebuehr: [{gilt_fuer: ['Langlaufzentrum Dario Cologna'], text: 'Einstellhalle: 1. bis 8. Stunde CHF 1.50 je Stunde, danach CHF 1 je Stunde', url: 'https://www.gemeindedavos.ch/_docn/7395898/Parkplatzkonzept_Davos.pdf', geprueft_am: '2026-12-23'}]

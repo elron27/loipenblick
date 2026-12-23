@@ -2517,6 +2517,15 @@ gebiete:
     name: Umhausen
     dienst: geosphere
     hoehe_m: 1035
+  # Gebuehrenrecherche 23.12.2026: Einstieg der Loipe Feichten
+  parkplaetze:
+  - name: 'Parkplatz Quellalpin, Feichten'
+    lat: 47.03154
+    lon: 10.74735
+    gebuehr_text: 'kostenlos'
+    url: https://www.kaunertal.com/en/Your-Kaunertal/In-Winter/Cross-Country-Skiing
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 0.0
 - slug: landeck
   name: Landeck
   hoehe_m: 820
@@ -2708,6 +2717,42 @@ gebiete:
     name: Tannheim
     dienst: geosphere
     hoehe_m: 1100
+  # Gebuehrenrecherche 23.12.2026: Parkplatzliste der Region, Lage = Adresse der Gemeinde bzw. OpenStreetMap
+  parkplaetze:
+  - name: 'Parkplatz Häselgehr Kirche'
+    lat: 47.309067
+    lon: 10.491707
+    gebuehr_text: 'kostenlos'
+    url: https://www.lechtal.at/de/infrastrukturen/parkplatz-haeselgehr-kirche.html
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
+  - name: 'Parkplatz Elmen Gemeindehaus'
+    lat: 47.338126
+    lon: 10.541071
+    gebuehr_text: 'kostenlos'
+    url: https://www.lechtal.at/de/infrastrukturen/parkplatz-elmen-gemeindehaus.html
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
+  - name: 'Parkplatz Elmen Naturparkhaus'
+    lat: 47.3352
+    lon: 10.5359
+    gebuehr_text: 'gebührenpflichtig'
+    url: https://www.lechtal.at/de/infrastrukturen/parkplatz-elmen-naturparkhaus.html
+    koordinate_geschaetzt: true
+  - name: 'Parkplatz Frauenschuhgebiet Martinau'
+    lat: 47.3682
+    lon: 10.5394
+    gebuehr_text: 'kostenlos'
+    url: https://www.lechtal.at/de/infrastrukturen/parkplatz-frauenschuhgebiet-martinau.html
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
+  - name: 'Parkplatz Skilifte Stanzach'
+    lat: 47.38336
+    lon: 10.561463
+    gebuehr_text: 'kostenlos'
+    url: https://www.lechtal.at/de/infrastrukturen/parkplatz-skilifte-stanzach.html
+    koordinate_geschaetzt: true
+    gebuehr_eur_tag: 0.0
 - slug: warth
   name: Warth am Lech
   hoehe_m: 1500
@@ -3431,6 +3476,14 @@ gebiete:
     url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
     geprueft_am: 2026-11-28
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  # Gebuehrenrecherche 23.12.2026: Lage = Start der Loipen am Zentrum
+  parkplaetze:
+  - name: 'Parkplatz Nordisches Zentrum Goms'
+    lat: 46.5005
+    lon: 8.302
+    gebuehr_text: 'erste Stunde frei, jede weitere Stunde CHF 1.50, ganzjährig (Stand Dezember 2023)'
+    url: https://www.gemeinde-goms.ch/files/Online-Schalter/infoschreiben/32_Infoschreiben_Nov.2023_%C3%B6ffentlich.pdf
+    koordinate_geschaetzt: true
 - slug: goms-muenster
   name: Münster und Reckingen
   hoehe_m: 1390
@@ -3575,6 +3628,14 @@ gebiete:
   lon: 9.317
   tourist_url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  # Gebuehrenrecherche 23.12.2026: Lage laut Kartenlink der Seite
+  parkplaetze:
+  - name: 'Parkplatz Bergbahnen Splügen (Einstieg Erla)'
+    lat: 46.549854
+    lon: 9.320382
+    gebuehr_text: 'Tagesparkkarte CHF 5'
+    url: https://viamala.ch/informieren/destination/rheinwald/langlaufen.html
+    koordinate_geschaetzt: false
 - slug: berguen-filisur
   name: Bergün Filisur
   hoehe_m: 1370  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -6676,6 +6737,22 @@ gebiete:
     name: Kahler Asten
     hoehe_m: 839
     automatisch: true
+  # Gebuehrenrecherche 23.12.2026: Wintersport-Arena Sauerland nennt an beiden kostenfreie Parkplätze
+  parkplaetze:
+  - name: 'Wanderparkplatz Albrechtsplatz'
+    lat: 51.1389
+    lon: 8.4257
+    gebuehr_text: 'kostenlos'
+    url: https://www.naturpark-sauerland-rothaargebirge.de/de/neusta-pois/wanderparkplatz-albrechtsplatz
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 0.0
+  - name: 'Skihütte Steinert, Girkhausen'
+    lat: 51.1283
+    lon: 8.4519
+    gebuehr_text: 'kostenlos'
+    url: https://www.wintersport-arena.de/nordisch/tour-detailseite/wettkampfstrecke-girkhausen
+    koordinate_geschaetzt: false
+    gebuehr_eur_tag: 0.0
 - slug: sl-hohe-bracht
   name: Hohe Bracht (Lennestadt)
   hoehe_m: 550

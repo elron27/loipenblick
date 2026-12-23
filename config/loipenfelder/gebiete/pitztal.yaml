@@ -1,0 +1,7 @@
+# Parkgebühr, nachgelesen am 23.12.2026: kostenloser Parkplatz in Stillebach.
+quellen:
+  tirol:
+    'addressbase_26005':  # Kapellen-Runde
+      parkgebuehr: [{gilt_fuer: [Stillebach], text: kostenlos, url: 'https://www.climbers-paradise.com/kletterregionen/pitztal/sportklettern/location/stillebach-richis-wall/', geprueft_am: '2026-12-23'}]
+    'addressbase_26006':  # Nachtloipe Stillebach
+      parkgebuehr: [{gilt_fuer: [Stillebach], text: kostenlos, url: 'https://www.climbers-paradise.com/kletterregionen/pitztal/sportklettern/location/stillebach-richis-wall/', geprueft_am: '2026-12-23'}]

@@ -19,7 +19,7 @@ derives-from:
   - { id: efd60347-f4c8-4c6c-9b38-143045ad81d2, version: n2:1b243baea1d51dc3, title: Passende Loipe für die Gruppe }
   - { id: 3cc0b4ba-48ea-4c59-bc3e-a269e781aa26, version: n2:641911ee7fdb8aa9, title: "Wissen, wie alt und woher die Daten sind" }
 based-on:
-  - { id: 52813318-9ba2-438e-b682-0ab83ba29190, version: n2:f26b8546b0616ea4, title: "Nur Fakten übernehmen, keine Beschreibungstexte und kein Outdooractive" }
+  - { id: 52813318-9ba2-438e-b682-0ab83ba29190, version: n2:f1adcc0c05a75db5, title: "Nur Fakten übernehmen, keine Beschreibungstexte, Bilder oder Strecken" }
 ---
 
 Das System muss Stammdaten einer Loipe (Höhenmeter, höchster und tiefster Punkt, Dauer, Kondition, Technikbewertung, Merkmale, Einstiege, Loipengebiet, Kunstschnee) mit Herkunft und Prüfdatum führen.

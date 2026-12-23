@@ -1,0 +1,15 @@
+# Parkgebühr, nachgelesen am 23.12.2026: am Biathlon- und Langlaufzentrum Obertilliach sind die Parkplätze kostenlos.
+quellen:
+  tirol:
+    'addressbase_22188':  # Wettkampf- und Trainingsloipe
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]
+    'addressbase_26073':  # Dolomitenlauf
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]
+    'addressbase_24726':  # Aufwärmrunde
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]
+    'addressbase_25045':  # Kartitscher Sattel Runde
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]
+    'addressbase_24658':  # Leitertalrunde
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]
+    'addressbase_24657':  # Schwalenrunde
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://bergbahnen-obertilliach.com/winter/langlaufen', geprueft_am: '2026-12-23'}]

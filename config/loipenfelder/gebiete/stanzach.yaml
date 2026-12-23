@@ -1,0 +1,5 @@
+# Parken, nachgelesen am 23.12.2026. Häselgehr und Elmen stehen in config/gebiete.yaml.
+quellen:
+  tirol:
+    'addressbase_27034':  # Martinauer Runde
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.lechtal.at/de/infrastrukturen/parkplatz-frauenschuhgebiet-martinau.html', geprueft_am: '2026-12-23'}]

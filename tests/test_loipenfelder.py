@@ -46,6 +46,20 @@ def test_gebietsvorgabe_und_parken_ohne_koordinate_nimmt_loipenstart_als_geschae
 
 
 @pytest.mark.req("D27", ak=[1])
+def test_interner_beleg_erscheint_nicht_auf_der_seite():
+    """Stefan 23.12.2026: Adresse nur intern, kein Link und kein Hinweis auf der Seite."""
+    regel = {"gilt_fuer": "alle", "text": "kostenlos", "beleg_intern": "https://intern.example/a", "geprueft_am": "2026-12-23"}
+    d = loipe(parken=[{"name": "P1", "lat": 47.7, "lon": 11.7}])
+    loipenfelder.ergaenze(d, "q", "k", None, {("q", "k"): {"parkgebuehr": [regel]}})
+    assert d["parken"][0]["gebuehr_text"] == "kostenlos"
+    neu = loipe(lat=47.7, lon=11.7)
+    loipenfelder.ergaenze(neu, "q", "k", None, {("q", "k"): {
+        "parken": [{"name": "P2"}], "beleg_intern": "https://intern.example/b", "geprueft_am": "2026-12-23"}})
+    assert neu["parken"][0]["name"] == "P2"
+    assert "intern.example" not in repr(d) + repr(neu)
+
+
+@pytest.mark.req("D27", ak=[1])
 def test_alle_handdateien_sind_gueltig_und_belegt():
     from pathlib import Path
 
@@ -57,7 +71,7 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
             continue  # Nachschlageliste aus gebiete.yaml
         regeln = h.get("parkgebuehr") or []
         for r in regeln:   # jede Parkgebuehr-Regel hat Beleg, Datum und Text
-            assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
+            assert (r.get("url") or r.get("beleg_intern", "")).startswith("https://") and r.get("geprueft_am") and r.get("text"), schluessel
         for r in h.get("keine_angabe") or []:   # ehrliche Leer-Antwort: Beleg, Datum, Felder
             assert r.get("url", "").startswith("https://") and r.get("geprueft_am") and r.get("felder"), schluessel
         for feld in ("gpx_datei", "gpx_url"):   # Mitmach-Handschicht: Strecke nur mit Beleg (Quelle oder Link, Datum)
@@ -65,13 +79,13 @@ def test_alle_handdateien_sind_gueltig_und_belegt():
                 b = (h.get("belege") or {}).get(feld) or {}
                 assert (b.get("hinweis") or b.get("url")) and b.get("geprueft_am"), (schluessel, feld)
         if not set(h) <= {"parkgebuehr", "keine_angabe", "parkplatz_quelle", "gpx_datei", "gpx_url", "belege", "notizen"}:
-            assert h.get("url", "").startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
+            assert (h.get("url") or h.get("beleg_intern", "")).startswith("https://"), schluessel   # jeder Eintrag hat einen Beleg
             assert h.get("geprueft_am"), schluessel
         for feld, werte in erlaubt.items():
             assert h.get(feld) in (None, *werte), (schluessel, feld)
         for feld in ("rundkurs", "nachtloipe"):
             assert h.get(feld) in (None, True, False), (schluessel, feld)
-        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "geprueft_am", "hinweis", "ersetze_im_gebiet",
+        assert set(h) <= {*loipenfelder.FELDER, "parken", "parkgebuehr", "keine_angabe", "parkplatz_quelle", "url", "beleg_intern", "geprueft_am", "hinweis", "ersetze_im_gebiet",
                       "gpx_datei", "gpx_url", "belege", "notizen"}, schluessel
 
 

@@ -25,6 +25,32 @@ playwright = pytest.importorskip("playwright.sync_api")
 JETZT = datetime(2026, 11, 9, 12, 0, tzinfo=ZoneInfo("Europe/Berlin"))
 
 
+class _Adresse(str):
+    """Adresse des Testservers, dazu der Ordner der erzeugten Seite."""
+    ordner = None
+
+
+def _server(site, ersatz: dict[str, bytes] | None = None):
+    """Liefert den Seitenordner aus; ersatz = Pfad -> Inhalt, der statt der Datei kommt."""
+    class Still(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            inhalt = (ersatz or {}).get(self.path.split("?")[0].lstrip("/"))
+            if inhalt is None:
+                return super().do_GET()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(inhalt)))
+            self.end_headers()
+            self.wfile.write(inhalt)
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(site)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
 @pytest.fixture(scope="module")
 def basis(engine, tmp_path_factory):
     site = tmp_path_factory.mktemp("site")
@@ -35,14 +61,10 @@ def basis(engine, tmp_path_factory):
         generator.erzeuge(s, site, JETZT)
         s.close()
         trans.rollback()
-
-    class Still(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Still, directory=str(site)))
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{server.server_address[1]}"
+    server = _server(site)
+    adresse = _Adresse(f"http://127.0.0.1:{server.server_address[1]}")
+    adresse.ordner = site
+    yield adresse
     server.shutdown()
 
 
@@ -579,27 +601,29 @@ class _Belege:
         return d
 
 
+@pytest.fixture(scope="module")
+def belegte_basis(basis):
+    """Eigener Server mit den gepatchten Regionsdateien.
+
+    Frueher lief jede JSON-Datei einzeln durch einen Playwright-Route-Handler; unter Last (vier Browser parallel in der CI)
+    dauerte das Laden der ueber 80 Dateien dann laenger als 30 Sekunden."""
+    b, seitenordner = _Belege(), basis.ordner
+    idx = json.loads((seitenordner / "daten.json").read_text(encoding="utf-8"))
+    ersatz = {r["datei"]: json.dumps(b.patch(json.loads((seitenordner / r["datei"]).read_text(encoding="utf-8")))).encode()
+              for r in idx["regionen"]}
+    server = _server(seitenordner, ersatz)
+    yield f"http://127.0.0.1:{server.server_address[1]}", b
+    server.shutdown()
+
+
 @pytest.fixture
-def belegt(browser, basis):
-    b = _Belege()
+def belegt(browser, belegte_basis):
+    basis, b = belegte_basis
     ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE", service_workers="block")
-
-    def route(r):
-        resp = r.fetch()
-        try:
-            d = json.loads(resp.text())
-        except ValueError:
-            return r.fulfill(response=resp)
-        if isinstance(d, dict) and "gebiete" in d and "region" in d:
-            return r.fulfill(response=resp, body=json.dumps(b.patch(d)))
-        r.fulfill(response=resp)
-
-    ctx.route("**/*.json", route)
     page = ctx.new_page()
     page.open = lambda hash="#/": (page.goto(f"{basis}/{hash}"), page.wait_for_selector("#view > *"),
                                    page.wait_for_function("() => !window.LB || LB.S.teil === false"))
     yield page, b
-    ctx.unroute_all(behavior="ignoreErrors")
     ctx.close()
 
 

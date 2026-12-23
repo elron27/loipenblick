@@ -1,0 +1,11 @@
+# Parkgebühr, nachgelesen am 23.12.2026: kostenloser großer Parkplatz direkt am Skilanglaufzentrum.
+quellen:
+  loipenportal-mittelgebirge:
+    '10173':  # Stadionrunde 1
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.skilanglaufzentrum.de/skilanglaufzentrum/', geprueft_am: '2026-12-23'}]
+    '10229':  # Stadionrunde 2
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.skilanglaufzentrum.de/skilanglaufzentrum/', geprueft_am: '2026-12-23'}]
+    '10230':  # Wettkampfstrecke 1
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.skilanglaufzentrum.de/skilanglaufzentrum/', geprueft_am: '2026-12-23'}]
+    '10231':  # Wettkampfstrecke 2
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.skilanglaufzentrum.de/skilanglaufzentrum/', geprueft_am: '2026-12-23'}]

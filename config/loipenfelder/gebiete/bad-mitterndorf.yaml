@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026. "Am Einstieg stehen kostenlose Parkplätze zur Verfügung."
+quellen:
+  steiermark:
+    'verbindungsloipe-v2':
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V2_tour_58157951', geprueft_am: '2026-12-23'}]

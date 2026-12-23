@@ -1,0 +1,19 @@
+# Parkgebühr, nachgelesen am 23.12.2026: die Loipenseite nennt je Gemeinde, ob der Parkplatz an Start und Ziel kostenlos ist.
+quellen:
+  bayerischer-wald:
+    '46580':  # Sandberg, Langlaufzentrum Kreuzberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148474':  # Rendlberg, Kreuzberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148478':  # Häselfleck, Kreuzberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148480':  # Sonnenloipe, Kreuzberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '148481':  # Skatingloipe, Kreuzberg
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '27776':  # L1 Hinterschmiding
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '27816':  # L2 Hinterschmiding
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+    '27912':  # L6 Hinterschmiding
+      parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
