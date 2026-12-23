@@ -1,4 +1,5 @@
 # Parkgebühr, nachgelesen am 23.12.2026.
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.498332, 10.521826], [47.498648, 10.522465], [47.498958, 10.508804], [47.501293, 10.517003], [47.498108, 10.553813]], text: '5 € am Tag', url: 'https://www.tannheimertal.com/en/service/faqs/parking-camping', geprueft_am: '2026-12-23'}
     - {gilt_fuer: ['Talstation Krinnenalplift'], text: '5 € für 24 Stunden', url: 'https://berghupfer.de/litnisschrofen-krinnenspitze-rundtour-via-gamsbocksteig/', geprueft_am: '2026-12-23'}

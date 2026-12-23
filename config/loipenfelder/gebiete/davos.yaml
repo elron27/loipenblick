@@ -7,3 +7,6 @@ quellen:
       parkgebuehr: [{gilt_fuer: ['Langlaufzentrum Dario Cologna'], text: 'Einstellhalle: 1. bis 8. Stunde CHF 1.50 je Stunde, danach CHF 1 je Stunde', url: 'https://www.gemeindedavos.ch/_docn/7395898/Parkplatzkonzept_Davos.pdf', geprueft_am: '2026-12-23'}]
     '283967':  # Dischmatal Uphill
       parkgebuehr: [{gilt_fuer: ['Langlaufzentrum Dario Cologna'], text: 'Einstellhalle: 1. bis 8. Stunde CHF 1.50 je Stunde, danach CHF 1 je Stunde', url: 'https://www.gemeindedavos.ch/_docn/7395898/Parkplatzkonzept_Davos.pdf', geprueft_am: '2026-12-23'}]
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.799913, 9.831798]], text: 'CHF 1 je Stunde, im Winter höchstens 10 Stunden (8 bis 18 Uhr)', url: 'https://www.gemeindedavos.ch/_docn/7395898/Parkplatzkonzept_Davos.pdf', geprueft_am: '2026-12-23'}

@@ -2947,6 +2947,11 @@ gebiete:
   lat: 46.711
   lon: 12.581
   tourist_url: https://www.tirol.at
+  loipengebuehr:
+    eur: 12.0
+    text: 'Tageskarte 12 € an Verkaufsstellen, 17 € beim Loipenkontrolleur; Wochenkarte und Saisonkarte Osttirol; Kinder bis 13 frei (Winter 2026/27)'
+    url: https://www.osttirol.com/en/active-outdoor/cross-country-biathlon/cross-country-ski-trail-tickets-and-prices
+    geprueft_am: 2026-12-23
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '130'
@@ -5931,6 +5936,11 @@ gebiete:
   lat: 47.55
   lon: 10.02
   tourist_url: https://www.loipenportal.de/allgaeu
+  loipengebuehr:
+    eur: 0.0
+    text: 'keine: alle Runden in Oberstaufen gebührenfrei (Stand Dezember 2021)'
+    url: https://b2b.allgaeu.de/presse/pressetexte/erste-skigebiete-skating-und-loipenrundkurse-fuer-wintersportler-in-betrieb
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03714'
     name: Oberreute
