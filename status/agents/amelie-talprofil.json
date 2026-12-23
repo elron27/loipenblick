@@ -3,9 +3,13 @@
   "title": "Talprofil lebendiger und wischbar (Amelie)",
   "role": "agent",
   "started_by": "klaus",
-  "state": "working",
-  "needs": "",
+  "state": "blocked",
+  "needs": "Einen der vier Entwürfe für das Talprofil wählen",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyGBBDG4dVwESe96sNSeJqih",
-  "updated": "2026-12-23T21:29:01.935Z"
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/303",
+    "state": "open"
+  },
+  "updated": "2026-12-23T21:42:20.723Z"
 }
