@@ -8,5 +8,3 @@ select = ["F", "E9"]
 [lint.per-file-ignores]
 # Fixtures aus anderen Testdateien importieren (F811), Zwischenwerte zur Lesbarkeit (F841)
 "tests/**" = ["F811", "F841"]
-# Doppelter Eintrag "gebuehr": PR 292 entfernt ihn, danach faellt diese Zeile weg
-"loipen/generator/seiten.py" = ["F601"]
