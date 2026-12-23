@@ -5,6 +5,7 @@ schreibt der Generator zusaetzlich zur App statische HTML-Seiten mit dem Inhalt 
 
 - /gebiete/                  Uebersicht aller Gebiete nach Land und Region
 - /region/<region>/          Regionsseite (nur REGIONSSEITEN): Untergebiete und alle Loipen der Region
+- /themen/<thema>/           Themenseite ueber alle Gebiete, z. B. Nachtloipen (generator/themen.py)
 - /<gebiet>/                 Loipen eines Gebiets mit Zustand, Parken, Nachbargebieten und Quellen
 - /<gebiet>/<loipe>/         eine Loipe mit Zustand, Stammdaten, Parken und Quelle
 
@@ -27,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 from loipen.details import MERKMALE
 from loipen.generator import ansicht
+from loipen.generator.themen import DIENST, baue_themen
 
 BERLIN = ZoneInfo("Europe/Berlin")
 
@@ -41,7 +43,7 @@ STAND_DATEI = ".seiten-stand.json"  # versteckt: wird nicht hochgeladen (upload.
 # Ordner und Dateien der App: ein Gebiet mit diesem Namen bekommt die Endung "-loipen"
 RESERVIERT = {"daten", "strecken", "statistik", "vendor", "abo", "zaehler", "gebiete", "loipen", "karte",
               "heute", "meine", "abdeckung", "index", "sitemap", "robots", "impressum", "datenschutz",
-              "hinweise", "404", "icon", "app", "sw", "manifest", "well-known"}
+              "hinweise", "404", "themen", "region", "icon", "app", "sw", "manifest", "well-known"}
 
 # B17 AK 5: KI-Crawler, die fuer Training sammeln. Die Quellen haben uns das Anzeigen erlaubt, nicht das
 # Weitergeben an Trainingsdaten. Such-Bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) bleiben erlaubt.
@@ -255,13 +257,44 @@ def _regionsseite(r: dict, g_pfad: dict, l_pfad: dict, basis: str | None) -> dic
     }
 
 
-def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
+def eigener_text(eintrag: dict | None, messung: dict | None) -> dict | None:
+    """Text aus config/gebietstexte.yaml mit den Schneetagen aus config/schneetage.yaml. Braucht der Text eine
+    Messreihe, die es nicht (mehr) gibt, bleibt er weg, statt Luecken zu zeigen."""
+    if not eintrag:
+        return None
+    m = messung or {}
+    if not m and re.search(r"\{(tage|min|station|hoehe|winter)\}", eintrag["text"]):
+        return None
+    quellen = list(eintrag.get("quellen") or [])
+    if "{tage}" in eintrag["text"]:
+        name, url = DIENST[m["dienst"]]
+        quellen.append({"name": name, "url": url})
+    text = eintrag["text"].format(tage=m.get("tage"), min=m.get("min"), station=m.get("station"),
+                                  hoehe=m.get("hoehe_m"), winter=m.get("winter"))
+    return {"text": text, "quellen": quellen, "stand": eintrag["stand"].strftime("%d.%m.%Y")}
+
+
+def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
+                schneetage: dict | None = None) -> list[dict]:
     """Alle Seiten als Liste von {pfad, vorlage, werte, titel, beschreibung, index}.
+    texte und schneetage: Inhalt von config/gebietstexte.yaml und config/schneetage.yaml.
     pfad ohne fuehrenden Schraegstrich, z. B. "tegernsee/ellmaurunde/"."""
     basis = basis.rstrip("/") if basis else None
     g_pfad, l_pfad = adressen(daten["regionen"])
     alle_gebiete = {g["slug"]: g for r in daten["regionen"].values() for g in r["gebiete"]}
     seiten = []
+    texte, schneetage = texte or {}, schneetage or {}
+    themen = baue_themen(daten, schneetage)
+    themen_links = [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()]
+    for t in themen.values():
+        seiten.append({
+            "pfad": t["pfad"], "vorlage": "thema.html.j2", "index": True,
+            "titel": f"{t['titel']} | Loipenblick", "h1": t["h1"], "beschreibung": t["beschreibung"],
+            "werte": {"t": t, "g_pfad": g_pfad, "l_pfad": l_pfad, "wort": WORT, "technik": TECHNIK,
+                      "weitere": [w for w in themen_links if w["pfad"] != t["pfad"]]},
+            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"),
+                                                   (t["name"], t["pfad"])]),) if x],
+        })
 
     laender: dict[str, list] = {}
     for r in daten["regionen"].values():
@@ -279,7 +312,7 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
         "h1": "Alle Langlaufgebiete",
         "beschreibung": (f"{anzahl_gebiete} Langlaufgebiete in Bayern, Tirol, Salzburg, Südtirol und der Schweiz "
                          "mit Loipenzustand, Länge, Parken und Quelle, täglich aktualisiert."),
-        "werte": {"laender": laender},
+        "werte": {"laender": laender, "themen": themen_links},
         "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/")]),) if x],
     })
 
@@ -318,6 +351,9 @@ def baue_seiten(daten: dict, basis: str | None) -> list[dict]:
                     "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
                                  if n in alle_gebiete and alle_gebiete[n]["loipen"]],
                     "quellen": quellen,
+                    "text": eigener_text(texte.get(g["slug"]), (schneetage.get("gebiete") or {}).get(g["slug"])),
+                    "themen": [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()
+                               if g["slug"] in t["gebiete"]],
                     "gebuehr": g.get("loipengebuehr") or {},
                 },
                 "jsonld": [x for x in (

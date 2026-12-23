@@ -1,0 +1,44 @@
+# Eigene Texte je Gebiet (B17), gezeigt auf der Gebietsseite unter Loipen und Parken.
+#
+# Regeln (Stefan 21.12. und 23.12.2026):
+# - Selbst formuliert, drei bis fuenf Saetze, nichts von anderen Seiten uebernommen. Nur belegte Fakten.
+# - Jeder Text sagt etwas, das nur fuer dieses Gebiet stimmt. Passt er auch woanders, wird er gestrichen.
+# - Keine Preise, Uhrzeiten und Zustaende: die stehen schon auf der Seite und wuerden im Text veralten.
+# - Schneetage nur aus config/schneetage.yaml (Platzhalter {tage}, {min}, {station}, {hoehe}, {winter}).
+# - Keine Texte ueber Gebiete, deren Betreiber abgelehnt hat (erlaubnis: abgelehnt in sources.yaml).
+# - quellen: woher die Fakten stammen, mit Link; stand: Tag der Recherche.
+bayrischzell:
+  text: >-
+    Bayrischzell geht gut ohne Auto: Die Regionalbahn RB 55 fährt aus München ohne Umsteigen hierher, vom Bahnhof sind
+    es etwa zehn Minuten zu Fuß zum Einstieg an der Sportalm. Bei Loipenbetrieb bringt ein kostenloser Skibus weiter
+    nach Geitau, zum Stocker und ins Ursprungtal, wo nah an der Grenze zu Tirol auch die Runde ins Kloo-Ascher-Tal
+    liegt. Zum Üben passen die Hauswies-Runde und die Melkstatt-Runde mit knapp zwei Kilometern, für einen langen Tag
+    die Route 36 mit rund 36 Kilometern. Wer doch mit dem Auto kommt: Das Loipenticket gilt an den Einstiegen auch
+    als Parkticket.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourist-Info Bayrischzell, url: "https://www.bayrischzell.de/langlaufen"}
+  - {name: Bergwelten, url: "https://www.bergwelten.com/t/l/43826"}
+  - {name: Bayerische Regiobahn, url: "https://www.brb.de"}
+kreuth:
+  text: >-
+    Für Kreuth spricht der Schnee: An der Messstation {station} auf {hoehe} m lagen in den letzten {winter} Wintern
+    zwischen Dezember und März im Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten Winter noch an {min}.
+    Ist es unten am Tegernsee grün, lohnt sich deshalb zuerst der Blick auf die Loipe von der Klamm über Bayerwald
+    nach Glashütte, elf Kilometer klassisch und leicht. Zum Skaten gibt es dort hinten nur kurze Stücke, die längere
+    Spur liegt talauswärts zwischen Kreuth und Scharling. An der Klamm und in Wildbad Kreuth hält der Bus direkt am
+    Einstieg.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tegernseer Tal Tourismus, url: "https://www.tegernsee.com/langlaufen"}
+seefeld:
+  text: >-
+    Die Loipen verteilen sich auf ein Hochplateau und reichen von knapp 1.000 m in Scharnitz bis über 1.300 m im
+    Wildmoos und am Möserer See. Fehlt unten der Schnee, sind die oberen Runden oft die bessere Wahl. Beim Aussuchen hilft
+    der Buchstabe im Namen: A-Loipen sind leicht, B-Loipen meist mittel, C-Loipen meist schwer. Der Bahnhof Seefeld
+    liegt am Ostrand des Zentrums an der Strecke München–Garmisch–Innsbruck, und das Loipenticket gilt auch im Bus ins
+    Wildmoos. Wer mit Hund läuft, darf nur auf die A3 im Wildmoos, und zwar mit Leine.
+  stand: 2026-12-23
+  quellen:
+  - {name: Olympiaregion Seefeld, url: "https://www.seefeld.com/en/cross-country-skiing.html"}
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Bahnhof_Seefeld_in_Tirol"}
