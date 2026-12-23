@@ -71,6 +71,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "berchtesgaden-schneebericht": 27,  # P59
            "loipenportal-mittelgebirge": 249,  # P60
            "oberwiesenthal": 12,  # P61
+           "wintersport-arena-sauerland": 117, "hohtann-belchen": 6,  # P64, P65
            "montafon": 37,  # P62
            "damuels-mellau": 7,  # P63
            # P38: Allgaeu ueber Ortsseiten

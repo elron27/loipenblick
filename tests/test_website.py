@@ -169,6 +169,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "berchtesgaden-schneebericht",  # P59
         "loipenportal-mittelgebirge",  # P60
         "oberwiesenthal",  # P61
+        "wintersport-arena-sauerland", "hohtann-belchen",  # P64, P65
         "montafon",  # P62
         "damuels-mellau",  # P63
         "oberstdorf", "wertach", "pfronten", "kleinwalsertal", "fuessen", "isny", "hoernerdoerfer",
