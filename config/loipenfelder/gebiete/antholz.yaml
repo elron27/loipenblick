@@ -2,3 +2,6 @@
 quellen:
   dolomiti-nordicski:
     'dns_121687022': {rundkurs: false, url: 'https://www.dolomitinordicski.com/de/regionen/alta-badia/geoeffnete-loipen/2.html', geprueft_am: '2026-12-23'}
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.883583, 12.154426], [46.884295, 12.154022]], text: '10 € am Tag, ab 14 Uhr 5 €', url: 'https://www.antholzertal.com/de/entdecken/olympic-arena-suedtirol/parkplatzgebuehren-biathlonzentrum', geprueft_am: '2026-12-23'}

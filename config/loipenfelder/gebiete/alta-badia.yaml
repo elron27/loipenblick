@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.553984, 11.967096]], text: '0,70 € je Stunde, 5 € am Tag', url: 'https://www.altabadia.org/de/poi/sehenswertes-alta-badia/detail/poi/parkplatz-langlaufzentrum-san-cassiano', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[46.55146, 11.871392]], text: 'ab 0,50 € für 15 Minuten, höchstens 8 € (8 bis 20 Uhr)', url: 'https://www.altabadia.org/de/poi/sehenswertes-alta-badia/detail/poi/parkplatz-marktplatz-corvara', geprueft_am: '2026-12-23'}

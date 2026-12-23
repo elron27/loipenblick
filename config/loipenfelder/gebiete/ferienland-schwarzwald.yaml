@@ -3,3 +3,6 @@ quellen:
   loipenportal:
     '668':  # Trimm Strecke
       parkgebuehr: [{gilt_fuer: alle, text: '3 € (Wanderparkplätze Martinskapelle)', url: 'https://www.loipenberichte.de/schwarzwald/berichte/martinskapelle-ging-erstaunlich-gut', geprueft_am: '2026-12-23'}]
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[48.126071, 8.141482]], text: 'kostenlos', url: 'https://www.hochschwarzwald.de/attraktionen/parkplatz-sauermatte-72ad5b3bed', geprueft_am: '2026-12-23'}

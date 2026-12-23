@@ -1,0 +1,9 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.327171, 11.179964]], text: 'höchstens 1,5 Stunden mit Parkscheibe; länger nur mit der Parkkarte für Langläufer (45 €)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-seekirchl-p13-seefeld.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.326903, 11.177161]], text: '1 € je Stunde, 20 € am Tag (8 bis 20 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-wm-halle-mit-elektrotankstelle-p14-seefeld.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.383265, 11.243325]], text: '3 Stunden 3 €, ab 12 Uhr 4 €, Tag 6 €', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-p7-sportanlage-scharnitz-fussballplatz-scharnitz.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.346587, 11.12824]], text: '2 Stunden 3,50 €, Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-moos-roedlach-p11-leutasch.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.352469, 11.181601]], text: '3 € am Tag, bei Einkehr im Gasthof Neuleutasch zurück', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-neuleutasch-p17-privat-leutasch.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.326998, 11.133539]], text: 'kostenlos', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-golfclub-seefeld-wildmoos-p6-moesern.html', geprueft_am: '2026-12-23'}

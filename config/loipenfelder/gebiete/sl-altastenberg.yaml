@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[51.201896, 8.440766]], text: 'kostenlos', url: 'https://www.winterberg.de/poi-detail/parkplatzwanderparkplatz-grosses-bildchen/', geprueft_am: '2026-12-23'}

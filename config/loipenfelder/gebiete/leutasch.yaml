@@ -1,4 +1,9 @@
 # Parkgebühr, nachgelesen am 23.12.2026.
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.383265, 11.243325]], text: '3 Stunden 3 €, ab 12 Uhr 4 €, Tag 6 €', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-p7-sportanlage-scharnitz-fussballplatz-scharnitz.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.372857, 11.1528], [47.371814, 11.152727]], text: 'Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-alpenbad-p23-leutasch.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.382265, 11.172268], [47.381642, 11.172243]], text: '2 Stunden 3,50 €, Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-hoher-sattel-p6-leutasch.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.386181, 11.174157]], text: '2 Stunden 3,50 €, Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-puitbachahrn-p13-leutasch.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.363176, 11.139416]], text: '2 Stunden 3 €, Tag 5 € (7 bis 19 Uhr)', url: 'https://www.seefeld.com/de/infrastrukturen/parkplatz-huberts-stueberl-p20-privat-leutasch.html', geprueft_am: '2026-12-23'}
     - {gilt_fuer: ['Weidach Sportplatz'], text: '2 Stunden 3,50 €, Tag 6 € (6 bis 19 Uhr)', url: 'https://www.seefeld.com/en/infrastructures/parking-at-the-football-field-p21-weidachleutasch.html', geprueft_am: '2026-12-23'}

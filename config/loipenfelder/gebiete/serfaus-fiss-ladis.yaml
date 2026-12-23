@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.057939, 10.616147]], text: '2 Stunden kostenlos, 4 Stunden 5 €, Tag 8 € (7 bis 17 Uhr)', url: 'https://www.serfaus-fiss-ladis.at/de/region-und-anreise/restaurants-geschaefte/seilbahnparkplatz-p1-p3-fiss_infra_16836', geprueft_am: '2026-12-23'}

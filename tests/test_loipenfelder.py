@@ -161,6 +161,15 @@ def test_d28_nachgelesener_betrag_ersetzt_osm_angabe_ohne_betrag():
     assert parken({"gilt_fuer": ["A"], "text": "gebührenpflichtig"}) == [osm_a, eigen, osm_b]  # nicht genauer
 
 
+def test_d28_parkgebuehr_nach_lage_fuer_parkplatz_ohne_namen():
+    osm_text = "kostenpflichtig laut OpenStreetMap"
+    d = {"parken": [{"name": "Parkplatz", "lat": 47.3270, "lon": 11.1772, "gebuehr_eur_tag": None, "gebuehr_text": osm_text},
+                    {"name": "Parkplatz", "lat": 47.3300, "lon": 11.1772, "gebuehr_eur_tag": None, "gebuehr_text": osm_text}]}
+    regel = {"gilt_fuer_lage": [[47.32702, 11.17721]], "text": "1 € je Stunde", "url": "https://x", "geprueft_am": "2026-12-23"}
+    loipenfelder.ergaenze(d, "q", "k", None, {("gebiete", "g"): {"parkgebuehr": [regel]}}, gebiet_slug="g")
+    assert [p["gebuehr_text"] for p in d["parken"]] == ["1 € je Stunde", osm_text]
+
+
 def test_d28_keine_angabe_mit_beleg_zaehlt_im_pruefskript_als_gefuellt():
     from loipen.pflichtfelder import unbekannte
     d = {"schwierigkeit": "unbekannt", "technik": "beides", "laenge_km": 3.0, "rundkurs": True, "nachtloipe": False,

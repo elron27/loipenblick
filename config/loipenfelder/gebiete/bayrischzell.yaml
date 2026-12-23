@@ -3,6 +3,8 @@
 # Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
 gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.671048, 12.015101]], text: 'Tagesticket 5 €, im Winter 7 € (gilt zugleich als Loipenticket); mit Gästekarte kostenlos', url: 'https://www.bayrischzell.de/a-parkplatz-gegenueber-sportalm', geprueft_am: '2026-12-23'}
   technik: beides
   hinweis: Loipen im Netz Bayrischzell werden laut tirol.at skating und klassisch gespurt
   url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/kloo-ascher-runde

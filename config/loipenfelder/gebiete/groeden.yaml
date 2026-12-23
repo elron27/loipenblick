@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.55149, 11.716496]], text: '2 € je Stunde, 10 € am Tag; ab 14 Uhr kostenlos (1. Dezember bis 31. März)', url: 'https://www.valgardena.it/de/adressen-groeden/detail/base/poi/st-christina-groeden/parkplatz-p1-monte-pana/E1362E88CFED4D62BC8EE200D9549E7F/', geprueft_am: '2026-12-23'}

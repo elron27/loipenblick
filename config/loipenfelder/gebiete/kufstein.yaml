@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.590117, 12.184682]], text: '4 € am Tag', url: 'https://www.kufstein.com/de/kufstein/info/parkplatz-kaiserlift-kufstein.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.578647, 12.169168]], text: 'bis 2 Stunden 3 €, Tagesticket 7 € (5 bis 22 Uhr)', url: 'https://www.kufstein.com/de/kufstein/info/parkplatz-gilmstrasse.html', geprueft_am: '2026-12-23'}

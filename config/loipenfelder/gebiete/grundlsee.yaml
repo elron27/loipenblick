@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.638842, 13.902742]], text: 'vom 1. Dezember bis 31. März kostenlos, sonst gebührenpflichtig', url: 'https://www.steiermark.com/de/Ausseerland-Salzkammergut/Urlaub-planen/Ausflugsziele/Parkplatz-Freizeitzentrum-Goessl_isd_97234291', geprueft_am: '2026-12-23'}

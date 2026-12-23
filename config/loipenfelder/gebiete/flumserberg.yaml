@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.092889, 9.281096], [47.093501, 9.282112]], text: '30 Minuten kostenlos, bis 4 Stunden CHF 5, bis 10 Stunden CHF 8 (7 bis 17 Uhr)', url: 'https://www.flumserberg.ch/parking', geprueft_am: '2026-12-23'}

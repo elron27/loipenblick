@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.841077, 12.248476], [46.847924, 12.245512]], text: '60 Minuten kostenlos, dann 1,50 € je Stunde (ab der 5. Stunde 1 €), Tag 10 €', url: 'https://www.gsieser-tal.com/de/pois/4FD6DAC752AB4B499F72FD98797D4D00-kostenpflichtiger-parkplatz-gsiesertal-st-magdalena-talschluss-schlosserfeld.html', geprueft_am: '2026-12-23'}

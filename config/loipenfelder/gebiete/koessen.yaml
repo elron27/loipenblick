@@ -12,3 +12,7 @@ quellen:
       url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/peternhof-uebungsrunde
       geprueft_am: '2026-12-10'
       hinweis: 'gleiche Loipe laut tirol.at: Peternhof Übungsrunde'
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.669706, 12.396772]], text: '5 € am Tag (Privatparkplatz)', url: 'https://www.kaiserwinkl.com/de/infrastrukturen/koessen/parkplatz-steinbauer.html', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.659151, 12.383612]], text: '4 Stunden 5 €, Tag 8 €; mit Kaiserwinkl Card kostenlos', url: 'https://www.kaiserwinkl.com/de/infrastrukturen/koessen/parkplatz-mooslenzhochau.html', geprueft_am: '2026-12-23'}

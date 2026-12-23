@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.093157, 7.956788], [46.091034, 7.956721], [46.09104, 7.957494]], text: 'CHF 5 am Tag', url: 'https://almagellerhuette.ch/en/anreise/', geprueft_am: '2026-12-23'}

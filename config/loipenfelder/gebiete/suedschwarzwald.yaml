@@ -1,0 +1,6 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.832912, 8.066245]], text: '2 € je Stunde, ab der 5. Stunde Tagesticket 8 €', url: 'https://www.hochschwarzwald.de/attraktionen/wanderparkplatz-moesleparkplatz-menzenschwander-geissenpfad-4e4fa7a344', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.811461, 8.232456]], text: 'kostenlos', url: 'https://www.hochschwarzwald.de/attraktionen/parkplatz-haus-roesch-1e72014e55', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.734837, 8.22371]], text: 'kostenlos', url: 'https://www.hochschwarzwald.de/attraktionen/wanderparkplatz-innere-hoefe-cd9897d80a', geprueft_am: '2026-12-23'}
