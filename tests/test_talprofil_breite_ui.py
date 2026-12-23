@@ -1,4 +1,4 @@
-"""Talprofil in Containerbreite (U54, 19.12.): gleich grosse Schrift auf jedem Bildschirm, mehr Gebiete bei viel Platz, am Handy ganz im Bild (Stefan 23.12.)."""
+"""Talprofil in Containerbreite (U54, 19.12.): gleich grosse Schrift auf jedem Bildschirm, mehr Gebiete bei viel Platz, am Handy seitlich wischbar (Stefan 23.12.)."""
 
 import os
 from pathlib import Path
@@ -53,11 +53,34 @@ def test_mehr_platz_mehr_gebiete(browser, basis):
 
 
 @pytest.mark.req("U54", ak=4)
-def test_handy_tal_passt_ganz_ins_bild(browser, basis):
+def test_handy_tal_laesst_sich_wischen(browser, basis):
+    """Stefan 23.12. abends: am Handy wieder links und rechts wischen; die Seite selbst bleibt stehen."""
     ctx, p, r = _lade(browser, basis, 390, 800, handy=True)
-    ctx.close()
     assert r["seite"] == r["fenster"], "Seite scrollt nie waagerecht"
-    assert r["scrBreit"] <= 0 and r["koepfe"] == 5, r
+    assert r["scrBreit"] > 200 and r["koepfe"] >= 8, r
+    mitte = """() => { const s = document.querySelector('.sky .scr'), k = s.querySelector('a[aria-pressed=true] .kopf').getBoundingClientRect(), b = s.getBoundingClientRect();
+      return {sichtbar: k.left >= b.left && k.right <= b.right, x: s.scrollLeft, max: s.scrollWidth - s.clientWidth, y: b.top + b.height / 2}; }"""
+    start = p.evaluate(mitte)
+    assert start["sichtbar"], "der gewaehlte Ort steht zu Beginn im Bild"
+
+    def wische(dx):  # echte Beruehrung, nicht scrollLeft
+        cdp, x = ctx.new_cdp_session(p), 195 - dx / 2
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": start["y"]}]})
+        for i in range(1, 11):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + dx * i / 10, "y": start["y"]}]})
+            p.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        p.wait_for_timeout(600)
+
+    hin = -200 if start["x"] < start["max"] / 2 else 200
+    wische(hin)
+    nach = p.evaluate(mitte)["x"]
+    assert abs(nach - start["x"]) > 100, (start, nach)
+    # Tippen auf einen Ort behaelt die Stelle, an der man gerade ist
+    p.evaluate("""() => { const b = document.querySelector('.sky .scr').getBoundingClientRect();
+      [...document.querySelectorAll('.sky a[aria-pressed=false]')].filter(a => { const r = a.querySelector('.kopf').getBoundingClientRect(); return r.left > b.left && r.right < b.right; })[0].dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true})); }""")
+    assert abs(p.evaluate(mitte)["x"] - nach) <= 1
+    ctx.close()
 
 
 @pytest.mark.req("U54", ak=5)

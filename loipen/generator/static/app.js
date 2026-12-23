@@ -448,15 +448,24 @@ window.__LB_nadel = besterStatus;  // fuer den Test U50
 window.__beschriftung = beschriftung;  // fuer den Kollisionstest
 window.__LB_befahrbar = function () { return S.loipen.filter(befahrbar).length; };  // fuer den Test U44
 /* U54: Das Tal wird in der Breite des Containers gezeichnet (1:1), statt eine feste Grafik zu vergroessern. So bleiben
-   Schrift und Koepfe auf jedem Bildschirm gleich gross, bei viel Platz kommen mehr Gebiete dazu. Auch am Handy passt es
-   ganz auf den Bildschirm, ohne seitliches Scrollen (Stefan 23.12.). */
-var TALW = 900, TALH = 280, RAND = 60;
+   Schrift und Koepfe auf jedem Bildschirm gleich gross, bei viel Platz kommen mehr Gebiete dazu. Am Handy ist es breiter
+   als der Bildschirm und laesst sich seitlich wischen (Stefan 23.12. abends), die Seite selbst nicht. */
+var TALW = 900, TALH = 280, RAND = 60, TAL_SCHRITT = 84;
 function talBreite(schmal) {
   var cs = view && getComputedStyle(view), w = view ? Math.min(view.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), 1400) - 2 : 0;
   TALW = Math.max(280, Math.min(1400, w || 900)); TALH = schmal ? 190 : 280; RAND = schmal ? 36 : 90;
 }
-function talAnzahl(schmal) { return schmal ? 5 : Math.max(8, Math.min(12, Math.round(TALW / 115))); }
+function talAnzahl(schmal) { return schmal ? 12 : Math.max(8, Math.min(12, Math.round(TALW / 115))); }
 function gebietStatus(g) { return besterStatus(g.loipen.map(function (l) { return l.status; })); }
+/* Handy: Wischstand halten, solange dieselben Orte im Tal stehen; sonst steht der gewaehlte Ort in der Mitte */
+function talWischen(zeig, wahl) {
+  var sc = view.querySelector(".sky .scr"), max = sc ? sc.scrollWidth - sc.clientWidth : 0;
+  if (max <= 1) return;
+  var key = zeig.map(function (g) { return g.slug; }).sort().join(), kopf = wahl && sc.querySelector('a[data-ort="' + wahl.slug + '"] .kopf');
+  sc.scrollLeft = S.talWisch && S.talWisch.key === key ? S.talWisch.x : kopf ? +kopf.getAttribute("cx") - sc.clientWidth / 2 : max / 2;
+  S.talWisch = {key: key, x: sc.scrollLeft};
+  sc.addEventListener("scroll", function () { S.talWisch = {key: key, x: sc.scrollLeft}; }, {passive: true});
+}
 /* Ruhiges Tal (Stefan 23.12.): kein Text ausser den Ortsnamen. Orte mit offener Loipe und der gewaehlte Ort sind gross
    und fett, alle anderen kleine Punkte mit leiserem Namen. Jeder Kopf ist ein Schalter und zeigt darunter die Angaben zu seinem Ort. */
 function talprofil(gebiete, wahl) {
@@ -495,7 +504,7 @@ function talprofil(gebiete, wahl) {
       '<circle class="kopf" data-s="' + p.st + '" cx="' + p.x + '" cy="' + p.kopf + '" r="' + kr + '" fill="' + talFarbe(p.st) + '" stroke="' + (p.st === "unbekannt" ? "#3d4b57" : "var(--ink)") + '" stroke-width="' + (p.auf || p.an ? 2 : 1.2) + '"/>' +
       '<text class="s-t' + (p.auf || p.an ? "" : " leise") + '" x="' + b.x + '" y="' + b.y + '" text-anchor="middle">' + b.zeilen.map(function (z, k) { return '<tspan x="' + b.x + '" dy="' + (k ? ZEILE_PX : -(b.zeilen.length - 1) * ZEILE_PX) + '">' + esc(z) + (k < b.zeilen.length - 1 ? " " : "") + "</tspan>"; }).join("") + "</text></a>";
   });
-  return '<svg viewBox="0 0 ' + TALW + " " + H + '" role="group" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte. Ein Ort zeigt darunter seine Angaben.">' + s + "</svg>";
+  return '<svg viewBox="0 0 ' + TALW + " " + H + '" style="min-width:' + (H < 200 ? TALW + "px" : "0") + '" role="group" aria-label="Talprofil: die Loipengebiete von West nach Ost, die Höhe der Nadeln folgt der Höhe der Orte. Ein Ort zeigt darunter seine Angaben.">' + s + "</svg>";
 }
 
 var NAH_KM = 50;
@@ -583,6 +592,7 @@ function seiteHeute(q) {
   var offene = S.loipen.filter(befahrbar), e = S.ortGeraten ? {} : empfehlung(o, offene), kz = S.idx.kennzahlen;
   /* Der Ort der Empfehlung steht immer im Tal, auch wenn er weiter weg liegt */
   if (e.l && zeig.indexOf(e.l.gebiet) < 0) zeig[zeig.length - 1] = e.l.gebiet;
+  if (schmal) TALW = Math.max(TALW, 2 * RAND + (zeig.length - 1) * TAL_SCHRITT);
   /* Die Wahl gilt, solange der Ausgangsort derselbe bleibt */
   var ortKey = o ? o.lat + "," + o.lon : "", gewaehlt = S.talWahl && S.talWahl.key === ortKey ? zeig.filter(function (g) { return g.slug === S.talWahl.slug; })[0] : null;
   var wahl = gewaehlt || (e.l && e.l.gebiet) || (S.ortGeraten ? null : zeig[0]) || null;
@@ -599,6 +609,7 @@ function seiteHeute(q) {
   /* 15: Karten nur fuer Gebiete, in denen heute etwas geht, darin nur die befahrbaren Loipen; der Rest steht darunter in einer Zeile */
   var auf = [], zu = [];
   zeig.forEach(function (g) { (g.loipen.some(offenGemeldet) ? auf : zu).push(g); });
+  if (schmal) zu = zu.filter(function (g) { return nah.indexOf(g) < 5; });  /* am Handy bleibt die Liste kurz, das Tal zeigt mehr */
   function kopf(g) { var d = dist(o, g); return '<a class="gk" ' + gk(g) + "><h3>" + esc(g.name) + neuschneeBadge(g) + "</h3><p>" + (d != null ? zahl(d, 0) + " km entfernt · " : "") + esc(kmKurz(kmZahlen(g.loipen))) + "</p></a>"; }
   h += '<h2 class="sec">' + (S.ortGeraten ? "Gebiete rund um " + esc(ortKurz(o && o.name)) : "Gebiete in deiner Nähe") + "</h2>" +
     (auf.length ? '<div class="cards">' + auf.map(function (g) {
@@ -611,6 +622,7 @@ function seiteHeute(q) {
     '<p><a class="btn" href="#/loipen">Alle ' + kz.loipen + " Loipen ansehen</a></p>" + (sonder ? '<p class="fine" id="k-sonder">Dazu ' + sonder + " offene Sonderloipe" + (sonder > 1 ? "n" : "") + " (Snowfarming, Opening, Gletscher oder nur für Gruppen), nicht mitgezählt.</p>" : "") + "</div>";
   if (S.still && h === S.heuteHtml && view.querySelector(".heute")) return;  /* nachgeladene Regionen aendern hier nichts */
   S.heuteHtml = h; view.innerHTML = h;
+  talWischen(zeig, wahl);
   ortFrageBinden();
   function waehle(slug) {
     S.talWahl = {key: ortKey, slug: slug}; S.heuteHtml = null; seiteHeute(q);

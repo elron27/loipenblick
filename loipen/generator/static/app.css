@@ -103,8 +103,9 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .btn.prim{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
 /* Talprofil */
 .sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
+.sky .scr{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.sky .scr::-webkit-scrollbar{display:none}
 .sky .scr svg{display:block;width:100%;height:auto}
-/* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich scrollbar */
+/* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich wischbar */
 .heute{max-width:1400px;margin-inline:auto;padding-top:10px}
 .sky .eyebrow{margin:0;padding:16px 22px 0;font-size:15px;font-weight:700;color:var(--ink)}.sky .eyebrow .nw{white-space:nowrap}
 .sky a{cursor:pointer}.sky a:focus-visible{outline:none}.sky a:focus-visible .s-tipp{stroke:var(--ink);stroke-width:3px}
