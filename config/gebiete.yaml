@@ -695,6 +695,11 @@ gebiete:
     lat: 47.725338
     lon: 11.952361
     url: https://www.openstreetmap.org/node/3717474401
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Loipengebühr am Parkplatz"
+    url: https://www.alpenverein.de/artikel/langlauf-loipen-mit-aussicht-bayerische-alpen_e5ff77b9-76fb-4ab4-94c3-6ac31c01faa2
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '01343'
     name: Bad Feilnbach
@@ -1253,6 +1258,11 @@ gebiete:
   tourist_url: https://www.tourismus-oberaudorf.de
   nachbarn:
   - kiefersfelden
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Nutzung der Loipen kostenlos"
+    url: https://www.tourismus-oberaudorf.de/tipps/loipen-oberaudorf-kiefersfelden/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '9016'
     name: Kufstein
@@ -1881,6 +1891,11 @@ gebiete:
     quelle: https://www.wildschoenau.com/en/activities/winter/cross-country
     geprueft_am: 2026-11-27
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Loipennetz der Wildschönau wird keine Loipengebühr erhoben"
+    url: https://www.ferienwohnung-seisl.at/informationen/das-skigebiet.html
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '12015'
     name: Alpbach
@@ -1965,6 +1980,11 @@ gebiete:
   lon: 11.71
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 12.0
+    text: "Pertisau (Karwendeltäler): Tagesticket 12 € mit Parken, 10 € ohne Parken, bis 15 Jahre frei; Achenkirch kostenlos"
+    url: https://www.eben-achensee.gv.at/system/web/news.aspx?menuonr=219029686&detailonr=226762793-335
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '151'
     name: Achenkirch
@@ -1978,6 +1998,11 @@ gebiete:
   lon: 11.773
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos, auch ohne Gästekarte"
+    url: https://www.karwendel-urlaub.de/was-tun/langlaufen/achensee/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '151'
     name: Achenkirch
@@ -2067,6 +2092,11 @@ gebiete:
   lon: 11.169
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Sellraintal wird nirgends eine Loipengebühr kassiert, dafür kosten die meisten Parkplätze"
+    url: https://www.bergsteigerdoerfer.org/409-0-Sellraintal-Langlaufen.html
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '14701'
     name: Neustift/Milders
@@ -2093,6 +2123,11 @@ gebiete:
   lon: 11.294
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipenbenutzung im Stubaital kostenlos"
+    url: https://www.stubai.at/stubaital/stubai-blog/detail/alles-im-flow-langlaufen-lernen-im-stubaital/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '14701'
     name: Neustift/Milders
@@ -2198,6 +2233,11 @@ gebiete:
   lon: 10.95
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipennutzung kostenlos; Parkplätze zum Teil kostenpflichtig (Gemeindeamt Mieming, Arzkasten)"
+    url: https://rucksacktraeger.com/langlaufen-in-obsteig-und-mieming/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '87'
     name: Seefeld
@@ -2512,6 +2552,11 @@ gebiete:
   lon: 10.749
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 6.0
+    text: "Tageskarte 6 €, Woche 18 €, Saison 49 €; Loipen am Naturparkhaus Kaunergrat kostenlos (Winter 2026/27)"
+    url: https://www.kaunertal.com/de/Ihr-Kaunertal/Langlaufloipen-im-Kaunertal_t-19424
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '136'
     name: Umhausen
@@ -2699,6 +2744,11 @@ gebiete:
   lon: 10.397
   tourist_url: https://www.tirol.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine Loipengebühr im Lechtal"
+    url: https://www.alpenverein.de/artikel/langlauf-loipen-mit-aussicht-in-den-alpen_d1fa3b78-09a9-4d4d-9693-4564f22c634e
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '146'
     name: Holzgau
@@ -3140,6 +3190,11 @@ gebiete:
   lon: 11.73
   tourist_url: https://www.valgardena.it
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 12.0
+    text: "Tageskarte 12 € (Monte Pana und Seiser Alm), Woche 54 €, Saison 130 €, bis 14 Jahre frei (Winter 2026/27)"
+    url: https://www.valgardenanordicski.it/en/
+    geprueft_am: 2026-12-23
 - slug: alta-badia
   name: Alta Badia
   namen: {it: "Alta Badia"}
@@ -3149,6 +3204,11 @@ gebiete:
   lon: 11.94
   tourist_url: https://www.altabadia.org
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 14.0
+    text: "Tageskarte 14 € (Langlaufzentrum Alta Badia), Mehrtageskarten ermäßigt"
+    url: https://scuolafondo.it/de/loipenticket
+    geprueft_am: 2026-12-23
 - slug: villnoess
   name: Villnöss und Lüsen
   namen: {it: "Val di Funes"}
@@ -3167,6 +3227,11 @@ gebiete:
   lon: 11.3
   tourist_url: https://www.ratschings.info
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Talloipe Ratschingstal und Höhenloipe Platschjoch kostenlos (Winter 2026/27); Bergbahn zur Höhenloipe kostenpflichtig"
+    url: https://www.langlauf.it/ratschings
+    geprueft_am: 2026-12-23
 - slug: pfitsch
   name: Sterzing und Pfitsch
   namen: {it: "Val di Vizze"}
@@ -3212,6 +3277,11 @@ gebiete:
   lon: 11.462
   tourist_url: https://www.eggental.com
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket Deutschnofen 5 €, bis 14 Jahre frei"
+    url: https://eggental.com/de/event/tagesticket-fr-die-langlaufloipen-in-deutschnofen_42901
+    geprueft_am: 2026-12-23
 - slug: lavaze
   name: Aldein und Lavazè
   namen: {it: "Passo di Lavazè"}
@@ -3221,6 +3291,11 @@ gebiete:
   lon: 11.46
   tourist_url: https://www.suedtirolssueden.info
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 14.0
+    text: "Tageskarte 14 €, ab 13 Uhr 7 €; Kinder ermäßigt; Parkplatz am Pass kostenlos"
+    url: https://lavaze.com/de/preise-angebote
+    geprueft_am: 2026-12-23
 - slug: reschen
   name: Reschenpass und Langtaufers
   namen: {it: "Passo Resia"}
@@ -3230,6 +3305,11 @@ gebiete:
   lon: 10.62
   tourist_url: https://www.vinschgau.net
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 10.0
+    text: "Tagesticket 10 €, Woche 35 €, Saison 90 € (ein Ticket für die Loipen im Vinschgau)"
+    url: https://www.vinschgau.net/de/aktivurlaub/ski-wintersport/langlauf-biathlon/langtaufers.html
+    geprueft_am: 2026-12-23
 - slug: obervinschgau
   name: Obervinschgau
   namen: {it: "Alta Val Venosta"}
@@ -3239,6 +3319,11 @@ gebiete:
   lon: 10.48
   tourist_url: https://www.vinschgau.net
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 10.0
+    text: "Tagesticket 10 €, Woche 35 €, Saison 90 € (ein Ticket für die Loipen im Vinschgau)"
+    url: https://www.vinschgau.net/de/aktivurlaub/ski-wintersport/langlauf-biathlon/langtaufers.html
+    geprueft_am: 2026-12-23
 - slug: martell
   name: Martelltal und Sulden
   namen: {it: "Val Martello"}
@@ -3248,6 +3333,11 @@ gebiete:
   lon: 10.7
   tourist_url: https://www.vinschgau.net
   grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  loipengebuehr:
+    eur: 10.0
+    text: "Tagesticket 10 €, Woche 35 €, Saison 90 € (ein Ticket für die Loipen im Vinschgau)"
+    url: https://www.vinschgau.net/de/aktivurlaub/ski-wintersport/langlauf-biathlon/langtaufers.html
+    geprueft_am: 2026-12-23
 - slug: schnals
   name: Schnalstal
   namen: {it: "Val Senales"}
@@ -3306,9 +3396,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: st-moritz
   name: St. Moritz und Celerina
@@ -3320,9 +3410,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: pontresina
   name: Pontresina
@@ -3340,9 +3430,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: samedan-bever
   name: Samedan und Bever
@@ -3360,9 +3450,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zuoz-s-chanf
   name: Zuoz, S-chanf und La Punt
@@ -3374,9 +3464,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: zernez
   name: Zernez
@@ -3394,9 +3484,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: davos
   name: Davos
@@ -3574,6 +3664,11 @@ gebiete:
   lon: 9.3093
   tourist_url: https://snow.myswitzerland.com/schneebericht/alt-st-johann-toggenburg-204/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Loipenticket CHF 10, Woche CHF 35 (Talloipen Alt St. Johann, Unterwasser, Wildhaus)"
+    url: https://toggenburg.langlaufpass.ch/de/
+    geprueft_am: 2026-12-23
 - slug: amden-arvenbueel
   name: Amden Arvenbüel
   hoehe_m: 1000
@@ -3582,6 +3677,11 @@ gebiete:
   lon: 9.1433
   tourist_url: https://snow.myswitzerland.com/schneebericht/amden-arvenbueel-53/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 5, Saison CHF 35; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/amden-arvenbueel-53/
+    geprueft_am: 2026-12-23
 - slug: andermatt-sedrun
   name: Andermatt und Sedrun
   hoehe_m: 1444
@@ -3590,6 +3690,11 @@ gebiete:
   lon: 8.5918
   tourist_url: https://snow.myswitzerland.com/schneebericht/andermatt-oberalp-sedrun-111/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Urserntal: Tagespass CHF 14; Sedrun: Tageskarte CHF 10 (www.nordic-surselva.ch)"
+    url: https://andermatt-urserntal.langlaufpass.ch/de/
+    geprueft_am: 2026-12-23
 - slug: anzere
   name: Anzère
   hoehe_m: 1500
@@ -3636,6 +3741,11 @@ gebiete:
     gebuehr_text: 'Tagesparkkarte CHF 5'
     url: https://viamala.ch/informieren/destination/rheinwald/langlaufen.html
     koordinate_geschaetzt: false
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/bergbahnen-spluegen-84/
+    geprueft_am: 2026-12-23
 - slug: berguen-filisur
   name: Bergün Filisur
   hoehe_m: 1370  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3676,6 +3786,11 @@ gebiete:
   lon: 8.0375
   tourist_url: https://snow.myswitzerland.com/schneebericht/brienz-axalp-100/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 50"
+    url: https://snow.myswitzerland.com/schneebericht/brienz-axalp-100/
+    geprueft_am: 2026-12-23
 - slug: bumbach-schangnau
   name: Bumbach / Schangnau
   hoehe_m: 1000  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3692,6 +3807,11 @@ gebiete:
   lon: 7.1066
   tourist_url: https://snow.myswitzerland.com/schneebericht/champex-lac-168/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/champex-lac-168/
+    geprueft_am: 2026-12-23
 - slug: charmey
   name: Charmey
   hoehe_m: 900
@@ -3708,6 +3828,11 @@ gebiete:
   lon: 7.4861
   tourist_url: https://snow.myswitzerland.com/schneebericht/crans-montana-142/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/crans-montana-142/
+    geprueft_am: 2026-12-23
 - slug: degersheim
   name: Degersheim
   hoehe_m: 800  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3716,6 +3841,11 @@ gebiete:
   lon: 9.2068
   tourist_url: https://snow.myswitzerland.com/schneebericht/degersheim-51/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 5, Saison CHF 40; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/degersheim-51/
+    geprueft_am: 2026-12-23
 - slug: disentis
   name: Disentis
   hoehe_m: 1150
@@ -3724,6 +3854,11 @@ gebiete:
   lon: 8.8411
   tourist_url: https://snow.myswitzerland.com/schneebericht/disentis-130/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Woche CHF 40, Saison Nordic Surselva CHF 130; Kinder bis 16 frei"
+    url: https://www.nordic-surselva.ch/loipenpass/
+    geprueft_am: 2026-12-23
 - slug: einsiedeln
   name: Einsiedeln
   hoehe_m: 880  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3732,6 +3867,11 @@ gebiete:
   lon: 8.7376
   tourist_url: https://snow.myswitzerland.com/schneebericht/einsiedeln-bolzberg-trachslau-249/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, erhältlich im Startgelände"
+    url: https://www.schwedentritt.ch/langlaufschule-ausweismittel
+    geprueft_am: 2026-12-23
 - slug: elm
   name: Elm
   hoehe_m: 1000
@@ -3758,9 +3898,9 @@ gebiete:
   # Handrecherche 28.11.2026, Etappe 3 Gebuehren Schweiz (Preise in CHF, deshalb eur leer)
   loipengebuehr:
     eur: null
-    text: 'Tagespass CHF 10, Woche CHF 30 (Engadin Maloja bis Martina), Saison Oberengadin CHF 80; Kinder bis 16 frei'
-    url: https://engadin-skimarathon.ch/en/news-services/xc-skiing-in-the-engadin
-    geprueft_am: 2026-11-28
+    text: 'Tageskarte CHF 12, Woche CHF 40, Saison Engadin CHF 110; Kinder bis 16 frei'
+    url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+    geprueft_am: 2026-12-23
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: engelberg
   name: Engelberg
@@ -3770,6 +3910,11 @@ gebiete:
   lon: 8.4056
   tourist_url: https://snow.myswitzerland.com/schneebericht/engelberg-titlis-73/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Loipenpass CHF 10 pro Tag"
+    url: https://www.skischule-engelberg.ch/privatkurse/langlauf
+    geprueft_am: 2026-12-23
 - slug: engstligenalp
   name: Engstligenalp
   hoehe_m: 1353
@@ -3778,6 +3923,11 @@ gebiete:
   lon: 7.5665
   tourist_url: https://snow.myswitzerland.com/schneebericht/engstligenalp-336/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 60; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/engstligenalp-336/
+    geprueft_am: 2026-12-23
 - slug: eriz
   name: Eriz
   hoehe_m: 1050  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3786,6 +3936,11 @@ gebiete:
   lon: 7.7776
   tourist_url: https://snow.myswitzerland.com/schneebericht/eriz-80/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/eriz-80/
+    geprueft_am: 2026-12-23
 - slug: gstaad
   name: Gstaad
   hoehe_m: 1050
@@ -3824,6 +3979,11 @@ gebiete:
   lon: 7.3532
   tourist_url: https://snow.myswitzerland.com/schneebericht/gantrisch-riffenmatt-237/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 110; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/gantrisch-riffenmatt-237/
+    geprueft_am: 2026-12-23
 - slug: gibswil
   name: Gibswil
   hoehe_m: 760  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3832,6 +3992,11 @@ gebiete:
   lon: 8.8955
   tourist_url: https://snow.myswitzerland.com/schneebericht/gibswil-30/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 70; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/gibswil-30/
+    geprueft_am: 2026-12-23
 - slug: glacier-3000
   name: Glacier 3000
   hoehe_m: 1200
@@ -3864,6 +4029,11 @@ gebiete:
   lon: 8.0355
   tourist_url: https://snow.myswitzerland.com/schneebericht/grindelwald-jungfrau-region-228/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 50; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/grindelwald-jungfrau-region-228/
+    geprueft_am: 2026-12-23
 - slug: gruesch-danusa
   name: Grüsch-Danusa
   hoehe_m: 630
@@ -3888,6 +4058,11 @@ gebiete:
   lon: 7.7044
   tourist_url: https://snow.myswitzerland.com/schneebericht/heimenschwand-223/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 50; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/heimenschwand-223/
+    geprueft_am: 2026-12-23
 - slug: jaun-dorf
   name: Jaun - Dorf
   hoehe_m: 1050
@@ -3896,6 +4071,11 @@ gebiete:
   lon: 7.2749
   tourist_url: https://snow.myswitzerland.com/schneebericht/jaun-dorf-89/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 80; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/jaun-dorf-89/
+    geprueft_am: 2026-12-23
 - slug: jaunpass-boltigen
   name: Jaunpass - Boltigen
   hoehe_m: 850
@@ -3932,6 +4112,11 @@ gebiete:
   lon: 7.7238
   tourist_url: https://snow.myswitzerland.com/schneebericht/kiental-ramslauenen-79/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 5, Saison CHF 25"
+    url: https://snow.myswitzerland.com/schneebericht/kiental-ramslauenen-79/
+    geprueft_am: 2026-12-23
 - slug: kuessnacht-seebodenalp
   name: Küssnacht - Seebodenalp
   hoehe_m: 1030  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3948,6 +4133,11 @@ gebiete:
   lon: 6.8288
   tourist_url: https://snow.myswitzerland.com/schneebericht/la-chaux-de-fonds-75/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/la-chaux-de-fonds-75/
+    geprueft_am: 2026-12-23
 - slug: la-fouly
   name: La Fouly
   hoehe_m: 1600
@@ -3956,6 +4146,11 @@ gebiete:
   lon: 7.099
   tourist_url: https://snow.myswitzerland.com/schneebericht/la-fouly-141/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/la-fouly-141/
+    geprueft_am: 2026-12-23
 - slug: laax
   name: Laax
   hoehe_m: 1050
@@ -3964,6 +4159,11 @@ gebiete:
   lon: 9.2641
   tourist_url: https://snow.myswitzerland.com/schneebericht/laax-67/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Woche CHF 50, Saison Trin-Flims-Bargis-Sagogn CHF 90; Kinder unter 16 frei"
+    url: https://trinnordic.ch/preise/
+    geprueft_am: 2026-12-23
 - slug: langis-glaubenberg
   name: Langis - Glaubenberg
   hoehe_m: 1444
@@ -3972,6 +4172,11 @@ gebiete:
   lon: 8.1246
   tourist_url: https://snow.myswitzerland.com/schneebericht/langis-glaubenberg-109/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 65; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/langis-glaubenberg-109/
+    geprueft_am: 2026-12-23
 - slug: lauchernalp-loetschental
   name: Lauchernalp-Lötschental
   hoehe_m: 1420  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -3980,6 +4185,11 @@ gebiete:
   lon: 7.7776
   tourist_url: https://snow.myswitzerland.com/schneebericht/lauchernalp-loetschental-178/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 60; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/lauchernalp-loetschental-178/
+    geprueft_am: 2026-12-23
 - slug: lauterbrunnen
   name: Lauterbrunnen
   hoehe_m: 795
@@ -4010,6 +4220,11 @@ gebiete:
   lon: 7.0076
   tourist_url: https://snow.myswitzerland.com/schneebericht/les-breuleux-211/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Woche CHF 40"
+    url: https://www.les-cj.ch/Offres/Loisirs/Ski-de-fond
+    geprueft_am: 2026-12-23
 - slug: les-genevez
   name: Les Genevez
   hoehe_m: 998
@@ -4018,6 +4233,11 @@ gebiete:
   lon: 6.998
   tourist_url: https://snow.myswitzerland.com/schneebericht/les-genevez-208/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Woche CHF 40"
+    url: https://www.les-cj.ch/Offres/Loisirs/Ski-de-fond
+    geprueft_am: 2026-12-23
 - slug: les-mosses-la-lecherette
   name: Les Mosses - La Lécherette
   hoehe_m: 1450
@@ -4026,6 +4246,11 @@ gebiete:
   lon: 7.1021
   tourist_url: https://snow.myswitzerland.com/schneebericht/les-mosses-la-lecherette-329/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/les-mosses-la-lecherette-329/
+    geprueft_am: 2026-12-23
 - slug: les-paccots-la-veveyse
   name: Les Paccots - La Veveyse
   hoehe_m: 1061
@@ -4042,6 +4267,11 @@ gebiete:
   lon: 6.8947
   tourist_url: https://snow.myswitzerland.com/schneebericht/les-pleiades-187/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/les-pleiades-187/
+    geprueft_am: 2026-12-23
 - slug: leukerbad
   name: Leukerbad
   hoehe_m: 1411
@@ -4066,6 +4296,11 @@ gebiete:
   lon: 9.6064
   tourist_url: https://snow.myswitzerland.com/schneebericht/malbun-steg-fl-112/
   grenzinfo: 'Liechtenstein: Anfahrt über Österreich (Vignette) oder die Schweiz (Autobahnvignette 40 CHF); Ausweis mitnehmen, Zollgrenze zur Schweiz.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 70; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/malbun-steg-fl-112/
+    geprueft_am: 2026-12-23
 - slug: meiringen-hasliberg
   name: Meiringen - Hasliberg
   hoehe_m: 1175
@@ -4082,6 +4317,11 @@ gebiete:
   lon: 8.2789
   tourist_url: https://snow.myswitzerland.com/schneebericht/melchsee-frutt-24/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 45; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/melchsee-frutt-24/
+    geprueft_am: 2026-12-23
 - slug: moerlialp-giswil
   name: Mörlialp - Giswil
   hoehe_m: 1100  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4098,6 +4338,11 @@ gebiete:
   lon: 7.8183
   tourist_url: https://snow.myswitzerland.com/schneebericht/moosalpregion-buerchen-toerbel-88/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 8, Saison CHF 70; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/moosalpregion-buerchen-toerbel-88/
+    geprueft_am: 2026-12-23
 - slug: mythenregion
   name: Mythenregion
   hoehe_m: 519
@@ -4130,6 +4375,11 @@ gebiete:
   lon: 7.0624
   tourist_url: https://snow.myswitzerland.com/schneebericht/nordic-region-gibloux-216/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/nordic-region-gibloux-216/
+    geprueft_am: 2026-12-23
 - slug: ovronnaz
   name: Ovronnaz
   hoehe_m: 1350
@@ -4154,6 +4404,11 @@ gebiete:
   lon: 8.6763
   tourist_url: https://snow.myswitzerland.com/schneebericht/rothenthurm-20/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 50; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/rothenthurm-20/
+    geprueft_am: 2026-12-23
 - slug: rougemont-videmanette
   name: Rougemont - Videmanette
   hoehe_m: 1000
@@ -4212,6 +4467,11 @@ gebiete:
   lon: 6.998
   tourist_url: https://snow.myswitzerland.com/schneebericht/saignelegier-150/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Woche CHF 40"
+    url: https://www.les-cj.ch/Offres/Loisirs/Ski-de-fond
+    geprueft_am: 2026-12-23
 - slug: sainte-croix-les-rasses
   name: Sainte-Croix / Les Rasses
   hoehe_m: 1200
@@ -4220,6 +4480,11 @@ gebiete:
   lon: 6.5013
   tourist_url: https://snow.myswitzerland.com/schneebericht/sainte-croix-les-rasses-146/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10 (Loipen von Les Rasses)"
+    url: https://gsfr.ch/vignettes/
+    geprueft_am: 2026-12-23
 - slug: samnaun
   name: Samnaun
   hoehe_m: 1840  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4236,6 +4501,11 @@ gebiete:
   lon: 9.1922
   tourist_url: https://snow.myswitzerland.com/schneebericht/san-bernardino-2/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10 (Kinder bis 5 Jahre frei), Nachtloipe CHF 7, Woche CHF 40, Saison CHF 100"
+    url: https://sanbernardino-swissalps.com/sci-fondo
+    geprueft_am: 2026-12-23
 - slug: savognin
   name: Savognin
   hoehe_m: 1200
@@ -4244,6 +4514,11 @@ gebiete:
   lon: 9.599
   tourist_url: https://snow.myswitzerland.com/schneebericht/savognin-129/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Woche CHF 40, Saison Surses CHF 60; Kinder bis 15 frei"
+    url: https://www.valsurses.ch/en/aktivitaeten/winter/langlauf
+    geprueft_am: 2026-12-23
 - slug: sigriswil
   name: Sigriswil
   hoehe_m: 800  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4252,6 +4527,11 @@ gebiete:
   lon: 7.7289
   tourist_url: https://snow.myswitzerland.com/schneebericht/schwanden-sigriswil-92/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 60; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/schwanden-sigriswil-92/
+    geprueft_am: 2026-12-23
 - slug: simplon
   name: Simplon
   hoehe_m: 1470  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4260,6 +4540,11 @@ gebiete:
   lon: 8.0273
   tourist_url: https://snow.myswitzerland.com/schneebericht/simplon-367/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 5, Saison CHF 50; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/simplon-367/
+    geprueft_am: 2026-12-23
 - slug: soerenberg
   name: Sörenberg
   hoehe_m: 1160  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4268,6 +4553,11 @@ gebiete:
   lon: 8.0341
   tourist_url: https://snow.myswitzerland.com/schneebericht/soerenberg-107/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 70; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/soerenberg-107/
+    geprueft_am: 2026-12-23
 - slug: st-cergue
   name: St-Cergue
   hoehe_m: 1050  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4276,6 +4566,11 @@ gebiete:
   lon: 6.1568
   tourist_url: https://snow.myswitzerland.com/schneebericht/st-cergue-14/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/st-cergue-14/
+    geprueft_am: 2026-12-23
 - slug: stoos
   name: Stoos
   hoehe_m: 1300
@@ -4284,6 +4579,11 @@ gebiete:
   lon: 8.6648
   tourist_url: https://snow.myswitzerland.com/schneebericht/stoos-19/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Gebiet Stoos-Muotatal alle Loipen kostenlos außer in Illgau (Schweizer Loipenpass)"
+    url: https://www.stoos-muotatal.ch/langlauf
+    geprueft_am: 2026-12-23
 - slug: studen-sz
   name: Studen SZ
   hoehe_m: 890  # Ortshoehe gerundet, Schweiz Tourismus nennt keine
@@ -4316,6 +4616,11 @@ gebiete:
   lon: 10.3363
   tourist_url: https://snow.myswitzerland.com/schneebericht/val-muestair-124/
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 8, Saison CHF 60; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/val-muestair-124/
+    geprueft_am: 2026-12-23
 - slug: vals
   name: Vals
   hoehe_m: 1250
@@ -4530,6 +4835,11 @@ gebiete:
   lon: 13.782
   tourist_url: https://www.ausseerland.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) oder die A9 (Pyhrnautobahn, Bosruck- und Gleinalmtunnel mit Maut).'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipen in Altaussee, Bad Aussee und Grundlsee kostenlos"
+    url: https://www.ausseerland.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '9643'
     name: Bad Aussee
@@ -4543,6 +4853,11 @@ gebiete:
   lon: 13.762
   tourist_url: https://www.ausseerland.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) oder die A9 (Pyhrnautobahn, Bosruck- und Gleinalmtunnel mit Maut).'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipen in Altaussee, Bad Aussee und Grundlsee kostenlos"
+    url: https://www.ausseerland.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '9643'
     name: Bad Aussee
@@ -4556,6 +4871,11 @@ gebiete:
   lon: 13.84
   tourist_url: https://www.ausseerland.at
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) oder die A9 (Pyhrnautobahn, Bosruck- und Gleinalmtunnel mit Maut).'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipen in Altaussee, Bad Aussee und Grundlsee kostenlos"
+    url: https://www.ausseerland.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '9643'
     name: Bad Aussee
@@ -4751,6 +5071,11 @@ gebiete:
   lon: 15.468
   tourist_url: https://www.steiermark.com/de/Oststeiermark
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) oder die A9 (Pyhrnautobahn, Bosruck- und Gleinalmtunnel mit Maut).'
+  loipengebuehr:
+    eur: 11.0
+    text: "Tageskarte 11 €, Woche 55 €, Kinder frei (Stand November 2026)"
+    url: https://www.topgraz.at/draussen-natur/langlaufen-steiermark/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '13515'
     name: Fischbach
@@ -4820,6 +5145,11 @@ gebiete:
   lat: 47.457
   lon: 10.272
   tourist_url: https://www.hoernerdoerfer.de/winterurlaub-allgaeu/wintersportbericht
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipen in Fischen, Bolsterlang, Obermaiselstein und Ofterschwang kostenfrei"
+    url: https://www.hoernerdoerfer.de/service/allgaeu-walser-pass/vorteile
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04760'
     name: Sonthofen
@@ -4831,6 +5161,11 @@ gebiete:
   lat: 47.466
   lon: 10.096
   tourist_url: https://www.hoernerdoerfer.de/winterurlaub-allgaeu/wintersportbericht
+  loipengebuehr:
+    eur: 10.0
+    text: "Tageskarte 10 € (Kinder bis 14 frei), mit Gästepass der Hörnerdörfer frei"
+    url: https://www.hoernerdoerfer.de/winterurlaub-allgaeu/langlaufen/dsv-nordic-activ-zentrum
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00275'
     name: Balderschwang
@@ -4902,6 +5237,11 @@ gebiete:
   lon: 10.170
   tourist_url: https://www.kleinwalsertal.com/de/kleinwalsertal-live/bergsportbericht-kleinwalsertal/loipen-aktiv-kleinwalsertal
   grenzinfo: 'Österreich (Vorarlberg), nur über Oberstdorf erreichbar; auf der Zufahrt (B19, Walserstraße) keine Vignette nötig.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Loipen kostenlos, auch für Tagesgäste ohne Gästekarte"
+    url: https://mein-kleinwalsertal.at/kleinwalsertal/langlauf/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '11311'
     name: Mittelberg
@@ -4915,6 +5255,11 @@ gebiete:
   lat: 49.16
   lon: 12.991
   tourist_url: https://www.bayerischer-wald.de
+  loipengebuehr:
+    eur: null
+    text: "kostenlos laut tourinfra: H2 Auerhahn-Höhenloipe, Loipe Rundkurs am Eck, Riedelstein-Loipe; übrige Loipen ohne Angabe"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=79964
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02296'
     name: Hohenwarth
@@ -4933,6 +5278,11 @@ gebiete:
     url: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
     quelle: https://www.bodenmais.de/en/sport-gesundheit/wintersport/skifahren_snowboarden/verleih_kurse
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: null
+    text: "kostenlos laut tourinfra: Langlauf-Dorfloipe Langdorf, Langlaufzentrum Schöneck - Lange Strecke, Verbindung Riedlberg - Ortsloipe Unterried, Verbindungsloipe Mais - Frath; übrige Loipen ohne Angabe"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=449151
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00708'
     name: Brennes
@@ -4965,6 +5315,11 @@ gebiete:
     zeiten: 'Di und Do 17:30 bis 20:30 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (27 von 37 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=123025
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '05800'
     name: Zwiesel
@@ -4978,6 +5333,11 @@ gebiete:
   lat: 49.005
   lon: 12.838
   tourist_url: https://www.bayerischer-wald.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (10 von 13 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=147079
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04387'
     name: Sankt Englmar
@@ -4991,6 +5351,11 @@ gebiete:
   lat: 48.878
   lon: 13.038
   tourist_url: https://www.bayerischer-wald.de
+  loipengebuehr:
+    eur: null
+    text: "kostenlos laut tourinfra: Höhenloipe, Höhenloipe - Riegelsattel; übrige Loipen ohne Angabe"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=148271
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06191'
     name: Kirchberg/Niederbayern -Zell
@@ -5004,6 +5369,11 @@ gebiete:
   lat: 49.068
   lon: 12.489
   tourist_url: https://www.bayerischer-wald.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (10 von 11 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=34872
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '05753'
     name: Zell/Oberpfalz-Mattenzell
@@ -5023,6 +5393,11 @@ gebiete:
     zeiten: 'Di bis Fr 17:00 bis 20:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (22 von 31 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=115133
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04392'
     name: Sankt Oswald-Riedlhütte
@@ -5055,6 +5430,11 @@ gebiete:
     zeiten: 'Di und Do 17:00 bis 20:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (24 von 48 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=124989
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03930'
     name: Philippsreut
@@ -5074,6 +5454,11 @@ gebiete:
     zeiten: 'Di und Do 17:00 bis 21:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: null
+    text: "kostenlos laut tourinfra: Duschlberger Skatingloipe, Kaiserloipe, Nr. 3 Brennerin Loipe, Reischlhof / Nordisches Zentrum / Thalberg u. a.; übrige Loipen ohne Angabe"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=148459
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03550'
     name: Neureichenau-Klafferstraß
@@ -5093,6 +5478,11 @@ gebiete:
     zeiten: 'Di, Do und Fr 18:30 bis 21:00 Uhr'
     url: https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald
     geprueft_am: 2026-12-02
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (11 von 22 Loipen)"
+    url: https://module.tourinfra.com/bayerischer-wald/details.php?id=151856
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '07370'
     name: Waldmünchen
@@ -5106,6 +5496,11 @@ gebiete:
   lat: 50.017
   lon: 11.813
   tourist_url: https://www.fichtelgebirge.bayern
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (21 von 31 Loipen)"
+    url: https://module.tourinfra.com/fichtelgebirge/details.php?id=113897
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00509'
     name: Bischofsgrün (Hohe Reuth)
@@ -5119,6 +5514,11 @@ gebiete:
   lat: 50.115
   lon: 11.837
   tourist_url: https://www.fichtelgebirge.bayern
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (14 von 16 Loipen)"
+    url: https://module.tourinfra.com/fichtelgebirge/details.php?id=113900
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00509'
     name: Bischofsgrün (Hohe Reuth)
@@ -5132,6 +5532,11 @@ gebiete:
   lat: 50.011
   lon: 11.98
   tourist_url: https://www.fichtelgebirge.bayern
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 14 Loipen)"
+    url: https://module.tourinfra.com/fichtelgebirge/details.php?id=115021
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '07394'
     name: Wunsiedel-Schönbrunn
@@ -5145,6 +5550,11 @@ gebiete:
   lat: 49.91
   lon: 12.069
   tourist_url: https://www.fichtelgebirge.bayern
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Eintritt frei im Skilanglaufzentrum Steinwald"
+    url: https://pages.oberpfaelzerwald.de/de/oberpfaelzerwald/streaming/detail/POI/p_30249/skilanglaufzentrum-steinwald
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '05303'
     name: Waldershof-Schafbruck
@@ -5158,6 +5568,11 @@ gebiete:
   lat: 50.188
   lon: 12.041
   tourist_url: https://www.fichtelgebirge.bayern
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 6 Loipen)"
+    url: https://module.tourinfra.com/fichtelgebirge/details.php?id=151000
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04548'
     name: Schönwald/Ofr.-Brunn
@@ -5183,6 +5598,11 @@ gebiete:
   lat: 47.825
   lon: 10.019
   tourist_url: https://www.leutkirch.de/de/Urlaub/Natur-Bewegung/Langlaufen/Loipenbericht
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Leutkircher Loipen kostenfrei"
+    url: https://www.lokalmatador.de/ausflugsziel/leutkircher-loipen-649/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00759'
     name: Buchenberg-Kreuzthal
@@ -5195,6 +5615,11 @@ gebiete:
   lat: 48.661
   lon: 13.514
   tourist_url: https://www.passauer-land.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (Büchlberger Hügelland)"
+    url: https://module.tourinfra.com/passauer-land/details.php?id=101425
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02376'
     name: Büchlberg-Tannöd
@@ -5221,6 +5646,11 @@ gebiete:
   lat: 49.65
   lon: 11.262
   tourist_url: https://www.fraenkische-schweiz.com
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 3 Loipen)"
+    url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=101076
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '01721'
     name: Gräfenberg-Kasberg
@@ -5234,6 +5664,11 @@ gebiete:
   lat: 49.76
   lon: 11.52
   tourist_url: https://www.fraenkische-schweiz.com
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 3 Loipen)"
+    url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88581
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03886'
     name: Pegnitz
@@ -5247,6 +5682,11 @@ gebiete:
   lat: 49.753
   lon: 11.407
   tourist_url: https://www.fraenkische-schweiz.com
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (Pottenstein Golfplatz)"
+    url: https://module.tourinfra.com/fraenkische-schweiz/details.php?id=88586
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03737'
     name: Obertrubach
@@ -5334,6 +5774,11 @@ gebiete:
     url: https://oberammergau.panomax.com/kolbensattel
   - name: 'Kloster Ettal'
     url: https://webcam.ettal.de/
+  loipengebuehr:
+    eur: 0.0
+    text: "keine Loipengebühr in den Ammergauer Alpen, nur Parkgebühren"
+    url: https://www.ammergauer-alpen.de/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03677'
     name: Oberammergau
@@ -5351,6 +5796,11 @@ gebiete:
   webcams:
   - name: 'Unterammergau, Blick zum Pürschling (foto-webcam.eu)'
     url: https://www.foto-webcam.eu/webcam/unterammergau/
+  loipengebuehr:
+    eur: 0.0
+    text: "keine Loipengebühr in den Ammergauer Alpen, nur Parkgebühren"
+    url: https://www.ammergauer-alpen.de/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03677'
     name: Oberammergau
@@ -5364,6 +5814,11 @@ gebiete:
   lat: 47.683
   lon: 11.025
   tourist_url: https://www.ammergauer-alpen.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine Loipengebühr in den Ammergauer Alpen, nur Parkgebühren"
+    url: https://www.ammergauer-alpen.de/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00318'
     name: Bayersoien, Bad
@@ -5423,6 +5878,11 @@ gebiete:
   lat: 47.735
   lon: 11.86
   tourist_url: https://www.loipenportal.de/tegernsee-schliersee
+  loipengebuehr:
+    eur: null
+    text: "Spitzingsee: Loipen kostenlos, Parken kostenpflichtig; Schliersee und Hausham ohne Angabe"
+    url: https://www.spitzingsee-schliersee.de/loipen-spitzingsee/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06295'
     name: Miesbach (Kläranlage)
@@ -5731,6 +6191,11 @@ gebiete:
   lat: 47.9
   lon: 8.1
   tourist_url: https://www.hochschwarzwald.de/erleben/winter-aktivitaeten/langlauf
+  loipengebuehr:
+    eur: null
+    text: "Thurnerspur kostenlos (Spende erwünscht); übrige Loipen ohne Angabe"
+    url: https://www.thurnerspur.de/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '00684'
     name: Breitnau
@@ -5744,6 +6209,11 @@ gebiete:
   lat: 48.14
   lon: 8.2
   tourist_url: https://www.loipenportal.de/schwarzwald
+  loipengebuehr:
+    eur: null
+    text: "freiwilliger Loipenbeitrag in Schonach und Schönwald: Tag 3 €, Woche 10 €, Saison 20 €"
+    url: https://www.schonach.de/freizeit+_+aktiv/sport+_+aktiv+-+winter/loipenbeitrag
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '07363'
     name: Vöhrenbach-Urach
@@ -6289,6 +6759,11 @@ gebiete:
   lat: 47.8768
   lon: 11.6963
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende: 2 €, Hartpenninger Loipe 4 €"
+    url: https://www.holzkirchen.de/de/Erleben/Aktiv-in-Holzkirchen/Loipen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02319'
     name: Holzkirchen
@@ -6370,6 +6845,11 @@ gebiete:
   lat: 50.375
   lon: 11.626
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 5 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59215
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06338'
     name: Steben, Bad
@@ -6382,6 +6862,11 @@ gebiete:
   lat: 50.347
   lon: 11.554
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (1 von 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97359
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06338'
     name: Steben, Bad
@@ -6394,6 +6879,11 @@ gebiete:
   lat: 50.221
   lon: 11.674
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 5 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97368
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02119'
     name: Helmbrechts
@@ -6406,6 +6896,11 @@ gebiete:
   lat: 50.376
   lon: 11.667
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (Badeteichloipe)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=59371
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06338'
     name: Steben, Bad
@@ -6418,6 +6913,11 @@ gebiete:
   lat: 50.239
   lon: 11.437
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (Radspitz-Skating-Loipe)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97406
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04865'
     name: Steinwiesen
@@ -6430,6 +6930,11 @@ gebiete:
   lat: 50.341
   lon: 11.68
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97167
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04607'
     name: Naila-Lippertsgrün
@@ -6442,6 +6947,11 @@ gebiete:
   lat: 50.373
   lon: 11.5
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97529
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04865'
     name: Steinwiesen
@@ -6454,6 +6964,11 @@ gebiete:
   lat: 50.231
   lon: 11.562
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 6 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=382619
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04000'
     name: Presseck
@@ -6466,6 +6981,11 @@ gebiete:
   lat: 50.381
   lon: 11.317
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97538
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '07421'
     name: Föritztal-Neuhaus-Schierschnitz
@@ -6478,6 +6998,11 @@ gebiete:
   lat: 50.276
   lon: 11.648
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (5 von 7 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97637
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04607'
     name: Naila-Lippertsgrün
@@ -6490,6 +7015,11 @@ gebiete:
   lat: 50.328
   lon: 11.751
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97655
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '04607'
     name: Naila-Lippertsgrün
@@ -6502,6 +7032,11 @@ gebiete:
   lat: 50.449
   lon: 11.357
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 3 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97270
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03080'
     name: Ludwigsstadt
@@ -6514,6 +7049,11 @@ gebiete:
   lat: 50.449
   lon: 11.372
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (1 von 2 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97659
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03080'
     name: Ludwigsstadt
@@ -6526,6 +7066,11 @@ gebiete:
   lat: 50.395
   lon: 11.386
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 4 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=97306
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '05017'
     name: Teuschnitz
@@ -6538,6 +7083,11 @@ gebiete:
   lat: 50.231
   lon: 11.648
   tourist_url: https://www.frankenwald-tourismus.de
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: laut tourinfra kostenfrei (allen 5 Loipen)"
+    url: https://module.tourinfra.com/frankenwald-tourismus/details.php?id=150422
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02119'
     name: Helmbrechts
@@ -6564,6 +7114,11 @@ gebiete:
   lat: 50.703
   lon: 10.699
   tourist_url: https://www.loipenportal.de/thueringerwald
+  loipengebuehr:
+    eur: null
+    text: "touristische Loipe am Wintersportzentrum: Tagesticket 5 €, Saison 50 €, bis 14 Jahre frei; übrige Loipen ohne Angabe"
+    url: https://thueringen.tourismusnetzwerk.info/2026/12/21/oberhof-oeffnet-die-spur-fuer-langlaufgaeste/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '01408'
     name: Frankenhain/Lütsche
@@ -6708,6 +7263,11 @@ gebiete:
   lat: 51.164
   lon: 8.432
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 10.0
+    text: "Skilanglaufzentrum Westfeld-Ohlenbach: Tageskarte 10 €, 2 Tage 18 € (Winter 2026/27)"
+    url: https://www.skilanglaufzentrum.de/offnungszeiten-preise/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6720,6 +7280,11 @@ gebiete:
   lat: 51.212
   lon: 8.381
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6732,6 +7297,11 @@ gebiete:
   lat: 51.13
   lon: 8.444
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6760,6 +7330,11 @@ gebiete:
   lat: 51.079
   lon: 8.037
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02744'
     name: Kreuztal-Eichen
@@ -6785,6 +7360,11 @@ gebiete:
   lat: 51.36
   lon: 8.563
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06303'
     name: Willingen/Hochsauerland
@@ -6797,6 +7377,11 @@ gebiete:
   lat: 51.188
   lon: 8.464
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6809,6 +7394,11 @@ gebiete:
   lat: 51.196
   lon: 8.502
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6821,6 +7411,11 @@ gebiete:
   lat: 51.156
   lon: 8.459
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6833,6 +7428,11 @@ gebiete:
   lat: 51.128
   lon: 8.533
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6845,6 +7445,11 @@ gebiete:
   lat: 51.21
   lon: 8.613
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '03215'
     name: Medebach-Berge
@@ -6857,6 +7462,11 @@ gebiete:
   lat: 51.267
   lon: 8.598
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06303'
     name: Willingen/Hochsauerland
@@ -6869,6 +7479,11 @@ gebiete:
   lat: 51.258
   lon: 8.571
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '06303'
     name: Willingen/Hochsauerland
@@ -6881,6 +7496,11 @@ gebiete:
   lat: 51.173
   lon: 8.482
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '02483'
     name: Kahler Asten
@@ -6893,6 +7513,11 @@ gebiete:
   lat: 51.104
   lon: 8.353
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '01283'
     name: Erndtebrück-Birkelbach
@@ -6905,6 +7530,11 @@ gebiete:
   lat: 51.086
   lon: 8.217
   tourist_url: https://www.loipenportal.de/sauerland
+  loipengebuehr:
+    eur: 5.0
+    text: "Tagesticket 5 € für die Loipen der Wintersport-Arena Sauerland (gilt nicht in Westfeld), Saison 30 €, bis 18 Jahre frei"
+    url: https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '01283'
     name: Erndtebrück-Birkelbach
@@ -6932,6 +7562,11 @@ gebiete:
   lon: 10.09
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -6945,6 +7580,11 @@ gebiete:
   lon: 10.04
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -6958,6 +7598,11 @@ gebiete:
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -6971,6 +7616,11 @@ gebiete:
   lon: 9.98
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -6984,6 +7634,11 @@ gebiete:
   lon: 9.9
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -6997,6 +7652,11 @@ gebiete:
   lon: 9.92
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '16906'
     name: Gaschurn
@@ -7010,6 +7670,11 @@ gebiete:
   lon: 9.86
   tourist_url: https://www.montafon.at/de/weitere-erlebnisse/langlaufen
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: im Montafon sind alle Loipen kostenfrei"
+    url: https://www.montafon.at/langlaufen
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '14115'
     name: Brand
@@ -7024,6 +7689,11 @@ gebiete:
   lon: 9.89
   tourist_url: https://www.damuels.at
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  loipengebuehr:
+    eur: 0.0
+    text: "keine: Nutzung der Loipen für alle kostenfrei"
+    url: https://www.damuels.at/de/winter/langlaufen.html
+    geprueft_am: 2026-12-23
   wetterstation:
     id: '11116'
     name: Laterns-Gapfohl

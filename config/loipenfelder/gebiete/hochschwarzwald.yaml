@@ -8,3 +8,16 @@ gebiet:
   url: https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30
   geprueft_am: '2026-12-09'
   hinweis: Detailseiten der Loipen auf hochschwarzwald.de
+# Parken, nachgelesen am 23.12.2026
+quellen:
+  hochschwarzwald:
+    biathlonanlage-nordic-arena-notschrei-17-375-km-6708521448:
+      parkgebuehr: [{gilt_fuer: alle, text: '5 € je Tag, für Mitglieder des Loipenvereins kostenlos', url: 'https://www.notschrei-loipe.de/notschrei-verein-mitglied-werden.html', geprueft_am: '2026-12-23'}]
+    notschreiloipe-schauinslandspur-62-171-km-e54861dd40:
+      parkgebuehr: [{gilt_fuer: alle, text: '5 € je Tag, für Mitglieder des Loipenvereins kostenlos', url: 'https://www.notschrei-loipe.de/notschrei-verein-mitglied-werden.html', geprueft_am: '2026-12-23'}]
+    fernskiwanderweg-etappe-3-martinskapelle-brend-2b4959bf0d:
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € (Wanderparkplätze Martinskapelle)', url: 'https://www.loipenberichte.de/schwarzwald/berichte/martinskapelle-ging-erstaunlich-gut', geprueft_am: '2026-12-23'}]
+    flutlichtstrecke-583197e0d6:
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € (Wanderparkplätze Martinskapelle)', url: 'https://www.loipenberichte.de/schwarzwald/berichte/martinskapelle-ging-erstaunlich-gut', geprueft_am: '2026-12-23'}]
+    panoramaloipe-martinskapelle-50cd0bd614:
+      parkgebuehr: [{gilt_fuer: alle, text: '3 € (Wanderparkplätze Martinskapelle)', url: 'https://www.loipenberichte.de/schwarzwald/berichte/martinskapelle-ging-erstaunlich-gut', geprueft_am: '2026-12-23'}]

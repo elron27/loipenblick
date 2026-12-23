@@ -1,0 +1,8 @@
+# Höhenloipen Sunnbüel, nachgelesen am 23.12.2026: "Mittelbach: eine harmonisch verlaufende Runde", Übungsplatz Wintertäli
+# "leicht erreichbar und ideal für die ersten Schritte".
+quellen:
+  myswitzerland:
+    'mys_405_Mittelbach Klassisch (gelb)': {rundkurs: true, url: 'https://www.sunnbuel.ch/langlauf', geprueft_am: '2026-12-23'}
+    'mys_405_Mittelbach Skating (gelb)': {rundkurs: true, url: 'https://www.sunnbuel.ch/langlauf', geprueft_am: '2026-12-23'}
+    'mys_405_Wintertäli Übungsplatz Klassisch (blau)': {schwierigkeit: leicht, url: 'https://www.sunnbuel.ch/langlauf', geprueft_am: '2026-12-23'}
+    'mys_405_Wintertäli Übungsplatz Skating (blau)': {schwierigkeit: leicht, url: 'https://www.sunnbuel.ch/langlauf', geprueft_am: '2026-12-23'}
