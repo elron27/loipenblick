@@ -38,13 +38,15 @@ if (!$arten) {
     abo_antwort(400, 'Kein Ereignis gewählt', 'Bitte wähle, wann du eine Nachricht bekommen möchtest.');
 }
 
-$ip = $_SERVER['REMOTE_ADDR'] ?? '';
-if (!abo_limit('ip', $ip, ABO_LIMIT_IP, 3600)) {
+if (!abo_limit('ip', abo_adresse(), ABO_LIMIT_IP, 3600)) {
     abo_antwort(429, 'Zu viele Anfragen', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 if (!abo_limit('mail', strtolower($email), ABO_LIMIT_MAIL, 86400)) {
     // Gleiche Antwort wie bei Erfolg: verraet nicht, ob die Adresse schon angefragt wurde.
     abo_antwort(200, $erfolg_titel, $erfolg_text);
+}
+if (!abo_limit('gesamt', '', ABO_LIMIT_GESAMT, 86400)) {
+    abo_antwort(429, 'Gerade zu viele Anmeldungen', 'Bitte versuche es morgen noch einmal.');
 }
 
 $token = abo_versiegeln(['e' => $email, 'z' => $ziele, 'a' => $arten, 't' => time()]);

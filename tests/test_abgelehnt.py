@@ -22,7 +22,7 @@ from loipen.generator.abo import ziele
 from loipen.generator.daten import baue
 from loipen.konfig import (CONFIG_DIR, ERLAUBNIS, abgelehnte_quellen, abgleichen, ausgeblendet, lade_und_abgleichen,
                            lade_yaml, nur_test_quellen, pruefe)
-from loipen.models import Quelle
+from loipen.models import Gebiet, Loipe, Quelle
 from loipen.worker.__main__ import ohne_ausgeblendete
 from tests.helpers import lade_alle_fixtures
 from tests.test_plausibel import JETZT, Welt, loipen_nach_name
@@ -268,3 +268,16 @@ def test_b30_kontaktliste_und_checkliste_nennen_die_absage():
     assert "abgelehnt" in checkliste and "Achensee" in checkliste
     assert "abgelehnt am 10.12.2026" in kontakt and "Sphäre" in kontakt
 
+
+@pytest.mark.req("B30", ak=5)
+def test_loipen_aus_nur_test_quellen_stehen_nicht_in_den_abo_zielen(session):
+    """22.12.2026: ziele.php liess nur abgelehnte Quellen weg; Loipen aus nur_test-Quellen waren abonnierbar."""
+    lade_und_abgleichen(session)
+    gebiet = session.scalar(select(Gebiet).where(Gebiet.slug == "kreuth"))
+    quellen = {k: session.scalar(select(Quelle).where(Quelle.key == k)) for k in ("tegernsee", "bayrischzell")}
+    for k, erlaubnis in (("tegernsee", "liegt_vor"), ("bayrischzell", "nur_test")):
+        quellen[k].config = {**(quellen[k].config or {}), "erlaubnis": erlaubnis}
+        session.add(Loipe(quelle=quellen[k], gebiet=gebiet, source_key="t", name=f"Runde {k}", source_url="https://x"))
+    session.flush()
+    namen = " ".join(ziele(session).values())
+    assert "Runde tegernsee" in namen and "Runde bayrischzell" not in namen

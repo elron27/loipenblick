@@ -26,7 +26,7 @@ if (!preg_match('/^[a-f0-9]{16}$/', $id) || !isset(MELDUNG_GRUENDE[$grund])) {
     abo_antwort(400, 'Bitte Grund wählen', 'Bitte wähle aus, was an der Meldung nicht stimmt.');
 }
 $text = mb_substr(meldung_text_saeubern((string)($_POST['text'] ?? '')), 0, MELDUNG_TEXT_MAX);
-if (!abo_limit('beanstanden', gmdate('Y-m-d') . meldung_adresse(), BEANSTANDUNG_LIMIT_IP, 3600)) {
+if (!abo_limit('beanstanden', gmdate('Y-m-d') . abo_adresse(), BEANSTANDUNG_LIMIT_IP, 3600)) {
     abo_antwort(429, 'Zu viele Hinweise', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 $anschluss = meldung_anschluss();
@@ -39,6 +39,7 @@ $m = meldungen_bearbeiten(function (array $liste) use ($id, $anschluss) {
                 // Ausgeblendet bis zur Pruefung, auch wenn sie vorher freigegeben war
                 if (count(array_unique(array_map(fn($b) => $b['a'], $liste[$i]['b']))) >= BEANSTANDUNG_AUSBLENDEN) {
                     $liste[$i]['frei'] = false;
+                    $liste[$i]['zu'] = true;  // bleibt, auch wenn die Anschluss-Hashes nach 24 h geloescht sind
                 }
             }
             return [$liste, $liste[$i]];

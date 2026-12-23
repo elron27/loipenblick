@@ -51,6 +51,8 @@ LISTE = "/aktivitaeten/sport/langlaufen/loipen"
 TOTE_DETAILS_TAGE = 7
 OFFEN_FILTER = "addressbaseOpened%5B209%5D%5B%5D=OPEN"
 # Eintraege der Karte, die keine Loipen sind (Skischulen, Verleih, Geschaefte)
+# Zeigt die gefilterte Liste praktisch alles, wirkt der Filter nicht mehr: dann waeren alle Loipen faelschlich "offen"
+FILTER_VERDACHT_AB, FILTER_VERDACHT_ANTEIL = 20, 0.98
 KEINE_LOIPE = re.compile(r"schule|rental|store|verleih|shop|sport mit style", re.I)
 
 TECHNIK = {
@@ -266,6 +268,14 @@ class TirolAtAdapter:
         offen_seite = fetcher.get(f"{liste_url}?{config.get('offen_filter', OFFEN_FILTER)}")
         alle = marker(liste)
         offen = {m["ident"] for m in marker(offen_seite)}
+        kennungen = {m["ident"] for m in alle if m.get("ident")}
+        filter_defekt = (len(kennungen) >= FILTER_VERDACHT_AB
+                         and len(offen & kennungen) >= FILTER_VERDACHT_ANTEIL * len(kennungen))
+        if filter_defekt:
+            ergebnis.vollstaendig = False  # B28: der letzte bekannte Zustand bleibt stehen
+            ergebnis.warnungen.append(
+                f"Filter für geöffnete Loipen wirkt nicht ({len(offen & kennungen)} von {len(kennungen)} offen), "
+                "Status nicht übernommen")
         # Listeneintraege: erste Seite der Gesamtliste und alle Seiten der geoeffneten Loipen
         aus_liste = {**listen_daten(liste), **listen_daten(offen_seite)}
         seite, weitere = offen_seite, int(config.get("offen_seiten_max", 20)) - 1
@@ -312,6 +322,8 @@ class TirolAtAdapter:
             ist_offen = m["ident"] in offen
             d.status = Status.OFFEN if ist_offen else Status.GESCHLOSSEN
             d.status_rohtext = "tirol.at: geöffnet" if ist_offen else "tirol.at: nicht als geöffnet gemeldet"
+            if filter_defekt:
+                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter für geöffnete Loipen wirkt nicht"
             self._liste(d, aus_liste.get(m["ident"]))
             if config.get("verlauf_datei") and (v := gespeicherte_verlaeufe(config["verlauf_datei"]).get(m["ident"])):
                 d.verlauf = [tuple(p) for p in v]

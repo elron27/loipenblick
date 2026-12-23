@@ -212,14 +212,13 @@ def gleiche_ab(session: Session, cfg: AboKonfig, http: httpx.Client) -> Abgleich
 
 
 def meldung_als_push(m: dict) -> tuple[str, str]:
-    """Fehlermeldung eines Besuchers als Push an den Betreiber (N9). Text ist Besucher-Eingabe: nur anzeigen."""
+    """Fehlermeldung eines Besuchers als Push an den Betreiber (N9). Text und Adresse gehen nie ueber ntfy, sie
+    stehen nur in der Mail, die der Webspace schickt (so steht es auch in der Datenschutzerklaerung)."""
     name = str(m.get("name") or m.get("ziel") or "?")[:200]
     art = MELDE_ARTEN.get(str(m.get("art")), "Sonstiges")
     zeilen = [f"{name}: {art}"]
-    if m.get("text"):
-        zeilen.append(str(m["text"])[:500])
-    if m.get("kontakt"):
-        zeilen.append(f"Rückfragen an: {str(m['kontakt'])[:254]}")
+    if m.get("text") or m.get("kontakt"):
+        zeilen.append("Text und Kontakt stehen in der Mail.")
     zeilen.append("Status bleibt unverändert, bitte von Hand prüfen.")
     return f"Loipenblick: Meldung zu {name}", "\n".join(zeilen)
 
@@ -307,7 +306,7 @@ def smtp_versand(cfg: AboKonfig) -> Callable[[list[EmailMessage]], list[Exceptio
                 try:
                     server.send_message(m)
                     ergebnisse.append(None)
-                except smtplib.SMTPException as ex:  # eine abgelehnte Adresse stoppt die anderen nicht
+                except Exception as ex:  # eine abgelehnte oder ungueltige Adresse stoppt die anderen nicht
                     ergebnisse.append(ex)
         return ergebnisse
 

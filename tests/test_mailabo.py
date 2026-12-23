@@ -195,14 +195,15 @@ def test_n9_meldung_geht_als_push_und_aendert_keinen_status(session):
     session.add(Zustand(loipe=loipe, status="offen", abgerufen_at=T0, zuletzt_bestaetigt_at=T0))
     session.flush()
     meldung = {"typ": "meldung", "ziel": f"l:{loipe.id}", "name": "Testloipe (Bayrischzell)", "art": "geschlossen",
-               "text": "Seit gestern gesperrt, Forstarbeiten", "kontakt": "", "zeit": "2026-12-20T08:00:00+00:00"}
+               "text": "Seit gestern gesperrt, Forstarbeiten", "kontakt": "gast@example.org", "zeit": "2026-12-20T08:00:00+00:00"}
     pushes = []
     http = httpx.Client(transport=httpx.MockTransport(Webspace([meldung])))
     abgleich, _ = mailabo.lauf_abo(factory(session), CFG, [], lambda t, x: pushes.append((t, x)), http=http,
                                    versand=lambda m: [])
     assert len(abgleich.meldungen) == 1
     assert pushes[0][0] == "Loipenblick: Meldung zu Testloipe (Bayrischzell)"
-    assert "in Wirklichkeit geschlossen" in pushes[0][1] and "Forstarbeiten" in pushes[0][1]
+    assert "in Wirklichkeit geschlossen" in pushes[0][1] and "in der Mail" in pushes[0][1]
+    assert "Forstarbeiten" not in pushes[0][1] and "gast@" not in pushes[0][1]  # Freitext und Adresse nie ueber ntfy
     assert [z.status for z in session.scalars(select(Zustand).where(Zustand.loipe_id == loipe.id))] == ["offen"]
 
 

@@ -48,7 +48,7 @@ $grund = meldung_text_pruefen($text);
 if ($grund !== null) {
     abo_antwort(400, 'So können wir das nicht zeigen', $grund . ' Bitte nur beschreiben, wie die Loipe war.');
 }
-if (!abo_limit('meldung', gmdate('Y-m-d') . meldung_adresse(), MELDUNG_LIMIT_IP, 3600)) {
+if (!abo_limit('meldung', gmdate('Y-m-d') . abo_adresse(), MELDUNG_LIMIT_IP, 3600)) {
     abo_antwort(429, 'Zu viele Meldungen', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 
