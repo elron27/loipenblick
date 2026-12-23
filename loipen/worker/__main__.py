@@ -31,6 +31,7 @@ from loipen.ereignisse import (
 from loipen.fetcher import HoeflicherFetcher
 from loipen.generator import abo as abo_vorlage
 from loipen.generator import zaehler as zaehler_vorlage
+from loipen.generator.daten import sichtbar
 from loipen.mailabo import AboKonfig, lauf_abo, smtp_versand
 from loipen.konfig import ausgeblendet, lade_und_abgleichen, lade_yaml
 from loipen.models import Quelle, utcnow
@@ -73,6 +74,7 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
     with session_scope() as session:
         # Konfiguration bei jedem Lauf neu lesen: neue Quellen ohne Neustart (P2)
         lade_und_abgleichen(session, Path(settings.config_dir))
+        session.commit()
         quellen = session.scalars(select(Quelle).where(Quelle.enabled)).all()
         for quelle in quellen:
             if nur_faellige and not ist_faellig(nur_faellige, quelle.config.get("zeitplan"), quelle.last_run_at) \
@@ -80,30 +82,43 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
                 continue
             if quelle.config.get("erlaubnis") == "abgelehnt":  # B30: doppelt abgesichert, enabled ist schon aus
                 continue
-            log.info("Quelle %s wird abgerufen", quelle.key)
-            ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
-            ereignisse += ergebnis.ereignisse
+            key = quelle.key
+            log.info("Quelle %s wird abgerufen", key)
+            try:  # jede Quelle fuer sich festschreiben: ein Fehler oder Neustart kostet nie die anderen
+                ergebnis = rufe_quelle_ab(session, quelle, abrufer or fetcher())
+                session.commit()
+            except Exception:
+                session.rollback()
+                log.exception("Quelle %s nicht gespeichert", key)
+                quellen_fehler += 1
+                continue
+            if sichtbar(quelle, oeffentlich=True):  # B30 AK 5: nur_test-Quellen melden nichts nach aussen
+                ereignisse += ergebnis.ereignisse
             quellen_fehler += 1 if ergebnis.fehler else 0
             if ergebnis.waechter:  # B26 statt der alten Meldung bei jedem Statuswechsel
                 waechter.append(ergebnis.waechter)
             log.info(
                 "Quelle %s: %d Loipen, %d neue Zustaende%s",
-                quelle.key, ergebnis.gefunden, ergebnis.neu,
+                key, ergebnis.gefunden, ergebnis.neu,
                 f", Fehler: {ergebnis.fehler}" if ergebnis.fehler else "",
             )
         sammler.phase("abruf")
         try:
             wetter = aktualisiere_wetter(session, abrufer or fetcher())
+            session.commit()
             log.info("Wetter: %d Messwerte, %d Vorhersagewerte", wetter.messungen, wetter.vorhersagen)
             for w in wetter.warnungen:
                 log.warning("Wetter: %s", w)
         except Exception:  # Wetter darf den Lauf nie verhindern
+            session.rollback()
             log.exception("Wetter-Aktualisierung fehlgeschlagen")
         try:  # D19 AK 10: mittags Weissanteil der ausgesuchten Webcams, nur als Indiz
             n = webcam.aktualisiere(session, abrufer or fetcher(), datetime.now(timezone.utc))
+            session.commit()
             if n:
                 log.info("Webcams: %d ausgewertet", n)
         except Exception:
+            session.rollback()
             log.exception("Webcam-Auswertung fehlgeschlagen")
         if abrufer is None:  # P40/P39: OpenStreetMap einmal pro Woche je Region, eigener Fetcher mit langem Zeitlimit
             try:
@@ -111,11 +126,13 @@ def _lauf(nur_faellige, abrufer, sender, sammler, neue_mitnehmen=False) -> None:
                                                 umleitung=settings.umleitung)
                 try:
                     o = osm.aktualisiere(session, osm_fetcher)
+                    session.commit()
                 finally:
                     osm_fetcher.close()
                 if o.abgerufen or o.fehler:
                     log.info("OpenStreetMap: %d Regionen aktualisiert, %d Fehler", len(o.abgerufen), len(o.fehler))
             except Exception:
+                session.rollback()
                 log.exception("OpenStreetMap-Aktualisierung fehlgeschlagen")
         sammler.phase("wetter")
         unplausibel: set[int] = set()

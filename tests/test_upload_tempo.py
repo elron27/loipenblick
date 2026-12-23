@@ -175,3 +175,154 @@ def test_vorhersage_alle_gebiete_kommen_nach_mehreren_laeufen_dran(session):
         session.flush()
     erwartet = {g.id for g in gebiete if gebiet_position(g)}
     assert gesehen == erwartet
+
+
+class Gezaehlt(Aufzeichnung):
+    """Merkt sich, welche Ordner aufgelistet wurden (None = alles)."""
+
+    listen: list = []
+
+    def dateien(self, ordner=None):
+        Gezaehlt.listen.append(ordner)
+        return super().dateien(ordner)
+
+
+@pytest.mark.req("B21")
+def test_upload_listet_nur_einmal_am_tag_alles_auf(tmp_path):
+    """22.12.2026: 26 Minuten je Upload, weil rund 3.000 Ordner zweimal einzeln aufgelistet wurden."""
+    _seite(tmp_path / "site")
+    ziel = Gezaehlt(tmp_path / "ziel")
+    Gezaehlt.listen = []
+    lade_hoch(tmp_path / "site", ziel, uhr=lambda: 1000)
+    assert Gezaehlt.listen == [None]  # erster Upload: einmal vollstaendig, nicht zweimal
+    (tmp_path / "site" / "g1" / "index.html").write_text("neu")
+    (tmp_path / "site" / "g2" / "index.html").unlink()
+    (tmp_path / "ziel" / "g3" / ".tmp-index.html").write_text("Rest")
+    erg = lade_hoch(tmp_path / "site", ziel, uhr=lambda: 1000 + 3600)
+    assert Gezaehlt.listen[1:] == [("daten", "strecken", "statistik")]
+    assert erg.hochgeladen == ["g1/index.html"] and erg.geloescht == ["g2/index.html"]
+    assert (tmp_path / "ziel" / "g1" / "index.html").read_text() == "neu"
+    assert not (tmp_path / "ziel" / "g2" / "index.html").exists()
+    lade_hoch(tmp_path / "site", ziel, uhr=lambda: 1000 + 25 * 3600)
+    assert Gezaehlt.listen[2:] == [None]
+    assert not (tmp_path / "ziel" / "g3" / ".tmp-index.html").exists()  # Reste raeumt die volle Liste weg
+
+
+@pytest.mark.req("B21")
+def test_nach_abbruch_wird_eine_zurueckgenommene_aenderung_wieder_geschrieben(tmp_path):
+    _seite(tmp_path / "site", n=3)
+    seite, server = tmp_path / "site" / "g1" / "index.html", tmp_path / "ziel" / "g1" / "index.html"
+    lade_hoch(tmp_path / "site", OrdnerZiel(tmp_path / "ziel"))
+    alt = seite.read_text()
+
+    class BrichtVorDemEinstiegAb(OrdnerZiel):
+        def benenne(self, von, nach):
+            if nach == "sw.js":
+                raise ConnectionError("abgerissen")
+            super().benenne(von, nach)
+
+    seite.write_text("neu")
+    (tmp_path / "site" / "sw.js").write_text("// neu")
+    with pytest.raises(ConnectionError):
+        lade_hoch(tmp_path / "site", BrichtVorDemEinstiegAb(tmp_path / "ziel"))
+    assert server.read_text() == "neu"
+    seite.write_text(alt)
+    lade_hoch(tmp_path / "site", OrdnerZiel(tmp_path / "ziel"))
+    assert server.read_text() == alt
+
+
+@pytest.mark.req("B21")
+def test_zweiter_versuch_mit_gleichem_stand_behaelt_den_vorgaenger(tmp_path):
+    _seite(tmp_path / "site", n=1)
+    ziel = OrdnerZiel(tmp_path / "ziel")
+    lade_hoch(tmp_path / "site", ziel)
+    site = tmp_path / "site"
+    (site / "daten" / "r.aaaaaaaaaaaa.json").unlink()
+    (site / "daten" / "r.bbbbbbbbbbbb.json").write_text("{}")
+    (site / "daten.json").write_text(json.dumps(
+        {"erzeugt": "y", "regionen": [{"slug": "r", "datei": "daten/r.bbbbbbbbbbbb.json"}]}))
+    lade_hoch(site, ziel)
+    lade_hoch(site, ziel)  # z. B. weil die Pruefung ueber die oeffentliche Adresse scheiterte
+    assert (tmp_path / "ziel" / "daten" / "r.aaaaaaaaaaaa.json").exists()
+
+
+@pytest.mark.req("B24")
+def test_abgeschalteter_teil_verschwindet_vom_server_daten_und_sperre_bleiben(tmp_path):
+    _seite(tmp_path / "site", n=1)
+    abo = tmp_path / "site" / "abo"
+    (abo / "daten").mkdir(parents=True)
+    for rel in ("anmelden.php", "einstellungen.php", ".htaccess", "daten/.htaccess"):
+        (abo / rel).write_text("x")
+    ziel = OrdnerZiel(tmp_path / "ziel")
+    lade_hoch(tmp_path / "site", ziel)
+    server = tmp_path / "ziel" / "abo"
+    (server / "daten" / "warteschlange.php").write_text("<?php exit; ?>")
+    import shutil
+    shutil.rmtree(abo)
+    lade_hoch(tmp_path / "site", ziel)
+    assert not (server / "anmelden.php").exists() and not (server / "einstellungen.php").exists()
+    assert (server / ".htaccess").exists() and (server / "daten" / ".htaccess").exists()
+    assert (server / "daten" / "warteschlange.php").exists()
+
+
+@pytest.mark.req("D11")
+def test_dwd_stationen_erst_nach_vier_stunden_und_mit_obergrenze(session):
+    from datetime import date
+
+    from loipen.wetter import MESSUNG_FRISCH_H, STATIONEN_MAX_JE_LAUF
+    lade_und_abgleichen(session)
+    zip_ = dwd_zip([(date(2026, 12, 9), 6, 26, 12.0)])
+
+    def dwd(jetzt):
+        f = WetterFetcher(zip_, json.dumps({"weather": []}))
+        aktualisiere_wetter(session, f, jetzt)
+        return [u for u in f.urls if "tageswerte_RR" in u]
+
+    alle = dwd(JETZT)
+    assert len(alle) == len(set(alle)) > STATIONEN_MAX_JE_LAUF
+    assert dwd(JETZT + timedelta(hours=1)) == []
+    gesehen, n = set(), 0
+    while len(gesehen) < len(alle):  # danach reihum, die aeltesten zuerst
+        teil = dwd(JETZT + timedelta(hours=MESSUNG_FRISCH_H, minutes=n))
+        assert 0 < len(teil) <= STATIONEN_MAX_JE_LAUF and not gesehen & set(teil)
+        gesehen |= set(teil)
+        n += 1
+
+
+@pytest.mark.req("B8")
+def test_ftps_umbenennen_verliert_die_alte_datei_nie():
+    """Ersetzt der Server beim Umbenennen nicht, weicht die alte Datei aus und kommt bei einem Fehler zurueck."""
+    import ftplib
+
+    from loipen.upload import FtpsZiel
+
+    class Server:
+        def __init__(self, dateien, kaputt=False):
+            self.dateien, self.kaputt = dateien, kaputt
+
+        def rename(self, von, nach):
+            if nach in self.dateien or (self.kaputt and von.endswith(".tmp-a.html")):
+                raise ftplib.error_perm("550")
+            self.dateien[nach] = self.dateien.pop(von)
+
+        def delete(self, rel):
+            if rel not in self.dateien:
+                raise ftplib.error_perm("550")
+            del self.dateien[rel]
+
+        def mlsd(self, pfad, facts=()):
+            if pfad != "web/daten":
+                raise ftplib.error_perm("550")
+            return iter([(".", {"type": "cdir"}), ("x.json", {"type": "file"})])
+
+    ziel = FtpsZiel.__new__(FtpsZiel)
+    ziel.pfad = "web"
+    ziel.ftp = Server({"web/a.html": "alt", "web/.tmp-a.html": "neu"})
+    ziel.benenne(".tmp-a.html", "a.html")
+    assert ziel.ftp.dateien == {"web/a.html": "neu"}
+    ziel.ftp = Server({"web/a.html": "alt", "web/.tmp-a.html": "neu"}, kaputt=True)
+    with pytest.raises(ftplib.error_perm):
+        ziel.benenne(".tmp-a.html", "a.html")
+    assert ziel.ftp.dateien["web/a.html"] == "alt"
+    ziel.loesche("gibt-es-nicht.html")  # schon weg: kein Fehler
+    assert ziel.dateien(("daten", "strecken")) == {"daten/x.json"}  # fehlende Ordner stoeren nicht

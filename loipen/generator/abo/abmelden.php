@@ -19,5 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         . '<input type="hidden" name="t" value="' . abo_h($t) . '"><button type="submit">Abmelden</button></form>');
 }
 
+abo_abgemeldet_merken($id);
 abo_warteschlange_anhaengen(['typ' => 'abgemeldet', 'id' => $id, 'zeit' => gmdate('c')]);
 abo_antwort(200, 'Abgemeldet', 'Du bekommst keine E-Mails mehr. Deine Adresse wird beim nächsten Lauf gelöscht.');

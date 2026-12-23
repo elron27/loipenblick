@@ -13,6 +13,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen.generator.daten import sichtbar
 from loipen.konfig import CONFIG_DIR, ausgeblendet, lade_yaml
 from loipen.mailabo import AboKonfig
 from loipen.models import Gebiet, Loipe
@@ -51,7 +52,7 @@ def php_array(d: dict[str, str]) -> str:
 def ziele(session: Session, config_dir: Path = CONFIG_DIR) -> dict[str, str]:
     """Was man abonnieren und melden kann. Ausgeblendete Gebiete und Loipen sowie abgelehnte Quellen
     fehlen (B30), damit keine Mail ueber sie verschickt wird. Abo-Mails gehen nach aussen, deshalb fehlen auch die
-    nur_test-Gebiete, in der Testversion ebenso (B30 AK 5)."""
+    nur_test-Gebiete und Loipen aus nur_test-Quellen, in der Testversion ebenso (B30 AK 5)."""
     gebiete_aus, loipen_aus = ausgeblendet(lade_yaml(config_dir / "gebiete.yaml"))
     z: dict[str, str] = {}
     for g in session.scalars(select(Gebiet).order_by(Gebiet.slug)):
@@ -59,7 +60,7 @@ def ziele(session: Session, config_dir: Path = CONFIG_DIR) -> dict[str, str]:
             z[f"g:{g.slug}"] = f"Alle Loipen im Gebiet {g.name}"
     for l in session.scalars(select(Loipe).where(Loipe.active).order_by(Loipe.id)):
         if (l.gebiet.slug in gebiete_aus or (l.gebiet.slug, l.name) in loipen_aus
-                or (l.quelle.config or {}).get("erlaubnis") == "abgelehnt"):
+                or not sichtbar(l.quelle, oeffentlich=True)):
             continue
         z[f"l:{l.id}"] = f"{l.name} ({l.gebiet.name})"
     return z
