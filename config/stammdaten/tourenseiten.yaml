@@ -1,0 +1,897 @@
+# D28: Einzelangaben (Schwierigkeit, Rundkurs, Laenge, Technik) von Tourenseiten der Tourismusregionen, von Hand nachgelesen (E-40, 23.12.2026).
+# Keine Texte, Bilder oder Strecken. intern: die Seite zeigt weder Hinweis noch Adresse,
+# die Adresse dient nur dazu, Aenderungen spaeter nachzuholen.
+herkunft: hand
+quellen:
+  isny:
+    lengersauloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/lengersauloipe
+      geprueft_am: '2026-12-23'
+    riedholzloipe-in-maierhoefen:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/riedholzloipe
+      geprueft_am: '2026-12-23'
+    rotmoosloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/rotmoosloipe
+      geprueft_am: '2026-12-23'
+    schweineburgloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/schweineburgloipe
+      geprueft_am: '2026-12-23'
+  leutkirch:
+    friesenhofen-adelegg-loipe-95-km:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/6-adelegg-loipe
+      geprueft_am: '2026-12-23'
+    hofs-ausnang-ausnanger-loipe:
+      schwierigkeit: leicht
+      laenge_km: 6.19
+      intern: true
+      url: https://www.allgaeu.de/touren/20-ausnanger-loipe
+      geprueft_am: '2026-12-23'
+    winterstetten-brennberg-panorama-loipe:
+      schwierigkeit: schwer
+      rundkurs: true
+      laenge_km: 7.42
+      intern: true
+      url: https://www.allgaeu.de/touren/5-brennberg-panorama-loipe
+      geprueft_am: '2026-12-23'
+    winterstetten-dorfrunde:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.allgaeu.de/touren/31-dorfrunde-winterstetten-klassisch
+      geprueft_am: '2026-12-23'
+    winterstetten-eschachtal-loipe-glasius-loipe-5-kilometer:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/41-eschachtal-loipe-5-kilometer
+      geprueft_am: '2026-12-23'
+    winterstetten-eschachtal-loipe-kreuzthal-10-kilometer:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/42-eschachtal-loipe-10-kilometer
+      geprueft_am: '2026-12-23'
+    herlazhofen-urlau-fetzach-loipe:
+      schwierigkeit: mittel
+      laenge_km: 6.78
+      intern: true
+      url: https://www.allgaeu.de/touren/9-fetzach-loipe
+      geprueft_am: '2026-12-23'
+    friesenhofen-fetzachmoos-loipe-65-km:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/7-fetzachmoos-loipe-friesenhofen
+      geprueft_am: '2026-12-23'
+    hofs-ausnang-flutlicht-loipe-ausnang:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/22-flutlicht-loipe-ausnang
+      geprueft_am: '2026-12-23'
+    engerazhofen-gallusblick-hoehen-loipe:
+      schwierigkeit: mittel
+      laenge_km: 5.53
+      intern: true
+      url: https://www.allgaeu.de/touren/16-gallusblick-hoehen-loipe
+      geprueft_am: '2026-12-23'
+    wuchzenhofen-kohlplatz-loipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      laenge_km: 5.23
+      intern: true
+      url: https://www.allgaeu.de/touren/17-kohlplatz-loipe-wuchzenhofen
+      geprueft_am: '2026-12-23'
+    herlazhofen-urlau-maerchenwald-loipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      laenge_km: 8.08
+      intern: true
+      url: https://www.allgaeu.de/touren/12-maerchenwald-loipe
+      geprueft_am: '2026-12-23'
+    engerazhofen-muehlbach-loipe-grosse-runde:
+      schwierigkeit: schwer
+      laenge_km: 7.71
+      intern: true
+      url: https://www.allgaeu.de/touren/151-muehlbach-loipe-grosse-runde
+      geprueft_am: '2026-12-23'
+    engerazhofen-muehlbach-loipe-kleine-runde:
+      schwierigkeit: leicht
+      laenge_km: 2.95
+      intern: true
+      url: https://www.allgaeu.de/touren/152-muehlbach-loipe-kleine-runde
+      geprueft_am: '2026-12-23'
+    hofs-ausnang-skating-loipe-ausnang:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/21-skating-loipe-ausnang
+      geprueft_am: '2026-12-23'
+    herlazhofen-urlau-skating-runde-herlazhofen:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.allgaeu.de/touren/14-skating-runde-herlazhofen-nur-bei-guten-schneeverhaeltnissen
+      geprueft_am: '2026-12-23'
+    friesenhofen-sportplatzrunde-12-km:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.allgaeu.de/touren/23-flutlicht-loipe-friesenhofen
+      geprueft_am: '2026-12-23'
+    wuchzenhofen-steinbuehl-loipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      laenge_km: 7.28
+      intern: true
+      url: https://www.allgaeu.de/touren/18-steinbuehl-loipe-wuchzenhofen
+      geprueft_am: '2026-12-23'
+  alpenwelt-karwendel:
+    a-langlaufen-auf-der-genussloipe-bei-kruen:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-genussloipe-bei-kruen
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-hofgartenloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-hofgartenloipe
+      geprueft_am: '2026-12-23'
+    a-loipe-zwischen-klaiskaltenbrunn-gerold:
+      rundkurs: false
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-loipe-zwischen-klaiskaltenbrunn-gerold
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-panoramaloipe-bei-kruen:
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-panoramaloipe-bei-kruen
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-sonnenloipe-in-kruen:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-sonnenloipe-in-kruen
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-genussloipe-in-wallgau:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-genussloipe-in-wallgau
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-isarloipe-bei-wallgau:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-isarloipe-bei-wallgau
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-kanadaloipe-in-wallgau:
+      schwierigkeit: mittel
+      rundkurs: false
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-kanadaloipe-in-wallgau
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-magdalena-neuner-loipe-in-wallgau:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-magdalena-neuner-loipe-in-wallgau
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-panoramaloipe-in-wallgau:
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-panoramaloipe-in-wallgau
+      geprueft_am: '2026-12-23'
+    a-langlaufen-auf-der-sonnenloipe-in-wallgau:
+      rundkurs: true
+      intern: true
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-sonnenloipe-in-wallgau
+      geprueft_am: '2026-12-23'
+  lenggries:
+    fall-vorderri:
+      rundkurs: false
+      intern: true
+      url: https://www.lenggries.de/touren/klassische-loipe-fall-vorderriss-8km
+      geprueft_am: '2026-12-23'
+    hinterri-eng:
+      rundkurs: false
+      intern: true
+      url: https://www.lenggries.de/touren/klassische-loipe-hinterriss-eng-13-km
+      geprueft_am: '2026-12-23'
+    lenggries-schlegldorf:
+      rundkurs: true
+      intern: true
+      url: https://www.lenggries.de/touren/skating-loipe-lenggries-schlegldorf-8km
+      geprueft_am: '2026-12-23'
+    lenggries-schlegldorf-arzbach:
+      rundkurs: true
+      intern: true
+      url: https://www.lenggries.de/touren/klassische-loipe-lenggries-schlegldorf-arzbach-15km
+      geprueft_am: '2026-12-23'
+    lenggries-schwarzenbachtal:
+      rundkurs: true
+      intern: true
+      url: https://www.lenggries.de/touren/skating-loipe-lenggries-schwarzenbachtal
+      geprueft_am: '2026-12-23'
+    vorderri-wallgau:
+      rundkurs: false
+      intern: true
+      url: https://www.lenggries.de/touren/klassische-und-skating-loipe-vorderriss-wallgau-9-km
+      geprueft_am: '2026-12-23'
+  hoernerdoerfer:
+    balderschwang-dorfloipe-balderschwang:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/dorfloipe-langlaufen-in-balderschwang
+      geprueft_am: '2026-12-23'
+    balderschwang-grenzland-loipe-nach-hittisau:
+      schwierigkeit: schwer
+      intern: true
+      url: https://www.allgaeu.de/touren/grenzland-loipe-balderschwang-nach-hittisau
+      geprueft_am: '2026-12-23'
+    balderschwang-waeldle-loipe:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/waeldle-loipe-langlaufen-in-balderschwang
+      geprueft_am: '2026-12-23'
+    fischen-berger-loipe:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/berger-loipe-langlaufen-in-fischen
+      geprueft_am: '2026-12-23'
+    ofterschwang-dorfloipe-ofterschwang:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/dorfloipe-ofterschwang
+      geprueft_am: '2026-12-23'
+    fischen-flutlichtloipe-am-sportplatz:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/beschneite-flutlichtloipe-am-sportplatz-langlaufen-in-fischen
+      geprueft_am: '2026-12-23'
+    fischen-gruener-weg-loipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/gruener-weg-loipe-langlaufen-in-fischen
+      geprueft_am: '2026-12-23'
+    ofterschwang-sonnenalp-loipe:
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/sonnenalp-loipe-ofterschwang
+      geprueft_am: '2026-12-23'
+    fischen-verbindungsloipe-fischen-untermuehleggbolsterlang:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/verbindungsloipe-fischen-nach-bolsterlang-untermuehlegg
+      geprueft_am: '2026-12-23'
+    ofterschwang-verbindungsloipe-ofterschwang-bolsterlang:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.allgaeu.de/touren/verbindungsloipe-ofterschwang-bolsterlang
+      geprueft_am: '2026-12-23'
+    bolsterlang-verbindungsloipe-sonderdorf-obermaiselstein:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/verbindungsloipe-sonderdorf-obermaiselstein
+      geprueft_am: '2026-12-23'
+    fischen-weidach-loipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.allgaeu.de/touren/weidach-loipe-langlaufen-in-fischen
+      geprueft_am: '2026-12-23'
+  loipenportal:
+    '25751':
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/verbindungsloipe-kalzhofer-l-schwarzenbachtal
+      geprueft_am: '2026-12-23'
+    '25750':
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.allgaeu.de/touren/verbindungsloipe-kalzhofer-l-moosrunde
+      geprueft_am: '2026-12-23'
+  oberstdorf:
+    faistenoy-birgsau-e:
+      technik: klassisch
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/loipe-faistenoy-birgsau.html
+      geprueft_am: '2026-12-23'
+    nachtloipe-nordic-zentrum:
+      schwierigkeit: leicht
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/nachtloipe.html
+      geprueft_am: '2026-12-23'
+    nordic-zentrum-c:
+      schwierigkeit: schwer
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/wm-loipen.html
+      geprueft_am: '2026-12-23'
+    oberstdorf-rundkurs-b:
+      schwierigkeit: mittel
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/dorfloipe.html
+      geprueft_am: '2026-12-23'
+    otterrohr-a:
+      schwierigkeit: leicht
+      rundkurs: true
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/loipe-otterrohr.html
+      geprueft_am: '2026-12-23'
+    rohrmoos-g:
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/loipe-rohrmoos.html
+      geprueft_am: '2026-12-23'
+    spielmannsau-d:
+      schwierigkeit: schwer
+      rundkurs: false
+      technik: beides
+      intern: true
+      url: https://www.oberstdorf.de/winter/langlaufen/loipe-spielmannsau.html
+      geprueft_am: '2026-12-23'
+  fuessen:
+    f1:
+      schwierigkeit: leicht
+      rundkurs: true
+      laenge_km: 2.64
+      technik: beides
+      intern: true
+      url: https://www.allgaeu.de/touren/weidach-loipe-f1
+      geprueft_am: '2026-12-23'
+  pfronten:
+    talloipe-zur-fallmuehle:
+      schwierigkeit: schwer
+      rundkurs: false
+      intern: true
+      url: https://www.allgaeu.de/touren/talloipe-zur-fallmuehle
+      geprueft_am: '2026-12-23'
+  pfaffenwinkel:
+    langlaufloipe-rund-um-ingenried:
+      rundkurs: true
+      intern: true
+      url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-ingenried
+      geprueft_am: '2026-12-23'
+    langlaufloipe-frankenau-peiting:
+      rundkurs: true
+      intern: true
+      url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-peiting
+      geprueft_am: '2026-12-23'
+    langlaufloipe-lauterbach-steingaden:
+      rundkurs: true
+      intern: true
+      url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-steingaden
+      geprueft_am: '2026-12-23'
+    anschlussloipe-rottenbuch-wildsteig:
+      rundkurs: false
+      intern: true
+      url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-wildsteig
+      geprueft_am: '2026-12-23'
+    langlaufloipe-am-sportheim-wildsteig:
+      rundkurs: true
+      intern: true
+      url: https://www.pfaffen-winkel.de/winter/langlaufen/loipen-wildsteig
+      geprueft_am: '2026-12-23'
+  oberwiesenthal:
+    l1-kreuzbrueckfelsenloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.oberwiesenthal.de/kreuzbrueckfelsenloipe-l1/
+      geprueft_am: '2026-12-23'
+    l2-aussichtsloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.oberwiesenthal.de/aussichtsloipe-l2/
+      geprueft_am: '2026-12-23'
+    l3-hoehenloipe:
+      rundkurs: true
+      intern: true
+      url: https://www.oberwiesenthal.de/hoehenloipe-l3/
+      geprueft_am: '2026-12-23'
+    l4-loipe-zur-skiarena:
+      rundkurs: false
+      intern: true
+      url: https://www.oberwiesenthal.de/loipe-zur-skiarena-l4/
+      geprueft_am: '2026-12-23'
+  kaiserwinkl:
+    beschneite-loipe-koessen:
+      rundkurs: true
+      intern: true
+      url: https://www.kaiserwinkl.com/de/touren/beschneite-loipe-koessen.html
+      geprueft_am: '2026-12-23'
+    dorfloipe-walchsee-nr-17:
+      schwierigkeit: leicht
+      rundkurs: true
+      technik: beides
+      intern: true
+      url: https://www.kaiserwinkl.com/de/touren/dorfloipe-walchsee.html
+      geprueft_am: '2026-12-23'
+  tirol:
+    addressbase_55073:
+      rundkurs: true
+      intern: true
+      url: https://www.kitzbueheler-alpen.com/de/pital/touren/l2-stulrich-loipe-2.html
+      geprueft_am: '2026-12-23'
+    addressbase_76042:
+      rundkurs: true
+      intern: true
+      url: https://www.kitzbueheler-alpen.com/de/pital/touren/l3-panoramaloipe-st-ulrich-am-pillersee.html
+      geprueft_am: '2026-12-23'
+    addressbase_55075:
+      rundkurs: true
+      intern: true
+      url: https://www.kitzbueheler-alpen.com/de/pital/touren/l7-sonnenloipe-st-jakob-ih-1.html
+      geprueft_am: '2026-12-23'
+    addressbase_51273:
+      schwierigkeit: leicht
+      laenge_km: 2.0
+      technik: beides
+      intern: true
+      url: https://www.imst.at/de/touren/hoch-imst-loipe.html
+      geprueft_am: '2026-12-23'
+  tiroler-oberland:
+    baerenbadloipe:
+      schwierigkeit: mittel
+      laenge_km: 6.8
+      technik: skating
+      intern: true
+      url: https://www.pitztal.com/de/tours/baerenbadloipe.html
+      geprueft_am: '2026-12-23'
+  pitztal:
+    talloipe:
+      rundkurs: false
+      technik: beides
+      intern: true
+      url: https://www.pitztal.com/de/tours/talloipe.html
+      geprueft_am: '2026-12-23'
+    trainingsloipe-mandarfen:
+      rundkurs: true
+      technik: beides
+      intern: true
+      url: https://www.pitztal.com/de/tours/trainingsloipe-mandarfen.html
+      geprueft_am: '2026-12-23'
+  damuels-mellau:
+    hoehenloipe-stofel:
+      schwierigkeit: mittel
+      rundkurs: true
+      technik: beides
+      intern: true
+      url: https://www.vorarlberg.travel/route/hoehenloipe-stofel-damuels-2/
+      geprueft_am: '2026-12-23'
+    hoehenloipe-stofel-skating:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.vorarlberg.travel/route/hoehenloipe-stofel-damuels-2/
+      geprueft_am: '2026-12-23'
+    hoehenloipe-unterdamuels:
+      schwierigkeit: leicht
+      rundkurs: false
+      technik: klassisch
+      intern: true
+      url: https://www.vorarlberg.travel/route/loipe-unterdamuels-damuels/
+      geprueft_am: '2026-12-23'
+  myswitzerland:
+    mys_94_Höhenloipe Hasler kurz Classic (ab 10.00 Uhr):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://lenk-simmental.ch/erlebnisse-touren/tour/detail/hoehenloipe-hasler-kurz-betelberg
+      geprueft_am: '2026-12-23'
+    mys_94_Höhenloipe Hasler kurz Skating (ab 10.00 Uhr):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://lenk-simmental.ch/erlebnisse-touren/tour/detail/hoehenloipe-hasler-kurz-betelberg
+      geprueft_am: '2026-12-23'
+    mys_123_Herzloipe Isel:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/herzloipe-isel
+      geprueft_am: '2026-12-23'
+    mys_123_Maran Nachtloipe:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/nachtloipe-maran-17-km
+      geprueft_am: '2026-12-23'
+    mys_123_Obere Sonnenloipe uf Prätsch:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/sonnenloipe-uf-praetsch
+      geprueft_am: '2026-12-23'
+    mys_123_Panoramaloipe Ochsenalp:
+      schwierigkeit: schwer
+      rundkurs: false
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/panoramaloipe-ochsenalp-6-km
+      geprueft_am: '2026-12-23'
+    mys_66_Rundloipe auf dem See:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/rundloipe-dem-heidsee
+      geprueft_am: '2026-12-23'
+    mys_66_Triangel Parpan:
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/oev-loipenttipp-parpan-roland-arena
+      geprueft_am: '2026-12-23'
+    mys_123_Untere Sonnenloipe uf Prätsch:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/sonnenloipe-uf-praetsch
+      geprueft_am: '2026-12-23'
+    mys_123_Übungsgelände Maran:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlauf-uebungsgelaende-maran
+      geprueft_am: '2026-12-23'
+    mys_126_Migliè/Plaun Sut:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-miglie-plaun-sut-brigels
+      geprueft_am: '2026-12-23'
+    mys_126_Plaun Rueun (Beleuchtet):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-plaun-rueun-brigels
+      geprueft_am: '2026-12-23'
+    mys_130_Disentis - Surrein - Trun, 15 km klassisch:
+      schwierigkeit: schwer
+      rundkurs: false
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trun-disentis
+      geprueft_am: '2026-12-23'
+    mys_130_Disentis - Surrein - Trun, 15 km skating:
+      schwierigkeit: schwer
+      rundkurs: false
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trun-disentis
+      geprueft_am: '2026-12-23'
+    mys_130_Nordic Segnas, 5 km skating & klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/nordic-segnas
+      geprueft_am: '2026-12-23'
+    mys_130_Runde Disentis/Camping Fontanivas, 1,5 km klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlauftour-um-den-lag-da-fontanivas-tcs-camping-disentis
+      geprueft_am: '2026-12-23'
+    mys_130_Runde Disentis/Camping Fontanivas, 1,5 km skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlauftour-um-den-lag-da-fontanivas-tcs-camping-disentis
+      geprueft_am: '2026-12-23'
+    mys_130_Runde Plaun Surrein, 3,5 km klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlauftour-runde-plaun-surrein-35-km-skatingklassisch
+      geprueft_am: '2026-12-23'
+    mys_130_Runde Plaun Surrein, 3,5 km skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlauftour-runde-plaun-surrein-35-km-skatingklassisch
+      geprueft_am: '2026-12-23'
+    mys_130_Trun - Rabius - Surrein, 4 km klassisch:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trun-surrein
+      geprueft_am: '2026-12-23'
+    mys_130_Trun - Rabius - Surrein, 4 km skating:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trun-surrein
+      geprueft_am: '2026-12-23'
+    mys_122_Grüsch-Danusa:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/gruesch-danusa-panoramaloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Crestasee / Uaul Grond:
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trin-crestasee-rundloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Isla:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trin-isla-rundloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Laghizun (Suraua):
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trin-variante-laghizun-suraua
+      geprueft_am: '2026-12-23'
+    mys_67_Loipe Plaun:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-plaun-rundloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Prau (Nachtloipe Sagogn):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-sagogn-prau-rundloipe-nachtloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Rens:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-flims-rens-rundloipe
+      geprueft_am: '2026-12-23'
+    mys_67_Suraua:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/langlaufloipe-trin-suraua-rundloipe
+      geprueft_am: '2026-12-23'
+    mys_157_L1 Samnaun Dorf (2 km):
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/loipe-samnaun-dorf-l1
+      geprueft_am: '2026-12-23'
+    mys_129_2b Loipe Tinizong:
+      schwierigkeit: leicht
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/loipe-tinizong
+      geprueft_am: '2026-12-23'
+    mys_129_3 Rona - Tinizong:
+      rundkurs: false
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/loipe-tinizong-rona
+      geprueft_am: '2026-12-23'
+    mys_129_4 Rennloipe Rona:
+      rundkurs: true
+      intern: true
+      url: https://www.graubuenden.ch/de/touren/rennloipe-rona
+      geprueft_am: '2026-12-23'
+    mys_183_Bettmeralp (Klassisch):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.aletscharena.ch/planen-buchen/tour/langlaufloipe-beim-bettmersee
+      geprueft_am: '2026-12-23'
+    mys_183_Bettmeralp (Skating):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.aletscharena.ch/planen-buchen/tour/langlaufloipe-beim-bettmersee
+      geprueft_am: '2026-12-23'
+    mys_183_Fiesch - Fieschertal (Klassisch & Skating):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.aletscharena.ch/planen-buchen/tour/langlaufloipe-fiesch-fieschertal
+      geprueft_am: '2026-12-23'
+    mys_183_Riederalp (Klassisch):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.aletscharena.ch/planen-buchen/tour/langlaufloipe-bux-riederalp-klassisch
+      geprueft_am: '2026-12-23'
+    mys_183_Riederalp (Skating):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.aletscharena.ch/planen-buchen/tour/langlaufloipe-bux-riederalp-skating
+      geprueft_am: '2026-12-23'
+    mys_140_Grande boucle des Plats de le Lée:
+      schwierigkeit: mittel
+      intern: true
+      url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/3-zinal-groe-runde-der-plats-de-la-lee-rote-spur
+      geprueft_am: '2026-12-23'
+    mys_83_Klassisch Daubensee:
+      rundkurs: true
+      intern: true
+      url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/daubensee-gemmi
+      geprueft_am: '2026-12-23'
+    mys_83_Noyer:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/noyer
+      geprueft_am: '2026-12-23'
+    mys_83_Skating Daubensee:
+      rundkurs: true
+      intern: true
+      url: https://www.valais.ch/de/erleben/aktivitaeten/ski-snowboard/langlauf/daubensee-gemmi
+      geprueft_am: '2026-12-23'
+    mys_73_Golfloipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/golfloipe
+      geprueft_am: '2026-12-23'
+    mys_73_Herrenrütiloipe:
+      schwierigkeit: schwer
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/herrenrueti
+      geprueft_am: '2026-12-23'
+    mys_73_Herzloipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/herz-loipe
+      geprueft_am: '2026-12-23'
+    mys_73_Schanzenloipe / Nachtloipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/schanzenloipe-/-nachtloipe
+      geprueft_am: '2026-12-23'
+    mys_301_Seebodenalp:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/langlaufloipe-seebodenalp
+      geprueft_am: '2026-12-23'
+    mys_22_Langlaufloipe Oberberg (klassisch/skating) / Nachtloipe:
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/loipe-oberberg
+      geprueft_am: '2026-12-23'
+    mys_23_Rinderalp:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/rinderalp-loipe-moerlialp
+      geprueft_am: '2026-12-23'
+    mys_21_Seeboden:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/langlaufloipe-seebodenalp
+      geprueft_am: '2026-12-23'
+    mys_20_Nachtloipe:
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/finnenloipe-rothenthurm-3-km
+      geprueft_am: '2026-12-23'
+    mys_19_Loipe Chruteren-Bawangli-Seilstock (klassisch/skating):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/stoos-chruteren-langlaufloipe
+      geprueft_am: '2026-12-23'
+    mys_19_Loipe Dorf Stoos (klassisch/skating):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/stoos-dorf-langlaufloipe
+      geprueft_am: '2026-12-23'
+    mys_19_Loipe Frontal (klassisch/skating):
+      schwierigkeit: leicht
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/stoos-frontal-langlaufloipe
+      geprueft_am: '2026-12-23'
+    mys_107_Dorf - Schönenboden (Die Loipe kann nicht mehr präpariert werden):
+      schwierigkeit: mittel
+      rundkurs: true
+      intern: true
+      url: https://www.luzern.com/de/tour/loipe-dorf-soerenberg
+      geprueft_am: '2026-12-23'
+  muensingen:
+    muensingen-gomadingen-holzwiesen-loipe-6925f8009f:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/gomadingen-holzwiesen-loipe-6925f8009f
+      geprueft_am: '2026-12-23'
+    muensingen-gomadingen-pfaffental-loipe-46c7d85f0c:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/gomadingen-pfaffental-loipe-46c7d85f0c
+      geprueft_am: '2026-12-23'
+    muensingen-gomadingen-sternberg-loipe-e67061b839:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/gomadingen-sternberg-loipe-e67061b839
+      geprueft_am: '2026-12-23'
+    muensingen-hohenstein-oedenwaldstetten-loipe-1-ec5ab141d1:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/hohenstein-oedenwaldstetten-loipe-1-ec5ab141d1
+      geprueft_am: '2026-12-23'
+    muensingen-hohenstein-oedenwaldstetten-loipe-2-8e936f6c7c:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/hohenstein-oedenwaldstetten-loipe-2-8e936f6c7c
+      geprueft_am: '2026-12-23'
+    muensingen-hohenstein-oedenwaldstetten-loipe-3-4dea37aa04:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/hohenstein-oedenwaldstetten-loipe-3-4dea37aa04
+      geprueft_am: '2026-12-23'
+    muensingen-hohenstein-oedenwaldstetten-loipe-4-3d2c146bbc:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/hohenstein-oedenwaldstetten-loipe-4-3d2c146bbc
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-alenbrunnen-loipe-e31a246e61:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-alenbrunnen-loipe-e31a246e61
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-apfelstetter-loipe-e0422f669d:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-apfelstetter-loipe-e0422f669d
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-beutenlay-loipe-d9c7c8d20c:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-beutenlay-loipe-d9c7c8d20c
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-bremelauer-loipe-935f00111a:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-bremelauer-loipe-935f00111a
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-buchhalden-loipe-7e94faba9d:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-buchhalden-loipe-7e94faba9d
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-buchtal-loipe-033b7e6979:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-buchtal-loipe-033b7e6979
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-heutal-loipe-8a586b3996:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-heutal-loipe-8a586b3996
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-katzenloch-loipe-aace451b63:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-katzenloch-loipe-aace451b63
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-lautertal-loipe-67010b9144:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-lautertal-loipe-67010b9144
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-panorama-loipe-0e958357ee:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-panorama-loipe-0e958357ee
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-rummeltal-loipe-80ebb546e3:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-rummeltal-loipe-80ebb546e3
+      geprueft_am: '2026-12-23'
+    muensingen-muensingen-ziegelhaeuser-loipe-62f1e14389:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/muensingen-ziegelhaeuser-loipe-62f1e14389
+      geprueft_am: '2026-12-23'
+    muensingen-st.-johann-auental-loipe-8401a5cc98:
+      rundkurs: true
+      intern: true
+      url: https://www.muensingen.com/tour/st.-johann-auental-loipe-8401a5cc98
+      geprueft_am: '2026-12-23'
