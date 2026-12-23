@@ -4,6 +4,7 @@
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.700272, 11.866888]], text: '1 Stunde kostenlos, 2 Stunden 2 €, 4 Stunden 4 €, Tagesticket 10 € (8 bis 20 Uhr); mit Gästekarte kostenlos', url: 'https://www.tegernsee-schliersee.de/a-wanderparkplatz-duernbach', geprueft_am: '2026-12-23'}
     - {gilt_fuer: ['Kurvenlift'], text: 'bei Skibetrieb Tagesticket 15 €, mit Skipass kostenlos; sonst 5 €', url: 'https://www.spitzingsee-schliersee.de/parkplatz-kurvenlift-stueberl/', geprueft_am: '2026-12-23'}
 quellen:
   loipenportal:

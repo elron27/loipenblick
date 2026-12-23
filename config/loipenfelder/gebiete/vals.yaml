@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[46.616655, 9.178754]], text: 'Tag CHF 8', url: 'https://vals.ch/planen-und-buchen/parken-stellplaetze/', geprueft_am: '2026-12-23'}

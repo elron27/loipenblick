@@ -4,6 +4,7 @@
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.6614, 11.88825]], text: '8 € je Tag', url: 'https://www.tegernsee-schliersee.de/a-parkplatz-kirche-spitzingsee', geprueft_am: '2026-12-23'}
     - {gilt_fuer: ['Parkplatz Kurvenlift Spitzingsee'], text: 'bei Skibetrieb Tagesticket 15 €, mit Skipass kostenlos; sonst 5 €', url: 'https://www.spitzingsee-schliersee.de/parkplatz-kurvenlift-stueberl/', geprueft_am: '2026-12-23'}
 quellen:
   osm-lage-bayern:

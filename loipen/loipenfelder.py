@@ -29,6 +29,7 @@ Die Quellen liefern oft nicht alles (Technik, Schwierigkeit, Rundkurs, Flutlicht
         <gebiet_slug>: {technik: beides, nachtloipe: false, url: ..., geprueft_am: ...}
         # Parkgebuehr fuer bereits vorhandene Parkplaetze ohne Gebuehrangabe (z. B. aus OSM ohne fee-Tag), je Gebiet:
         #   parkgebuehr: [{gilt_fuer: [Parkplatzname, ...] oder alle, text: "kostenlos", url: ..., geprueft_am: ..., hinweis: ...}]
+        #   gilt_fuer_lage: [[lat, lon], ...] statt gilt_fuer, wenn der Parkplatz in OpenStreetMap keinen Namen hat (bis 40 m)
         # Ehrliche Antwort statt "unbekannt" (Stefan 10.12.2026), je Loipe oder je Gebiet:
         #   keine_angabe: [{felder: [parkgebuehr, schwierigkeit, technik, flutlicht, ...], url: <geprueft bei>, geprueft_am: ...,
         #                   hinweis: "Quelle X nennt keine Parkgebuehr"}]
@@ -45,9 +46,12 @@ from pathlib import Path
 
 import yaml
 
+from loipen.osm import km
+
 FELDER = ("schwierigkeit", "technik", "rundkurs", "nachtloipe", "laenge_km")
 UNBEKANNT = (None, "", "unbekannt")
 OSM_OHNE_BETRAG = re.compile(r"(?:kosten|gebühren)pflichtig laut OpenStreetMap")
+LAGE_TOLERANZ_KM = 0.04
 
 
 @lru_cache(maxsize=4)
@@ -138,6 +142,11 @@ def hand_verlauf(h: dict | None, config_dir: Path) -> tuple[list[list[float]], s
     return punkte, f"Hand-Eintrag (Quelle: {herkunft}, geprüft am {beleg.get('geprueft_am', '?')})"
 
 
+def _liegt_bei(p: dict, lagen: list) -> bool:
+    """Liegt der Parkplatz an einer der Koordinaten [[lat, lon], ...]? Kleine Verschiebungen in OpenStreetMap sind erlaubt."""
+    return p.get("lat") is not None and any(km((p["lat"], p["lon"]), tuple(x)) <= LAGE_TOLERANZ_KM for x in lagen)
+
+
 def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, hand: dict,
              gebiet_slug: str | None = None) -> None:
     """Fuellt Luecken in d (Loipe der Seite) und vermerkt die Herkunft in d["felder_von"].
@@ -199,13 +208,14 @@ def ergaenze(d: dict, quelle_key: str, source_key: str, punkte: list | None, han
                 d.setdefault("keine_angabe", {}).setdefault(feld, beleg)
     for h in quellen:
         for regel in h.get("parkgebuehr") or []:
-            gilt = regel.get("gilt_fuer", "alle")
+            lagen = regel.get("gilt_fuer_lage") or []
+            gilt = regel.get("gilt_fuer", [] if lagen else "alle")
             for p in d.get("parken") or []:
                 offen = p.get("gebuehr_eur_tag") is None and not p.get("gebuehr_text")
                 # OpenStreetMap sagt nur "kostenpflichtig": ein nachgelesener Betrag fuer genau diesen Parkplatz ist genauer
                 genauer = (gilt != "alle" and p.get("gebuehr_eur_tag") is None and OSM_OHNE_BETRAG.fullmatch(p.get("gebuehr_text") or "")
                            and any(z.isdigit() for z in regel["text"]))
-                if (offen or genauer) and (gilt == "alle" or p.get("name") in gilt):
+                if (offen or genauer) and (gilt == "alle" or p.get("name") in gilt or _liegt_bei(p, lagen)):
                     p["gebuehr_text"] = regel["text"]
                     p["gebuehr_von"] = {"art": "hand", **{k: regel[k] for k in ("url", "geprueft_am", "hinweis") if regel.get(k)}}
     if von:

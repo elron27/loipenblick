@@ -3,3 +3,6 @@ quellen:
   loipenportal-mittelgebirge:
     '10289':  # Verbindung Albrechtsplatz - Hoheleye-Loipe
       parkgebuehr: [{gilt_fuer: ['Wanderparkplatz Albrechtsplatz'], text: kostenlos, url: 'https://www.naturpark-sauerland-rothaargebirge.de/de/neusta-pois/wanderparkplatz-albrechtsplatz', geprueft_am: '2026-12-23'}]
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[51.15718, 8.461857]], text: 'kostenlos', url: 'https://www.winterberg.de/poi-detail/parkplatz-schuetzenhalle-langewiese-6705/', geprueft_am: '2026-12-23'}

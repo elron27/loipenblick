@@ -3,3 +3,7 @@ quellen:
   steiermark:
     'verbindungsloipe-v2':
       parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.steiermark.com/de/Urlaub-planen/Tourenportal/Verbindungsloipe-V2_tour_58157951', geprueft_am: '2026-12-23'}]
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.533288, 13.929209]], text: 'kostenlos', url: 'https://www.steiermark.com/de/Ausseerland-Salzkammergut/Urlaub-planen/Ausflugsziele/Parkplatz-OptimaMed-Gesundheitsresort_isd_97060259', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.568304, 14.015458]], text: 'kostenlos', url: 'https://www.steiermark.com/de/Ausseerland-Salzkammergut/Urlaub-planen/Ausflugsziele/Langlaufparkplatz-Freiberg_isd_97137642', geprueft_am: '2026-12-23'}

@@ -2,3 +2,8 @@
 quellen:
   tirol:
     'addressbase_28089': {rundkurs: false, url: 'https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-gries-laengenfeld', geprueft_am: '2026-12-23'}
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.120565, 10.964466]], text: '2 Stunden 3 €, 3 Stunden 4 €, ab 4 Stunden 5 € (7 bis 22 Uhr)', url: 'https://www.oetztal.com/de/regionen-orte/oetztal-a-z/parkplatz-nordic-sports-arena-niederthai.i-4cfed358-9cf0-4f6a-b988-f0f83124d70c', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.078265, 10.948961]], text: 'im Winter kostenlos, im Sommer 4 €', url: 'https://www.oetztal.com/de/regionen-orte/oetztal-a-z/parkplatz-oberried.i-fdcade53-d0d0-4c3a-aa28-a295e9b5aed5', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.069555, 11.027515]], text: '1 Tag 4 €, 2 Tage 6 €, ab 3 Tagen 8 €', url: 'https://www.oetztal.com/de/regionen-orte/oetztal-a-z/parkplatz-gries.i-b9e9af09-d783-4f70-b45f-b58536c86ba4', geprueft_am: '2026-12-23'}

@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 23.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[51.105394, 8.552028]], text: 'kostenlos', url: 'https://www.winterberg.de/poi-detail/parkplatz-skihuette-ski-club-wunderthausen-6228/', geprueft_am: '2026-12-23'}

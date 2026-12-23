@@ -4,6 +4,11 @@
 # Offene Luecken: docs/projektplan.md
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.876801, 7.908213]], text: '5 € am Tag, 15 € je Woche, 35 € je Saison', url: 'https://www.hochschwarzwald.de/attraktionen/parkplatz-notschrei-ecc9e971af', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.832912, 8.066245]], text: '2 € je Stunde, ab der 5. Stunde Tagesticket 8 €', url: 'https://www.hochschwarzwald.de/attraktionen/wanderparkplatz-moesleparkplatz-menzenschwander-geissenpfad-4e4fa7a344', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.905198, 8.107999]], text: 'bis 5 Stunden 5 €, Tag 8 €, Woche 15 € (8 bis 18 Uhr)', url: 'https://www.hochschwarzwald.de/attraktionen/wanderparkplatz-bahnhof-hinterzarten-dbfcbcede7', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[48.038238, 8.175238]], text: 'kostenlos', url: 'https://www.hochschwarzwald.de/attraktionen/parkplatz-neueck-8e12533835', geprueft_am: '2026-12-23'}
+    - {gilt_fuer_lage: [[47.811461, 8.232456]], text: 'kostenlos', url: 'https://www.hochschwarzwald.de/attraktionen/parkplatz-haus-roesch-1e72014e55', geprueft_am: '2026-12-23'}
     - {gilt_fuer: ['Parkplatz Steinernes Kreuz'], text: '1,20 € je Stunde, höchstens 6 € am Tag', url: 'https://www.schwarzwald-tourismus.info/attraktionen/wanderparkplatz-steinernes-kreuzloipenzentrum-5838fa0622', geprueft_am: '2026-12-23'}
   # Detailseiten der 140 Loipen (toubiz): Parkplatz-Teaser nennen Name und Entfernung, nie eine Gebühr; 2 Seiten ohne Technik-Feld
   keine_angabe: [{felder: [parkgebuehr, technik], url: 'https://www.hochschwarzwald.de/touren/adlerwald-loipe-fcd873ff30', geprueft_am: '2026-12-09', hinweis: 'Detailseiten der Loipen auf hochschwarzwald.de'}]
