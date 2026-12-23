@@ -53,6 +53,8 @@ def test_anreise_ist_nach_auto_oeffis_und_ausruestung_gegliedert():
     assert [k[1] for k in a["ausruestung"][0]["knoepfe"]] == ["Website", "Navigation"]
     assert [k[1] for k in a["ausruestung"][1]["knoepfe"]] == ["Navigation"]
     assert not any("Verleih" in z["titel"] or "Skischule" in z["titel"] for z in a["auto"] + a["oev"])
+    nur_osm = dict(GEBIET, verleih=[{"name": "Z", "url": "https://www.openstreetmap.org/node/1"}])
+    assert [k[1] for k in ansicht.anreise(LOIPE, nur_osm)["ausruestung"][0]["knoepfe"]] == ["OpenStreetMap"]
     assert "Loipengebühr" not in str(a["auto"])
 
 

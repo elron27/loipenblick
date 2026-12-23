@@ -1098,7 +1098,7 @@ function verleihHtml(v) {
   if (v.herkunft === "osm") teile.push("laut OpenStreetMap");
   /* Website und Navigation, wenn beides bekannt ist (Stefan 20.12.2026) */
   return zeile(/schule/i.test(v.name) ? "schule" : "ski", v.name, "Skiverleih" + (teile.length ? " · " + teile.join(" · ") : ""),
-    (v.url ? knopf(safeUrl(v.url), "Website", "web") : "") + (v.lat != null ? knopf(navLink(v.lat, v.lon), "Navigation", "nav") : ""));
+    (v.url ? knopf(safeUrl(v.url), /openstreetmap\.org\//.test(v.url) ? "OpenStreetMap" : "Website", "web") : "") + (v.lat != null ? knopf(navLink(v.lat, v.lon), "Navigation", "nav") : ""));
 }
 /* D26: Parkinfo fuer das ganze Gebiet ohne festen Parkplatz (z. B. Parkticket fuer das Tal), nur wenn bekannt */
 function parkenGebietHtml(g) {
