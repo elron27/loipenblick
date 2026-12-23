@@ -5,7 +5,7 @@
   "use strict";
   var MERK = "loipenblick-meldungen", WEIT = 90;
   var view = document.getElementById("view"), ansage = document.getElementById("ansage"), raus = document.getElementById("abmelden");
-  var S = {token: lies(), alle: [], verlauf: [], filter: "alle", tage: 7, hinweisTage: 30, fehler: "", kette: Promise.resolve(), belegt: false};
+  var S = {token: lies(), alle: [], verlauf: [], filter: "alle", tage: 7, hinweisTage: 30, fehler: "", kette: Promise.resolve(), belegt: false, wartend: 0, veraltet: false, ladeFehler: ""};
   var FILTER = [["alle", "Alle"], ["langlauf", "Von Langläufern"], ["hinweis", "Angabe falsch"], ["geloescht", "Gelöscht"]];
   var ICON = {
     loeschen: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", behalten: "M5 12.5l4.5 4.5L19 7.5", zurueck: "M9 7L4 12l5 5M4 12h10a5 5 0 0 1 5 5v1"
@@ -84,7 +84,9 @@
 
   /* Die Seite zeigt das Ergebnis sofort, die Anfragen gehen der Reihe nach hinaus. Klappt eine nicht, wird neu geladen. */
   function entscheide(m, aktion) {
+    var anfrage = {aktion: aktion, sorte: m.sorte, id: m.id, gesehen: (m.gruende || []).length};
     S.fehler = "";
+    S.wartend++;
     if (aktion === "zurueck") {
       S.verlauf = S.verlauf.filter(function (x) { return x.id !== m.id; });
       ersetze(kopie(m.davor || m, {davor: null}));
@@ -95,10 +97,11 @@
     }
     ansage.textContent = m.name + (aktion === "loeschen" ? ": gelöscht" : aktion === "behalten" ? ": behalten" : ": zurückgeholt");
     zeichne();
-    S.kette = S.kette.then(function () { return sende({aktion: aktion, sorte: m.sorte, id: m.id}); }).then(function (d) {
+    S.kette = S.kette.then(function () { return sende(anfrage); }).then(function (d) {
+      S.wartend--;
       if (d.ok) {  /* nach frischem Laden kennt die Seite den Stand davor nicht, dann gilt der des Webspace */
         if (aktion === "zurueck" && !m.davor) { ersetze(d.meldung); zeichne(); }
-        return;
+        return S.veraltet ? lade() : null;
       }
       if (d.status === 401) { merke(""); anmeldung("Bitte melde dich neu an."); return; }
       S.verlauf = S.verlauf.filter(function (x) { return x.id !== m.id; });
@@ -222,9 +225,16 @@
     var ziel = fokus ? view.querySelector('[data-filter="' + fokus + '"]') : reihe ? view.querySelector('.zeilen [data-id="' + reihe.dataset.id + '"] button') : taste ? view.querySelector(".tasten ." + taste.split(" ").pop()) : null;
     if (ziel) ziel.focus({preventScroll: true});
   }
+  /* Eine Liste gilt nur, wenn keine Entscheidung unterwegs ist: Sonst kaeme eine geloeschte Meldung aus dem alten Stand
+     zurueck in den Stapel. Dann laedt die letzte wartende Entscheidung neu (S.veraltet). */
   function lade(fehler) {
+    S.ladeFehler = fehler || S.ladeFehler;
+    S.veraltet = true;
+    if (S.wartend) return Promise.resolve();
     return sende({aktion: "liste"}).then(function (d) {
       if (d.status === 401) { merke(""); anmeldung(""); return; }
+      if (S.wartend) return;
+      S.veraltet = false; fehler = S.ladeFehler; S.ladeFehler = "";
       if (!d.ok) { S.fehler = d.text; } else {
         S.alle = d.meldungen; S.fehler = fehler || "";
         S.tage = d.stunden % 24 ? d.stunden + " Stunden" : d.stunden / 24 + (d.stunden === 24 ? " Tag" : " Tagen"); S.hinweisTage = d.hinweis_tage;

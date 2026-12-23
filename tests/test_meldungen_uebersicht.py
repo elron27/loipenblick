@@ -37,8 +37,8 @@ def liste(ws, t) -> dict:
     return post(ws, aktion="liste", token=t).json()
 
 
-def tu(ws, t, aktion, mid, sorte="langlauf"):
-    return post(ws, aktion=aktion, sorte=sorte, id=mid, token=t)
+def tu(ws, t, aktion, mid, sorte="langlauf", gesehen=0):
+    return post(ws, aktion=aktion, sorte=sorte, id=mid, token=t, gesehen=gesehen)
 
 
 def hinweis(ws, **kw):
@@ -84,6 +84,10 @@ def test_m11_passwort_raten_wird_gebremst(ws):
     for _ in range(8):
         assert post(ws, von="127.0.0.7", aktion="anmelden", passwort="falsch").status_code == 403
     assert post(ws, von="127.0.0.7", aktion="anmelden", passwort=PASSWORT).status_code == 429
+    # Ein einzelner Anschluss verbraucht das gemeinsame Kontingent nicht: Andere duerfen sich weiter vertippen
+    for _ in range(60):
+        assert post(ws, von="127.0.0.7", aktion="anmelden", passwort="falsch").status_code == 429
+    assert post(ws, von="127.0.0.8", aktion="anmelden", passwort="vertippt").status_code == 403
     assert post(ws, von="127.0.0.8", aktion="anmelden", passwort=PASSWORT).status_code == 200
 
 
@@ -102,7 +106,7 @@ def test_m11_liste_zeigt_beide_arten_ohne_anschluss_und_adresse(ws):
     l = next(m for m in d["meldungen"] if m["sorte"] == "langlauf" and not m["text"])
     assert (l["spur"], l["schnee"], l["technik"], l["sichtbar"]) == ("frisch gespurt", "griffig", "Skating", True)
     roh = json.dumps(d) + (ws.wurzel / "abo" / "daten" / "hinweise_besucher.php").read_text()
-    assert "gast@example.org" not in roh and ws.daten()[0]["a"] not in roh
+    assert "gast@example.org" not in roh and "anschluss" not in roh
     assert "gast@example.org" in ws.mail_liste()[-1]  # die Mail an den Betreiber bleibt wie bisher (N9)
 
 
@@ -135,7 +139,9 @@ def test_m11_beanstandete_kommt_wieder_und_behalten_zeigt_sie(ws):
     d = liste(ws, t)
     assert d["offen"] == 1 and d["meldungen"][0]["sichtbar"] is False
     assert d["meldungen"][0]["gruende"] == ["Werbung oder Spam", "Nennt eine Person oder persönliche Daten"]
-    tu(ws, t, "behalten", mid)
+    # Die Karte war noch ohne Beanstandung geladen: "behalten" gilt nicht, der Betreiber soll sie erst sehen
+    assert tu(ws, t, "behalten", mid, gesehen=1).status_code == 409 and ws.liste().json()["meldungen"] == []
+    assert tu(ws, t, "behalten", mid, gesehen=2).status_code == 200
     assert len(ws.liste().json()["meldungen"]) == 1 and liste(ws, t)["meldungen"][0]["gruende"] == []
     vorher = tu(ws, t, "zurueck", mid).json()["meldung"]
     assert vorher["sichtbar"] is False and len(vorher["gruende"]) == 2
@@ -175,6 +181,25 @@ def test_m11_geloeschtes_ist_nach_einem_tag_endgueltig_weg(ws):
     for name in ("langlauf_meldungen.php", "hinweise_besucher.php"):
         assert (ordner / name).read_text(encoding="utf-8") == "<?php exit; ?>\n", name
     assert tu(ws, t, "zurueck", mid).status_code == 410
+
+
+@pytest.mark.req("M11", ak=4)
+@pytest.mark.req("M7", ak=1)
+@pytest.mark.parametrize("aktiv", [True, False])
+def test_m11_texte_bleiben_nach_dem_abschalten_nicht_liegen(tmp_path, aktiv):
+    """Uebersicht oder Meldungen wieder ausgeschaltet: der Abgleich loescht Abgelaufenes trotzdem."""
+    with webspace_starten(tmp_path, aktiv=aktiv) as ws:
+        ordner, jetzt = ws.wurzel / "abo" / "daten", int(time.time())
+        ordner.mkdir(exist_ok=True)
+        (ws.wurzel / "abo" / "_pruefen.php").unlink(missing_ok=True)
+        for name, tage in (("langlauf_meldungen", 14), ("hinweise_besucher", 30)):
+            zeilen = [{"id": "alt", "t": jetzt - tage * 86400 - 5}, {"id": "weg", "t": jetzt - 90000, "weg": jetzt - 86405},
+                      {"id": "neu", "t": jetzt - 90000}]
+            (ordner / f"{name}.php").write_text("<?php exit; ?>\n" + "".join(json.dumps(z) + "\n" for z in zeilen))
+        ws.export()
+        for name in ("langlauf_meldungen", "hinweise_besucher"):
+            zeilen = (ordner / f"{name}.php").read_text().splitlines()[1:]
+            assert [json.loads(z)["id"] for z in zeilen] == ["neu"], name
 
 
 @pytest.mark.req("M11", ak=4)
@@ -340,4 +365,48 @@ def test_m11_am_rechner_mit_tasten_knoepfen_und_liste(browser, ws):
     page.reload()
     page.wait_for_selector(".anmelden")
     assert page.fehler == []
+    ctx.close()
+
+
+@pytest.mark.req("M11", ak=[3, 4])
+def test_m11_verspaetete_liste_holt_geloeschte_nicht_zurueck(browser, ws):
+    """Die Seite laedt nach einer Pause neu, das Netz ist langsam, und inzwischen wird schon gewischt."""
+    ws.melden(text="erste")
+    ctx, page = neue_seite(browser, 390, 844, handy=True)
+    anmelden(page, ws)
+    alt = []
+
+    def halte(route):
+        if not alt and "liste" in (route.request.post_data or ""):
+            alt.append((route, route.fetch()))
+        else:
+            route.continue_()
+
+    page.route("**/pruefen.php", halte)
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_timeout(300)
+    page.keyboard.press("ArrowLeft")
+    page.wait_for_selector(".fertig")
+    assert len(alt) == 1
+    alt[0][0].fulfill(response=alt[0][1])  # erst jetzt kommt der alte Stand an
+    page.wait_for_timeout(800)  # nicht warte(): halte() laeuft nur, waehrend Playwright wartet
+    assert ws.daten()[0].get("weg")
+    assert page.locator("#karte").count() == 0 and page.inner_text("#anzahl") == "1 insgesamt"
+    assert page.fehler == []
+    ctx.close()
+
+
+@pytest.mark.req("M11", ak=3)
+def test_m11_inzwischen_beanstandet_wird_noch_einmal_vorgelegt(browser, ws):
+    mid = ws.melden(text="erste").json()["meldung"]["id"]
+    ctx, page = neue_seite(browser, 390, 844, handy=True)
+    anmelden(page, ws)
+    ws.beanstanden(mid, von="127.0.0.2", grund="person")
+    ws.beanstanden(mid, von="127.0.0.3", grund="person")
+    page.keyboard.press("ArrowRight")
+    karte_ist(page, "2-mal beanstandet")
+    assert "inzwischen beanstandet" in page.inner_text(".fehlertext") and ws.liste().json()["meldungen"] == []
+    page.keyboard.press("ArrowRight")
+    page.wait_for_selector(".fertig")
+    warte(lambda: len(ws.liste().json()["meldungen"]) == 1)
     ctx.close()

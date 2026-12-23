@@ -138,6 +138,7 @@ function meldungen_bearbeiten(callable $aendern): mixed
             if (isset($m['vor']['b'])) {
                 $m['vor']['b'] = array_values(array_filter($m['vor']['b'], fn($b) => ($b['t'] ?? 0) > $tag));
             }
+            unset($m['a']);  // Anschluss-Hash aus aelteren Fassungen, wird nicht gebraucht (M7 AK 2)
             $liste[] = $m;
         }
         $vorher = count($zeilen);
@@ -161,13 +162,22 @@ function meldung_sichtbar(array $m): bool
     return count($anschluesse) < BEANSTANDUNG_AUSBLENDEN || !empty($m['frei']);
 }
 
+/**
+ * Darf der Freitext erscheinen? "frei" ist true nach einer Freigabe durch den Betreiber und "auto", wenn die Meldung
+ * ohne Freigabe hinausging. Mit der Notbremse (meldungen_vorab) warten auch die "auto"-Texte. Umgekehrt erscheinen
+ * Texte, die beim Abschalten der Notbremse noch warteten, nicht von selbst.
+ */
+function meldung_text_frei(array $m): bool
+{
+    $frei = $m['frei'] ?? false;
+    return $frei === 'auto' ? !meldungen_vorab() : (bool)$frei;
+}
+
 /** Oeffentliche Form einer Meldung, ohne Anschluss und Beanstandungen. */
 function meldung_oeffentlich(array $m): array
 {
     $text = (string)($m['text'] ?? '');
-    // "frei" steht schon beim Absenden, ausser bei Vorab-Freigabe. Texte, die beim Umschalten noch auf Freigabe
-    // warteten, erscheinen dadurch nicht von selbst.
-    $gezeigt = $text !== '' && !empty($m['frei']);
+    $gezeigt = $text !== '' && meldung_text_frei($m);
     return [
         'id' => $m['id'], 'ziel' => $m['ziel'], 'zeit' => gmdate('c', (int)$m['t']),
         'wann' => $m['wann'], 'spur' => $m['spur'], 'schnee' => $m['schnee'], 'technik' => $m['technik'] ?? '',

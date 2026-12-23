@@ -27,8 +27,9 @@ function pruefen_eingerichtet(): bool
 
 function pruefen_versuch_erlaubt(): bool
 {
-    $max = abo_limit('pruefen_alle', '', PRUEFEN_VERSUCHE_ALLE, 3600) ? PRUEFEN_VERSUCHE : 1;
-    return abo_limit('pruefen', abo_adresse(), $max, 3600);
+    // Erst der Anschluss: So verbraucht ein einzelner hoechstens 8 der 60 gemeinsamen Versuche
+    return abo_limit('pruefen', abo_adresse(), PRUEFEN_VERSUCHE, 3600)
+        && (abo_limit('pruefen_alle', '', PRUEFEN_VERSUCHE_ALLE, 3600) || abo_limit('pruefen_knapp', abo_adresse(), 1, 3600));
 }
 
 function pruefen_passwort_ok(string $passwort): bool
@@ -104,7 +105,7 @@ function pruefen_eintrag(string $sorte, array $m): array
     return $e + [
         'wann' => MELDUNG_WANN[$m['wann']] ?? '', 'spur' => MELDUNG_SPUR[$m['spur']] ?? '',
         'schnee' => MELDUNG_SCHNEE[$m['schnee']] ?? '', 'technik' => MELDUNG_TECHNIK[$m['technik'] ?? ''] ?? '',
-        'sichtbar' => meldung_sichtbar($m), 'text_wartet' => ($m['text'] ?? '') !== '' && empty($m['frei']) && empty($m['zu']),
+        'sichtbar' => meldung_sichtbar($m), 'text_wartet' => ($m['text'] ?? '') !== '' && !meldung_text_frei($m) && empty($m['zu']),
         'gruende' => array_values(array_map(fn($g) => MELDUNG_GRUENDE[$g] ?? 'Sonstiges', $m['gruende'] ?? [])),
     ];
 }
@@ -149,12 +150,18 @@ function pruefen_entscheiden(array $m, string $aktion): ?array
     return array_merge($m, ['frei' => true, 'b' => [], 'geprueft' => time()]);
 }
 
-/** Fuehrt behalten, loeschen oder zurueck aus. Gibt den neuen Eintrag zurueck, null wenn es ihn nicht (mehr) gibt. */
-function pruefen_ausfuehren(string $sorte, string $id, string $aktion): ?array
+/**
+ * Fuehrt behalten, loeschen oder zurueck aus. Gibt den neuen Eintrag zurueck, null wenn es ihn nicht (mehr) gibt.
+ * $gesehen: so viele Beanstandungen zeigte die Karte. Sind es inzwischen mehr, gilt "behalten" nicht (false).
+ */
+function pruefen_ausfuehren(string $sorte, string $id, string $aktion, int $gesehen = 0): array|false|null
 {
-    $f = function (array $liste) use ($id, $aktion) {
+    $f = function (array $liste) use ($id, $aktion, $gesehen) {
         foreach ($liste as $i => $m) {
             if ($m['id'] === $id) {
+                if ($aktion === 'behalten' && count($m['gruende'] ?? []) > $gesehen) {
+                    return [null, false];
+                }
                 $neu = pruefen_entscheiden($m, $aktion);
                 if ($neu === null) {
                     return [null, null];
@@ -166,8 +173,8 @@ function pruefen_ausfuehren(string $sorte, string $id, string $aktion): ?array
         return [null, null];
     };
     $ergebnis = $sorte === 'hinweis' ? hinweise_bearbeiten($f) : meldungen_bearbeiten($f);
-    if ($ergebnis === null) {
-        return null;
+    if (!is_array($ergebnis)) {
+        return $ergebnis;
     }
     [$alt, $neu] = $ergebnis;
     if ($sorte === 'langlauf' && empty($alt['weg']) !== empty($neu['weg'])) {  // M8 AK 3: zaehlt am NAS nicht mehr bzw. wieder

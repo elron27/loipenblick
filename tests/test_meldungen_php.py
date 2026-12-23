@@ -162,7 +162,7 @@ def test_m2_gueltige_meldung_wird_gespeichert_und_sofort_geliefert(ws):
     assert len(gespeichert) == 1
     m = gespeichert[0]
     assert {m["ziel"], m["gebiet"], m["wann"], m["spur"], m["schnee"]} == {"l:1", "tegernsee", "jetzt", "frisch", "griffig"}
-    assert len(m["id"]) == 16 and m["a"] and "127.0.0.1" not in json.dumps(m)
+    assert len(m["id"]) == 16 and "a" not in m and "127.0.0.1" not in json.dumps(m)
     liste = ws.liste().json()["meldungen"]
     assert [x["id"] for x in liste] == [m["id"]]
 
@@ -195,7 +195,8 @@ def test_m2_stundensperre_je_anschluss_nur_als_hash(ws):
     limits = (ws.wurzel / "abo" / "daten" / "limits.php").read_text()
     assert "127.0.0" not in limits
     # Tagesschluessel: der Hash eines Anschlusses ist morgen ein anderer
-    heute = ws.daten()[0]["a"]
+    ws.beanstanden(ws.daten()[0]["id"], von="127.0.0.2")
+    heute = ws.daten()[0]["b"][0]["a"]
     morgen = subprocess.run(["php", "-r", f"require '{ws.wurzel}/abo/_meldungen.php'; $_SERVER['REMOTE_ADDR']='127.0.0.2';"
                              " echo substr(abo_hmac('anschluss', gmdate('Y-m-d', time()+86400) . '|127.0.0.2'), 0, 24);"],
                             capture_output=True, text=True, check=True).stdout
@@ -399,6 +400,26 @@ def test_m9_text_von_vor_dem_umschalten_wartet_weiter(ws):
     ws.daten_schreiben(daten)
     m = ws.liste().json()["meldungen"][0]
     assert m["text"] == "" and m["text_offen"] is True
+
+
+@pytest.mark.req("M9", ak=2)
+def test_m9_notbremse_blendet_auch_schon_sichtbare_texte_aus(ws):
+    """Beim Einschalten warten alle Texte, die der Betreiber nicht selbst freigegeben hat."""
+    ws.melden(text="ungeprüft")
+    ws.melden(text="freigegeben", von="127.0.0.2")
+    daten = ws.daten()
+    assert daten[0]["frei"] == "auto"
+    daten[1]["frei"] = True
+    ws.daten_schreiben(daten)
+    datei = ws.wurzel / "abo" / "einstellungen.php"
+    alt = datei.read_text()
+    neu = alt.replace("'meldungen_vorab' => '0'", "'meldungen_vorab' => '1'")
+    assert neu != alt
+    datei.write_text(neu)
+    ende = time.time() + 5  # PHP sieht geaenderte Dateien erst nach 2 s (opcache)
+    while not (d := ws.liste().json())["vorab"] and time.time() < ende:
+        time.sleep(0.1)
+    assert {m["text"] for m in d["meldungen"]} == {"", "freigegeben"}
 
 
 @pytest.mark.req("M2", ak=6)

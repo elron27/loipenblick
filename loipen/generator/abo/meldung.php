@@ -59,7 +59,7 @@ if (!abo_limit('meldung', gmdate('Y-m-d') . abo_adresse(), MELDUNG_LIMIT_IP, 360
 $m = [
     'id' => bin2hex(random_bytes(8)), 'ziel' => $ziel, 'gebiet' => $gebiete[$ziel], 't' => time(),
     'wann' => $wann, 'spur' => $spur, 'schnee' => $schnee, 'technik' => $technik, 'text' => $text,
-    'a' => meldung_anschluss(), 'b' => [], 'frei' => !meldungen_vorab(),
+    'b' => [], 'frei' => meldungen_vorab() ? false : 'auto',
 ];
 meldungen_bearbeiten(function (array $liste) use ($m) {
     $liste[] = $m;

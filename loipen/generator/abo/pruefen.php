@@ -5,7 +5,7 @@
  *   GET                                               -> leere Seite, pruefen.js fragt nach dem Passwort
  *   POST aktion=anmelden&passwort=..                  -> {"ok", "token"}
  *   POST aktion=liste&token=..                        -> {"ok", "offen", "gesamt", "meldungen"}
- *   POST aktion=behalten|loeschen|zurueck&sorte&id&token -> {"ok", "meldung"}
+ *   POST aktion=behalten|loeschen|zurueck&sorte&id&token -> {"ok", "meldung"}; behalten auch mit gesehen=<Beanstandungen>
  *
  * Das Token steht im POST-Rumpf, nicht in einem Cookie: Eine fremde Seite kann so nichts ausloesen.
  */
@@ -39,7 +39,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         || !preg_match('/^[a-f0-9]{16}$/D', $id)) {
         meldung_json(400, ['ok' => false, 'text' => 'Unbekannte Anfrage.']);
     }
-    $m = pruefen_ausfuehren($sorte, $id, $aktion);
+    $m = pruefen_ausfuehren($sorte, $id, $aktion, (int)($_POST['gesehen'] ?? 0));
+    if ($m === false) {
+        meldung_json(409, ['ok' => false, 'text' => 'Die Meldung wurde inzwischen beanstandet. Bitte schau sie dir noch einmal an.']);
+    }
     if ($m === null) {
         meldung_json(410, ['ok' => false, 'text' => $aktion === 'zurueck'
             ? 'Das lässt sich nicht mehr zurücknehmen.' : 'Diese Meldung gibt es nicht mehr.']);
