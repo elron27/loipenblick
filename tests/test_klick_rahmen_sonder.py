@@ -271,8 +271,8 @@ def test_u44_sonderloipen_zaehlen_nicht_als_befahrbar(seite):
     assert zahl == seite.evaluate("() => window.__LB_befahrbar()")
     assert re.search(r"\d+ offene Sonderloipe", seite.locator("#k-sonder").inner_text())
     seite.open("#/?ort=Kufstein"); seite.reload()  # der Ort aus der Adresse gilt beim Laden
-    seite.wait_for_selector("h1 a.akz")
-    h1 = seite.locator(".herotxt h1").inner_text()
+    seite.wait_for_selector("#reco-link")
+    h1 = seite.locator("#reco-link").inner_text()
     assert not any(w in h1 for w in ("Snow", "Opening", "Gletscher"))
 
 

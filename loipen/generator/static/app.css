@@ -103,16 +103,21 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .btn.prim{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
 /* Talprofil */
 .sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
-.sky .scr{overflow-x:auto}.sky .scr svg{display:block;width:100%;height:auto}
-@media(min-width:601px){.sky .scr svg{min-width:760px}}
+.sky .scr svg{display:block;width:100%;height:auto}
 /* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich scrollbar */
-.heute{max-width:1400px;margin-inline:auto}
-@media(max-width:600px){.sky .scr svg{min-width:760px;width:760px}.sky .scr{-webkit-overflow-scrolling:touch}}
-.herotxt{padding:26px 24px 0}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-cy);font-weight:700;hyphens:none;overflow-wrap:normal}.eyebrow .nw{white-space:nowrap}
-.herotxt h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(30px,3.6vw,48px);line-height:1.08;margin:8px 0 10px;max-width:26ch;overflow-wrap:break-word}
-.herotxt .big-p{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;max-width:none;color:var(--ink)}.herotxt .alt{margin-top:8px;max-width:none}.herotxt .facts{margin-top:14px}
-.herotxt h1 .akz{color:var(--sky-mi)}
-.herotxt h1 a.akz{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em;padding:.3em 0;cursor:pointer}.herotxt h1 a.akz:hover{color:var(--cy)}.herotxt p{margin:0;max-width:46ch;color:var(--mute)}
+.heute{max-width:1400px;margin-inline:auto;padding-top:10px}
+.sky .eyebrow{margin:0;padding:16px 22px 0;font-size:15px;font-weight:700;color:var(--ink)}.sky .eyebrow .nw{white-space:nowrap}
+.sky a{cursor:pointer}.sky a:focus-visible{outline:none}.sky a:focus-visible .s-tipp{stroke:var(--ink);stroke-width:3px}
+.s-t.leise{font-size:12px;font-weight:500;fill:var(--mute)}
+.s-tipp{fill:transparent;rx:10px}.s-an{fill:none;stroke:var(--ink);stroke-width:2px}
+/* Angaben zum gewaehlten Ort */
+.ortp{margin:22px 4px 30px}.ortp h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;margin:0 0 6px;overflow-wrap:break-word}
+.ortp h1 a{color:inherit;text-decoration:none;display:inline-block;padding:8px 0;margin:-8px 0}.ortp h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.ortp .marke{display:inline-block;margin:0 0 10px;border:1.5px solid var(--sky-mi);color:var(--sky-mi);font-weight:700;border-radius:99px;padding:4px 13px;font-size:14px}
+.ortp .lage{margin:0;color:var(--mute)}.ortp .facts{margin-top:16px}.ortp .alt{margin:12px 0 0;color:var(--mute)}.ortzu{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.fakten4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.fakten4>div{padding:0 14px;border-left:1px solid var(--line)}.fakten4>div:first-child{padding-left:0;border:0}
+.fakten4 b{display:flex;align-items:center;gap:6px;min-height:32px;font-size:23px;line-height:1.2;white-space:nowrap}.fakten4 small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px;overflow-wrap:break-word;hyphens:auto}.fakten4 svg{width:28px;height:28px}
+.ortl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ortl b{font-size:17px}.ortl a:hover b{text-decoration:underline}.ortl small{color:var(--mute);font-size:14px;grid-column:1/-1}
 .s-far{fill:var(--far)}.s-ridge{fill:url(#rg)}.s-rim{stroke:var(--rim);fill:none;stroke-width:1.6;opacity:.7}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}
 /* Liste und Filter */
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
@@ -215,8 +220,7 @@ main:empty{min-height:100vh}main:empty::before{content:"Loipen werden geladen â€
 .legende .lgb[aria-pressed="false"] .mk svg{visibility:hidden}
 .legende .lgb[aria-pressed="false"] .lbl{text-decoration:line-through}
 .legende .mk.sanft{width:16px;height:16px;margin:2px}
-.sky .legende svg{min-width:0;width:14px;height:14px}
-.sky .legende{padding:6px 18px 12px}
+.legende.tal{padding:8px 4px 0;margin:0}
 .mapw .legende{gap:0 2px;position:absolute;top:10px;left:58px;right:58px;width:max-content;max-width:calc(100% - 116px);z-index:1000;background:var(--solid);border:1px solid var(--line);border-radius:14px;padding:2px 6px}
 .mkw:focus-visible{outline:3px solid var(--cy);outline-offset:0;border-radius:50%}
 .pk{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#1d4ed8;color:#fff;font-weight:800;font-size:14px;border:2px solid #fff;box-sizing:border-box}
@@ -227,12 +231,13 @@ main:empty{min-height:100vh}main:empty::before{content:"Loipen werden geladen â€
 /* Detail */
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
 .kv div{padding:12px 14px}.kv small{display:block;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.kv b{font-size:18px}
-.hist{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-.hist span{display:flex;flex-direction:column-reverse;gap:4px;min-width:0;text-align:center}
-.hist i{display:grid;place-items:center;height:34px;border-radius:9px;font-style:normal;font-weight:700;font-size:13px;background:var(--unk-bg);color:var(--unk)}
-.hist b{display:none}.hist small{font-size:11px;line-height:1.25;color:var(--mute)}.hist em{display:block;font-style:normal}
-.hist [data-s=offen] i{background:var(--ok-bg);color:var(--ok)}.hist [data-s=eingeschraenkt] i{background:var(--mid-bg);color:var(--mid)}.hist [data-s=geschlossen] i{background:var(--bad-bg);color:var(--bad)}
-.hist [data-s=keine] i{background:repeating-linear-gradient(135deg,var(--unk-bg) 0 4px,transparent 4px 8px);color:var(--mute)}
+.hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hist em{font-style:normal;font-size:13px;color:var(--mute);text-align:center}
+.hist span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border-radius:9px;background:var(--unk-bg);color:var(--unk)}
+.hist small{font-size:12px;line-height:1.2}.hist i{font-style:normal;font-weight:700;font-size:16px;line-height:1.2}
+.hist [data-s=offen]{background:var(--ok-bg);color:var(--ok)}.hist [data-s=eingeschraenkt]{background:var(--mid-bg);color:var(--mid)}.hist [data-s=geschlossen]{background:var(--bad-bg);color:var(--bad)}
+.hist [data-s=keine]{background:repeating-linear-gradient(135deg,var(--unk-bg) 0 4px,transparent 4px 8px);color:var(--mute)}.hist .heut{outline:2px solid currentColor;outline-offset:-2px}
+.histleg{display:flex;flex-wrap:wrap;gap:2px 16px;margin:8px 0 0;font-size:13px;color:var(--mute)}
 .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
 .wx div{padding:10px 12px;text-align:center;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
 .wx .we{border-color:var(--cy);box-shadow:inset 0 0 0 1px var(--cy)}
@@ -402,13 +407,8 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 /* U51 AK 2: Suchvorschlaege am Handy so breit wie der Bildschirm */
 @media(max-width:600px){.suche ul{position:fixed;left:12px;right:12px;top:64px;max-height:60vh}}
 
-/* Handy: Startkarte ruhiger (kleinere Ueberschrift, duenne Linie nur unter dem Loipennamen) */
-@media(max-width:600px){
-.herotxt{padding:20px 18px 0}
-.herotxt h1{font-size:clamp(26px,8vw,34px);line-height:1.1;max-width:none}
-.herotxt h1 a.akz{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.18em;font-weight:500}
-.sky .scr{padding:0 4px}
-}
+/* Handy: vier Angaben nebeneinander, kleiner gesetzt */
+@media(max-width:600px){.sky .eyebrow{padding:14px 16px 0}.fakten4>div{padding:0 4px 0 9px}.fakten4 b{font-size:17px;gap:2px;min-height:26px}.fakten4 small{font-size:12px}.fakten4 svg{width:22px;height:22px}}
 
 @media(max-width:600px){.ansicht{gap:2px}.ansicht a{padding:0 11px;font-size:14px}}
 
@@ -490,10 +490,9 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .wzeile a{display:inline-flex;align-items:center;min-height:44px}
 .kartehist+.wzeile{margin-top:18px}
 .kartehist{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
-/* am Rechner sind Karte und Verlauf gleich hoch, die Tage stehen untereinander (Stefan 23.12.) */
-@media(min-width:980px){.kartehist{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.kartehist .minimap{max-width:none;height:500px}.kartehist h2.sec{margin:0 0 6px;line-height:1.2}
-.kartehist .hist{display:flex;flex-direction:column-reverse;gap:4px}.kartehist .hist span{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;text-align:left}
-.kartehist .hist i{display:flex;gap:8px;height:29px;padding:0 12px;font-size:14px}.kartehist .hist b{display:inline;font-weight:600}.kartehist .hist em{display:inline-block;width:22px}.kartehist .hist small{font-size:14px;line-height:1}.kartehist .hist small b{font-weight:400}}
+/* am Rechner sind Karte und Kalender gleich hoch (Stefan 23.12.) */
+@media(min-width:980px){.kartehist{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.kartehist .minimap{max-width:none;height:440px}.verlauf{display:flex;flex-direction:column;height:440px;margin:6px 0}
+.verlauf h2.sec{margin:0 0 8px;line-height:1.2}.verlauf .hist{flex:1;grid-template-rows:auto repeat(3,minmax(0,1fr))}.verlauf .hist small{font-size:14px}.verlauf .hist i{font-size:20px}}
 /* Vorhersage am Handy: eine Zeile zum Wischen statt vieler Reihen */
 @media(max-width:600px){.wx{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.wx>div{flex:0 0 112px;scroll-snap-align:start}}
 /* Abdeckung: je Region ein Satz */

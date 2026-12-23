@@ -21,7 +21,7 @@ from loipen.wetter import gebiet_position, schnee_uebersicht
 
 BERLIN = ZoneInfo("Europe/Berlin")
 VERALTET_STUNDEN = 48  # U6
-HISTORIE_TAGE = 14  # U5
+HISTORIE_TAGE = 21  # U5: drei Wochen als Kalender (Stefan 23.12.)
 UEBERREGIONAL_AB_RANG = 3  # P22 AK 3: ab diesem Rang ist eine Quelle ein ueberregionales Portal
 LAND_REIHENFOLGE = {"DE": 0, "AT": 1, "IT": 2, "CH": 3, "LI": 4}
 
@@ -45,7 +45,7 @@ def _abruf_iso(dt: datetime | None) -> str | None:
 
 
 def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
-    """Status am Ende jedes der letzten 14 Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
+    """Status am Ende jedes der letzten HISTORIE_TAGE Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
     verlauf = []
     for i in range(HISTORIE_TAGE - 1, -1, -1):
         tag = heute - timedelta(days=i)

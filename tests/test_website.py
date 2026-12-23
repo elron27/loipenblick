@@ -203,14 +203,14 @@ def test_zustand_ohne_bestaetigung_gilt_nach_stale_days_als_unbekannt(session, t
 
 
 @pytest.mark.req("U5", ak=1)
-def test_u5_detaildaten_historie_14_tage_und_quelle(site):
+def test_u5_detaildaten_historie_21_tage_und_quelle(site):
     l = next(l for l in alle_loipen(site) if l["name"] == "Sonnenmoosrunde")
-    assert len(l["historie"]) == 14
+    assert len(l["historie"]) == 21
     assert l["historie"][-1] == {"tag": "2026-11-09", "status": "geschlossen"}
     assert l["historie"][0]["status"] is None  # vor dem ersten Abruf keine Daten, nicht erfunden
     assert l["laenge_km"] and l["quelle"]["url"].startswith("https://www.tegernsee.com")
     js = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert "Letzte 14 Tage" in js and "Karte der Loipe" in js and "Navigation" in js
+    assert "3 Wochen" in js and "Karte der Loipe" in js and "Navigation" in js
 
 
 @pytest.mark.req("U14", ak=2)

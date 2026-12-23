@@ -314,7 +314,7 @@ def test_u5_detailseite_mit_minikarte_verlauf_quelle_navigation(seite):
     seite.open("#/loipen?demo=1&gebiet=rottach-egern&offen=1")
     seite.locator(".lp").first.click()
     seite.wait_for_selector(".hist")
-    assert seite.locator(".hist span").count() == 14
+    assert seite.locator(".hist span").count() == 21
     assert seite.locator("#minimap.leaflet-container").count() == 1
     assert seite.locator("#minimap .mk").count() == 1  # Start der Loipe
     # seit D22 kann die Anreise mehrere Parkplaetze mit Navigation zeigen (Hand und OpenStreetMap)
@@ -419,8 +419,8 @@ def test_talprofil_nadelhoehe_folgt_der_ortshoehe(seite):
     (die Liste zeigt nur die 10 naechsten Orte; Achensee faellt seit P48, Bayrischzell seit P52 heraus)."""
     seite.open("#/?demo=1")
     seite.wait_for_selector("svg circle.kopf", state="attached")
-    y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('svg a')].map(a =>
-        [a.querySelector('text').textContent, +a.querySelector('circle').getAttribute('cy')]))""")
+    y = seite.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.sky svg a')].map(a =>
+        [a.querySelector('text').textContent, +a.querySelector('line').getAttribute('y1')]))""")
     assert y["Kreuth"] < y["Bad Wiessee"]  # 780 m gegen 730 m
     assert y["Bad Wiessee"] < y["Valley"]  # 730 m gegen 620 m
 

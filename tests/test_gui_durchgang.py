@@ -181,18 +181,15 @@ def test_loipenseite_stand_wetter_und_verlauf_mit_tagen(oeffne):
     p.locator("#gloipen a[data-h^='#/loipe/']").first.click()
     p.wait_for_selector("#stand-zeile")
     assert re.match(r"(Stand|Geprüft) .+", p.locator("#stand-zeile").inner_text())
-    assert p.locator(".hist span small").count() == 14
-    karte, verlauf = p.locator(".kartehist > div").nth(0).bounding_box(), p.locator(".kartehist > div").nth(1).bounding_box()
+    karte, verlauf = p.locator("#minimap").bounding_box(), p.locator(".verlauf").bounding_box()
     assert verlauf["x"] > karte["x"] + karte["width"] - 1  # am Rechner nebeneinander
-    # Verlauf etwa so hoch wie die Karte, Tage untereinander, der neueste oben; Schnee und Wetter erst unter den Loipendaten (Stefan 23.12.)
-    liste = p.locator(".hist").bounding_box()
-    hoehe_karte, hoehe_verlauf = p.locator("#minimap").bounding_box()["height"], liste["y"] + liste["height"] - verlauf["y"]
-    assert abs(hoehe_karte - hoehe_verlauf) < 40
-    tage = p.locator(".hist span").evaluate_all("els => els.map(e => e.getBoundingClientRect().top)")
-    assert tage == sorted(tage, reverse=True) and len(set(tage)) == 14
+    assert abs(karte["height"] - verlauf["height"]) < 10  # und gleich hoch (Stefan 23.12.)
+    kalender = """els => { const r = els.map(e => e.getBoundingClientRect());
+      return [r.length, new Set(r.map(x => Math.round(x.left))).size, new Set(r.map(x => Math.round(x.top))).size]; }"""
+    assert p.locator(".hist span").evaluate_all(kalender) == [21, 7, 3]  # drei Wochen, je Zeile sieben Tage
     assert p.locator("#wetter-kurz").bounding_box()["y"] > karte["y"] + karte["height"] - 1
     p.set_viewport_size({"width": 390, "height": 844})
-    assert len(set(p.locator(".hist span").evaluate_all("els => els.map(e => e.getBoundingClientRect().top)"))) == 1
+    assert p.locator(".hist span").evaluate_all(kalender) == [21, 7, 3]
 
 
 @pytest.mark.req("U8")
@@ -210,3 +207,29 @@ def test_tastatur_sprunglink_sortieren_und_ortsdialog(oeffne):
     assert p.evaluate("document.activeElement.id") == "ort"
     b = p.evaluate("(t => [t.scrollWidth, t.clientWidth])(document.querySelector('.tabw'))")
     assert b[0] <= b[1]  # Tabelle passt bei 1440 px ohne waagerechtes Scrollen
+
+
+@pytest.mark.req("U34", ak=2)
+@pytest.mark.req("U54", ak=6)
+def test_startseite_tippen_im_tal_zeigt_den_ort(oeffne):
+    """Entwurf C (Stefan 23.12.): Tal ganz oben mit Datum und Ort, darunter die Angaben zum gewaehlten Ort."""
+    p = oeffne("#/?demo=1")
+    p.wait_for_selector("#ortpanel")
+    p.wait_for_function("LB.S.teil === false")
+    assert p.evaluate("document.querySelector('.heute > .sky, .demo + .sky') !== null")
+    assert re.search(r"\d+\. \w+ · .+", p.locator(".sky .eyebrow").inner_text())
+    assert p.locator("#ortpanel .marke").inner_text() == "Bester Ort heute"
+    bester = p.locator("#ortpanel").get_attribute("data-ort")
+    assert p.locator(".sky a[aria-pressed=true]").evaluate_all("els => els.map(e => e.dataset.ort)") == [bester]
+    assert p.locator("#ortpanel .fakten4 > div").count() >= 2
+    # jeder Ort im Tal hat seinen Namen
+    assert all(p.locator(".sky a[data-ort]").evaluate_all("els => els.map(e => e.querySelector('text').textContent.trim())"))
+    anderer = p.locator(".sky a[aria-pressed=false]").first
+    slug, hash_ = anderer.get_attribute("data-ort"), p.evaluate("location.hash")
+    anderer.focus()
+    p.keyboard.press("Space")
+    p.wait_for_selector(f"#ortpanel[data-ort='{slug}']")
+    assert p.locator("#ortpanel .marke").count() == 0 and p.evaluate("location.hash") == hash_
+    assert p.evaluate("document.activeElement.dataset.ort") == slug  # Fokus bleibt am Kopf
+    p.locator(f".sky a[data-ort='{bester}'] .kopf").click()
+    p.wait_for_selector(f"#ortpanel[data-ort='{bester}'] .marke")

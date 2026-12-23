@@ -74,13 +74,16 @@ def test_u50_nadel_unbekannt_zaehlt_nie_gegen_geschlossen(seite):
 
 
 @pytest.mark.req("U50", ak=2)
-@pytest.mark.parametrize("ziel,ort", [("#/", ".sky .legende"), ("#/karte", ".mapw .legende")])
+@pytest.mark.parametrize("ziel,ort", [("#/", ".legende.tal"), ("#/karte", ".mapw .legende")])
 def test_u50_legende_an_karte_und_talprofil(seite, ziel, ort):
     seite.open(ziel)
     seite.wait_for_selector(ort)
     text = seite.locator(ort).inner_text()
-    for wort in ("Offen", "Eingeschränkt", "Geschlossen", "Keine Angabe"):
-        assert wort in text
+    worte = {"offen": "Offen", "eingeschraenkt": "Eingeschränkt", "geschlossen": "Geschlossen", "unbekannt": "Keine Angabe"}
+    # im Tal nur die Zustaende, die dort vorkommen (Stefan 23.12.: so ruhig wie moeglich)
+    da = set(seite.locator(".sky circle.kopf").evaluate_all("els => els.map(e => e.dataset.s)")) if ziel == "#/" else set(worte)
+    for s, wort in worte.items():
+        assert (wort in text) == (s in da), (wort, da)
 
 
 @pytest.mark.req("U50", ak=3)
@@ -177,8 +180,8 @@ def test_issue98_legende_ist_schalter_mit_44_px(browser, basis, breite):  # noqa
         assert bb["width"] >= 44 and bb["height"] >= 44, bb
     # Talprofil: weiter reine Anzeige
     p.goto(f"{basis}/#/")
-    p.wait_for_selector(".sky .legende")
-    assert p.locator(".sky .legende button").count() == 0
+    p.wait_for_selector(".legende.tal")
+    assert p.locator(".legende.tal button").count() == 0
     ctx.close()
 
 
