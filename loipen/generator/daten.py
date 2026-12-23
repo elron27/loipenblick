@@ -392,7 +392,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     messungen: list[dict] = []
     for g in session.scalars(select(Gebiet).order_by(Gebiet.id)):
         s = schnee_je_gebiet[g.id] = schnee_uebersicht(session, g)
-        pos, hoehe = gebiet_position(g), stationshoehe.get(g.slug) or s.get("station_hoehe_m")
+        pos, hoehe = gebiet_position(g), s.get("station_hoehe_m") or stationshoehe.get(g.slug)
         if pos is not None and hoehe is not None and s["messtag"] and s["schneehoehe_cm"] is not None:
             messungen.append({"lat": pos[0], "lon": pos[1], "station_hoehe_m": hoehe, "schnee": s})
 
@@ -455,7 +455,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 if (d["status"] in plausibel.BEFAHRBAR and not hauptseite(l) and plausibel.anwenden(d, plausibel.gruende(
                         zl[-1] if zl else None, d["status"], d["sonder"], schnee if schnee["messtag"] else None,
                         tmax_heute, widerspruch.get(l.id, []), jetzt, ohne_schnee.get(l.id, []),
-                        bestaetigt=bestaetigt.get(l.id), betreiber_pflegt=betreiber_pflegt(l), station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"),
+                        bestaetigt=bestaetigt.get(l.id), betreiber_pflegt=betreiber_pflegt(l), station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug),
                         loipe_hoehe_m=l.hoechster_punkt_m or g.hoehe_m,
                         # beschneit laut Namen oder Merkmal "kunstschnee" der Quelle (Kitzbuehel Golfclub, 19.12.2026)
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else "")),
@@ -469,7 +469,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     gruende_ohne = plausibel.ohne_meldung(
                         schnee if schnee["messtag"] else None, tmax_heute, jetzt, sonder=d["sonder"],
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else ""),
-                        station_hoehe_m=stationshoehe.get(g.slug) or schnee.get("station_hoehe_m"), loipe_hoehe_m=hoehe,
+                        station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug), loipe_hoehe_m=hoehe,
                         nachbar=plausibel.nachbar_schnee(hoehe, (l.lat, l.lon) if l.lat is not None else pos, messungen, jetzt))
                     if gruende_ohne:
                         d["status"] = Status.GESCHLOSSEN.value

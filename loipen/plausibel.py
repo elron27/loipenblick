@@ -83,10 +83,12 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     if (stand is not None and jetzt - stand > timedelta(days=STAND_MAX_TAGE)
             and not (betreiber_pflegt and stand >= winterbeginn(jetzt))):
         ergebnis.append(f"Die Meldung der Quelle ist vom {stand.astimezone(BERLIN):%d.%m.%Y}, älter als {STAND_MAX_TAGE} Tage")
+    # Kilometer und Schneehoehe aus einer alten Meldung belegen nichts ueber heute (AK 11 laesst nur das Alter durchgehen)
+    zahlen_gelten = stand is None or jetzt - stand <= timedelta(days=STAND_MAX_TAGE)
     beleg = (
         (stand is not None and jetzt - stand <= timedelta(hours=FRISCH_STUNDEN))
-        or any((km or 0) > 0 for km in (z.gespurt_gesamt_km, z.gespurt_klassisch_km, z.gespurt_skating_km))
-        or (z.schneehoehe_cm or 0) > 0
+        or zahlen_gelten and any((km or 0) > 0 for km in (z.gespurt_gesamt_km, z.gespurt_klassisch_km, z.gespurt_skating_km))
+        or zahlen_gelten and (z.schneehoehe_cm or 0) > 0
     )
     # AK 7: eine zweite Quelle, die ebenfalls offen meldet, oder technischer Schnee belegen die Meldung auch
     beleg = beleg or bool(bestaetigt) or bool(BESCHNEIT.search(name or ""))
@@ -145,7 +147,8 @@ def ohne_meldung(schnee: dict | None, tmax_heute: float | None, jetzt: datetime,
         grund = _schnee_grund(schnee, jetzt.astimezone(BERLIN).date(), None)
         if grund:
             ergebnis.append(grund)
-    if not ergebnis and nachbar and (hochlage or not _aussage(schnee, jetzt)):
+    eigene = _aussage(schnee, jetzt)  # misst schon die tiefere eigene Station Schnee, liegt oben auch welcher
+    if not ergebnis and nachbar and (not eigene or (hochlage and schnee["schneehoehe_cm"] == 0)):
         grund = _schnee_grund(nachbar, jetzt.astimezone(BERLIN).date(), None)
         if grund:
             ergebnis.append(grund)

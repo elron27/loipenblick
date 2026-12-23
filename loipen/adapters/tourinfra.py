@@ -106,6 +106,11 @@ def _rundkurs(coords: list) -> bool | None:
     return False if abstand > 1.0 else None
 
 
+# Der Betreiber nennt einen befahrbaren Teil; "nur bei Schneelage befahrbar" oder "nicht befahrbar" zaehlt nicht
+NUR_TEIL = re.compile(r"\bnur (?:der |die |das |im )?(?:bereich|teil|teilst[uü]ck|teilbereich|abschnitt)\b(?:(?!\bnicht\b)[^.;]){1,80}\bbefahrbar",
+                      re.I)
+
+
 def _betriebszustand(d: LoipenDaten, e: dict) -> None:
     """P41 AK 7 (23.12.2026): Neben der Qualitaet ("Top" ... "Unbekannt") fuehrt der Loipenmanager den Betriebszustand
     (bzustand_text "Offen" oder "Geschlossen"). Ist die Qualitaet unbekannt, zaehlt er. Schreibt der Betreiber dazu, dass
@@ -114,7 +119,7 @@ def _betriebszustand(d: LoipenDaten, e: dict) -> None:
     status = {"offen": Status.OFFEN, "geschlossen": Status.GESCHLOSSEN}.get(betrieb)
     if status is None:
         return
-    if status == Status.GESCHLOSSEN and re.search(r"\bnur\b[^.;]{3,80}\bbefahrbar", str(e.get("infotext") or ""), re.I):
+    if status == Status.GESCHLOSSEN and re.search(NUR_TEIL, str(e.get("infotext") or "")):
         status = Status.EINGESCHRAENKT
     d.status = status
     d.status_klassisch = d.status_skating = None  # ableitung setzt sie aus Gesamtstatus und Technik

@@ -68,6 +68,15 @@ def test_p41_betriebszustand_zaehlt_wenn_die_qualitaet_unbekannt_ist():
     assert [d.status for t, d in nach_tid.items() if t not in ("148466", "97620")] == [Status.OFFEN]
 
 
+@pytest.mark.req("P41", ak=7)
+@pytest.mark.parametrize("text", ["Loipe ist nur bei ausreichender Schneelage befahrbar.", "Nur mit Steinski befahrbar",
+                                  "Zur Zeit nicht befahrbar, nur Winterwanderweg befahrbar", "nur der Bereich Nord ist nicht befahrbar"])
+def test_p41_bedingung_oder_verneinung_ist_keine_teilweise_offene_loipe(text):
+    daten = json.loads((SCHNAPPSCHUSS / "tourinfra/bayerischer-wald-auszug.json").read_text(encoding="utf-8"))
+    daten = {k: {**e, "infotext": text} for k, e in daten.items() if e["tid"] == "97620"}
+    assert [d.status for d in tourinfra_lauf(daten).loipen] == [Status.GESCHLOSSEN]
+
+
 @pytest.mark.req("P24", ak=2)
 def test_p24_offen_gilt_den_ganzen_winter_ab_der_umstellung():
     roh = json.loads(ODH_DATEI.read_text(encoding="utf-8"))
@@ -150,8 +159,9 @@ def test_d19_stand_ist_datum_der_umstellung(session):
 
 
 @pytest.mark.req("D19", ak=11)
-def test_d19_schneeregel_gilt_auch_bei_gepflegter_quelle():
-    z = Zustand(status="offen", quelle_aktualisiert_at=datetime(2026, 11, 5, 8, tzinfo=BERLIN))
+@pytest.mark.parametrize("km", [None, 8.0])  # Kilometer aus der alten Meldung sind kein Beleg fuer heute
+def test_d19_schneeregel_gilt_auch_bei_gepflegter_quelle(km):
+    z = Zustand(status="offen", gespurt_gesamt_km=km, quelle_aktualisiert_at=datetime(2026, 11, 5, 8, tzinfo=BERLIN))
     schnee = {"messtag": HEUTE, "schneehoehe_cm": 0.0, "neuschnee_72h_cm": 0.0, "station_name": "Mayrhofen"}
     gruende = plausibel.gruende(z, "offen", None, schnee, 3.0, [], JETZT, betreiber_pflegt=True)
     assert len(gruende) == 1 and "0 cm" in gruende[0]
@@ -178,6 +188,7 @@ def test_d19_nachbarstation(lat, hoehe, messtag, erwartet):
     (None, None, True),                                                # keine Messung
     ({**MESSUNG, "messtag": HEUTE - timedelta(days=9)}, 1000, True),   # zu alt
     (MESSUNG, 600, True),                                              # Talstation, Loipe liegt oben
+    ({**MESSUNG, "schneehoehe_cm": 40.0}, 600, False),                 # schon unten liegt Schnee
     ({**MESSUNG, "schneehoehe_cm": 15.0}, 1000, False),                # eigene Station misst Schnee
 ])
 def test_d19_nachbarstation_nur_wenn_die_eigene_nichts_sagt(eigene, hoehe_eigene, erwartet):
