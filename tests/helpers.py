@@ -196,6 +196,8 @@ SEITEN_QUELLEN = {
                                    "data/thw/loipen_data.js": "2026-12-17/thw-loipen_data.js",
                                    "data/sau/loipen_data.js": "2026-12-17/sau-loipen_data.js"},
     "oberwiesenthal": {"langlauf": "2026-12-17/langlauf.html"},  # P61
+    "wintersport-arena-sauerland": {"nordisch/loipengebiete-und-schneehoehen": "2026-12-23/loipengebiete.html"},  # P64
+    "hohtann-belchen": {"": "2026-12-23/startseite.html"},  # P65
     "montafon": {"de/weitere-erlebnisse/langlaufen": "2026-12-17/langlaufen.html",
                  **{f"de/weitere-erlebnisse/langlaufen?page={n}": f"2026-12-17/langlaufen_page{n}.html" for n in range(2, 6)}},  # P62
     "damuels-mellau": {"reports/damuels/snowreport_damuels.aspx?lang=de": "2026-12-17/snowreport.html"},  # P63

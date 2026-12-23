@@ -18,7 +18,8 @@ Befund der Schnappschuesse vom 13.11.2026 (tests/fixtures/schweiz/2026-11-13/mys
 import html as htmllib
 import json
 import re
-from datetime import datetime
+import time
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
@@ -114,14 +115,33 @@ def lese_netz(seite: str) -> list[dict]:
     return zeilen
 
 
-def _status(zeile: dict) -> tuple[Status, bool]:
-    """Zustandswort zuerst ("gut", "geschlossen"), sonst das Symbol der Zeile."""
+def _status(zeile: dict, ort_meldet: bool = False) -> tuple[Status, bool]:
+    """Zustandswort zuerst ("gut", "geschlossen"), dann das Symbol der Zeile, dann die offenen Kilometer.
+
+    "keine Meldung" sagt nur, dass das Wort zur Qualitaet fehlt (Befund 23.12.2026): Melchsee-Frutt meldet dabei 2.0/2.0 km
+    offen, Leysin zeigt das Symbol "closed" mit 0.0/5.0 km. Ohne Wort und Symbol zaehlt die Kilometerangabe; "0 von x km
+    offen" gilt als geschlossen, wenn der Ort seinen Bericht pflegt (ort_meldet)."""
     wort = zeile["zustand"]
+    bekannt = not wort
     if wort:
         status, bekannt = normiere_zustand(wort)
-        if bekannt:
+        if bekannt and status != Status.UNBEKANNT:
             return status, True
-    return SCHNELL.get(zeile["schnell"], Status.UNBEKANNT), not wort
+    status = SCHNELL.get(zeile["schnell"], Status.UNBEKANNT)
+    if status == Status.UNBEKANNT:
+        if (zeile["offen_km"] or 0) > 0:
+            status = Status.OFFEN
+        elif ort_meldet and zeile["offen_km"] == 0:
+            status = Status.GESCHLOSSEN
+    return status, bekannt
+
+
+def ort_meldet(seite: str, zeit: datetime | None, jetzt: datetime) -> bool:
+    """Pflegt der Ort seinen Bericht? Stand der letzten 48 Stunden und eine Summenzeile mit Symbol offen oder geschlossen
+    ("Loipe klassisch 8.5/32.0 km"). Nur dann ist eine Loipe mit 0 offenen Kilometern nicht in Betrieb."""
+    if zeit is None or jetzt - zeit > timedelta(hours=48):
+        return False
+    return any(z["schnell"] in ("open", "closed") for z in lese_netz(seite))
 
 
 def _gesamt(teile: list[Status]) -> Status:
@@ -135,8 +155,12 @@ def _gesamt(teile: list[Status]) -> Status:
 
 
 class MySwitzerlandAdapter:
+    def __init__(self, uhr=time.time):
+        self._uhr = uhr
+
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
+        jetzt = datetime.fromtimestamp(self._uhr(), tz=ZUERICH)
         # Zwei Ortsseiten koennen dieselben Loipen melden (Andermatt-Oberalp-Sedrun und Sedrun-Oberalp-Andermatt):
         # je Gebiet und Name zaehlt die Meldung mit dem juengeren Stand
         gesehen: dict[tuple[str, str], LoipenDaten] = {}
@@ -151,6 +175,7 @@ class MySwitzerlandAdapter:
                 ergebnis.warnungen.append(f"Schweiz Tourismus {ort['pfad']}: Abschnitt Langlauf fehlt")
                 continue
             zeit = stand(seite)
+            meldet = ort_meldet(seite, zeit, jetzt)
             loipen: dict[str, dict] = {}
             for z in lese_loipen(seite):
                 if not z["name"] or re.search(r"hunde|dog", z["typ"], re.I):
@@ -182,7 +207,7 @@ class MySwitzerlandAdapter:
                                 name=name, source_url=url, gebiet_slug=ort["gebiet"])
                 techniken, teile, roh = set(), [], []
                 for z in eintrag["zeilen"]:
-                    status, bekannt = _status(z)
+                    status, bekannt = _status(z, meldet)
                     if not bekannt:
                         d.unbekannte_begriffe.append(("status", z["zustand"]))
                     typ = TYP.get(z["typ"].lower(), Technik.UNBEKANNT)

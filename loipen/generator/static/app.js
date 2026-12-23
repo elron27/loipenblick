@@ -808,36 +808,9 @@ function standortGesetzt(q) {
 function grundkarte(el, opts) {
   var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, maxZoom: 18}, opts || {}));
   KARTEN.push(m); window.__map = m;
-  /* B23: Kacheln von fremden Servern erst nach Klick (Einwilligung), eigene Kacheln sofort */
-  if (!kachelnFremd() || speicher("karte_ok") === true) kachelnLaden(m);
-  else kartenFrage(el);
-  return m;
-}
-function kachelnFremd() { return !S.idx.kacheln || S.idx.kacheln.fremd !== false; }
-function kachelnLaden(m) {
-  if (m.__kacheln) return;
   var k = S.idx.kacheln || {url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap-Mitwirkende"};
-  m.__kacheln = L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
-}
-function kartenFrage(el) {
-  var d = document.createElement("div");
-  d.className = "kartefrage glass";
-  d.innerHTML = '<p>Die Hintergrundkarte kommt von OpenStreetMap. Beim Laden sieht deren Server deine IP-Adresse (<a href="datenschutz.html">Datenschutz</a>).</p>' +
-    '<p><button type="button" class="btn">Karte laden</button> <label class="fine"><input type="checkbox" checked> künftig immer laden</label></p>';
-  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-  el.appendChild(d);
-  /* U51 AK 3: unter die Legende setzen, damit sie die Frage nicht verdeckt */
-  function platz() { if (!d.isConnected) { window.removeEventListener("resize", platz); return; } var lg = (el.closest(".mapw") || el.parentNode).querySelector(".legende"); d.style.top = (lg ? lg.offsetTop + lg.offsetHeight + 8 : 12) + "px"; }
-  platz(); setTimeout(platz, 0); window.addEventListener("resize", platz);
-  d.querySelector("button").addEventListener("click", function () {
-    if (d.querySelector("input").checked) { speicher("karte_ok", true); widerrufZeigen(); }
-    KARTEN.forEach(kachelnLaden);
-    document.querySelectorAll(".kartefrage").forEach(function (x) { x.remove(); });
-  });
-}
-function widerrufZeigen() {
-  var b = document.getElementById("karte-widerruf");
-  if (b) b.hidden = !(kachelnFremd() && speicher("karte_ok") === true);
+  L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
+  return m;
 }
 function punktIcon(status, text, titel) {
   var gross = text != null;
@@ -1060,7 +1033,7 @@ function zeichneLoipe(l) {
     var g = l.gebiet;
     var hist = l.historie.map(function (t) { return '<span class="' + (t.status ? "" : "keine ") + '" style="' + (t.status ? "background:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + "-bg);color:var(--" + ({offen: "ok", eingeschraenkt: "mid", geschlossen: "bad", unbekannt: "unk"}[t.status]) + ')"' : "") + ' title="' + esc(t.tag + ": " + (t.status ? WORT[t.status] : "noch keine Daten")) + '">' + (t.status ? {offen: "✓", eingeschraenkt: "!", geschlossen: "✕", unbekannt: "?"}[t.status] : "·") + "</span>"; }).join("");
     view.innerHTML = '<p><a ' + gk(g) + '>← ' + esc(g.name) + "</a></p><div class=\"titel\"><h1>" + esc(l.name) + "</h1>" + merkKnopf(l) + "</div><p>" + chip(l.status, l) + sonderBadge(l) + plausiBadge(l) + webcamBadge(l) + (l.veraltet ? ' <span class="badge">veraltet</span>' : "") + (l.quelle_fehler ? ' <span class="badge">letzter Abruf fehlgeschlagen</span>' : "") + "</p>" +
-      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
+      (l.unplausibel ? '<p class="hinweis glass" id="unplausibel"><b>' + esc(l.zustand_von || l.quelle.name) + " meldet diese Loipe " + esc(WORT[l.status_laut_quelle].toLowerCase()) + ", das ist aber " + (l.status === "geschlossen" ? "unplausibel" : "fraglich") + ".</b> " + esc(l.unplausibel.join(". ")) + ". Wir zeigen sie deshalb " + (l.status === "geschlossen" ? "geschlossen" : "als fraglich") + ", bis die Quelle es belegt.</p>" : "") +
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       webcamHinweis(l) +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
@@ -1072,7 +1045,7 @@ function zeichneLoipe(l) {
       (l.auch_bei && l.auch_bei.length ? '<li class="glass"><span>Auch gemeldet von</span><span>' + l.auch_bei.map(function (a) {
         /* D18: weicht die verdeckte Quelle ab, steht ihr Status dabei; es zaehlt die oben gezeigte, genauere Quelle */
         var ab = a.status && a.status !== l.status && a.status !== "unbekannt";
-        return '<a href="' + esc(safeUrl(a.url)) + '" rel="noopener">' + esc(a.quelle) + "</a>" + (ab ? ' <span class="badge abw">meldet ' + esc(WORT[a.status]) + ", abweichend</span>" : "");
+        return '<a href="' + esc(safeUrl(a.url)) + '" rel="noopener">' + esc(a.quelle) + "</a>" + (ab ? ' <span class="badge abw">meldet ' + esc(WORT[a.status]) + ", abweichend</span>" : a.quelle === l.zustand_von ? " (Zustand von hier)" : "");
       }).join(", ") + "</span></li>" : "") +
       /* P22 AK 3: Gebiet mit eigenem Loipenbericht, der diese Loipe nicht nennt */
       (l.nicht_im_bericht ? '<li class="glass" id="nicht-im-bericht"><span>Loipenbericht vor Ort</span><span>' + esc(l.nicht_im_bericht) +
@@ -1944,8 +1917,6 @@ function start() {
     dk.hidden = !S.demo; /* Einstieg nur noch per ?demo=1; der Knopf erscheint nur, um die Beispielansicht zu beenden */
     dk.textContent = "Beispielansicht beenden";
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
-    var kw = document.getElementById("karte-widerruf");
-    if (kw) { widerrufZeigen(); kw.addEventListener("click", function () { try { localStorage.removeItem("karte_ok"); } catch (e) {} kw.hidden = true; route(); }); }
     externeLinksBeobachten();
     window.addEventListener("hashchange", route);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) auffrischen(); });

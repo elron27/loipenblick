@@ -9,6 +9,7 @@ from loipen.adapters.ats import AtsAdapter
 from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
+from loipen.adapters.hohtann import HohtannAdapter
 from loipen.adapters.inntal import InntalAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
@@ -47,6 +48,7 @@ from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
 from loipen.adapters.toelzerland import ToelzerlandAdapter
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
+from loipen.adapters.wintersport_arena import WintersportArenaAdapter
 
 ADAPTERS: dict[str, Adapter] = {
     "ats": AtsAdapter(), "aschau": AschauAdapter(), "chiemgau_web": ChiemgauWebAdapter(),
@@ -69,6 +71,8 @@ ADAPTERS: dict[str, Adapter] = {
     "intermaps_bericht": IntermapsBerichtAdapter(),
     # P61 (17.12.2026): Statusliste einer Ortsseite mit feratel-Shortcode (Oberwiesenthal), nur Test
     "feratel_liste": FeratelListeAdapter(),
+    # P64/P65 (23.12.2026): Wintersport-Arena Sauerland und LLG Hohtann-Belchen, nur Test
+    "wintersport_arena": WintersportArenaAdapter(), "hohtann": HohtannAdapter(),
     # P62 (17.12.2026): Oeffnungsstatus von montafon.at, nur Test
     "montafon": MontafonAdapter(),
     # P63 (17.12.2026): Intermaps-Schneebericht Damuels-Mellau, nur Test (P17-Ausnahme)

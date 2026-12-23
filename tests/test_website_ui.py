@@ -310,24 +310,18 @@ def test_karte_hat_keinen_max_km_filter_und_zeichnet_umkreis_als_kreis(seite):
 
 
 @pytest.mark.req("B23", ak=[2, 3])
-def test_karte_hat_echte_grundkarte_mit_quellenangabe_erst_nach_klick(seite):
+def test_karte_laedt_sofort_mit_quellenangabe_und_ohne_abfrage(seite):
     abrufe = []
     seite.on("request", lambda r: abrufe.append(r.url))
     seite.route(re.compile(r"https://tile\.openstreetmap\.org/.*"), lambda r: r.fulfill(status=204))
+    seite.open("#/loipen")
+    seite.wait_for_selector(".lp")
+    assert not [u for u in abrufe if "tile.openstreetmap.org" in u]  # B23 AK 1: ohne Karte nichts von Dritten
     seite.open("#/karte")
-    seite.wait_for_selector("#map .kartefrage")
-    assert seite.locator("#map .leaflet-tile").count() == 0  # B23 AK 3: ohne Klick nichts von Dritten
-    assert not [u for u in abrufe if "tile.openstreetmap.org" in u]
-    seite.get_by_role("button", name="Karte laden").click()
     seite.wait_for_selector("#map .leaflet-tile", state="attached")
-    assert seite.locator("#map .kartefrage").count() == 0
+    assert [u for u in abrufe if "tile.openstreetmap.org" in u]
+    assert seite.get_by_role("button", name="Karte laden").count() == 0
     assert "OpenStreetMap" in seite.locator("#map .leaflet-control-attribution").inner_text()
-    # gemerkt: beim naechsten Aufruf ohne Frage, Widerruf in der Fusszeile
-    seite.open("#/karte")
-    seite.wait_for_selector("#map .leaflet-tile", state="attached")
-    assert seite.locator("#map .kartefrage").count() == 0
-    seite.get_by_role("button", name="Karte nicht mehr automatisch laden").click()
-    seite.wait_for_selector("#map .kartefrage")
 
 
 @pytest.mark.req("U5", ak=1)
@@ -484,7 +478,8 @@ def test_b23_beim_aufruf_nur_anfragen_an_die_eigene_domain(seite, basis):
         seite.wait_for_timeout(300)
     for datei in ("impressum.html", "datenschutz.html", "hinweise.html", "404.html"):
         seite.goto(f"{basis}/{datei}")
-    fremd = [u for u in abrufe if not u.startswith(basis) and not u.startswith("data:")]
+    # Einzige Ausnahme: die Kartenkacheln in Ansichten mit Karte (B23 AK 1, in diesem Test gesperrt, siehe conftest)
+    fremd = [u for u in abrufe if not u.startswith((basis, "data:", "https://tile.openstreetmap.org/"))]
     assert fremd == []
 
 

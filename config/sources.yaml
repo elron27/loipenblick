@@ -669,6 +669,9 @@ quellen:
       default_gebiet: toblach
       # IsOpen gilt nur, wenn der Verein den Eintrag in diesem Zeitraum geaendert hat (Befund 13.11.2026)
       frisch_stunden: 48
+      # LastChange nennt den Tag, an dem der Verein umgeschaltet hat, nicht das Alter des Berichts (D19 AK 11). Abgleich
+      # 23.12.2026 mit Dolomiti NordicSki: 28 von 28 "offen" aus diesem Winter waren offen (3 davon teilweise)
+      stand_ist_aenderung: true
       auslassen_muster: "^TEST\\b"
       radius_km: 12
       # Loipen mit Suedtiroler Tourismusverein: weiterer Umkreis (Kasern liegt 17 km von der Gebietsmitte)
@@ -2192,6 +2195,165 @@ quellen:
         Rothaarloipe: sl-rothaarloipe
         Rhein-Weser-Turm: sl-rhein-weser-turm
 
+  # Wintersport-Arena Sauerland (P64, 23.12.2026): der Betreiberverbund zeigt den Zustand je Loipe, den das Loipenportal fuer die
+  # meisten Sauerland-Loipen nicht nennt (110 von 116 ohne aktuelle Meldung). Das Loipenportal fuehrt weiter (Lage, Strecke), der
+  # Zustand kommt von hier, wenn das Portal keinen hat (D19 AK 13). Die Seite nennt keinen Stand: offen nur mit gespurten km.
+  - key: wintersport-arena-sauerland
+    adapter: wintersport_arena
+    name: Wintersport-Arena Sauerland (Loipengebiete)
+    base_url: https://www.wintersport-arena.de
+    art: portal
+    rang: 5
+    strecke_hinweis: "Die Loipenliste der Wintersport-Arena Sauerland nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: nur_test,
+              hinweis: "robots.txt ist leer (nichts verboten); Impressum ohne Nutzungsbedingungen für Daten. Anfrage steht aus."}
+    config:
+      pfad: /nordisch/loipengebiete-und-schneehoehen
+      default_gebiet: sl-winterberg
+      offen_beleg: pflicht   # kein Stand auf der Seite; gespurte km sind der Beleg
+      eigener_bericht: true  # Loipen, die nur hier stehen, bleiben offen, obwohl das Loipenportal im Gebiet fuehrt
+      gebiet_map:
+        "Altastenberg": sl-altastenberg
+        "Brilon. DSV Nordic Aktiv Zentrum": sl-brilon
+        "Girkhausen - DSV Nordic-Aktiv Zentrum": sl-girkhausen
+        "Hunau": sl-hunau
+        "Langewiese Hoheleye": sl-langewiese
+        "Medebach - Hesseberg und Reetsberg-Loipe": sl-medebach
+        "Neuastenberg/Lenneplätze": sl-neuastenberg
+        "Niedersfeld-Hochheide": sl-niedersfeld
+        "Rhein-Weser-Turm": sl-rhein-weser-turm
+        "Rothaarloipe /Schanze/Jagdhaus": sl-rothaarloipe
+        "Skigebiet Giller - Hilchenbach-Lützel": sl-giller
+        "Skigebiet Hohe Bracht": sl-hohe-bracht
+        "Skilanglaufzentrum Pastorenwiese Wunderthausen": sl-pastorenwiese
+        "Skilianglaufzentrum Westfeld/Ohlenbach": sl-westfeld-ohlenbach
+        "Willingen": sl-willingen
+        "Winterberg": sl-winterberg
+      # Pfad der Detailseite -> Name und Lage derselben Loipe im Loipenportal (Gebiet und Laenge verglichen, 23.12.2026)
+      zuordnung:
+        hochheideloipe-von-niedersfeld: {name: "Hochheideloipe"}
+        verbindung-langewiese-lenneplaetze: {name: "Verbindung Lenneplätze - Langewiese"}
+        verbindungsloipe-lenneplaetze-rothaar-loipe: {name: "Verbindung Lenneplätze - Rothaarloipe"}
+        hoehenwiese-lenneplaetze: {name: "Höhenwiese Lenneplätze"}
+        verbindung-hunauloipe-lichtenscheid-loipe: {name: "Verbindung Hunauloipe - Lichtenscheid-Loipe"}
+        verbindung-altastenberg-brembergloipen: {name: "Verbindung Altastenberg - Brembergloipen"}
+        lichtenscheid-loipe: {name: "Lichtenscheid-Loipe"}
+        brandtenberg-loipe: {name: "Brandtenberg-Loipe"}
+        uebungsloipe-altastenberg: {name: "Übungsloipe"}
+        nordic-aktiv-zentrum-brilon-borbergloipe: {name: "Borberg-Loipe"}
+        nordic-aktiv-zentrum-brilon-hilbringseloipe: {name: "Hilbringseloipe"}
+        nordic-aktiv-zentrum-brilon-ginsterkopfloipe: {name: "Ginsterkopfloipe"}
+        nordic-aktiv-zentrum-brilon-sonnenloipe: {name: "Sonnenloipe"}
+        ginsterkopfloipe-parkplatz-petersborn: {name: "Verbindung Parkplatz - Ginsterkopfloipe"}
+        nordic-aktiv-zentrum-brilon-petersborn-skatingloipe: {name: "Petersborn-Skatingloipe"}
+        verbindung-brilon-hilbringseloipe: {name: "Verbindung Brilon - Hilbringseloipe"}
+        zubringer-brilon-wald: {name: "Zubringer Brilon-Wald"}
+        ruhplatzloipe: {name: "Ruhplatzloipe"}
+        einsteiger-loipe-auf-der-steinert: {name: "Einsteigerloipe"}
+        scheffelloipe: {name: "Scheffelloipe"}
+        albrechtsplatzloipe: {name: "Albrechtsplatzloipe"}
+        wettkampfstrecke-girkhausen: {name: "Wettkampfstrecke"}
+        verbindung-girkhausen-albrechtsplatz: {name: "Verbindung Girkhausen - Albrechtsplatz"}
+        fis-loipe-girkhausen: {name: "FIS-Loipe"}
+        arnoldi-rundloipe: {name: "Arnoldi-Rundloipe"}
+        hohe-bracht-rundloipe: {name: "Hohe Bracht-Rundloipe"}
+        rimberg-hausloipe: {name: "Rimberg-Hausloipe"}
+        kreuzberg-loipe: {name: "Kreuzberg-Loipe"}
+        rimberg-loipe: {name: "Rimberg-Loipe"}
+        hunau-loipe-hunauspur-1-mittelschwere-variante: {name: "Hunau-Loipe 1"}
+        hunau-loipe-hunauspur-2-schwere-variante: {name: "Hunau-Loipe 2"}
+        wettkampfrunde-25-km: {name: "2,5 km Wettkampfrunde"}
+        fernsehturmrunde-24-km: {name: "Fernsehturmrunde"}
+        verbindung-hunau-loipe-rimberg-loipe: {name: "Verbindung Hunau-Loipe - Rimberg-Loipe"}
+        grenzwegloipe-1: {name: "Grenzweg-Loipe 1"}
+        grenzwegloipe-2: {name: "Grenzweg-Loipe 2"}
+        hoheleye-loipe: {name: "Hoheleye-Loipe"}
+        lennetal-loipe-1: {name: "Lennetal-Loipe"}
+        skatingrunde-langewiese: {name: "Skatingrunde"}
+        hoehenloipe: {name: "Höhenloipe"}
+        medebach-hesseberg-loipe-1: {name: "Hesseberg-Loipe 1"}
+        medebach-kuestelberg-reetsbergspur-1: {name: "Reetsbergspur 1"}
+        medebach-kuestelberg-reetsbergspur-3: {name: "Reetsbergspur 3"}
+        medebach-kuestelberg-reetsbergspur-2: {name: "Reetsbergspur 2"}
+        medebach-kuestelberg-zubringer-schlossberg-reetsbergspur: {name: "Zubringer Schlossberg - Reetsbergspur"}
+        heiskopfloipe: {name: "Heiskopfloipe"}
+        ziegenhellenloipe-zueschen: {name: "Ziegenhellenloipe"}
+        ziegenhellenloipe-mit-osterkopfschleife: {name: "Osterkopfloipe"}
+        verbindung-wunderthausen-zueschen: {name: "Verbindung Züschen - Pastorenwiese"}
+        hasselruecken-loipe: {name: "Hasselrückenloipe sk"}
+        ziegenhellenloipe-pastorenwiese: {name: "Ziegenhellenloipe"}
+        kleine-hombergloipe: {name: "Hombergloipe"}
+        hasselrueckenloipe-klassisch: {name: "Hasselrückenloipe kl"}
+        siebenahornloipe: {name: "Siebenahornloipe"}
+        zubringer-kleine-rothaarloipe: {name: "Kleine Rothaarloipe"}
+        knuelle-loipe: {name: "Knülle-Loipe"}
+        margarethenstein-loipe: {name: "Margarethenstein-Loipe"}
+        verbindung-jagdhaus-rhein-weser-turm: {name: "Verbindung Jagdhaus - Rhein-Weser-Turm"}
+        rothaar-loipe-abschnitt-albrechtsplatz-kuehhude: {name: "Rothaarloipe: Albrechtsplatz - Kühhude"}
+        mittlere-rundloipe: {name: "Mittlere Rundloipe"}
+        kleine-rundloipe: {name: "Kleine Rundloipe"}
+        rothaar-loipe-abschnitt-jagdhaus-kuehhude: {name: "Rothaarloipe: Jagdhaus - Kühhude"}
+        rundloipe: {name: "Rundloipe"}
+        kleine-rothaarloipe: {name: "Kleine Rothaarloipe"}
+        millionenbank-loipe: {name: "Millionenbank-Loipe"}
+        snow-park-stadionrunde-1: {name: "01 Stadionrunde 1"}
+        graftenberg-loipe: {name: "16 Graftenberg-Loipe"}
+        ennest-hebel-loipe: {name: "15 Ennest Hebel-Loipe"}
+        hirschberg-loipe: {name: "17 Hirschberg-Loipe"}
+        snow-park-stadionrunde-2: {name: "02 Stadionrunde 2"}
+        wesenberg-loipe: {name: "12 Wesenberg-Loipe"}
+        waldhaus-loipe: {name: "13 Waldhausloipe"}
+        ohlenbachtal-loipe: {name: "09 Ohlenbachtal-Loipe"}
+        verbindungsloipe-schwarze-siepen-hoher-knochen: {name: "20 Verbindung Schwarzes Siepen-Loipe - Hoher Knochen-Loipe"}
+        hoher-knochen-loipe: {name: "06 Hoher Knochen-Loipe"}
+        snow-park-wettkampfstrecke-2: {name: "04 Wettkampfstrecke 2"}
+        verbindungsloipe-lennetal-ennest-hebel: {name: "25 Verbindung Ennest Hebel-Loipe - Lennetal-Loipe"}
+        schwarze-siepen-loipe: {name: "10 Schwarzes Siepen-Loipe"}
+        snow-park-wettkampfstrecke-1: {name: "03 Wettkampfstrecke 1"}
+        verbindungsloipe-lennetal-hoher-knochen: {name: "18 Verbindung Lennetal-Loipe - Hoher Knochen-Loipe"}
+        verbindung-altastenberg-jagdhuetten-1: {name: "Verbindung Altastenberg - Jagdhütten"}
+        hoehenrundweg-loipe: {name: "07 Höhenrundweg-Loipe"}
+        lennetal-loipe: {name: "05 Lennetal-Loipe"}
+        heidfeld-loipe: {name: "11 Heidfeld-Loipe"}
+        hoemberg-loipe: {name: "08 Hömberg-Loipe"}
+        nesselbach-loipe: {name: "Nesselbach-Loipe"}
+        schwere-loipe-am-bremberg: {name: "Brembergloipe 5"}
+        rauher-busch: {name: "Rauher Busch"}
+        stadionrunde: {name: "Stadionrunde"}
+        verbindung-rauher-busch-kuhlenbergloipen: {name: "Verbindung Kuhlenberg-Loipen - Rauher Busch"}
+        bremberg-loipe-2-rot: {name: "Brembergloipe 2"}
+        bremberg-loipe-1-rot: {name: "Brembergloipe 1"}
+        kuhlenbergloipe-1: {name: "Kuhlenbergloipe 1"}
+        kuhlenbergloipe-2: {name: "Kuhlenbergloipe 2"}
+        kuhlenbergloipe-3: {name: "Kuhlenbergloipe 3"}
+        bremberg-loipe-3-rot: {name: "Brembergloipe 3"}
+        brembergloipe-4: {name: "Brembergloipe 4"}
+        zubringer-parkplatz-bremberg: {name: "Zubringer Parkplatz - Bremberg"}
+        zubringer-bahnhof-rauher-busch: {name: "Zubringer Bahnhof - Rauher Busch"}
+        willingen-usseln-loipe-hohe-poen-7: {name: "Hohe-Pön"}
+        willingen-loipe-stryck-1: {name: "Stryck"}
+        willingen-loipe-luettekefeld-2: {name: "Lüttekefeld"}
+        willingen-loipe-skating-6: {name: "Skating-Loipe"}
+        willingen-loipe-hochheide-3: {name: "Hochheide"}
+        zubringerloipe-muehlenkopfschanze-willingen: {name: "Zubringer Mühlenkopfschanze"}
+        zubringerloipe-ettelsberg-willingen: {name: "Zubringer Ettelsberg"}
+
+  # LLG Hohtann-Belchen (P65, 23.12.2026): Vereinsseite mit Spurdatum je Loipe, noerdlich des Belchen im Suedschwarzwald.
+  - key: hohtann-belchen
+    adapter: hohtann
+    name: LLG Hohtann-Belchen (Loipenbericht)
+    base_url: https://www.hohtann-belchen.de
+    art: ortsseite
+    schliesst: [hohtann-belchen]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht von hohtann-belchen.de nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum: Verwertung nur mit Zustimmung. Anfrage steht aus."}
+    config:
+      pfad: /
+      default_gebiet: hohtann-belchen
+      offen_beleg: pflicht   # offen nur mit Spurdatum der letzten 7 Tage
+
   # Kurort Oberwiesenthal (P61, 17.12.2026, Quellen-Durchgang Jonny): oberwiesenthal.de/langlauf zeigt unter
   # "Status der Loipen" 12 Loipen und Skiwanderwege mit geoeffnet/geschlossen (feratel-Shortcode, serverseitig).
   # Kein Stand und keine gespurten km: wegen offen_beleg pflicht zeigt die Seite "offen" als unbekannt, "geschlossen" bleibt.
@@ -2212,7 +2374,7 @@ quellen:
 
   # Montafon (P62, 17.12.2026, Quellen-Durchgang Jonny): montafon.at zeigt im Akkordeon "Oeffnungsstatus" 37 Loipen mit
   # geoeffnet/geschlossen im HTML. vorarlberg.travel und bregenzerwald.at liefern Loipen nur ueber Outdooractive bzw. ein
-  # Widget (E-40, nicht anbindbar). Kein Stand: offen_beleg pflicht, "offen" erscheint als unbekannt.
+  # Widget (E-40, nicht anbindbar). Kein Stand, siehe offen_beleg.
   - key: montafon
     adapter: montafon
     name: Montafon Tourismus (Öffnungsstatus Loipen)
@@ -2226,7 +2388,9 @@ quellen:
     config:
       pfad: /de/weitere-erlebnisse/langlaufen
       default_gebiet: montafon-schruns
-      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+      # Seite nennt weder Stand noch gespurte km. Bewusste Ausnahme wie chiemgau-web: Betreiber pflegt die Liste (4 von 37
+      # Loipen wechselten zwischen 09.12. und 23.12.2026), D19 prueft weiter gegen Schnee und Waerme
+      offen_beleg: quelle_belegt
       # Erste passende Regel gilt (Reihenfolge wichtig: Verbindungsloipen nach dem ersten Ort)
       gebiet_regeln:
         - {muster: "Bielerh|Silvretta|Madlener", gebiet: montafon-silvretta}
