@@ -17,3 +17,7 @@ quellen:
       parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
     '27912':  # L6 Hinterschmiding
       parkgebuehr: [{gilt_fuer: alle, text: kostenlos, url: 'https://www.nationalpark-ferienland-bayerischer-wald.de/langlaufloipen/', geprueft_am: '2026-12-23'}]
+gebiet:
+  parkgebuehr:
+    # Die Loipenseite nennt die Preise für die Parkplätze der Gemeinde in Mauth und in Finsterau.
+    - {gilt_fuer: [Langlaufzentrum Finsterau, Dreikönigsloipe], text: '1,50 € bis 6 € je nach Parkdauer', url: 'https://module.tourinfra.com/bayerischer-wald/details.php?id=97166', geprueft_am: '2026-12-23'}
