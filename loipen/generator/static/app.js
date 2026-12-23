@@ -808,36 +808,9 @@ function standortGesetzt(q) {
 function grundkarte(el, opts) {
   var m = L.map(el, Object.assign({zoomControl: true, attributionControl: true, scrollWheelZoom: true, maxZoom: 18}, opts || {}));
   KARTEN.push(m); window.__map = m;
-  /* B23: Kacheln von fremden Servern erst nach Klick (Einwilligung), eigene Kacheln sofort */
-  if (!kachelnFremd() || speicher("karte_ok") === true) kachelnLaden(m);
-  else kartenFrage(el);
-  return m;
-}
-function kachelnFremd() { return !S.idx.kacheln || S.idx.kacheln.fremd !== false; }
-function kachelnLaden(m) {
-  if (m.__kacheln) return;
   var k = S.idx.kacheln || {url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: "© OpenStreetMap-Mitwirkende"};
-  m.__kacheln = L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
-}
-function kartenFrage(el) {
-  var d = document.createElement("div");
-  d.className = "kartefrage glass";
-  d.innerHTML = '<p>Die Hintergrundkarte kommt von OpenStreetMap. Beim Laden sieht deren Server deine IP-Adresse (<a href="datenschutz.html">Datenschutz</a>).</p>' +
-    '<p><button type="button" class="btn">Karte laden</button> <label class="fine"><input type="checkbox" checked> künftig immer laden</label></p>';
-  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-  el.appendChild(d);
-  /* U51 AK 3: unter die Legende setzen, damit sie die Frage nicht verdeckt */
-  function platz() { if (!d.isConnected) { window.removeEventListener("resize", platz); return; } var lg = (el.closest(".mapw") || el.parentNode).querySelector(".legende"); d.style.top = (lg ? lg.offsetTop + lg.offsetHeight + 8 : 12) + "px"; }
-  platz(); setTimeout(platz, 0); window.addEventListener("resize", platz);
-  d.querySelector("button").addEventListener("click", function () {
-    if (d.querySelector("input").checked) { speicher("karte_ok", true); widerrufZeigen(); }
-    KARTEN.forEach(kachelnLaden);
-    document.querySelectorAll(".kartefrage").forEach(function (x) { x.remove(); });
-  });
-}
-function widerrufZeigen() {
-  var b = document.getElementById("karte-widerruf");
-  if (b) b.hidden = !(kachelnFremd() && speicher("karte_ok") === true);
+  L.tileLayer(k.url, {maxZoom: 18, attribution: k.attribution}).addTo(m);
+  return m;
 }
 function punktIcon(status, text, titel) {
   var gross = text != null;
@@ -1944,8 +1917,6 @@ function start() {
     dk.hidden = !S.demo; /* Einstieg nur noch per ?demo=1; der Knopf erscheint nur, um die Beispielansicht zu beenden */
     dk.textContent = "Beispielansicht beenden";
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
-    var kw = document.getElementById("karte-widerruf");
-    if (kw) { widerrufZeigen(); kw.addEventListener("click", function () { try { localStorage.removeItem("karte_ok"); } catch (e) {} kw.hidden = true; route(); }); }
     externeLinksBeobachten();
     window.addEventListener("hashchange", route);
     document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) auffrischen(); });
