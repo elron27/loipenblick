@@ -2368,7 +2368,7 @@ quellen:
       pfad: /de/aktivitaeten/winter/langlauf-touren.html
       liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=19"
       default_gebiet: flachau
-      offen_beleg: quelle_belegt  # Betreiber pflegt die Liste (Hochlagen offen, Tal geschlossen, 24.12.2026); D19 prueft weiter gegen Schnee
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
       # Dieselbe Strecke steht mehrfach in der Liste (gleicher Start, gleiche Laenge); ein Eintrag ist nur ein Entwurf ohne Zustand
       auslassen: [tauern-loipe-1, tauernloipe-altenmarkt-1, hoehenloipe-rossbrand-kleine-runde, hoehenloipe-rossbrand-leicht,
                   verbindung-karhuette-67, loipe-filzmoos-mit-variante-skating-leicht-61, loipe-oberhalb-peilsteingut]
@@ -2411,7 +2411,7 @@ quellen:
       pfad: /de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
       liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=7"
       default_gebiet: maria-alm
-      offen_beleg: quelle_belegt  # Betreiber pflegt die Liste (Hochlagen offen, Tal geschlossen, 24.12.2026); D19 prueft weiter gegen Schnee
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
       gebiet_je_loipe:
         hochmaisloipe: hinterthal
         talschluss-loipe-hinterthal: hinterthal
@@ -2538,12 +2538,12 @@ quellen:
         - {pfad: "430013894/biathlon-und-langlaufarena-pyhrn-priel-rosenau", gebiet: rosenau-hengstpass, name: "Loipennetz Rosenau am Hengstpaß"}
         - {pfad: "430009643/steyrlinger-langlaufloipen", gebiet: steyrling, name: "Loipennetz Steyrling"}
         - {pfad: "430009631/langlaufzentrum-loipen-liezen-pyhrn", gebiet: liezen-pyhrn, name: "Loipennetz Liezen-Pyhrn"}
-        - {pfad: "200253/langlaufarena-weyer-waldhuette", gebiet: weyer, name: "Loipennetz Weyer"}
-        - {pfad: "430026752/langlaufloipe-heiligenstein-gaflenz", gebiet: gaflenz, name: "Loipennetz Gaflenz"}
-        - {pfad: "430026753/langlaufloipe-neudorf-gaflenz", gebiet: gaflenz, name: "Loipennetz Gaflenz"}
-        - {pfad: "430026750/langlaufloipe-moosgraben-maria-neustift", gebiet: maria-neustift, name: "Loipennetz Maria Neustift"}
-        - {pfad: "202583/langlaufloipen-molln", gebiet: molln, name: "Loipennetz Molln"}
-        - {pfad: "430027474/langlaufloipe-in-der-krems", gebiet: micheldorf, name: "Loipennetz Micheldorf"}
+        - {pfad: "200253/langlaufarena-weyer-waldhuette", gebiet: weyer, name: "Loipennetz Weyer", ohne_liste: true}
+        - {pfad: "430026752/langlaufloipe-heiligenstein-gaflenz", gebiet: gaflenz, name: "Loipe Heiligenstein (Gaflenz)", ohne_liste: true}
+        - {pfad: "430026753/langlaufloipe-neudorf-gaflenz", gebiet: gaflenz, name: "Loipe Neudorf (Gaflenz)", ohne_liste: true}
+        - {pfad: "430026750/langlaufloipe-moosgraben-maria-neustift", gebiet: maria-neustift, name: "Loipennetz Maria Neustift", ohne_liste: true}
+        - {pfad: "202583/langlaufloipen-molln", gebiet: molln, name: "Loipennetz Molln", ohne_liste: true}
+        - {pfad: "430027474/langlaufloipe-in-der-krems", gebiet: micheldorf, name: "Loipennetz Micheldorf", ohne_liste: true}
         - {pfad: "200980/gosauer-loipen", gebiet: gosau, name: "Loipennetz Gosau"}
         - {pfad: "203269/langlaufloipe-obertraun", gebiet: obertraun, name: "Loipennetz Obertraun"}
         - {pfad: "430018359/hoehenloipe-dachstein-krippenstein-gjaid-alm", gebiet: krippenstein, name: "Loipennetz Krippenstein und Gjaid Alm"}
@@ -2551,65 +2551,65 @@ quellen:
         - {pfad: "202876/ramsau-loipen-naehe-nordisches-zentrum", gebiet: bad-goisern, name: "Loipennetz Bad Goisern"}
         - {pfad: "203220/hoehenloipen-predigstuhl", gebiet: predigstuhl-goisern, name: "Loipennetz Predigstuhl"}
         - {pfad: "203261/langlaufparadies-rettenbachalm", gebiet: rettenbachalm, name: "Loipennetz Rettenbachalm"}
-        - {pfad: "430002688/langlaufloipe-langbathsee", gebiet: langbathsee, name: "Loipennetz Langbathsee"}
+        - {pfad: "430002688/langlaufloipe-langbathsee", gebiet: langbathsee, name: "Loipennetz Langbathsee", ohne_liste: true}
         - {pfad: "430001932/loipe-traunkirchen-mitterndorf", gebiet: traunkirchen, name: "Loipennetz Traunkirchen"}
         - {pfad: "430003746/polar-loipe-neukirchen-sportplatz-viechtau", gebiet: neukirchen-viechtau, name: "Loipennetz Neukirchen-Viechtau"}
         - {pfad: "430014139/almtal-loipe-muehldorf-5-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
         - {pfad: "430014140/almtal-loipe-almegg-12-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
         - {pfad: "430014141/almtal-loipe-viechtwang-4-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
-        - {pfad: "201221/ortsloipe-gruenau-bahnhof", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal und Almsee"}
-        - {pfad: "203372/ortsloipe-gruenau-sportplatz-kesselboden", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal und Almsee"}
-        - {pfad: "430013905/loipe-almsee", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal und Almsee"}
+        - {pfad: "201221/ortsloipe-gruenau-bahnhof", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal"}
+        - {pfad: "203372/ortsloipe-gruenau-sportplatz-kesselboden", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal"}
+        - {pfad: "430013905/loipe-almsee", gebiet: almsee, name: "Loipennetz Almsee"}
         - {pfad: "200797/attergauer-sonnenloipen", gebiet: attergau, name: "Loipennetz Attergau"}
         - {pfad: "201004/langlaufregion-nussdorf-oberwang", gebiet: nussdorf-oberwang, name: "Loipennetz Nußdorf und Oberwang"}
-        - {pfad: "200391/langlaufen-von-lenzing-nach-seewalchen", gebiet: seewalchen, name: "Loipennetz Seewalchen und Lenzing"}
+        - {pfad: "200391/langlaufen-von-lenzing-nach-seewalchen", gebiet: seewalchen, name: "Loipennetz Seewalchen und Lenzing", ohne_liste: true}
         - {pfad: "430032045/wolfgangsee-langlaufloipen", gebiet: st-wolfgang, name: "Loipennetz St. Wolfgang"}
         - {pfad: "200153/langlauf-loipen-st-georgen-am-walde", gebiet: st-georgen-am-walde, name: "Loipennetz St. Georgen am Walde"}
         - {pfad: "200916/langlauf-loipe-in-pierbach", gebiet: pierbach, name: "Loipennetz Pierbach"}
         - {pfad: "201051/loipennetz-st-stefan-afiesl", gebiet: st-stefan-afiesl, name: "Loipennetz St. Stefan-Afiesl"}
         - {pfad: "201201/langlaufloipen-oberneukirchen-traberg-und-zwettl", gebiet: oberneukirchen, name: "Loipennetz Oberneukirchen, Traberg und Zwettl"}
         - {pfad: "201561/langlauf-loipen-in-windhaag-bei-freistadt", gebiet: windhaag-freistadt, name: "Loipennetz Windhaag bei Freistadt"}
-        - {pfad: "201606/panoramaloipe", gebiet: st-johann-am-wimberg, name: "Loipennetz St. Johann am Wimberg"}
+        - {pfad: "201606/panoramaloipe", gebiet: st-johann-am-wimberg, name: "Loipennetz St. Johann am Wimberg", ohne_liste: true}
         - {pfad: "201753/langlauf-loipen-unterweissenbach", gebiet: unterweissenbach, name: "Loipennetz Unterweißenbach"}
-        - {pfad: "201892/langlaufloipen-neustift-im-muehlkreis", gebiet: neustift-muehlkreis, name: "Loipennetz Neustift im Mühlkreis"}
+        - {pfad: "201892/langlaufloipen-neustift-im-muehlkreis", gebiet: neustift-muehlkreis, name: "Loipennetz Neustift im Mühlkreis", ohne_liste: true}
         - {pfad: "202125/langlauf-loipen-in-leopoldschlag", gebiet: leopoldschlag, name: "Loipennetz Leopoldschlag"}
         - {pfad: "202138/langlauf-loipen-in-sandl", gebiet: sandl, name: "Loipennetz Sandl"}
         - {pfad: "202584/langlauf-loipen-in-koenigswiesen", gebiet: koenigswiesen, name: "Loipennetz Königswiesen"}
         - {pfad: "202798/langlauf-loipen-in-mitterbach-gruenbach", gebiet: gruenbach, name: "Loipennetz Grünbach bei Freistadt"}
         - {pfad: "202864/langlauf-loipen-in-rainbach", gebiet: rainbach, name: "Loipennetz Rainbach im Mühlkreis"}
         - {pfad: "203266/langlaufloipen-in-windhaag-bei-perg", gebiet: windhaag-perg, name: "Loipennetz Windhaag bei Perg"}
-        - {pfad: "203383/sonnenloipe", gebiet: vorderweissenbach, name: "Loipennetz Vorderweißenbach"}
+        - {pfad: "203383/sonnenloipe", gebiet: vorderweissenbach, name: "Loipennetz Vorderweißenbach", ohne_liste: true}
         - {pfad: "430001698/loipennetz-klaffer-am-hochficht", gebiet: klaffer, name: "Loipennetz Klaffer am Hochficht"}
         - {pfad: "430001699/loipennetz-schwarzenberg-am-boehmerwald", gebiet: schwarzenberg-boehmerwald, name: "Loipennetz Schwarzenberg am Böhmerwald"}
         - {pfad: "430001701/loipennetz-rohrbach-berg", gebiet: rohrbach-berg, name: "Loipennetz Rohrbach-Berg"}
         - {pfad: "430001705/langlauf-loipen-in-hirschbach", gebiet: hirschbach, name: "Loipennetz Hirschbach im Mühlkreis"}
-        - {pfad: "430003073/nachtloipe-und-loipe", gebiet: st-peter-am-wimberg, name: "Loipennetz St. Peter am Wimberg"}
+        - {pfad: "430003073/nachtloipe-und-loipe", gebiet: st-peter-am-wimberg, name: "Loipennetz St. Peter am Wimberg", ohne_liste: true}
         - {pfad: "430009645/loipennetz-kollerschlag-nebelberg", gebiet: kollerschlag, name: "Loipennetz Kollerschlag und Nebelberg"}
         - {pfad: "430010037/langlauf-loipen-in-st-oswald-bei-freistadt", gebiet: st-oswald-freistadt, name: "Loipennetz St. Oswald bei Freistadt"}
         - {pfad: "430016207/langlaufzentrum-liebenau", gebiet: liebenau, name: "Loipennetz Liebenau"}
-        - {pfad: "430020839/langlauf-loipen-in-freistadt", gebiet: freistadt, name: "Loipennetz Freistadt"}
+        - {pfad: "430020839/langlauf-loipen-in-freistadt", gebiet: freistadt, name: "Loipennetz Freistadt", ohne_liste: true}
         - {pfad: "430022497/nordicarena-oberaigen-hellmonsoedt", gebiet: hellmonsoedt, name: "Loipennetz Hellmonsödt"}
         - {pfad: "430024216/loipe-peilstein", gebiet: peilstein, name: "Loipennetz Peilstein im Mühlviertel"}
         - {pfad: "430027710/familienloipen-boeheimschlag", gebiet: bad-leonfelden, name: "Loipennetz Bad Leonfelden"}
         - {pfad: "430028930/langlauf-loipen-alberndorf-in-der-riedmark", gebiet: alberndorf, name: "Loipennetz Alberndorf in der Riedmark"}
-        - {pfad: "201503/tips-langlaufloipen", gebiet: waldzell, name: "Loipennetz Waldzell"}
-        - {pfad: "170860/haugstein-sauwaldloipen", gebiet: sauwald, name: "Loipennetz Sauwald"}
-        - {pfad: "201154/haibacher-langlaufloipe", gebiet: haibach-donau, name: "Loipennetz Haibach ob der Donau"}
+        - {pfad: "201503/tips-langlaufloipen", gebiet: waldzell, name: "Loipennetz Waldzell", ohne_liste: true}
+        - {pfad: "170860/haugstein-sauwaldloipen", gebiet: sauwald, name: "Loipennetz Sauwald", ohne_liste: true}
+        - {pfad: "201154/haibacher-langlaufloipe", gebiet: haibach-donau, name: "Loipennetz Haibach ob der Donau", ohne_liste: true}
 
   - key: alpenregion-klostertal
     adapter: montafon
     name: Alpenregion Vorarlberg (Loipenbericht Klostertal)
-    base_url: https://www.vorarlberg-alpenregion.at
+    base_url: https://www.vorarlberg-alpenregion.at/de/klostertal
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
-      pfad: /de/klostertal/loipenbericht.html
+      pfad: /loipenbericht.html
       default_gebiet: kloesterle
       nur_muster: "loipe"    # im selben Kasten stehen Winterwanderwege, Rodelbahnen und ein Lift
-      offen_beleg: quelle_belegt  # kein Stand; am 24.12.2026 zwei Loipen offen, vier geschlossen, der Betreiber pflegt die Liste (wie montafon)
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
       gebiet_regeln:
         - {muster: "Dalaas", gebiet: dalaas}
         - {muster: "Braz", gebiet: braz}
@@ -2618,14 +2618,14 @@ quellen:
   - key: alpenregion-brandnertal
     adapter: montafon
     name: Alpenregion Vorarlberg (Loipenbericht Brandnertal)
-    base_url: https://www.vorarlberg-alpenregion.at
+    base_url: https://www.vorarlberg-alpenregion.at/de/brandnertal
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
-      pfad: /de/brandnertal/loipenbericht.html
+      pfad: /loipenbericht.html
       default_gebiet: buers
       nur_muster: "loipe"    # im selben Kasten stehen Winterwanderwege, Rodelbahnen und ein Lift
       offen_beleg: pflicht   # kein Stand, beide Loipen am 24.12.2026 geschlossen

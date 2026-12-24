@@ -7045,12 +7045,25 @@ gebiete:
     dienst: geosphere
     hoehe_m: 438
 - slug: gruenau-almtal
-  name: Grünau im Almtal und Almsee
+  name: Grünau im Almtal
   hoehe_m: 515
   region: salzkammergut-ooe
   lat: 47.8541
   lon: 13.9533
   tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201221/ortsloipe-gruenau-bahnhof.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: almsee
+  name: Almsee (Grünau im Almtal)
+  hoehe_m: 590
+  region: salzkammergut-ooe
+  lat: 47.7436
+  lon: 13.9514
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430013905/loipe-almsee.html
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
   wetterstation:
     id: '6621'
@@ -7137,17 +7150,17 @@ gebiete:
     hoehe_m: 539
 - slug: st-stefan-afiesl
   name: St. Stefan-Afiesl
-  hoehe_m: 754
+  hoehe_m: 910
   region: muehlviertel
-  lat: 48.522
-  lon: 14.2952
+  lat: 48.577
+  lon: 14.112
   tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201051/loipennetz-st-stefan-afiesl.html
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
   wetterstation:
-    id: '26'
-    name: Freistadt
+    id: '77'
+    name: Rohrbach
     dienst: geosphere
-    hoehe_m: 539
+    hoehe_m: 613
 - slug: oberneukirchen
   name: Oberneukirchen, Traberg und Zwettl
   hoehe_m: 686

@@ -12,7 +12,7 @@ acceptance-criteria:
   - "Das System liest die Langlauftouren aus der Tourenliste der Seite (TourApi/List.api, nur tourObjectType crosscountry) mit Name, Länge, Schwierigkeit, Start und Zustand und ordnet sie über gebiet_je_loipe, dann über den Ort einem Gebiet zu. Längen in Metern werden umgerechnet."
   - "Mehrfach geführte Strecken und Entwürfe stehen in auslassen und erscheinen nicht. Eine Tour ohne Zustand bleibt unbekannt, ohne als unbekannter Begriff gemeldet zu werden."
   - "Eine Liste mit weniger Einträgen als angekündigt oder ohne Loipen ergibt eine Warnung und einen unvollständigen Lauf."
-  - "Alle fünf Quellen haben erlaubnis nur_test und stehen in der Kontaktliste. offen_beleg ist nur dort quelle_belegt, wo der Schnappschuss offene und geschlossene Loipen nebeneinander zeigt (Salzburger Sportwelt, Hochkönig)."
+  - "Alle fünf Quellen haben erlaubnis nur_test und stehen in der Kontaktliste. offen_beleg ist pflicht, weil keine einen Stand je Loipe nennt: „offen“ erscheint als unbekannt mit Hinweis."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:

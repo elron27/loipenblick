@@ -7,8 +7,11 @@ Befund der Schnappschuesse vom 24.12.2026 (tests/fixtures/oberoesterreich/2026-1
 - Viele Gebiete haben "Loipen in Betrieb: nein" ohne "Bericht vom". Ob das jemand gemeldet hat, ist nicht erkennbar: diese
   Loipen bleiben unbekannt. Mit Bericht aus diesem Winter gilt: "nein" = alle geschlossen; "ja" mit Schildern = Loipen ohne
   Schild geschlossen; "ja" ohne jedes Schild = nur bei einer einzigen Loipe offen, sonst unbekannt (welche laeuft, fehlt).
-- Gebiete ohne Loipenliste ergeben eine Zeile fuer das Loipennetz.
-- Laenge, Schwierigkeit, Technik und Start stehen auf den Seiten /oesterreich-tour/detail/<id>/. Sie aendern sich selten und kommen
+- Offen zaehlt nur mit einem Bericht der letzten 7 Tage (BELEG_STAND_TAGE), auch bei Schild; Schneehoehe und gespurte km eines
+  aelteren Berichts werden nicht uebernommen, sonst gaelten sie in ablauf.hat_beleg als Beleg von heute.
+- Gebiete ohne Loipenliste (config ohne_liste: true) ergeben eine Zeile fuer das Loipennetz. Fehlt die Liste sonst, hat sich
+  die Seite geaendert: Warnung statt Sammelzeile.
+- Laenge, Schwierigkeit, Technik und Koordinate des Starts stehen auf den Seiten /oesterreich-tour/detail/<id>/. Sie aendern sich selten und kommen
   aus config/oberoesterreich-loipen.yaml (scripts/oberoesterreich_loipen.py), damit ein Lauf nicht 200 Seiten mehr abruft.
 - robots.txt (24.12.2026) sperrt */poi/detail/ und *index.php*, nicht /oesterreich-poi/detail/; Crawl-delay 5. Die Seiten stehen in
   der Sitemap. Die Suchliste laeuft ueber index.php und wird nicht abgerufen; die Gebiete stehen deshalb in config["orte"].
@@ -16,7 +19,7 @@ Befund der Schnappschuesse vom 24.12.2026 (tests/fixtures/oberoesterreich/2026-1
 
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from parsel import Selector
@@ -31,6 +34,8 @@ from loipen.plausibel import winterbeginn
 WIEN = ZoneInfo("Europe/Vienna")
 TOUR = re.compile(r"/oesterreich-tour/detail/(\d+)/")
 STAMMDATEN = "oberoesterreich-loipen.yaml"
+IN_BETRIEB = "in Betrieb"
+FRISCH = timedelta(days=8)  # "Bericht vom" nennt nur den Tag (0 Uhr): 7 volle Tage danach gelten noch
 
 
 def _text(sel) -> str:
@@ -59,17 +64,22 @@ def loipenliste(sel: Selector) -> list[dict]:
     return liste
 
 
+def ist_frisch(stand: datetime | None, jetzt: datetime) -> bool:
+    return stand is not None and jetzt - stand < FRISCH
+
+
 def zustand(schild: str, zeilen: dict, mit_schild: bool, anzahl: int, jetzt: datetime) -> Status:
     stand = tag(zeilen.get("Bericht vom"))
     betrieb = zeilen.get("Loipen in Betrieb", "").lower()
-    if schild == "in Betrieb":  # Liebenau 24.12.2026: Schild an einer Loipe, der Bericht sagt "nein"
-        return Status.UNBEKANNT if betrieb == "nein" else Status.OFFEN
+    offen = Status.OFFEN if ist_frisch(stand, jetzt) else Status.UNBEKANNT
+    if schild == IN_BETRIEB:  # Liebenau 24.12.2026: Schild an einer Loipe, der Bericht sagt "nein"
+        return Status.UNBEKANNT if betrieb == "nein" else offen
     if stand is None or stand < winterbeginn(jetzt):
         return Status.UNBEKANNT
     if betrieb == "nein":
         return Status.GESCHLOSSEN
     if betrieb == "ja":
-        return Status.GESCHLOSSEN if mit_schild else Status.OFFEN if anzahl == 1 else Status.UNBEKANNT
+        return Status.GESCHLOSSEN if mit_schild else offen if anzahl == 1 else Status.UNBEKANNT
     return Status.UNBEKANNT
 
 
@@ -95,24 +105,30 @@ class OberoesterreichAdapter:
                 ergebnis.warnungen.append(f"Oberösterreich {ort['pfad']}: Loipenbericht fehlt")
                 ergebnis.vollstaendig = False
                 continue
-            liste = loipenliste(sel) or [{"id": f"gebiet-{ort['pfad'].split('/')[0]}", "name": ort["name"], "url": url, "schild": ""}]
+            liste = loipenliste(sel)
+            if not liste and not ort.get("ohne_liste"):
+                ergebnis.warnungen.append(f"Oberösterreich {ort['pfad']}: Loipenliste fehlt")
+                ergebnis.vollstaendig = False
+                continue
+            liste = liste or [{"id": f"gebiet-{ort['pfad'].split('/')[0]}", "name": ort["name"], "url": url, "schild": ""}]
             liste = [e for e in liste if e["id"] not in config.get("auslassen", [])]
-            mit_schild = any(e["schild"] for e in liste)
+            mit_schild = any(e["schild"] == IN_BETRIEB for e in liste)
             for e in liste:
                 d = LoipenDaten(source_key=e["id"], name=e["name"], source_url=url, gebiet_slug=ort["gebiet"])
-                if e["schild"] not in ("", "in Betrieb"):
+                if e["schild"] not in ("", IN_BETRIEB):
                     d.unbekannte_begriffe.append(("status", e["schild"]))
+                d.zustand_gelesen = True  # die Seite dieses Gebiets war da, auch wenn eine andere ausfiel (B28)
                 d.status = zustand(e["schild"], zeilen, mit_schild, len(liste), jetzt)
                 d.quelle_aktualisiert_at = tag(zeilen.get("Bericht vom"))
                 d.status_rohtext = e["schild"] or f"Loipen in Betrieb: {zeilen['Loipen in Betrieb']}"
-                schnee = parse_zahl(zeilen.get("Schneehöhe"))
+                frisch = ist_frisch(d.quelle_aktualisiert_at, jetzt)
+                schnee = parse_zahl(zeilen.get("Schneehöhe")) if frisch else None
                 d.schneehoehe_cm = int(schnee) if schnee is not None else None
-                if len(liste) == 1:
+                if frisch and len(liste) == 1:
                     d.gespurt_klassisch_km = parse_zahl(zeilen.get("Gespurte Loipen Klassisch"))
                     d.gespurt_skating_km = parse_zahl(zeilen.get("Gespurte Loipen Skating"))
                 angaben = stamm.get(e["id"], {})
                 d.laenge_km, d.lat, d.lon = angaben.get("km"), angaben.get("lat"), angaben.get("lon")
-                d.startpunkt = angaben.get("start")
                 d.technik = Technik(angaben.get("technik", "unbekannt"))
                 d.schwierigkeit = Schwierigkeit(angaben.get("schwierigkeit", "unbekannt"))
                 d.rohtext = "; ".join(f"{k}: {v}" for k, v in zeilen.items()) + (f"; {e['schild']}" if e["schild"] else "")

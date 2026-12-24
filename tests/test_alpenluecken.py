@@ -171,6 +171,9 @@ def test_p82_zustandsregeln():
         return zustand(schild, {"Loipen in Betrieb": betrieb, "Bericht vom": vom}, mit_schild, anzahl, JETZT)
 
     assert z("in Betrieb", "ja", neu, True) == O
+    assert z("in Betrieb", "ja", alt, True) == U and z("in Betrieb", "ja", "", True) == U
+    assert z("in Betrieb", "ja", "17.12.2026", True) == O and z("in Betrieb", "ja", "16.12.2026", True) == U
+    assert z("", "ja", "05.12.2026", anzahl=1) == U
     assert z("", "ja", neu, True) == G
     assert z("", "ja", neu) == U and z("", "ja", neu, anzahl=1) == O
     assert z("", "nein", neu) == G and z("", "nein", alt) == U
@@ -212,6 +215,25 @@ def test_p82_stammdaten_aus_der_tourenseite():
 def test_p82_ausfall_eines_gebiets():
     r = ooe(ersetze={"oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html": "<html><body>Wartung</body></html>"})
     assert not r.vollstaendig and "Loipenbericht fehlt" in r.warnungen[0] and len(r.loipen) == 154
+    # B28: die Loipen der anderen Gebiete wurden gelesen, ihr "unbekannt" gilt trotz Teillauf
+    assert all(d.zustand_gelesen for d in r.loipen)
+
+
+@pytest.mark.req("P82", ak=1)
+def test_p82_alter_bericht_ist_kein_beleg_fuer_heute():
+    pfad = "oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html"
+    html = seite("oberoesterreich", "langlaufloipen-hinterstoder.html").replace("22.12.2026", "10.03.2026")
+    x = je_name(ooe(ersetze={pfad: html}))["Hinterstoder Talloipe - H1"]
+    assert (x.status, x.schneehoehe_cm, x.gespurt_klassisch_km) == (U, None, None)
+
+
+@pytest.mark.req("P82", ak=3)
+def test_p82_unerwartet_fehlende_loipenliste_wird_gemeldet():
+    pfad = "oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html"
+    html = seite("oberoesterreich", "langlaufloipen-hinterstoder.html").replace("ttgCollapseLoipen'", "x'").replace('ttgCollapseLoipen"', 'x"')
+    r = ooe(ersetze={pfad: html})
+    assert not r.vollstaendig and "Loipenliste fehlt" in r.warnungen[0]
+
 
 
 def test_p82_jede_seite_hat_einen_loipenbericht():
@@ -250,7 +272,9 @@ def test_p84_genannte_loipe_offen_die_anderen_geschlossen():
 
 @pytest.mark.req("P84", ak=2)
 @pytest.mark.parametrize("alt, neu", [("(Stand 21.12.2026)", ""), ("L4 – Bodenhaus", "alle Loipen"),
-                                      ("im Raurisertal geöffnet", "im Raurisertal geschlossen")])
+                                      ("im Raurisertal geöffnet", "im Raurisertal geschlossen"),
+                                      ("im Raurisertal geöffnet", "im Raurisertal nicht geöffnet"),
+                                      ("L4 – Bodenhaus", "L1 bis L4")])
 def test_p84_unklare_info_bleibt_unbekannt(alt, neu):
     html = seite("raurisertal", "langlauf.html")
     assert alt in html
@@ -288,11 +312,10 @@ def test_neue_quellen_nur_test_mit_beleg_regel_und_kontaktliste():
     for key in NEU:
         q = quelle(key)
         assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["robots"] == "erlaubt", key
-        assert q["base_url"].split("//www.")[1] in kontakte, key
+        assert q["base_url"].split("//www.")[1].split("/")[0] in kontakte, key
         if q["config"]["offen_beleg"] == "quelle_belegt":
             belegt.add(key)
-            assert {O, G} <= {d.status for d in lauf(key).loipen}, key  # die Liste wird gepflegt
-    assert belegt == {"salzburger-sportwelt", "hochkoenig", "alpenregion-klostertal"}
+    assert belegt == set()  # neue Quellen starten mit pflicht (AGENT.md 9.2)
 
 
 def test_neue_gebiete_haben_loipen_und_liegen_in_der_naehe():

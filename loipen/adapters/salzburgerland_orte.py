@@ -25,6 +25,7 @@ from loipen.models import Status, Technik
 
 WIEN = ZoneInfo("Europe/Vienna")
 TAG = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
+BEREICH = re.compile(r"\bL\s?\d+\s*(?:bis|-|–)\s*L?\s?\d")
 KARTE_ZUSTAND = {"trail-open": Status.OFFEN, "trail-closed": Status.GESCHLOSSEN, "trail-unknown": Status.UNBEKANNT}
 
 
@@ -104,7 +105,9 @@ class RaurisAdapter:
         punkte = [p for p in punkte if p]
         offen = {int(n) for p in punkte for n in re.findall(r"\bL\s?(\d+)\b", p)}
         # Nur ein Satz, der offene Loipen ankuendigt, mit Datum und lauter erkannten Nummern sagt etwas ueber die uebrigen
-        lesbar = bool(stand) and "geöffnet" in satz and "geschlossen" not in satz and all(re.search(r"\bL\s?\d+\b", p) for p in punkte)
+        # ("nicht geöffnet", "L1 bis L4" und Punkte ohne Nummer sind nicht eindeutig)
+        klar = "geöffnet" in satz and not re.search(r"geschlossen|\bnicht\b|\bkeine?\b", satz)
+        lesbar = bool(stand) and klar and all(re.search(r"\bL\s?\d+\b", p) and not BEREICH.search(p) for p in punkte)
         if not lesbar or not punkte:
             ergebnis.warnungen.append(f"Loipen Info nicht eindeutig lesbar: {satz[:160]} {punkte}")
         for zeile in sel.xpath("//tr[td[1][starts-with(normalize-space(), 'Nr.')]]"):

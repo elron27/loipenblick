@@ -9,11 +9,11 @@ umfang: ausbau1
 rationale: "Oberösterreich fehlte ganz. Stefan 18.12.2026: anbinden. oberoesterreich.at zeigt je Loipengebiet einen Loipenbericht und welche Loipen in Betrieb sind. robots.txt sperrt */poi/detail/, nach dem Wortlaut nicht /oesterreich-poi/detail/ (Grenzfall, von Stefan entschieden); Erlaubnis steht aus, deshalb nur Testversion."
 requirement-type: functional
 acceptance-criteria:
-  - "Das System liest je Loipengebiet den Loipenbericht (Bericht vom, Loipen in Betrieb, Schneehöhe) und die Loipenliste. Das Schild „in Betrieb“ heißt offen; mit Bericht aus diesem Winter sind die übrigen Loipen geschlossen."
+  - "Das System liest je Loipengebiet den Loipenbericht (Bericht vom, Loipen in Betrieb, Schneehöhe) und die Loipenliste. Das Schild „in Betrieb“ heißt offen, wenn der Bericht höchstens 7 Tage alt ist, sonst unbekannt; Schneehöhe und Kilometer älterer Berichte werden nicht übernommen; mit Bericht aus diesem Winter sind die übrigen Loipen geschlossen."
   - "Ohne „Bericht vom“ bleibt der Zustand unbekannt, auch wenn dort „Loipen in Betrieb: nein“ steht. Widersprechen sich Schild und Bericht oder fehlt bei „ja“ jedes Schild (mehr als eine Loipe), bleibt er ebenfalls unbekannt."
-  - "Ein Gebiet ohne Loipenliste erscheint als eine Zeile für das Loipennetz. Eine Loipe in zwei Gebieten erscheint einmal, mit der Meldung, die mehr weiß."
+  - "Ein Gebiet ohne Loipenliste (in der Konfiguration markiert) erscheint als eine Zeile für das Loipennetz; fehlt die Liste unerwartet, gibt es eine Warnung. Eine Loipe in zwei Gebieten erscheint einmal, mit der Meldung, die mehr weiß."
   - "Länge, Schwierigkeit, Technik und Start kommen aus config/oberoesterreich-loipen.yaml (scripts/oberoesterreich_loipen.py), ohne Beschreibungen, Bilder und Strecken."
-  - "Fällt ein Gebiet aus, laufen die anderen weiter; der Lauf gilt als unvollständig. Die Quelle hat erlaubnis nur_test und offen_beleg pflicht und steht in der Kontaktliste."
+  - "Fällt ein Gebiet aus, laufen die anderen weiter; der Lauf gilt als unvollständig, und nur die Loipen des ausgefallenen Gebiets behalten ihren letzten Zustand. Die Quelle hat erlaubnis nur_test und offen_beleg pflicht und steht in der Kontaktliste."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:
