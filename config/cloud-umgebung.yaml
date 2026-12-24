@@ -110,3 +110,6 @@ hosts:
   # P52 (9.12.2026): REO-Cloud Landkreis Miesbach; datahub ist die GraphQL-Schnittstelle des Widgets
   - www.regionalentwicklung-oberland.de
   - datahub.tourismus-kompetenz.de
+  # P71 (24.12.2026): Scheidegg und Loipenbericht des Bregenzerwalds (Hittisau, Sulzberg)
+  - www.scheidegg.de
+  - www.bregenzerwald.at

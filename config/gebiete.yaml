@@ -267,6 +267,10 @@ regionen:
   name: Ostallgäu
   land: DE
   bundesland: Bayern
+- slug: westallgaeu
+  name: Westallgäu (Landkreis Lindau)
+  land: DE
+  bundesland: Bayern
 - slug: wuerttembergisches-allgaeu
   name: Württembergisches Allgäu
   land: DE
@@ -10025,6 +10029,135 @@ gebiete:
   lat: 47.35
   lon: 9.88
   tourist_url: https://www.damuels.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+# Scheidegg, Hittisau, Sulzberg (P71, 24.12.2026): Ortsmitten aus Kartenwissen gerundet, Hoehen Naeherung (nicht gegen OSM geprueft).
+# Wetterstationen: Scheidegg DWD Oberreute (naechste mit Schneehoehe); Hittisau und Sulzberg GeoSphere Schoppernau (D17 verlangt
+# GeoSphere in Oesterreich; die Station Sulzberg 8301 liefert im Schnappschuss keine Schneehoehe), 16 bis 24 km, Hoehe siehe wetterstation.hoehe_m.
+- slug: scheidegg
+  name: Scheidegg
+  hoehe_m: 804
+  region: westallgaeu
+  lat: 47.576
+  lon: 9.837
+  tourist_url: https://www.scheidegg.de/schneebericht/
+  wetterstation:
+    id: '03714'
+    name: Oberreute
+    hoehe_m: 896
+    automatisch: true
+- slug: au-schoppernau
+  name: Au-Schoppernau
+  hoehe_m: 826
+  region: bregenzerwald
+  lat: 47.31383
+  lon: 10.0032
+  tourist_url: https://www.au-schoppernau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: boedele
+  name: Bödele (Schwarzenberg)
+  hoehe_m: 1153
+  region: bregenzerwald
+  lat: 47.41899
+  lon: 9.80882
+  tourist_url: https://www.schwarzenberg.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: bezau
+  name: Bezau und Schönenbach
+  hoehe_m: 651
+  region: bregenzerwald
+  lat: 47.38379
+  lon: 9.90382
+  tourist_url: https://www.bezau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: hochhaederich
+  name: Riefensberg (Hochhäderich)
+  hoehe_m: 1278
+  region: bregenzerwald
+  lat: 47.49106
+  lon: 10.00635
+  tourist_url: https://www.alpenarena.com/de
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: sibratsgfaell
+  name: Sibratsgfäll
+  hoehe_m: 840
+  region: bregenzerwald
+  lat: 47.42444
+  lon: 10.02667
+  tourist_url: https://www.bregenzerwald.at/berichte/loipenbericht/
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: bizau
+  name: Bizau
+  hoehe_m: 681
+  region: bregenzerwald
+  lat: 47.36599
+  lon: 9.92961
+  tourist_url: https://www.bizau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: hittisau
+  name: Hittisau
+  hoehe_m: 790
+  region: bregenzerwald
+  lat: 47.452
+  lon: 9.957
+  tourist_url: https://www.hittisau.at/urlaub-freizeit/natur-erleben/winter/langlaufen
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  loipengebuehr:
+    eur: 10.0
+    text: "Tagesticket 10 € (Tourismusbüro, Loipenkassier oder Parkster-App), Saisonkarte 120 €; Gäste ab zwei Übernachtungen in Hittisau, Balderschwang und Sibratsgfäll mit Gästekarte frei; Kinder unter 15 Jahren frei"
+    url: https://www.hittisau.at/urlaub-freizeit/natur-erleben/winter/langlaufen
+    geprueft_am: 2026-12-24
+  hunde:
+    erlaubt: false
+    text: 'Hunde sind auf den Loipen nicht erlaubt; Benutzung wegen Präparierung nur von 7 bis 17 Uhr'
+    url: https://www.hittisau.at/fileadmin/media/Urlaub_und_Freizeit/Winter/2024_Loipenkarte_BalderschwangHittisau.pdf
+    geprueft_am: 2026-12-24
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: sulzberg-vorarlberg
+  name: Sulzberg (Vorarlberg)
+  hoehe_m: 1000
+  region: bregenzerwald
+  lat: 47.52
+  lon: 9.93
+  tourist_url: https://www.sulzberg-bregenzerwald.com/nordic-sport-park-sulzberg/
   grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
   wetterstation:
     id: '11203'

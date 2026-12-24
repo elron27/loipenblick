@@ -22,7 +22,9 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  "kempten": "2026-11-30", "leutkirch": "2026-11-30",
                  # P80-P84 (24.12.2026): Salzburger Land, Oberoesterreich (gekuerzte Seiten), Klostertal und Brandnertal
                  "wildkogel": "2026-12-24", "lammertal": "2026-12-24", "raurisertal": "2026-12-24", "oberoesterreich": "2026-12-24",
-                 "alpenregion-klostertal": "2026-12-24", "alpenregion-brandnertal": "2026-12-24"}
+                 "alpenregion-klostertal": "2026-12-24", "alpenregion-brandnertal": "2026-12-24",
+                 # P71 (24.12.2026)
+                 "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24"}
 
 
 class FixtureFetcher:

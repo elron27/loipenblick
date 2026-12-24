@@ -80,7 +80,8 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "damuels-mellau": 7,  # P63
            # P38: Allgaeu ueber Ortsseiten
            "oberstdorf": 14, "wertach": 3, "pfronten": 10, "kleinwalsertal": 19, "fuessen": 3, "isny": 12,
-           "hoernerdoerfer": 26, "kempten": 6, "leutkirch": 26}
+           "hoernerdoerfer": 26, "kempten": 6, "leutkirch": 26,
+           "scheidegg": 3, "bregenzerwald-loipenbericht": 9}  # P71
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0
