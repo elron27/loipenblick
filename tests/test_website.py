@@ -72,7 +72,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         # Steiermark und Lungau (E-22)
         "ausseerland", "gesaeuse", "murau", "murtal", "hochsteiermark", "oststeiermark", "lipizzanerheimat", "lungau",
         # Allgaeu (E-27)
-        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal"}
+        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu"}  # westallgaeu: P71
     for r in index["regionen"]:
         region = lies(site, r["datei"])
         assert region["region"]["slug"] == r["slug"] and region["gebiete"]

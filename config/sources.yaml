@@ -2444,6 +2444,7 @@ quellen:
               hinweis: "scheidegg.de hat keine robots.txt (404) = keine Sperre; Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang), Stand je Abruf steht auf der Seite"}
     config:
       pfad: /schneebericht/
+      offen_beleg: pflicht   # Stand steht auf der Seite; offen zaehlt mit Stand der letzten 7 Tage
       default_gebiet: scheidegg
 
   - key: bregenzerwald-loipenbericht
