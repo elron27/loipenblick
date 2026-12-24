@@ -1327,6 +1327,15 @@ function standHand(g) {
   var aktuell = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;
   return saison < aktuell ? '<p class="fine">Gebühr, Parkplätze und Webcams: Stand Winter ' + saison + "/" + String(saison + 1).slice(2) + ".</p>" : "";
 }
+/* Toilette am Parkplatz (OpenStreetMap): nur belegte Angaben, Gebuehr nur wenn bekannt */
+function toiletteText(t) {
+  var w = ["Toilette " + (t.entfernung_m <= 20 ? "am Parkplatz" : t.entfernung_m + " m entfernt")];
+  if (t.nur_gaeste) w.push("nur für Gäste");
+  else if (t.gebuehr === false) w.push("kostenlos");
+  else if (t.gebuehr === true) w.push("kostenpflichtig");
+  if (t.rollstuhl === "yes") w.push("rollstuhlgerecht");
+  return w.join(", ") + " (laut OpenStreetMap)";
+}
 function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz " + x.name; }
 /* Loipengebuehr: Kachel zeigt nur ja, nein oder unbekannt (eur 0 = nein, eur > 0 = ja, null = unbekannt, D8), der Langtext steht hinter "Details" */
 function gebuehrInfo(g) {
@@ -1356,6 +1365,7 @@ function anreiseHtml(l) {
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
     if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));
     if (x.quelle === "OpenStreetMap") teile.push("laut OpenStreetMap, nicht von der Loipenquelle bestätigt");
+    if (x.toilette) teile.push(toiletteText(x.toilette));
     return zeile("park", x.name, teile.join(" · "), knopf(navLink(x.lat, x.lon), "Navigation", "nav"), "", x.frage ? wissenLink(l, "parkgebuehr", x.frage) : "");
   }).join("");
   if (!p.length) a += zeile("park", "Parkplatz", "noch keiner bekannt") +
