@@ -64,7 +64,7 @@ def test_loipengebuehr_ist_ein_band_mit_ja_nein_unbekannt_und_details():
     assert [x["name"] for x in ansicht.kacheln(LOIPE)][-3:] == ["Schwierigkeit", "Rundkurs", "Flutlicht"]
     assert ansicht.gebuehr_info(GEBIET)["wort"] == "unbekannt"
     assert ansicht.gebuehr_info(dict(GEBIET, loipengebuehr={"eur": 7.5})) == {
-        "wort": "ja", "kurz": "7,50 € pro Tag", "text": "", "url": "", "geprueft": ""}
+        "wort": "ja", "kurz": "7,50 € pro Tag", "text": "", "url": "", "geprueft": "", "paesse": []}
     lang = {"eur": 0.0, "text": "nein (Merkmal 'Kostenfrei'); Shuttle kostenpflichtig", "url": "https://example.org/g", "geprueft_am": "2026-11-27"}
     i = ansicht.gebuehr_info(dict(GEBIET, loipengebuehr=lang))
     assert (i["wort"], i["kurz"], i["text"], i["geprueft"]) == ("nein", "kostenlos", lang["text"], "27.11.2026")
