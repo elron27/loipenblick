@@ -1,0 +1,43 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430006808':  # Einsteiger-Loipe
+      parken:
+      - {name: 'Parkplatz Gemeindezentrum Sandl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006808/einsteiger-loipe.html
+      geprueft_am: '2026-12-24'
+    '430000727':  # Familienloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Viehberg-Schilift'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000727/familienloipe.html
+      geprueft_am: '2026-12-24'
+    '430009089':  # Loipe - Anbindung Spörbichl und Mitterbach
+      parken:
+      - {name: 'Parkplatz Gemeindezentrum Sandl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430009089/loipe-anbindung-spoerbichl-und-mitterbach.html
+      geprueft_am: '2026-12-24'
+    '430006820':  # Rindlberg-Loipe MAXI
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Gemeindezentrum Sandl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006820/rindlberg-loipe-maxi.html
+      geprueft_am: '2026-12-24'
+    '430008527':  # Rindlberg-Loipe MIDI
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Gemeindezentrum Sandl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430008527/rindlberg-loipe-midi.html
+      geprueft_am: '2026-12-24'
+    '430009088':  # Rindlberg-Loipe MINI
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Gemeindezentrum Sandl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430009088/rindlberg-loipe-mini.html
+      geprueft_am: '2026-12-24'

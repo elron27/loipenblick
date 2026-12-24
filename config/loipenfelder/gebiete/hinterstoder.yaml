@@ -1,0 +1,30 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002080':  # Baumschlagerreith Skatingloipe - H5
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Baumschlagerreith', gebuehr_text: 'gebührenpflichtig, in der Loipen-Tageskarte (7 €) enthalten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002080/baumschlagerreith-skatingloipe-h5.html
+      geprueft_am: '2026-12-24'
+    '430002078':  # Dietlgut Skatingloipe - H3
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Bärenalm (Dietlgut)', gebuehr_text: 'gebührenpflichtig, in der Loipen-Tageskarte (7 €) enthalten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002078/dietlgut-skatingloipe-h3.html
+      geprueft_am: '2026-12-24'
+    '430001063':  # Hinterstoder Talloipe - H1
+      parken:
+      - {name: 'Seilbahnparkplatz Hinterstoder', gebuehr_text: 'in der Loipen-Tageskarte (7 €) enthalten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001063/hinterstoder-talloipe-h1.html
+      geprueft_am: '2026-12-24'
+    '430002079':  # Polsterlucke Skatingloipe - H4
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Polsterlucke', gebuehr_text: 'in der Loipen-Tageskarte (7 €) enthalten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002079/polsterlucke-skatingloipe-h4.html
+      geprueft_am: '2026-12-24'

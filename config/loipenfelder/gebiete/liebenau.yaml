@@ -1,0 +1,32 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430005828':  # Arenaloipe 1.2
+      rundkurs: true
+      nachtloipe: true
+      parken:
+      - {name: 'Parkplatz Wintersportarena Liebenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430005828/arenaloipe-1-2.html
+      geprueft_am: '2026-12-24'
+    '430007700':  # Arenaloipe 1.3
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Wintersportarena Liebenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007700/arenaloipe-1-3.html
+      geprueft_am: '2026-12-24'
+    '430007704':  # Arenaloipe 1.8
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Wintersportarena Liebenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007704/arenaloipe-1-8.html
+      geprueft_am: '2026-12-24'
+    '430007705':  # Arenaloipe 2.6
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Wintersportarena Liebenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007705/arenaloipe-2-6.html
+      geprueft_am: '2026-12-24'

@@ -1,0 +1,33 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  lammertal:
+    'postalm-anfaengerrunde':  # Anfängerrunde
+      parken:
+      - {name: 'Parkplatz P1 Postalm', gebuehr_text: 'kostenlos (Mautstraße)', lat: 47.6488, lon: 13.43188}
+      ersetze_im_gebiet: true
+      url: https://abtenau-info.at/postalm/allgemeines/
+      geprueft_am: '2026-12-24'
+    'postalm-lienbachloipe':  # Lienbachloipe
+      parken:
+      - {name: 'Parkplatz P1 Postalm', gebuehr_text: 'kostenlos (Mautstraße)', lat: 47.6488, lon: 13.43188}
+      ersetze_im_gebiet: true
+      url: https://abtenau-info.at/postalm/allgemeines/
+      geprueft_am: '2026-12-24'
+    'postalm-panoramaloipe':  # Panoramaloipe
+      parken:
+      - {name: 'Parkplatz P1 Postalm', gebuehr_text: 'kostenlos (Mautstraße)', lat: 47.6488, lon: 13.43188}
+      ersetze_im_gebiet: true
+      url: https://abtenau-info.at/postalm/allgemeines/
+      geprueft_am: '2026-12-24'
+    'postalm-ramsauloipe':  # Ramsauloipe
+      parken:
+      - {name: 'Parkplatz P1 Postalm', gebuehr_text: 'kostenlos (Mautstraße)', lat: 47.6488, lon: 13.43188}
+      ersetze_im_gebiet: true
+      url: https://abtenau-info.at/postalm/allgemeines/
+      geprueft_am: '2026-12-24'
+    'postalm-verbindungsloipe':  # Verbindungsloipe
+      parken:
+      - {name: 'Parkplatz P1 Postalm', gebuehr_text: 'kostenlos (Mautstraße)', lat: 47.6488, lon: 13.43188}
+      ersetze_im_gebiet: true
+      url: https://abtenau-info.at/postalm/allgemeines/
+      geprueft_am: '2026-12-24'

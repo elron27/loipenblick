@@ -1,0 +1,9 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  mittersill:
+    'mittersill-loipe-resterhoehe':  # Mittersill: Loipe Resterhöhe
+      parken:
+      - {name: 'Parkplatz Mittelstation Panoramabahn (dann Gondel)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/mittersill-loipe-resterhoehe.html
+      geprueft_am: '2026-12-24'

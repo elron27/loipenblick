@@ -1,0 +1,15 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'hoehenloipe-rossbrand-67':  # Höhenloipe Rossbrand (67)
+      parken:
+      - {name: 'Parkplatz Papageno Gondelbahn, Filzmoos (dann Gondel)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/hoehenloipe-rossbrand-67.html
+      geprueft_am: '2026-12-24'
+    'hoehenloipe-rossbrand-neu-67':  # Höhenloipe Rossbrand - NEU (67)
+      parken:
+      - {name: 'Parkplatz Papageno Gondelbahn, Filzmoos (dann Gondel)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/hoehenloipe-rossbrand-neu-67.html
+      geprueft_am: '2026-12-24'

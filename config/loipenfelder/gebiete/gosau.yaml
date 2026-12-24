@@ -1,0 +1,37 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001555':  # Gosau Dorfloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportzentrum Gosau', gebuehr_text: 'gebührenpflichtig, Preis laut Aushang'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001555/gosau-dorfloipe.html
+      geprueft_am: '2026-12-24'
+    '430001551':  # Gosau Kohlstattloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportzentrum Gosau', gebuehr_text: 'gebührenpflichtig, Preis laut Aushang'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001551/gosau-kohlstattloipe.html
+      geprueft_am: '2026-12-24'
+    '430001550':  # Gosau Märchenwaldloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportzentrum Gosau', gebuehr_text: 'gebührenpflichtig, Preis laut Aushang'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001550/gosau-maerchenwaldloipe.html
+      geprueft_am: '2026-12-24'
+    '430002536':  # Gosau Sonnenloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportzentrum Gosau', gebuehr_text: 'gebührenpflichtig, Preis laut Aushang'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002536/gosau-sonnenloipe.html
+      geprueft_am: '2026-12-24'
+    '430002558':  # Gosau Spreißler Skating
+      parken:
+      - {name: 'Parkplatz Sportzentrum Gosau', gebuehr_text: 'gebührenpflichtig, Preis laut Aushang'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002558/gosau-spreissler-skating.html
+      geprueft_am: '2026-12-24'

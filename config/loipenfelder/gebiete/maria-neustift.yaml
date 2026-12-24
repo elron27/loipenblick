@@ -1,0 +1,8 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-430026750':  # Loipennetz Maria Neustift
+      laenge_km: 8.5
+      technik: klassisch
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026750/langlaufloipe-moosgraben-maria-neustift.html
+      geprueft_am: '2026-12-24'

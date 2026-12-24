@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430005624':  # Höhenloipe Dachstein Krippenstein Gjaid Alm
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Dachstein-Krippenstein-Seilbahn, Obertraun (dann Seilbahn)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430005624/hoehenloipe-dachstein-krippenstein-gjaid-alm.html
+      geprueft_am: '2026-12-24'

@@ -1,0 +1,9 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430007690':  # Grünau im Almtal Loipe Almsee
+      parken:
+      - {name: 'Parkplatz Almsee beim GH Seehaus', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007690/gruenau-im-almtal-loipe-almsee.html
+      geprueft_am: '2026-12-24'

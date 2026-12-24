@@ -587,6 +587,92 @@ quellen:
         technik: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/86413977
       geprueft_am: '2026-12-22'
+  myswitzerland:
+    mys_130_Trun - Rabius - Surrein, 4 km klassisch:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/885956217
+      geprueft_am: '2026-12-24'
+    mys_130_Trun - Rabius - Surrein, 4 km skating:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/885956217
+      geprueft_am: '2026-12-24'
+    mys_208_Circuit Les Genevez (5.5 km):
+      schwierigkeit: leicht
+      hinweise:
+        schwierigkeit: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/671131220
+      geprueft_am: '2026-12-24'
+    mys_66_Gruoben Parpan:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/783190956
+      geprueft_am: '2026-12-24'
+    mys_66_Luziuswiese Lenzerheide:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/32048318
+      geprueft_am: '2026-12-24'
+    mys_66_Mittelberg-Capfeders-Mittelberg:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/49365421
+      geprueft_am: '2026-12-24'
+  osm-lage-alpen:
+    osm-bonaduz-rhaezuens:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/902118049
+      geprueft_am: '2026-12-24'
+    osm-kuchl:
+      nachtloipe: true
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/559764757
+      geprueft_am: '2026-12-24'
+    osm-lunz-am-see:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/952570084
+      geprueft_am: '2026-12-24'
+    osm-st-andrae-lungau:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1237227395
+      geprueft_am: '2026-12-24'
+    osm-st-johann-am-walde:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1028659354
+      geprueft_am: '2026-12-24'
+    osm-tragoess:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/899499540
+      geprueft_am: '2026-12-24'
+    osm-wald-ar:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/45777883
+      geprueft_am: '2026-12-24'
+    osm-zell-pfarre:
+      nachtloipe: false
+      hinweise:
+        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
+      url: https://www.openstreetmap.org/way/1467802434
+      geprueft_am: '2026-12-24'
   steiermark:
     kluglift-runde:
       technik: beides

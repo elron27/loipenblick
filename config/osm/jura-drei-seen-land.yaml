@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -121,6 +121,20 @@ gebiete:
       url: https://www.openstreetmap.org/way/1375950839
       fuss_min: 3
       gebuehr_text: null
+      herkunft: osm
+    - id: way/1040362561
+      name: null
+      lat: 47.106109
+      lon: 6.83874
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1040362561
+      herkunft: osm
+    - id: way/27848316
+      name: Les Arêtes
+      lat: 47.10506
+      lon: 6.844384
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27848316
       herkunft: osm
     verleih:
     - name: Skiverleih
@@ -454,3 +468,26 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-magglingen:
+    parkplaetze:
+    - id: way/193807425
+      name: P 10
+      lat: 47.139572
+      lon: 7.202667
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/193807425
+      herkunft: osm
+    - id: way/193807430
+      name: P 6
+      lat: 47.138356
+      lon: 7.210009
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/193807430
+      herkunft: osm
+    - id: way/193807431
+      name: null
+      lat: 47.136012
+      lon: 7.197918
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/193807431
+      herkunft: osm

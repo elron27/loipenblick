@@ -1,0 +1,29 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-geboltskirchen:
+    parkplaetze:
+    - id: way/1443647956
+      name: null
+      lat: 48.152758
+      lon: 13.633704
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1443647956
+      herkunft: osm
+    - id: way/493522341
+      name: null
+      lat: 48.151564
+      lon: 13.632944
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/493522341
+      herkunft: osm
+  osm-st-johann-am-walde:
+    parkplaetze:
+    - id: way/271418301
+      name: null
+      lat: 48.121217
+      lon: 13.285073
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/271418301
+      herkunft: osm

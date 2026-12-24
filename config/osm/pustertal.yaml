@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -445,4 +445,27 @@ gebiete:
       osm: https://www.openstreetmap.org/node/6289187970
       auto_min: 12
       verleih_bestaetigt: false
+      herkunft: osm
+  osm-rein-in-taufers:
+    parkplaetze:
+    - id: node/299497445
+      name: null
+      lat: 46.949626
+      lon: 12.066798
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/299497445
+      herkunft: osm
+    - id: way/1058284805
+      name: null
+      lat: 46.940725
+      lon: 12.085801
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1058284805
+      herkunft: osm
+    - id: way/174282549
+      name: null
+      lat: 46.934664
+      lon: 12.041211
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/174282549
       herkunft: osm

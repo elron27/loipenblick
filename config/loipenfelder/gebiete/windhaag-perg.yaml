@@ -1,0 +1,9 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430007693':  # Loipe in Windhaag bei Perg
+      parken:
+      - {name: 'Parkplatz am Ortsplatz (Kirche), Windhaag bei Perg (250 m zum Einstieg)'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007693/loipe-in-windhaag-bei-perg.html
+      geprueft_am: '2026-12-24'

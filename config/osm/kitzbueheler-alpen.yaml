@@ -735,3 +735,19 @@ gebiete:
       auto_min: 14
       verleih_bestaetigt: true
       herkunft: osm
+  osm-aschau-spertental:
+    parkplaetze:
+    - id: way/154379602
+      name: null
+      lat: 47.377359
+      lon: 12.305449
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/154379602
+      herkunft: osm
+    - id: way/251790721
+      name: null
+      lat: 47.374656
+      lon: 12.304672
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/251790721
+      herkunft: osm

@@ -1,0 +1,137 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-lavarone-millegrobbe:
+    parkplaetze:
+    - id: way/140520308
+      name: null
+      lat: 45.936376
+      lon: 11.319583
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/140520308
+      herkunft: osm
+    - id: way/1525701900
+      name: null
+      lat: 45.936762
+      lon: 11.319449
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1525701900
+      herkunft: osm
+    - id: way/429827687
+      name: null
+      lat: 45.922029
+      lon: 11.324637
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/429827687
+      herkunft: osm
+  osm-marcesina:
+    parkplaetze:
+    - id: node/13955240498
+      name: null
+      lat: 45.977521
+      lon: 11.593724
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/13955240498
+      herkunft: osm
+    - id: way/621322046
+      name: null
+      lat: 45.988836
+      lon: 11.601741
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/621322046
+      herkunft: osm
+  osm-passo-coe:
+    parkplaetze:
+    - id: way/1036635978
+      name: null
+      lat: 45.870857
+      lon: 11.231652
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1036635978
+      herkunft: osm
+    - id: way/73879477
+      name: Parking Passo Coe
+      lat: 45.876922
+      lon: 11.212291
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/73879477
+      herkunft: osm
+    - id: way/73879483
+      name: null
+      lat: 45.876772
+      lon: 11.21437
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/73879483
+      herkunft: osm
+  osm-passo-san-pellegrino:
+    parkplaetze:
+    - id: way/129475938
+      name: null
+      lat: 46.378107
+      lon: 11.794015
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/129475938
+      herkunft: osm
+    - id: way/172750448
+      name: null
+      lat: 46.378556
+      lon: 11.784304
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/172750448
+      herkunft: osm
+  osm-regole-di-malosco:
+    parkplaetze:
+    - id: node/639577135
+      name: null
+      lat: 46.441957
+      lon: 11.17735
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/639577135
+      herkunft: osm
+  osm-val-di-fiemme:
+    parkplaetze:
+    - id: way/30041304
+      name: null
+      lat: 46.271967
+      lon: 11.422932
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/30041304
+      herkunft: osm
+    - id: way/95256230
+      name: null
+      lat: 46.282329
+      lon: 11.517783
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/95256230
+      herkunft: osm
+    - id: way/983545595
+      name: null
+      lat: 46.270442
+      lon: 11.420668
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/983545595
+      herkunft: osm
+  osm-viote-monte-bondone:
+    parkplaetze:
+    - id: way/1462454793
+      name: null
+      lat: 46.017355
+      lon: 11.046914
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1462454793
+      herkunft: osm
+    - id: way/215666957
+      name: null
+      lat: 46.023973
+      lon: 11.040453
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/215666957
+      herkunft: osm
+    - id: way/60097642
+      name: null
+      lat: 46.020785
+      lon: 11.042747
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/60097642
+      herkunft: osm

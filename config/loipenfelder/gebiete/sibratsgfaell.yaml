@@ -1,0 +1,7 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  bregenzerwald-loipenbericht:
+    'loipen-sibratsgfaell':  # Loipen Sibratsgfäll
+      laenge_km: 21
+      url: https://www.sibra-bregenzerwald.com/winter/ski-und-schneesport/langlaufen/
+      geprueft_am: '2026-12-24'

@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -1761,3 +1761,83 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-arolla:
+    parkplaetze:
+    - id: node/4993486625
+      name: null
+      lat: 46.024256
+      lon: 7.482824
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/4993486625
+      herkunft: osm
+    - id: way/232998193
+      name: null
+      lat: 46.020632
+      lon: 7.482024
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/232998193
+      herkunft: osm
+  osm-champsec:
+    parkplaetze:
+    - id: way/925620962
+      name: null
+      lat: 46.057066
+      lon: 7.243561
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/925620962
+      herkunft: osm
+    - id: way/938167055
+      name: null
+      lat: 46.057331
+      lon: 7.245156
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/938167055
+      herkunft: osm
+  osm-evolene:
+    parkplaetze:
+    - id: way/1221565698
+      name: null
+      lat: 46.110044
+      lon: 7.497385
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1221565698
+      herkunft: osm
+    - id: way/219459533
+      name: null
+      lat: 46.111672
+      lon: 7.498231
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/219459533
+      herkunft: osm
+    - id: way/981598385
+      name: null
+      lat: 46.087845
+      lon: 7.518074
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/981598385
+      herkunft: osm
+  osm-pralong:
+    parkplaetze:
+    - id: node/3780542222
+      name: null
+      lat: 46.112543
+      lon: 7.396701
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/3780542222
+      herkunft: osm
+  osm-taesch-randa:
+    parkplaetze:
+    - id: way/132624457
+      name: Schali
+      lat: 46.076513
+      lon: 7.774967
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/132624457
+      herkunft: osm
+    - id: way/554492608
+      name: null
+      lat: 46.074123
+      lon: 7.777515
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/554492608
+      herkunft: osm

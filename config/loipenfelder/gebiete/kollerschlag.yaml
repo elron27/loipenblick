@@ -1,0 +1,7 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002993':  # Kollerado Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002993/kollerado-loipe.html
+      geprueft_am: '2026-12-24'

@@ -1,0 +1,13 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  alpenregion-klostertal:
+    'langlaufloipe-alfenz-1-abschnitt-dalaas':  # Langlaufloipe Alfenz - 1. Abschnitt
+      laenge_km: 8.4
+      schwierigkeit: mittel
+      technik: klassisch
+      rundkurs: false
+      parken:
+      - {name: 'Parkplatz gegenüber Kristbergsaal Dalaas', gebuehr_text: 'kostenlos laut OpenStreetMap', lat: 47.12301, lon: 10.00121}
+      ersetze_im_gebiet: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/langlaufloipe-alfenz-1-abschnitt-dalaas-2_vc5637
+      geprueft_am: '2026-12-24'

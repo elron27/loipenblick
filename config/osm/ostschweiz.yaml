@@ -381,4 +381,227 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/27648468
       herkunft: osm
+    - id: way/353609065
+      name: null
+      lat: 47.242617
+      lon: 9.267908
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/353609065
+      herkunft: osm
     verleih: []
+  osm-ebnat-kappel:
+    parkplaetze:
+    - id: way/1085288744
+      name: null
+      lat: 47.286543
+      lon: 9.098388
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1085288744
+      herkunft: osm
+    - id: way/779982288
+      name: null
+      lat: 47.285075
+      lon: 9.100963
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/779982288
+      herkunft: osm
+  osm-gais:
+    parkplaetze:
+    - id: node/11057136189
+      name: null
+      lat: 47.342712
+      lon: 9.456967
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/11057136189
+      herkunft: osm
+    - id: way/168514155
+      name: null
+      lat: 47.360496
+      lon: 9.487212
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/168514155
+      herkunft: osm
+    - id: way/953901980
+      name: null
+      lat: 47.34874
+      lon: 9.433666
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/953901980
+      herkunft: osm
+  osm-gonten:
+    parkplaetze:
+    - id: way/356103623
+      name: null
+      lat: 47.328128
+      lon: 9.347499
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/356103623
+      herkunft: osm
+    - id: way/495050617
+      name: null
+      lat: 47.325618
+      lon: 9.343345
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/495050617
+      herkunft: osm
+    - id: way/924824679
+      name: null
+      lat: 47.328561
+      lon: 9.347712
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/924824679
+      herkunft: osm
+  osm-heiden:
+    parkplaetze:
+    - id: way/1313713430
+      name: null
+      lat: 47.43862
+      lon: 9.539283
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1313713430
+      herkunft: osm
+    - id: way/1506031700
+      name: null
+      lat: 47.437744
+      lon: 9.538744
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1506031700
+      herkunft: osm
+    - id: way/404719737
+      name: null
+      lat: 47.438306
+      lon: 9.533185
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/404719737
+      herkunft: osm
+  osm-matt-engi:
+    parkplaetze:
+    - id: way/580258160
+      name: null
+      lat: 46.972854
+      lon: 9.162527
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/580258160
+      herkunft: osm
+    - id: way/870479577
+      name: null
+      lat: 46.97323
+      lon: 9.162161
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/870479577
+      herkunft: osm
+    - id: way/874783378
+      name: null
+      lat: 46.96193
+      lon: 9.170498
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/874783378
+      herkunft: osm
+  osm-ricken:
+    parkplaetze:
+    - id: way/1218380077
+      name: null
+      lat: 47.250662
+      lon: 9.030941
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1218380077
+      herkunft: osm
+    - id: way/1218380078
+      name: null
+      lat: 47.250591
+      lon: 9.031326
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1218380078
+      herkunft: osm
+    - id: way/355534023
+      name: null
+      lat: 47.254909
+      lon: 9.040175
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/355534023
+      herkunft: osm
+  osm-schoenengrund:
+    parkplaetze:
+    - id: way/1241450413
+      name: null
+      lat: 47.327308
+      lon: 9.227808
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1241450413
+      herkunft: osm
+    - id: way/1551585761
+      name: null
+      lat: 47.332619
+      lon: 9.232888
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1551585761
+      herkunft: osm
+    - id: way/1551585762
+      name: null
+      lat: 47.331534
+      lon: 9.231784
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1551585762
+      herkunft: osm
+  osm-urnaesch:
+    parkplaetze:
+    - id: node/10615793225
+      name: null
+      lat: 47.31332
+      lon: 9.279931
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/10615793225
+      herkunft: osm
+    - id: way/1138885253
+      name: null
+      lat: 47.313767
+      lon: 9.278314
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1138885253
+      herkunft: osm
+    - id: way/1181332259
+      name: null
+      lat: 47.315433
+      lon: 9.285521
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1181332259
+      herkunft: osm
+  osm-vaettis:
+    parkplaetze:
+    - id: node/1308522144
+      name: null
+      lat: 46.909429
+      lon: 9.440703
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1308522144
+      herkunft: osm
+    - id: way/321273873
+      name: Calanda
+      lat: 46.910294
+      lon: 9.441041
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/321273873
+      herkunft: osm
+    - id: way/44064633
+      name: null
+      lat: 46.914643
+      lon: 9.452129
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/44064633
+      herkunft: osm
+  osm-wald-ar:
+    parkplaetze:
+    - id: way/185131057
+      name: null
+      lat: 47.426932
+      lon: 9.506954
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/185131057
+      herkunft: osm
+    - id: way/53324682
+      name: null
+      lat: 47.428147
+      lon: 9.507103
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/53324682
+      herkunft: osm

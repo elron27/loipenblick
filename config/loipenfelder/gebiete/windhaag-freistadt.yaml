@@ -1,0 +1,8 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430007692':  # Flutlicht-Langlaufen beim Fussballplatz in Windhaag
+      rundkurs: true
+      nachtloipe: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007692/flutlicht-langlaufen-beim-fussballplatz-in-windhaag.html
+      geprueft_am: '2026-12-24'

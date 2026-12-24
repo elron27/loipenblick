@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -47,3 +47,12 @@ gebiete:
     haltestellen: []
     parkplaetze: []
     verleih: []
+  osm-thalgauberg:
+    parkplaetze:
+    - id: way/484934305
+      name: null
+      lat: 47.867184
+      lon: 13.253923
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/484934305
+      herkunft: osm

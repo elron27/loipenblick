@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  hochkoenig:
+    'hoehenloipe-am-arthurhaus':  # Höhenloipe am Arthurhaus
+      technik: beides
+      parken:
+      - {name: 'Parkplatz am Arthurhaus'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/hoehenloipe-am-arthurhaus.html
+      geprueft_am: '2026-12-24'

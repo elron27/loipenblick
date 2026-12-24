@@ -1,0 +1,8 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-200253':  # Loipennetz Weyer
+      laenge_km: 9
+      technik: beides
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/200253/langlaufarena-weyer-waldhuette.html
+      geprueft_am: '2026-12-24'

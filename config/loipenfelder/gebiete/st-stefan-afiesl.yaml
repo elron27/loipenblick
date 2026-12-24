@@ -1,0 +1,21 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002010':  # Panorama Loipe, St. Stefan-Afiesl
+      parken:
+      - {name: 'Parkplatz Helfenberger Hütte'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002010/panorama-loipe-st-stefan-afiesl.html
+      geprueft_am: '2026-12-24'
+    '430001931':  # Skatingloipe, St. Stefan-Afiesl
+      parken:
+      - {name: 'Parkplatz Helfenberger Hütte'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001931/skatingloipe-st-stefan-afiesl.html
+      geprueft_am: '2026-12-24'
+    '430001928':  # TraumArena Loipe, St.Stefan-Afiesl
+      parken:
+      - {name: 'Parkplatz Helfenberger Hütte'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001928/traumarena-loipe-st-stefan-afiesl.html
+      geprueft_am: '2026-12-24'

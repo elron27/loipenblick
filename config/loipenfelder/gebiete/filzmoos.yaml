@@ -1,0 +1,35 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'filzmoosloipe-61':  # Filzmoosloipe (61)
+      parken:
+      - {name: 'Parkplatz beim Sportplatz, gegenüber Mooslehenbahn', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/filzmoosloipe-61.html
+      geprueft_am: '2026-12-24'
+    'filzmoosloipe-mit-variante-skating-mittel-61':  # Filzmoosloipe - mit Variante Skating (mittel) (61)
+      parken:
+      - {name: 'Parkplatz beim Sportplatz, gegenüber Mooslehenbahn', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/filzmoosloipe-mit-variante-skating-mittel-61.html
+      geprueft_am: '2026-12-24'
+    'marcheggsattel-verbindungsloipe-65':  # Marcheggsattel Verbindungsloipe (65)
+      parken:
+      - {name: 'Öffentlicher Parkplatz gegenüber der Tankstelle Neuberg', gebuehr_text: 'kostenpflichtig'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/marcheggsattel-verbindungsloipe-65.html
+      geprueft_am: '2026-12-24'
+    'sonnenloipe-neuberg-64':  # Sonnenloipe Neuberg (64)
+      parken:
+      - {name: 'Öffentlicher Parkplatz gegenüber dem Geierberglift', gebuehr_text: 'kostenlos'}
+      - {name: 'Öffentlicher Parkplatz gegenüber der Tankstelle Neuberg', gebuehr_text: 'kostenpflichtig'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/sonnenloipe-neuberg-64.html
+      geprueft_am: '2026-12-24'
+    'verbindung-zur-sonnenloipe-neuberg-63':  # Verbindung zur Sonnenloipe Neuberg (63)
+      parken:
+      - {name: 'Öffentlicher Parkplatz gegenüber dem Geierberglift', gebuehr_text: 'kostenlos'}
+      - {name: 'Öffentlicher Parkplatz gegenüber der Tankstelle Neuberg', gebuehr_text: 'kostenpflichtig'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/verbindung-zur-sonnenloipe-neuberg-63.html
+      geprueft_am: '2026-12-24'

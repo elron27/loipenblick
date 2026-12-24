@@ -1,0 +1,144 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-embach:
+    parkplaetze:
+    - id: node/1875753652
+      name: null
+      lat: 47.291085
+      lon: 13.001085
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1875753652
+      herkunft: osm
+    - id: way/230440637
+      name: P1
+      lat: 47.289356
+      lon: 12.975906
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/230440637
+      herkunft: osm
+    - id: way/773073094
+      name: null
+      lat: 47.289356
+      lon: 12.997246
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/773073094
+      herkunft: osm
+  osm-koenigsleiten:
+    parkplaetze:
+    - id: way/25559620
+      name: null
+      lat: 47.232587
+      lon: 12.155256
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/25559620
+      herkunft: osm
+    - id: way/25559668
+      name: null
+      lat: 47.232559
+      lon: 12.156688
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/25559668
+      herkunft: osm
+    - id: way/568624434
+      name: null
+      lat: 47.236282
+      lon: 12.139264
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/568624434
+      herkunft: osm
+  osm-krimml-wald:
+    parkplaetze:
+    - id: way/253089319
+      name: null
+      lat: 47.236586
+      lon: 12.261712
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/253089319
+      herkunft: osm
+    - id: way/253089320
+      name: null
+      lat: 47.23687
+      lon: 12.26131
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/253089320
+      herkunft: osm
+  osm-saalfelden:
+    parkplaetze:
+    - id: node/11034579914
+      name: null
+      lat: 47.371504
+      lon: 12.825307
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/11034579914
+      herkunft: osm
+    - id: way/686721228
+      name: null
+      lat: 47.452119
+      lon: 12.823914
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/686721228
+      herkunft: osm
+  osm-uttendorf-niedernsill:
+    parkplaetze:
+    - id: way/1093643657
+      name: null
+      lat: 47.282539
+      lon: 12.647144
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1093643657
+      herkunft: osm
+    - id: way/313883128
+      name: Spar
+      lat: 47.282925
+      lon: 12.571982
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/313883128
+      herkunft: osm
+  osm-zell-am-see-kaprun:
+    parkplaetze:
+    - id: way/850775393
+      name: null
+      lat: 47.273733
+      lon: 12.770817
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/850775393
+      herkunft: osm
+    - id: way/909367589
+      name: null
+      lat: 47.289894
+      lon: 12.810037
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/909367589
+      herkunft: osm
+    - id: way/909367590
+      name: null
+      lat: 47.289709
+      lon: 12.810716
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/909367590
+      herkunft: osm
+  wildkogel:
+    parkplaetze:
+    - id: node/1313362962
+      name: null
+      lat: 47.24475
+      lon: 12.27446
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/1313362962
+      herkunft: osm
+    - id: way/327443586
+      name: null
+      lat: 47.253107
+      lon: 12.277863
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/327443586
+      herkunft: osm
+    - id: way/327443587
+      name: null
+      lat: 47.251678
+      lon: 12.27334
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/327443587
+      herkunft: osm

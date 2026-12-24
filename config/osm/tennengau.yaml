@@ -1,0 +1,52 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-golling-bluntautal:
+    parkplaetze:
+    - id: way/126829466
+      name: P Bluntautal
+      lat: 47.588367
+      lon: 13.152746
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/126829466
+      herkunft: osm
+    - id: way/561562041
+      name: Bärenwirt
+      lat: 47.571506
+      lon: 13.124269
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/561562041
+      herkunft: osm
+  osm-hellbrunn:
+    parkplaetze:
+    - id: way/147077875
+      name: P2
+      lat: 47.76306
+      lon: 13.062514
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/147077875
+      herkunft: osm
+    - id: way/147077881
+      name: null
+      lat: 47.762813
+      lon: 13.06106
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/147077881
+      herkunft: osm
+    - id: way/262113996
+      name: P1
+      lat: 47.763569
+      lon: 13.065112
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/262113996
+      herkunft: osm
+  osm-kuchl:
+    parkplaetze:
+    - id: way/305416371
+      name: null
+      lat: 47.606539
+      lon: 13.117777
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/305416371
+      herkunft: osm

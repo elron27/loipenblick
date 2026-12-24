@@ -1,0 +1,44 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001947':  # Harrauloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001947/harrauloipe.html
+      geprueft_am: '2026-12-24'
+    '430001948':  # Hausloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001948/hausloipe.html
+      geprueft_am: '2026-12-24'
+    '430001950':  # Hochlandloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001950/hochlandloipe.html
+      geprueft_am: '2026-12-24'
+    '430001945':  # Kinderloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001945/kinderloipe.html
+      geprueft_am: '2026-12-24'
+    '430001949':  # Sandlloipe
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001949/sandlloipe.html
+      geprueft_am: '2026-12-24'
+    '430001946':  # Skatingloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Forellenwirt, Mitterbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001946/skatingloipe.html
+      geprueft_am: '2026-12-24'

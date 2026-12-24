@@ -6325,6 +6325,11 @@ gebiete:
 # Seite des Loipengebiets, Hoehe aus dem Copernicus-Hoehenmodell gerundet, naechste GeoSphere-Station mit Schneehoehe.
 - slug: flachau
   name: Flachau
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.salzburgersportwelt.com/de/touren/ortsloipe-flachau-43.html
+    geprueft_am: 2026-12-24
   hoehe_m: 930
   region: pongau
   lat: 47.344
@@ -6377,6 +6382,11 @@ gebiete:
     hoehe_m: 835
 - slug: radstadt
   name: Radstadt
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.radstadt.com/en/holidays/cross-country-skiing-salzburg-region/
+    geprueft_am: 2026-12-24
   hoehe_m: 830
   region: pongau
   lat: 47.3769
@@ -6403,6 +6413,11 @@ gebiete:
     hoehe_m: 835
 - slug: filzmoos
   name: Filzmoos
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.salzburgersportwelt.com/de/touren/filzmoosloipe-61.html
+    geprueft_am: 2026-12-24
   hoehe_m: 1057
   region: pongau
   lat: 47.4336
@@ -6481,6 +6496,11 @@ gebiete:
     hoehe_m: 1772
 - slug: grossarltal
   name: Großarltal (Großarl und Hüttschlag)
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag, mit Gästekarte 6 €; Woche 35 €, mit Gästekarte 30 €"
+    url: https://www.grossarltal.info/de/winter/sport-freizeit/langlaufen-und-skaten.html
+    geprueft_am: 2026-12-24
   hoehe_m: 930
   region: pongau
   lat: 47.2369
@@ -6507,6 +6527,11 @@ gebiete:
     hoehe_m: 749
 - slug: st-martin-tennengebirge
   name: St. Martin am Tennengebirge
+  loipengebuehr:
+    eur: null
+    text: "Langlaufkarte Abtenau (Tag 8 €) gilt im ganzen Lammertal außer Postalm"
+    url: https://abtenau-info.at/winter/langlaufen/
+    geprueft_am: 2026-12-24
   hoehe_m: 950
   region: pongau
   lat: 47.464
@@ -6559,6 +6584,11 @@ gebiete:
     hoehe_m: 934
 - slug: rauris
   name: Rauris und Bucheben
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos für Gäste im Raurisertal"
+    url: https://www.rauriserhof.at/en/winter-salzburg/cross-country-skiing
+    geprueft_am: 2026-12-24
   hoehe_m: 950
   region: pinzgau
   lat: 47.226
@@ -6637,6 +6667,11 @@ gebiete:
     hoehe_m: 2317
 - slug: abtenau
   name: Abtenau
+  loipengebuehr:
+    eur: 8.0
+    text: "8 € pro Tag, Kinder 6 €, Woche 20 €, Saison 35 €; mit Tennengau+ Card frei"
+    url: https://abtenau-info.at/winter/langlaufen/
+    geprueft_am: 2026-12-24
   hoehe_m: 712
   region: tennengau
   lat: 47.563
@@ -6650,6 +6685,11 @@ gebiete:
     hoehe_m: 709
 - slug: postalm
   name: Postalm
+  loipengebuehr:
+    eur: null
+    text: "in der Maut enthalten (PKW 17,50 €, eine Person); jede weitere Person 5 € (Preise Winter 2025/26)"
+    url: https://postalm.ski/en/winterpark/anfahrt/
+    geprueft_am: 2026-12-24
   hoehe_m: 1200
   region: tennengau
   lat: 47.6498
@@ -6663,6 +6703,11 @@ gebiete:
     hoehe_m: 1207
 - slug: annaberg-lungoetz
   name: Annaberg-Lungötz
+  loipengebuehr:
+    eur: null
+    text: "Langlaufkarte Abtenau (Tag 8 €) gilt im ganzen Lammertal außer Postalm"
+    url: https://abtenau-info.at/winter/langlaufen/
+    geprueft_am: 2026-12-24
   hoehe_m: 780
   region: tennengau
   lat: 47.5167
@@ -6741,6 +6786,11 @@ gebiete:
     hoehe_m: 575
 - slug: hinterstoder
   name: Hinterstoder
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag inklusive Parken, Woche 25 € und Saison 40 € ohne Parken; Kinder bis 18 Jahre frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html
+    geprueft_am: 2026-12-24
   hoehe_m: 591
   region: pyhrn-priel
   lat: 47.6995
@@ -6754,6 +6804,11 @@ gebiete:
     hoehe_m: 600
 - slug: hutterer-boeden
   name: Hutterer Böden (Hinterstoder)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009616/hinterstoder-hoehenloipe-hutterer-boeden-h2.html
+    geprueft_am: 2026-12-24
   hoehe_m: 1408
   region: pyhrn-priel
   lat: 47.6797
@@ -6767,6 +6822,11 @@ gebiete:
     hoehe_m: 1618
 - slug: vorderstoder
   name: Vorderstoder
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009632/langlaufloipe-vorderstoder.html
+    geprueft_am: 2026-12-24
   hoehe_m: 884
   region: pyhrn-priel
   lat: 47.7022
@@ -6780,6 +6840,11 @@ gebiete:
     hoehe_m: 600
 - slug: windischgarsten
   name: Windischgarsten, Edlbach und Roßleithen
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag (Loipenautomat oder online)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009644/langlaufzentrum-windischgarstner-tal-windischgarsten-edlbach-rossleithen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 592
   region: pyhrn-priel
   lat: 47.7226
@@ -6793,6 +6858,11 @@ gebiete:
     hoehe_m: 600
 - slug: spital-am-pyhrn
   name: Spital am Pyhrn
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag (Tourismusinformation, Skilift Hotz oder online)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009642/langlaufloipen-spital-am-pyhrn.html
+    geprueft_am: 2026-12-24
   hoehe_m: 643
   region: pyhrn-priel
   lat: 47.6645
@@ -6806,6 +6876,11 @@ gebiete:
     hoehe_m: 600
 - slug: oberweng
   name: Oberweng (Spital am Pyhrn)
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag (Tourismusinformation, Skilift Hotz oder online)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009639/oberwenger-winklertal-langlaufloipe-s3.html
+    geprueft_am: 2026-12-24
   hoehe_m: 834
   region: pyhrn-priel
   lat: 47.6931
@@ -6819,6 +6894,11 @@ gebiete:
     hoehe_m: 600
 - slug: wurzeralm
   name: Wurzeralm
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009641/wurzeralm-hoehenloipe-s5.html
+    geprueft_am: 2026-12-24
   hoehe_m: 1455
   region: pyhrn-priel
   lat: 47.6356
@@ -6832,6 +6912,11 @@ gebiete:
     hoehe_m: 600
 - slug: rosenau-hengstpass
   name: Rosenau am Hengstpaß
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag (Loipenautomat oder online)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430013894/biathlon-und-langlaufarena-pyhrn-priel-rosenau.html
+    geprueft_am: 2026-12-24
   hoehe_m: 849
   region: pyhrn-priel
   lat: 47.6912
@@ -6845,6 +6930,11 @@ gebiete:
     hoehe_m: 600
 - slug: steyrling
   name: Steyrling
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009643/steyrlinger-langlaufloipen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 510
   region: pyhrn-priel
   lat: 47.8032
@@ -6858,6 +6948,11 @@ gebiete:
     hoehe_m: 600
 - slug: liezen-pyhrn
   name: Liezen-Pyhrn
+  loipengebuehr:
+    eur: 6.0
+    text: "6 € pro Tag, Saison 59 €; Kinder bis 18 Jahre frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009631/langlaufzentrum-loipen-liezen-pyhrn.html
+    geprueft_am: 2026-12-24
   hoehe_m: 805
   region: gesaeuse
   lat: 47.5934
@@ -6871,6 +6966,11 @@ gebiete:
     hoehe_m: 641
 - slug: weyer
   name: Weyer
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/200253/langlaufarena-weyer-waldhuette.html
+    geprueft_am: 2026-12-24
   hoehe_m: 479
   region: ennstal-kalkalpen
   lat: 47.8394
@@ -6897,6 +6997,11 @@ gebiete:
     hoehe_m: 426
 - slug: maria-neustift
   name: Maria Neustift
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026750/langlaufloipe-moosgraben-maria-neustift.html
+    geprueft_am: 2026-12-24
   hoehe_m: 583
   region: ennstal-kalkalpen
   lat: 47.9308
@@ -6910,6 +7015,11 @@ gebiete:
     hoehe_m: 426
 - slug: molln
   name: Molln
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/202583/langlaufloipen-molln.html
+    geprueft_am: 2026-12-24
   hoehe_m: 480
   region: ennstal-kalkalpen
   lat: 47.8761
@@ -6923,6 +7033,11 @@ gebiete:
     hoehe_m: 600
 - slug: micheldorf
   name: Micheldorf (Krems)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430027474/langlaufloipe-in-der-krems.html
+    geprueft_am: 2026-12-24
   hoehe_m: 595
   region: ennstal-kalkalpen
   lat: 47.864
@@ -6936,6 +7051,11 @@ gebiete:
     hoehe_m: 600
 - slug: gosau
   name: Gosau
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/200980/gosauer-loipen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 725
   region: salzkammergut-ooe
   lat: 47.5813
@@ -6949,6 +7069,11 @@ gebiete:
     hoehe_m: 709
 - slug: obertraun
   name: Obertraun
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/203269/langlaufloipe-obertraun.html
+    geprueft_am: 2026-12-24
   hoehe_m: 514
   region: salzkammergut-ooe
   lat: 47.5555
@@ -6962,6 +7087,11 @@ gebiete:
     hoehe_m: 507
 - slug: krippenstein
   name: Krippenstein und Gjaid Alm
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430018359/hoehenloipe-dachstein-krippenstein-gjaid-alm.html
+    geprueft_am: 2026-12-24
   hoehe_m: 1723
   region: salzkammergut-ooe
   lat: 47.5173
@@ -6975,6 +7105,11 @@ gebiete:
     hoehe_m: 1772
 - slug: bad-goisern
   name: Bad Goisern
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201655/st-agatha-loipe-im-tal.html
+    geprueft_am: 2026-12-24
   hoehe_m: 538
   region: salzkammergut-ooe
   lat: 47.6242
@@ -6988,6 +7123,11 @@ gebiete:
     hoehe_m: 507
 - slug: predigstuhl-goisern
   name: Predigstuhl (Bad Goisern)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/203220/hoehenloipen-predigstuhl.html
+    geprueft_am: 2026-12-24
   hoehe_m: 950
   region: salzkammergut-ooe
   lat: 47.6533
@@ -7001,6 +7141,11 @@ gebiete:
     hoehe_m: 743
 - slug: rettenbachalm
   name: Rettenbachalm (Bad Ischl)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/203261/langlaufparadies-rettenbachalm.html
+    geprueft_am: 2026-12-24
   hoehe_m: 628
   region: salzkammergut-ooe
   lat: 47.6912
@@ -7053,6 +7198,11 @@ gebiete:
     hoehe_m: 438
 - slug: scharnstein
   name: Scharnstein (Almtal)
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430014139/almtal-loipe-muehldorf-5-km.html
+    geprueft_am: 2026-12-24
   hoehe_m: 534
   region: salzkammergut-ooe
   lat: 47.8995
@@ -7066,6 +7216,11 @@ gebiete:
     hoehe_m: 438
 - slug: gruenau-almtal
   name: Grünau im Almtal
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201221/ortsloipe-gruenau-bahnhof.html
+    geprueft_am: 2026-12-24
   hoehe_m: 515
   region: salzkammergut-ooe
   lat: 47.8541
@@ -7079,6 +7234,11 @@ gebiete:
     hoehe_m: 438
 - slug: almsee
   name: Almsee (Grünau im Almtal)
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430013905/loipe-almsee.html
+    geprueft_am: 2026-12-24
   hoehe_m: 590
   region: salzkammergut-ooe
   lat: 47.7436
@@ -7092,6 +7252,11 @@ gebiete:
     hoehe_m: 438
 - slug: attergau
   name: Attergau (St. Georgen)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos (Eintritt frei)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/200797/attergauer-sonnenloipen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 571
   region: salzkammergut-ooe
   lat: 47.9292
@@ -7118,6 +7283,11 @@ gebiete:
     hoehe_m: 507
 - slug: seewalchen
   name: Seewalchen und Lenzing
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos (Eintritt frei)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/200391/langlaufen-von-lenzing-nach-seewalchen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 514
   region: salzkammergut-ooe
   lat: 47.9526
@@ -7131,6 +7301,11 @@ gebiete:
     hoehe_m: 434
 - slug: st-wolfgang
   name: St. Wolfgang
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos (Eintritt frei)"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430032045/wolfgangsee-langlaufloipen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 563
   region: salzkammergut-ooe
   lat: 47.7369
@@ -7144,6 +7319,11 @@ gebiete:
     hoehe_m: 507
 - slug: st-georgen-am-walde
   name: St. Georgen am Walde
+  loipengebuehr:
+    eur: 4.0
+    text: "4 € pro Tag, Saison 15 €; bis 18 Jahre frei"
+    url: https://waldreich.at/waldreich-langlaufen/
+    geprueft_am: 2026-12-24
   hoehe_m: 790
   region: muehlviertel
   lat: 48.3597
@@ -7170,6 +7350,11 @@ gebiete:
     hoehe_m: 539
 - slug: st-stefan-afiesl
   name: St. Stefan-Afiesl
+  loipengebuehr:
+    eur: 3.0
+    text: "3 € pro Tag (Kassen an den Einstiegen oder QR-Code), Saison 35 €"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201051/loipennetz-st-stefan-afiesl.html
+    geprueft_am: 2026-12-24
   hoehe_m: 910
   region: muehlviertel
   lat: 48.577
@@ -7183,6 +7368,11 @@ gebiete:
     hoehe_m: 613
 - slug: oberneukirchen
   name: Oberneukirchen, Traberg und Zwettl
+  loipengebuehr:
+    eur: null
+    text: "freiwillig: 5 € pro Tag, 30 € pro Jahr"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201201/langlaufloipen-oberneukirchen-traberg-und-zwettl.html
+    geprueft_am: 2026-12-24
   hoehe_m: 686
   region: muehlviertel
   lat: 48.4722
@@ -7196,6 +7386,11 @@ gebiete:
     hoehe_m: 613
 - slug: windhaag-freistadt
   name: Windhaag bei Freistadt
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201561/langlauf-loipen-in-windhaag-bei-freistadt.html
+    geprueft_am: 2026-12-24
   hoehe_m: 734
   region: muehlviertel
   lat: 48.5864
@@ -7209,6 +7404,11 @@ gebiete:
     hoehe_m: 539
 - slug: st-johann-am-wimberg
   name: St. Johann am Wimberg
+  loipengebuehr:
+    eur: 1.0
+    text: "1 € in die Kassen an der Strecke"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201606/panoramaloipe.html
+    geprueft_am: 2026-12-24
   hoehe_m: 740
   region: muehlviertel
   lat: 48.4876
@@ -7222,6 +7422,11 @@ gebiete:
     hoehe_m: 613
 - slug: unterweissenbach
   name: Unterweißenbach
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201753/langlauf-loipen-unterweissenbach.html
+    geprueft_am: 2026-12-24
   hoehe_m: 655
   region: muehlviertel
   lat: 48.4358
@@ -7235,6 +7440,11 @@ gebiete:
     hoehe_m: 539
 - slug: neustift-muehlkreis
   name: Neustift im Mühlkreis
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201892/langlaufloipen-neustift-im-muehlkreis.html
+    geprueft_am: 2026-12-24
   hoehe_m: 586
   region: muehlviertel
   lat: 48.5291
@@ -7261,6 +7471,11 @@ gebiete:
     hoehe_m: 539
 - slug: sandl
   name: Sandl
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/202138/langlauf-loipen-in-sandl.html
+    geprueft_am: 2026-12-24
   hoehe_m: 930
   region: muehlviertel
   lat: 48.5599
@@ -7326,6 +7541,11 @@ gebiete:
     hoehe_m: 539
 - slug: vorderweissenbach
   name: Vorderweißenbach
+  loipengebuehr:
+    eur: null
+    text: "freiwillige Spende"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/203383/sonnenloipe.html
+    geprueft_am: 2026-12-24
   hoehe_m: 711
   region: muehlviertel
   lat: 48.5674
@@ -7339,6 +7559,11 @@ gebiete:
     hoehe_m: 613
 - slug: klaffer
   name: Klaffer am Hochficht
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001698/loipennetz-klaffer-am-hochficht.html
+    geprueft_am: 2026-12-24
   hoehe_m: 632
   region: muehlviertel
   lat: 48.6956
@@ -7352,6 +7577,11 @@ gebiete:
     hoehe_m: 613
 - slug: schwarzenberg-boehmerwald
   name: Schwarzenberg am Böhmerwald
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001699/loipennetz-schwarzenberg-am-boehmerwald.html
+    geprueft_am: 2026-12-24
   hoehe_m: 737
   region: muehlviertel
   lat: 48.7303
@@ -7365,6 +7595,11 @@ gebiete:
     hoehe_m: 613
 - slug: rohrbach-berg
   name: Rohrbach-Berg
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001701/loipennetz-rohrbach-berg.html
+    geprueft_am: 2026-12-24
   hoehe_m: 607
   region: muehlviertel
   lat: 48.5723
@@ -7391,6 +7626,11 @@ gebiete:
     hoehe_m: 539
 - slug: st-peter-am-wimberg
   name: St. Peter am Wimberg
+  loipengebuehr:
+    eur: 2.0
+    text: "2 € pro Abend, Saison 25 €"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430003073/nachtloipe-und-loipe.html
+    geprueft_am: 2026-12-24
   hoehe_m: 670
   region: muehlviertel
   lat: 48.5006
@@ -7404,6 +7644,11 @@ gebiete:
     hoehe_m: 613
 - slug: kollerschlag
   name: Kollerschlag und Nebelberg
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009645/loipennetz-kollerschlag-nebelberg.html
+    geprueft_am: 2026-12-24
   hoehe_m: 722
   region: muehlviertel
   lat: 48.6055
@@ -7417,6 +7662,11 @@ gebiete:
     hoehe_m: 613
 - slug: st-oswald-freistadt
   name: St. Oswald bei Freistadt
+  loipengebuehr:
+    eur: 3.0
+    text: "3 €; Kinder bis 14 Jahre frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430010037/langlauf-loipen-in-st-oswald-bei-freistadt.html
+    geprueft_am: 2026-12-24
   hoehe_m: 859
   region: muehlviertel
   lat: 48.4981
@@ -7430,6 +7680,11 @@ gebiete:
     hoehe_m: 539
 - slug: liebenau
   name: Liebenau
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag, Saison 95 €; Jugendliche bis 15 Jahre frei"
+    url: https://www.sportarena-liebenau.at/index.php/pages/karten-preise
+    geprueft_am: 2026-12-24
   hoehe_m: 1010
   region: muehlviertel
   lat: 48.5202
@@ -7456,6 +7711,11 @@ gebiete:
     hoehe_m: 539
 - slug: hellmonsoedt
   name: Hellmonsödt
+  loipengebuehr:
+    eur: 4.0
+    text: "4 € pro Tag, Saison 40 €; bis 18 Jahre frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430022497/nordicarena-oberaigen-hellmonsoedt.html
+    geprueft_am: 2026-12-24
   hoehe_m: 801
   region: muehlviertel
   lat: 48.4618
@@ -7469,6 +7729,11 @@ gebiete:
     hoehe_m: 539
 - slug: peilstein
   name: Peilstein im Mühlviertel
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430024216/loipe-peilstein.html
+    geprueft_am: 2026-12-24
   hoehe_m: 503
   region: muehlviertel
   lat: 48.6187
@@ -7482,6 +7747,11 @@ gebiete:
     hoehe_m: 613
 - slug: bad-leonfelden
   name: Bad Leonfelden
+  loipengebuehr:
+    eur: 7.0
+    text: "7 € pro Tag (Automat am Loipenparkplatz), Saison 80 €; Kinder bis 15 Jahre frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/430027710/familienloipen-boeheimschlag.html
+    geprueft_am: 2026-12-24
   hoehe_m: 843
   region: muehlviertel
   lat: 48.5487
@@ -7521,6 +7791,11 @@ gebiete:
     hoehe_m: 427
 - slug: sauwald
   name: Sauwald (Haugstein)
+  loipengebuehr:
+    eur: 3.0
+    text: "3 € pro Tag, Saison 25 €; Kinder unter 15 Jahren frei"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/170860/haugstein-sauwaldloipen.html
+    geprueft_am: 2026-12-24
   hoehe_m: 723
   region: innviertel-sauwald
   lat: 48.493
@@ -7534,6 +7809,11 @@ gebiete:
     hoehe_m: 613
 - slug: haibach-donau
   name: Haibach ob der Donau
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.oberoesterreich.at/oesterreich-poi/detail/201154/haibacher-langlaufloipe.html
+    geprueft_am: 2026-12-24
   hoehe_m: 518
   region: innviertel-sauwald
   lat: 48.413
@@ -7556,6 +7836,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: bugnenets-savagnieres
   name: "Les Bugnenets - Savagnières"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/bugnenets-savagnieres-197/
+    geprueft_am: 2026-12-24
   hoehe_m: 1030
   region: jura-drei-seen-land
   lat: 47.1274
@@ -7564,6 +7849,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: mont-soleil-mont-crosin
   name: "Mont-Soleil - Mont-Crosin"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 12, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/mont-soleil-mont-crosin-335/
+    geprueft_am: 2026-12-24
   hoehe_m: 1230
   region: jura-drei-seen-land
   lat: 47.174
@@ -7572,6 +7862,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: champery-morgins
   name: "Champéry und Morgins"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10"
+    url: https://snow.myswitzerland.com/schneebericht/portes-du-soleil-champery-les-crosets-champoussin-morgins-13/
+    geprueft_am: 2026-12-24
   hoehe_m: 1050
   region: wallis
   lat: 46.1765
@@ -7580,6 +7875,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: pres-d-orvin
   name: "Les Prés-d'Orvin - Chasseral"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/pres-dorvin-chasseral-206/
+    geprueft_am: 2026-12-24
   hoehe_m: 1000
   region: jura-drei-seen-land
   lat: 47.1608
@@ -7588,6 +7888,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: val-de-travers
   name: "Val-de-Travers"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/val-de-traversla-robella-195/
+    geprueft_am: 2026-12-24
   hoehe_m: 800
   region: jura-drei-seen-land
   lat: 46.886
@@ -7596,6 +7901,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: la-brevine
   name: "Vallée de La Brévine"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/vallee-de-la-brevine-198/
+    geprueft_am: 2026-12-24
   hoehe_m: 1045
   region: jura-drei-seen-land
   lat: 46.9801
@@ -7604,6 +7914,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: la-sagne
   name: "Vallée de La Sagne"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/vallee-de-la-sagne-190/
+    geprueft_am: 2026-12-24
   hoehe_m: 1000
   region: jura-drei-seen-land
   lat: 47.045
@@ -7612,6 +7927,11 @@ gebiete:
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: vue-des-alpes
   name: "Vue des Alpes - Tête de Ran"
+  loipengebuehr:
+    eur: null
+    text: "Tageskarte CHF 10, Saison CHF 100; Langlaufpass Schweiz gilt"
+    url: https://snow.myswitzerland.com/schneebericht/vue-des-alpestete-de-ran-194/
+    geprueft_am: 2026-12-24
   hoehe_m: 1283
   region: jura-drei-seen-land
   lat: 47.0712
@@ -10052,6 +10372,11 @@ gebiete:
     automatisch: true
 - slug: au-schoppernau
   name: Au-Schoppernau
+  loipengebuehr:
+    eur: 8.0
+    text: "8 € pro Tag, Woche 25 €, Saison 85 €; Gäste mit Winter-Card frei"
+    url: https://www.au-schoppernau.at/en/good-to-know/cross-country-skiing-in-au-schoppernau/
+    geprueft_am: 2026-12-24
   hoehe_m: 826
   region: bregenzerwald
   lat: 47.31383
@@ -10065,6 +10390,11 @@ gebiete:
     hoehe_m: 839
 - slug: boedele
   name: Bödele (Schwarzenberg)
+  loipengebuehr:
+    eur: 0.0
+    text: "kostenlos"
+    url: https://www.boedele.info/
+    geprueft_am: 2026-12-24
   hoehe_m: 1153
   region: bregenzerwald
   lat: 47.41899
@@ -10104,6 +10434,11 @@ gebiete:
     hoehe_m: 839
 - slug: sibratsgfaell
   name: Sibratsgfäll
+  loipengebuehr:
+    eur: 10.0
+    text: "10 € pro Tag (Preis Winter 2025/26)"
+    url: https://www.sibra-bregenzerwald.com/winter/ski-und-schneesport/langlaufen/
+    geprueft_am: 2026-12-24
   hoehe_m: 840
   region: bregenzerwald
   lat: 47.42444
@@ -10153,6 +10488,11 @@ gebiete:
     hoehe_m: 839
 - slug: sulzberg-vorarlberg
   name: Sulzberg (Vorarlberg)
+  loipengebuehr:
+    eur: 8.0
+    text: "8 € pro Tag"
+    url: https://www.sibra-bregenzerwald.com/aktivitaet/nordic-sport-park-sulzberg/
+    geprueft_am: 2026-12-24
   hoehe_m: 1000
   region: bregenzerwald
   lat: 47.52

@@ -1,0 +1,16 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    '1-ortsloipe-eben-im-pongau-anschluss-tauernloipe':  # Ortsloipe Eben im Pongau (Anschluss Tauernloipe) (1)
+      parken:
+      - {name: 'Parkplatz Sportheim Eben', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/1-ortsloipe-eben-im-pongau-anschluss-tauernloipe.html
+      geprueft_am: '2026-12-24'
+    '35-poettlerloipe':  # Pöttlerloipe (35)
+      technik: beides
+      parken:
+      - {name: 'Liftparkplatz monte popolo', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/35-poettlerloipe.html
+      geprueft_am: '2026-12-24'

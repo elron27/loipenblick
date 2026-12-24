@@ -1,0 +1,15 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430010371':  # Familienloipe Böheimschlag - Hengster Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010371/familienloipe-boeheimschlag-hengster-loipe.html
+      geprueft_am: '2026-12-24'
+    '430010370':  # Familienloipe Böheimschlag - Raiffeisen Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010370/familienloipe-boeheimschlag-raiffeisen-loipe.html
+      geprueft_am: '2026-12-24'
+    '430007212':  # Familienloipe Böheimschlag - Stimmeder Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007212/familienloipe-boeheimschlag-stimmeder-loipe.html
+      geprueft_am: '2026-12-24'

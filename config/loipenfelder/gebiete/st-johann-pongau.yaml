@@ -1,0 +1,14 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'leo-neumayer-loipe-plankenau-70':  # Leo Neumayer Loipe Plankenau (70)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Glück auf, Abzweigung Liechtensteinklamm', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/leo-neumayer-loipe-plankenau-70.html
+      geprueft_am: '2026-12-24'
+    'loipe-alpendorf-71':  # Loipe Alpendorf (71)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/loipe-alpendorf-71.html
+      geprueft_am: '2026-12-24'

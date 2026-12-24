@@ -1,0 +1,14 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-430026752':  # Loipe Heiligenstein (Gaflenz)
+      laenge_km: 10
+      technik: beides
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026752/langlaufloipe-heiligenstein-gaflenz.html
+      geprueft_am: '2026-12-24'
+    'gebiet-430026753':  # Loipe Neudorf (Gaflenz)
+      laenge_km: 6.5
+      schwierigkeit: leicht
+      technik: klassisch
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026753/langlaufloipe-neudorf-gaflenz.html
+      geprueft_am: '2026-12-24'

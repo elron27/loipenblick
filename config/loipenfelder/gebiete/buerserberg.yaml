@@ -1,0 +1,12 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  alpenregion-brandnertal:
+    'olympia-loipe-buerserberg':  # Olympia Loipe
+      technik: beides
+      rundkurs: true
+      parken:
+      - {name: 'Wanderparkplatz Tschengla, Bürserberg', gebuehr_text: 'kostenlos laut OpenStreetMap', lat: 47.14646, lon: 9.76105}
+      ersetze_im_gebiet: true
+      url: https://www.vorarlberg-alpenregion.at/brandnertal/de/olympia-loipe-buerserberg-2_vc3897
+      geprueft_am: '2026-12-24'
+      hinweis: 'Skating auf 80 % der Strecke'

@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001059':  # Vorderstoder Schafferteichloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Schafferteich', gebuehr_text: '90 Minuten 2 €, 4 Stunden 4 €, 24 Stunden 5 €'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001059/vorderstoder-schafferteichloipe.html
+      geprueft_am: '2026-12-24'

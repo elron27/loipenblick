@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-11-24'
 gebiete:
@@ -36,3 +36,51 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
+  osm-schoenfeld:
+    parkplaetze:
+    - id: node/7767823606
+      name: null
+      lat: 46.983374
+      lon: 13.775155
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/7767823606
+      herkunft: osm
+    - id: way/610069591
+      name: null
+      lat: 46.983392
+      lon: 13.775149
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/610069591
+      herkunft: osm
+  osm-st-andrae-lungau:
+    parkplaetze:
+    - id: way/224401077
+      name: null
+      lat: 47.146355
+      lon: 13.791935
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/224401077
+      herkunft: osm
+  osm-weisspriach:
+    parkplaetze:
+    - id: way/230900470
+      name: null
+      lat: 47.178585
+      lon: 13.728742
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/230900470
+      herkunft: osm
+    - id: way/296104594
+      name: P4
+      lat: 47.209282
+      lon: 13.660929
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/296104594
+      herkunft: osm
+    - id: way/444711246
+      name: P1
+      lat: 47.178155
+      lon: 13.703815
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/444711246
+      herkunft: osm

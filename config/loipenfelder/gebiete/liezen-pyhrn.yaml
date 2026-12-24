@@ -1,0 +1,17 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002088':  # Liezen-Pyhrn Sportloipe - L1
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Bauernhof Essl, Pyhrn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002088/liezen-pyhrn-sportloipe-l1.html
+      geprueft_am: '2026-12-24'
+    '430002042':  # Liezen-Pyhrn Wanderloipe - L2
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Bauernhof Essl, Pyhrn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002042/liezen-pyhrn-wanderloipe-l2.html
+      geprueft_am: '2026-12-24'

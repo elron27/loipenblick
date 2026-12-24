@@ -1,0 +1,54 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-bad-kleinkirchheim:
+    parkplaetze:
+    - id: way/355519995
+      name: null
+      lat: 46.814073
+      lon: 13.79932
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/355519995
+      herkunft: osm
+    - id: way/47049105
+      name: null
+      lat: 46.814061
+      lon: 13.802077
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/47049105
+      herkunft: osm
+  osm-bodental:
+    parkplaetze:
+    - id: way/791348295
+      name: null
+      lat: 46.479582
+      lon: 14.231428
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/791348295
+      herkunft: osm
+  osm-koettmannsdorf:
+    parkplaetze:
+    - id: way/315688226
+      name: null
+      lat: 46.555806
+      lon: 14.240481
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/315688226
+      herkunft: osm
+    - id: way/792531958
+      name: null
+      lat: 46.550049
+      lon: 14.261811
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/792531958
+      herkunft: osm
+  osm-zell-pfarre:
+    parkplaetze:
+    - id: way/130669858
+      name: null
+      lat: 46.471882
+      lon: 14.388086
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/130669858
+      herkunft: osm

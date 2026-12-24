@@ -1,0 +1,21 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001988':  # Loipe Fronbühel-Powang
+      parken:
+      - {name: 'Parkplatz Fronbühel'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001988/loipe-fronbuehel-powang.html
+      geprueft_am: '2026-12-24'
+    '430002105':  # St. Georgenrunde Loipe
+      parken:
+      - {name: 'Parkplatz Kreuzung Bambergerstraße/Römerstraße, St. Georgen', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002105/st-georgenrunde-loipe.html
+      geprueft_am: '2026-12-24'
+    '430001987':  # Wimbergrunde
+      parken:
+      - {name: 'Parkplatz Feuerwehrdepot Pabing'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001987/wimbergrunde.html
+      geprueft_am: '2026-12-24'

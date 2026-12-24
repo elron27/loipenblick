@@ -1,0 +1,7 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002047':  # Panoramaloipe Klaffer
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002047/panoramaloipe-klaffer.html
+      geprueft_am: '2026-12-24'

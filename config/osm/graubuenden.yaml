@@ -90,6 +90,76 @@ gebiete:
       fuss_min: 10
       gebuehr_text: kostenpflichtig laut OpenStreetMap
       herkunft: osm
+    - id: way/1010492539
+      name: Sennerei
+      lat: 46.792613
+      lon: 9.680382
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1010492539
+      herkunft: osm
+    - id: way/1348261835
+      name: null
+      lat: 46.759756
+      lon: 9.558536
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1348261835
+      herkunft: osm
+    - id: way/1390914915
+      name: null
+      lat: 46.687623
+      lon: 9.562949
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1390914915
+      herkunft: osm
+    - id: way/1528692473
+      name: null
+      lat: 46.743463
+      lon: 9.555881
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1528692473
+      herkunft: osm
+    - id: way/1528692475
+      name: null
+      lat: 46.743352
+      lon: 9.555174
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1528692475
+      herkunft: osm
+    - id: way/211968581
+      name: null
+      lat: 46.792408
+      lon: 9.681527
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/211968581
+      herkunft: osm
+    - id: way/351625614
+      name: null
+      lat: 46.730675
+      lon: 9.555535
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/351625614
+      herkunft: osm
+    - id: way/49301925
+      name: Heimberg
+      lat: 46.762065
+      lon: 9.56228
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/49301925
+      herkunft: osm
+    - id: way/568173043
+      name: null
+      lat: 46.732561
+      lon: 9.556003
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/568173043
+      herkunft: osm
+    - id: way/690751813
+      name: null
+      lat: 46.691854
+      lon: 9.559379
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/690751813
+      herkunft: osm
     verleih: []
   berguen-filisur:
     haltestellen:
@@ -599,6 +669,20 @@ gebiete:
       gebuehr_text: gebührenpflichtig laut OpenStreetMap
       url: https://www.openstreetmap.org/way/1119044256
       herkunft: osm
+    - id: way/1119044251
+      name: null
+      lat: 46.448122
+      lon: 9.20114
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1119044251
+      herkunft: osm
+    - id: way/1119044257
+      name: null
+      lat: 46.450625
+      lon: 9.205383
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1119044257
+      herkunft: osm
     verleih: []
   savognin:
     haltestellen:
@@ -1045,3 +1129,60 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-bonaduz-rhaezuens:
+    parkplaetze:
+    - id: way/1418252098
+      name: null
+      lat: 46.799764
+      lon: 9.398122
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1418252098
+      herkunft: osm
+    - id: way/440560959
+      name: null
+      lat: 46.799239
+      lon: 9.396871
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/440560959
+      herkunft: osm
+  osm-degen:
+    parkplaetze:
+    - id: way/992770263
+      name: null
+      lat: 46.700623
+      lon: 9.183591
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/992770263
+      herkunft: osm
+  osm-flond:
+    parkplaetze:
+    - id: node/7855088090
+      name: null
+      lat: 46.768533
+      lon: 9.159125
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/7855088090
+      herkunft: osm
+    - id: way/265499796
+      name: null
+      lat: 46.76207
+      lon: 9.138438
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/265499796
+      herkunft: osm
+  osm-thalkirch:
+    parkplaetze:
+    - id: node/11521820190
+      name: null
+      lat: 46.61988
+      lon: 9.277091
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/11521820190
+      herkunft: osm
+    - id: way/1240152300
+      name: null
+      lat: 46.617984
+      lon: 9.277181
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1240152300
+      herkunft: osm
