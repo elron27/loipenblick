@@ -145,6 +145,32 @@ def test_live_pruefung_0_loipen_nur_wegen_403_ist_warnung():
     assert not live_pruefung.ist_sperre(None, 0, ["Nur 0 Loipen gefunden, Seitenaufbau geaendert?"])
 
 
+def test_live_pruefung_gesperrter_hochschwarzwald_bleibt_warnung_im_echten_abruf(session):
+    """Probelauf 24.12.2026: ablauf.py haengt an die 403-Warnungen noch eigene Folgewarnungen an."""
+    import sys
+    from pathlib import Path
+
+    from sqlalchemy import select
+
+    from loipen.ablauf import rufe_quelle_ab
+    from loipen.fetcher import HttpFehler
+    from loipen.konfig import lade_und_abgleichen
+    from loipen.models import Quelle
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+
+    class Gesperrt:
+        def get(self, url):
+            raise HttpFehler(url, 403)
+
+    lade_und_abgleichen(session)
+    q = session.scalars(select(Quelle).where(Quelle.key == "hochschwarzwald")).one()
+    lauf = rufe_quelle_ab(session, q, Gesperrt())
+    assert lauf.gefunden == 0
+    assert live_pruefung.ist_sperre(lauf.fehler, lauf.gefunden, lauf.warnungen), lauf.warnungen
+
+
 def test_live_pruefung_bekannte_stoerung_mit_ablauf():
     """Prueferplan 13.12.2026 Schritt 1: bekannte Stoerung = Warnung, nach Ablaufdatum wieder Problem."""
     import sys
