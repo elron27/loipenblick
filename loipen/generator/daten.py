@@ -16,7 +16,7 @@ from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, angaben, lage_loipe_it, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
+from loipen import ableitung, angaben, lage_loipe_it, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
 from loipen.models import BesucherAngabe, Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -514,6 +514,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     ohne_meldung: list[int] = []  # D19 AK 9: geschlossen, weil keine Meldung und Wetter dagegen
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
+    paesse = langlaufpass.lade(config_dir)  # D29: Langlaufpaesse je Gebiet
     handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
     vom_besucher: dict[str, list[BesucherAngabe]] = {}  # M14: bestaetigte Angaben je Gebiet, aelteste zuerst
     for a in session.scalars(select(BesucherAngabe).order_by(BesucherAngabe.bestaetigt_at, BesucherAngabe.id)):
@@ -711,6 +712,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 "loipengebuehr": angaben.loipengebuehr(
                     {"eur": g.loipengebuehr_eur, "text": g.loipengebuehr_text, "url": g.loipengebuehr_url},
                     vom_besucher.get(g.slug, []), region.land),
+                "langlaufpaesse": paesse.get(g.slug, []),
                 "parkplaetze": [
                     {"name": p.name, "lat": p.lat, "lon": p.lon, "gebuehr_eur_tag": p.gebuehr_eur_tag,
                      "gebuehr_text": None if p.gebuehr_text == "unbekannt" else p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt}

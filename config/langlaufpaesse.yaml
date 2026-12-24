@@ -1,0 +1,198 @@
+# D29: Langlaufpaesse, die in mehreren Gebieten gelten. Nur Angaben der Anbieter selbst (url = Seite des Anbieters),
+# Preis nur mit Saisonangabe aus der Quelle, sonst weglassen. geprueft_am = Tag, an dem die Seite gelesen wurde.
+# Verfahren und Grenzen: Gebiet steht nur dann in der Liste, wenn die Quelle es nennt oder ein Ort des Passes ist.
+paesse:
+- id: schweizer-langlaufpass
+  name: Schweizer Langlaufpass
+  gilt: "Saisonpass von Loipen Schweiz, gilt bei den angeschlossenen Loipenorganisationen in der ganzen Schweiz; dieses Gebiet steht in der Gebietsliste von Loipen Schweiz"
+  preis: "CHF 160 pro Saison"
+  url: https://www.langlauf.ch/de/langlaufpass
+  geprueft_am: 2026-12-24
+  gebiete:
+  - st-moritz
+  - zernez
+  - davos
+  - klosters
+  - adelboden
+  - engstligenalp
+  - aeschi-aeschiried
+  - toggenburg
+  - amden-arvenbueel
+  - andermatt-sedrun
+  - brigels
+  - spluegen
+  - berguen-filisur
+  - braunwald
+  - bumbach-schangnau
+  - champex-lac
+  - charmey
+  - crans-montana
+  - degersheim
+  - disentis
+  - scuol
+  - einsiedeln
+  - elm
+  - engelberg
+  - eriz
+  - gstaad
+  - flumserberg
+  - gadmen
+  - gantrisch-riffenmatt
+  - gibswil
+  - grindelwald
+  - habkern
+  - heimenschwand
+  - jaun-dorf
+  - jaunpass-boltigen
+  - kandersteg
+  - kiental-ramslauenen
+  - la-chaux-de-fonds
+  - la-fouly
+  - lauchernalp-loetschental
+  - lauterbrunnen
+  - lenk-im-simmental
+  - les-breuleux
+  - les-genevez
+  - les-mosses-la-lecherette
+  - les-paccots-la-veveyse
+  - les-pleiades
+  - leukerbad
+  - leysin
+  - melchsee-frutt
+  - moosalpregion-buerchen-toerbel
+  - ovronnaz
+  - rothenthurm
+  - saignelegier
+  - sainte-croix-les-rasses
+  - san-bernardino
+  - savognin
+  - sigriswil
+  - simplon
+  - soerenberg
+  - st-cergue
+  - stoos
+  - studen-sz
+  - arosa-lenzerheide
+  - langis-glaubenberg
+  - obergoms
+  - goms-muenster
+  - saas-almagell
+  - saas-fee
+  - saas-grund
+  - oberengadin-seen
+  - pontresina
+  - samedan-bever
+  - zuoz-s-chanf
+  - nordic-region-gibloux
+- id: engadin-saisonpass
+  name: Engadin Langlauf Saisonpass
+  gilt: "Loipen von Maloja bis Zernez, Winter 2026/27; Tages- und Wochenkarte gelten von Maloja bis Martina"
+  preis: "CHF 110 pro Saison, Kinder bis 16 Jahre frei"
+  url: https://www.engadin.ch/de/langlauf/preise-loipenpaesse/
+  geprueft_am: 2026-12-24
+  gebiete:
+  - oberengadin-seen
+  - st-moritz
+  - pontresina
+  - samedan-bever
+  - zuoz-s-chanf
+  - zernez
+- id: nordic-surselva
+  name: Saisonkarte Nordic Surselva
+  gilt: "Örtliche Saisonkarte für die Loipen in Trun, Sumvitg, Disentis und Sedrun"
+  url: https://www.nordic-surselva.ch/loipenpass/
+  geprueft_am: 2026-12-24
+  gebiete:
+  - disentis
+  - andermatt-sedrun
+- id: dolomitinordicski
+  name: Dolomiti NordicSki Pass
+  gilt: "Saisonkarte für alle Loipen im Verbund DolomitiNordicSki (Osttirol, Südtirol, Belluno), grenzübergreifend; Wochenkarte 65 €"
+  preis: "145 € pro Saison (bis 4.12.2026 135 €), Kinder bis 13 Jahre frei"
+  url: https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/loipenticket-online-kaufen
+  geprueft_am: 2026-12-24
+  gebiete:
+  - osttirol-lienz
+  - hochpustertal
+  - obertilliach
+  - defereggental
+  - matrei
+  - kals
+  - toblach
+  - innichen
+  - sexten
+  - niederdorf
+  - prags
+  - antholz
+  - gsies
+  - ahrntal
+  - seiser-alm
+  - groeden
+  - cortina
+  - comelico
+- id: saisonkarte-osttirol
+  name: Saisonkarte Osttirol
+  gilt: "Gilt für alle Loipen in Osttirol; Wochenkarte Osttirol 55 €"
+  preis: "130 € pro Saison (bis 4.12.2026 120 €), Kinder bis 13 Jahre frei"
+  url: https://www.osttirol.com/aktiv-outdoor/langlaufen-und-biathlon/loipenticket-online-kaufen
+  geprueft_am: 2026-12-24
+  gebiete:
+  - osttirol-lienz
+  - hochpustertal
+  - obertilliach
+  - defereggental
+  - matrei
+  - kals
+- id: loipenticket-tannheimer-tal
+  name: Loipenticket Tannheimer Tal
+  gilt: "Saisonkarte für das Tannheimer Tal und Jungholz, 1.12.2026 bis 28.3.2027, ab 16 Jahren"
+  preis: "120 € pro Saison"
+  url: https://www.tannheimertal.com/de/erleben/winter/langlaufen/loipenticket-preise
+  geprueft_am: 2026-12-24
+  gebiete:
+  - tannheimer-tal
+  - jungholz
+- id: saisonkarte-region-seefeld
+  name: Saisonkarte Region Seefeld
+  gilt: "Annual Pass der Region Seefeld für über 245 km Loipen"
+  preis: "190 € ab 1.12.2026, Kinder bis 15 Jahre frei"
+  url: https://www.seefeld.com/en/tickets-and-prices.html
+  geprueft_am: 2026-12-24
+  gebiete:
+  - seefeld
+  - leutasch
+- id: saisonpass-davos-klosters
+  name: Saisonpass Davos Klosters
+  gilt: "Saisonpass für alle Loipen der Region Davos Klosters"
+  url: https://www.davos.ch/en/activities/snowsports/cross-country-skiing/cross-country-ski-pass
+  geprueft_am: 2026-12-24
+  gebiete:
+  - davos
+  - klosters
+- id: goms-saisonticket
+  name: Goms Saisonticket
+  gilt: "Saisonticket für die Loipen im Goms, enthält die MGBahn zwischen Oberwald und Fiesch"
+  preis: "CHF 159 pro Saison, Kinder bis 16 Jahre frei"
+  url: https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale
+  geprueft_am: 2026-12-24
+  gebiete:
+  - obergoms
+  - goms-muenster
+- id: saastal-saisonkarte
+  name: Saisonkarte Saastal
+  gilt: "Saisonkarte für das Saastal"
+  preis: "CHF 60 pro Saison ohne SaastalCard, Kinder bis 16 Jahre frei"
+  url: https://saas-fee.ch/en/winter-activities/cross-country-skiing
+  geprueft_am: 2026-12-24
+  gebiete:
+  - saas-fee
+  - saas-grund
+  - saas-almagell
+- id: langlaufdorf-faistenau-hintersee
+  name: Saisonkarte Langlaufdorf Faistenau-Hintersee
+  gilt: "Saisonkarte für das Loipennetz Faistenau-Hintersee"
+  url: https://www.langlaufdorf.at/tickets-preise.html
+  geprueft_am: 2026-12-24
+  gebiete:
+  - faistenau
+  - hintersee
