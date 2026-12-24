@@ -2221,7 +2221,7 @@ function zaehlen(p) {
   if (!S.idx || !S.idx.zaehler || S.demo || p === gezaehlt || navigator.webdriver || !navigator.sendBeacon) return;
   zeitMelden(); ZEIT = null;
   gezaehlt = p;
-  try { if (localStorage.getItem("loipen_nicht_zaehlen") === "1") return; } catch (e) {}
+  if (nichtZaehlen()) return;
   var seite = p === "/" ? "heute" : p.indexOf("/gebiet/") === 0 ? "gebiet" : p.indexOf("/loipe/") === 0 ? "loipe" : p.replace(/^\//, "");
   if (["heute", "karte", "loipen", "gebiet", "loipe", "statistik", "abdeckung", "meine"].indexOf(seite) < 0) seite = "sonst";
   var was = {s: seite};
@@ -2237,6 +2237,7 @@ function zaehlen(p) {
   try { navigator.sendBeacon("zaehler/z.php", d); } catch (e) {}
   ZEIT = {was: was, ms: 0, summe: 0, seit: document.hidden ? null : performance.now(), neu: true};
 }
+function nichtZaehlen() { try { return localStorage.getItem("loipen_nicht_zaehlen") === "1"; } catch (e) { return false; } }
 function zaehlerDaten(was) { var d = new FormData(); Object.keys(was).forEach(function (k) { d.append(k, was[k]); }); return d; }
 /* B13 AK 9: wie lange die gezaehlte Ansicht zu sehen war. Die Zeit laeuft nur, solange das Fenster sichtbar ist, und endet zwei
    Minuten nach der letzten Eingabe. Gemeldet werden nur Sekunden, beim Wechsel der Ansicht und wenn die Seite verdeckt oder
@@ -2252,7 +2253,7 @@ function zeitMelden() {
   if (!ZEIT || ZEIT.seit === null) return;
   ZEIT.seit = null;
   var s = Math.floor(ZEIT.ms / 1000);
-  if (!s && !ZEIT.neu) return;
+  if ((!s && !ZEIT.neu) || nichtZaehlen()) return;
   var d = zaehlerDaten(ZEIT.was);
   d.append("t", s);
   if (ZEIT.neu) d.append("n", "1");

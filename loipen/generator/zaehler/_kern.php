@@ -287,7 +287,9 @@ function z_dauer(string $seite, string $gebiet, string $loipe, int $sekunden, bo
         foreach (['seiten' => $seite, 'gebiete' => $gebiet, 'loipen' => $loipe] as $feld => $k) {
             if ($k !== '') {
                 [$s, $n] = $m[$heute]['dauer'][$feld][$k] ?? [0, 0];
-                $m[$heute]['dauer'][$feld][$k] = [$s + $sekunden, $n + ($neu ? 1 : 0)];
+                $n += $neu ? 1 : 0;
+                // Nie mehr als 15 Minuten je gemessener Ansicht: So hebt keine Folgemeldung (auch keine nach Mitternacht) den Schnitt darueber
+                $m[$heute]['dauer'][$feld][$k] = [min($s + $sekunden, $n * Z_MAX_DAUER_S), $n];
             }
         }
         z_schreibe($monat, $m);

@@ -197,6 +197,13 @@ def test_b13_verweildauer_nur_solange_die_seite_zu_sehen_ist(browser, webspace):
     warte("statistik", 900, 1)  # hoechstens 15 Minuten je Ansicht
     page.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))")
     time.sleep(0.5)
+    # wer sich ausnimmt (Anmeldung des Betreibers), meldet auch fuer die offene Ansicht keine Zeit mehr
+    page.evaluate("localStorage.setItem('loipen_nicht_zaehlen', '1')")
+    page.evaluate("location.hash = '#/karte'")
+    page.clock.fast_forward(30_000)
+    page.evaluate(SICHTBAR, False)
+    time.sleep(0.5)
+    assert zeiten(webspace)["karte"][1] == 1 and zeiten(webspace)["karte"][0] < 70
     assert zeiten(webspace)["statistik"][1] == 1 and summe(webspace)["aufrufe"] == 3
     assert ctx.cookies() == [] and page.evaluate("Object.keys(localStorage).filter(k => /zeit|dauer/i.test(k))") == []
     ctx.close()
@@ -272,6 +279,7 @@ def test_b13_auswertung_bildschirmfotos(browser, webspace):
         breite = page.evaluate("document.documentElement.scrollWidth")
         assert breite <= groesse[0], f"{name}: waagrechtes Scrollen ({breite}px)"
         assert "Kreuth" in page.inner_text("main")
+        assert page.eval_on_selector("#tage tbody td:last-child", "e => getComputedStyle(e).backgroundColor") == "rgba(0, 0, 0, 0)"
         if SCREENSHOTS:
             page.wait_for_timeout(700)  # Einblenden der Kacheln (app.css, rise) abwarten
             page.screenshot(path=os.path.join(SCREENSHOTS, f"{name}-zaehler-auswertung.png"), full_page=True)

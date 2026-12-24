@@ -299,6 +299,11 @@ def test_b13_verweildauer_nur_als_summe_je_tag(tmp_path):
     assert werte == {"seiten": {"heute": [50, 1], "loipe": [1000, 2], "gebiet": [7, 1]}, "gebiete": {"tegernsee": [1000, 2]},
                      "loipen": {"1": [1000, 2]}}
     assert t["aufrufe"] == 2 and t["besucher"] == 1
+    # Folgemeldungen ohne gemessene Ansicht (nach Mitternacht, von Hand gebaut) heben den Schnitt nie ueber 15 Minuten
+    o2 = zaehler_ordner(tmp_path / "zwei")
+    zaehle(o2)
+    assert dauer(o2, 60) and dauer(o2, 900, neu=False) and dauer(o2, 900, neu=False) and dauer(o2, 900, "karte", neu=False)
+    assert monat(o2)["2026-12-10"]["dauer"]["seiten"] == {"heute": {"0": 900, "1": 1}, "karte": {"0": 0, "1": 0}}
     # der Tagesstand kennt nur die Zahl der Meldungen je Anschluss, keine Zeit und keine Seite
     tag = json.loads((o / "daten" / "heute.php").read_text().split("\n", 1)[1])
     assert set(tag) == {"tag", "salz", "besucher", "anschluss", "dauer"} and list(tag["dauer"].values()) == [5]

@@ -72,7 +72,7 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <style>
 .zbar{display:block;height:8px;border-radius:4px;background:var(--cy);min-width:2px}
 #summen{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.zt td.bar{width:45%;text-align:left}
+.zt td.zb{width:45%;text-align:left}
 .anmeldung{display:grid;gap:12px;max-width:360px;padding:20px}
 .monatwahl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .monatwahl select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}
@@ -136,7 +136,7 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <?php else: $max = max(array_map(fn($t) => $t['besucher'] ?? 0, $tage)) ?: 1; ?>
 <div class="tabw"><table class="tab zt" id="tage"><thead><tr><th>Tag</th><th>Besucher</th><th>Aufrufe</th><th class="vh">Verlauf</th></tr></thead><tbody>
 <?php foreach (array_reverse($tage, true) as $tag => $t): ?>
-<tr><td><?= z_h(substr($tag, 8, 2) . '.' . substr($tag, 5, 2) . '.') ?></td><td><?= $zahl($t['besucher'] ?? 0) ?></td><td><?= $zahl($t['aufrufe'] ?? 0) ?></td><td class="bar"><span class="zbar" style="width:<?= round(100 * ($t['besucher'] ?? 0) / $max) ?>%"></span></td></tr>
+<tr><td><?= z_h(substr($tag, 8, 2) . '.' . substr($tag, 5, 2) . '.') ?></td><td><?= $zahl($t['besucher'] ?? 0) ?></td><td><?= $zahl($t['aufrufe'] ?? 0) ?></td><td class="zb"><span class="zbar" style="width:<?= round(100 * ($t['besucher'] ?? 0) / $max) ?>%"></span></td></tr>
 <?php endforeach; ?>
 </tbody></table></div>
 <?php endif; ?>
