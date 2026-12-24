@@ -2462,8 +2462,8 @@ quellen:
       offen_beleg: pflicht   # der Bericht nennt keinen Stand: offen zaehlt erst mit Beleg
       default_gebiet: hittisau
       berichtsorte:
-        Hittisau: {gebiet: hittisau, name: "Loipen Hittisau", hinweis: "Dorfrunde und Grenzlandloipe Richtung Balderschwang; der Bericht nennt nur die gespurten Kilometer des Ortes"}
-        Sulzberg: {gebiet: sulzberg-vorarlberg, name: "Nordic Sport Park Sulzberg", hinweis: "Der Bericht nennt nur die gespurten Kilometer des Ortes"}
+        Hittisau: {gebiet: hittisau, name: "Loipen Hittisau"}
+        Sulzberg: {gebiet: sulzberg-vorarlberg, name: "Nordic Sport Park Sulzberg"}
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).

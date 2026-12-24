@@ -39,7 +39,7 @@ def test_p71_scheidegg_liest_drei_loipen_mit_zustand_technik_und_stand():
     assert all(d.technik == Technik.BEIDES and d.gebiet_slug == "scheidegg" for d in e.loipen)
     stand = datetime(2026, 12, 24, 9, 0, tzinfo=ZoneInfo("Europe/Berlin"))
     assert all(d.quelle_aktualisiert_at == stand for d in e.loipen)
-    assert e.loipen[0].hinweis == "Parken: Parkplatz Waldwelt Skywalk allgäu"
+    assert e.loipen[0].hinweis is None and "Parkplatz Waldwelt Skywalk allgäu" in e.loipen[0].rohtext  # Hinweis bleibt frei fuer OFFEN_OHNE_BELEG
 
 
 @pytest.mark.req("P71", ak=1)
@@ -47,6 +47,8 @@ def test_p71_scheidegg_unbekannter_zustand_wird_gemeldet_und_ohne_tabelle_gewarn
     html = seite("scheidegg", "schneebericht").replace("<td>kein Schnee</td><td>Parkplatz Waldwelt", "<td>Wunderpiste</td><td>Parkplatz Waldwelt", 1)
     e = lauf("scheidegg", ersetze={"schneebericht": html})
     assert e.loipen[0].status == Status.UNBEKANNT and ("status", "Wunderpiste") in e.loipen[0].unbekannte_begriffe
+    gut = seite("scheidegg", "schneebericht").replace("<td>kein Schnee</td><td>Parkplatz Waldwelt", "<td>gut</td><td>Parkplatz Waldwelt", 1)
+    assert lauf("scheidegg", ersetze={"schneebericht": gut}).loipen[0].status == Status.OFFEN  # Wort aus normalisierung.ZUSTAND
     leer = lauf("scheidegg", ersetze={"schneebericht": "<html><body>nichts</body></html>"})
     assert leer.loipen == [] and leer.warnungen
 
@@ -85,3 +87,20 @@ def test_p71_quellen_sind_nur_test_gebiete_stehen_in_der_region():
     assert quelle("bregenzerwald-loipenbericht")["config"]["offen_beleg"] == "pflicht"
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert (regionen["scheidegg"], regionen["hittisau"], regionen["sulzberg-vorarlberg"]) == ("westallgaeu", "bregenzerwald", "bregenzerwald")
+
+
+@pytest.mark.req("P71", ak=2)
+def test_p71_bregenzerwald_technik_gesamtkilometer_und_fehlende_felder():
+    html = seite("bregenzerwald-loipenbericht", "berichte/loipenbericht/")
+    i = html.index('blog-overview__title">Hittisau')
+    j0 = html.index("<span>0 km</span>", i)
+    j1 = html.index("<span>0 km</span>", j0 + 10)
+    nur_skating = html[:j0] + "<span>Keine Meldung</span>" + html[j0 + 17:j1] + "<span>3 km</span>" + html[j1 + 17:]
+    d = next(x for x in lauf("bregenzerwald-loipenbericht", ersetze={"berichte/loipenbericht": nur_skating}).loipen if x.gebiet_slug == "hittisau")
+    assert (d.status, d.technik, d.gespurt_gesamt_km, d.status_skating, d.status_klassisch) == (Status.OFFEN, Technik.SKATING, 3.0, Status.OFFEN, None)
+    nur_null = html[:j0] + "<span>Keine Meldung</span>" + html[j0 + 17:]
+    d = next(x for x in lauf("bregenzerwald-loipenbericht", ersetze={"berichte/loipenbericht": nur_null}).loipen if x.gebiet_slug == "hittisau")
+    assert d.status == Status.UNBEKANNT  # eine Technik ohne Meldung wird nicht als geschlossen geraten
+    umbenannt = html.replace("Loipen gespurt:", "Gespurte Loipen:")
+    e = lauf("bregenzerwald-loipenbericht", ersetze={"berichte/loipenbericht": umbenannt})
+    assert e.loipen == [] and len(e.warnungen) >= 3  # zwei Orte mit fehlendem Feld und kein Ort uebrig

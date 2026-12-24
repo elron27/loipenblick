@@ -15,7 +15,7 @@ import re
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
-from loipen.adapters.normalisierung import parse_datum, parse_zahl, slugify
+from loipen.adapters.normalisierung import normiere_zustand, parse_datum, parse_zahl, slugify
 from loipen.models import Status, Technik
 
 
@@ -29,12 +29,8 @@ def _technik(text: str) -> Technik:
     return Technik.BEIDES if kl and sk else Technik.KLASSISCH if kl else Technik.SKATING if sk else Technik.UNBEKANNT
 
 
-_SCHEIDEGG_STATUS = {
-    "kein schnee": Status.GESCHLOSSEN, "geschlossen": Status.GESCHLOSSEN, "gesperrt": Status.GESCHLOSSEN,
-    "nicht gespurt": Status.GESCHLOSSEN,
-    "geöffnet": Status.OFFEN, "offen": Status.OFFEN, "gespurt": Status.OFFEN, "präpariert": Status.OFFEN,
-    "teilweise gespurt": Status.EINGESCHRAENKT, "eingeschränkt": Status.EINGESCHRAENKT,
-}
+# Zusaetze zu normalisierung.ZUSTAND: so nennt Scheidegg einen Winter ohne Schnee
+_SCHEIDEGG_ZUSATZ = {"kein schnee": Status.GESCHLOSSEN, "nicht gespurt": Status.GESCHLOSSEN}
 
 
 class ScheideggAdapter:
@@ -56,11 +52,14 @@ class ScheideggAdapter:
             d = LoipenDaten(source_key=slugify(name), name=name, source_url=url, gebiet_slug=config["default_gebiet"])
             d.technik = _technik(technik)
             d.status_rohtext = zustand or None
-            d.status = _SCHEIDEGG_STATUS.get(zustand.lower(), Status.UNBEKANNT)
-            if zustand and zustand.lower() not in _SCHEIDEGG_STATUS:
-                d.unbekannte_begriffe.append(("status", zustand))
+            if zustand.lower() in _SCHEIDEGG_ZUSATZ:
+                d.status = _SCHEIDEGG_ZUSATZ[zustand.lower()]
+            else:
+                d.status, bekannt = normiere_zustand(zustand)
+                if zustand and not bekannt:
+                    d.unbekannte_begriffe.append(("status", zustand))
             d.quelle_aktualisiert_at = stand
-            d.hinweis = f"Parken: {parken}" if parken else None
+            # kein d.hinweis: ablauf.py setzt dort bei Offen ohne Beleg die Begruendung (OFFEN_OHNE_BELEG); Parken steht im Rohtext
             d.rohtext = f"{name}; {technik}; {zustand}; {parken}"
             ergebnis.loipen.append(d)
         if not ergebnis.loipen:
@@ -72,6 +71,10 @@ def _km(text: str) -> float | None:
     """'5.8 km' -> 5.8, 'Keine Meldung' -> None."""
     m = re.search(r"([\d.,]+)\s*km", text)
     return parse_zahl(m.group(1)) if m else None
+
+
+def _status_km(km: float | None) -> Status | None:
+    return None if km is None else Status.OFFEN if km > 0 else Status.GESCHLOSSEN
 
 
 class BregenzerwaldBerichtAdapter:
@@ -90,22 +93,38 @@ class BregenzerwaldBerichtAdapter:
             if werte is None:
                 ergebnis.warnungen.append(f"Ort {ort} fehlt im Loipenbericht des Bregenzerwalds, Seitenaufbau geaendert?")
                 continue
-            klassisch, skating = _km(werte.get("Loipen gespurt:", "")), _km(werte.get("Loipen (skating) gespurt:", ""))
-            zustand = werte.get("Zustand Loipen:", "")
-            zustand_skating = werte.get("Zustand Loipen (skating):", "")
+            fehlt = [e for e in ("Loipen gespurt:", "Loipen (skating) gespurt:") if e not in werte]
+            if fehlt:
+                ergebnis.warnungen.append(f"Ort {ort}: Feld {', '.join(fehlt)} fehlt im Loipenbericht des Bregenzerwalds, Seitenaufbau geaendert?")
+                continue
+            roh_k, roh_s = werte["Loipen gespurt:"], werte["Loipen (skating) gespurt:"]
+            klassisch, skating = _km(roh_k), _km(roh_s)
+            for roh in (roh_k, roh_s):
+                if roh.lower() != "keine meldung" and _km(roh) is None:
+                    ergebnis.warnungen.append(f"Ort {ort}: Wert '{roh}' im Loipenbericht des Bregenzerwalds nicht lesbar")
+            zustaende = [werte.get(k, "") for k in ("Zustand Loipen:", "Zustand Loipen (skating):")]
             d = LoipenDaten(source_key=slugify(cfg["name"]), name=cfg["name"], source_url=url, gebiet_slug=cfg["gebiet"])
             d.gespurt_klassisch_km, d.gespurt_skating_km = klassisch, skating
-            if klassisch is None and skating is None:
-                d.status = Status.UNBEKANNT
-            elif (klassisch or 0) > 0 or (skating or 0) > 0:
+            d.status_klassisch, d.status_skating = _status_km(klassisch), _status_km(skating)
+            km = [k for k in (klassisch, skating) if k is not None]
+            d.gespurt_gesamt_km = max(km) if km else None
+            if (klassisch or 0) > 0 and (skating or 0) > 0:
+                d.technik = Technik.BEIDES
+            elif (klassisch or 0) > 0:
+                d.technik = Technik.KLASSISCH
+            elif (skating or 0) > 0:
+                d.technik = Technik.SKATING
+            if (klassisch or 0) > 0 or (skating or 0) > 0:
                 d.status = Status.OFFEN
-            else:
+            elif klassisch is not None and skating is not None:
                 d.status = Status.GESCHLOSSEN
-            gespurt = [z for z in (zustand, zustand_skating) if z and z.lower() != "keine meldung"]
-            d.status_rohtext = f"gespurt {werte.get('Loipen gespurt:', '')}, skating {werte.get('Loipen (skating) gespurt:', '')}"
+            else:
+                d.status = Status.UNBEKANNT  # "Keine Meldung" bei einer Technik: nicht als geschlossen raten
+            gespurt = [z for z in zustaende if z and z.lower() != "keine meldung"]
+            d.status_rohtext = f"gespurt {roh_k}, skating {roh_s}"
             if gespurt:
                 d.status_rohtext += f"; Zustand {', '.join(dict.fromkeys(gespurt))}"
-            d.hinweis = cfg.get("hinweis")
+            # kein d.hinweis: ablauf.py setzt dort bei Offen ohne Beleg die Begruendung (OFFEN_OHNE_BELEG)
             d.rohtext = "; ".join(f"{k} {v}" for k, v in werte.items())
             ergebnis.loipen.append(d)
         if not ergebnis.loipen:
