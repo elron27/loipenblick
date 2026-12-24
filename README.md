@@ -88,7 +88,9 @@ Die Mail sagt auch, was zu tun ist: Schnappschuss holen, Fixture-Test, dann Adap
 öffentliche `daten.json`: Seite erreichbar, Stand höchstens drei Stunden alt, keine wichtige Quelle (ab 30
 Loipen) mit Wächter-Alarm oder ohne Erfolg seit 30 Stunden. Bei einem Problem legt er ein Issue mit dem Label
 `ausfall` an und erwähnt den Besitzer, was eine GitHub-Mail auslöst; bei Besserung schließt er es wieder.
-Testen: Workflow von Hand mit `test` starten.
+Ist die Seite nicht
+erreichbar, sieht fünf Minuten später ein zweiter Rechner nach, bevor gemeldet wird. Testen: Workflow von Hand
+mit `test` starten.
 
 **Testmeldung (B38).** Nach dem Start schickt der Worker je eingerichtetem Weg (Push, Mail) einmal eine
 Testmeldung, erneut nur nach geänderten Werten oder einem Fehlschlag. `betrieb.json` nennt je Weg nur Ja/Nein.

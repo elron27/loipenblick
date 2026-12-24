@@ -26,6 +26,8 @@ jobs:
   pruefen:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      nachpruefen: ${{ steps.wache.outputs.nachpruefen }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,9 +35,29 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - name: Seite und Quellen prüfen
+        id: wache
         env:
           GH_TOKEN: ${{ github.token }}
           TEST: ${{ inputs.test }}
         run: |
-          python scripts/ausfallwache.py --repo "$GITHUB_REPOSITORY" --an "$GITHUB_REPOSITORY_OWNER" \
-            $([ "$TEST" = "true" ] && echo --test)
+          python -u scripts/ausfallwache.py --repo "$GITHUB_REPOSITORY" --an "$GITHUB_REPOSITORY_OWNER" \
+            --erstpruefung $([ "$TEST" = "true" ] && echo --test)
+
+  # Nur wenn die Seite beim ersten Rechner nicht erreichbar war: ein frischer Rechner (andere Adresse)
+  # sieht fuenf Minuten spaeter noch einmal nach und meldet erst dann.
+  nachpruefen:
+    needs: pruefen
+    if: needs.pruefen.outputs.nachpruefen == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: sleep 300
+      - name: Noch einmal prüfen und melden
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u scripts/ausfallwache.py --repo "$GITHUB_REPOSITORY" --an "$GITHUB_REPOSITORY_OWNER"
