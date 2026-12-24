@@ -140,6 +140,9 @@ def test_live_pruefung_0_loipen_nur_wegen_403_ist_warnung():
     assert not live_pruefung.ist_sperre(None, 5, w)
     assert not live_pruefung.ist_sperre(None, 0, w + ["Seite 3 nicht gelesen: HTTP 500"])
     assert not live_pruefung.ist_sperre(None, 0, [])
+    # 24.12.2026: der Adapter haengt bei 0 Loipen noch "Nur 0 Loipen gefunden" an, das darf die Sperre nicht verdecken
+    assert live_pruefung.ist_sperre(None, 0, w + ["Nur 0 Loipen gefunden, Seitenaufbau geaendert?"])
+    assert not live_pruefung.ist_sperre(None, 0, ["Nur 0 Loipen gefunden, Seitenaufbau geaendert?"])
 
 
 def test_live_pruefung_bekannte_stoerung_mit_ablauf():
