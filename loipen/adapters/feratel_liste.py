@@ -9,6 +9,7 @@ Befund des Schnappschusses vom 17.12.2026 (tests/fixtures/oberwiesenthal/2026-12
   div.fer_anz mit Klasse "status open" (geoeffnet) oder "status closed" (geschlossen).
 - Kein Stand und keine Uhrzeit: quelle_aktualisiert_at bleibt leer, die Seite zeigt dann die Abrufzeit (B6).
 - Keine Technik, keine Koordinaten.
+- Am 23.12.2026 standen zwei der zwoelf Loipen anders als am 17.12. (L2 zu, S2 offen): Die Stadt pflegt die Liste.
 """
 
 import re
@@ -74,6 +75,6 @@ class FeratelListeAdapter:
                 d.unbekannte_begriffe.append(("status", " ".join(klassen) or anzeige))
             d.status_rohtext = anzeige or None
             d.rohtext = f"{roh} · {art} · {anzeige}".strip(" ·")
-            # Die Art (Skiwanderweg) steht nur im Rohtext: hinweis bleibt frei fuer den Beleg-Hinweis (offen_beleg pflicht)
+            # Die Art (Skiwanderweg) steht nur im Rohtext: hinweis bleibt frei fuer den Beleg-Hinweis (offen_beleg)
             ergebnis.loipen.append(d)
         return ergebnis

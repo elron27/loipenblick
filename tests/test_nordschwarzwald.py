@@ -215,3 +215,16 @@ def test_p48_nordschwarzwald_strecken_aus_dem_streckenskript():
     assert not e.warnungen
     mit = [d for d in e.loipen if d.verlauf]
     assert len(mit) == len(e.loipen) and len(mit) >= 39  # 60 Eintraege, Verbindungsstuecke ausgelassen
+
+
+@pytest.mark.req("P49", ak=2)
+def test_p49_loipenportal_offene_loipe_aus_echtem_schnappschuss():
+    """23.12.2026: Die Familien-Loipe (Obertal-Buhlbach) steht als erste auf "Loipe geöffnet" und hat zwei Technik-Symbole."""
+    q = quelle("loipenportal-nordschwarzwald")
+    seiten = {**SEITEN_QUELLEN[q["key"]], "nordschwarzwald": "2026-12-23/nordschwarzwald.html"}
+    r = LoipenportalNordschwarzwaldAdapter().run(q["base_url"], q["config"], FixtureFetcher(q["key"], q["base_url"], seiten=seiten))
+    assert not [d.unbekannte_begriffe for d in r.loipen if d.unbekannte_begriffe]
+    offen = [d for d in r.loipen if d.status == Status.OFFEN]
+    assert [d.name for d in offen] == ["Familien-Loipe"]
+    assert offen[0].technik == Technik.BEIDES and offen[0].schwierigkeit == Schwierigkeit.LEICHT
+    assert offen[0].quelle_aktualisiert_at.isoformat().startswith("2026-12-23T12:21")

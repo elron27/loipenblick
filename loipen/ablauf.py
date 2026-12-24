@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from loipen import plausibel
 from loipen.adapters import ADAPTERS
 from loipen.adapters.base import Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import bereinige_text
@@ -95,7 +96,7 @@ def wende_beleg_pflicht_an(d: LoipenDaten, jetzt: datetime) -> bool:
     "offen" nur mit Beleg, sonst "unbekannt". Der Wortlaut der Quelle bleibt in status_rohtext/hinweis."""
     if d.status not in BEFAHRBAR or hat_beleg(d, jetzt):
         return False
-    d.hinweis = d.hinweis or "Die Quelle meldet offen, belegt es aber nicht (kein aktueller Stand, keine Schneehöhe)"
+    d.hinweis = d.hinweis or plausibel.OFFEN_OHNE_BELEG
     d.status = Status.UNBEKANNT
     d.status_klassisch = d.status_skating = None
     return True

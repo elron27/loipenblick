@@ -6849,15 +6849,12 @@ gebiete:
   lat: 47.865
   lon: 11.79
   tourist_url: https://www.regionalentwicklung-oberland.de/schneebericht/
-# Frankenwald (10.12.2026): tourinfra-Loipenmanager frankenwald-tourismus, Lage = Mitte der Loipenverlaeufe, Hoehe geschaetzt (Ortslage)
-  name: Frankenwald
-  land: DE
-  bundesland: Bayern
   wetterstation:
     id: '02319'
     name: Holzkirchen
     hoehe_m: 685
     automatisch: true
+# Frankenwald (10.12.2026): tourinfra-Loipenmanager frankenwald-tourismus, Lage = Mitte der Loipenverlaeufe, Hoehe geschaetzt (Ortslage)
 - slug: bad-steben
   name: Bad Steben
   hoehe_m: 580
