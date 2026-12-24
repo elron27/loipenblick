@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from loipen import osm, osmstrecke  # noqa: E402
+from loipen.lage_seite import zahlen_passen  # noqa: E402
 
 log = logging.getLogger("lage_luecken")
 UA = "Loipenblick/1.0 (Abgleich fehlender Lagen)"
@@ -82,6 +83,8 @@ def passt(zeile: dict, route: dict) -> float | None:
     wert = osm.name_wert(zeile["name"], route["namen"], zeile["gebiet_name"])
     if wert < osm.NAME_MIN or zeile["gebiet_lat"] is None:
         return None
+    if not any(zahlen_passen(zeile["name"], n) for n in route["namen"]):
+        return None  # "Uebungsgelaende 2" ist nicht "Uebungsgelaende 1"
     if zeile.get("lat") is not None:  # bekannte Startlage: wie osm.strecke_fuer hoechstens 1,5 km
         if osm._abstand_zur_linie((zeile["lat"], zeile["lon"]), route["linien"]) > osm.STRECKE_NAH_KM:
             return None

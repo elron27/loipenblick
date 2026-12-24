@@ -60,3 +60,18 @@ def start_von_seite(html: str) -> tuple[float, float] | None:
     if p and -90 <= p[0] <= 90 and -180 <= p[1] <= 180:
         return round(p[0], 5), round(p[1], 5)
     return None
+
+
+def zahlen(name: str) -> set[str]:
+    """Nummern im Loipennamen ("Uebungsgelaende 2", "Loipe 12", roemisch I/II/III), ohne Laengenangaben in km."""
+    ohne = re.sub(r"\d+(?:[,.]\d+)?\s*km\b", " ", name, flags=re.I)
+    roem = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5"}
+    return {roem.get(t.lower(), t) for t in re.findall(r"(?<![\w])(\d+|i{1,3}|iv|v)(?![\w])", ohne, flags=re.I)
+            if not t.isalpha() or t.isupper()}
+
+
+def zahlen_passen(a: str, b: str) -> bool:
+    """Tragen beide Namen Nummern, muessen sie gleich sein. Traegt nur einer eine ("34 Bodner Moesslhof" und "Bodner
+    Moesslhof"), ist das eine Nummerierung der Quelle und kein Widerspruch."""
+    za, zb = zahlen(a), zahlen(b)
+    return not za or not zb or za == zb

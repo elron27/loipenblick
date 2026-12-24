@@ -54,6 +54,8 @@ def test_suchname_und_zuordnung_nur_bei_passendem_namen_ort_und_laenge():
     lang = {**nah, "id": "relation/3", "laenge_km": 12.0}
     andere = {**nah, "id": "relation/4", "namen": ["Grosse Runde Elbach"]}
     assert passt(z, nah) == 1.0
+    assert passt({**z, "name": "Kleine Runde Hundham 2"}, {**nah, "namen": ["Kleine Runde Hundham 1"]}) is None  # Nummern
+    assert passt({**z, "name": "34 Kleine Runde Hundham"}, nah) == 1.0  # Nummerierung der Quelle ist kein Widerspruch
     assert passt(z, weit) is None and passt(z, lang) is None and passt(z, andere) is None
     mit_start = {**z, "lat": 47.80, "lon": 11.95}  # bekannter Start 9 km von der Route: nicht zuordnen
     assert passt(mit_start, nah) is None
@@ -146,3 +148,11 @@ def test_bereinige_laesst_eine_route_nur_der_besten_loipe(tmp_path, monkeypatch)
     ll.bereinige_schritt(Args)
     rest = json.loads(ziel.read_text(encoding="utf-8"))["strecken"]["q"]
     assert set(rest) == {"a", "c", "d"}  # b: Route gehoert zu "Arzbach"; Classic/Skating derselben Loipe teilen sich eine Route
+
+
+@pytest.mark.req("D28", ak=12)
+def test_koordinate_aus_loipe_it_seite():
+    from loipen.lage_loipe_it import koordinate_aus_seite
+
+    assert koordinate_aus_seite(seite("loipe-it-trail-8799")) == (50.49710, 11.23076)
+    assert koordinate_aus_seite("<p>nichts</p>") is None
