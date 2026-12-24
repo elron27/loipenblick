@@ -111,7 +111,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 /* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich wischbar */
 .heute{max-width:1400px;margin-inline:auto;padding-top:10px}
 .talk{position:absolute;left:22px;right:22px;top:16px;pointer-events:none}.talk p,.talk h1{margin:0;color:var(--ink)}.talk .nw,.talk .marke{white-space:nowrap}
-.talk .eyebrow{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.talk .lage{font-size:16px;margin-top:5px}
+.talk .eyebrow{font-size:15px;font-weight:700}.talk .lage{font-size:16px;margin-top:5px}
 .talk h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:38px;letter-spacing:-.02em;line-height:1.08;margin-top:4px;overflow-wrap:break-word}
 .talk h1 a{color:inherit;text-decoration:none;display:inline-block;padding:8px 0;margin:-8px 0;pointer-events:auto}.talk h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .scr a{cursor:pointer}.scr a:focus-visible{outline:none}.scr a:focus-visible .s-tipp{stroke:var(--ink);stroke-width:3px}

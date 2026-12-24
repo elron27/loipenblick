@@ -423,7 +423,7 @@ function beschriftung(punkte) {
       if (punkte.some(function (p, j) { return j !== i && weg(p) <= weg(punkte[i]); })) return false;
       /* kein fremder Kopf in der Breite des Namens zwischen Name und eigenem Kopf, und keiner direkt darueber
          (sonst liest sich der Name als Beschriftung des darueberliegenden Kopfs) */
-      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l - 6 || x > bx.r + 6 || k.u < bx.o - 34 || k.o > k0.o; });
+      return koepfe.every(function (k, j) { var x = (k.l + k.r) / 2; return j === i || x < bx.l - 6 || x > bx.r + 6 || k.u < bx.o - 34 || punkte[j].kopf >= p.kopf; });
     }
     varianten(p.name).forEach(function (zeilen) {
       if (wahl) return;
