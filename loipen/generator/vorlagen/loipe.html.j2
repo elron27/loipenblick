@@ -9,7 +9,8 @@
 
 <div class="kv k8">
 {% for k in kacheln %}<div class="glass"><small>{{ k.name }}</small><b>{{ k.wert }}</b>{% for n in k.notizen %}<span class="fine">{{ n }}</span>{% endfor %}</div>
-{% endfor %}<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>{{ gebuehr.wort }}</b>{% if gebuehr.kurz %}<span class="fine">{{ gebuehr.kurz }}</span>{% endif %}</div>
+{% endfor %}<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>{{ gebuehr.wort }}</b>{% if gebuehr.kurz %}<span class="fine">{{ gebuehr.kurz }}</span>{% endif %}{% if gebuehr.paesse %}<span class="fine">Langlaufpass: {{ gebuehr.paesse|map(attribute="name")|join(", ") }}</span>{% endif %}</div>
+{% if gebuehr.paesse %}<div class="glass gpane" id="langlaufpass"><p><b>Langlaufpass</b></p>{% for x in gebuehr.paesse %}<p class="pass"><b>{{ x.name }}</b>: {{ x.gilt }}{% if x.preis %} · {{ x.preis }}{% endif %} <a href="{{ x.url }}" rel="noopener">Quelle</a> <span class="fine">geprüft am {{ x.geprueft }}</span></p>{% endfor %}</div>{% endif %}
 {% if gebuehr.text or gebuehr.url %}<div class="glass gpane" id="gpane"><p>{{ gebuehr.text }}</p>{% if gebuehr.url %}<a href="{{ gebuehr.url }}" rel="noopener">Quelle der Angabe</a>{% if gebuehr.geprueft %} <span class="fine">geprüft am {{ gebuehr.geprueft }}</span>{% endif %}{% endif %}</div>{% endif %}</div>
 {% if hinweis %}<p class="hinweis glass" id="betreiber-hinweis"><b>{{ hinweis.titel }}:</b> {{ hinweis.text }}</p>
 {% endif %}

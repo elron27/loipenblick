@@ -112,4 +112,7 @@ def lade(config_dir: Path) -> list[Angabe]:
         if inhalt.get("herkunft") == "hand":
             for q, l in (inhalt.get("quellen") or {}).items():
                 stamm["quellen"].setdefault(q, {}).update(l or {})
-    return handangaben(gebiete, stamm)
+    from loipen import langlaufpass
+    return handangaben(gebiete, stamm) + [
+        Angabe(p["name"], "Langlaufpass", p["gilt"], p.get("url"), str(p.get("geprueft_am") or "") or None)
+        for p in langlaufpass.lade_liste(config_dir)]
