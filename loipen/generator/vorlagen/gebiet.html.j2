@@ -17,9 +17,18 @@
 {% endfor %}</ul>{% endif %}
 {% endif %}
 
+{% if text %}
+<h2>Gut zu wissen</h2>
+<p>{{ text.text }}</p>
+<p class="fine">Zusammengestellt von Loipenblick am {{ text.stand }} aus Angaben von {% for q in text.quellen %}<a href="{{ q.url }}" rel="noopener">{{ q.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+{% endif %}
+
 {% if nachbarn %}
 <h2>Langlaufen in der Nähe</h2>
 <p>{% for n in nachbarn %}<a href="{{ n.pfad }}">{{ n.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+{% endif %}
+{% if themen %}
+<p class="fine">Mehr dazu: {% for t in themen %}<a href="{{ t.pfad }}">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
 {% endif %}
 
 <h2>Quellen</h2>

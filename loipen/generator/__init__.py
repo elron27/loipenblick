@@ -27,7 +27,7 @@ from loipen.generator import mithilfe as mithilfe_mod
 from loipen.generator import seiten as seiten_mod
 from loipen.generator.daten import baue, sichtbar
 from loipen.generator.icons import png_icon
-from loipen.konfig import CONFIG_DIR
+from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Quelle
 from loipen.statistik import baue_statistik, beispiel_statistik
 
@@ -257,7 +257,10 @@ def erzeuge(
     inhalte: dict[str, str] = {}
     indexiert: list[str] = []
     fehlerhafte = 0
-    for s in seiten_mod.baue_seiten(daten, basis):
+    konfig = Path(config_dir) if config_dir else CONFIG_DIR
+    texte, schneetage = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
+                         for n in ("gebietstexte.yaml", "schneetage.yaml"))
+    for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage):
         try:
             inhalt = Markup(env.get_template(s["vorlage"]).render(**s["werte"]))
         except Exception:  # B34: eine kaputte Einzelseite darf weder den Lauf noch die Startseite verhindern
@@ -275,6 +278,8 @@ def erzeuge(
             krumen.append((s["werte"]["g"]["name"], s["pfad"]))
         elif s["vorlage"] == "region.html.j2":
             krumen.append((s["werte"]["region"]["name"], s["pfad"]))
+        elif s["vorlage"] == "thema.html.j2":
+            krumen.append((s["werte"]["t"]["name"], s["pfad"]))
         elif s["vorlage"] == "loipe.html.j2":
             krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
         else:

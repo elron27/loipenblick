@@ -88,6 +88,11 @@ def test_b17_seite_je_gebiet_und_loipe_mit_inhalt_im_html(live):
     assert all(f'href="{g_pfad[g["slug"]]}"' in ueb for g in gebiete)
     assert 'href="gebiete/"' in (site / "index.html").read_text(encoding="utf-8")
     assert 'href="gebiete/"' in (site / "impressum.html").read_text(encoding="utf-8")
+    # AK 11: Themenseiten sind im Lauf dabei, von der Uebersicht verlinkt und in der Sitemap
+    nacht = html(site, "themen/nachtloipen/")
+    assert "<h1>Nachtloipen mit Flutlicht</h1>" in nacht and "<script src" not in nacht
+    assert 'href="themen/nachtloipen/"' in ueb
+    assert f"{BASIS}/themen/nachtloipen/" in (site / "sitemap.xml").read_text(encoding="utf-8")
     start = (site / "index.html").read_text(encoding="utf-8")
     assert f'<link rel="canonical" href="{BASIS}/">' in start and '"@type":"WebSite"' in start
 
@@ -245,8 +250,8 @@ def test_b34_kaputte_einzelseite_stoppt_den_lauf_nicht(live, monkeypatch, caplog
     vorher = html(site, pfad)
     echt = seiten.baue_seiten
 
-    def mit_fehler(d, basis):
-        liste = echt(d, basis)
+    def mit_fehler(*args):
+        liste = echt(*args)
         for s in liste:
             if s["pfad"] == pfad:
                 s["werte"] = {}  # Vorlage bricht ab
