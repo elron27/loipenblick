@@ -62,7 +62,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "pfaffenwinkel": 22,  # P56
            "regionalentwicklung-oberland": 75,  # P52
            "loipenportal": 242,  # P48
-           "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
+           "myswitzerland": 397, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
            "alpbachtal": 7, "wildschoenau": 6, "wilderkaiser": 10,
            # P31: Ortsseiten Oetztal bis Paznaun (Oetztal: 6 von 22 Detailseiten im Schnappschuss)
            "oetztal": 6, "pitztal": 14, "tiroler-oberland": 11, "nauders": 11, "serfaus-fiss-ladis": 10, "paznaun": 20,
@@ -73,6 +73,9 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "oberwiesenthal": 12,  # P61
            "wintersport-arena-sauerland": 117, "hohtann-belchen": 6,  # P64, P65
            "montafon": 37,  # P62
+           "salzburger-sportwelt": 40, "hochkoenig": 11, "grossarltal": 2, "mittersill": 7, "wildkogel": 4,  # P80
+           "lammertal": 22, "oberoesterreich": 158, "raurisertal": 4,  # P81, P82, P84
+           "alpenregion-klostertal": 6, "alpenregion-brandnertal": 2,  # P83
            "damuels-mellau": 7,  # P63
            # P38: Allgaeu ueber Ortsseiten
            "oberstdorf": 14, "wertach": 3, "pfronten": 10, "kleinwalsertal": 19, "fuessen": 3, "isny": 12,

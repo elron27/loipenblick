@@ -61,12 +61,12 @@ def seite(name: str) -> str:
 def test_p29_alle_orte_mit_langlauf_werden_gelesen():
     erg, fetcher = lauf("myswitzerland")
     orte = quelle("myswitzerland")["config"]["orte"]
-    assert len(fetcher.abgerufen) == len(orte) == 100  # eine Seite je Ort
+    assert len(fetcher.abgerufen) == len(orte) == 109  # eine Seite je Ort
     assert erg.warnungen == []
-    assert len(erg.loipen) == 340
+    assert len(erg.loipen) == 397
     g, r = gebiete(), regionen()
     assert {r[g[d.gebiet_slug]["region"]]["land"] for d in erg.loipen} == {"CH", "LI"}
-    assert len({d.gebiet_slug for d in erg.loipen}) == 94
+    assert len({d.gebiet_slug for d in erg.loipen}) == 103
     assert len({d.source_key for d in erg.loipen}) == len(erg.loipen)
     # Orte, die tourinfra genauer liefert, sind nicht doppelt abgefragt
     assert not [o for o in orte if re.search(r"/(davos|klosters|goms|engadin-st-moritz|st-moritz|\w+engadin)-\d+/$",
@@ -127,7 +127,7 @@ def test_p29_ort_ohne_langlauf_abschnitt_gibt_warnung_statt_abbruch():
     erste = q["config"]["orte"][0]["pfad"].strip("/")
     erg, _ = lauf("myswitzerland", ersetze={erste: "<html><body>Wartung</body></html>"})
     assert len(erg.warnungen) == 1 and "Abschnitt Langlauf fehlt" in erg.warnungen[0]
-    assert len(erg.loipen) < 340
+    assert len(erg.loipen) < 397
 
 
 def test_p29_englische_seite_wird_ebenso_gelesen():
@@ -188,7 +188,7 @@ def test_p29_gebiete_der_schweiz_mit_lage_land_und_grenzhinweis():
     assert pruefe(sources(), gebiete_yaml()) == []
     g, r = gebiete(), regionen()
     ch = [x for x in g.values() if r[x["region"]]["land"] in ("CH", "LI")]
-    assert len(ch) == 104
+    assert len(ch) == 113  # 24.12.2026: neun Orte ergaenzt
     for x in ch:
         assert x["lat"] and x["lon"] and x["tourist_url"], x["slug"]
         assert "Vignette" in x["grenzinfo"], x["slug"]

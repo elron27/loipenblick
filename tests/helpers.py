@@ -19,7 +19,10 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  "kleinwalsertal": "2026-11-20", "fuessen": "2026-11-20", "isny": "2026-11-20",
                  "hoernerdoerfer": "2026-11-20",
                  # Allgaeu-Nachtrag 30.11.2026
-                 "kempten": "2026-11-30", "leutkirch": "2026-11-30"}
+                 "kempten": "2026-11-30", "leutkirch": "2026-11-30",
+                 # P80-P84 (24.12.2026): Salzburger Land, Oberoesterreich (gekuerzte Seiten), Klostertal und Brandnertal
+                 "wildkogel": "2026-12-24", "lammertal": "2026-12-24", "raurisertal": "2026-12-24", "oberoesterreich": "2026-12-24",
+                 "alpenregion-klostertal": "2026-12-24", "alpenregion-brandnertal": "2026-12-24"}
 
 
 class FixtureFetcher:
@@ -94,6 +97,7 @@ class FixtureFetcher:
         return (self.verzeichnis / relativ).read_text(encoding="utf-8")
 
 
+MCO_LISTE = "Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories="
 TIROL_LISTE = "aktivitaeten/sport/langlaufen/loipen"
 STEIERMARK_LISTE = "de/Urlaub-planen/Tourenportal?tourCategory=46459526"
 PAZNAUN_ANLAGEN = "de/winter/silvretta-arena/geoeffnete-anlagen?type=cross-country"
@@ -200,6 +204,11 @@ SEITEN_QUELLEN = {
     "oberwiesenthal": {"langlauf": "2026-12-17/langlauf.html"},  # P61
     "wintersport-arena-sauerland": {"nordisch/loipengebiete-und-schneehoehen": "2026-12-23/loipengebiete.html"},  # P64
     "hohtann-belchen": {"": "2026-12-23/startseite.html"},  # P65
+    **{k: {f"{MCO_LISTE}{n}": "2026-12-24/touren.json"} for k, n in (
+        ("salzburger-sportwelt", 19), ("hochkoenig", 7), ("grossarltal", 10), ("mittersill", 14))},  # P80
+    # P29 (24.12.2026): neun Orte, die in der ersten Runde fehlten
+    "myswitzerland": {f"schneebericht/{f.stem}": f"2026-12-24/{f.name}"
+                      for f in sorted((FIXTURES / "myswitzerland" / "2026-12-24").glob("*.html"))},
     "montafon": {"de/weitere-erlebnisse/langlaufen": "2026-12-17/langlaufen.html",
                  **{f"de/weitere-erlebnisse/langlaufen?page={n}": f"2026-12-17/langlaufen_page{n}.html" for n in range(2, 6)}},  # P62
     "damuels-mellau": {"reports/damuels/snowreport_damuels.aspx?lang=de": "2026-12-17/snowreport.html"},  # P63

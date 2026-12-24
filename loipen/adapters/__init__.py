@@ -44,7 +44,9 @@ from loipen.adapters.tiroler_oberland import TirolerOberlandAdapter
 from loipen.adapters.tourismus_mco import TourismusMcoAdapter
 from loipen.adapters.tramino_wsb import TraminoWsbAdapter
 from loipen.adapters.tvb_tirol import AchenseeAdapter, KaiserwinklAdapter, KufsteinToursAdapter, SkidataAdapter, StAntonAdapter
+from loipen.adapters.oberoesterreich import OberoesterreichAdapter
 from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
+from loipen.adapters.salzburgerland_orte import LammertalAdapter, RaurisAdapter
 from loipen.adapters.toelzerland import ToelzerlandAdapter
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
@@ -99,4 +101,6 @@ ADAPTERS: dict[str, Adapter] = {
     "pfaffenwinkel": PfaffenwinkelAdapter(),
     # 19.12.2026: Tölzer Land Tourismus (Jachental-Loipe), nur Test
     "toelzerland": ToelzerlandAdapter(),
+    # P81/P82/P84 (24.12.2026): Lammertal und Rauris, Loipengebiete in Oberoesterreich, nur Test
+    "lammertal": LammertalAdapter(), "rauris": RaurisAdapter(), "oberoesterreich": OberoesterreichAdapter(),
 }
