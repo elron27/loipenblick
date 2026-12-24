@@ -66,9 +66,12 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
 
 @pytest.mark.req("U30", ak=1)
 def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
+    seite.clock.set_fixed_time(JETZT)  # die Schnappschuesse sind von damals, das Alter zaehlt ab heute
     seite.open("#/loipen?region=wilder-kaiser")  # nur tirol.at (Kufsteinerland meldet seit P22 mit Stand)
-    for d in seite.locator(".lp .d").all_inner_texts():
-        assert re.search(r"Quelle nennt kein Datum · geprüft vor \d+ (Min\.|Std\.|Tagen)", d), d
+    schilder, karten = seite.locator(".lp .schild i").all_inner_texts(), seite.locator(".lp").all_inner_texts()
+    assert schilder and set(schilder) == {"ohne Uhrzeit"}
+    for d in karten:
+        assert re.search(r"Laut .+, geprüft (heute|gestern) \d+(:\d\d)? Uhr", d), d
         assert "veraltet" not in d
     seite.locator(".lp").first.click()
     seite.wait_for_selector(".hist")
@@ -79,9 +82,10 @@ def test_u30_tirol_loipe_zeigt_abrufzeit_und_status_ohne_datum(seite):
 
 @pytest.mark.req("U30", ak=1)
 def test_u30_ohne_datum_steht_bei_letzter_praeparierung_hinten(seite):
+    seite.clock.set_fixed_time(JETZT)  # die Schnappschuesse sind von damals, das Alter zaehlt ab heute
     seite.open("#/loipen?demo=1&sort=praeparierung")
     alle_zeigen(seite)
-    ohne = ["Quelle nennt kein Datum" in d or "keinen Zustand" in d for d in seite.locator(".lp .d").all_inner_texts()]
+    ohne = ["ohne Uhrzeit" in d or "keinen Zustand" in d for d in seite.locator(".lp").all_inner_texts()]
     assert any(ohne) and not all(ohne)
     erste = ohne.index(True)
     assert all(ohne[erste:])  # danach nur noch Loipen ohne Datum
@@ -94,10 +98,10 @@ def test_p16_berchtesgaden_unbekannt_mit_hinweis(seite):
     # Seit P59 (17.12.2026) meldet der Intermaps-Bericht den Zustand; Loipen nur aus den Stammdaten bleiben unbekannt
     stati = seite.locator(".lp .st").all_inner_texts()
     assert set(stati) == {"Offen", "Geschlossen", "Unbekannt"}
-    details = seite.locator(".lp .d").all_inner_texts()
-    assert all("Quelle meldet keinen Zustand" in d for s, d in zip(stati, details) if s == "Unbekannt")
+    details = seite.locator(".lp").all_inner_texts()
+    assert all("meldet keinen Zustand" in d for s, d in zip(stati, details) if s == "Unbekannt")
     seite.open("#/gebiet/ramsau")
-    assert "Quelle meldet keinen Zustand" in text(seite)
+    assert "meldet keinen Zustand" in text(seite)
 
 
 @pytest.mark.req("U31", ak=1)

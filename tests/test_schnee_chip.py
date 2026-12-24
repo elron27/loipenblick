@@ -91,6 +91,7 @@ def seiten(engine, tmp_path_factory):
 def startseite(browser, seiten, name):  # noqa: F811
     ctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-DE")
     page = ctx.new_page()
+    page.clock.set_fixed_time(JETZT)
     fehler = []
     page.on("pageerror", lambda e: fehler.append(str(e)))
     page.goto(f"{seiten}/{name}/#/?ort=Fischbachau")
@@ -121,7 +122,7 @@ def test_u48_ohne_messung_kein_fremder_wert(browser, seiten):  # noqa: F811
 def test_u48_weit_entfernte_empfehlung_nennt_die_entfernung(browser, seiten):  # noqa: F811
     k = startseite(browser, seiten, "schnee")
     assert k["marke"] == "Nächster Ort mit offener Loipe"
-    assert re.fullmatch(r"\d+ von \d+ Loipen? befahrbar · \d+ km entfernt", k["zeile"]) and k["stand"].startswith("Stand "), k
+    assert re.fullmatch(r"\d+ von \d+ Loipen? befahrbar · \d+ km entfernt", k["zeile"]) and re.match(r"Laut .+, geprüft (heute|gestern) \d+(:\d\d)? Uhr\.", k["stand"]), k
 
 
 @pytest.mark.req("U48", ak=1)

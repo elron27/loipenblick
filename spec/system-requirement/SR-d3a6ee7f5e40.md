@@ -10,7 +10,7 @@ rationale: Stefan am 13.11.2026 nach dem Test auf dem NAS (E-16). Auf die 11 bef
 requirement-type: functional
 acceptance-criteria:
   - Ein Klick auf die Zahl der befahrbaren Loipen öffnet die Liste mit dem Filter nur offene, sortiert nach Entfernung.
-  - "Die Startseite macht eine Aussage: die lohnendste offene Loipe nach Anfahrt und Länge (unter 6 km zählt jeder fehlende km wie 5 km Anfahrt). Eine eingeschränkte Loipe wird nur empfohlen, wenn im Umkreis von 50 km nichts offen ist; sonst steht die nähere eingeschränkte als Alternative darunter (GUI-Durchgang 22.12.2026)."
+  - "Die Startseite macht eine Aussage: die lohnendste offene Loipe nach Anfahrt und Länge (unter 6 km zählt jeder fehlende km wie 7 km Anfahrt, siehe U59). Eine eingeschränkte Loipe wird nur empfohlen, wenn im Umkreis von 50 km nichts offen ist; weitere Orte stehen daneben zur Wahl (GUI-Durchgang 22.12.2026, geändert 24.12.2026 mit U59)."
 packages:
   - { id: 7b29aa02-4a82-499c-9654-8d13c0c2d64c, version: n2:22b0303ec030d854, title: Oberfläche }
 derives-from:
