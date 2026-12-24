@@ -75,6 +75,7 @@ class EoPoiAdapter:
             if st.get("length"):
                 d.laenge_km = round(st["length"] / 1000, 1)
             d.quelle_aktualisiert_at = _zeitpunkt(st.get("lastDateGroomed"))
+            d.stand_ist_spurung = True
             geo = eintrag.get("geo") or {}
             if geo.get("lat") and geo.get("lng"):
                 d.lat, d.lon = float(geo["lat"]), float(geo["lng"])

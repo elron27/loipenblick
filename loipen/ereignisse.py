@@ -5,8 +5,9 @@ Loipe loest nichts aus, sonst gaebe es beim Start eine Flut von Meldungen.
 
 - oeffnet:        vorher geschlossen oder unbekannt, jetzt offen oder eingeschraenkt
 - schliesst:      vorher offen oder eingeschraenkt, jetzt geschlossen
-- frisch_gespurt: vorher und jetzt befahrbar, aber die Quelle meldet eine neuere Praeparierung
-                  oder mehr gespurte Kilometer
+- frisch_gespurt: vorher und jetzt befahrbar, aber die Quelle meldet mehr gespurte Kilometer oder
+                  einen neueren Spurzeitpunkt. Der Stand eines Berichts oder Eintrags belegt kein
+                  Spuren; nur Adapter, deren Zeit die Spurung meint, setzen stand_ist_spurung.
 """
 
 import logging
@@ -46,8 +47,9 @@ class Ereignis:
         return f"{self.loipe} ({self.gebiet_name}) {satz}{km}"
 
 
-def erkenne(alt: Zustand | None, neu: Zustand) -> str | None:
-    """Gibt die Art des Ereignisses zurueck oder None."""
+def erkenne(alt: Zustand | None, neu: Zustand, stand_ist_spurung: bool = False) -> str | None:
+    """Gibt die Art des Ereignisses zurueck oder None. stand_ist_spurung: quelle_aktualisiert_at ist der
+    Zeitpunkt der letzten Spurung dieser Loipe."""
     if alt is None:
         return None
     war, ist = alt.status in BEFAHRBAR, neu.status in BEFAHRBAR
@@ -57,17 +59,21 @@ def erkenne(alt: Zustand | None, neu: Zustand) -> str | None:
         return "schliesst"
     if war and ist:
         neuer = (
-            neu.quelle_aktualisiert_at is not None
-            and (alt.quelle_aktualisiert_at is None or neu.quelle_aktualisiert_at > alt.quelle_aktualisiert_at)
+            stand_ist_spurung
+            and neu.quelle_aktualisiert_at is not None
+            and alt.quelle_aktualisiert_at is not None
+            and neu.quelle_aktualisiert_at > alt.quelle_aktualisiert_at
         )
-        mehr = (neu.gespurt_gesamt_km or 0) > (alt.gespurt_gesamt_km or 0)
+        # Fehlte die Angabe vorher, ist ihr Auftauchen kein Zuwachs
+        mehr = alt.gespurt_gesamt_km is not None and (neu.gespurt_gesamt_km or 0) > alt.gespurt_gesamt_km
         if neuer or mehr:
             return "frisch_gespurt"
     return None
 
 
-def ereignis_fuer(loipe: Loipe, alt: Zustand | None, neu: Zustand) -> Ereignis | None:
-    art = erkenne(alt, neu)
+def ereignis_fuer(loipe: Loipe, alt: Zustand | None, neu: Zustand,
+                  stand_ist_spurung: bool = False) -> Ereignis | None:
+    art = erkenne(alt, neu, stand_ist_spurung)
     if art is None:
         return None
     g = loipe.gebiet

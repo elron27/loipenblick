@@ -52,7 +52,7 @@ class HohtannAdapter:
             d.laenge_km = float(m.group(1).replace(",", ".")) if m else None
             d.quelle_aktualisiert_at = bericht
             if gespurt and jetzt - gespurt <= timedelta(days=FRISCH_TAGE):
-                d.status, d.quelle_aktualisiert_at = Status.OFFEN, gespurt
+                d.status, d.quelle_aktualisiert_at, d.stand_ist_spurung = Status.OFFEN, gespurt, True
             elif not (gespurt is None and re.search(r"gespurt am:?\s*\d", text)) and bericht and bericht >= winterbeginn(jetzt) and (gespurt is None or gespurt < winterbeginn(jetzt)):
                 d.status = Status.GESCHLOSSEN
             else:

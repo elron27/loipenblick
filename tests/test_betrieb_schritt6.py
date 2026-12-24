@@ -76,7 +76,8 @@ def test_erkenne_ereignisse():
     assert erkenne(zustand("unbekannt"), zustand("eingeschraenkt")) == "oeffnet"
     assert erkenne(zustand("offen"), zustand("geschlossen")) == "schliesst"
     assert erkenne(zustand("offen", 5), zustand("offen", 8)) == "frisch_gespurt"
-    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, T0 + timedelta(hours=3))) == "frisch_gespurt"
+    spaeter = T0 + timedelta(hours=3)
+    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, spaeter), stand_ist_spurung=True) == "frisch_gespurt"
     assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, T0)) is None
     assert erkenne(zustand("geschlossen"), zustand("geschlossen")) is None
     assert erkenne(zustand("offen", 8), zustand("offen", 5)) is None  # weniger gespurt ist kein Ereignis
@@ -269,3 +270,21 @@ def test_b14_backup_ordner_kommt_aus_der_env_und_ist_dokumentiert():
     assert any(str(v).startswith("${BACKUP_DIR") for v in compose["services"]["worker"]["volumes"])
     assert "BACKUP_DIR=" in (ROOT / ".env.example").read_text(encoding="utf-8")
     assert "NAS-Backup" in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.req("N1", ak=3)
+def test_n1_stand_eines_berichts_ist_kein_frisches_spuren():
+    """Viele Quellen nennen nur, wann ihr Bericht oder Eintrag geaendert wurde: das ist kein Spuren."""
+    spaeter = T0 + timedelta(hours=24)
+    alt, neu = zustand("offen", 5, T0), zustand("offen", 5, spaeter)
+    assert erkenne(alt, neu) is None
+    assert erkenne(alt, neu, stand_ist_spurung=True) == "frisch_gespurt"
+    assert erkenne(alt, zustand("offen", 8, spaeter)) == "frisch_gespurt"  # mehr Kilometer zaehlen immer
+    assert erkenne(zustand("geschlossen", None, T0), zustand("offen", None, spaeter)) == "oeffnet"
+
+
+@pytest.mark.req("N1", ak=3)
+def test_n1_auftauchende_angabe_ist_kein_zuwachs():
+    assert erkenne(zustand("offen"), zustand("offen", 8)) is None
+    assert erkenne(zustand("offen"), zustand("offen", None, T0), stand_ist_spurung=True) is None
+    assert erkenne(zustand("offen", 0), zustand("offen", 8)) == "frisch_gespurt"

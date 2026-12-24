@@ -1,0 +1,41 @@
+name: Ausfall-Wache
+
+# B37: zweite Wache ausserhalb des NAS. Liest nur daten.json der Live-Seite und haelt ein Issue mit Label
+# `ausfall` offen, solange die Seite oder eine wichtige Quelle steht. Die Erwaehnung darin schickt GitHub dem
+# Betreiber als Mail. GitHub startet Zeitplaene oft verspaetet; die genaue Wache fuer "NAS aus" ist der
+# Heartbeat (B22). "Run workflow" mit "test" schickt eine Probe-Nachricht.
+on:
+  schedule:
+    - cron: "23,53 * * 11,12,1,2,3,4 *"  # November bis April
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Nur eine Probe-Nachricht schicken"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ausfallwache
+  cancel-in-progress: false
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Seite und Quellen prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST: ${{ inputs.test }}
+        run: |
+          python scripts/ausfallwache.py --repo "$GITHUB_REPOSITORY" --an "$GITHUB_REPOSITORY_OWNER" \
+            $([ "$TEST" = "true" ] && echo --test)
