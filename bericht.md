@@ -1,6 +1,6 @@
-# Datenqualität 2026-12-24
+# Datenqualität 2026-12-25
 
-Seite erzeugt 2026-12-24T22:59+01:00, 0 Loipen. **Fehlende echte Werte: 0** (Vortag 1.886).
+Seite erzeugt 2026-12-25T00:15+01:00, 0 Loipen. **Fehlende echte Werte: 0** (Vortag 0).
 
 „Quelle nennt keine Angabe“ zählt hier als fehlend. Nicht verlangt: Schwierigkeit und Rundkurs bei Netz-Zeilen, Gespurt/Klassisch/Skating bei Loipen ohne bekannten Status.
 
