@@ -150,6 +150,15 @@ def _netz(rohtext: str | None) -> dict | None:
     return {"offen": roh["offen"], "alle": roh["alle"]}
 
 
+def _start_aus_verlauf(d: dict, verlauf: dict, quelle_name: str) -> None:
+    """Nennt keine Quelle einen Startpunkt, ist der erste Punkt des Streckenverlaufs der Start der Loipe (belegt,
+    nicht geschaetzt). Lage und Herkunft stehen dann in lat/lon und lage_von."""
+    if d["lat"] is None and verlauf and verlauf.get("coordinates"):
+        lon, lat = verlauf["coordinates"][0][:2]
+        d["lat"], d["lon"] = lat, lon
+        d["lage_von"] = quelle_name
+
+
 KERN_FELDER = ("laenge_km", "schwierigkeit", "technik", "rundkurs", "nachtloipe", "lat", "lon")
 HAND_PARK_NAH_KM = 1.5  # P39 AK 1: recherchierter Parkplatz des Gebiets, der zur Loipe gehoert
 
@@ -634,10 +643,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 if l.verlauf:
                     # Strecken getrennt, damit die Startseite klein bleibt; [lat, lon]
                     verlaeufe[str(l.id)] = [[lat, lon] for lon, lat in l.verlauf["coordinates"]]
+                    _start_aus_verlauf(d, l.verlauf, l.quelle.name)
                 elif l.id in strecke:
                     verlauf, von = strecke[l.id]
                     verlaeufe[str(l.id)] = [[lat, lon] for lon, lat in verlauf["coordinates"]]
                     d["strecke_von"], d["strecke_hinweis"] = von, None
+                    _start_aus_verlauf(d, verlauf, von)
                 elif (hand_gpx := loipenfelder.hand_verlauf(handfelder.get((l.quelle.key, str(l.source_key))), config_dir)):
                     # Von Stefan gelieferte GPX (GPX-Liste), mit Quelle und Datum; geht vor der OSM-Zuordnung
                     verlaeufe[str(l.id)] = hand_gpx[0]
