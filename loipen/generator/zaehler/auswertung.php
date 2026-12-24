@@ -41,10 +41,6 @@ if (!in_array($monat, $monate, true)) {
 }
 $tage = $sitzung !== '' ? z_monat($monat) : [];
 $s = z_auswerten($tage);
-$ziele = z_ziele();
-$seitennamen = ['heute' => 'Heute', 'karte' => 'Karte', 'loipen' => 'Loipenliste', 'gebiet' => 'Gebietsseiten',
-    'loipe' => 'Loipenseiten', 'statistik' => 'Statistik', 'abdeckung' => 'Abdeckung', 'meine' => 'Meine Loipen',
-    'sonst' => 'Sonstige'];
 $monatsnamen = ['01' => 'Januar', '02' => 'Februar', '03' => 'März', '04' => 'April', '05' => 'Mai', '06' => 'Juni',
     '07' => 'Juli', '08' => 'August', '09' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Dezember'];
 $monatsname = fn(string $m) => ($monatsnamen[substr($m, 5, 2)] ?? '') . ' ' . substr($m, 0, 4);
@@ -120,16 +116,16 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <?= z_rangliste($s['herkunft'], fn($k) => $k, 15, 'Einstiege') ?>
 
 <h2>Geräte</h2>
-<?= z_rangliste($s['geraete'], fn($k) => ['handy' => 'Handy', 'tablet' => 'Tablet', 'pc' => 'PC oder Laptop', 'app' => 'Als App installiert'][$k] ?? $k, 10, 'Einstiege') ?>
+<?= z_rangliste($s['geraete'], fn($k) => z_name('geraete', $k), 10, 'Einstiege') ?>
 
 <h2>Meistgesehene Gebiete</h2>
-<?= z_rangliste($s['gebiete'], fn($k) => (string) ($ziele['gebiete'][$k] ?? $k)) ?>
+<?= z_rangliste($s['gebiete'], fn($k) => z_name('gebiete', $k)) ?>
 
 <h2>Meistgesehene Loipen</h2>
-<?= z_rangliste($s['loipen'], fn($k) => isset($ziele['loipen'][$k]) ? $ziele['loipen'][$k][0] . ' (' . ($ziele['gebiete'][$ziele['loipen'][$k][1]] ?? $ziele['loipen'][$k][1]) . ')' : 'Loipe ' . $k) ?>
+<?= z_rangliste($s['loipen'], fn($k) => z_name('loipen', $k)) ?>
 
 <h2>Seiten</h2>
-<?= z_rangliste($s['seiten'], fn($k) => $seitennamen[$k] ?? $k, 20) ?>
+<?= z_rangliste($s['seiten'], fn($k) => z_name('seiten', $k), 20) ?>
 
 <h2>Tage</h2>
 <?php if (!$tage): ?><p class="fine">In diesem Monat wurde noch nichts gezählt.</p>

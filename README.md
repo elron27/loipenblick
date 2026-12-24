@@ -197,6 +197,12 @@ Mail an `LOIPEN_ABO_MELDUNGEN_AN` und beim nächsten Lauf als Push; sie ändern 
 links wischen löscht, rechts behält, „Zurück“ nimmt es zurück. Passwort: `LOIPEN_MELDUNGEN_PASSWORT`, leer = das des
 Besucherzählers. `LOIPEN_MELDUNGEN_VORAB_FREIGABE=true` ist die Notbremse (Text erst nach Freigabe).
 
+**Betreiber-Bereich in der App (E-50, M12, M13).** Dieselbe Seite zeigt nach der Anmeldung auch die Zahlen des Besucherzählers
+und einen Schalter für Push auf dieses Gerät. In der App führt der Link „Anmeldung für den Betreiber“ im Fuß dorthin. Der
+Webspace schickt den Push selbst und verschlüsselt (Web Push, `abo/_push.php`); das Schlüsselpaar dafür erzeugt er beim ersten
+Gebrauch im Datenordner. Auf iPhone und iPad geht Push nur in der installierten App. Der bisherige Push über ntfy lässt sich
+dort für Meldungen abschalten.
+
 1. Beim Hoster ein Postfach für den Absender anlegen, z. B. `abo@<domain>`.
 2. In der `.env` die Werte unter „E-Mail-Abo“ aus `.env.example` eintragen, den Schlüssel einmal mit
    `openssl rand -hex 32` erzeugen. Ohne `LOIPEN_OEFFENTLICHE_URL`, Schlüssel und Absender gibt es

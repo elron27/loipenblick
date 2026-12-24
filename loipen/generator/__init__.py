@@ -170,6 +170,7 @@ def erzeuge(
     index["meldungen"] = meldungen  # M9 AK 1: Knopf "Ich war heute da" nur mit den Skripten
     meldungen_stunden, meldungen_vorab = 168, False
     meldungen_uebersicht = meldungen and "abo/pruefen.php" in abo_dateien  # M11
+    index["betreiber"] = meldungen_uebersicht  # M12: Link zur Anmeldung im Fuss der App
     if meldungen:
         m = re.search(rb"'meldungen_stunden' => '(\d+)'", abo_dateien.get("abo/einstellungen.php", b""))
         meldungen_stunden = int(m.group(1)) if m else 168

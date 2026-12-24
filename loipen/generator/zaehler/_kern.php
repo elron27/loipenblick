@@ -288,6 +288,22 @@ function z_auswerten(array $tage): array
     return $s;
 }
 
+/** Anzeigename eines Eintrags der Ranglisten. */
+function z_name(string $feld, string $k): string
+{
+    $z = z_ziele();
+    $loipe = $z['loipen'][$k] ?? null;
+    return match ($feld) {
+        'gebiete' => (string) ($z['gebiete'][$k] ?? $k),
+        'loipen' => $loipe ? $loipe[0] . ' (' . ($z['gebiete'][$loipe[1]] ?? $loipe[1]) . ')' : 'Loipe ' . $k,
+        'geraete' => ['handy' => 'Handy', 'tablet' => 'Tablet', 'pc' => 'PC oder Laptop', 'app' => 'Als App installiert'][$k] ?? $k,
+        'seiten' => ['heute' => 'Heute', 'karte' => 'Karte', 'loipen' => 'Loipenliste', 'gebiet' => 'Gebietsseiten',
+            'loipe' => 'Loipenseiten', 'statistik' => 'Statistik', 'abdeckung' => 'Abdeckung', 'meine' => 'Meine Loipen',
+            'sonst' => 'Sonstige'][$k] ?? $k,
+        default => $k,
+    };
+}
+
 /* ---------- Anmeldung fuer die Auswertung ---------- */
 
 function z_geheimnis(): string

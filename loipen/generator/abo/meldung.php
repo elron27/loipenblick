@@ -74,7 +74,7 @@ if ($text_pruefen) {
 }
 $titel = (abo_einstellungen()['seitenname'] ?? 'Loipenblick') . ': neue Langläufer-Meldung';
 $beschreibung = meldung_beschreibung($m);
-$gepusht = meldung_push($titel, $beschreibung . ($text_pruefen ? "\nText wartet auf Freigabe." : "\nIst schon sichtbar."), $knoepfe);
+$gepusht = meldung_push($titel, $beschreibung . ($text_pruefen ? "\nText wartet auf Freigabe." : "\nIst schon sichtbar."), $knoepfe, $m['id']);
 
 // Freitext: zusaetzlich Mail mit beiden Links, damit nichts an einem verpassten Push haengt
 $gemailt = false;

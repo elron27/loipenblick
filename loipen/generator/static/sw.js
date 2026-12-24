@@ -63,6 +63,25 @@ function daten(anfrage) {
   });
 }
 
+// M13: Push an die Geraete des Betreibers, vom Webspace verschluesselt geschickt (abo/_push.php)
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data.json(); } catch (x) { /* ohne lesbaren Inhalt nur der Name der Seite */ }
+  const offen = self.clients.matchAll({type: "window", includeUncontrolled: true})
+    .then((cs) => cs.forEach((c) => c.postMessage({push: true})));  // ein offener Betreiber-Bereich laedt gleich neu
+  e.waitUntil(Promise.all([offen, self.registration.showNotification(d.titel || "Loipenblick", {
+    body: d.text || "", icon: "icon-192.png", tag: d.marke || "loipenblick", renotify: true, lang: "de", data: {seite: d.seite || "./"}})]));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const ziel = new URL((e.notification.data || {}).seite || "./", self.registration.scope);
+  if (ziel.origin !== location.origin) return;
+  e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then((cs) => {
+    const da = cs.find((c) => new URL(c.url).pathname === ziel.pathname);
+    return da ? da.focus().then((c) => c.navigate(ziel.href)).catch(() => null) : self.clients.openWindow(ziel.href);
+  }));
+});
+
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;

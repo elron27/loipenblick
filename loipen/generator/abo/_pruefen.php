@@ -1,6 +1,7 @@
 <?php
 /*
- * Uebersicht des Betreibers ueber alle Meldungen von Besuchern (M11, E-49): Anmeldung, Liste, Behalten, Loeschen, Zurueck.
+ * Betreiber-Bereich: Anmeldung, alle Meldungen von Besuchern (M11, E-49) und die Zahlen des Besucherzaehlers (M12, E-50).
+ * Push an seine Geraete steht in _push.php (M13).
  *
  * Zwei Arten:
  *   langlauf  Meldungen "Ich war heute da" (oeffentlich, _meldungen.php)
@@ -12,6 +13,7 @@
  */
 declare(strict_types=1);
 require_once __DIR__ . '/_meldungen.php';
+require_once __DIR__ . '/_push.php';
 
 const PRUEFEN_TOKEN_S = 30 * 86400;
 const PRUEFEN_VERSUCHE = 8;         // Anmeldungen je Anschluss und Stunde
@@ -182,4 +184,47 @@ function pruefen_ausfuehren(string $sorte, string $id, string $aktion, int $gese
                                      'id' => $id, 'zeit' => gmdate('c')]);
     }
     return pruefen_eintrag($sorte, $neu);
+}
+
+// ---------------------------------------------------------------- Besucherzaehler (M12)
+
+/** Laedt den Besucherzaehler, wenn es ihn auf dieser Seite gibt. */
+function besucher_da(): bool
+{
+    $kern = __DIR__ . '/../zaehler/_kern.php';
+    if (!is_file($kern) || !is_file(__DIR__ . '/../zaehler/einstellungen.php')) {
+        return false;
+    }
+    require_once $kern;
+    return true;
+}
+
+/** Zahlen eines Monats, dieselben wie auf zaehler/auswertung.php. Ohne Monat der neueste. */
+function besucher_monat(string $monat): array
+{
+    $monate = z_monate();
+    if (!in_array($monat, $monate, true)) {
+        $monat = $monate[0] ?? substr(z_heute(), 0, 7);
+    }
+    $tage = z_monat($monat);
+    $s = z_auswerten($tage);
+    $listen = [];
+    foreach (['herkunft' => 15, 'geraete' => 10, 'gebiete' => 10, 'loipen' => 10, 'seiten' => 20] as $feld => $max) {
+        $listen[$feld] = [];
+        foreach (array_slice($s[$feld], 0, $max, true) as $k => $n) {
+            $listen[$feld][] = [z_name($feld, (string)$k), $n];
+        }
+    }
+    $heute = z_monat(substr(z_heute(), 0, 7))[z_heute()] ?? [];
+    return [
+        'monat' => $monat, 'monate' => $monate ?: [$monat], 'heute' => [$heute['besucher'] ?? 0, $heute['aufrufe'] ?? 0],
+        'besucher' => $s['besucher'], 'aufrufe' => $s['aufrufe'], 'listen' => $listen,
+        'tage' => array_map(fn($tag, $t) => [$tag, $t['besucher'] ?? 0, $t['aufrufe'] ?? 0], array_keys($tage), $tage),
+    ];
+}
+
+/** Zwei Zahlen fuer die Zeile auf der Startseite der App: offene Meldungen und Besucher heute (null = kein Zaehler). */
+function pruefen_kurz(): array
+{
+    return ['offen' => pruefen_liste()['offen'], 'besucher' => besucher_da() ? besucher_monat('')['heute'][0] : null];
 }

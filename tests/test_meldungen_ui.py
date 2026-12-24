@@ -22,11 +22,13 @@ from sqlalchemy.orm import Session
 
 from loipen import generator
 from loipen.generator import abo as abo_vorlage
+from loipen.generator import zaehler as zaehler_vorlage
 from loipen.mailabo import AboKonfig
 from loipen.models import Gebiet, Loipe, Quelle
 from tests.helpers import lade_alle_fixtures
 from tests.test_abo_ui import browser, neue_seite  # noqa: F401  (Fixture und Helfer)
 from tests.test_abo_ui import foto as _foto
+from tests.test_meldungen_php import PASSWORT
 
 
 def foto(page, name, element=None):
@@ -58,7 +60,8 @@ def webspace(engine, tmp_path_factory):
         generator.erzeuge(s, site, JETZT, rechtliches={"name": "Erika Muster", "anschrift": "Weg 1|83700 Ort",
                                                       "email": "kontakt@example.org"},
                           abo_dateien=abo_vorlage.dateien(s, cfg, meldungen_an="kontakt@example.org",
-                                                          meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, vorab=False)))
+                                                          meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, vorab=False, passwort=PASSWORT)),
+                          zaehler_dateien=zaehler_vorlage.dateien(s, PASSWORT, oeffentlich=True, seite=url))
         s.close()
         trans.rollback()
     sendmail = tmp / "sendmail.sh"
@@ -263,4 +266,34 @@ def test_m3_ohne_webspace_bleibt_die_seite_benutzbar(browser, webspace):
     assert page.locator("#lm").inner_html() == ""
     assert page.locator("#abo").count() == 1  # Rest der Seite steht
     assert page.fehler == []
+    ctx.close()
+
+
+@pytest.mark.req("M12", ak=[4, 5])
+def test_m12_weg_aus_der_app_zum_betreiber_bereich(browser, webspace):
+    meldungen_setzen(webspace["site"], [{"ziel": f"l:{webspace['loipe']}"}, {"ziel": f"l:{webspace['loipe']}", "geprueft": 1}])
+    ctx, page = neue_seite(browser, 390, 844, handy=True)
+    anfragen = []
+    page.on("request", lambda r: anfragen.append(r.url) if "pruefen.php" in r.url else None)
+    page.goto(webspace["url"] + "/#/")
+    link = page.locator("#betreiber a")
+    link.wait_for()
+    assert page.locator("#betreiber-zeile").is_hidden() and anfragen == []  # Besucher loesen nichts aus
+    link.click()
+    page.fill("input[name=passwort]", PASSWORT)
+    page.click("button[type=submit]")
+    page.wait_for_selector("#karte")
+    page.click("a.logo")
+    zeile = page.locator("#betreiber-zeile", has_text="1 neue Meldung, heute 0 Besucher")
+    zeile.wait_for()
+    assert zeile.bounding_box()["height"] >= 44 and page.evaluate("document.documentElement.scrollWidth") <= 390
+    foto(page, "handy-app-betreiber")
+    page.evaluate("navigator.serviceWorker.ready.then(() => 1)")
+    zeile.click()  # auch mit laufendem Service Worker kommt die Seite aus dem Netz
+    page.wait_for_selector("#karte")
+    page.click("#abmelden")
+    page.wait_for_selector(".anmelden")
+    page.click("a.logo")
+    page.locator("#betreiber a").wait_for()
+    assert page.locator("#betreiber-zeile").is_hidden()
     ctx.close()

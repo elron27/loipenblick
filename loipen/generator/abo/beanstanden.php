@@ -59,6 +59,6 @@ $inhalt = "Beanstandung: " . MELDUNG_GRUENDE[$grund] . ($text !== '' ? "\nBegrü
     . "\n\nBeanstandungen bisher: {$anzahl}" . ($anzahl >= BEANSTANDUNG_AUSBLENDEN ? ' – die Meldung ist jetzt ausgeblendet.' : '');
 $loeschen = meldung_moderationslink('loeschen', $id);
 $freigeben = meldung_moderationslink('freigeben', $id);
-meldung_push("{$seite}: Meldung beanstandet", $inhalt, [['Entfernen', $loeschen], ['Behalten', $freigeben]]);
+meldung_push("{$seite}: Meldung beanstandet", $inhalt, [['Entfernen', $loeschen], ['Behalten', $freigeben]], $id);
 meldung_mail_betreiber("{$seite}: Meldung beanstandet", $inhalt . "\n\nEntfernen: {$loeschen}\nBehalten und wieder zeigen: {$freigeben}\n");
 abo_antwort(200, ...$danke);
