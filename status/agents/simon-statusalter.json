@@ -4,8 +4,8 @@
   "role": "agent",
   "started_by": "klaus",
   "state": "blocked",
-  "needs": "Welchen der vier Entwürfe für „Wohin heute?“ und das Statusalter soll Simon bauen?",
+  "needs": "Einen der vier Entwürfe für Wohin heute und Alter der Meldung wählen",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyWE5NGMW6bBDgtAcyZoMjnR",
-  "updated": "2026-12-23T21:45:59.820Z"
+  "updated": "2026-12-24T03:59:26.730Z"
 }
