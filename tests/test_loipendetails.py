@@ -443,7 +443,7 @@ def test_d25_saisonpruefung_legt_hunde_und_beleuchtung_vor():
     licht = [a for a in angaben if a.art == "Beleuchtung"]
     assert {a.gebiet for a in hunde} >= {"Bayrischzell", "Faistenau"}
     assert any(a.gebiet == "Sachrang" and a.url == "https://www.aschau.de/langlauf" for a in licht)
-    tage = {"2026-11-27", "2026-11-28", "2026-12-02", "2026-12-19", "2026-12-23"}
+    tage = {"2026-11-27", "2026-11-28", "2026-12-02", "2026-12-19", "2026-12-23", "2026-12-24"}
     assert all(a.geprueft_am in tage for a in hunde + licht)
 
 

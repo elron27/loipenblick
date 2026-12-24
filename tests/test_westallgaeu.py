@@ -1,0 +1,87 @@
+"""P71: Scheidegg, Hittisau und Sulzberg (nur Testversion).
+
+Fixture-Regressionstest (CLAUDE.md Regel 10) mit den Schnappschuessen vom 24.12.2026:
+tests/fixtures/scheidegg/2026-12-24/schneebericht.html (3 Loipen, alle "kein Schnee", Stand 24.12.2026 09:00) und
+tests/fixtures/bregenzerwald-loipenbericht/2026-12-24/loipenbericht.html (Hittisau 0 km gespurt, Sulzberg "Keine Meldung").
+Mock: keiner.
+"""
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from loipen.adapters import ADAPTERS
+from loipen.konfig import CONFIG_DIR, lade_yaml
+from loipen.models import Status, Technik
+from tests.helpers import FixtureFetcher
+
+
+def quelle(key: str) -> dict:
+    return next(q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if q["key"] == key)
+
+
+def lauf(key: str, ersetze: dict | None = None):
+    q = quelle(key)
+    return ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher(key, q["base_url"], ersetze=ersetze))
+
+
+def seite(key: str, name: str) -> str:
+    return (FixtureFetcher(key, quelle(key)["base_url"])._lies(quelle(key)["base_url"] + "/" + name)).decode("utf-8")
+
+
+@pytest.mark.req("P71", ak=1)
+def test_p71_scheidegg_liest_drei_loipen_mit_zustand_technik_und_stand():
+    e = lauf("scheidegg")
+    assert e.vollstaendig and e.warnungen == []
+    assert [d.name for d in e.loipen] == ["Oberstein-Loipe", "Hochberg-Loipe", "Hagspiel-Loipe"]
+    assert all(d.status == Status.GESCHLOSSEN and d.status_rohtext == "kein Schnee" for d in e.loipen)
+    assert all(d.technik == Technik.BEIDES and d.gebiet_slug == "scheidegg" for d in e.loipen)
+    stand = datetime(2026, 12, 24, 9, 0, tzinfo=ZoneInfo("Europe/Berlin"))
+    assert all(d.quelle_aktualisiert_at == stand for d in e.loipen)
+    assert e.loipen[0].hinweis == "Parken: Parkplatz Waldwelt Skywalk allgäu"
+
+
+@pytest.mark.req("P71", ak=1)
+def test_p71_scheidegg_unbekannter_zustand_wird_gemeldet_und_ohne_tabelle_gewarnt():
+    html = seite("scheidegg", "schneebericht").replace("<td>kein Schnee</td><td>Parkplatz Waldwelt", "<td>Wunderpiste</td><td>Parkplatz Waldwelt", 1)
+    e = lauf("scheidegg", ersetze={"schneebericht": html})
+    assert e.loipen[0].status == Status.UNBEKANNT and ("status", "Wunderpiste") in e.loipen[0].unbekannte_begriffe
+    leer = lauf("scheidegg", ersetze={"schneebericht": "<html><body>nichts</body></html>"})
+    assert leer.loipen == [] and leer.warnungen
+
+
+@pytest.mark.req("P71", ak=2)
+def test_p71_bregenzerwald_bericht_liefert_je_ort_einen_eintrag():
+    e = lauf("bregenzerwald-loipenbericht")
+    assert e.vollstaendig and e.warnungen == []
+    nach = {d.gebiet_slug: d for d in e.loipen}
+    assert set(nach) == {"hittisau", "sulzberg-vorarlberg"}
+    hittisau, sulzberg = nach["hittisau"], nach["sulzberg-vorarlberg"]
+    assert (hittisau.status, hittisau.gespurt_klassisch_km, hittisau.gespurt_skating_km) == (Status.GESCHLOSSEN, 0.0, 0.0)
+    assert (sulzberg.status, sulzberg.gespurt_klassisch_km) == (Status.UNBEKANNT, None)
+    assert hittisau.quelle_aktualisiert_at is None  # der Bericht nennt keinen Stand im HTML
+
+
+@pytest.mark.req("P71", ak=2)
+def test_p71_gespurte_kilometer_sind_offen_und_fehlender_ort_gibt_warnung():
+    html = seite("bregenzerwald-loipenbericht", "berichte/loipenbericht/")
+    i = html.index('blog-overview__title">Hittisau')
+    j = html.index("<span>0 km</span>", i)
+    neu = html[:j] + "<span>5.8 km</span>" + html[j + len("<span>0 km</span>"):]
+    d = next(x for x in lauf("bregenzerwald-loipenbericht", ersetze={"berichte/loipenbericht": neu}).loipen if x.gebiet_slug == "hittisau")
+    assert d.status == Status.OFFEN and d.gespurt_klassisch_km == 5.8
+    q = quelle("bregenzerwald-loipenbericht")
+    q["config"]["berichtsorte"] = {"Gibtesnicht": {"gebiet": "hittisau", "name": "X"}}
+    e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher("bregenzerwald-loipenbericht", q["base_url"]))
+    assert e.loipen == [] and len(e.warnungen) == 2
+
+
+@pytest.mark.req("P71", ak=3)
+def test_p71_quellen_sind_nur_test_gebiete_stehen_in_der_region():
+    for key, gebiete in (("scheidegg", {"scheidegg"}), ("bregenzerwald-loipenbericht", {"hittisau", "sulzberg-vorarlberg"})):
+        q = quelle(key)
+        assert q["nutzung"]["erlaubnis"] == "nur_test" and set(q["schliesst"]) == gebiete
+    assert quelle("bregenzerwald-loipenbericht")["config"]["offen_beleg"] == "pflicht"
+    regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert (regionen["scheidegg"], regionen["hittisau"], regionen["sulzberg-vorarlberg"]) == ("westallgaeu", "bregenzerwald", "bregenzerwald")
