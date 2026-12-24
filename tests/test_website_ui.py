@@ -364,7 +364,10 @@ def test_b15_jede_seite_hat_fusszeile_und_detail_nennt_quelle(seite):
 @pytest.mark.req("U6", ak=1)
 def test_u6_alter_der_daten_steht_an_jeder_loipe(seite):
     seite.open("#/loipen")
-    assert all(re.search(r"(Stand|geprüft) (vor \d+ (Min\.|Std\.|Tagen)|noch kein Abruf)", t) for t in seite.locator(".lp .d").all_inner_texts())
+    # U58: Schild mit dem Alter der Meldung (oder Kennzeichen "keine Meldung"), darunter die Quelle
+    karten = [t.replace("\n", " ") for t in seite.locator(".lp").all_inner_texts()]
+    assert karten and all(re.search(r"(heute|gestern|vor \d+ Tagen|ohne Uhrzeit|keine Meldung)", t) for t in karten)
+    assert all(re.match(r"(veraltet )?(Laut .+|.+ meldet keinen Zustand)", t) for t in seite.locator(".lp .q").all_inner_texts())
 
 
 @pytest.mark.req("U12", ak=1)

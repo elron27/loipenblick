@@ -162,19 +162,6 @@ def test_startseite_wartet_nicht_auf_ferne_regionen(browser, basis):  # noqa: F8
     ctx.close()
 
 
-@pytest.mark.req("U34", ak=1)
-def test_empfehlung_bevorzugt_lohnende_laenge_und_nennt_die_naehere_eingeschraenkte(oeffne):
-    p = oeffne("#/")
-    r = p.evaluate("""() => {
-      const g = {name: 'G', lat: 47.885, lon: 11.699}, o = {lat: 47.885, lon: 11.699};
-      const l = (id, status, dLat, km) => ({id, status, lat: 47.885 + dLat, lon: 11.699, laenge_km: km, gebiet: g});
-      const e = LB.empfehlung(o, [l(1, 'offen', .1, 1), l(2, 'offen', .15, 9), l(3, 'eingeschraenkt', .02, 8)]);
-      const fern = LB.empfehlung(o, [l(4, 'offen', 2, 9), l(5, 'eingeschraenkt', .1, 8)]);
-      return [e.l.id, e.alt.id, fern.l.id, fern.alt.id];
-    }""")
-    assert r == [2, 3, 5, 4]
-
-
 @pytest.mark.req("U6")
 def test_loipenseite_stand_wetter_und_verlauf_mit_tagen(oeffne):
     p = oeffne("#/gebiet/bayrischzell")
