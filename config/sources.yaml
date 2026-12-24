@@ -25,6 +25,7 @@
 #   alpenwelt_karwendel, zwei_seen_land  Oberland (P45): Loipenbericht Mittenwald/Kruen/Wallgau, Tourenseiten Kochel/Walchensee
 #   lenggries                          Lenggries (11.12.2026): Schneebericht-Liste mit Gesamtstatus aus dem Text
 #   oberharz ... gais (17 Leseregeln)   Gemeinde- und Vereinsseiten mit Loipenbericht (P86 bis P90, adapters/gemeindeseiten.py)
+#   netz_* (14 Leseregeln)              Betreiberseiten mit einem Zustand je Loipennetz (P92 bis P94, adapters/netzseiten.py)
 #   tourinfra wird auch fuer Engadin, Davos Klosters, Goms, Gastein, Ramsau und Seefeld genutzt (E-20)
 #
 # Pflichtangaben je Quelle (P17, P20, D15):
@@ -2094,7 +2095,6 @@ quellen:
         - {key: osm-puchberg, gebiet: osm-puchberg, name: "Loipennetz Puchberg am Schneeberg", laenge_km: 6.6, technik: klassisch, lat: 47.78766, lon: 15.87638, url: "https://www.openstreetmap.org/#map=14/47.7885/15.8778", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-langeau, gebiet: osm-langeau, name: "Loipennetz Langeau (St. Aegyd)", laenge_km: 6.4, technik: unbekannt, rundkurs: true, lat: 47.82931, lon: 15.60501, url: "https://www.openstreetmap.org/#map=14/47.8325/15.6044", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-lunz-am-see, gebiet: osm-lunz-am-see, name: "Loipennetz Lunz am See", laenge_km: 3.4, technik: beides, rundkurs: true, lat: 47.85541, lon: 15.04016, url: "https://www.openstreetmap.org/#map=14/47.8565/15.0398", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-boehmerwald-schoeneben, gebiet: osm-boehmerwald-schoeneben, name: "Loipennetz Böhmerwald (Grünwald und Aigen-Schlägl)", laenge_km: 20.1, technik: beides, schwierigkeit: leicht, lat: 48.69391, lon: 13.96823, url: "https://www.openstreetmap.org/#map=14/48.6782/13.985", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-gutau, gebiet: osm-gutau, name: "Loipennetz Gutau", laenge_km: 11.5, technik: klassisch, rundkurs: true, lat: 48.42947, lon: 14.57892, url: "https://www.openstreetmap.org/#map=14/48.4253/14.5842", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-st-johann-am-walde, gebiet: osm-st-johann-am-walde, name: "Loipennetz St. Johann am Walde", laenge_km: 9.0, technik: klassisch, lat: 48.11575, lon: 13.28912, url: "https://www.openstreetmap.org/#map=14/48.1037/13.2894", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-geboltskirchen, gebiet: osm-geboltskirchen, name: "Loipennetz Geboltskirchen", laenge_km: 8.2, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 48.15136, lon: 13.63175, url: "https://www.openstreetmap.org/#map=14/48.1595/13.6244", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
@@ -2689,6 +2689,8 @@ quellen:
         - {pfad: "203266/langlaufloipen-in-windhaag-bei-perg", gebiet: windhaag-perg, name: "Loipennetz Windhaag bei Perg"}
         - {pfad: "203383/sonnenloipe", gebiet: vorderweissenbach, name: "Loipennetz Vorderweißenbach", ohne_liste: true}
         - {pfad: "430001698/loipennetz-klaffer-am-hochficht", gebiet: klaffer, name: "Loipennetz Klaffer am Hochficht"}
+        - {pfad: "430009936/boehmerwald-nordisches-zentrum-schoeneben", gebiet: boehmerwald-schoeneben, name: "Loipennetz Schöneben"}
+        - {pfad: "430009934/boehmerwald-nordisches-zentrum-gruenwald-oberhaag", gebiet: boehmerwald-schoeneben, name: "Loipennetz Grünwald-Oberhaag"}
         - {pfad: "430001699/loipennetz-schwarzenberg-am-boehmerwald", gebiet: schwarzenberg-boehmerwald, name: "Loipennetz Schwarzenberg am Böhmerwald"}
         - {pfad: "430001701/loipennetz-rohrbach-berg", gebiet: rohrbach-berg, name: "Loipennetz Rohrbach-Berg"}
         - {pfad: "430001705/langlauf-loipen-in-hirschbach", gebiet: hirschbach, name: "Loipennetz Hirschbach im Mühlkreis"}
@@ -3195,6 +3197,226 @@ quellen:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
       seiten: [/]
       default_gebiet: gais
+
+  # P92 bis P94 (25.12.2026): Betreiberseiten mit einem Zustand je Loipennetz (adapters/netzseiten.py), nur Test. Name und Gebiet wie
+  # das Netz aus OpenStreetMap (osm-lage-alpen); Rang 3, damit der Betreiber fuehrt und die Strecke von OpenStreetMap kommt.
+  - key: trentino-bollettino
+    adapter: netz_trentino
+    name: Visit Trentino (Bollettino sci di fondo)
+    base_url: https://www.visittrentino.info
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; Fiemme: nur das Langlaufzentrum Lago di Tesero meldet, ohne Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-passo-coe
+      seiten: ["/it/meteo/bollettino-neve-sci-fondo/trentino"]
+      netze:
+        - {teile: ["Folgaria Centro Fondo Passo Coe"], gebiet: osm-passo-coe, name: "Loipennetz Passo Coe (Folgaria)"}
+        - {teile: ["Lavarone Centro Fondo Millegrobbe"], gebiet: osm-lavarone-millegrobbe, name: "Loipennetz Lavarone und Millegrobbe"}
+        - {teile: ["Centro Fondo Monte Bondone"], gebiet: osm-viote-monte-bondone, name: "Loipennetz Viote (Monte Bondone)"}
+        - {teile: ["Centro Fondo Moena - Passo San Pellegrino Alochet"], gebiet: osm-passo-san-pellegrino, name: "Loipennetz Passo San Pellegrino"}
+        - {teile: ["Centro Fondo Lago di Tesero"], gebiet: osm-val-di-fiemme, name: "Loipennetz Val di Fiemme", anteil: true}
+
+  - key: malosco
+    adapter: netz_malosco
+    name: Visit Trentino (Centro Fondo Regole di Malosco)
+    base_url: https://www.visittrentino.info/it/trentino
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-regole-di-malosco
+      seiten: ["/aree-sciistiche/sci-nordico/centro-fondo-regole-di-malosco_md_2171"]
+      netze:
+        - {teile: ["Regole di Malosco"], gebiet: osm-regole-di-malosco, name: "Loipennetz Regole di Malosco"}
+
+  - key: ahrntal
+    adapter: netz_ahrntal
+    name: Tourismusverein Ahrntal und Sand in Taufers
+    base_url: https://www.ahrntal.com
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt ohne Sperre; die übrigen drei Loipen der Seite führt schon der Open Data Hub; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-rein-in-taufers
+      seiten: ["/de/urlaub/winterurlaub-im-ahrntal/langlaufen.html"]
+      netze:
+        - {teile: ["RUNDLOIPE REIN IN TAUFERS"], gebiet: osm-rein-in-taufers, name: "Loipennetz Rein in Taufers"}
+
+  - key: bedretto
+    adapter: netz_bedretto
+    name: Sci Club Bedretto
+    base_url: https://scbedretto.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur die Verwaltung, Crawl-delay 10; Überschrift 'PISTA APERTA' mit Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-bedretto
+      seiten: ["/"]
+      netze:
+        - {teile: ["Bedretto"], gebiet: osm-bedretto, name: "Loipennetz Bedretto"}
+
+  - key: campra
+    adapter: netz_campra
+    name: Campra (Centro nordico)
+    base_url: https://www.campra.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt ohne Sperre, Crawl-delay 10; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-campra
+      seiten: ["/"]
+      netze:
+        - {teile: ["Campra"], gebiet: osm-campra, name: "Loipennetz Campra"}
+
+  - key: vallee-de-joux
+    adapter: netz_vallee_de_joux
+    name: Vallée de Joux Tourisme (Schneebericht)
+    base_url: https://www.myvalleedejoux.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 10; je Sektor offene von allen Kilometern, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-le-brassus
+      seiten: ["/en/snow-report-and-trail-conditions/"]
+      netze:
+        - {teile: ["Combe des Amburnex – Le Marchairuz", "Fond de la Vallée"], gebiet: osm-le-brassus, name: "Loipennetz Le Brassus (Vallée de Joux)"}
+        - {teile: ["Les Charbonnières/Le Lieu"], gebiet: osm-le-lieu-le-pont, name: "Loipennetz Le Lieu und Le Pont (Vallée de Joux)"}
+        - {teile: ["Col du Mollendruz"], gebiet: osm-vaulion, name: "Loipennetz Vaulion und La Praz"}
+
+  - key: gonten
+    adapter: netz_gonten
+    name: Loipe Gonten
+    base_url: https://loipe-gonten.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; zehn Loipen, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-gonten
+      seiten: ["/"]
+      netze:
+        - {teile: ["Gonten"], gebiet: osm-gonten, name: "Loipennetz Gonten"}
+
+  - key: le-cret
+    adapter: netz_le_cret
+    name: Ski-Club Grattavache (Centre nordique Le Crêt)
+    base_url: https://www.scgrattavache.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "keine robots.txt (404); mit Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-le-cret
+      seiten: ["/centre-nordique/etat-des-pistes"]
+      netze:
+        - {teile: ["C. nordique Le Crêt"], gebiet: osm-le-cret, name: "Loipennetz Le Crêt"}
+
+  - key: finsterwald
+    adapter: netz_finsterwald
+    name: Langlauf Finsterwald
+    base_url: https://www.langlauf-finsterwald.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "keine robots.txt (404); drei Loipen, mit Datum des Wetterberichts; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-finsterwald-entlebuch
+      seiten: ["/cms5/"]
+      netze:
+        - {teile: ["Finsterwald"], gebiet: osm-finsterwald-entlebuch, name: "Loipennetz Finsterwald (Entlebuch)"}
+
+  - key: evolene
+    adapter: netz_evolene
+    name: Evolène Région (Live)
+    base_url: https://www.evolene-region.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /UserFiles/ und Werbeadressen; zehn Loipen, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-evolene
+      seiten: ["/fr/live-evolene"]
+      netze:
+        - {teile: ["Evolène"], gebiet: osm-evolene, name: "Loipennetz Evolène und Les Haudères"}
+
+  - key: grimmialp
+    adapter: netz_grimmialp
+    name: Bergbahnen Diemtigtal (infosnow)
+    base_url: https://www.infosnow.ch
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt ohne Sperre; von diemtigtal.ch eingebunden; kein Stand; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-grimmialp
+      seiten: ["/~apgmontagne/?type=ajax&tab=web-wi-js&lang=de&id=214&saison=1"]
+      netze:
+        - {teile: ["Diemtigtal"], gebiet: osm-grimmialp, name: "Loipennetz Grimmialp (Diemtigtal)"}
+
+  - key: taesch
+    adapter: netz_taesch
+    name: Zermatt Tourismus (Langlaufloipe Täsch)
+    base_url: https://zermatt.swiss
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; kein Stand: 'geöffnet' erscheint als unbekannt; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-taesch-randa
+      seiten: ["/p/langlaufloipe-taesch-01tVj000005EvuqIAC"]
+      netze:
+        - {teile: ["Täsch-Randa"], gebiet: osm-taesch-randa, name: "Loipennetz Täsch und Randa"}
+
+  - key: lech
+    adapter: netz_lech
+    name: Lech Zürs Tourismus (Loipenbericht, Intermaps)
+    base_url: https://sdds4.intermaps.com/lechzuers_new
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test, p17_ausnahme: "Stefan 19.11.2026: Intermaps nur fuer die Testversion, oeffentlich erst mit Zustimmung des Betreibers",
+              hinweis: "keine robots.txt (404); mit Uhrzeit; öffentlich erst mit Zustimmung von Lech Zürs Tourismus; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: osm-lech-zug
+      seiten: ["/crosscountry_report.aspx?lang=de"]
+      netze:
+        - {teile: ["Lech Zürs"], gebiet: osm-lech-zug, name: "Loipennetz Lech und Zug"}
+
+  - key: gnadenalm
+    adapter: netz_gnadenalm
+    name: Gnadenalm Obertauern (Loipenbericht)
+    base_url: https://www.gnadenalm.com
+    art: portal
+    rang: 3
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
+      default_gebiet: gnadenalm
+      seiten: ["/obertauern/schneebericht/"]
+      netze:
+        - {teile: ["Gnadenalm"], gebiet: gnadenalm, name: "Gnadenalm Loipe blau (27)", laenge_km: 3.5}
+        - {teile: ["Gnadenalm"], gebiet: gnadenalm, name: "Gnadenalm Loipe rot (28)", laenge_km: 5.5}
+        - {teile: ["Gnadenalm"], gebiet: gnadenalm, name: "Gnadenalm Loipe schwarz (29)", laenge_km: 7.2}
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
