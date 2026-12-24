@@ -1,4 +1,5 @@
 # Parkgebühr, nachgelesen am 23.12.2026.
 gebiet:
   parkgebuehr:
+    - {gilt_fuer_lage: [[47.517792, 11.277586]], text: '1 € je Stunde, 5 € am Tag', url: 'https://www.zugspitz-region.de/poi/parkplatz-haus-des-gastes', geprueft_am: '2026-12-24'}
     - {gilt_fuer: ['Finzbrücke'], text: '1 € je Stunde, 5 € am Tag', url: 'https://www.zugspitz-region.de/poi/parkplatz-finzbruecke', geprueft_am: '2026-12-23'}

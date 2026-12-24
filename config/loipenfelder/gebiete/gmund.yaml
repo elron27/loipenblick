@@ -3,6 +3,8 @@
 # Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
 gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.743128, 11.764668]], text: 'bis 2 Stunden kostenlos, danach 1 € je halbe Stunde, Tageskarte 8 €', url: 'https://www.tegernsee.com/pois/wanderparkplatz-ostin-ende-neureuthstrasse', geprueft_am: '2026-12-24'}
   technik: beides
   hinweis: Tegernseer Tal Tourismus nennt die Loipen fuer klassisch und Skating
   url: https://www.tegernsee.com/en/cross-country-skiing

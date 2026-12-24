@@ -1,0 +1,5 @@
+# Parkgebühr, nachgelesen am 24.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Balsberg-Parkplatz (Start Flugplatz-Runde, Kruchenhausen-Runde)', 'Wanderparkplatz Taubensee Hinterwössen (Start Hinterwössen-Runde)', 'Parkplatz Kinderspielplatz Hinterwössen (Start Oberwössen-Runde, Moosbach-Runde)'], text: 'kostenlos', url: 'https://www.unterwoessen.de/orte/parkplaetze/', geprueft_am: '2026-12-24'}
+    - {gilt_fuer: ['Achenbrücke Raiten'], text: 'Tagesticket 5 €', url: 'https://www.unterwoessen.de/orte/parkplaetze/', geprueft_am: '2026-12-24'}

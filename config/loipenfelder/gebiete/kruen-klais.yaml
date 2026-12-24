@@ -1,0 +1,6 @@
+# Parkgebühr, nachgelesen am 24.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.504275, 11.285694]], text: 'Tagesgebühr 5 €', url: 'https://www.zugspitz-region.de/poi/parkplatz-an-der-isar', geprueft_am: '2026-12-24'}
+    - {gilt_fuer_lage: [[47.506618, 11.275484]], text: 'Tagesgebühr 5 €', url: 'https://www.zugspitz-region.de/poi/parkplatz-krottenkopfstrasse', geprueft_am: '2026-12-24'}
+    - {gilt_fuer_lage: [[47.505961, 11.272587]], text: 'Tagesgebühr 5 €', url: 'https://www.zugspitz-region.de/poi/parkplatz-nachtloipe', geprueft_am: '2026-12-24'}
