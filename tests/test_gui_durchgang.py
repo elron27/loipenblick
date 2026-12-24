@@ -68,8 +68,8 @@ def test_handy_filter_in_einer_zeile_und_gemeinsam_mit_der_karte(oeffne):
     p.click("#f-mehr")
     p.locator("#f-panel .tog", has_text="Skating").first.click()
     p.wait_for_function("location.hash.indexOf('technik=skating') > 0")
-    p.wait_for_selector("#f-panel")  # bleibt offen
-    assert p.locator("#f-mehr").inner_text() == "Filter (1)"
+    p.locator("#f-mehr", has_text="Filter (1)").wait_for()  # die Adresse steht schon vor dem Neuzeichnen fest
+    assert p.locator("#f-panel").is_visible()  # bleibt offen
     assert "Skating" in p.evaluate("document.activeElement.textContent")  # Fokus geht beim Neuzeichnen nicht verloren
     p.click(".tabs a[data-tab=karte]")
     p.wait_for_selector("#map .mkw")

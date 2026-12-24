@@ -32,6 +32,23 @@ if ($soll === '' || !hash_equals($soll, $ist)) {
     export_ende(403, ['fehler' => 'Schluessel falsch']);
 }
 
+// Der Abgleich laeuft regelmaessig: Abgelaufenes auch dann loeschen, wenn gerade niemand die Seite oder Uebersicht oeffnet
+if ((abo_einstellungen()['meldungen_aktiv'] ?? '') === '1' && is_file(__DIR__ . '/_pruefen.php')) {
+    require_once __DIR__ . '/_pruefen.php';
+    meldungen_bearbeiten(fn(array $l) => [null, null]);
+    hinweise_bearbeiten(fn(array $l) => [null, null]);
+} else {  // Meldungen oder Uebersicht abgeschaltet: Texte von Besuchern bleiben trotzdem nicht liegen (M7 AK 1, M11 AK 4)
+    foreach (['langlauf_meldungen' => 14, 'hinweise_besucher' => 30] as $name => $tage) {
+        abo_datei($name, function (array $zeilen) use ($tage) {
+            $rest = array_values(array_filter($zeilen, function ($z) use ($tage) {
+                $m = json_decode($z, true);
+                return ($m['t'] ?? 0) > time() - $tage * 86400 && ($m['weg'] ?? time()) > time() - 86400;
+            }));
+            return [$rest === $zeilen ? null : $rest, null];
+        });
+    }
+}
+
 if (isset($_POST['quittung'])) {
     $n = max(0, (int)$_POST['quittung']);
     $rest = abo_datei('warteschlange', function (array $zeilen) use ($n) {

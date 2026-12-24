@@ -227,3 +227,69 @@ def test_p22_gleiche_verbandsnummer_am_selben_start(name, km, lat, erwartet):
     def eintrag(i, n, quelle, rang, laenge, breite):
         return Eintrag(i, n, quelle, rang, "leutasch", "Leutasch", breite, 11.14, "seefeld", laenge_km=laenge)
     assert gleich(eintrag(1, "A7 Gasse", "seefeld-tourinfra", 1, 5.5, 47.37), eintrag(2, name, "tirol", 3, km, lat)) == erwartet
+
+
+# ---------- D19 AK 14: "geschlossen" vom letzten Winter ----------
+
+MAERZ = datetime(2026, 3, 16, 9, tzinfo=BERLIN)
+DIESER_WINTER = datetime(2026, 12, 5, 9, tzinfo=BERLIN)
+
+
+@pytest.mark.req("D19", ak=14)
+@pytest.mark.parametrize("stand, monat, geaendert, erwartet", [
+    (MAERZ, 12, 0, True), (MAERZ, 12, 1, True),
+    (MAERZ, 12, 2, False),            # der Betreiber stellt in diesem Winter um
+    (MAERZ, 11, 0, False),            # vor der Saison ist "geschlossen" vom Fruehjahr plausibel
+    (DIESER_WINTER, 12, 0, False), (None, 12, 0, False),
+])
+def test_d19_geschlossen_vom_vorwinter(stand, monat, geaendert, erwartet):
+    jetzt = datetime(2026, monat, 23, 12, tzinfo=BERLIN)
+    assert plausibel.geschlossen_vom_vorwinter("geschlossen", stand, jetzt, geaendert) is erwartet
+    assert not plausibel.geschlossen_vom_vorwinter("offen", stand, jetzt, geaendert)
+
+
+def zeige_dezember(session, name, tage: int = 1):
+    """Welt spielt am 19.11.; hier zaehlt der Dezember, die Abrufe bleiben frisch genug (stale_days)."""
+    return loipen_nach_name(baue(session, datetime(2026, 12, tage, 12, tzinfo=BERLIN), CONFIG_DIR, stale_days=30))[name]
+
+
+@pytest.mark.req("D19", ak=14)
+def test_d19_vorwinter_zeigt_unbekannt_mit_datum(session):
+    w = Welt(session)
+    g = w.gebiet("toblach", schnee_cm=None)
+    w.loipe(g, "Val Fonda Runde", "odh", 3, status="geschlossen", stand=MAERZ)
+    l = zeige_dezember(session, "Val Fonda Runde")
+    assert l["status"] == "unbekannt" and l["hinweis_titel"] == "Geschlossen gemeldet seit dem 16.03.2026"
+
+
+@pytest.mark.req("D19", ak=14)
+def test_d19_vorwinter_widerspricht_einer_offenen_meldung_nicht(session):
+    w = Welt(session)
+    g = w.gebiet("gebiet", schnee_cm=None)
+    w.loipe(g, "Schwedenspur", "tirol", 3, status="offen")
+    w.loipe(g, "Schwedenspur", "ort", 4, status="geschlossen", stand=MAERZ)
+    w.quellen["ort"].config = {**w.quellen["ort"].config, "querpruefung": True}
+    assert zeige_dezember(session, "Schwedenspur")["status"] == "offen"
+
+
+@pytest.mark.req("D19", ak=8)
+def test_d19_offen_ohne_beleg_gegen_den_schnee_ist_fraglich(session):
+    """Der Abruf speichert "offen" ohne Beleg als unbekannt mit Hinweis. Das ist keine fehlende Meldung: nicht geschlossen zeigen."""
+    w = Welt(session)
+    g = w.gebiet("gebiet")
+    fraglich = w.loipe(g, "Höhenloipe", "ort", 2, status="unbekannt")
+    alt = w.loipe(g, "Talrunde", "ort", 2, status="unbekannt", stand=datetime(2025, 1, 7, 13, tzinfo=BERLIN), lat=47.2)
+    session.query(Zustand).filter(Zustand.loipe_id.in_([fraglich.id, alt.id])).update({"hinweis": plausibel.OFFEN_OHNE_BELEG})
+    l = zeige(session, "Höhenloipe")
+    assert (l["status"], l["status_laut_quelle"], l["hinweis"]) == ("unbekannt", "offen", None)
+    assert "0 cm" in l["unplausibel"][0] and not l.get("ohne_meldung")
+    # Muensingen: Meldung aus dem Januar 2025 sagt nichts ueber heute, dort zaehlt der Schnee
+    assert zeige(session, "Talrunde")["status"] == "geschlossen"
+
+
+@pytest.mark.req("D28", ak=1)
+def test_d28_geschlossene_loipe_hat_keine_gespurten_kilometer(session):
+    """Sachrang meldet "Geschlossen" und "gespurt: 3,1 km von 3,1 km" zugleich."""
+    w = Welt(session)
+    w.loipe(w.gebiet("gebiet"), "Lengauer Feld", "ort", 1, status="geschlossen", km=3.1)
+    assert zeige(session, "Lengauer Feld")["gespurt_km"] == 0

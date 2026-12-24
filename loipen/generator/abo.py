@@ -7,6 +7,7 @@ die Seite zeigt keine Formulare. So bleibt die lokale Vorschau auf dem NAS (B12)
 """
 
 import hashlib
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,26 +19,42 @@ from loipen.konfig import CONFIG_DIR, ausgeblendet, lade_yaml
 from loipen.mailabo import AboKonfig
 from loipen.models import Gebiet, Loipe
 
+log = logging.getLogger(__name__)
+
 PHP = Path(__file__).parent / "abo"
 # E-46: Skripte der Langlaeufer-Meldungen, nur wenn Meldungen eingeschaltet sind (M9 AK 1)
 MELDE_SKRIPTE = {"_meldungen.php", "meldung.php", "meldungen.php", "beanstanden.php", "moderation.php"}
+# E-49: Uebersicht des Betreibers zum Durchgehen (M11), nur mit Passwort
+PRUEF_SKRIPTE = {"_pruefen.php", "pruefen.php", "pruefen.js", "pruefen.css"}
+PASSWORT_MIN = 12
 
 
 @dataclass
 class MeldungenKonfig:
-    """Langlaeufer-Meldungen (E-46). ntfy_url ist Stefans Betriebsthema fuer den Sofort-Push mit Loeschlink (M5)."""
+    """Langlaeufer-Meldungen (E-46). ntfy_url ist Stefans Betriebsthema fuer den Sofort-Push mit Loeschlink (M5),
+    passwort oeffnet die Uebersicht abo/pruefen.php (M11); leer = keine Uebersicht."""
 
     aktiv: bool = False
-    vorab: bool = True
+    vorab: bool = False
     stunden: int = 168
     ntfy_url: str | None = None
     ntfy_token: str | None = None
+    passwort: str | None = None
 
     @classmethod
     def aus_settings(cls, s) -> "MeldungenKonfig":
         aktiv = bool(s.meldungen_aktiv) and (not s.oeffentlich or bool(s.meldungen_oeffentlich))
         return cls(aktiv=aktiv, vorab=bool(s.meldungen_vorab_freigabe), stunden=int(s.meldungen_stunden or 168),
-                   ntfy_url=s.ntfy_url, ntfy_token=None)
+                   ntfy_url=s.ntfy_url, ntfy_token=None, passwort=s.meldungen_passwort or s.zaehler_passwort)
+
+    @property
+    def uebersicht(self) -> bool:
+        if not (self.aktiv and self.passwort):
+            return False
+        if len(self.passwort) < PASSWORT_MIN:
+            log.warning("LOIPEN_MELDUNGEN_PASSWORT ist kuerzer als %d Zeichen, die Meldungs-Uebersicht bleibt aus", PASSWORT_MIN)
+            return False
+        return True
 
 
 def php_str(s: str) -> str:
@@ -79,9 +96,11 @@ def dateien(session: Session, cfg: AboKonfig, meldungen_an: str | None = None,
     if not cfg.aktiv:
         return {}
     meldungen = meldungen or MeldungenKonfig()
+    uebersicht = meldungen.uebersicht
     out: dict[str, bytes] = {}
     for datei in sorted(PHP.rglob("*")):
-        if datei.is_file() and (meldungen.aktiv or datei.name not in MELDE_SKRIPTE):
+        if datei.is_file() and (meldungen.aktiv or datei.name not in MELDE_SKRIPTE) and (
+                uebersicht or datei.name not in PRUEF_SKRIPTE):
             out["abo/" + datei.relative_to(PHP).as_posix()] = datei.read_bytes()
     einstellungen = {
         "seitenname": cfg.seitenname,
@@ -97,6 +116,11 @@ def dateien(session: Session, cfg: AboKonfig, meldungen_an: str | None = None,
         "meldungen_ntfy": (meldungen.ntfy_url or "") if meldungen.aktiv else "",
         "meldungen_ntfy_token": (meldungen.ntfy_token or "") if meldungen.aktiv else "",
     }
+    if uebersicht:
+        from loipen.generator import zaehler  # dort steht das Verfahren (PBKDF2); zaehler importiert dieses Modul
+
+        p = zaehler.einstellungen(meldungen.passwort, "meldungen:" + cfg.basis, False)
+        einstellungen |= {f"pruefen_{k}": str(p[f"passwort_{k}"]) for k in ("pbkdf2", "salz", "runden")}
     z = ziele(session)
     out["abo/einstellungen.php"] = php_array(einstellungen).encode()
     out["abo/ziele.php"] = php_array(z).encode()

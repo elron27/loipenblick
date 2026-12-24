@@ -88,7 +88,9 @@ Die Mail sagt auch, was zu tun ist: Schnappschuss holen, Fixture-Test, dann Adap
 öffentliche `daten.json`: Seite erreichbar, Stand höchstens drei Stunden alt, keine wichtige Quelle (ab 30
 Loipen) mit Wächter-Alarm oder ohne Erfolg seit 30 Stunden. Bei einem Problem legt er ein Issue mit dem Label
 `ausfall` an und erwähnt den Besitzer, was eine GitHub-Mail auslöst; bei Besserung schließt er es wieder.
-Testen: Workflow von Hand mit `test` starten.
+Ist die Seite nicht
+erreichbar, sieht fünf Minuten später ein zweiter Rechner nach, bevor gemeldet wird. Testen: Workflow von Hand
+mit `test` starten.
 
 **Testmeldung (B38).** Nach dem Start schickt der Worker je eingerichtetem Weg (Push, Mail) einmal eine
 Testmeldung, erneut nur nach geänderten Werten oder einem Fehlschlag. `betrieb.json` nennt je Weg nur Ja/Nein.
@@ -189,6 +191,11 @@ bestätigte Abos, Abmeldungen und Meldungen in einer Warteschlange. Das NAS holt
 über `abo/export.php` ab, speichert die Abonnenten in der Datenbank (im täglichen Dump enthalten) und
 verschickt die Alarme per SMTP, höchstens eine Mail je Abonnent und Lauf. Meldungen kommen sofort per
 Mail an `LOIPEN_ABO_MELDUNGEN_AN` und beim nächsten Lauf als Push; sie ändern nie einen Status.
+
+**Langläufer-Meldungen durchgehen (E-46, E-49, M11).** Meldungen „Ich war heute da“ erscheinen samt Text sofort. Unter
+`<Seite>/abo/pruefen.php` sieht der Betreiber alle Meldungen und die Hinweise „Angabe falsch? Melden“ und geht sie durch:
+links wischen löscht, rechts behält, „Zurück“ nimmt es zurück. Passwort: `LOIPEN_MELDUNGEN_PASSWORT`, leer = das des
+Besucherzählers. `LOIPEN_MELDUNGEN_VORAB_FREIGABE=true` ist die Notbremse (Text erst nach Freigabe).
 
 1. Beim Hoster ein Postfach für den Absender anlegen, z. B. `abo@<domain>`.
 2. In der `.env` die Werte unter „E-Mail-Abo“ aus `.env.example` eintragen, den Schlüssel einmal mit

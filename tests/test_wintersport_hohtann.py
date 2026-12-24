@@ -187,6 +187,14 @@ def test_d19_veraltete_zweite_quelle_springt_nicht_ein(session):
 
 
 @pytest.mark.req("D19", ak=13)
+@pytest.mark.parametrize("stand, erwartet", [(JETZT - timedelta(days=9), "geschlossen"), (JETZT - timedelta(days=300), "unbekannt")])
+def test_d19_geschlossen_aus_diesem_winter_springt_weiter_ein(session, stand, erwartet):
+    """Fischbachau: Der Landkreis meldete am 03.12. geschlossen; das gilt auch nach sieben Tagen noch."""
+    zwei(session, "unbekannt", "geschlossen", km=0, stand=stand)
+    assert zeige(session)["status"] == erwartet
+
+
+@pytest.mark.req("D19", ak=13)
 def test_d19_einspringende_quelle_bestaetigt_sich_nicht_selbst(session):
     """Offen ohne Beleg bei 0 cm bleibt fraglich, auch wenn die Meldung aus der zweiten Quelle kommt."""
     _, _, arena = zwei(session, "unbekannt", "offen", schnee=0.0)

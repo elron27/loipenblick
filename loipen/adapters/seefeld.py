@@ -5,6 +5,7 @@ Befund des Schnappschusses vom 13.11.2026 (tests/fixtures/seefeld/2026-11-13/loi
   Scharnitz und Reith, je Gruppe eine h2-Ueberschrift und darunter Zeilen mit Status ("Geöffnet",
   "Geschlossen"), Name mit Link auf die Tourenseite, Stil-Symbolen (klassisch, skating),
   Schwierigkeit und "gespurt / gesamt" ("0 m / 2,80 km").
+- "Nur Skatingspur geöffnet" (23.12.2026, C10 und C11): offen fuer Skating, geschlossen fuer klassisch.
 - Genauer als tirol.at sind die gespurten Kilometer. Ein Praeparierdatum und Koordinaten gibt es
   nicht; die Lage uebernimmt der Generator von der passenden tirol.at-Loipe (D18).
 - Die Klassen sind CSS-Module mit wechselndem Vorsatz ("-ECo6W_state"); gesucht wird daher nur nach
@@ -21,8 +22,9 @@ from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_zahl
-from loipen.models import Technik
+from loipen.models import Status, Technik
 
+NUR_SPUR = re.compile(r"nur (skating|klassisch)\w*(?: spur)? geöffnet", re.I)
 ENDET = "contains(concat(@class, ' '), '{0} ')"
 
 
@@ -78,6 +80,11 @@ class SeefeldAdapter:
                           gruppen.get(gruppe, config["default_gebiet"]))
             d = LoipenDaten(source_key=key, name=name, source_url=urljoin(url, href), gebiet_slug=gebiet)
             d.status, bekannt = normiere_zustand(roh)
+            if nur := NUR_SPUR.fullmatch(roh):
+                skating_offen = nur.group(1).lower() == "skating"
+                d.status, bekannt = Status.OFFEN, True
+                d.status_skating = Status.OFFEN if skating_offen else Status.GESCHLOSSEN
+                d.status_klassisch = Status.GESCHLOSSEN if skating_offen else Status.OFFEN
             if not bekannt:
                 d.unbekannte_begriffe.append(("status", roh))
             d.status_rohtext = roh

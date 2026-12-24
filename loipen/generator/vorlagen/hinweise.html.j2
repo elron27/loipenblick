@@ -13,7 +13,7 @@
   <li><strong>Offen</strong> (grün) und <strong>Eingeschränkt</strong> (gelb): Der Betreiber meldet die Loipe befahrbar, und nichts spricht dagegen.</li>
   <li><strong>Geschlossen</strong> (rot): Der Betreiber meldet sie geschlossen. Oder er meldet nichts, und die Station misst höchstens 5 cm Schnee oder es werden 10 °C und mehr. Den Grund nennen wir immer dazu.</li>
   <li><strong>Fraglich</strong> (grau): Der Betreiber meldet offen, aber die Station misst keinen Schnee oder die Meldung ist älter als eine Woche. Die Loipe kann offen sein, wir sind uns aber nicht sicher.</li>
-  <li><strong>Unbekannt</strong> (grau): Der Betreiber meldet nichts, und unsere Daten sagen nichts anderes.</li>
+  <li><strong>Unbekannt</strong> (grau): Der Betreiber meldet nichts oder hat seine Meldung vom letzten Winter nicht erneuert, und unsere Daten sagen nichts anderes.</li>
 </ul>
 <p>Ist eine Loipe grau und gibt es im Gebiet eine Webcam mit Blick auf Talboden oder Loipe, werten wir mittags deren Bild aus: Wir zählen, wie viel vom Boden hell und farblos ist, und schreiben „Schnee laut Webcam“, „wenig Schnee laut Webcam“ oder „kein Schnee laut Webcam“ dazu. Das ist nur ein Hinweis, der Zustand ändert sich dadurch nicht. Das Bild speichern und zeigen wir nicht, der Link führt zur Webcam.</p>
 <p>Für Benachrichtigungen zählen nur Offen und Eingeschränkt. Siehst du vor Ort etwas anderes, hilft uns „Angabe falsch? Melden“.</p>
@@ -25,7 +25,7 @@
 <p class="fine">Der Beitrag ist freiwillig und geht an den Betreiber als Privatperson. Er begründet keine Gegenleistung, keinen Anspruch auf bestimmte Funktionen oder Daten und keine Mitgliedschaft. Eine Spendenquittung ist nicht möglich, weil Loipenblick keine gemeinnützige Organisation ist. Der Link führt zu {{ spenden.anbieter }}; dort gelten dessen Bedingungen und Datenschutzerklärung.</p>
 
 {% endif %}{% if meldungen %}<h2 id="regeln-meldungen">Regeln für Meldungen von Langläufern</h2>
-<p>Meldungen von Langläufern sind eigene Beobachtungen von Besuchern. Wir prüfen sie nicht vorab. Der angezeigte Status jeder Loipe kommt weiter nur von der Quelle, eine Meldung ändert ihn nie.</p>
+<p>Meldungen von Langläufern sind eigene Beobachtungen von Besuchern. {% if meldungen_vorab %}Texte zeigen wir erst, nachdem wir sie gelesen haben.{% else %}Sie erscheinen sofort, wir sehen sie erst danach durch.{% endif %} Mit dem Häkchen „Ich halte die Regeln ein“ sagst du diese Regeln zu. Der angezeigte Status jeder Loipe kommt weiter nur von der Quelle, eine Meldung ändert ihn nie.</p>
 <ul class="text-liste">
   <li><strong>Nur zum Zustand der Loipe:</strong> Spur, Schnee, Hindernisse, Sperrungen, die du selbst gesehen hast.</li>
   <li><strong>Keine Personen:</strong> keine Namen, Kennzeichen, Beschreibungen von Menschen und keine Kontaktdaten.</li>

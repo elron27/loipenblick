@@ -130,7 +130,9 @@ SEITEN_QUELLEN = {
     # Listen vom 13.11. (mit Laenge, Stil je Eintrag; 12 offene Loipen), Detailseiten vom 12.11.
     "tirol": {TIROL_LISTE: "2026-11-13/loipen.html",
               f"{TIROL_LISTE}?addressbaseOpened%5B209%5D%5B%5D=OPEN": "2026-11-13/loipen_offen.html",
-              f"{TIROL_LISTE}?addressbaseOpened%5B209%5D%5B0%5D=OPEN&listpos=2": "2026-11-13/loipen_offen_listpos2.html"},
+              f"{TIROL_LISTE}?addressbaseOpened%5B209%5D%5B0%5D=OPEN&listpos=2": "2026-11-13/loipen_offen_listpos2.html",
+              f"{TIROL_LISTE}?addressbaseOpened%5B209%5D%5B%5D=PARTIALLY_OPEN": "2026-11-13/loipen_teilweise_abgeleitet.html",
+              f"{TIROL_LISTE}?addressbaseOpened%5B209%5D%5B%5D=CLOSED": "2026-11-13/loipen_geschlossen_abgeleitet.html"},
     "kitzbueheler-alpen": {"de/bri/aktuelles/loipen-status.html": "2026-11-12/bri.html"},
     "langlaufdorf": {"": "2026-11-12/index.html"},
     **{k: {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-11-13/loipenmanager.json"}

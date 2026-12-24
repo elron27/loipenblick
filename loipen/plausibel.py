@@ -50,6 +50,19 @@ def winterbeginn(jetzt: datetime) -> datetime:
     return datetime(jetzt.year if jetzt.month >= 7 else jetzt.year - 1, 11, 1, tzinfo=BERLIN)
 
 
+AENDERT_AB_LOIPEN = 2  # AK 14: so viele Loipen der Quelle im Gebiet muessen seit dem 1. November umgestellt sein
+SAISON_MONATE = (12, 1, 2, 3, 4)  # AK 14: davor ist "geschlossen" vom Fruehjahr plausibel, die Saison hat nicht begonnen
+
+
+def geschlossen_vom_vorwinter(status: str, stand: datetime | None, jetzt: datetime, geaendert_im_winter: int) -> bool:
+    """AK 14 (23.12.2026): Ein "geschlossen", das seit dem letzten Winter niemand angefasst hat, sagt nichts ueber heute.
+    Abgleich Open Data Hub gegen Dolomiti NordicSki am 23.12.2026: Hat der Verein in diesem Winter hoechstens eine Loipe
+    umgestellt, waren 10 von 20 solchen Meldungen falsch (Toblach, Innichen), bei Vereinen mit mindestens drei 3 von 19.
+    geaendert_im_winter: Loipen derselben Quelle im Gebiet mit einem Stand ab dem 1. November."""
+    return (status == Status.GESCHLOSSEN.value and stand is not None and jetzt.astimezone(BERLIN).month in SAISON_MONATE
+            and stand < winterbeginn(jetzt.astimezone(BERLIN)) and geaendert_im_winter < AENDERT_AB_LOIPEN)
+
+
 def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None, bis_cm: float = 0) -> str | None:
     """bis_cm: so viel Schnee darf hoechstens liegen. Ohne Angabe zaehlt nur 0 cm ohne Neuschnee."""
     messtag = schnee.get("messtag")
@@ -110,6 +123,8 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     return ergebnis
 
 
+# Hinweis, den der Abruf speichert, wenn eine Quelle offen meldet, es aber nicht belegt (config.offen_beleg pflicht)
+OFFEN_OHNE_BELEG = "Die Quelle meldet offen, belegt es aber nicht (kein aktueller Stand, keine Schneehöhe)"
 SPUREN_AB_CM = 5  # AK 9: bis zu dieser Schneehoehe gilt eine Loipe ohne Meldung als geschlossen (Stefan 23.12.2026)
 WARM_AB_GRAD = 10  # AK 9: ab dieser Tageshoechsttemperatur gilt eine Loipe ohne Meldung als geschlossen (einstellbar)
 WARM_SCHNEE_BIS_CM = 30  # AK 9: liegen an der Station mehr, uebersteht die Loipe einen warmen Tag

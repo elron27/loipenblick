@@ -8,6 +8,7 @@ gleich wieder, damit man sieht, ob die Nachricht von GitHub ankommt.
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -88,13 +89,22 @@ def main() -> int:
     ap.add_argument("--repo", default="elron27/loipenblick")
     ap.add_argument("--an", default="elron27")
     ap.add_argument("--test", action="store_true")
+    # Ein GitHub-Rechner erreicht die Seite manchmal allein nicht: dann noch nicht melden, sondern
+    # den Workflow auf einem zweiten Rechner nachsehen lassen
+    ap.add_argument("--erstpruefung", action="store_true")
     a = ap.parse_args()
     if a.test:
         probe(a.repo, a.an)
         print("Probe-Issue angelegt und geschlossen")
         return 0
     jetzt = datetime.now(ZoneInfo("Europe/Berlin"))
-    probleme, beurteilbar = aw.pruefe(lade_daten(a.seite), jetzt, lade_bekannte())
+    daten = lade_daten(a.seite)
+    if daten is None and a.erstpruefung:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("nachpruefen=true\n")
+        print("Seite nicht erreichbar: ein zweiter Rechner prueft nach")
+        return 0
+    probleme, beurteilbar = aw.pruefe(daten, jetzt, lade_bekannte())
     for p in probleme:
         print(p.text)
     print(melde(a.repo, a.an, probleme, beurteilbar))

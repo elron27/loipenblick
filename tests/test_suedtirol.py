@@ -5,6 +5,7 @@ Schnappschuesse vom 13.11.2026 (Workflow Schnappschuss, Runde 9):
   (173 Loipen, im November alle geschlossen oder "nicht bekannt"); js_trails.js zeigt, dass der
   Regionsfilter nur im Browser wirkt (?region= liefert dieselbe Seite).
 - tests/fixtures/opendatahub/2026-11-13/loipen.json: 272 Loipen aus dem Open Data Hub (CC0).
+Schnappschuesse vom 23.12.2026, in der Saison (beide gekuerzt: nur die Tabelle bzw. die gelesenen Felder).
 """
 
 import json
@@ -25,6 +26,8 @@ from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
 
 JETZT = datetime(2026, 11, 13, 12, 0, tzinfo=ZoneInfo("Europe/Berlin"))
 DNS_SEITE = FIXTURES / "dolomiti-nordicski/2026-11-13/loipen-de.html"
+DNS_WINTER = FIXTURES / "dolomiti-nordicski/2026-12-23/loipen-de.html"
+ODH_WINTER = FIXTURES / "opendatahub/2026-12-23/loipen.json"
 ODH_DATEI = FIXTURES / "opendatahub/2026-11-13/loipen.json"
 ODH_PFAD = next(iter(SEITEN_QUELLEN["opendatahub"]))
 DNS_PFAD = next(iter(SEITEN_QUELLEN["dolomiti-nordicski"]))
@@ -139,6 +142,18 @@ def test_p23_osttirol_bleibt_bei_tirol_at_und_unbekannte_orte_werden_gemeldet():
     assert erg.warnungen and "Neue Loipe Irgendwo" in erg.warnungen[0] and "gebiet_map" in erg.warnungen[0]
 
 
+@pytest.mark.req("P23", ak=3)
+def test_p23_umbenannte_loipen_im_dezember_haben_ein_gebiet():
+    """23.12.2026: Das Biathlonzentrum Antholz heisst dort jetzt "Südtirol Olympic Arena Alto Adige"; sieben Loipen
+    hatten dadurch kein Gebiet und waeren von der Seite verschwunden."""
+    erg, _ = dns(ersetze=DNS_WINTER.read_text(encoding="utf-8"))
+    assert not erg.warnungen
+    nach = {d.name: d.gebiet_slug for d in erg.loipen}
+    assert {n for n in nach if n.endswith("Loipe Biathlonzentrum")} == {f"{n}B Loipe Biathlonzentrum" for n in (1, 2, 4, 5)}
+    assert nach["3B Loipe Biathlonzentrum: WM 2020"] == nach["6 Verbindungsstück Seeloipe"] == "antholz"
+    assert nach["11 Verbindungsloipe Saltria - Monte Pana"] == "seiser-alm"
+
+
 def test_p23_seitenaufbau_geaendert_ist_ein_fehler():
     with pytest.raises(ValueError, match="table-trails"):
         dns(ersetze="<html><body>Wartung</body></html>")
@@ -231,15 +246,59 @@ def test_p24_loipennummern_trennen_varianten():
     assert gleich(f, h) and not gleich(f, g)
 
 
-@pytest.fixture
-def suedtirol_site(session, tmp_path) -> Path:
+@pytest.mark.req("P24", ak=5)
+def test_p24_gleicher_ausfuehrlicher_name_mit_anderer_nummer_ist_dieselbe_loipe():
+    """Gsieser Tal, 23.12.2026: Dolomiti NordicSki und Open Data Hub nummerieren dieselben Teilstuecke verschieden."""
+    def g(name, quelle):
+        return _e(1, name, quelle, 2, "gsies", "Gsies", *((None, None) if quelle == "dns" else (46.77, 12.2)))
+    a = g("05 Teilstück Gsiesertal Loipe: Binta Pub – Hotel Tyrol", "dns")
+    assert gleich(a, g("01/3 Teilstück Gsiesertal Loipe: Binta Pub – Hotel Tyrol", "odh"))
+    hin, rueck = "Brückenwirt – Untersinnerhof", "Untersinnerhof – Brückenwirt"
+    assert not gleich(g(f"03 Teilstück Gsiesertal Loipe: {hin}", "dns"), g(f"01/12 Teilstück Gsiesertal Loipe: {rueck}", "odh"))
+    # kurze Namen und Namen ohne "von Ort zu Ort": die Nummer entscheidet weiter
+    assert not gleich(g("Panoramaloipe Runde 1 blau", "dns"), g("Panoramaloipe Runde 2 blau", "odh"))
+    assert not gleich(g("1B Loipe Biathlonzentrum", "dns"), g("Loipe Biathlonzentrum 2B", "odh"))
+    assert not gleich(g("13 Innichen Sessellift Haunold - Richtung Toblach (Wald)", "dns"),
+                      g("13a Innichen Sessellift Haunold - Richtung Toblach (Wiese)", "odh"))
+
+
+def baue_site(session, ziel: Path, jetzt: datetime, seiten: dict) -> Path:
     s = sources()
     s["quellen"] = [q for q in s["quellen"] if q["key"] in ("dolomiti-nordicski", "opendatahub")]
     abgleichen(session, s, gebiete_yaml())
     for q in session.scalars(select(Quelle)):
-        rufe_quelle_ab(session, q, FixtureFetcher(q.key, q.base_url, seiten=SEITEN_QUELLEN[q.key]), JETZT)
-    generator.erzeuge(session, tmp_path, JETZT)
-    return tmp_path
+        rufe_quelle_ab(session, q, FixtureFetcher(q.key, q.base_url, seiten=seiten[q.key]), jetzt)
+    generator.erzeuge(session, ziel, jetzt)
+    return ziel
+
+
+@pytest.fixture
+def suedtirol_site(session, tmp_path) -> Path:
+    return baue_site(session, tmp_path, JETZT, SEITEN_QUELLEN)
+
+
+@pytest.mark.req("D19", ak=14)
+@pytest.mark.req("P24", ak=5)
+def test_d19_suedtirol_im_dezember_ohne_falsches_geschlossen(session, tmp_path):
+    """Mock: keine; Regeln gegen die echten Antworten vom 23.12.2026. Ohne Schneemessungen (IT) bleiben alte Meldungen grau."""
+    jetzt = datetime(2026, 12, 23, 22, 35, tzinfo=ZoneInfo("Europe/Berlin"))
+    site = baue_site(session, tmp_path, jetzt, {
+        "dolomiti-nordicski": {DNS_PFAD: "2026-12-23/loipen-de.html"}, "opendatahub": {ODH_PFAD: "2026-12-23/loipen.json"}})
+    loipen = [l for r in _lies(site, "daten.json")["regionen"] for g in _lies(site, r["datei"])["gebiete"]
+              for l in [{**l, "gebiet_slug": g["slug"]} for l in g["loipen"]]]
+    nach = {(l["gebiet_slug"], l["name"]): l for l in loipen}
+    # seit dem 05.03.2026 nicht angefasst, der Verein hat in diesem Winter nur eine Loipe umgestellt
+    erl = nach[("gossensass", "Pflerschtal Rundloipe Erl")]
+    assert erl["status"] == "unbekannt" and erl["hinweis_titel"] == "Geschlossen gemeldet seit dem 05.03.2026"
+    # die alte Meldung des Open Data Hub steht auch nicht als "meldet dagegen geschlossen" bei der offenen Loipe
+    nacht = nach[("toblach", "01 Toblacher Nachtloipe")]
+    assert nacht["status"] == "offen" and [a["status"] for a in nacht["auch_bei"]] == ["unbekannt"]
+    # Alta Badia und Eggental stellen in diesem Winter um; ihre Ortsseiten nannten am 23.12.2026 denselben Zustand
+    assert nach[("alta-badia", "Loipe San Cassiano - Saré")]["status"] == "geschlossen"
+    assert nach[("deutschnofen-welschnofen", "Wölflrunde")]["status"] == "geschlossen"
+    # Gsieser Tal: jedes Teilstueck nur einmal, mit dem Zustand von Dolomiti NordicSki
+    binta = [l for l in loipen if "Binta Pub – Hotel Tyrol" in l["name"]]
+    assert [l["status"] for l in binta] == ["offen"] and [a["name"][:4] for a in binta[0]["auch_bei"]] == ["01/3"]
 
 
 def _lies(site: Path, rel: str):

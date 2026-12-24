@@ -29,7 +29,9 @@ ZIELE = {"l:1": "Ringseeloipe (Tegernsee)", "l:2": "Suttenrunde (Tegernsee)", "l
          "g:tegernsee": "Alle Loipen im Gebiet Tegernsee", "g:kreuth": "Alle Loipen im Gebiet Kreuth"}
 MELDEZIELE = {"l:1": "tegernsee", "l:2": "tegernsee", "l:9": "kreuth", "g:tegernsee": "tegernsee", "g:kreuth": "kreuth"}
 JSON = {"Accept": "application/json"}
-GUT = {"ziel": "l:1", "wann": "jetzt", "spur": "frisch", "schnee": "griffig", "text": "Klassisch top", "dauer": "5000"}
+GUT = {"ziel": "l:1", "wann": "jetzt", "spur": "frisch", "schnee": "griffig", "text": "Klassisch top", "dauer": "5000",
+       "regeln": "1"}
+PASSWORT = "nur-fuer-den-test-1"
 
 
 def _freier_port() -> int:
@@ -93,7 +95,7 @@ class Webspace:
 
 
 @contextmanager
-def webspace_starten(tmp_path: Path, aktiv=True, vorab=False, stunden=72, ntfy_status=200):
+def webspace_starten(tmp_path: Path, aktiv=True, vorab=False, stunden=72, ntfy_status=200, passwort=""):
     wurzel = tmp_path / "site"
     shutil.copytree(PHP, wurzel / "abo")
     port = _freier_port()
@@ -107,6 +109,10 @@ def webspace_starten(tmp_path: Path, aktiv=True, vorab=False, stunden=72, ntfy_s
              "meldungen_aktiv": "1" if aktiv else "0", "meldungen_vorab": "1" if vorab else "0",
              "meldungen_stunden": str(stunden), "meldungen_ntfy": f"http://127.0.0.1:{ntfy.server_port}/stefan-geheim",
              "meldungen_ntfy_token": ""}
+    if passwort:
+        salz = "ab" * 16
+        einst |= {"pruefen_salz": salz, "pruefen_runden": "1000",
+                  "pruefen_pbkdf2": hashlib.pbkdf2_hmac("sha256", passwort.encode(), salz.encode(), 1000).hex()}
     (wurzel / "abo" / "einstellungen.php").write_text(php_array(einst))
     (wurzel / "abo" / "ziele.php").write_text(php_array(ZIELE))
     (wurzel / "abo" / "meldeziele.php").write_text(php_array(MELDEZIELE))
@@ -156,7 +162,7 @@ def test_m2_gueltige_meldung_wird_gespeichert_und_sofort_geliefert(ws):
     assert len(gespeichert) == 1
     m = gespeichert[0]
     assert {m["ziel"], m["gebiet"], m["wann"], m["spur"], m["schnee"]} == {"l:1", "tegernsee", "jetzt", "frisch", "griffig"}
-    assert len(m["id"]) == 16 and m["a"] and "127.0.0.1" not in json.dumps(m)
+    assert len(m["id"]) == 16 and "a" not in m and "127.0.0.1" not in json.dumps(m)
     liste = ws.liste().json()["meldungen"]
     assert [x["id"] for x in liste] == [m["id"]]
 
@@ -189,7 +195,8 @@ def test_m2_stundensperre_je_anschluss_nur_als_hash(ws):
     limits = (ws.wurzel / "abo" / "daten" / "limits.php").read_text()
     assert "127.0.0" not in limits
     # Tagesschluessel: der Hash eines Anschlusses ist morgen ein anderer
-    heute = ws.daten()[0]["a"]
+    ws.beanstanden(ws.daten()[0]["id"], von="127.0.0.2")
+    heute = ws.daten()[0]["b"][0]["a"]
     morgen = subprocess.run(["php", "-r", f"require '{ws.wurzel}/abo/_meldungen.php'; $_SERVER['REMOTE_ADDR']='127.0.0.2';"
                              " echo substr(abo_hmac('anschluss', gmdate('Y-m-d', time()+86400) . '|127.0.0.2'), 0, 24);"],
                             capture_output=True, text=True, check=True).stdout
@@ -373,6 +380,54 @@ def test_m9_vorab_freigabe(tmp_path):
         assert ws.client().post("/abo/moderation.php", data=q).status_code == 200
         m = ws.liste().json()["meldungen"]
         assert len(m) == 1 and m[0]["text"] == "Klassisch top" and m[0]["text_offen"] is False
+
+
+@pytest.mark.req("M9", ak=2)
+def test_m9_ohne_vorab_freigabe_text_sofort_ohne_mail(ws):
+    r = ws.melden().json()
+    assert r["text"] == "Sie ist jetzt für alle sichtbar." and r["meldung"]["text"] == "Klassisch top"
+    d = ws.liste(von="127.0.0.2").json()
+    assert d["vorab"] is False and d["meldungen"][0]["text"] == "Klassisch top"
+    assert ws.mail_liste() == [] and "Ist schon sichtbar" in ws.ntfy[0]["text"]
+
+
+@pytest.mark.req("M9", ak=2)
+def test_m9_text_von_vor_dem_umschalten_wartet_weiter(ws):
+    """Texte, die unter der Vorab-Freigabe geschrieben wurden, erscheinen nicht von selbst."""
+    ws.melden(text="alt")
+    daten = ws.daten()
+    daten[0]["frei"] = False
+    ws.daten_schreiben(daten)
+    m = ws.liste().json()["meldungen"][0]
+    assert m["text"] == "" and m["text_offen"] is True
+
+
+@pytest.mark.req("M9", ak=2)
+def test_m9_notbremse_blendet_auch_schon_sichtbare_texte_aus(ws):
+    """Beim Einschalten warten alle Texte, die der Betreiber nicht selbst freigegeben hat."""
+    ws.melden(text="ungeprüft")
+    ws.melden(text="freigegeben", von="127.0.0.2")
+    daten = ws.daten()
+    assert daten[0]["frei"] == "auto"
+    daten[1]["frei"] = True
+    ws.daten_schreiben(daten)
+    datei = ws.wurzel / "abo" / "einstellungen.php"
+    alt = datei.read_text()
+    neu = alt.replace("'meldungen_vorab' => '0'", "'meldungen_vorab' => '1'")
+    assert neu != alt
+    datei.write_text(neu)
+    ende = time.time() + 5  # PHP sieht geaenderte Dateien erst nach 2 s (opcache)
+    while not (d := ws.liste().json())["vorab"] and time.time() < ende:
+        time.sleep(0.1)
+    assert {m["text"] for m in d["meldungen"]} == {"", "freigegeben"}
+
+
+@pytest.mark.req("M2", ak=6)
+@pytest.mark.parametrize("wert", ["", "0", "on"])
+def test_m2_ohne_haekchen_bei_den_regeln_abgelehnt(ws, wert):
+    r = ws.melden(regeln=wert)
+    assert r.status_code == 400 and "Regeln" in r.json()["titel"]
+    assert not (ws.wurzel / "abo" / "daten" / "langlauf_meldungen.php").exists()
 
 
 def test_technik_nur_bekannte_werte(ws):

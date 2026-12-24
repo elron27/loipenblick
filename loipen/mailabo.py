@@ -166,10 +166,10 @@ def uebernimm(session: Session, eintraege: list[dict]) -> Abgleich:
                 ergebnis.langlauf += 1
             if e.get("loeschlink"):
                 ergebnis.langlauf_push.append(e)
-        elif typ == "langlauf_meldung_entfernt":
+        elif typ in ("langlauf_meldung_entfernt", "langlauf_meldung_zurueck"):
             m = session.get(LanglaufMeldung, str(e.get("id", "")))
             if m is not None:
-                m.entfernt = True  # M8 AK 3
+                m.entfernt = typ == "langlauf_meldung_entfernt"  # M8 AK 3; zurueck: Loeschen in der Uebersicht zurueckgenommen
                 session.flush()
     return ergebnis
 

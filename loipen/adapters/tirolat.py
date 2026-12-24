@@ -4,8 +4,11 @@ Befund der Schnappschuesse vom 12.11.2026 (tests/fixtures/tirol/2026-11-12/):
 - Die Loipenliste enthaelt im Attribut data-markers eine JSON-Liste aller Tiroler Loipen
   (Name, Koordinate, Kennung addressbase_<n>). Ein Abruf reicht fuer ganz Tirol.
 - Mit dem Filter addressbaseOpened=OPEN enthaelt dieselbe Liste nur die geoeffneten Loipen.
-  tirol.at kennt nur geoeffnet/gesperrt und kein Praeparierdatum (Blindspot 1): eine Loipe, die
-  nicht als geoeffnet gemeldet ist, gilt als geschlossen; das Datum bleibt leer (U30).
+  tirol.at nennt kein Praeparierdatum (Blindspot 1), das Datum bleibt leer (U30).
+- Der Filter kennt drei Werte (Schnappschuesse vom 23.12.2026): OPEN 180, PARTIALLY_OPEN 17 ("Teilweise
+  geöffnet") und CLOSED 360 Loipen, ohne Ueberschneidung und passend zu den Detailseiten. Rund 75 Eintraege
+  stehen in keiner der drei Listen: Fuer sie nennt tirol.at keinen Zustand, sie gelten als unbekannt. Bis
+  dahin wurde nur OPEN gelesen und alles andere als geschlossen gezeigt, auch die teilweise geoeffneten.
 - Laenge, Schwierigkeit, Stile, Beleuchtung, Startpunkt und Tourismusverband stehen nur auf der
   Detailseite. Je Lauf werden hoechstens config["details_pro_lauf"] Detailseiten im Wechsel
   abgerufen; Stammdaten bleiben in der Datenbank, bis eine neue Seite sie aendert.
@@ -50,9 +53,13 @@ log = logging.getLogger("loipen.adapters.tirolat")
 LISTE = "/aktivitaeten/sport/langlaufen/loipen"
 TOTE_DETAILS_TAGE = 7
 OFFEN_FILTER = "addressbaseOpened%5B209%5D%5B%5D=OPEN"
+TEIL_FILTER = "addressbaseOpened%5B209%5D%5B%5D=PARTIALLY_OPEN"
+ZU_FILTER = "addressbaseOpened%5B209%5D%5B%5D=CLOSED"
 # Eintraege der Karte, die keine Loipen sind (Skischulen, Verleih, Geschaefte)
 # Zeigt die gefilterte Liste praktisch alles, wirkt der Filter nicht mehr: dann waeren alle Loipen faelschlich "offen"
 FILTER_VERDACHT_AB, FILTER_VERDACHT_ANTEIL = 20, 0.98
+# Stehen so viele Loipen zugleich in zwei der Listen (offen, teilweise, geschlossen), wirkt ein Filter nicht mehr
+FILTER_DOPPELT_MAX = 5
 KEINE_LOIPE = re.compile(r"schule|rental|store|verleih|shop|sport mit style", re.I)
 
 TECHNIK = {
@@ -178,7 +185,8 @@ def gespeicherte_verlaeufe(pfad: str) -> dict[str, list]:
 def parse_detail(seite: str) -> dict:
     """Felder einer Detailseite. Fehlt ein Feld, fehlt der Schluessel."""
     d: dict = {}
-    if m := re.search(r"data-openinghours-text>([^<]*)<", seite):
+    # "Heute geöffnet" gehoert zu einem Gastbetrieb, den die Seite unten empfiehlt, nicht zur Loipe (Mieming, 23.12.2026)
+    if (m := re.search(r"data-openinghours-text>([^<]*)<", seite)) and not _text(m.group(1)).startswith("Heute"):
         d["status"] = _text(m.group(1))
     if m := re.search(r'Schwierigkeitsgrad:</span>([^<]*)<', seite):
         d["schwierigkeit"] = _text(m.group(1))
@@ -266,29 +274,36 @@ class TirolAtAdapter:
         liste_url = basis + config.get("liste_pfad", LISTE)
         liste = fetcher.get(liste_url)
         offen_seite = fetcher.get(f"{liste_url}?{config.get('offen_filter', OFFEN_FILTER)}")
+        teil_seite = fetcher.get(f"{liste_url}?{config.get('teil_filter', TEIL_FILTER)}")
+        zu_seite = fetcher.get(f"{liste_url}?{config.get('zu_filter', ZU_FILTER)}")
         alle = marker(liste)
-        offen = {m["ident"] for m in marker(offen_seite)}
+        offen, teil, zu = ({m["ident"] for m in marker(s)} for s in (offen_seite, teil_seite, zu_seite))
         kennungen = {m["ident"] for m in alle if m.get("ident")}
+        doppelt = len(offen & teil | offen & zu | teil & zu)
+        # Stehen alle Loipen unter "geschlossen", obwohl einige offen sind, wirkt dieser Filter nicht (auch bei wenigen offenen)
         filter_defekt = (len(kennungen) >= FILTER_VERDACHT_AB
-                         and len(offen & kennungen) >= FILTER_VERDACHT_ANTEIL * len(kennungen))
+                         and (len((offen | teil) & kennungen) >= FILTER_VERDACHT_ANTEIL * len(kennungen)
+                              or doppelt > FILTER_DOPPELT_MAX or (bool(offen | teil) and kennungen <= zu)))
         if filter_defekt:
             ergebnis.vollstaendig = False  # B28: der letzte bekannte Zustand bleibt stehen
             ergebnis.warnungen.append(
-                f"Filter für geöffnete Loipen wirkt nicht ({len(offen & kennungen)} von {len(kennungen)} offen), "
-                "Status nicht übernommen")
+                f"Filter nach Zustand wirkt nicht ({len((offen | teil) & kennungen)} von {len(kennungen)} offen "
+                f"oder teilweise offen, {doppelt} in zwei Listen), Status nicht übernommen")
         # Listeneintraege: erste Seite der Gesamtliste und alle Seiten der geoeffneten Loipen
-        aus_liste = {**listen_daten(liste), **listen_daten(offen_seite)}
-        seite, weitere = offen_seite, int(config.get("offen_seiten_max", 20)) - 1
-        while weitere > 0 and (naechste := naechste_seite(seite)):
-            weitere -= 1
-            try:
-                seite = fetcher.get(naechste)
-            except Exception as e:  # fehlt eine Folgeseite, bleiben die Daten der ersten
-                ergebnis.warnungen.append(f"Liste der geöffneten Loipen: {naechste} nicht lesbar ({type(e).__name__})")
-                break
-            for k, v in listen_daten(seite).items():
-                aus_liste.setdefault(k, v)
-        bekannte_pfade = {**listen_pfade(liste), **listen_pfade(offen_seite), **(config.get("slugs") or {})}
+        aus_liste = {**listen_daten(liste), **listen_daten(zu_seite), **listen_daten(teil_seite), **listen_daten(offen_seite)}
+        weitere = int(config.get("offen_seiten_max", 20)) - 1
+        for art, seite in (("geöffneten", offen_seite), ("teilweise geöffneten", teil_seite)):
+            while weitere > 0 and (naechste := naechste_seite(seite)):
+                weitere -= 1
+                try:
+                    seite = fetcher.get(naechste)
+                except Exception as e:  # fehlt eine Folgeseite, bleiben die Daten der ersten
+                    ergebnis.warnungen.append(f"Liste der {art} Loipen: {naechste} nicht lesbar ({type(e).__name__})")
+                    break
+                for k, v in listen_daten(seite).items():
+                    aus_liste.setdefault(k, v)
+        bekannte_pfade = {**listen_pfade(liste), **listen_pfade(zu_seite), **listen_pfade(teil_seite), **listen_pfade(offen_seite),
+                          **(config.get("slugs") or {})}
 
         punkte = {s: tuple(p) for s, p in (config.get("gebiet_punkte") or {}).items()}
         erlaubt = [s for s in config.get("gebiete", []) if s in punkte]
@@ -319,11 +334,16 @@ class TirolAtAdapter:
             url = f"{basis}{config.get('liste_pfad', LISTE)}/{pfad}"
             d = LoipenDaten(source_key=m["ident"], name=m["title"], source_url=url, gebiet_slug=gebiet)
             d.lat, d.lon = float(m["latlng"][0]), float(m["latlng"][1])
-            ist_offen = m["ident"] in offen
-            d.status = Status.OFFEN if ist_offen else Status.GESCHLOSSEN
-            d.status_rohtext = "tirol.at: geöffnet" if ist_offen else "tirol.at: nicht als geöffnet gemeldet"
+            if m["ident"] in offen:
+                d.status, d.status_rohtext = Status.OFFEN, "tirol.at: geöffnet"
+            elif m["ident"] in teil:
+                d.status, d.status_rohtext = Status.EINGESCHRAENKT, "tirol.at: teilweise geöffnet"
+            elif m["ident"] in zu:
+                d.status, d.status_rohtext = Status.GESCHLOSSEN, "tirol.at: geschlossen"
+            else:
+                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: kein Zustand angegeben"
             if filter_defekt:
-                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter für geöffnete Loipen wirkt nicht"
+                d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter nach Zustand wirkt nicht"
             self._liste(d, aus_liste.get(m["ident"]))
             if config.get("verlauf_datei") and (v := gespeicherte_verlaeufe(config["verlauf_datei"]).get(m["ident"])):
                 d.verlauf = [tuple(p) for p in v]

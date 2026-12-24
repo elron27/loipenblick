@@ -599,7 +599,9 @@ quellen:
       pfad: /de/regionen/alta-badia/geoeffnete-loipen/2.html
       default_gebiet: toblach
       # gleiche Loipe, anderer Name als im Open Data Hub (D15)
+      # ab Winter 2026/27 heisst das Biathlonzentrum Antholz dort "Südtirol Olympic Arena Alto Adige"
       namen_ersatz:
+        "Südtirol Olympic Arena Alto Adige": "Biathlonzentrum"
         "Loipe Südtirol Arena": "Loipe Biathlonzentrum"
       # Osttirol: dort fuehrt tirol.at alle Loipen, Dolomiti NordicSki nur die der Mitgliedsorte
       auslassen: [Sillian, Heinfels, Strassen, Villgraten, Tristach, Lavant, Nikolsdorf, Prägraten, Virgen,
@@ -630,6 +632,8 @@ quellen:
         St. Magdalena: gsies
         Antholz: antholz
         Südtirol Arena: antholz
+        Südtirol Olympic Arena: antholz
+        Seeloipe: antholz
         Oberrasen: antholz
         Niederrasen: antholz
         Wildgall: antholz
@@ -653,6 +657,7 @@ quellen:
         Touristenloipe - 12km: comelico
         Übungsloipe 1 km: comelico
         Übungsloipe 1,6 km: comelico
+        Saltria: seiser-alm
 
   - key: opendatahub
     adapter: opendatahub
@@ -2356,7 +2361,7 @@ quellen:
 
   # Kurort Oberwiesenthal (P61, 17.12.2026, Quellen-Durchgang Jonny): oberwiesenthal.de/langlauf zeigt unter
   # "Status der Loipen" 12 Loipen und Skiwanderwege mit geoeffnet/geschlossen (feratel-Shortcode, serverseitig).
-  # Kein Stand und keine gespurten km: wegen offen_beleg pflicht zeigt die Seite "offen" als unbekannt, "geschlossen" bleibt.
+  # Kein Stand und keine gespurten km, die Liste wird aber gepflegt (offen_beleg quelle_belegt, 23.12.2026).
   - key: oberwiesenthal
     adapter: feratel_liste
     name: Kurort Oberwiesenthal (Status der Loipen)
@@ -2370,7 +2375,9 @@ quellen:
     config:
       pfad: /langlauf/
       default_gebiet: oberwiesenthal
-      offen_beleg: pflicht   # Seite nennt weder Stand noch gespurte km
+      # Seite nennt weder Stand noch gespurte km. Ausnahme wie montafon: Betreiber pflegt die Liste nachweislich (2 von 12
+      # Loipen wechselten zwischen 17.12. und 23.12.2026), D19 prueft weiter gegen Schnee und Waerme
+      offen_beleg: quelle_belegt
 
   # Montafon (P62, 17.12.2026, Quellen-Durchgang Jonny): montafon.at zeigt im Akkordeon "Oeffnungsstatus" 37 Loipen mit
   # geoeffnet/geschlossen im HTML. vorarlberg.travel und bregenzerwald.at liefern Loipen nur ueber Outdooractive bzw. ein

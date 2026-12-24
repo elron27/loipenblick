@@ -11,6 +11,7 @@ requirement-type: functional
 acceptance-criteria:
   - Ein Fixture-Test mit einem echten Schnappschuss liest mindestens 5 Loipen aus dem Kufsteinerland mit Name, Status und Länge.
   - Eine weitere Tiroler Region wird nur über sources.yaml zugeschaltet, ohne Codeänderung.
+  - "Der Zustand kommt aus den drei Filterlisten geöffnet, teilweise geöffnet (eingeschränkt) und geschlossen; eine Loipe in keiner der Listen hat keinen Zustand und gilt als unbekannt, nicht als geschlossen (23.12.2026: 17 teilweise geöffnete und 65 Loipen ohne Zustand standen als geschlossen auf der Seite)."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:
