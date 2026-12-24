@@ -1810,7 +1810,8 @@
     46.01384,
     11.03494
    ],
-   "wege": 37
+   "wege": 37,
+   "ort_it": "Viote del Monte Bondone"
   },
   {
    "slug": "osm-val-di-fiemme",
@@ -1829,7 +1830,8 @@
     46.27081,
     11.42317
    ],
-   "wege": 67
+   "wege": 67,
+   "ort_it": "Val di Fiemme"
   },
   {
    "slug": "osm-lavarone-millegrobbe",
@@ -1848,7 +1850,8 @@
     45.93571,
     11.33044
    ],
-   "wege": 21
+   "wege": 21,
+   "ort_it": "Lavarone e Millegrobbe"
   },
   {
    "slug": "osm-passo-san-pellegrino",
@@ -1867,7 +1870,8 @@
     46.37676,
     11.79471
    ],
-   "wege": 24
+   "wege": 24,
+   "ort_it": "Passo San Pellegrino"
   },
   {
    "slug": "osm-rein-in-taufers",
@@ -1886,7 +1890,8 @@
     46.94413,
     12.07626
    ],
-   "wege": 54
+   "wege": 54,
+   "ort_it": "Riva di Tures"
   },
   {
    "slug": "osm-passo-coe",
@@ -1905,7 +1910,8 @@
     45.86595,
     11.23059
    ],
-   "wege": 30
+   "wege": 30,
+   "ort_it": "Passo Coe (Folgaria)"
   },
   {
    "slug": "osm-marcesina",
@@ -1924,7 +1930,8 @@
     45.95959,
     11.63331
    ],
-   "wege": 13
+   "wege": 13,
+   "ort_it": "Marcesina (Valsugana)"
   },
   {
    "slug": "osm-regole-di-malosco",
@@ -1943,7 +1950,8 @@
     46.44114,
     11.17852
    ],
-   "wege": 1
+   "wege": 1,
+   "ort_it": "Regole di Malosco"
   }
  ]
 }
