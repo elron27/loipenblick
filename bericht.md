@@ -1,6 +1,6 @@
 # Datenqualität 2026-12-24
 
-Seite erzeugt 2026-12-24T22:59+01:00, 22 Loipen. **Fehlende echte Werte: 29** (Vortag 1.886).
+Seite erzeugt 2026-12-24T22:59+01:00, 0 Loipen. **Fehlende echte Werte: 0** (Vortag 1.886).
 
 „Quelle nennt keine Angabe“ zählt hier als fehlend. Nicht verlangt: Schwierigkeit und Rundkurs bei Netz-Zeilen, Gespurt/Klassisch/Skating bei Loipen ohne bekannten Status.
 
@@ -8,24 +8,24 @@ Seite erzeugt 2026-12-24T22:59+01:00, 22 Loipen. **Fehlende echte Werte: 29** (V
 
 | Feld | Echt | Keine Angabe | Offen | Anteil echt | Schwelle | Bis zur Schwelle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Parkplatz | 22 | 0 | 0 | 100 % | 95 % | erreicht |
-| Parkplatz: Gebühr oder kostenlos | 13 | 9 | 0 | 59 % | 75 % | 4 |
-| Länge | 22 | 0 | 0 | 100 % | 90 % | erreicht |
-| Gespurt | 22 | 0 | 0 | 100 % | – | – |
-| Klassisch | 22 | 0 | 0 | 100 % | – | – |
-| Skating | 22 | 0 | 0 | 100 % | – | – |
-| Schwierigkeit | 22 | 0 | 0 | 100 % | 75 % | erreicht |
-| Technik | 22 | 0 | 0 | 100 % | 90 % | erreicht |
-| Rundkurs | 21 | 1 | 0 | 95 % | 70 % | erreicht |
-| Flutlicht | 3 | 19 | 0 | 14 % | 75 % | 14 |
+| Parkplatz | 0 | 0 | 0 | – | 95 % | erreicht |
+| Parkplatz: Gebühr oder kostenlos | 0 | 0 | 0 | – | 75 % | erreicht |
+| Länge | 0 | 0 | 0 | – | 90 % | erreicht |
+| Gespurt | 0 | 0 | 0 | – | – | – |
+| Klassisch | 0 | 0 | 0 | – | – | – |
+| Skating | 0 | 0 | 0 | – | – | – |
+| Schwierigkeit | 0 | 0 | 0 | – | 75 % | erreicht |
+| Technik | 0 | 0 | 0 | – | 90 % | erreicht |
+| Rundkurs | 0 | 0 | 0 | – | 70 % | erreicht |
+| Flutlicht | 0 | 0 | 0 | – | 75 % | erreicht |
 
 ## Je Region (Anteil echt)
 
 | Region | Loipen | Fehlend | Parkplatz | Gebühr | Länge | Schwierigkeit | Technik | Rundkurs | Flutlicht |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Schwäbische Alb | 22 | 29 | 100 % | 59 % | 100 % | 100 % | 100 % | 95 % | 14 % |
 | Hochschwarzwald | 0 | 0 | – | – | – | – | – | – | – |
 | Nordschwarzwald | 0 | 0 | – | – | – | – | – | – | – |
+| Schwäbische Alb | 0 | 0 | – | – | – | – | – | – | – |
 | Württembergisches Allgäu | 0 | 0 | – | – | – | – | – | – | – |
 | Alpenwelt Karwendel | 0 | 0 | – | – | – | – | – | – | – |
 | Ammergauer Alpen | 0 | 0 | – | – | – | – | – | – | – |
@@ -126,13 +126,8 @@ Seite erzeugt 2026-12-24T22:59+01:00, 22 Loipen. **Fehlende echte Werte: 29** (V
 
 | Quelle | Loipen | Fehlend | Parkplatz | Gebühr | Länge | Schwierigkeit | Technik | Rundkurs | Flutlicht |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Stadt Muensingen Tourismus (Langlaufloipen) | 22 | 29 | 100 % | 59 % | 100 % | 100 % | 100 % | 95 % | 14 % |
 
-## Gebiets-Arbeitsliste (Top 20 von 4, ganze Liste in arbeitsliste.csv)
+## Gebiets-Arbeitsliste (Top 20 von 0, ganze Liste in arbeitsliste.csv)
 
 | Gebiet | Region | Loipen | Fehlend | kumuliert |
 | --- | --- | ---: | ---: | ---: |
-| Münsingen | schwaebische-alb | 13 | 14 | 48.3 % |
-| Hohenstein (Ödenwaldstetten) | schwaebische-alb | 4 | 8 | 75.9 % |
-| Gomadingen | schwaebische-alb | 3 | 4 | 89.7 % |
-| St. Johann (Alb) | schwaebische-alb | 2 | 3 | 100.0 % |
