@@ -16,7 +16,7 @@ from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, angaben, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
+from loipen import ableitung, angaben, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, toiletten, waechter, webcam
 from loipen.models import BesucherAngabe, Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -514,6 +514,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     ohne_meldung: list[int] = []  # D19 AK 9: geschlossen, weil keine Meldung und Wetter dagegen
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
+    wc_liste = toiletten.lade(config_dir)  # Toiletten an Parkplaetzen (OSM)
     paesse = langlaufpass.lade(config_dir)  # D29: Langlaufpaesse je Gebiet
     handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
     vom_besucher: dict[str, list[BesucherAngabe]] = {}  # M14: bestaetigte Angaben je Gebiet, aelteste zuerst
@@ -678,6 +679,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                                             "laenge_km": os_["laenge_km"]}
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
+                for pp in d["parken"]:
+                    if (wc := toiletten.naechste(pp.get("lat"), pp.get("lon"), wc_liste)):
+                        pp["toilette"] = wc
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
                 besucher = vom_besucher.get(g.slug, [])
                 angaben.fuelle(d, besucher, region.land, ("technik",))  # vorher: daraus folgen Klassisch und Skating

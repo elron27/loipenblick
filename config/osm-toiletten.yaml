@@ -1,0 +1,1051 @@
+# Toiletten bis 500 m von Parkplaetzen und Haltestellen in config/osm/, erzeugt von scripts/osm_toiletten.py, nicht von Hand aendern
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+toiletten:
+- {osm: node/133202070, lat: 47.447638, lon: 12.391611, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/260776030, lat: 47.106103, lon: 6.833275, gebuehr: false}
+- {osm: node/271182476, lat: 47.104133, lon: 6.831586, gebuehr: false}
+- {osm: node/281285195, lat: 46.180472, lon: 7.576178}
+- {osm: node/282881728, lat: 46.790349, lon: 10.291486, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/289052642, lat: 47.826712, lon: 10.023393, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/296829810, lat: 47.712761, lon: 11.727374, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/298944257, lat: 46.62429, lon: 8.046354}
+- {osm: node/298945323, lat: 46.62412, lon: 8.043138, gebuehr: false}
+- {osm: node/299311886, lat: 46.624642, lon: 8.033212}
+- {osm: node/300368311, lat: 46.792701, lon: 10.298077, gebuehr: false, rollstuhl: limited}
+- {osm: node/301939259, lat: 47.560736, lon: 10.138646, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/302630637, lat: 46.718684, lon: 8.037355, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/304058376, lat: 46.09352, lon: 7.233586}
+- {osm: node/309433867, lat: 47.104956, lon: 6.823469, gebuehr: false}
+- {osm: node/315915767, lat: 48.102516, lon: 8.153054, gebuehr: false}
+- {osm: node/316671121, lat: 47.503277, lon: 12.190851}
+- {osm: node/322583461, lat: 48.023322, lon: 8.174658}
+- {osm: node/322817492, lat: 47.675815, lon: 11.754451}
+- {osm: node/332640916, lat: 49.756477, lon: 11.538168, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/335855602, lat: 47.511071, lon: 10.277134, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/342338295, lat: 47.673539, lon: 12.014883, gebuehr: false, rollstuhl: limited}
+- {osm: node/347040422, lat: 47.675088, lon: 12.011689, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/354481698, lat: 46.108643, lon: 7.929525, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/367083057, lat: 46.815202, lon: 9.852398, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/371422560, lat: 50.596095, lon: 10.790494}
+- {osm: node/375675596, lat: 46.175997, lon: 7.573945, gebuehr: false}
+- {osm: node/376040593, lat: 47.644491, lon: 11.744647, rollstuhl: 'yes'}
+- {osm: node/386885218, lat: 46.095591, lon: 7.227207}
+- {osm: node/403010191, lat: 47.714198, lon: 11.757252, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/410696410, lat: 47.11058, lon: 14.166777, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/410705513, lat: 47.571538, lon: 10.447319, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/412267415, lat: 48.903874, lon: 13.472949, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/412415405, lat: 48.916969, lon: 13.355446, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/414215085, lat: 47.062029, lon: 13.058671}
+- {osm: node/454092348, lat: 46.346697, lon: 7.017165}
+- {osm: node/454582511, lat: 47.128514, lon: 8.751355, gebuehr: true}
+- {osm: node/470849104, lat: 47.609123, lon: 13.783454, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/475786839, lat: 46.794505, lon: 10.299835, gebuehr: false}
+- {osm: node/494513385, lat: 48.918331, lon: 13.364991, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/507726473, lat: 47.569601, lon: 10.956796, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/519281491, lat: 45.933905, lon: 7.095337, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/574611563, lat: 46.551842, lon: 9.319858, gebuehr: false}
+- {osm: node/604980523, lat: 46.709446, lon: 12.591723, gebuehr: false}
+- {osm: node/604980620, lat: 46.710315, lon: 12.618276, gebuehr: false}
+- {osm: node/610428864, lat: 46.636921, lon: 8.59361, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/631780661, lat: 47.724668, lon: 10.312753, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/639308885, lat: 47.410987, lon: 10.278137, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/639308886, lat: 47.411068, lon: 10.277251, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/656677578, lat: 47.657712, lon: 12.541071, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/662942510, lat: 47.722778, lon: 10.321272, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/666996926, lat: 47.00929, lon: 10.002003, rollstuhl: 'yes'}
+- {osm: node/667928193, lat: 47.566682, lon: 14.241838}
+- {osm: node/680242578, lat: 47.322989, lon: 10.15477, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/685531326, lat: 47.10165, lon: 6.827991, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/689914189, lat: 47.010109, lon: 10.287973, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/706639686, lat: 47.416647, lon: 11.87817, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/729784458, lat: 47.565695, lon: 14.233806, nur_gaeste: true}
+- {osm: node/747893788, lat: 49.758924, lon: 11.548381, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/766254316, lat: 50.01793, lon: 11.85456, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/768709669, lat: 47.710492, lon: 11.755019, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/775828167, lat: 50.875582, lon: 10.517288, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/814607596, lat: 46.030208, lon: 7.116962, gebuehr: false}
+- {osm: node/840775240, lat: 49.756078, lon: 11.534445, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/858508800, lat: 46.228495, lon: 7.428229}
+- {osm: node/859529433, lat: 46.709316, lon: 13.295355, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/860205418, lat: 47.109083, lon: 14.173732, gebuehr: true, rollstuhl: 'no'}
+- {osm: node/892119902, lat: 47.432228, lon: 13.788538, gebuehr: false}
+- {osm: node/894235356, lat: 47.445557, lon: 13.900681, gebuehr: false}
+- {osm: node/894770394, lat: 47.414622, lon: 10.274701, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/899381847, lat: 49.755439, lon: 11.40253, gebuehr: false, nur_gaeste: true}
+- {osm: node/922837227, lat: 46.74511, lon: 8.195028, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/925604598, lat: 47.165834, lon: 11.861854, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/942389761, lat: 47.761129, lon: 12.642124, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1035730383, lat: 50.218937, lon: 11.689724, rollstuhl: 'no'}
+- {osm: node/1038469805, lat: 47.134783, lon: 10.273, gebuehr: false, rollstuhl: limited}
+- {osm: node/1067334476, lat: 47.886259, lon: 7.894696, gebuehr: false}
+- {osm: node/1075414283, lat: 47.382956, lon: 10.892263, rollstuhl: 'yes'}
+- {osm: node/1085768983, lat: 47.470558, lon: 10.680222, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1086161201, lat: 47.471049, lon: 10.680955, gebuehr: false, nur_gaeste: true}
+- {osm: node/1098333325, lat: 47.422507, lon: 13.653571, gebuehr: false, rollstuhl: limited}
+- {osm: node/1129307489, lat: 47.594997, lon: 13.985512, gebuehr: false}
+- {osm: node/1147280212, lat: 47.424371, lon: 11.751148, gebuehr: false}
+- {osm: node/1161121075, lat: 47.774626, lon: 12.461543, rollstuhl: 'yes'}
+- {osm: node/1221478955, lat: 46.704793, lon: 11.930182, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1243631603, lat: 48.927256, lon: 13.47052, gebuehr: false}
+- {osm: node/1281977600, lat: 48.919135, lon: 13.403395}
+- {osm: node/1329368276, lat: 46.459387, lon: 9.811655}
+- {osm: node/1331412379, lat: 47.009576, lon: 12.63809}
+- {osm: node/1334682701, lat: 47.584027, lon: 12.568923}
+- {osm: node/1352825042, lat: 47.523308, lon: 12.423127, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1359775586, lat: 47.098498, lon: 6.825092, gebuehr: true}
+- {osm: node/1361675417, lat: 47.448239, lon: 12.315283, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1361709478, lat: 47.398395, lon: 10.920778, rollstuhl: 'yes'}
+- {osm: node/1364921154, lat: 46.379756, lon: 7.626615, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1370410645, lat: 47.107026, lon: 11.675184, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1371016877, lat: 47.582846, lon: 12.169352, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1380554243, lat: 47.365262, lon: 11.093642, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1398698149, lat: 46.981635, lon: 12.641218, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1405608420, lat: 47.168168, lon: 11.864148, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1419184355, lat: 48.884317, lon: 13.477172}
+- {osm: node/1419402202, lat: 47.496714, lon: 12.197976, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1430285454, lat: 47.309267, lon: 10.122243, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1433022579, lat: 46.475214, lon: 7.284063, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1445699543, lat: 46.658193, lon: 7.695902, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1445738466, lat: 50.013078, lon: 11.992225, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1450588539, lat: 46.968379, lon: 10.18698, rollstuhl: 'yes'}
+- {osm: node/1483327916, lat: 47.638103, lon: 13.769136, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1488879517, lat: 47.8622, lon: 8.036416, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1501743063, lat: 48.805062, lon: 13.547617}
+- {osm: node/1546613927, lat: 47.5227, lon: 12.295409}
+- {osm: node/1562558148, lat: 47.801328, lon: 8.034139, rollstuhl: 'yes'}
+- {osm: node/1606652896, lat: 47.447637, lon: 12.389869, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1618130727, lat: 46.897908, lon: 11.04059, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1618242750, lat: 46.875681, lon: 11.033065}
+- {osm: node/1641275918, lat: 51.255823, lon: 8.559166, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1651680387, lat: 47.597659, lon: 11.064816, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1651680951, lat: 47.599697, lon: 11.061908, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1652101907, lat: 46.49693, lon: 9.837047, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1658276594, lat: 46.591245, lon: 7.337604, rollstuhl: 'yes'}
+- {osm: node/1686120383, lat: 46.965472, lon: 10.162468}
+- {osm: node/1689167045, lat: 47.59426, lon: 12.117542, rollstuhl: 'no'}
+- {osm: node/1706463378, lat: 47.65819, lon: 12.579367, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1711848040, lat: 47.431817, lon: 12.214034}
+- {osm: node/1736123663, lat: 46.445967, lon: 6.157862}
+- {osm: node/1773613040, lat: 48.121012, lon: 8.331456, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1775351883, lat: 47.369534, lon: 11.165553, gebuehr: false}
+- {osm: node/1786338848, lat: 47.427533, lon: 12.214103, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1798590073, lat: 47.45003, lon: 12.24974}
+- {osm: node/1803732496, lat: 47.511349, lon: 12.119765, rollstuhl: 'yes'}
+- {osm: node/1825599231, lat: 47.761355, lon: 12.435086, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1852917997, lat: 46.391714, lon: 11.414452}
+- {osm: node/1853925939, lat: 47.564718, lon: 14.243084}
+- {osm: node/1854455812, lat: 47.626697, lon: 12.870755, gebuehr: false}
+- {osm: node/1854718874, lat: 47.767774, lon: 12.755138}
+- {osm: node/1863467824, lat: 47.677748, lon: 10.030359, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1877267561, lat: 50.844316, lon: 10.480432, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1883886758, lat: 47.16994, lon: 13.106836, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/1884435748, lat: 49.129813, lon: 13.052454, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/1895947710, lat: 47.424052, lon: 13.623576}
+- {osm: node/1918281691, lat: 47.129617, lon: 10.210437, gebuehr: true}
+- {osm: node/1937186408, lat: 46.775329, lon: 11.727801, rollstuhl: 'yes'}
+- {osm: node/1951076457, lat: 46.774314, lon: 8.274895}
+- {osm: node/1955020535, lat: 47.254816, lon: 6.994519}
+- {osm: node/1956299021, lat: 46.110249, lon: 7.932074, gebuehr: false}
+- {osm: node/1957064486, lat: 46.107529, lon: 7.925127, rollstuhl: 'yes'}
+- {osm: node/1976805095, lat: 47.885738, lon: 8.130635, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2013685688, lat: 49.088102, lon: 13.246723, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2037793762, lat: 47.080671, lon: 8.440419, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2078351021, lat: 47.110425, lon: 13.131512, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2080070522, lat: 47.118163, lon: 13.133886, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2087692026, lat: 47.39729, lon: 7.691771}
+- {osm: node/2116383226, lat: 47.069456, lon: 11.026514, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2129735423, lat: 46.497623, lon: 7.682462, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2139311780, lat: 46.496155, lon: 7.674817, gebuehr: false}
+- {osm: node/2154207609, lat: 46.701046, lon: 11.927713}
+- {osm: node/2185172655, lat: 49.001668, lon: 12.822321}
+- {osm: node/2197616462, lat: 47.514172, lon: 12.328913, rollstuhl: 'yes'}
+- {osm: node/2205596926, lat: 47.448656, lon: 12.309116, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/2290541022, lat: 46.553941, lon: 7.372424, rollstuhl: 'yes'}
+- {osm: node/2325601083, lat: 46.828614, lon: 11.776893, gebuehr: false}
+- {osm: node/2326445162, lat: 46.828905, lon: 11.776996, gebuehr: false}
+- {osm: node/2328180109, lat: 47.714914, lon: 11.753365, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2328181696, lat: 47.709435, lon: 11.752547, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2334480832, lat: 47.905324, lon: 8.100196, gebuehr: false, rollstuhl: limited}
+- {osm: node/2365536920, lat: 48.721668, lon: 13.638662, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2365716445, lat: 46.617947, lon: 9.1803, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2367050390, lat: 47.170269, lon: 13.104085, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2370920439, lat: 47.675, lon: 11.776487, gebuehr: false}
+- {osm: node/2376912271, lat: 47.626109, lon: 13.837363, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2383999623, lat: 48.903798, lon: 13.473014, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2390350843, lat: 46.599104, lon: 9.591495, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2390930446, lat: 47.773662, lon: 8.26154, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2391944227, lat: 46.875279, lon: 10.508944}
+- {osm: node/2400813367, lat: 47.569617, lon: 10.956825, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2409135132, lat: 46.464017, lon: 9.187256}
+- {osm: node/2418188549, lat: 47.883808, lon: 8.344273, gebuehr: false}
+- {osm: node/2431251694, lat: 47.605597, lon: 12.985771, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2443472834, lat: 46.914407, lon: 13.873822, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2444645844, lat: 47.728594, lon: 10.312936, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2454743250, lat: 46.924787, lon: 15.017113}
+- {osm: node/2455171606, lat: 47.641945, lon: 12.171221, gebuehr: false}
+- {osm: node/2455171609, lat: 47.640575, lon: 12.171282, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2456130936, lat: 47.627505, lon: 12.869716, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/2471137077, lat: 47.507008, lon: 10.194431, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2476798329, lat: 47.314889, lon: 10.837691, gebuehr: true}
+- {osm: node/2478976457, lat: 47.596913, lon: 11.06296, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2480915851, lat: 46.498202, lon: 9.838518, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2507487726, lat: 46.797065, lon: 10.297865}
+- {osm: node/2514048895, lat: 47.241854, lon: 10.722024, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2519570300, lat: 47.498984, lon: 10.521892, gebuehr: false}
+- {osm: node/2566759328, lat: 47.793406, lon: 8.246768, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/2592825250, lat: 46.478137, lon: 9.812893, gebuehr: false}
+- {osm: node/2604579310, lat: 47.909916, lon: 8.100808, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2610897121, lat: 46.531187, lon: 11.671404}
+- {osm: node/2613252853, lat: 47.677442, lon: 12.470245, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2625782114, lat: 46.400426, lon: 9.69604, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2630152478, lat: 46.40367, lon: 9.69513, gebuehr: false}
+- {osm: node/2630152597, lat: 46.430259, lon: 9.76531, gebuehr: true}
+- {osm: node/2630152655, lat: 46.432639, lon: 9.772858, gebuehr: false}
+- {osm: node/2699998413, lat: 47.300666, lon: 12.417141, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/2710564489, lat: 47.196003, lon: 9.310361}
+- {osm: node/2717099328, lat: 46.204701, lon: 7.160761, gebuehr: false}
+- {osm: node/2727461669, lat: 46.778897, lon: 9.683585, gebuehr: false}
+- {osm: node/2727461943, lat: 46.786477, lon: 9.680444, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2741576252, lat: 46.549319, lon: 7.379432}
+- {osm: node/2745124179, lat: 47.417134, lon: 10.273509}
+- {osm: node/2813521702, lat: 46.492671, lon: 7.558405, gebuehr: false}
+- {osm: node/2813696401, lat: 46.491032, lon: 7.555963, rollstuhl: 'no'}
+- {osm: node/2853132286, lat: 47.155652, lon: 11.352393, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/2927930347, lat: 47.350256, lon: 15.459949}
+- {osm: node/2932449091, lat: 46.888159, lon: 10.501644, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2938775989, lat: 46.76507, lon: 7.353743}
+- {osm: node/2941764066, lat: 47.0095, lon: 8.482456, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2971377238, lat: 46.398406, lon: 7.102648, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/2971549633, lat: 47.448149, lon: 12.388462}
+- {osm: node/3003393026, lat: 47.078276, lon: 10.948841, gebuehr: false}
+- {osm: node/3015395568, lat: 47.636376, lon: 13.903248, rollstuhl: 'yes'}
+- {osm: node/3024205852, lat: 46.49511, lon: 7.670022, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3029931580, lat: 46.513691, lon: 9.869769, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3046255386, lat: 46.746701, lon: 12.41788, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3063808593, lat: 46.488184, lon: 7.205968, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3117323165, lat: 46.870544, lon: 11.027183, gebuehr: false}
+- {osm: node/3122236180, lat: 46.598587, lon: 7.908315, gebuehr: false}
+- {osm: node/3124146262, lat: 46.449675, lon: 7.441976, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3138593529, lat: 47.409957, lon: 13.768848, gebuehr: false}
+- {osm: node/3153996379, lat: 47.128671, lon: 8.746208, rollstuhl: 'yes'}
+- {osm: node/3195332126, lat: 47.128077, lon: 8.743965, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3203040228, lat: 47.010759, lon: 8.482664}
+- {osm: node/3208403073, lat: 46.728303, lon: 8.192058, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3221998346, lat: 47.409741, lon: 11.840037, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3223985037, lat: 48.906258, lon: 13.475058, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3242383065, lat: 48.855048, lon: 13.731857}
+- {osm: node/3242929609, lat: 47.315113, lon: 10.843267, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3249905757, lat: 46.468272, lon: 8.243817, gebuehr: false}
+- {osm: node/3270735234, lat: 46.74025, lon: 7.728957, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3274373128, lat: 47.173924, lon: 11.861904, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3293534876, lat: 46.459216, lon: 7.566492, gebuehr: false}
+- {osm: node/3302108095, lat: 47.765496, lon: 12.747325, gebuehr: true, rollstuhl: 'no'}
+- {osm: node/3324164766, lat: 47.111252, lon: 11.308379, rollstuhl: 'no'}
+- {osm: node/3344082130, lat: 49.074153, lon: 13.155986, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3359006499, lat: 46.705151, lon: 12.735065, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3364647915, lat: 47.185152, lon: 13.855456}
+- {osm: node/3373722585, lat: 46.697567, lon: 12.35684, gebuehr: false}
+- {osm: node/3380105909, lat: 48.14233, lon: 8.197733, rollstuhl: 'yes'}
+- {osm: node/3389125553, lat: 46.548876, lon: 11.871225, gebuehr: false}
+- {osm: node/3394518071, lat: 46.819741, lon: 8.40911, gebuehr: false, nur_gaeste: true}
+- {osm: node/3398631829, lat: 49.011069, lon: 12.781944, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3404203710, lat: 46.816366, lon: 8.396463, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3422080215, lat: 46.819432, lon: 8.402604, gebuehr: true}
+- {osm: node/3452107469, lat: 47.105201, lon: 8.67485, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3455994876, lat: 50.397301, lon: 11.381663}
+- {osm: node/3477069276, lat: 50.363502, lon: 11.634634, rollstuhl: 'yes'}
+- {osm: node/3547908164, lat: 47.194789, lon: 9.309283, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3557707574, lat: 46.62504, lon: 8.046326, rollstuhl: 'no'}
+- {osm: node/3586707091, lat: 47.40832, lon: 12.037505, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3594570726, lat: 47.448356, lon: 12.065828}
+- {osm: node/3602158403, lat: 47.665918, lon: 14.987545}
+- {osm: node/3618299768, lat: 46.816271, lon: 8.395901}
+- {osm: node/3649157020, lat: 47.423369, lon: 11.750487, gebuehr: false, rollstuhl: limited}
+- {osm: node/3650939234, lat: 46.195586, lon: 7.838162, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3653443036, lat: 47.467846, lon: 12.139329}
+- {osm: node/3654082985, lat: 47.433389, lon: 11.731644, nur_gaeste: true, rollstuhl: 'yes'}
+- {osm: node/3664433034, lat: 46.316351, lon: 8.492937, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3673875429, lat: 47.727428, lon: 10.323462, nur_gaeste: true, rollstuhl: 'yes'}
+- {osm: node/3684652540, lat: 46.795593, lon: 11.090816, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3689977003, lat: 47.404038, lon: 14.199029, rollstuhl: 'no'}
+- {osm: node/3702798165, lat: 47.654184, lon: 12.41486, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/3709921911, lat: 46.475665, lon: 9.820115}
+- {osm: node/3745548952, lat: 50.363723, lon: 11.63569, gebuehr: false}
+- {osm: node/3757996753, lat: 47.660405, lon: 14.989456, nur_gaeste: true}
+- {osm: node/3771832858, lat: 46.492307, lon: 7.561699, rollstuhl: 'yes'}
+- {osm: node/3783475507, lat: 46.796121, lon: 10.301173, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3797513033, lat: 47.498835, lon: 10.509457, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/3803487199, lat: 47.705159, lon: 11.735559, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3824279164, lat: 46.454635, lon: 6.112275, gebuehr: false}
+- {osm: node/3849226057, lat: 47.720519, lon: 10.315667, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/3892290846, lat: 46.495101, lon: 7.679185, gebuehr: false}
+- {osm: node/3914432757, lat: 46.492849, lon: 7.559471, rollstuhl: 'yes'}
+- {osm: node/3954188648, lat: 47.827315, lon: 8.068654}
+- {osm: node/3989771041, lat: 46.434671, lon: 9.754748, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/3995135993, lat: 47.399653, lon: 10.883679, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/4011377632, lat: 46.383549, lon: 7.625349, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4014599790, lat: 46.612014, lon: 9.98219, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4014604604, lat: 46.596712, lon: 9.964188}
+- {osm: node/4014605711, lat: 46.55149, lon: 9.9027, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4014608091, lat: 46.574648, lon: 9.931201, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4014620514, lat: 46.485923, lon: 9.836681, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4014620516, lat: 46.491024, lon: 9.896014, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4014623314, lat: 46.47616, lon: 9.823506}
+- {osm: node/4021887602, lat: 46.864277, lon: 11.308491, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4029832276, lat: 46.45801, lon: 7.443671, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4079670971, lat: 47.184094, lon: 13.858296}
+- {osm: node/4165218789, lat: 47.780044, lon: 12.452681, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4195914493, lat: 47.582024, lon: 12.17155, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4213118890, lat: 46.784042, lon: 9.679442, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4213120889, lat: 46.778637, lon: 9.677516}
+- {osm: node/4213120890, lat: 46.78254, lon: 9.682562}
+- {osm: node/4226870088, lat: 47.362362, lon: 12.057043, nur_gaeste: true}
+- {osm: node/4227790389, lat: 47.650657, lon: 12.215049}
+- {osm: node/4228835300, lat: 47.76235, lon: 12.644902, rollstuhl: 'no'}
+- {osm: node/4254180733, lat: 46.820815, lon: 8.405416, gebuehr: true}
+- {osm: node/4265881790, lat: 47.095403, lon: 9.865039}
+- {osm: node/4295737062, lat: 46.665824, lon: 11.241684, gebuehr: false}
+- {osm: node/4323587907, lat: 48.01133, lon: 8.101408, gebuehr: false, nur_gaeste: true,
+  rollstuhl: limited}
+- {osm: node/4329164488, lat: 46.03269, lon: 7.112916, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/4329228220, lat: 45.933465, lon: 7.093656, gebuehr: false, rollstuhl: limited}
+- {osm: node/4329228249, lat: 45.935172, lon: 7.095615, nur_gaeste: true}
+- {osm: node/4335557490, lat: 46.295035, lon: 7.394972, gebuehr: false}
+- {osm: node/4338377782, lat: 47.636539, lon: 13.768672, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4344127171, lat: 46.81731, lon: 8.040648, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4344127178, lat: 46.821867, lon: 8.034562}
+- {osm: node/4344940326, lat: 47.778228, lon: 13.233295, gebuehr: false}
+- {osm: node/4347527996, lat: 47.89897, lon: 8.145668, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4351551928, lat: 46.792592, lon: 9.251854, rollstuhl: 'no'}
+- {osm: node/4361591249, lat: 47.502465, lon: 11.280173, gebuehr: false}
+- {osm: node/4366035792, lat: 46.11049, lon: 7.931256}
+- {osm: node/4366085788, lat: 47.425935, lon: 11.729679, gebuehr: false}
+- {osm: node/4370780179, lat: 48.844382, lon: 13.567882}
+- {osm: node/4380652009, lat: 46.631448, lon: 10.014371}
+- {osm: node/4383606210, lat: 47.25897, lon: 10.343752, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4394567866, lat: 46.485426, lon: 8.266541, gebuehr: false}
+- {osm: node/4415532110, lat: 48.891201, lon: 13.569763, gebuehr: false}
+- {osm: node/4417925120, lat: 46.893315, lon: 8.107372, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4417976712, lat: 47.46757, lon: 12.626077, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4471361538, lat: 47.575078, lon: 14.460254}
+- {osm: node/4475445192, lat: 47.905887, lon: 8.104774, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4516022960, lat: 46.818765, lon: 8.415388, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4558560984, lat: 47.401784, lon: 10.887702, nur_gaeste: true}
+- {osm: node/4570680695, lat: 46.542118, lon: 9.892491, gebuehr: false}
+- {osm: node/4584102291, lat: 47.335049, lon: 10.536079, rollstuhl: 'yes'}
+- {osm: node/4614174273, lat: 48.018612, lon: 11.733811, nur_gaeste: true}
+- {osm: node/4632320785, lat: 46.964781, lon: 10.162373, gebuehr: false}
+- {osm: node/4633572727, lat: 47.756129, lon: 11.944244, gebuehr: false}
+- {osm: node/4637332651, lat: 48.913576, lon: 13.364002}
+- {osm: node/4643322372, lat: 47.591122, lon: 14.363595, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4679597592, lat: 47.163366, lon: 11.860417, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4748916424, lat: 47.71959, lon: 10.313251, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4759826041, lat: 47.570811, lon: 10.956024, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/4769141022, lat: 47.214163, lon: 11.024121, rollstuhl: limited}
+- {osm: node/4769150923, lat: 47.211943, lon: 11.015047, gebuehr: false}
+- {osm: node/4784896169, lat: 46.823568, lon: 8.032282, gebuehr: false}
+- {osm: node/4832261181, lat: 47.727328, lon: 10.311519, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4834397318, lat: 47.725561, lon: 10.322889, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4847004486, lat: 47.729551, lon: 10.310899}
+- {osm: node/4847005931, lat: 47.728542, lon: 10.309544}
+- {osm: node/4880264122, lat: 50.437467, lon: 11.469789}
+- {osm: node/4880431021, lat: 47.457264, lon: 10.27077, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4892564753, lat: 47.647129, lon: 12.172643, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4910703142, lat: 47.822076, lon: 10.872714, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4922524656, lat: 47.735912, lon: 10.965728, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4926238121, lat: 47.100095, lon: 6.827711, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/4926238122, lat: 47.100337, lon: 6.827388, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/4926238124, lat: 47.106277, lon: 6.827488, nur_gaeste: true}
+- {osm: node/4935691911, lat: 47.403683, lon: 10.884607, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4944028522, lat: 46.714025, lon: 13.294346, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4963518025, lat: 47.243072, lon: 10.294644, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/4966954771, lat: 47.562827, lon: 14.242061, gebuehr: true}
+- {osm: node/4970881221, lat: 46.819611, lon: 6.500977, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/4980290942, lat: 49.072124, lon: 12.399378, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5005375878, lat: 47.573528, lon: 14.468588, gebuehr: false}
+- {osm: node/5006787574, lat: 46.489876, lon: 7.565674, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5025036511, lat: 47.061145, lon: 13.058133, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5030123921, lat: 46.86201, lon: 10.9158, rollstuhl: 'no'}
+- {osm: node/5098313920, lat: 47.432462, lon: 12.202643}
+- {osm: node/5113758034, lat: 46.611031, lon: 7.276256}
+- {osm: node/5139601055, lat: 46.724319, lon: 8.190976, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5155325082, lat: 51.198407, lon: 8.532536, rollstuhl: 'yes'}
+- {osm: node/5161474174, lat: 47.505865, lon: 10.27381, gebuehr: false, nur_gaeste: true}
+- {osm: node/5186808880, lat: 46.869526, lon: 11.026689}
+- {osm: node/5263328421, lat: 48.876311, lon: 13.064506, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5268504359, lat: 50.419137, lon: 12.969201, rollstuhl: 'yes'}
+- {osm: node/5312663633, lat: 47.51346, lon: 11.697152}
+- {osm: node/5316628863, lat: 46.528268, lon: 10.955402, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5348701960, lat: 47.654686, lon: 12.578955}
+- {osm: node/5421281584, lat: 47.782455, lon: 8.04349, gebuehr: true, rollstuhl: 'no'}
+- {osm: node/5465504208, lat: 47.155422, lon: 11.343375, gebuehr: false}
+- {osm: node/5466506961, lat: 46.340362, lon: 7.010743}
+- {osm: node/5466506962, lat: 46.343684, lon: 7.01286, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5473900212, lat: 47.601012, lon: 14.283179}
+- {osm: node/5494448718, lat: 50.013806, lon: 11.808743}
+- {osm: node/5538317669, lat: 47.39013, lon: 7.696435}
+- {osm: node/5548839485, lat: 47.652703, lon: 10.051317, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5594854874, lat: 46.791093, lon: 9.256225}
+- {osm: node/5659163986, lat: 47.744153, lon: 11.773741, gebuehr: false, rollstuhl: limited}
+- {osm: node/5670150418, lat: 47.081843, lon: 8.436178, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5683067742, lat: 47.513568, lon: 10.290187, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5706184465, lat: 47.229606, lon: 12.048732}
+- {osm: node/5709487909, lat: 47.395314, lon: 11.818485, gebuehr: true}
+- {osm: node/5724872499, lat: 47.159506, lon: 11.849126, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5724872500, lat: 47.169242, lon: 11.862326, gebuehr: true}
+- {osm: node/5731882132, lat: 47.529032, lon: 10.678984}
+- {osm: node/5736845622, lat: 47.655073, lon: 11.751674}
+- {osm: node/5738936429, lat: 49.099131, lon: 12.484225}
+- {osm: node/5743342623, lat: 47.709457, lon: 11.752374, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5756667404, lat: 46.354017, lon: 7.205343, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5770529719, lat: 47.507567, lon: 10.555873, gebuehr: false}
+- {osm: node/5776808751, lat: 47.018997, lon: 12.636809, nur_gaeste: true, rollstuhl: limited}
+- {osm: node/5779209827, lat: 46.968505, lon: 10.869975, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5784386560, lat: 47.691852, lon: 10.994006, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5784539523, lat: 47.415257, lon: 10.275171}
+- {osm: node/5785000293, lat: 51.176994, lon: 8.427956, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5820470653, lat: 46.094059, lon: 7.957601, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5834576451, lat: 46.808221, lon: 12.369221, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5844632117, lat: 47.186268, lon: 13.85453, gebuehr: false}
+- {osm: node/5853847093, lat: 47.587944, lon: 12.116952, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5856034769, lat: 47.045211, lon: 12.12041, gebuehr: false}
+- {osm: node/5859341367, lat: 47.64103, lon: 13.76565, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/5870900853, lat: 47.114084, lon: 13.135561, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5911603227, lat: 47.196859, lon: 9.308955, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/5940657885, lat: 46.968724, lon: 10.536008}
+- {osm: node/5952269906, lat: 47.631741, lon: 12.392215, rollstuhl: 'yes'}
+- {osm: node/5980756188, lat: 46.496684, lon: 9.841894, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/5986994842, lat: 46.4018, lon: 9.690556, gebuehr: false}
+- {osm: node/6000854911, lat: 47.95027, lon: 8.234687, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/6005649554, lat: 47.517601, lon: 11.277558, gebuehr: true}
+- {osm: node/6040692857, lat: 46.464576, lon: 6.894922}
+- {osm: node/6040692879, lat: 46.463849, lon: 6.895948}
+- {osm: node/6158589838, lat: 46.483625, lon: 8.267089, gebuehr: false}
+- {osm: node/6161353270, lat: 47.85899, lon: 8.036562, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/6162390118, lat: 47.420055, lon: 13.652832, gebuehr: false}
+- {osm: node/6164601525, lat: 47.651053, lon: 12.326012, gebuehr: false, rollstuhl: limited}
+- {osm: node/6165483713, lat: 46.483602, lon: 9.832957, gebuehr: false}
+- {osm: node/6178901637, lat: 51.348977, lon: 8.575641, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/6181665482, lat: 47.414575, lon: 11.880263, gebuehr: false}
+- {osm: node/6184860850, lat: 46.801534, lon: 9.832686, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6195403175, lat: 49.240372, lon: 13.053012, rollstuhl: 'no'}
+- {osm: node/6233618106, lat: 47.346488, lon: 11.128457, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6288608395, lat: 46.631725, lon: 9.746294, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6314304985, lat: 47.567136, lon: 10.693783, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6328208798, lat: 48.100493, lon: 8.200272}
+- {osm: node/6337710825, lat: 46.850605, lon: 11.621295, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6342467485, lat: 46.62341, lon: 8.046657, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6345781352, lat: 47.711729, lon: 11.725977, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/6357064974, lat: 47.551234, lon: 10.081487}
+- {osm: node/6413590218, lat: 47.65106, lon: 12.325926, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6433023340, lat: 49.005527, lon: 12.835865, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/6434287142, lat: 47.515542, lon: 12.302932, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6466432318, lat: 47.080445, lon: 8.440427, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6499438422, lat: 50.420979, lon: 12.971738, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/6504908277, lat: 49.756522, lon: 11.540193, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/6516933194, lat: 47.444083, lon: 12.049227}
+- {osm: node/6658650499, lat: 46.430224, lon: 9.764437, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6693544403, lat: 47.367485, lon: 10.545709, nur_gaeste: true, rollstuhl: 'yes'}
+- {osm: node/6704372743, lat: 47.006845, lon: 8.486036, gebuehr: false, nur_gaeste: true}
+- {osm: node/6705252508, lat: 50.423432, lon: 12.968324, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/6723916877, lat: 47.455476, lon: 12.366256, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/6736303911, lat: 47.108902, lon: 14.170233, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6761603289, lat: 46.917344, lon: 12.331679, gebuehr: false}
+- {osm: node/6761603290, lat: 46.915841, lon: 12.331444, gebuehr: false}
+- {osm: node/6790305425, lat: 48.917115, lon: 13.365797, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6813882722, lat: 46.412763, lon: 11.432562, rollstuhl: 'yes'}
+- {osm: node/6821179056, lat: 47.074015, lon: 8.833473, rollstuhl: 'yes'}
+- {osm: node/6843756195, lat: 46.700656, lon: 7.895625, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/6848149110, lat: 46.836778, lon: 10.655806}
+- {osm: node/6881270227, lat: 46.608029, lon: 7.291578, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/6916462592, lat: 47.299636, lon: 12.408153}
+- {osm: node/7038737199, lat: 46.513572, lon: 8.326396, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7056177185, lat: 47.289231, lon: 11.873064, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7102361995, lat: 47.052914, lon: 10.750335, nur_gaeste: true}
+- {osm: node/7110742691, lat: 46.923332, lon: 15.015951, rollstuhl: 'no'}
+- {osm: node/7134076488, lat: 46.623673, lon: 8.035407, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7141284775, lat: 47.654509, lon: 12.580242, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7141333660, lat: 47.855426, lon: 8.029791, gebuehr: false}
+- {osm: node/7160214004, lat: 46.484392, lon: 9.836504, nur_gaeste: true}
+- {osm: node/7188098897, lat: 46.430435, lon: 9.76517, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7236543103, lat: 50.858495, lon: 10.384042, gebuehr: false, rollstuhl: limited}
+- {osm: node/7267587979, lat: 47.054531, lon: 10.61878, nur_gaeste: true}
+- {osm: node/7278241905, lat: 47.843245, lon: 8.158959}
+- {osm: node/7313088051, lat: 46.389963, lon: 8.06862}
+- {osm: node/7319633296, lat: 46.389382, lon: 8.058073, gebuehr: false}
+- {osm: node/7323090028, lat: 46.391509, lon: 8.066877, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7387126125, lat: 47.391211, lon: 13.683689, rollstuhl: 'yes'}
+- {osm: node/7387126126, lat: 47.392287, lon: 13.688166, rollstuhl: 'yes'}
+- {osm: node/7387126127, lat: 47.392978, lon: 13.690039, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7539935567, lat: 47.833537, lon: 8.062043, nur_gaeste: true}
+- {osm: node/7562974787, lat: 49.881082, lon: 12.102246}
+- {osm: node/7628351483, lat: 46.598304, lon: 7.90762, gebuehr: false, rollstuhl: limited}
+- {osm: node/7656574668, lat: 46.727422, lon: 8.183888, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7658392185, lat: 47.570826, lon: 10.956119, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/7660455296, lat: 47.909951, lon: 8.100799, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7684685614, lat: 47.490053, lon: 11.894361, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7685888287, lat: 46.828857, lon: 10.511261, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7685938785, lat: 46.765256, lon: 10.531918, gebuehr: false}
+- {osm: node/7726523789, lat: 47.088188, lon: 13.114161, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7756490253, lat: 47.431899, lon: 12.213917, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7777785904, lat: 47.393684, lon: 13.67836, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7792780356, lat: 47.253719, lon: 6.997551}
+- {osm: node/7792780357, lat: 47.253708, lon: 6.997536}
+- {osm: node/7798652745, lat: 50.374229, lon: 11.669099}
+- {osm: node/7837293185, lat: 46.623275, lon: 8.035436, nur_gaeste: true, rollstuhl: 'yes'}
+- {osm: node/7838155700, lat: 47.51247, lon: 12.297879, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7850687319, lat: 47.556777, lon: 13.93502}
+- {osm: node/7851621640, lat: 46.599784, lon: 9.961164, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7851621641, lat: 46.599758, lon: 9.961141, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/7861520831, lat: 47.375937, lon: 14.11949}
+- {osm: node/7871636650, lat: 47.670332, lon: 12.406017, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7880385987, lat: 46.962651, lon: 10.590729}
+- {osm: node/7886789974, lat: 46.70094, lon: 8.841343, gebuehr: false}
+- {osm: node/7896806477, lat: 47.725482, lon: 10.319726, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/7920695814, lat: 46.601493, lon: 9.600854, rollstuhl: 'yes'}
+- {osm: node/7932159694, lat: 46.861987, lon: 10.916121, gebuehr: false}
+- {osm: node/7991906114, lat: 46.428707, lon: 9.763394, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/8013836504, lat: 46.595834, lon: 9.594876, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8022367977, lat: 49.644249, lon: 11.249757}
+- {osm: node/8093458468, lat: 46.915872, lon: 12.331425, gebuehr: false}
+- {osm: node/8094812765, lat: 46.73434, lon: 12.287738, rollstuhl: 'yes'}
+- {osm: node/8114420706, lat: 46.75208, lon: 10.079485, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/8121556832, lat: 47.45706, lon: 10.275287, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8247838106, lat: 47.148337, lon: 11.133112, rollstuhl: 'no'}
+- {osm: node/8303743648, lat: 46.455104, lon: 8.219436}
+- {osm: node/8357534207, lat: 46.656514, lon: 7.697643}
+- {osm: node/8357700804, lat: 46.816814, lon: 8.411688, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8380948611, lat: 46.783611, lon: 9.678662}
+- {osm: node/8414785207, lat: 46.968083, lon: 10.53861}
+- {osm: node/8449320332, lat: 47.055485, lon: 10.618506, rollstuhl: 'yes'}
+- {osm: node/8461722299, lat: 47.382899, lon: 14.118097, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8572739773, lat: 46.488346, lon: 9.837558, gebuehr: false}
+- {osm: node/8665199191, lat: 46.78827, lon: 7.77868}
+- {osm: node/8757749717, lat: 46.489754, lon: 9.909093, gebuehr: false}
+- {osm: node/8781345983, lat: 47.746452, lon: 11.844478}
+- {osm: node/8786158506, lat: 46.448489, lon: 6.160154, gebuehr: false}
+- {osm: node/8820631887, lat: 49.883556, lon: 12.103529, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'no'}
+- {osm: node/8850568596, lat: 47.589787, lon: 10.544527, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/8862680879, lat: 46.553348, lon: 7.374664, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8863272301, lat: 46.490673, lon: 7.21051, gebuehr: false}
+- {osm: node/8913247522, lat: 46.549447, lon: 9.888169}
+- {osm: node/8926968156, lat: 46.092316, lon: 7.957824, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/8929843261, lat: 46.392365, lon: 8.064362, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/8972042569, lat: 46.580073, lon: 7.729195}
+- {osm: node/8983936372, lat: 47.102745, lon: 6.829207, gebuehr: false}
+- {osm: node/8998698556, lat: 46.578794, lon: 9.923948, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9004115648, lat: 46.490089, lon: 7.557068}
+- {osm: node/9004814271, lat: 47.270846, lon: 11.775793, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9008043604, lat: 47.612525, lon: 12.189865, rollstuhl: 'yes'}
+- {osm: node/9010566422, lat: 46.987543, lon: 12.63529, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9015399043, lat: 48.941203, lon: 13.571669, nur_gaeste: true}
+- {osm: node/9018407840, lat: 47.5, lon: 12.384799, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9019385707, lat: 47.901526, lon: 8.150453, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/9031275618, lat: 46.627945, lon: 10.33233, gebuehr: false, nur_gaeste: true}
+- {osm: node/9043878026, lat: 46.491259, lon: 9.904416, gebuehr: false}
+- {osm: node/9051739333, lat: 46.534129, lon: 9.873536, rollstuhl: 'no'}
+- {osm: node/9051739334, lat: 46.5341, lon: 9.873596, rollstuhl: 'yes'}
+- {osm: node/9063002406, lat: 47.670332, lon: 11.05103, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9078102333, lat: 47.425337, lon: 11.734838, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/9092293154, lat: 46.495448, lon: 7.671622, gebuehr: false}
+- {osm: node/9107210456, lat: 47.234665, lon: 11.882489, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9176217785, lat: 47.462247, lon: 11.908455, gebuehr: false, nur_gaeste: true}
+- {osm: node/9176536907, lat: 46.596787, lon: 9.591853, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9213834966, lat: 47.379895, lon: 14.119109, gebuehr: false}
+- {osm: node/9221839474, lat: 46.698231, lon: 10.08669, gebuehr: true}
+- {osm: node/9221855585, lat: 46.696835, lon: 10.086913, gebuehr: true}
+- {osm: node/9221876730, lat: 46.698351, lon: 10.085348, gebuehr: true, rollstuhl: limited}
+- {osm: node/9263375778, lat: 46.441201, lon: 9.983775, gebuehr: false}
+- {osm: node/9335577182, lat: 47.821395, lon: 8.012665}
+- {osm: node/9358590420, lat: 47.569423, lon: 13.884136, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9389651754, lat: 47.569904, lon: 13.842938, gebuehr: false}
+- {osm: node/9392510935, lat: 46.197182, lon: 7.839297, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9434203994, lat: 47.210695, lon: 7.005587, gebuehr: false, nur_gaeste: true}
+- {osm: node/9442372317, lat: 47.011774, lon: 10.293569, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9471053768, lat: 47.457034, lon: 10.271588, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9481266371, lat: 46.105678, lon: 7.927717}
+- {osm: node/9481267847, lat: 46.105949, lon: 7.928011}
+- {osm: node/9483179449, lat: 49.969167, lon: 11.847751}
+- {osm: node/9491836959, lat: 47.447617, lon: 12.249066, nur_gaeste: true}
+- {osm: node/9491836964, lat: 47.448108, lon: 12.251311, nur_gaeste: true}
+- {osm: node/9500773443, lat: 46.697915, lon: 10.09002, gebuehr: false}
+- {osm: node/9502218267, lat: 46.394301, lon: 7.100647, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9518858345, lat: 46.734878, lon: 12.222814, rollstuhl: 'no'}
+- {osm: node/9521892447, lat: 46.798584, lon: 9.834448, rollstuhl: limited}
+- {osm: node/9537221440, lat: 47.079802, lon: 9.917116}
+- {osm: node/9634196456, lat: 47.555264, lon: 13.931474, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9663428477, lat: 48.077905, lon: 8.161781, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9674180257, lat: 47.402561, lon: 14.199739, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9699204767, lat: 47.254791, lon: 6.994538}
+- {osm: node/9699204768, lat: 47.254812, lon: 6.994492, rollstuhl: 'yes'}
+- {osm: node/9721202312, lat: 47.449937, lon: 12.249302}
+- {osm: node/9727561334, lat: 47.558594, lon: 12.449395, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9730922720, lat: 47.009773, lon: 8.483132, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9758778215, lat: 46.994698, lon: 10.016173, gebuehr: false}
+- {osm: node/9762465436, lat: 48.410004, lon: 9.490815, gebuehr: true}
+- {osm: node/9765203189, lat: 47.865043, lon: 7.915599, nur_gaeste: true}
+- {osm: node/9783585394, lat: 48.805073, lon: 13.547621, rollstuhl: 'yes'}
+- {osm: node/9796502496, lat: 46.618697, lon: 7.168697, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9797250525, lat: 46.815151, lon: 9.605419}
+- {osm: node/9812691332, lat: 47.677467, lon: 12.470308, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9812726568, lat: 47.675656, lon: 12.465739, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9863699293, lat: 47.233367, lon: 11.879098, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9863722879, lat: 46.514032, lon: 9.858666, gebuehr: false, rollstuhl: limited}
+- {osm: node/9871242325, lat: 46.344658, lon: 7.008707, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9874334409, lat: 47.077177, lon: 8.438364}
+- {osm: node/9887549082, lat: 47.762185, lon: 12.648858, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9889299585, lat: 48.412651, lon: 9.493367, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9891850782, lat: 48.360197, lon: 9.479976, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/9892791552, lat: 46.802141, lon: 8.278967, gebuehr: false}
+- {osm: node/9905383817, lat: 47.797699, lon: 12.591228}
+- {osm: node/9905963317, lat: 46.770321, lon: 9.067654}
+- {osm: node/9920906317, lat: 47.551776, lon: 14.010391, gebuehr: false}
+- {osm: node/9921481868, lat: 46.696881, lon: 10.086855}
+- {osm: node/9924423691, lat: 46.456642, lon: 7.564325}
+- {osm: node/9925310873, lat: 46.707781, lon: 7.913988, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/9925310874, lat: 46.707505, lon: 7.912666, gebuehr: false, nur_gaeste: true}
+- {osm: node/9931716338, lat: 45.931749, lon: 7.098808}
+- {osm: node/9937948538, lat: 47.584751, lon: 12.064584, gebuehr: false}
+- {osm: node/9938788813, lat: 46.775264, lon: 9.673973}
+- {osm: node/9971762129, lat: 48.920722, lon: 13.35969, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9976717764, lat: 48.922235, lon: 13.410651, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/9991984382, lat: 46.39587, lon: 8.062109}
+- {osm: node/9994349366, lat: 47.449589, lon: 12.070057}
+- {osm: node/9999814419, lat: 48.765091, lon: 13.315757, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/10016540124, lat: 49.644594, lon: 11.248807}
+- {osm: node/10022619475, lat: 47.12715, lon: 11.334606, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/10033311332, lat: 46.980403, lon: 8.662978, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/10041401932, lat: 47.819904, lon: 8.065177, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/10047661094, lat: 46.473293, lon: 7.278315}
+- {osm: node/10069935416, lat: 47.599589, lon: 11.061324, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10106177559, lat: 46.567978, lon: 11.56041, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10117454767, lat: 46.893319, lon: 8.126245, gebuehr: false}
+- {osm: node/10158861060, lat: 47.251267, lon: 14.365839}
+- {osm: node/10191007038, lat: 47.014177, lon: 10.29187}
+- {osm: node/10223490710, lat: 46.554015, lon: 11.970106, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10234406521, lat: 50.655885, lon: 10.764209, gebuehr: true}
+- {osm: node/10268250317, lat: 47.569385, lon: 13.883336}
+- {osm: node/10297047840, lat: 46.630776, lon: 9.746838}
+- {osm: node/10309456754, lat: 47.656049, lon: 12.582062, gebuehr: false}
+- {osm: node/10314967976, lat: 46.790863, lon: 11.438482}
+- {osm: node/10577708428, lat: 47.868287, lon: 7.918089, rollstuhl: 'no'}
+- {osm: node/10606207948, lat: 46.341549, lon: 7.007095}
+- {osm: node/10621762993, lat: 49.335438, lon: 12.765528}
+- {osm: node/10649526633, lat: 46.589208, lon: 7.723308}
+- {osm: node/10649572740, lat: 46.413586, lon: 9.765007, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/10650026987, lat: 46.542248, lon: 11.617847, gebuehr: false}
+- {osm: node/10687775258, lat: 47.411971, lon: 10.746994, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10692808005, lat: 47.160376, lon: 11.859933, gebuehr: false}
+- {osm: node/10694477346, lat: 47.128208, lon: 10.967469}
+- {osm: node/10695395072, lat: 46.176242, lon: 7.573539, gebuehr: false}
+- {osm: node/10716712358, lat: 46.358586, lon: 7.984151, rollstuhl: limited}
+- {osm: node/10716721158, lat: 46.358913, lon: 7.984327, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10749557629, lat: 46.459798, lon: 9.191418, gebuehr: true}
+- {osm: node/10762162539, lat: 46.467474, lon: 9.187753}
+- {osm: node/10762162540, lat: 46.466421, lon: 9.186173}
+- {osm: node/10763379232, lat: 46.860258, lon: 10.915048}
+- {osm: node/10763463344, lat: 46.637476, lon: 8.594182, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10767179714, lat: 47.65674, lon: 12.581823, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/10846825389, lat: 46.462418, lon: 9.187926, gebuehr: true}
+- {osm: node/10858265114, lat: 47.29875, lon: 11.869244, gebuehr: true}
+- {osm: node/10863781664, lat: 48.871917, lon: 13.415243}
+- {osm: node/10916024484, lat: 46.341118, lon: 7.019332}
+- {osm: node/10946174127, lat: 47.486816, lon: 10.841573, gebuehr: false}
+- {osm: node/10946181981, lat: 47.486821, lon: 10.841699, gebuehr: false}
+- {osm: node/10990255823, lat: 46.774558, lon: 8.26852, gebuehr: false}
+- {osm: node/10990367968, lat: 46.621101, lon: 8.044702}
+- {osm: node/11002787749, lat: 47.597912, lon: 11.085248, gebuehr: false}
+- {osm: node/11002787753, lat: 47.597902, lon: 11.085264, gebuehr: false}
+- {osm: node/11005370966, lat: 47.588853, lon: 11.066389, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11005544414, lat: 46.526398, lon: 6.899845, gebuehr: false}
+- {osm: node/11007780287, lat: 47.434143, lon: 14.480935, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11012440522, lat: 47.498325, lon: 10.524217, rollstuhl: 'yes'}
+- {osm: node/11013864800, lat: 47.442932, lon: 13.902935, gebuehr: false}
+- {osm: node/11059032823, lat: 46.772973, lon: 8.264224, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11065335383, lat: 46.588636, lon: 7.90874, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/11071505697, lat: 47.575539, lon: 14.467277}
+- {osm: node/11072654631, lat: 48.142137, lon: 8.198168, rollstuhl: 'no'}
+- {osm: node/11072665904, lat: 48.142102, lon: 8.19586, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11073571646, lat: 46.403935, lon: 9.696106}
+- {osm: node/11076448635, lat: 46.362823, lon: 7.987689, rollstuhl: 'no'}
+- {osm: node/11081356230, lat: 46.487705, lon: 8.267126, gebuehr: false}
+- {osm: node/11091444394, lat: 50.016618, lon: 11.855098, nur_gaeste: true}
+- {osm: node/11093427870, lat: 47.103315, lon: 9.608018, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11097089802, lat: 47.168193, lon: 13.100127}
+- {osm: node/11114086266, lat: 48.018078, lon: 11.731854, rollstuhl: 'no'}
+- {osm: node/11133696437, lat: 46.789748, lon: 9.67919, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11137448801, lat: 47.175371, lon: 11.870938, nur_gaeste: true}
+- {osm: node/11139095500, lat: 51.184235, lon: 8.506239, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11164807541, lat: 47.710117, lon: 11.75387, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11176366570, lat: 46.735497, lon: 12.215571, gebuehr: true}
+- {osm: node/11181477801, lat: 46.619266, lon: 7.164201}
+- {osm: node/11185643151, lat: 47.4171, lon: 11.87881, rollstuhl: 'yes'}
+- {osm: node/11199820189, lat: 47.051079, lon: 12.129576, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11215719845, lat: 51.2755, lon: 8.611781, gebuehr: true}
+- {osm: node/11227826709, lat: 47.269715, lon: 11.775078, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11235370432, lat: 46.550635, lon: 11.715603, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11241783024, lat: 49.09682, lon: 12.488143}
+- {osm: node/11252722031, lat: 47.325304, lon: 11.128158, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/11264408352, lat: 49.040905, lon: 12.538652, rollstuhl: 'yes'}
+- {osm: node/11264975135, lat: 47.42847, lon: 12.026576, gebuehr: false}
+- {osm: node/11286467367, lat: 46.52797, lon: 6.895901, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11316417937, lat: 47.455523, lon: 12.366307, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'no'}
+- {osm: node/11329276160, lat: 47.115316, lon: 13.137617, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11347498255, lat: 47.110291, lon: 11.307666, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11403891699, lat: 48.66814, lon: 13.514616, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11416696464, lat: 46.503901, lon: 8.309898, nur_gaeste: true}
+- {osm: node/11476100659, lat: 47.565226, lon: 14.010333, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11476100661, lat: 47.565241, lon: 14.010336, gebuehr: false}
+- {osm: node/11521212787, lat: 46.128056, lon: 7.93849}
+- {osm: node/11536462782, lat: 46.397315, lon: 7.096508}
+- {osm: node/11577931012, lat: 46.488564, lon: 7.208779, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11618028461, lat: 46.591959, lon: 9.598626, gebuehr: false}
+- {osm: node/11630488869, lat: 47.446019, lon: 12.312687}
+- {osm: node/11659717414, lat: 47.593401, lon: 13.985977, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11690090888, lat: 46.517858, lon: 6.974381, rollstuhl: 'no'}
+- {osm: node/11697466911, lat: 47.50397, lon: 12.191331, gebuehr: false, rollstuhl: limited}
+- {osm: node/11708775615, lat: 47.241616, lon: 13.106906, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11716629907, lat: 46.698529, lon: 10.095736, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11766003321, lat: 46.91724, lon: 10.091986, rollstuhl: 'yes'}
+- {osm: node/11793197802, lat: 48.999648, lon: 12.824279, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/11809117226, lat: 47.109671, lon: 11.308584}
+- {osm: node/11822021956, lat: 46.493828, lon: 7.676924, gebuehr: false}
+- {osm: node/11878660594, lat: 51.369134, lon: 8.552644, gebuehr: false, rollstuhl: limited}
+- {osm: node/11882188317, lat: 46.635107, lon: 8.595852, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/11910615881, lat: 47.309408, lon: 10.963442, gebuehr: false, nur_gaeste: true}
+- {osm: node/11926961698, lat: 46.987165, lon: 11.11507, rollstuhl: 'yes'}
+- {osm: node/11931278865, lat: 46.375252, lon: 11.395323, rollstuhl: 'yes'}
+- {osm: node/11967687654, lat: 46.528974, lon: 7.606465}
+- {osm: node/12001482692, lat: 49.011362, lon: 12.797365}
+- {osm: node/12038122469, lat: 46.409997, lon: 9.704095, rollstuhl: 'no'}
+- {osm: node/12049892595, lat: 47.34484, lon: 11.852981, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/12055037668, lat: 47.231433, lon: 11.881238, gebuehr: true}
+- {osm: node/12055248377, lat: 47.205368, lon: 11.870081, gebuehr: true}
+- {osm: node/12067012095, lat: 46.636001, lon: 11.765876}
+- {osm: node/12068175369, lat: 47.263414, lon: 11.896797, gebuehr: true}
+- {osm: node/12076913753, lat: 46.794139, lon: 10.287288, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12076913754, lat: 46.794116, lon: 10.287434, gebuehr: false}
+- {osm: node/12078140133, lat: 46.483607, lon: 9.838466}
+- {osm: node/12078140136, lat: 46.487652, lon: 9.900408}
+- {osm: node/12078691067, lat: 47.460981, lon: 11.908488, gebuehr: false, nur_gaeste: true}
+- {osm: node/12092211023, lat: 46.759321, lon: 7.355739, gebuehr: false, rollstuhl: limited}
+- {osm: node/12105917921, lat: 47.453674, lon: 13.929517}
+- {osm: node/12106997203, lat: 48.749062, lon: 13.818832, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/12106997207, lat: 48.749119, lon: 13.818724, nur_gaeste: true}
+- {osm: node/12107039572, lat: 48.749492, lon: 13.816947, nur_gaeste: true}
+- {osm: node/12107051757, lat: 48.750433, lon: 13.818941, nur_gaeste: true}
+- {osm: node/12117210988, lat: 47.021621, lon: 12.632341, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/12124277607, lat: 49.586694, lon: 11.384484, nur_gaeste: true}
+- {osm: node/12128113665, lat: 47.779483, lon: 12.450302}
+- {osm: node/12133310586, lat: 47.899337, lon: 8.105325}
+- {osm: node/12133375555, lat: 47.866894, lon: 7.91666, gebuehr: false}
+- {osm: node/12144841102, lat: 47.687148, lon: 11.958776}
+- {osm: node/12147317775, lat: 46.455112, lon: 7.443861}
+- {osm: node/12147707625, lat: 47.404635, lon: 11.798289}
+- {osm: node/12150177395, lat: 48.924085, lon: 13.351658, rollstuhl: 'yes'}
+- {osm: node/12163744017, lat: 47.825905, lon: 10.027508}
+- {osm: node/12163744018, lat: 47.825251, lon: 10.025155, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12209927748, lat: 46.775221, lon: 9.683167}
+- {osm: node/12213902148, lat: 46.700348, lon: 10.098231}
+- {osm: node/12214677141, lat: 49.963503, lon: 11.841291, rollstuhl: 'yes'}
+- {osm: node/12237702357, lat: 48.797227, lon: 13.653235, gebuehr: false}
+- {osm: node/12252890375, lat: 47.608598, lon: 10.180323, rollstuhl: 'no'}
+- {osm: node/12270473401, lat: 47.833201, lon: 8.066392}
+- {osm: node/12272861101, lat: 47.665537, lon: 11.051884}
+- {osm: node/12279675539, lat: 46.450899, lon: 9.940694, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12309651382, lat: 47.833152, lon: 8.066417, gebuehr: false, rollstuhl: limited}
+- {osm: node/12309651383, lat: 47.833178, lon: 8.066415, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12311389478, lat: 48.941407, lon: 13.570491, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12362072364, lat: 48.804359, lon: 13.153734, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12377149848, lat: 47.582332, lon: 12.169503, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/12438544514, lat: 46.511632, lon: 9.85797, gebuehr: false}
+- {osm: node/12460871734, lat: 46.454003, lon: 9.198563, rollstuhl: 'no'}
+- {osm: node/12461012443, lat: 46.461743, lon: 9.190016, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/12461211269, lat: 50.183778, lon: 12.031426}
+- {osm: node/12479087530, lat: 47.530718, lon: 11.705117}
+- {osm: node/12542348626, lat: 46.446114, lon: 6.154965}
+- {osm: node/12549668579, lat: 46.401254, lon: 9.775732, rollstuhl: 'no'}
+- {osm: node/12553411802, lat: 47.380095, lon: 14.11733}
+- {osm: node/12573711642, lat: 47.119186, lon: 12.496021, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/12602084589, lat: 47.151501, lon: 11.34786, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/12615775120, lat: 47.312272, lon: 11.003692, gebuehr: false, nur_gaeste: true}
+- {osm: node/12640881496, lat: 47.025379, lon: 12.631679, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/12682009808, lat: 46.775742, lon: 8.269023}
+- {osm: node/12730701001, lat: 46.487398, lon: 7.215363}
+- {osm: node/12750105813, lat: 48.941413, lon: 13.574543, gebuehr: false}
+- {osm: node/12803886801, lat: 47.100677, lon: 9.610443, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/12804917400, lat: 47.885022, lon: 11.694626, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12805803487, lat: 48.922767, lon: 13.321394, gebuehr: false}
+- {osm: node/12806400721, lat: 47.900959, lon: 8.10247, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/12847362925, lat: 47.568166, lon: 14.242446}
+- {osm: node/12847660241, lat: 49.011352, lon: 12.781962}
+- {osm: node/12850279631, lat: 47.8834, lon: 8.342305, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/12855484951, lat: 47.613351, lon: 13.790925}
+- {osm: node/12857134701, lat: 47.704703, lon: 10.86524}
+- {osm: node/12861127501, lat: 47.200771, lon: 11.101275}
+- {osm: node/12873858401, lat: 46.542389, lon: 11.61734, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12878766971, lat: 47.148056, lon: 10.34007, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12941254509, lat: 47.881763, lon: 11.694961, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12953673182, lat: 47.609723, lon: 11.01941, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/12962086839, lat: 48.095424, lon: 8.156518}
+- {osm: node/12966288201, lat: 47.575737, lon: 14.466136}
+- {osm: node/12967069891, lat: 47.199318, lon: 10.660245, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/12978524350, lat: 46.401987, lon: 7.778022, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/12990299777, lat: 47.734463, lon: 12.459794}
+- {osm: node/12999352587, lat: 47.762794, lon: 12.748291, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13003830200, lat: 46.785209, lon: 9.684808, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13014245100, lat: 46.455235, lon: 9.791492, gebuehr: false, rollstuhl: limited}
+- {osm: node/13014991448, lat: 47.762754, lon: 12.747809, rollstuhl: 'yes'}
+- {osm: node/13015234503, lat: 47.466695, lon: 15.787513}
+- {osm: node/13020652378, lat: 46.617973, lon: 9.180295, gebuehr: false, rollstuhl: limited}
+- {osm: node/13021419886, lat: 46.526393, lon: 9.867346}
+- {osm: node/13030443045, lat: 46.810744, lon: 9.855069}
+- {osm: node/13033480901, lat: 46.590791, lon: 7.907382, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13039903936, lat: 46.477846, lon: 9.825636}
+- {osm: node/13041675348, lat: 46.576813, lon: 9.92954, gebuehr: false}
+- {osm: node/13041697062, lat: 47.07902, lon: 9.904323, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13046328277, lat: 46.397615, lon: 9.694375}
+- {osm: node/13046328278, lat: 46.397618, lon: 9.694392}
+- {osm: node/13046333054, lat: 46.490345, lon: 9.900131}
+- {osm: node/13048010143, lat: 47.69466, lon: 10.039791, gebuehr: false}
+- {osm: node/13051503901, lat: 47.112357, lon: 10.796426}
+- {osm: node/13097311114, lat: 50.363244, lon: 11.632267}
+- {osm: node/13104326147, lat: 46.958352, lon: 10.871268, gebuehr: false}
+- {osm: node/13108467350, lat: 46.951192, lon: 10.375104}
+- {osm: node/13108850646, lat: 46.534424, lon: 8.353128, rollstuhl: 'no'}
+- {osm: node/13116256575, lat: 46.735719, lon: 12.215102, gebuehr: false, nur_gaeste: true}
+- {osm: node/13116656134, lat: 46.797184, lon: 11.09202}
+- {osm: node/13125424557, lat: 47.889817, lon: 8.134678, nur_gaeste: true}
+- {osm: node/13159520225, lat: 50.419788, lon: 12.970981, gebuehr: false}
+- {osm: node/13171923746, lat: 47.017446, lon: 12.3413}
+- {osm: node/13175206104, lat: 47.660528, lon: 13.744778}
+- {osm: node/13176550794, lat: 47.104704, lon: 9.606167, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13205017694, lat: 50.362592, lon: 11.631197, nur_gaeste: true}
+- {osm: node/13227403572, lat: 48.879196, lon: 13.068177, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/13227428383, lat: 48.877303, lon: 13.068985, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'no'}
+- {osm: node/13234213689, lat: 47.397353, lon: 10.287141}
+- {osm: node/13241124539, lat: 47.038467, lon: 10.614189, rollstuhl: 'yes'}
+- {osm: node/13246373179, lat: 46.54227, lon: 9.892588, gebuehr: false, rollstuhl: limited}
+- {osm: node/13260544645, lat: 50.439932, lon: 11.37271, gebuehr: false}
+- {osm: node/13324727161, lat: 47.309522, lon: 11.682458, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/13392876345, lat: 47.587259, lon: 12.56494, gebuehr: false}
+- {osm: node/13404302577, lat: 47.342897, lon: 10.166082, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13404324916, lat: 47.34265, lon: 10.166421, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13411646543, lat: 47.25683, lon: 6.999808, nur_gaeste: true}
+- {osm: node/13414202753, lat: 47.11137, lon: 13.132227, rollstuhl: 'yes'}
+- {osm: node/13428658401, lat: 47.892907, lon: 8.176546}
+- {osm: node/13452716790, lat: 46.635569, lon: 8.589285, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13470543121, lat: 47.133068, lon: 13.082182, rollstuhl: 'yes'}
+- {osm: node/13481483000, lat: 47.68423, lon: 11.782442, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13536135501, lat: 46.809876, lon: 12.831302}
+- {osm: node/13564043945, lat: 50.427341, lon: 12.976882, nur_gaeste: true}
+- {osm: node/13581570741, lat: 47.856148, lon: 8.028427}
+- {osm: node/13581570742, lat: 47.85609, lon: 8.029196}
+- {osm: node/13625149889, lat: 47.561376, lon: 14.012398}
+- {osm: node/13630818299, lat: 46.597885, lon: 9.59065, nur_gaeste: true, rollstuhl: 'yes'}
+- {osm: node/13630818300, lat: 46.597862, lon: 9.590604, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/13630823601, lat: 46.597928, lon: 9.590752, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/13633468217, lat: 46.636922, lon: 8.59476, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13677513500, lat: 46.512115, lon: 9.859288, gebuehr: false}
+- {osm: node/13723832800, lat: 47.691812, lon: 10.039568, rollstuhl: 'yes'}
+- {osm: node/13752337281, lat: 51.18393, lon: 8.50572, gebuehr: false}
+- {osm: node/13755325356, lat: 46.587002, lon: 9.938346, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13771033297, lat: 47.715042, lon: 12.647027}
+- {osm: node/13771033300, lat: 47.715185, lon: 12.64785}
+- {osm: node/13860643078, lat: 48.864287, lon: 13.674879, gebuehr: false, nur_gaeste: true,
+  rollstuhl: limited}
+- {osm: node/13876589055, lat: 46.733076, lon: 12.279539}
+- {osm: node/13903756066, lat: 47.779058, lon: 12.450535, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13914011755, lat: 46.62674, lon: 13.375768, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'no'}
+- {osm: node/13937820631, lat: 47.950037, lon: 8.289938}
+- {osm: node/13953821919, lat: 46.579562, lon: 7.729334, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/13963295652, lat: 47.898885, lon: 8.144949, gebuehr: false}
+- {osm: node/13970789229, lat: 47.47809, lon: 10.6793, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13971709959, lat: 47.628143, lon: 12.870399, nur_gaeste: true}
+- {osm: node/13974172990, lat: 48.12068, lon: 8.330901, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/13977467377, lat: 46.379535, lon: 7.626575, rollstuhl: limited}
+- {osm: node/13994514737, lat: 46.746633, lon: 8.193636, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/14002079886, lat: 46.814939, lon: 8.408126, gebuehr: false}
+- {osm: node/14003442827, lat: 46.608109, lon: 7.291932}
+- {osm: node/14006582203, lat: 46.471955, lon: 9.819724}
+- {osm: node/14018108201, lat: 46.031398, lon: 7.106692}
+- {osm: node/14022483401, lat: 46.769605, lon: 10.111062}
+- {osm: node/14027524903, lat: 46.42808, lon: 7.478294, nur_gaeste: true}
+- {osm: node/14027524917, lat: 46.427433, lon: 7.476731, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: node/14029489984, lat: 46.462749, lon: 8.233835}
+- {osm: node/14050464736, lat: 47.570031, lon: 11.021377}
+- {osm: node/14056084603, lat: 47.623576, lon: 13.830922, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/14058656007, lat: 46.182439, lon: 7.290632}
+- {osm: node/14064800530, lat: 46.551918, lon: 9.888853}
+- {osm: node/14072352524, lat: 47.74449, lon: 11.773099, gebuehr: false, nur_gaeste: true,
+  rollstuhl: 'yes'}
+- {osm: node/14072352525, lat: 47.743685, lon: 11.773483, nur_gaeste: true}
+- {osm: node/14074602709, lat: 47.644868, lon: 12.985647, nur_gaeste: true}
+- {osm: node/14074616764, lat: 47.64387, lon: 12.984642, nur_gaeste: true}
+- {osm: node/14074971286, lat: 46.549348, lon: 9.313854, nur_gaeste: true}
+- {osm: node/14078417061, lat: 46.821194, lon: 9.259304, rollstuhl: 'no'}
+- {osm: node/14087212384, lat: 47.002321, lon: 12.645526, gebuehr: false}
+- {osm: node/14087218508, lat: 47.001113, lon: 12.644946, gebuehr: false}
+- {osm: node/14087307651, lat: 47.805611, lon: 10.994208}
+- {osm: node/14099643644, lat: 46.430397, lon: 9.763659}
+- {osm: node/14102766544, lat: 47.389728, lon: 12.133585}
+- {osm: node/14115650498, lat: 46.493719, lon: 7.560326, gebuehr: false}
+- {osm: node/14123696414, lat: 47.519886, lon: 11.282214, gebuehr: false}
+- {osm: node/14127737853, lat: 47.427184, lon: 10.777158}
+- {osm: node/14130875521, lat: 47.757395, lon: 11.38893}
+- {osm: node/14130896113, lat: 46.821697, lon: 9.270588}
+- {osm: node/14136536601, lat: 46.734817, lon: 12.211699}
+- {osm: node/14159887137, lat: 46.69541, lon: 8.848043}
+- {osm: node/14161999100, lat: 50.143143, lon: 11.930176, gebuehr: false, rollstuhl: 'yes'}
+- {osm: node/14162872370, lat: 46.089653, lon: 7.963197}
+- {osm: node/14173361718, lat: 47.259495, lon: 11.506593, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/14173361719, lat: 47.259425, lon: 11.506579, gebuehr: true, rollstuhl: 'yes'}
+- {osm: node/14175123101, lat: 46.695308, lon: 8.848177}
+- {osm: node/14175321681, lat: 47.465505, lon: 10.105805}
+- {osm: node/14184738906, lat: 46.751035, lon: 12.440044}
+- {osm: node/14190004113, lat: 46.751419, lon: 12.439331, gebuehr: false}
+- {osm: node/14196605561, lat: 47.709562, lon: 11.75606}
+- {osm: node/14196933195, lat: 46.635074, lon: 11.7632, gebuehr: false}
+- {osm: node/14201696934, lat: 47.632709, lon: 13.76513, gebuehr: false}
+- {osm: node/14202059997, lat: 46.510641, lon: 9.8643}
+- {osm: node/14204730401, lat: 46.513272, lon: 9.864324, gebuehr: false}
+- {osm: node/14204730402, lat: 46.513266, lon: 9.864345, gebuehr: false}
+- {osm: node/14204730403, lat: 46.513256, lon: 9.864377, gebuehr: false}
+- {osm: node/14204788791, lat: 47.765745, lon: 12.751206, nur_gaeste: true}
+- {osm: node/14204842008, lat: 47.765788, lon: 12.750509, nur_gaeste: true}
+- {osm: node/14220078033, lat: 47.404088, lon: 11.797689}
+- {osm: node/14220078034, lat: 47.420713, lon: 11.832827}
+- {osm: node/14226646515, lat: 47.11612, lon: 13.139625, rollstuhl: 'no'}
+- {osm: node/14239074165, lat: 47.580362, lon: 12.491678}
+- {osm: node/14246184983, lat: 47.014746, lon: 8.669359}
+- {osm: node/14246291101, lat: 46.6178, lon: 10.010323}
+- {osm: node/14251446835, lat: 47.713663, lon: 11.75435, gebuehr: false, nur_gaeste: true}
+- {osm: node/14252715995, lat: 46.791383, lon: 10.296209, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/14265167554, lat: 47.504278, lon: 11.285744, gebuehr: false}
+- {osm: node/14266828286, lat: 47.037997, lon: 10.605932}
+- {osm: node/14284028949, lat: 46.494498, lon: 9.839433}
+- {osm: node/14426923741, lat: 47.580201, lon: 12.168116, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/14483233701, lat: 46.591101, lon: 7.337499, gebuehr: false, rollstuhl: 'no'}
+- {osm: node/14508650707, lat: 47.311606, lon: 11.146423}
+- {osm: node/14511757542, lat: 47.038766, lon: 10.608035}
+- {osm: way/40322639, lat: 46.614302, lon: 7.164199, gebuehr: false}
+- {osm: way/60667732, lat: 47.101609, lon: 14.090579, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/95866451, lat: 47.590519, lon: 14.359429, gebuehr: false}
+- {osm: way/104957346, lat: 50.107091, lon: 11.877263, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/105587900, lat: 47.513405, lon: 12.308772, gebuehr: false}
+- {osm: way/110160517, lat: 47.65179, lon: 11.836145, gebuehr: false}
+- {osm: way/112264269, lat: 47.702332, lon: 11.722369, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/116883768, lat: 47.621922, lon: 11.713335, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/117887646, lat: 47.582415, lon: 12.1698, gebuehr: true, rollstuhl: 'no'}
+- {osm: way/123480500, lat: 47.028025, lon: 11.331435, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/123481115, lat: 46.694596, lon: 11.938935}
+- {osm: way/127393739, lat: 47.446005, lon: 12.312677, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/127393747, lat: 47.446238, lon: 12.313987, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/128949292, lat: 47.202114, lon: 11.868414, rollstuhl: 'no'}
+- {osm: way/131590729, lat: 47.016456, lon: 12.319496, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/134534346, lat: 47.638287, lon: 13.903894, nur_gaeste: true}
+- {osm: way/154150415, lat: 50.011514, lon: 11.990076, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/168343508, lat: 47.369461, lon: 11.144464, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/182753795, lat: 47.775204, lon: 8.260803, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/194469181, lat: 47.125861, lon: 8.7515, gebuehr: true, rollstuhl: 'yes'}
+- {osm: way/199556982, lat: 47.12421, lon: 8.738736, gebuehr: false, rollstuhl: limited}
+- {osm: way/226294389, lat: 47.44802, lon: 12.387064}
+- {osm: way/226766970, lat: 49.646624, lon: 11.436502, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/229412533, lat: 47.124236, lon: 13.145045, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/229893800, lat: 47.415522, lon: 13.675294, rollstuhl: 'yes'}
+- {osm: way/241556322, lat: 46.794997, lon: 10.293978, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/252965852, lat: 47.458204, lon: 12.366285, gebuehr: false}
+- {osm: way/263957770, lat: 46.249525, lon: 8.030649, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/283169585, lat: 50.41979, lon: 12.970979, rollstuhl: 'yes'}
+- {osm: way/294064552, lat: 47.393002, lon: 13.690057, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/295656027, lat: 46.74453, lon: 8.195505, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/297610599, lat: 47.639029, lon: 13.902049, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/318064479, lat: 47.44398, lon: 12.398297, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/378301335, lat: 47.708269, lon: 11.72594, gebuehr: false}
+- {osm: way/383162792, lat: 47.660386, lon: 11.370629, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/416860690, lat: 47.264319, lon: 11.900442, nur_gaeste: true}
+- {osm: way/421813840, lat: 46.250643, lon: 8.035331, gebuehr: false}
+- {osm: way/423476718, lat: 47.750497, lon: 12.665957}
+- {osm: way/427680222, lat: 47.664809, lon: 14.985677, gebuehr: false}
+- {osm: way/440337992, lat: 46.63102, lon: 10.014647}
+- {osm: way/446285201, lat: 47.513224, lon: 10.272602, gebuehr: true, rollstuhl: 'yes'}
+- {osm: way/450091611, lat: 47.677459, lon: 10.027271, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/471827638, lat: 47.011068, lon: 10.287667, gebuehr: true, rollstuhl: limited}
+- {osm: way/487436835, lat: 47.038412, lon: 10.611229, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/524749531, lat: 47.571089, lon: 10.960341, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/530186320, lat: 47.701794, lon: 10.862075, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/530361626, lat: 48.889489, lon: 13.577351, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/548560480, lat: 46.592304, lon: 7.907566}
+- {osm: way/548560744, lat: 46.598962, lon: 7.908439, rollstuhl: 'yes'}
+- {osm: way/549208831, lat: 47.948722, lon: 8.234119, gebuehr: false}
+- {osm: way/566409405, lat: 46.977811, lon: 8.667878, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/581926926, lat: 47.249756, lon: 11.502561}
+- {osm: way/627807062, lat: 47.398452, lon: 10.924358}
+- {osm: way/661384825, lat: 49.158763, lon: 13.159065, rollstuhl: 'no'}
+- {osm: way/666728886, lat: 47.372934, lon: 11.150712, gebuehr: false}
+- {osm: way/707890120, lat: 46.820789, lon: 8.407935, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/738094613, lat: 47.544257, lon: 10.429382, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/746579863, lat: 47.129873, lon: 10.210246, gebuehr: false}
+- {osm: way/747409608, lat: 47.101082, lon: 6.83044, gebuehr: false}
+- {osm: way/795673051, lat: 47.392365, lon: 13.685331, rollstuhl: 'yes'}
+- {osm: way/815835318, lat: 47.151413, lon: 11.347798, gebuehr: true}
+- {osm: way/865121921, lat: 49.070025, lon: 12.396612, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/967289028, lat: 46.102782, lon: 7.926653, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/973131754, lat: 46.452933, lon: 9.941371, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/973131755, lat: 46.452935, lon: 9.94139, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/984846417, lat: 47.375224, lon: 11.960897, rollstuhl: 'yes'}
+- {osm: way/991197919, lat: 47.9019, lon: 8.150314, gebuehr: true, rollstuhl: 'yes'}
+- {osm: way/1013909027, lat: 47.424329, lon: 13.700257, gebuehr: false}
+- {osm: way/1067793052, lat: 46.821689, lon: 8.402281, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1082136601, lat: 46.849537, lon: 11.619087}
+- {osm: way/1082136609, lat: 46.849091, lon: 11.620033}
+- {osm: way/1086210644, lat: 46.82033, lon: 9.265286, gebuehr: true, rollstuhl: 'yes'}
+- {osm: way/1092896144, lat: 47.650672, lon: 12.318108, rollstuhl: limited}
+- {osm: way/1092954468, lat: 47.267802, lon: 10.536445, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1108126240, lat: 46.917118, lon: 10.092494, gebuehr: true}
+- {osm: way/1112046549, lat: 47.568088, lon: 10.676057, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1127442872, lat: 46.494502, lon: 9.839433, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1177581533, lat: 47.459348, lon: 10.279842, gebuehr: false, rollstuhl: limited}
+- {osm: way/1189430934, lat: 46.841479, lon: 12.248331}
+- {osm: way/1193790767, lat: 46.695994, lon: 10.101727, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1227811851, lat: 51.2733, lon: 8.620939, gebuehr: false}
+- {osm: way/1236102384, lat: 47.512237, lon: 12.305075, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1300580814, lat: 47.392418, lon: 13.690983, rollstuhl: 'no'}
+- {osm: way/1306453624, lat: 46.223731, lon: 7.424822}
+- {osm: way/1306453626, lat: 46.224345, lon: 7.423576}
+- {osm: way/1306515237, lat: 46.223954, lon: 7.42434}
+- {osm: way/1315559571, lat: 46.46532, lon: 8.244496, nur_gaeste: true}
+- {osm: way/1318039492, lat: 47.761262, lon: 12.646982, gebuehr: true, rollstuhl: 'yes'}
+- {osm: way/1324678228, lat: 46.45518, lon: 8.22686, nur_gaeste: true, rollstuhl: 'no'}
+- {osm: way/1326203890, lat: 47.610552, lon: 12.977695, rollstuhl: 'yes'}
+- {osm: way/1414445332, lat: 47.607647, lon: 12.194956, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1427366946, lat: 46.73669, lon: 12.166913, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1448549933, lat: 47.626076, lon: 11.74707, gebuehr: false, rollstuhl: 'no'}
+- {osm: way/1448696257, lat: 46.734468, lon: 12.27873, gebuehr: true}
+- {osm: way/1459583658, lat: 47.67881, lon: 11.563717}
+- {osm: way/1474189637, lat: 50.22833, lon: 11.431899}
+- {osm: way/1475295720, lat: 47.659236, lon: 12.383404}
+- {osm: way/1507519604, lat: 47.314119, lon: 11.538156, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1520932092, lat: 47.510061, lon: 11.70259}
+- {osm: way/1522935292, lat: 47.455416, lon: 12.366394, gebuehr: false, rollstuhl: 'yes'}
+- {osm: way/1538964661, lat: 46.67719, lon: 12.148976, gebuehr: false}
+- {osm: way/1540023759, lat: 46.180748, lon: 7.28737, rollstuhl: 'yes'}
+- {osm: way/1550934570, lat: 49.197482, lon: 13.009261, gebuehr: false}
+- {osm: way/1576628581, lat: 48.923912, lon: 13.445351}
