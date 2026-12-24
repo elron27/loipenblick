@@ -25,7 +25,11 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  "alpenregion-klostertal": "2026-12-24", "alpenregion-brandnertal": "2026-12-24",
                  # P71 (24.12.2026)
                  "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24",
-                 "oberreute": "2026-12-24"}
+                 "oberreute": "2026-12-24",
+                 # P86-P90 (24.12.2026): Gemeinde- und Vereinsseiten (gekuerzt: ohne Skripte, Bilder und Kontaktdaten)
+                 **dict.fromkeys(("oberharz", "loipenpark-rhoen", "hoher-meissner", "johanngeorgenstadt", "muldenhammer", "seiffen", "schoeneck",
+                                  "marienberg", "koenigsfeld", "lossburg", "heuberg", "argenbuehl", "traunstein", "saalachtal", "lungau",
+                                  "zell-am-see-kaprun", "gais"), "2026-12-24")}
 
 
 class FixtureFetcher:
@@ -114,6 +118,10 @@ OETZTAL_TOUREN = [("lehen-loipe-umhausen-niederthai.r-23683688", "23683688"),
                   ("uebungsloipe-obergurgl-nr-3.r-6925433", "6925433"),
                   ("uebungsloipe-bergsteigerdorf-vent.r-7100318", "7100318"),
                   ("loipe-ochsengarten.r-7120810", "7120810")]
+SAALACHTAL_LISTE = "de/aktivitaeten/abseits-der-piste/langlaufen?page="
+LUNGAU_LISTE = "de/winter/abseits-der-piste/langlaufen/loipenuebersicht"
+ZELL_TOUREN = ["1-schlossloipe~11073", "2-brunnwiesenloipe~11074", "3-nachtloipe~11070", "4-golfplatzloipe~10377", "5-schuettdorf-loipe~10380",
+               "6-tauern-spa-loipe~11086", "hoehenloipe-plettsaukopf~10371", "loipe-bruck~10379", "loipen-piesendorf-und-niedernsill~10375"]
 SEITEN_QUELLEN = {
     "innsbruck": {"innsbruck_new/lebensraum_innsbruck.aspx?lang=de": "2026-11-19/lebensraum_innsbruck.html"},  # P32
     "steiermark": {STEIERMARK_LISTE: "2026-11-14/tourenportal-langlauf-p1.html",
@@ -215,6 +223,13 @@ SEITEN_QUELLEN = {
     "montafon": {"de/weitere-erlebnisse/langlaufen": "2026-12-17/langlaufen.html",
                  **{f"de/weitere-erlebnisse/langlaufen?page={n}": f"2026-12-17/langlaufen_page{n}.html" for n in range(2, 6)}},  # P62
     "damuels-mellau": {"reports/damuels/snowreport_damuels.aspx?lang=de": "2026-12-17/snowreport.html"},  # P63
+    # P86-P90 (24.12.2026)
+    "loipenpark-rhoen": {"": "2026-12-24/startseite.html"},
+    "heuberg": {"": "2026-12-24/startseite.html"},
+    "gais": {"": "2026-12-24/startseite.html"},
+    "saalachtal": {f"{SAALACHTAL_LISTE}{n}": f"2026-12-24/langlaufen_page{n}.html" for n in range(1, 6)},
+    "lungau": {LUNGAU_LISTE: "2026-12-24/loipenuebersicht.html", f"{LUNGAU_LISTE}?page_gs156=2": "2026-12-24/loipenuebersicht_page2.html"},
+    "zell-am-see-kaprun": {f"de/tour/{n}": f"2026-12-24/{n.split('~')[0]}.html" for n in ZELL_TOUREN},
     "paznaun": {PAZNAUN_ANLAGEN: "2026-11-19/ischgl-anlagen.html",
                 f"{PAZNAUN_ANLAGEN}&sorting=status-desc&ajax=1": "2026-11-19/ischgl-anlagen.json"},
 }

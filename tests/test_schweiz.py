@@ -188,7 +188,7 @@ def test_p29_gebiete_der_schweiz_mit_lage_land_und_grenzhinweis():
     assert pruefe(sources(), gebiete_yaml()) == []
     g, r = gebiete(), regionen()
     ch = [x for x in g.values() if r[x["region"]]["land"] in ("CH", "LI")]
-    assert len(ch) == 153  # 24.12.2026: neun Orte und 40 OSM-Netze (P85) ergaenzt
+    assert len(ch) == 154  # 24.12.2026: neun Orte, 40 OSM-Netze (P85) und Gais (P90) ergaenzt
     for x in ch:
         assert x["lat"] and x["lon"] and x["tourist_url"], x["slug"]
         assert "Vignette" in x["grenzinfo"], x["slug"]

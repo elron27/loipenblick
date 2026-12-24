@@ -397,6 +397,26 @@ regionen:
   land: DE
   bundesland: Bayern
 
+- slug: harz
+  name: Harz
+  land: DE
+  bundesland: Niedersachsen
+- slug: hessische-rhoen
+  name: Rhön und Vogelsberg (Hessen)
+  land: DE
+  bundesland: Hessen
+- slug: nordhessen
+  name: Nordhessen
+  land: DE
+  bundesland: Hessen
+- slug: vogtland
+  name: Vogtland
+  land: DE
+  bundesland: Sachsen
+- slug: saalachtal
+  name: Salzburger Saalachtal
+  land: AT
+  bundesland: Salzburg
 # OSM-LAGE-BEGINN
 - slug: osm-rhoen
   name: Rhön (Bayern)
@@ -10176,3 +10196,375 @@ gebiete:
     id: '03714'
     name: Oberreute
     hoehe_m: 896
+# Gemeinde- und Vereinsseiten (P86 bis P90, 24.12.2026); Lage und Hoehe auf den Ort gerundet, nicht je Loipe
+- slug: oberharz-altenau
+  name: Altenau (Oberharz)
+  hoehe_m: 510
+  region: harz
+  lat: 51.801
+  lon: 10.441
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: oberharz-buntenbock
+  name: Buntenbock (Oberharz)
+  hoehe_m: 540
+  region: harz
+  lat: 51.778
+  lon: 10.333
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: oberharz-clausthal
+  name: Clausthal-Zellerfeld
+  hoehe_m: 560
+  region: harz
+  lat: 51.809
+  lon: 10.338
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: oberharz-schulenberg
+  name: Schulenberg (Oberharz)
+  hoehe_m: 480
+  region: harz
+  lat: 51.833
+  lon: 10.433
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: oberharz-torfhaus
+  name: Torfhaus (Oberharz)
+  hoehe_m: 800
+  region: harz
+  lat: 51.801
+  lon: 10.537
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: oberharz-wildemann
+  name: Wildemann (Oberharz)
+  hoehe_m: 390
+  region: harz
+  lat: 51.828
+  lon: 10.282
+  tourist_url: https://www.oberharz.de/aktivitaeten/wintersport/wintersportbericht-oberharz
+  wetterstation:
+    id: '20383'
+    name: Altenau-Schulenberg/Oberharz
+    hoehe_m: 522
+- slug: rhoen-rotes-moor
+  name: Rotes Moor und Hochrhön
+  hoehe_m: 810
+  region: hessische-rhoen
+  lat: 50.46
+  lon: 9.98
+  tourist_url: https://loipenpark.de/
+  wetterstation:
+    id: '05371'
+    name: Wasserkuppe
+    hoehe_m: 920
+- slug: rhoen-kreuzberg
+  name: Kreuzberg (Rhön)
+  hoehe_m: 850
+  region: osm-rhoen
+  lat: 50.37
+  lon: 9.98
+  tourist_url: https://loipenpark.de/loipentabellen/
+  wetterstation:
+    id: '05371'
+    name: Wasserkuppe
+    hoehe_m: 920
+- slug: rhoen-schwarze-berge
+  name: Schwarze Berge (Rhön)
+  hoehe_m: 750
+  region: osm-rhoen
+  lat: 50.29
+  lon: 9.9
+  tourist_url: https://loipenpark.de/loipen-schwarzeberge/
+  wetterstation:
+    id: '01621'
+    name: Geroda-Platz
+    hoehe_m: 553
+- slug: vogelsberg
+  name: Vogelsberg (Hoherodskopf und Taufstein)
+  hoehe_m: 750
+  region: hessische-rhoen
+  lat: 50.511
+  lon: 9.227
+  tourist_url: https://loipenpark.de/
+  wetterstation:
+    id: '07396'
+    name: Hoherodskopf/Vogelsberg
+    hoehe_m: 740
+- slug: hoher-meissner
+  name: Hoher Meißner
+  hoehe_m: 720
+  region: nordhessen
+  lat: 51.21
+  lon: 9.86
+  tourist_url: https://www.naturparkfrauholle.land/winter
+  wetterstation:
+    id: '19279'
+    name: Hessisch Lichtenau-Velmeden
+    hoehe_m: 378
+- slug: johanngeorgenstadt
+  name: Johanngeorgenstadt
+  hoehe_m: 830
+  region: erzgebirge
+  lat: 50.433
+  lon: 12.711
+  tourist_url: https://johanngeorgenstadt.de
+  wetterstation:
+    id: '00840'
+    name: Carlsfeld
+    hoehe_m: 895
+- slug: muldenhammer
+  name: Muldenhammer (Hammerbrücke und Schneckenstein)
+  hoehe_m: 680
+  region: vogtland
+  lat: 50.435
+  lon: 12.415
+  tourist_url: https://muldenhammer.com/winterbericht
+  wetterstation:
+    id: '03415'
+    name: Muldenberg/Zwickauer Mulde
+    hoehe_m: 710
+- slug: seiffen
+  name: Seiffen und Neuhausen
+  hoehe_m: 650
+  region: erzgebirge
+  lat: 50.65
+  lon: 13.45
+  tourist_url: https://www.seiffen.de/nachrichten/skigebiet-seiffen-und-neuhausen/
+  wetterstation:
+    id: '07343'
+    name: Deutschneudorf-Brüderwiese
+    hoehe_m: 689
+- slug: schoeneck
+  name: Schöneck (Vogtland)
+  hoehe_m: 700
+  region: vogtland
+  lat: 50.391
+  lon: 12.327
+  tourist_url: https://www.schoeneck-vogtland.de/winter/langlauf/wintersportbericht
+  wetterstation:
+    id: '03415'
+    name: Muldenberg/Zwickauer Mulde
+    hoehe_m: 710
+- slug: marienberg
+  name: Marienberg (Gelobtland, Satzung, Rübenau)
+  hoehe_m: 690
+  region: erzgebirge
+  lat: 50.627
+  lon: 13.178
+  tourist_url: https://www.marienberg.de/de/kultur-tourismus/natur-sport/wintersport/wintersportbericht
+  wetterstation:
+    id: '07333'
+    name: Marienberg-Rübenau
+    hoehe_m: 727
+- slug: lossburg
+  name: Loßburg
+  hoehe_m: 655
+  region: nordschwarzwald
+  lat: 48.4
+  lon: 8.45
+  tourist_url: https://www.lossburg.de/de/schneebericht/
+  wetterstation:
+    id: '03065'
+    name: Loßburg
+    hoehe_m: 667
+- slug: heuberg
+  name: Heuberg (Gosheim, Böttingen, Wehingen)
+  hoehe_m: 930
+  region: schwaebische-alb
+  lat: 48.12
+  lon: 8.78
+  tourist_url: https://heuberger-loipen.de
+  wetterstation:
+    id: '02638'
+    name: Klippeneck
+    hoehe_m: 974
+- slug: argenbuehl
+  name: Argenbühl
+  hoehe_m: 685
+  region: wuerttembergisches-allgaeu
+  lat: 47.689
+  lon: 9.958
+  tourist_url: https://www.argenbuehl.de/de/Tourismus-Freizeit/Bewegen/Langlaufen
+  wetterstation:
+    id: '07382'
+    name: Wangen/Allgäu-Schwaderberg
+    hoehe_m: 666
+- slug: traunstein
+  name: Traunstein
+  hoehe_m: 600
+  region: chiemgau
+  lat: 47.868
+  lon: 12.643
+  tourist_url: https://www.traunstein.de/Tourismus-Freizeit/Sport-Freizeit/Langlaufloipen/
+  wetterstation:
+    id: '00856'
+    name: Chieming
+    hoehe_m: 551
+- slug: lofer
+  name: Lofer und St. Martin
+  hoehe_m: 630
+  region: saalachtal
+  lat: 47.578
+  lon: 12.697
+  tourist_url: https://www.lofer.com/de/aktivitaeten/abseits-der-piste/langlaufen
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '9211'
+    name: Lofer Ort
+    dienst: geosphere
+    hoehe_m: 622
+- slug: heutal-unken
+  name: Heutal (Unken)
+  hoehe_m: 980
+  region: saalachtal
+  lat: 47.661
+  lon: 12.65
+  tourist_url: https://www.lofer.com/de/aktivitaeten/abseits-der-piste/langlaufen
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '9211'
+    name: Lofer Ort
+    dienst: geosphere
+    hoehe_m: 622
+- slug: weissbach-lofer
+  name: Weißbach bei Lofer
+  hoehe_m: 665
+  region: saalachtal
+  lat: 47.523
+  lon: 12.753
+  tourist_url: https://www.lofer.com/de/aktivitaeten/abseits-der-piste/langlaufen
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '9211'
+    name: Lofer Ort
+    dienst: geosphere
+    hoehe_m: 622
+- slug: mauterndorf
+  name: Mauterndorf und Tweng
+  hoehe_m: 1120
+  region: lungau
+  lat: 47.136
+  lon: 13.68
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '15702'
+    name: St. Michael im Lungau
+    dienst: geosphere
+    hoehe_m: 1052
+- slug: mariapfarr
+  name: Mariapfarr und Weißpriach
+  hoehe_m: 1120
+  region: lungau
+  lat: 47.179
+  lon: 13.708
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '98'
+    name: Tamsweg
+    dienst: geosphere
+    hoehe_m: 1025
+- slug: st-andrae-goeriach
+  name: St. Andrä, Göriach und Lessach
+  hoehe_m: 1100
+  region: lungau
+  lat: 47.176
+  lon: 13.78
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '98'
+    name: Tamsweg
+    dienst: geosphere
+    hoehe_m: 1025
+- slug: schoenfeld-thomatal
+  name: Schönfeld (Thomatal)
+  hoehe_m: 1740
+  region: lungau
+  lat: 46.993
+  lon: 13.77
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '15715'
+    name: Katschberg
+    dienst: geosphere
+    hoehe_m: 1635
+- slug: zederhaus
+  name: Zederhaus
+  hoehe_m: 1205
+  region: lungau
+  lat: 47.168
+  lon: 13.467
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '15702'
+    name: St. Michael im Lungau
+    dienst: geosphere
+    hoehe_m: 1052
+- slug: murtal-lungau
+  name: Murtal (Muhr bis Unternberg)
+  hoehe_m: 1100
+  region: lungau
+  lat: 47.096
+  lon: 13.51
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '15702'
+    name: St. Michael im Lungau
+    dienst: geosphere
+    hoehe_m: 1052
+- slug: obertauern
+  name: Obertauern
+  hoehe_m: 1650
+  region: pongau
+  lat: 47.25
+  lon: 13.55
+  tourist_url: https://www.lungau.at/de/winter/abseits-der-piste/langlaufen/loipenuebersicht
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn, Tauern-Maut) mit Vignette.'
+  wetterstation:
+    id: '15610'
+    name: Obertauern
+    dienst: geosphere
+    hoehe_m: 1772
+- slug: zell-am-see-kaprun
+  name: Zell am See-Kaprun
+  hoehe_m: 760
+  region: pinzgau
+  lat: 47.283
+  lon: 12.775
+  tourist_url: https://www.zellamsee-kaprun.com
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '113'
+    name: Zell am See
+    dienst: geosphere
+    hoehe_m: 754
+- slug: gais
+  name: Gais
+  hoehe_m: 920
+  region: ostschweiz
+  lat: 47.36
+  lon: 9.455
+  tourist_url: https://langlauf-gais.ch
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
