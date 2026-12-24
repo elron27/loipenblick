@@ -3,13 +3,13 @@
   "title": "Baue Meldungs-Übersicht zum Wischen (Helene)",
   "role": "agent",
   "started_by": "klaus",
-  "state": "working",
-  "needs": "",
+  "state": "blocked",
+  "needs": "Image am NAS aktualisieren, Push in der App einschalten und sagen, ob die Testnachricht ankommt",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7cDDLu59jxU9UZPMTGgbZP",
   "pr": {
     "url": "https://github.com/elron27/loipenblick/pull/316",
     "state": "open"
   },
-  "updated": "2026-12-24T09:12:43.524Z"
+  "updated": "2026-12-24T10:08:47.913Z"
 }
