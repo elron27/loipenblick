@@ -1,0 +1,560 @@
+# D28 AK 12: nur Testseite, siehe loipen/lage_loipe_it.py. Erzeugt von scripts/lage_loipe_it.py.
+quellen:
+  alpbachtal:
+    loipen-brandenberg:
+      geprueft_am: '2026-12-24'
+      lat: 47.49079
+      lon: 11.89296
+      url: https://loipe.it/de/trails/8604
+    loipen-muenster:
+      geprueft_am: '2026-12-24'
+      lat: 47.41964
+      lon: 11.83835
+      url: https://loipe.it/de/trails/8603
+    schoenauer-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.50597
+      lon: 11.99635
+      url: https://loipe.it/de/trails/38931
+  berchtesgaden-schneebericht:
+    schoenau-a-koenigssee-loipe-koenigssee-bob-rodelbahn:
+      geprueft_am: '2026-12-24'
+      lat: 47.60044
+      lon: 12.98481
+      url: https://loipe.it/de/trails/30532
+  damuels-mellau:
+    hoehenloipe-stofel:
+      geprueft_am: '2026-12-24'
+      lat: 47.2797
+      lon: 9.86524
+      url: https://loipe.it/de/trails/31774
+    hoehenloipe-stofel-skating:
+      geprueft_am: '2026-12-24'
+      lat: 47.2797
+      lon: 9.86524
+      url: https://loipe.it/de/trails/31774
+    hoehenloipe-unterdamuels:
+      geprueft_am: '2026-12-24'
+      lat: 47.28025
+      lon: 9.88381
+      url: https://loipe.it/de/trails/12118
+    loipe-nach-schnepfau-klassisch-und-skating:
+      geprueft_am: '2026-12-24'
+      lat: 47.34647
+      lon: 9.89083
+      url: https://loipe.it/de/trails/20135
+  dolomiti-nordicski:
+    dns_121687020:
+      geprueft_am: '2026-12-24'
+      lat: 46.88419
+      lon: 12.15771
+      url: https://loipe.it/de/trails/8956
+    dns_121687027:
+      geprueft_am: '2026-12-24'
+      lat: 46.82741
+      lon: 12.08454
+      url: https://loipe.it/de/trails/8962
+    dns_121704082:
+      geprueft_am: '2026-12-24'
+      lat: 46.87479
+      lon: 12.13955
+      url: https://loipe.it/de/trails/8966
+    dns_121704428:
+      geprueft_am: '2026-12-24'
+      lat: 46.60534
+      lon: 12.47821
+      url: https://loipe.it/de/trails/8967
+    dns_121704429:
+      geprueft_am: '2026-12-24'
+      lat: 46.62852
+      lon: 12.45403
+      url: https://loipe.it/de/trails/8968
+    dns_121704433:
+      geprueft_am: '2026-12-24'
+      lat: 46.60428
+      lon: 12.47826
+      url: https://loipe.it/de/trails/23461
+    dns_121704436:
+      geprueft_am: '2026-12-24'
+      lat: 46.60534
+      lon: 12.47811
+      url: https://loipe.it/de/trails/23462
+    dns_121704437:
+      geprueft_am: '2026-12-24'
+      lat: 46.60542
+      lon: 12.47814
+      url: https://loipe.it/de/trails/8974
+    dns_121704442:
+      geprueft_am: '2026-12-24'
+      lat: 46.60535
+      lon: 12.47818
+      url: https://loipe.it/de/trails/8977
+    dns_121704446:
+      geprueft_am: '2026-12-24'
+      lat: 46.60534
+      lon: 12.47825
+      url: https://loipe.it/de/trails/8971
+    dns_121833006:
+      geprueft_am: '2026-12-24'
+      lat: 46.84294
+      lon: 12.24792
+      url: https://loipe.it/de/trails/8965
+    dns_121964224:
+      geprueft_am: '2026-12-24'
+      lat: 46.82922
+      lon: 12.08736
+      url: https://loipe.it/de/trails/9068
+  hoernerdoerfer:
+    bolsterlang-goldbach-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.45815
+      lon: 10.23689
+      url: https://loipe.it/de/trails/10955
+    bolsterlang-verbindungsloipe-sonderdorf-obermaiselstein:
+      geprueft_am: '2026-12-24'
+      lat: 47.45741
+      lon: 10.23986
+      url: https://loipe.it/de/trails/10951
+    fischen-berger-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.46344
+      lon: 10.26155
+      url: https://loipe.it/de/trails/10969
+    fischen-eybach-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.46015
+      lon: 10.27947
+      url: https://loipe.it/de/trails/25428
+    fischen-flutlichtloipe-am-sportplatz:
+      geprueft_am: '2026-12-24'
+      lat: 47.46389
+      lon: 10.27792
+      url: https://loipe.it/de/trails/25459
+    fischen-gruener-weg-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.45733
+      lon: 10.25461
+      url: https://loipe.it/de/trails/10947
+    fischen-loipe-nach-altstaedtensonthofen:
+      geprueft_am: '2026-12-24'
+      lat: 47.46507
+      lon: 10.27983
+      url: https://loipe.it/de/trails/25460
+    fischen-weidach-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.4554
+      lon: 10.27343
+      url: https://loipe.it/de/trails/10958
+    obermaiselstein-langenwanger-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.44032
+      lon: 10.27447
+      url: https://loipe.it/de/trails/10945
+    obermaiselstein-niederdorf-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.44159
+      lon: 10.24971
+      url: https://loipe.it/de/trails/71500
+    obermaiselstein-oberdorf-maderhalm-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.44306
+      lon: 10.24719
+      url: https://loipe.it/de/trails/10953
+    ofterschwang-sonnenalp-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.48627
+      lon: 10.2499
+      url: https://loipe.it/de/trails/10970
+    ofterschwang-verbindungsloipe-ofterschwang-bolsterlang:
+      geprueft_am: '2026-12-24'
+      lat: 47.49054
+      lon: 10.23803
+      url: https://loipe.it/de/trails/10967
+  hohtann-belchen:
+    tonispur:
+      geprueft_am: '2026-12-24'
+      lat: 47.82105
+      lon: 7.84864
+      url: https://loipe.it/de/trails/9720
+  innsbruck:
+    oberperfuss-1-voelsesgasse-skating-und-klassisch:
+      geprueft_am: '2026-12-24'
+      lat: 47.25197
+      lon: 11.2398
+      url: https://loipe.it/de/trails/8271
+    oberperfuss-3-kammerland-skating-und-klassisch-1000-m:
+      geprueft_am: '2026-12-24'
+      lat: 47.23861
+      lon: 11.24615
+      url: https://loipe.it/de/trails/8460
+    oberperfuss-4-aigling-skating-und-klassisch-1000-m:
+      geprueft_am: '2026-12-24'
+      lat: 47.2336
+      lon: 11.23174
+      url: https://loipe.it/de/trails/8270
+    oberperfuss-huebe-skating-und-klassisch:
+      geprueft_am: '2026-12-24'
+      lat: 47.24964
+      lon: 11.24227
+      url: https://loipe.it/de/trails/8502
+    rinn-golfloipe-klassisch:
+      geprueft_am: '2026-12-24'
+      lat: 47.24411
+      lon: 11.4808
+      url: https://loipe.it/de/trails/8664
+    rinn-golfloipe-skating:
+      geprueft_am: '2026-12-24'
+      lat: 47.24411
+      lon: 11.4808
+      url: https://loipe.it/de/trails/8664
+  kempten:
+    durach-flugplatz:
+      geprueft_am: '2026-12-24'
+      lat: 47.69577
+      lon: 10.33936
+      url: https://loipe.it/de/trails/33190
+  leutkirch:
+    engerazhofen-gallusblick-hoehen-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.7768
+      lon: 9.97488
+      url: https://loipe.it/de/trails/37977
+    engerazhofen-muehlbach-loipe-grosse-runde:
+      geprueft_am: '2026-12-24'
+      lat: 47.75626
+      lon: 9.95081
+      url: https://loipe.it/de/trails/33175
+    engerazhofen-muehlbach-loipe-kleine-runde:
+      geprueft_am: '2026-12-24'
+      lat: 47.77674
+      lon: 9.97487
+      url: https://loipe.it/de/trails/33283
+    friesenhofen-fetzachmoos-loipe-65-km:
+      geprueft_am: '2026-12-24'
+      lat: 47.76017
+      lon: 10.06818
+      url: https://loipe.it/de/trails/33235
+    herlazhofen-urlau-fetzach-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.77483
+      lon: 10.04503
+      url: https://loipe.it/de/trails/11601
+    wuchzenhofen-kohlplatz-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.80992
+      lon: 10.06569
+      url: https://loipe.it/de/trails/33510
+    wuchzenhofen-steinbuehl-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 47.81003
+      lon: 10.0657
+      url: https://loipe.it/de/trails/33282
+  myswitzerland:
+    mys_102_Boden (Nachtloipe) Klassisch:
+      geprueft_am: '2026-12-24'
+      lat: 46.48109
+      lon: 7.55989
+      url: https://loipe.it/de/trails/20834
+    mys_102_Boden (Nachtloipe) Skating:
+      geprueft_am: '2026-12-24'
+      lat: 46.48109
+      lon: 7.55989
+      url: https://loipe.it/de/trails/20834
+    mys_102_Boden Klassisch:
+      geprueft_am: '2026-12-24'
+      lat: 46.48109
+      lon: 7.55989
+      url: https://loipe.it/de/trails/20834
+    mys_102_Boden Skating:
+      geprueft_am: '2026-12-24'
+      lat: 46.48109
+      lon: 7.55989
+      url: https://loipe.it/de/trails/20834
+    'mys_107_Salwideli / Panoramaloipe (Infos: www.loipesalwideli.ch)':
+      geprueft_am: '2026-12-24'
+      lat: 46.81374
+      lon: 7.99652
+      url: https://loipe.it/de/trails/10883
+    mys_113_Panüöl-Fursch:
+      geprueft_am: '2026-12-24'
+      lat: 47.06239
+      lon: 9.25863
+      url: https://loipe.it/de/trails/37479
+    mys_113_Prodalp-Panüöl:
+      geprueft_am: '2026-12-24'
+      lat: 47.08022
+      lon: 9.2892
+      url: https://loipe.it/de/trails/37478
+    mys_113_Verbindungsloipe Alp Tannenboden-Prodalp:
+      geprueft_am: '2026-12-24'
+      lat: 47.08979
+      lon: 9.28839
+      url: https://loipe.it/de/trails/37477
+    mys_123_Herzloipe Isel:
+      geprueft_am: '2026-12-24'
+      lat: 46.77523
+      lon: 9.68333
+      url: https://loipe.it/de/trails/30206
+    mys_123_Panoramaloipe Ochsenalp:
+      geprueft_am: '2026-12-24'
+      lat: 46.81153
+      lon: 9.67953
+      url: https://loipe.it/de/trails/12699
+    mys_123_Übungsgelände Maran:
+      geprueft_am: '2026-12-24'
+      lat: 46.79406
+      lon: 9.68397
+      url: https://loipe.it/de/trails/30203
+    mys_141_Loipennetz La Fouly:
+      geprueft_am: '2026-12-24'
+      lat: 45.93125
+      lon: 7.0969
+      url: https://loipe.it/de/trails/37018
+    mys_178_Dorfloipe Wiler:
+      geprueft_am: '2026-12-24'
+      lat: 46.40405
+      lon: 7.78718
+      url: https://loipe.it/de/trails/31997
+    mys_225_Langlauf Bidmi (Klassisch):
+      geprueft_am: '2026-12-24'
+      lat: 46.74427
+      lon: 8.2175
+      url: https://loipe.it/de/trails/15852
+    mys_225_Langlauf Bidmi (Skating):
+      geprueft_am: '2026-12-24'
+      lat: 46.74427
+      lon: 8.2175
+      url: https://loipe.it/de/trails/15852
+    mys_228_Grund Gletscherschlucht (Classic):
+      geprueft_am: '2026-12-24'
+      lat: 46.61992
+      lon: 8.0306
+      url: https://loipe.it/de/trails/20863
+    mys_228_Grund Gletscherschlucht (Skating):
+      geprueft_am: '2026-12-24'
+      lat: 46.61992
+      lon: 8.0306
+      url: https://loipe.it/de/trails/20863
+    mys_24_Melchsee:
+      geprueft_am: '2026-12-24'
+      lat: 46.77062
+      lon: 8.27896
+      url: https://loipe.it/de/trails/10922
+    mys_2_Pista Diga:
+      geprueft_am: '2026-12-24'
+      lat: 46.46197
+      lon: 9.18992
+      url: https://loipe.it/de/trails/33903
+    mys_2_Pista Fracch:
+      geprueft_am: '2026-12-24'
+      lat: 46.46067
+      lon: 9.19032
+      url: https://loipe.it/de/trails/33904
+    mys_2_Pista Fracch-Diga:
+      geprueft_am: '2026-12-24'
+      lat: 46.46122
+      lon: 9.19004
+      url: https://loipe.it/de/trails/13214
+    mys_2_Pista Lido:
+      geprueft_am: '2026-12-24'
+      lat: 46.45045
+      lon: 9.20553
+      url: https://loipe.it/de/trails/33908
+    mys_2_Piste Alternative:
+      geprueft_am: '2026-12-24'
+      lat: 46.45324
+      lon: 9.19667
+      url: https://loipe.it/de/trails/72550
+    mys_66_FIS Loipe Bual / Nachtloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.69267
+      lon: 9.55797
+      url: https://loipe.it/de/trails/30221
+    mys_66_Golfplatz-Lenzerheide:
+      geprueft_am: '2026-12-24'
+      lat: 46.70384
+      lon: 9.55876
+      url: https://loipe.it/de/trails/30223
+    mys_66_Parpan-Mittelberg-Parpan:
+      geprueft_am: '2026-12-24'
+      lat: 46.76285
+      lon: 9.56156
+      url: https://loipe.it/de/trails/30216
+    mys_66_Rundloipe auf dem See:
+      geprueft_am: '2026-12-24'
+      lat: 46.74305
+      lon: 9.55319
+      url: https://loipe.it/de/trails/11143
+    mys_66_Triangel Parpan:
+      geprueft_am: '2026-12-24'
+      lat: 46.76052
+      lon: 9.55976
+      url: https://loipe.it/de/trails/30212
+    mys_67_Loipe Plaun:
+      geprueft_am: '2026-12-24'
+      lat: 46.84623
+      lon: 9.23265
+      url: https://loipe.it/de/trails/15513
+    mys_73_Golfloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.80741
+      lon: 8.43474
+      url: https://loipe.it/de/trails/35024
+    mys_73_Herrenrütiloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.80117
+      lon: 8.45065
+      url: https://loipe.it/de/trails/35025
+    mys_73_Herzloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.81839
+      lon: 8.40535
+      url: https://loipe.it/de/trails/35284
+    mys_75_Secteur des Arêtes jusqu'à La Cibourg (5 km):
+      geprueft_am: '2026-12-24'
+      lat: 47.10542
+      lon: 6.84491
+      url: https://loipe.it/de/trails/29982
+    mys_94_Talboden Lenk - St. Stephan - Zweisimmen Classic:
+      geprueft_am: '2026-12-24'
+      lat: 46.46153
+      lon: 7.44119
+      url: https://loipe.it/de/trails/14070
+    mys_94_Talboden Lenk - St. Stephan - Zweisimmen Skating:
+      geprueft_am: '2026-12-24'
+      lat: 46.46153
+      lon: 7.44119
+      url: https://loipe.it/de/trails/14070
+  nassfeld-nlw:
+    nlw_gitschtal:
+      geprueft_am: '2026-12-24'
+      lat: 46.63112
+      lon: 13.35696
+      url: https://loipe.it/de/trails/31757
+  nauders:
+    arsangsloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.87461
+      lon: 10.51013
+      url: https://loipe.it/de/trails/8294
+    libaneresloipe:
+      geprueft_am: '2026-12-24'
+      lat: 46.88359
+      lon: 10.50676
+      url: https://loipe.it/de/trails/29573
+  oberstdorf:
+    otterrohr-a:
+      geprueft_am: '2026-12-24'
+      lat: 47.41754
+      lon: 10.2734
+      url: https://loipe.it/de/trails/9257
+    rohrmoos-g:
+      geprueft_am: '2026-12-24'
+      lat: 47.40756
+      lon: 10.16885
+      url: https://loipe.it/de/trails/9258
+    spielmannsau-d:
+      geprueft_am: '2026-12-24'
+      lat: 47.38411
+      lon: 10.28364
+      url: https://loipe.it/de/trails/9261
+  regionalentwicklung-oberland:
+    '48248':
+      geprueft_am: '2026-12-24'
+      lat: 47.87982
+      lon: 11.7625
+      url: https://loipe.it/de/trails/10801
+    '48297':
+      geprueft_am: '2026-12-24'
+      lat: 47.86169
+      lon: 11.68877
+      url: https://loipe.it/de/trails/10815
+    '48412':
+      geprueft_am: '2026-12-24'
+      lat: 47.88949
+      lon: 11.69163
+      url: https://loipe.it/de/trails/10821
+    '48417':
+      geprueft_am: '2026-12-24'
+      lat: 47.85367
+      lon: 11.80343
+      url: https://loipe.it/de/trails/10807
+    '48441':
+      geprueft_am: '2026-12-24'
+      lat: 47.87989
+      lon: 11.76271
+      url: https://loipe.it/de/trails/10808
+    '48479':
+      geprueft_am: '2026-12-24'
+      lat: 47.87954
+      lon: 11.76284
+      url: https://loipe.it/de/trails/10822
+    '48498':
+      geprueft_am: '2026-12-24'
+      lat: 47.87948
+      lon: 11.76114
+      url: https://loipe.it/de/trails/10809
+  seefeld:
+    a12-scharnitz:
+      geprueft_am: '2026-12-24'
+      lat: 47.38384
+      lon: 11.24296
+      url: https://loipe.it/de/trails/8681
+    uebungsgelaende-1-beim-seekirchl:
+      geprueft_am: '2026-12-24'
+      lat: 47.32754
+      lon: 11.18186
+      url: https://loipe.it/de/trails/8698
+    uebungsgelaende-2-beim-seekirchl:
+      geprueft_am: '2026-12-24'
+      lat: 47.32628
+      lon: 11.18055
+      url: https://loipe.it/de/trails/8699
+    uebungsgelaende-3-bei-der-arena365:
+      geprueft_am: '2026-12-24'
+      lat: 47.32193
+      lon: 11.17163
+      url: https://loipe.it/de/trails/8700
+    uebungsgelaende-4-bei-der-arena365:
+      geprueft_am: '2026-12-24'
+      lat: 47.32241
+      lon: 11.17154
+      url: https://loipe.it/de/trails/8701
+    uebungsgelaende-5-beim-alpenbad-leutasch:
+      geprueft_am: '2026-12-24'
+      lat: 47.37078
+      lon: 11.15195
+      url: https://loipe.it/de/trails/8704
+  st-anton:
+    loipe-und-winterwanderweg-ganderau-3-km-st-jakob-uebergang-von-loipe-und-winterwanderweg-stanzertal:
+      geprueft_am: '2026-12-24'
+      lat: 47.14248
+      lon: 10.30311
+      url: https://loipe.it/de/trails/8316
+    loipe-und-winterwanderweg-reit-2-km-pettneu-abzweigung-von-loipe-und-winterwanderweg-stanzertal:
+      geprueft_am: '2026-12-24'
+      lat: 47.15034
+      lon: 10.3628
+      url: https://loipe.it/de/trails/8315
+    loipe-verwall-10-km-start-bis-arlenbach-2-5-km:
+      geprueft_am: '2026-12-24'
+      lat: 47.12257
+      lon: 10.2462
+      url: https://loipe.it/de/trails/8313
+    night-cross-country-skiing-pettneu-monday-friday-with-floodlights-south-of-the-rosanna-2-km:
+      geprueft_am: '2026-12-24'
+      lat: 47.14515
+      lon: 10.33896
+      url: https://loipe.it/de/trails/8469
+  wildschoenau:
+    loipe-auffach-bernau:
+      geprueft_am: '2026-12-24'
+      lat: 47.41548
+      lon: 12.02987
+      url: https://loipe.it/de/trails/8134
+  wintersport-arena-sauerland:
+    hilchenbach-luetzel-rote-loipe:
+      geprueft_am: '2026-12-24'
+      lat: 50.97329
+      lon: 8.16283
+      url: https://loipe.it/de/trails/50050

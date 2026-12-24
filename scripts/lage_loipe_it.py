@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 from loipen import osm  # noqa: E402
 from loipen.lage_loipe_it import DATEI, koordinate_aus_seite  # noqa: E402
 from loipen.lage_seite import zahlen_passen  # noqa: E402
+from scripts.lage_luecken import suchname  # noqa: E402
 
 log = logging.getLogger("lage_loipe_it")
 UA = "Loipenblick/1.0 (Abgleich fehlender Lagen)"
@@ -121,6 +122,24 @@ def zuordnen(args) -> int:
             "lat": p[0], "lon": p[1], "url": f"{BASIS}trails/{tid}", "geprueft_am": heute}
         neu += 1
         log.info("%s -> %s (Seite %s)", z["name"], p, tid)
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_text("# D28 AK 12: nur Testseite, siehe loipen/lage_loipe_it.py. Erzeugt von scripts/lage_loipe_it.py.\n"
+                        + yaml.safe_dump(daten, allow_unicode=True, sort_keys=True), encoding="utf-8")
+    # Derselbe Punkt bei verschiedenen Loipen einer Quelle ist eher ein gemeinsamer Ort (Dorf, Parkplatz) als der Start:
+    # verwerfen (Klassisch/Skating derselben Loipe teilen sich legitim einen Punkt)
+    namen = {(z["quelle_key"], z["source_key"]): suchname(z["name"]).lower() for z in zeilen}
+    je_punkt: dict[tuple, list] = {}
+    for q, eintraege in daten["quellen"].items():
+        for k, e in eintraege.items():
+            je_punkt.setdefault((q, e["lat"], e["lon"]), []).append(k)
+    for (q, _, _), keys in je_punkt.items():
+        if len({namen.get((q, k), k) for k in keys}) > 1:
+            for k in keys:
+                del daten["quellen"][q][k]
+            neu -= len(keys)
+            log.warning("%d verschiedene Loipen von %s mit demselben Punkt verworfen", len(keys), q)
+    daten["quellen"] = {q: e for q, e in daten["quellen"].items() if e}
+    if neu or ziel.exists():
         ziel.parent.mkdir(parents=True, exist_ok=True)
         ziel.write_text("# D28 AK 12: nur Testseite, siehe loipen/lage_loipe_it.py. Erzeugt von scripts/lage_loipe_it.py.\n"
                         + yaml.safe_dump(daten, allow_unicode=True, sort_keys=True), encoding="utf-8")
