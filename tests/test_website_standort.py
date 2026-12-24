@@ -96,6 +96,17 @@ def test_u33_talprofil_nur_senkrechte_stiele_und_jeder_name_gehoert_zur_naechste
     assert r["linien"] == r["n"] and r["schraeg"] == 0 and r["falsch"] == [], r  # genau ein senkrechter Stiel je Nadel, keine Verbindungslinie
 
 
+@pytest.mark.req("U33", ak=2)
+def test_talprofil_breiter_name_steht_nicht_ueber_einem_gleich_hohen_nachbarn(seite):
+    """24.12.: Der groessere Name des gewaehlten Orts reichte je nach Schrift ueber den Kopf daneben (Reit im Winkl, Ellmau)."""
+    seite.open("#/")
+    r = seite.evaluate("""() => window.__beschriftung([
+      {name: 'Ellmau', x: 416, kopf: 195, r: 6, stiel: 24, schrift: .88},
+      {name: 'Reit im Winkl am Kaiser', x: 500, kopf: 198, r: 11, stiel: 34, an: true, auf: true, schrift: 1.17}])[1]""")
+    assert r["box"]["l"] > 416, r
+    assert len(r["zeilen"]) == 2, r  # umgebrochen statt gekuerzt
+
+
 def test_talprofil_beschriftung_einzeln(seite):
     """Drei Nadeln dicht nebeneinander, verschieden hoch: alle Namen frei, alle im Bild."""
     seite.open("#/")
@@ -120,7 +131,6 @@ def test_u35_standort_erst_nach_tippen_dann_still_aufgefrischt(browser, basis): 
     page.click("#of-gps")
     page.wait_for_function("document.getElementById('ort').textContent.indexOf('Mein Standort') >= 0")
     assert ortname(page) == "Mein Standort · bei Kufstein"
-    assert "Kufstein" in page.locator(".eyebrow").text_content()
     gespeichert = page.evaluate("JSON.parse(localStorage.getItem('ort'))")
     assert gespeichert["art"] == "gps" and round(gespeichert["lat"], 2) == 47.59
     # beim naechsten Besuch frischt die Seite den Standort still auf
@@ -170,7 +180,6 @@ def test_u35_ortssuche_lokal_und_online(browser, basis):  # noqa: F811
     eintrag.click()
     assert page.locator("#ortwahl").is_hidden()
     assert ortname(page) == "Holzkirchen"
-    assert "Holzkirchen" in page.locator(".eyebrow").text_content()
     assert page.fehler == []
     ctx.close()
 

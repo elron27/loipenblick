@@ -21,5 +21,5 @@ def test_handy_kopfleiste_und_talprofil_ohne_abschneiden(browser, basis, breite)
     ctx.close()
     assert r["seite"] == r["fenster"]
     assert r["name"] != "none" and r["ortRechts"] <= breite and not r["ortAbgeschnitten"]
-    # U54 (23.12.): das Tal passt ganz auf den Bildschirm
-    assert not r["scroll"] and 1 <= r["koepfe"] <= 5
+    # U54 (23.12. abends): das Tal ist breiter als der Bildschirm und laesst sich wischen
+    assert r["scroll"] and 5 <= r["koepfe"] <= 12

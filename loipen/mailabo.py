@@ -86,6 +86,7 @@ class Abgleich:
     langlauf: int = 0  # M8: neu uebernommene Langlaeufer-Meldungen
     langlauf_push: list[dict] = field(default_factory=list)  # M5 AK 4: Push vom Webspace ging nicht durch
     anzahl: int = 0  # Zeilen, die nach dem Commit quittiert werden
+    versand_fehler: bool = False  # SMTP nicht erreichbar oder Anmeldung abgelehnt
 
 
 # ---------- Abgleich mit dem Webspace (N6) ----------
@@ -362,6 +363,7 @@ def lauf_abo(session_factory, cfg: AboKonfig, ereignisse: list[Ereignis], push: 
             with session_factory() as session:
                 gesendet = versende(session, cfg, ereignisse, versand or smtp_versand(cfg))
         except Exception as ex:
+            abgleich.versand_fehler = True
             log.warning("Abo-Mails nicht versendet (SMTP): %s", ex)
             if push:
                 try:

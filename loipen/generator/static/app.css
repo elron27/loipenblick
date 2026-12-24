@@ -2,10 +2,10 @@
  --bg:#eaf3f9;--bg2:#d6e8f3;--ink:#0b2231;--mute:#3f5668;--line:#0b223126;--glass:#ffffffb8;--solid:#ffffff;
  --cy:#0a6fa5;--mi:#0f8a78;--cy-ink:#ffffff;
  --ok:#0b5f33;--ok-bg:#d7f2e2;--mid:#774800;--mid-bg:#fbe9c0;--bad:#9b1c1c;--bad-bg:#fbdcdc;--unk:#3d4b57;--unk-bg:#e1e9ef;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#56626d;
- --sky1:#9fd0ee;--sky2:#d8eefb;--sky3:#fff1d6;--sky-cy:#075a87;--sky-mi:#0b6e60;--ridge1:#ffffff;--ridge2:#cfe3f0;--far:#9cc2dc;--rim:#ffffff}
+ --h-1:#74b6e2;--h-2:#c3e1f3;--h-3:#fdebd2;--h-schein:#fff4dc;--h-wolke:#ffffff;--h-hu1:#9cc6e2;--h-hu2:#b3d5ea;--h-hu3:#cbe2f1;--h-dunst:#dcebf5;--h-hof:#e6f1f8;--ridge1:#ffffff;--ridge2:#d3e3f0}
 @media (prefers-color-scheme:dark){:root{--bg:#06111a;--bg2:#0b2230;--ink:#eaf4fa;--mute:#a7bfce;--line:#ffffff24;--glass:#ffffff12;--solid:#12222d;
  --cy:#7fd6ff;--mi:#7af0d0;--cy-ink:#04202e;--ok:#8ff0b6;--ok-bg:#12422b;--mid:#ffd27a;--mid-bg:#4a3a12;--bad:#ffaaa8;--bad-bg:#4d1f22;--unk:#b6c6d1;--unk-bg:#26343f;--zu:#56626d;--zu-bg:#56626d;--zu-ink:#ffffff;--zu-rand:#9fb0bc;
- --sky1:#050d16;--sky2:#0b2536;--sky3:#14485e;--sky-cy:#7fd6ff;--sky-mi:#7af0d0;--ridge1:#17445a;--ridge2:#06111a;--far:#10354a;--rim:#7fd6ff}}
+ --h-1:#081a2b;--h-2:#12354d;--h-3:#2d5f72;--h-schein:#6d9ab4;--h-wolke:#3c5d74;--h-hu1:#1b4460;--h-hu2:#22506d;--h-hu3:#2b5d7a;--h-dunst:#32667f;--h-hof:#0d2536;--ridge1:#a9c4d8;--ridge2:#3f617c}}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 @media (min-width:980px){body{padding-bottom:0}}
@@ -28,7 +28,7 @@ html.mac .glass,html.mac header.top{backdrop-filter:none;-webkit-backdrop-filter
 /* Kopf */
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
 @media (min-width:980px){header.top{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
-html.mac header.top{background:color-mix(in srgb,var(--bg) 98%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.mac header.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 header .in{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7fd6ff,#7af0d0);display:grid;place-items:center}
@@ -102,23 +102,28 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.prim{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
 /* Talprofil */
-.sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(var(--sky1),var(--sky2) 60%,var(--sky3))}
+.sky{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);isolation:isolate}
+.himmel{position:absolute;inset:0;width:100%;height:100%;display:block}.h-wo{fill:var(--h-wolke)}.h-nacht{display:none}.h-sonne{fill:#ffd98a}.h-flocken{fill:#fff}.h-regen{fill:none;stroke:#4f83aa;stroke-width:1.4;opacity:.6}
+.trueb{--h-1:#93b3c8;--h-2:#c6d7e3;--h-3:#e3ebf0;--h-wolke:#f4f8fb}
+@media (prefers-color-scheme:dark){.h-tag{display:none}.h-nacht{display:inline}.trueb{--h-1:#0b1a27;--h-2:#1a3345;--h-3:#2b4a5a;--h-wolke:#4a6579}.h-flocken{opacity:.75}}
+.sky .scr{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.sky .scr::-webkit-scrollbar{display:none}
 .sky .scr svg{display:block;width:100%;height:auto}
-/* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich scrollbar */
+/* U54: Startseite hoechstens 1400 px; Handy: Tal breiter als der Bildschirm, seitlich wischbar */
 .heute{max-width:1400px;margin-inline:auto;padding-top:10px}
-.sky .eyebrow{margin:0;padding:16px 22px 0;font-size:15px;font-weight:700;color:var(--ink)}.sky .eyebrow .nw{white-space:nowrap}
-.sky a{cursor:pointer}.sky a:focus-visible{outline:none}.sky a:focus-visible .s-tipp{stroke:var(--ink);stroke-width:3px}
-.s-t.leise{font-size:12px;font-weight:500;fill:var(--mute)}
-.s-tipp{fill:transparent;rx:10px}.s-an{fill:none;stroke:var(--ink);stroke-width:2px}
+.talk{position:absolute;left:22px;right:22px;top:16px;pointer-events:none}.talk p,.talk h1{margin:0;color:var(--ink)}.talk .nw,.talk .marke{white-space:nowrap}
+.talk .eyebrow{font-size:15px;font-weight:700}.talk .lage{font-size:16px;margin-top:5px}
+.talk h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:38px;letter-spacing:-.02em;line-height:1.08;margin-top:4px;overflow-wrap:break-word}
+.talk h1 a{color:inherit;text-decoration:none;display:inline-block;padding:8px 0;margin:-8px 0;pointer-events:auto}.talk h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.scr a{cursor:pointer}.scr a:focus-visible{outline:none}.scr a:focus-visible .s-tipp{stroke:var(--ink);stroke-width:3px}
+.s-t.wahl{font-size:15px}.s-t.leise{font-size:12px;font-weight:500;fill:var(--mute)}
+.s-tipp{fill:transparent;rx:10px}.s-mitte{fill:#fff;stroke:var(--ink);stroke-width:1.6px}
 /* Angaben zum gewaehlten Ort */
-.ortp{margin:22px 4px 30px}.ortp h1{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.1;margin:0 0 6px;overflow-wrap:break-word}
-.ortp h1 a{color:inherit;text-decoration:none;display:inline-block;padding:8px 0;margin:-8px 0}.ortp h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.ortp .marke{display:inline-block;margin:0 0 10px;border:1.5px solid var(--sky-mi);color:var(--sky-mi);font-weight:700;border-radius:99px;padding:4px 13px;font-size:14px}
-.ortp .lage{margin:0;color:var(--mute)}.ortp .facts{margin-top:16px}.ortp .alt{margin:12px 0 0;color:var(--mute)}.ortzu{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.ortp{margin:22px 4px 30px}.ortp h2{margin:0 0 6px;font-size:22px}
+.ortp .lage{margin:0;color:var(--mute)}.ortl+.lage,.alt+.lage{margin-top:12px}.ortzu .link{text-align:left}.ortp .facts{margin-top:16px}.ortp .alt{margin:12px 0 0;color:var(--mute)}.ortzu{margin:0;padding:14px 0;border-top:1px solid var(--line)}
 .fakten4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.fakten4>div{padding:0 14px;border-left:1px solid var(--line)}.fakten4>div:first-child{padding-left:0;border:0}
 .fakten4 b{display:flex;align-items:center;gap:6px;min-height:32px;font-size:23px;line-height:1.2;white-space:nowrap}.fakten4 small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px;overflow-wrap:break-word;hyphens:auto}.fakten4 svg{width:28px;height:28px}
 .ortl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ortl b{font-size:17px}.ortl a:hover b{text-decoration:underline}.ortl small{color:var(--mute);font-size:14px;grid-column:1/-1}
-.s-far{fill:var(--far)}.s-ridge{fill:url(#rg)}.s-rim{stroke:var(--rim);fill:none;stroke-width:1.6;opacity:.7}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--sky2);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}
+.s-ridge{fill:url(#rg)}.s-wehe{fill:var(--ridge2);opacity:.45}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--h-hof);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}
 /* Liste und Filter */
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 .filter .tog,.filter select,.filter input{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:15px;padding:0 14px}
@@ -362,6 +367,10 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .sliste li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);max-width:none}
 .sliste a{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}.sliste a:hover .n{text-decoration:underline}
 .sliste .n{font-weight:700;overflow-wrap:anywhere}.sliste .d{color:var(--mute);font-size:14px}
+.sliste .wert{flex:none;max-width:45%;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.sliste .wert .d{display:block;font-weight:400}
+.sliste li{break-inside:avoid}
+.text details.mehr{border-bottom:1px solid var(--line);break-inside:auto}.text details.mehr summary{cursor:pointer;min-height:44px;padding:10px 2px}
+details.mehr summary .n{font-weight:700}details.mehr summary .d{float:right;color:var(--mute);font-size:14px}details.mehr .sliste{margin:0 0 12px 16px}
 .fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:12px 0}
 .fakten div{border-left:2px solid var(--line);padding-left:10px}.fakten dt{color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.fakten dd{margin:0;font-weight:700}
 .text h3{margin:18px 0 4px;font-size:16px}
@@ -408,7 +417,7 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 @media(max-width:600px){.suche ul{position:fixed;left:12px;right:12px;top:64px;max-height:60vh}}
 
 /* Handy: vier Angaben nebeneinander, kleiner gesetzt */
-@media(max-width:600px){.sky .eyebrow{padding:14px 16px 0}.fakten4>div{padding:0 4px 0 9px}.fakten4 b{font-size:17px;gap:2px;min-height:26px}.fakten4 small{font-size:12px}.fakten4 svg{width:22px;height:22px}}
+@media(max-width:600px){.talk{left:16px;right:16px;top:13px}.talk h1{font-size:25px}.talk h1.lang{font-size:21px}.talk .eyebrow,.talk .lage{font-size:14px}.fakten4>div{padding:0 4px 0 9px}.fakten4 b{font-size:17px;gap:2px;min-height:26px}.fakten4 small{font-size:12px}.fakten4 svg{width:22px;height:22px}}
 
 @media(max-width:600px){.ansicht{gap:2px}.ansicht a{padding:0 11px;font-size:14px}}
 
@@ -479,20 +488,28 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .kv.k8{grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,1fr)}}
 .kv.k8 .gpane{grid-column:1/-1;padding:12px 16px}.gpane p{margin:0 0 6px}.gpane[hidden]{display:none}
 .dt{color:var(--cy);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+/* "Details" klebt nicht am Wert (Stefan 23.12.): am Handy in eigener Zeile, am Rechner rechts unten in der Kachel */
+#gebuehr{position:relative}#gebuehr .gtog{display:flex}@media(min-width:1000px){#gebuehr .gtog{position:absolute;right:14px;bottom:2px}}
 /* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
 .kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
 @media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}
 
-/* Loipenseite (22.12.): Stand und Wetter gleich unter dem Zustand, Verlauf neben der Karte */
+/* Loipenseite (22.12.): Stand gleich unter dem Zustand, Verlauf neben der Karte */
 .standz{margin:0 0 10px;color:var(--mute);font-size:15px}
-.wzeile{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:12px 16px;margin:0 0 10px}
-.wzeile span{display:grid;line-height:1.35}.wzeile small{color:var(--mute);font-size:12px}.wzeile b{font-size:16px}
-.wzeile a{display:inline-flex;align-items:center;min-height:44px}
-.kartehist+.wzeile{margin-top:18px}
 .kartehist{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
 /* am Rechner sind Karte und Kalender gleich hoch (Stefan 23.12.) */
 @media(min-width:980px){.kartehist{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.kartehist .minimap{max-width:none;height:440px}.verlauf{display:flex;flex-direction:column;height:440px;margin:6px 0}
 .verlauf h2.sec{margin:0 0 8px;line-height:1.2}.verlauf .hist{flex:1;grid-template-rows:auto repeat(3,minmax(0,1fr))}.verlauf .hist small{font-size:14px}.verlauf .hist i{font-size:20px}}
+/* Leiste unter Karte und Kalender (Entwurf C, 23.12.): zwei Haelften, die mit Karte und Kalender fluchten, gleich breite Felder */
+.leiste{display:grid;gap:24px;margin:22px 0 8px}
+.leiste section{border-top:2px solid var(--ink);min-width:0}
+.leiste h2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px;font-size:17px;min-height:44px}.leiste h2 a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:400}
+.felder{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);text-align:center}
+.felder>div{display:grid;justify-items:center;align-content:space-between;gap:3px;min-height:80px;padding:2px 6px}.felder>div+div{border-left:1px solid var(--line)}
+.felder small{min-height:1.3em;color:var(--mute);font-size:13px;line-height:1.3}.felder b{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.leiste .fine{margin:8px 0 0}
+@media(min-width:980px){.leiste{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.leiste section:only-child{grid-column:1/-1}}
+@media(max-width:600px){#saison .felder{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:16px 0}#saison .felder>div{min-height:66px}#saison .felder>div:nth-child(odd){border-left:0}.felder>div{padding:2px 3px}}
 /* Vorhersage am Handy: eine Zeile zum Wischen statt vieler Reihen */
 @media(max-width:600px){.wx{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.wx>div{flex:0 0 112px;scroll-snap-align:start}}
 /* Abdeckung: je Region ein Satz */
