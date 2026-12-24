@@ -987,6 +987,16 @@ quellen:
         - {pfad: /schneebericht/verbier-132/, gebiet: verbier, name: "Verbier"}
         - {pfad: /schneebericht/vicheres-bavon-257/, gebiet: vicheres-bavon, name: "Vichères - Bavon"}
         - {pfad: /schneebericht/wasserfallen-241/, gebiet: wasserfallen, name: "Wasserfallen"}
+        # 24.12.2026: neun Orte ergaenzt, die in der Langlauf-Liste stehen und hier fehlten
+        - {pfad: /schneebericht/bivio-70/, gebiet: bivio, name: "Bivio"}
+        - {pfad: /schneebericht/bugnenets-savagnieres-197/, gebiet: bugnenets-savagnieres, name: "Les Bugnenets - Savagnières"}
+        - {pfad: /schneebericht/mont-soleil-mont-crosin-335/, gebiet: mont-soleil-mont-crosin, name: "Mont-Soleil - Mont-Crosin"}
+        - {pfad: /schneebericht/portes-du-soleil-champery-les-crosets-champoussin-morgins-13/, gebiet: champery-morgins, name: "Champéry und Morgins"}
+        - {pfad: /schneebericht/pres-dorvin-chasseral-206/, gebiet: pres-d-orvin, name: "Les Prés-d'Orvin - Chasseral"}
+        - {pfad: /schneebericht/val-de-traversla-robella-195/, gebiet: val-de-travers, name: "Val-de-Travers"}
+        - {pfad: /schneebericht/vallee-de-la-brevine-198/, gebiet: la-brevine, name: "Vallée de La Brévine"}
+        - {pfad: /schneebericht/vallee-de-la-sagne-190/, gebiet: la-sagne, name: "Vallée de La Sagne"}
+        - {pfad: /schneebericht/vue-des-alpestete-de-ran-194/, gebiet: vue-des-alpes, name: "Vue des Alpes - Tête de Ran"}
         - {pfad: /schneebericht/zweisimmen-sparenmoos-384/, gebiet: zweisimmen-sparenmoos, name: "Zweisimmen - Sparenmoos"}
 
   # Kaernten (P28, 13.11.2026): kein Landesportal mit Status je Loipe (kaernten.at zeigt bergfex-Daten).
@@ -2055,6 +2065,114 @@ quellen:
            schwierigkeit: leicht,
            hinweis: "Laut Tourismus Kiefersfelden (Stand 12.03.2026) geschlossen bis zur Saison 2026/27.",
            url: https://www.tourismus-kiefersfelden.de/langlaufloipen-kiefersfelden/}
+# OSM-ALPEN-BEGINN
+  - key: osm-lage-alpen
+    adapter: handloipen
+    name: Loipennetze aus OpenStreetMap (Alpenraum, Lage ohne Status)
+    base_url: https://www.openstreetmap.org
+    art: portal
+    rang: 9
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "OSM-Auszug 24.12.2026 (ODbL, © OpenStreetMap-Mitwirkende), kein Abruf"}
+    zeitplan:
+      saison_uhrzeiten: [7]
+      nebensaison_uhrzeiten: [7]
+    config:
+      offen_beleg: pflicht   # nennt nie einen Zustand
+      default_gebiet: osm-koettmannsdorf
+      loipen:
+        - {key: osm-koettmannsdorf, gebiet: osm-koettmannsdorf, name: "Loipennetz Köttmannsdorf", laenge_km: 10.0, technik: beides, lat: 46.55538, lon: 14.25308, url: "https://www.openstreetmap.org/#map=14/46.5576/14.2543", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-bodental, gebiet: osm-bodental, name: "Loipennetz Bodental", laenge_km: 7.2, technik: beides, schwierigkeit: leicht, nachtloipe: false, lat: 46.46072, lon: 14.20898, url: "https://www.openstreetmap.org/#map=14/46.4705/14.2167", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-bad-kleinkirchheim, gebiet: osm-bad-kleinkirchheim, name: "Loipennetz Bad Kleinkirchheim", laenge_km: 5.0, technik: beides, schwierigkeit: leicht, lat: 46.81358, lon: 13.80395, url: "https://www.openstreetmap.org/#map=14/46.8135/13.8194", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-zell-pfarre, gebiet: osm-zell-pfarre, name: "Loipennetz Zell-Pfarre", laenge_km: 3.2, technik: beides, rundkurs: true, lat: 46.47195, lon: 14.38592, url: "https://www.openstreetmap.org/#map=14/46.4726/14.3886", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-semmering, gebiet: osm-semmering, name: "Loipennetz Semmering und Feistritzsattel", laenge_km: 55.8, technik: beides, lat: 47.52288, lon: 15.97091, url: "https://www.openstreetmap.org/#map=14/47.5795/15.8566", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-st-aegyd, gebiet: osm-st-aegyd, name: "Loipennetz St. Aegyd am Neuwalde", laenge_km: 18.3, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.80911, lon: 15.54806, url: "https://www.openstreetmap.org/#map=14/47.8288/15.5504", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-lackenhof, gebiet: osm-lackenhof, name: "Loipennetz Lackenhof am Ötscher", laenge_km: 13.1, technik: beides, lat: 47.877, lon: 15.17614, url: "https://www.openstreetmap.org/#map=14/47.874/15.1717", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-goeller, gebiet: osm-goeller, name: "Loipennetz Göller (Gscheid)", laenge_km: 8.8, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.82414, lon: 15.47031, url: "https://www.openstreetmap.org/#map=14/47.8271/15.478", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-rohr-im-gebirge, gebiet: osm-rohr-im-gebirge, name: "Loipennetz Rohr im Gebirge", laenge_km: 7.6, technik: klassisch, lat: 47.894, lon: 15.73178, url: "https://www.openstreetmap.org/#map=14/47.8922/15.7227", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-puchberg, gebiet: osm-puchberg, name: "Loipennetz Puchberg am Schneeberg", laenge_km: 6.6, technik: klassisch, lat: 47.78766, lon: 15.87638, url: "https://www.openstreetmap.org/#map=14/47.7885/15.8778", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-langeau, gebiet: osm-langeau, name: "Loipennetz Langeau (St. Aegyd)", laenge_km: 6.4, technik: unbekannt, rundkurs: true, lat: 47.82931, lon: 15.60501, url: "https://www.openstreetmap.org/#map=14/47.8325/15.6044", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-lunz-am-see, gebiet: osm-lunz-am-see, name: "Loipennetz Lunz am See", laenge_km: 3.4, technik: beides, rundkurs: true, lat: 47.85541, lon: 15.04016, url: "https://www.openstreetmap.org/#map=14/47.8565/15.0398", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-boehmerwald-schoeneben, gebiet: osm-boehmerwald-schoeneben, name: "Loipennetz Böhmerwald (Grünwald und Aigen-Schlägl)", laenge_km: 20.1, technik: beides, schwierigkeit: leicht, lat: 48.69391, lon: 13.96823, url: "https://www.openstreetmap.org/#map=14/48.6782/13.985", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-gutau, gebiet: osm-gutau, name: "Loipennetz Gutau", laenge_km: 11.5, technik: klassisch, rundkurs: true, lat: 48.42947, lon: 14.57892, url: "https://www.openstreetmap.org/#map=14/48.4253/14.5842", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-st-johann-am-walde, gebiet: osm-st-johann-am-walde, name: "Loipennetz St. Johann am Walde", laenge_km: 9.0, technik: klassisch, lat: 48.11575, lon: 13.28912, url: "https://www.openstreetmap.org/#map=14/48.1037/13.2894", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-geboltskirchen, gebiet: osm-geboltskirchen, name: "Loipennetz Geboltskirchen", laenge_km: 8.2, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 48.15136, lon: 13.63175, url: "https://www.openstreetmap.org/#map=14/48.1595/13.6244", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-habernau, gebiet: osm-habernau, name: "Loipennetz Habernau (Grünau im Almtal)", laenge_km: 7.7, technik: klassisch, schwierigkeit: leicht, lat: 47.77412, lon: 13.97919, url: "https://www.openstreetmap.org/#map=14/47.78/13.9611", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-waldhausen, gebiet: osm-waldhausen, name: "Loipennetz Waldhausen im Strudengau", laenge_km: 6.1, technik: klassisch, schwierigkeit: leicht, lat: 48.27631, lon: 14.92292, url: "https://www.openstreetmap.org/#map=14/48.2834/14.9265", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-saalfelden, gebiet: osm-saalfelden, name: "Loipennetz Saalfelden", laenge_km: 43.5, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 47.37363, lon: 12.82105, url: "https://www.openstreetmap.org/#map=14/47.4168/12.8204", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-goldegg, gebiet: osm-goldegg, name: "Loipennetz Goldegg und St. Veit im Pongau", laenge_km: 30.7, technik: beides, schwierigkeit: mittel, nachtloipe: true, rundkurs: true, lat: 47.32246, lon: 13.09659, url: "https://www.openstreetmap.org/#map=14/47.3202/13.101", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-weisspriach, gebiet: osm-weisspriach, name: "Loipennetz Weißpriach und Mariapfarr", laenge_km: 27.7, technik: unbekannt, schwierigkeit: leicht, lat: 47.1723, lon: 13.71363, url: "https://www.openstreetmap.org/#map=14/47.1743/13.7098", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-krimml-wald, gebiet: osm-krimml-wald, name: "Loipennetz Krimml und Wald im Pinzgau", laenge_km: 19.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.24201, lon: 12.26069, url: "https://www.openstreetmap.org/#map=14/47.2427/12.2185", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-zell-am-see-kaprun, gebiet: osm-zell-am-see-kaprun, name: "Loipennetz Zell am See, Bruck und Kaprun", laenge_km: 17.9, technik: beides, schwierigkeit: leicht, nachtloipe: true, lat: 47.29244, lon: 12.81492, url: "https://www.openstreetmap.org/#map=14/47.2849/12.7807", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-uttendorf-niedernsill, gebiet: osm-uttendorf-niedernsill, name: "Loipennetz Uttendorf und Niedernsill", laenge_km: 13.5, technik: beides, lat: 47.27953, lon: 12.56992, url: "https://www.openstreetmap.org/#map=14/47.2801/12.6219", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-obertauern, gebiet: osm-obertauern, name: "Loipennetz Obertauern", laenge_km: 10.8, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.25244, lon: 13.56164, url: "https://www.openstreetmap.org/#map=14/47.2503/13.542", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-embach, gebiet: osm-embach, name: "Loipennetz Embach", laenge_km: 10.4, technik: beides, schwierigkeit: mittel, nachtloipe: false, rundkurs: true, lat: 47.2905, lon: 12.99883, url: "https://www.openstreetmap.org/#map=14/47.2865/12.9918", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-schoenfeld, gebiet: osm-schoenfeld, name: "Loipennetz Schönfeld", laenge_km: 10.1, technik: beides, lat: 46.98242, lon: 13.7756, url: "https://www.openstreetmap.org/#map=14/46.9835/13.7737", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-hellbrunn, gebiet: osm-hellbrunn, name: "Loipennetz Hellbrunn (Salzburg)", laenge_km: 7.6, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 47.74429, lon: 13.05043, url: "https://www.openstreetmap.org/#map=14/47.7523/13.0606", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-werfenweng, gebiet: osm-werfenweng, name: "Loipennetz Werfenweng", laenge_km: 8.6, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.45915, lon: 13.27304, url: "https://www.openstreetmap.org/#map=14/47.4706/13.266", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-st-andrae-lungau, gebiet: osm-st-andrae-lungau, name: "Loipennetz St. Andrä im Lungau", laenge_km: 7.9, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.14573, lon: 13.78596, url: "https://www.openstreetmap.org/#map=14/47.1454/13.7814", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-thalgauberg, gebiet: osm-thalgauberg, name: "Loipennetz Thalgauberg", laenge_km: 7.3, technik: beides, schwierigkeit: schwer, rundkurs: true, lat: 47.87147, lon: 13.25423, url: "https://www.openstreetmap.org/#map=14/47.8707/13.2536", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-golling-bluntautal, gebiet: osm-golling-bluntautal, name: "Loipennetz Bluntautal (Golling)", laenge_km: 6.5, technik: klassisch, schwierigkeit: leicht, lat: 47.57166, lon: 13.12399, url: "https://www.openstreetmap.org/#map=14/47.5767/13.1378", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-kuchl, gebiet: osm-kuchl, name: "Loipennetz Kuchl", laenge_km: 4.3, technik: beides, schwierigkeit: mittel, lat: 47.60584, lon: 13.11471, url: "https://www.openstreetmap.org/#map=14/47.6068/13.1194", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-koenigsleiten, gebiet: osm-koenigsleiten, name: "Loipennetz Königsleiten", laenge_km: 3.4, technik: klassisch, schwierigkeit: leicht, lat: 47.23313, lon: 12.15625, url: "https://www.openstreetmap.org/#map=14/47.2365/12.1455", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-schmittenhoehe, gebiet: osm-schmittenhoehe, name: "Loipennetz Schmittenhöhe (Zell am See)", laenge_km: 3.1, technik: beides, schwierigkeit: leicht, nachtloipe: true, lat: 47.31435, lon: 12.77954, url: "https://www.openstreetmap.org/#map=14/47.3145/12.7783", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-mariazell, gebiet: osm-mariazell, name: "Loipennetz Mariazell", laenge_km: 12.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.80116, lon: 15.29381, url: "https://www.openstreetmap.org/#map=14/47.7936/15.297", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-eisenerzer-ramsau, gebiet: osm-eisenerzer-ramsau, name: "Loipennetz Eisenerzer Ramsau", laenge_km: 11.0, technik: beides, schwierigkeit: mittel, lat: 47.5137, lon: 14.83466, url: "https://www.openstreetmap.org/#map=14/47.5133/14.8371", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-trofaiach, gebiet: osm-trofaiach, name: "Loipennetz Trofaiach", laenge_km: 9.6, technik: beides, lat: 47.43857, lon: 14.99553, url: "https://www.openstreetmap.org/#map=14/47.451/14.9812", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-kapellen-neuberg, gebiet: osm-kapellen-neuberg, name: "Loipennetz Kapellen und Neuberg an der Mürz", laenge_km: 8.4, technik: unbekannt, lat: 47.62242, lon: 15.66136, url: "https://www.openstreetmap.org/#map=14/47.6397/15.6409", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-tragoess, gebiet: osm-tragoess, name: "Loipennetz Tragöß", laenge_km: 7.4, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.535, lon: 15.06995, url: "https://www.openstreetmap.org/#map=14/47.5316/15.073", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-irdning, gebiet: osm-irdning, name: "Loipennetz Irdning", laenge_km: 4.4, technik: beides, schwierigkeit: leicht, nachtloipe: false, lat: 47.49874, lon: 14.11988, url: "https://www.openstreetmap.org/#map=14/47.5004/14.122", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-aschau-spertental, gebiet: osm-aschau-spertental, name: "Loipennetz Aschau im Spertental", laenge_km: 4.3, technik: beides, schwierigkeit: leicht, lat: 47.37767, lon: 12.30528, url: "https://www.openstreetmap.org/#map=14/47.3776/12.3085", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-lech-zug, gebiet: osm-lech-zug, name: "Loipennetz Lech und Zug", laenge_km: 18.4, technik: beides, schwierigkeit: mittel, nachtloipe: false, lat: 47.19016, lon: 10.05198, url: "https://www.openstreetmap.org/#map=14/47.197/10.0768", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-grimmialp, gebiet: osm-grimmialp, name: "Loipennetz Grimmialp (Diemtigtal)", laenge_km: 17.2, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 46.59923, lon: 7.50335, url: "https://www.openstreetmap.org/#map=14/46.5719/7.4829", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-magglingen, gebiet: osm-magglingen, name: "Loipennetz Magglingen", laenge_km: 10.6, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.1318, lon: 7.18331, url: "https://www.openstreetmap.org/#map=14/47.1325/7.1872", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-trub, gebiet: osm-trub, name: "Loipennetz Trub", laenge_km: 8.9, technik: beides, schwierigkeit: leicht, lat: 46.94003, lon: 7.87875, url: "https://www.openstreetmap.org/#map=14/46.9414/7.8793", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-langnau-emmental, gebiet: osm-langnau-emmental, name: "Loipennetz Langnau im Emmental", laenge_km: 4.5, technik: beides, schwierigkeit: leicht, lat: 46.92294, lon: 7.83473, url: "https://www.openstreetmap.org/#map=14/46.925/7.8138", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-rossberg, gebiet: osm-rossberg, name: "Loipennetz Rossberg (Oberwil im Simmental)", laenge_km: 3.5, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 46.64013, lon: 7.44323, url: "https://www.openstreetmap.org/#map=14/46.6405/7.4453", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-le-cret, gebiet: osm-le-cret, name: "Loipennetz Le Crêt", laenge_km: 7.3, technik: beides, rundkurs: true, lat: 46.60965, lon: 6.90914, url: "https://www.openstreetmap.org/#map=14/46.6054/6.8975", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-matt-engi, gebiet: osm-matt-engi, name: "Loipennetz Matt und Engi", laenge_km: 3.9, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.97188, lon: 9.16195, url: "https://www.openstreetmap.org/#map=14/46.9643/9.1659", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-bonaduz-rhaezuens, gebiet: osm-bonaduz-rhaezuens, name: "Loipennetz Bonaduz und Rhäzüns", laenge_km: 7.7, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.80174, lon: 9.39378, url: "https://www.openstreetmap.org/#map=14/46.806/9.3886", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-thalkirch, gebiet: osm-thalkirch, name: "Loipennetz Thalkirch (Safiental)", laenge_km: 6.7, technik: beides, schwierigkeit: mittel, lat: 46.63111, lon: 9.2798, url: "https://www.openstreetmap.org/#map=14/46.6196/9.2778", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-flond, gebiet: osm-flond, name: "Loipennetz Flond", laenge_km: 6.2, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.76724, lon: 9.15952, url: "https://www.openstreetmap.org/#map=14/46.7676/9.1495", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-degen, gebiet: osm-degen, name: "Loipennetz Degen (Val Lumnezia)", laenge_km: 3.6, technik: beides, schwierigkeit: leicht, lat: 46.70744, lon: 9.17339, url: "https://www.openstreetmap.org/#map=14/46.7086/9.1744", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-marbach-escholzmatt, gebiet: osm-marbach-escholzmatt, name: "Loipennetz Marbach und Escholzmatt", laenge_km: 31.9, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.84037, lon: 7.88469, url: "https://www.openstreetmap.org/#map=14/46.8743/7.9076", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-finsterwald-entlebuch, gebiet: osm-finsterwald-entlebuch, name: "Loipennetz Finsterwald (Entlebuch)", laenge_km: 17.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.97413, lon: 8.09924, url: "https://www.openstreetmap.org/#map=14/46.9749/8.1057", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-eigenthal, gebiet: osm-eigenthal, name: "Loipennetz Eigenthal", laenge_km: 16.0, technik: beides, schwierigkeit: leicht, lat: 47.00512, lon: 8.22024, url: "https://www.openstreetmap.org/#map=14/47.0011/8.2203", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-muotathal, gebiet: osm-muotathal, name: "Loipennetz Muotathal", laenge_km: 6.1, technik: beides, rundkurs: true, lat: 46.97121, lon: 8.75832, url: "https://www.openstreetmap.org/#map=14/46.9721/8.7557", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-gonten, gebiet: osm-gonten, name: "Loipennetz Gonten", laenge_km: 28.1, technik: beides, schwierigkeit: leicht, nachtloipe: false, lat: 47.32619, lon: 9.35073, url: "https://www.openstreetmap.org/#map=14/47.3227/9.3621", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-gais, gebiet: osm-gais, name: "Loipennetz Gais und Appenzell", laenge_km: 20.2, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.35623, lon: 9.47152, url: "https://www.openstreetmap.org/#map=14/47.3539/9.4662", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-schoenengrund, gebiet: osm-schoenengrund, name: "Loipennetz Schönengrund", laenge_km: 13.1, technik: unbekannt, schwierigkeit: mittel, rundkurs: true, lat: 47.33176, lon: 9.24075, url: "https://www.openstreetmap.org/#map=14/47.3369/9.2458", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-ricken, gebiet: osm-ricken, name: "Loipennetz Ricken", laenge_km: 11.0, technik: unbekannt, rundkurs: true, lat: 47.25087, lon: 9.03133, url: "https://www.openstreetmap.org/#map=14/47.2497/9.0399", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-ebnat-kappel, gebiet: osm-ebnat-kappel, name: "Loipennetz Ebnat-Kappel", laenge_km: 11.0, technik: unbekannt, schwierigkeit: leicht, lat: 47.27813, lon: 9.10009, url: "https://www.openstreetmap.org/#map=14/47.277/9.1026", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-urnaesch, gebiet: osm-urnaesch, name: "Loipennetz Urnäsch", laenge_km: 5.4, technik: unbekannt, schwierigkeit: mittel, rundkurs: true, lat: 47.31273, lon: 9.2807, url: "https://www.openstreetmap.org/#map=14/47.3087/9.2789", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-vaettis, gebiet: osm-vaettis, name: "Loipennetz Vättis", laenge_km: 4.1, technik: skating, lat: 46.91133, lon: 9.44431, url: "https://www.openstreetmap.org/#map=14/46.9161/9.449", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-wald-ar, gebiet: osm-wald-ar, name: "Loipennetz Wald AR", laenge_km: 3.4, technik: unbekannt, schwierigkeit: mittel, rundkurs: true, lat: 47.42461, lon: 9.51137, url: "https://www.openstreetmap.org/#map=14/47.4248/9.5138", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-heiden, gebiet: osm-heiden, name: "Loipennetz Heiden", laenge_km: 3.1, technik: beides, schwierigkeit: leicht, lat: 47.43694, lon: 9.5442, url: "https://www.openstreetmap.org/#map=14/47.4369/9.5417", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-campra, gebiet: osm-campra, name: "Loipennetz Campra", laenge_km: 13.9, technik: unbekannt, schwierigkeit: leicht, rundkurs: true, lat: 46.5198, lon: 8.8842, url: "https://www.openstreetmap.org/#map=14/46.5202/8.8767", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-dalpe, gebiet: osm-dalpe, name: "Loipennetz Dalpe und Prato Leventina", laenge_km: 7.2, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.47832, lon: 8.76744, url: "https://www.openstreetmap.org/#map=14/46.4788/8.7642", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-bedretto, gebiet: osm-bedretto, name: "Loipennetz Bedretto", laenge_km: 3.0, technik: beides, schwierigkeit: leicht, lat: 46.50508, lon: 8.51171, url: "https://www.openstreetmap.org/#map=14/46.5072/8.5175", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-urnerboden, gebiet: osm-urnerboden, name: "Loipennetz Urnerboden", laenge_km: 9.4, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.89448, lon: 8.9147, url: "https://www.openstreetmap.org/#map=14/46.8987/8.9249", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-unterschaechen, gebiet: osm-unterschaechen, name: "Loipennetz Unterschächen", laenge_km: 6.0, technik: beides, rundkurs: true, lat: 46.86366, lon: 8.76654, url: "https://www.openstreetmap.org/#map=14/46.8633/8.7724", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-evolene, gebiet: osm-evolene, name: "Loipennetz Evolène und Les Haudères", laenge_km: 19.7, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.11012, lon: 7.49328, url: "https://www.openstreetmap.org/#map=14/46.0959/7.5028", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-arolla, gebiet: osm-arolla, name: "Loipennetz Arolla", laenge_km: 15.4, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.01184, lon: 7.48506, url: "https://www.openstreetmap.org/#map=14/46.028/7.4865", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-taesch-randa, gebiet: osm-taesch-randa, name: "Loipennetz Täsch und Randa", laenge_km: 11.1, technik: beides, schwierigkeit: leicht, lat: 46.07296, lon: 7.77723, url: "https://www.openstreetmap.org/#map=14/46.0817/7.7788", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-pralong, gebiet: osm-pralong, name: "Loipennetz Pralong (Val des Dix)", laenge_km: 3.4, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.11243, lon: 7.39681, url: "https://www.openstreetmap.org/#map=14/46.1137/7.3971", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-champsec, gebiet: osm-champsec, name: "Loipennetz Champsec (Val de Bagnes)", laenge_km: 3.3, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.0555, lon: 7.24289, url: "https://www.openstreetmap.org/#map=14/46.0569/7.2406", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-le-brassus, gebiet: osm-le-brassus, name: "Loipennetz Le Brassus (Vallée de Joux)", laenge_km: 48.7, technik: beides, schwierigkeit: leicht, lat: 46.64167, lon: 6.30599, url: "https://www.openstreetmap.org/#map=14/46.5831/6.1826", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-le-lieu-le-pont, gebiet: osm-le-lieu-le-pont, name: "Loipennetz Le Lieu und Le Pont (Vallée de Joux)", laenge_km: 36.5, technik: beides, schwierigkeit: leicht, lat: 46.63897, lon: 6.23993, url: "https://www.openstreetmap.org/#map=14/46.6679/6.2723", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-vaulion, gebiet: osm-vaulion, name: "Loipennetz Vaulion und La Praz", laenge_km: 18.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.67349, lon: 6.40472, url: "https://www.openstreetmap.org/#map=14/46.665/6.3902", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-villars-col-de-la-croix, gebiet: osm-villars-col-de-la-croix, name: "Loipennetz Villars und Col de la Croix", laenge_km: 14.1, technik: beides, schwierigkeit: leicht, lat: 46.30834, lon: 7.12059, url: "https://www.openstreetmap.org/#map=14/46.3086/7.1118", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-zugerberg, gebiet: osm-zugerberg, name: "Loipennetz Zugerberg und Unterägeri", laenge_km: 32.6, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.13741, lon: 8.53242, url: "https://www.openstreetmap.org/#map=14/47.1329/8.5559", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-menzingen, gebiet: osm-menzingen, name: "Loipennetz Menzingen", laenge_km: 5.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.16885, lon: 8.59294, url: "https://www.openstreetmap.org/#map=14/47.1681/8.5942", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-viote-monte-bondone, gebiet: osm-viote-monte-bondone, name: "Loipennetz Viote (Monte Bondone)", laenge_km: 24.3, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 46.01384, lon: 11.03494, url: "https://www.openstreetmap.org/#map=14/46.0168/11.0444", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-val-di-fiemme, gebiet: osm-val-di-fiemme, name: "Loipennetz Val di Fiemme", laenge_km: 21.2, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.27081, lon: 11.42317, url: "https://www.openstreetmap.org/#map=14/46.2815/11.5135", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-lavarone-millegrobbe, gebiet: osm-lavarone-millegrobbe, name: "Loipennetz Lavarone und Millegrobbe", laenge_km: 19.0, technik: beides, schwierigkeit: mittel, lat: 45.93571, lon: 11.33044, url: "https://www.openstreetmap.org/#map=14/45.9362/11.3321", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-passo-san-pellegrino, gebiet: osm-passo-san-pellegrino, name: "Loipennetz Passo San Pellegrino", laenge_km: 17.5, technik: beides, schwierigkeit: schwer, lat: 46.37676, lon: 11.79471, url: "https://www.openstreetmap.org/#map=14/46.3757/11.7732", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-rein-in-taufers, gebiet: osm-rein-in-taufers, name: "Loipennetz Rein in Taufers", laenge_km: 16.8, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.94413, lon: 12.07626, url: "https://www.openstreetmap.org/#map=14/46.9432/12.066", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-passo-coe, gebiet: osm-passo-coe, name: "Loipennetz Passo Coe (Folgaria)", laenge_km: 16.5, technik: beides, schwierigkeit: schwer, nachtloipe: false, rundkurs: true, lat: 45.86595, lon: 11.23059, url: "https://www.openstreetmap.org/#map=14/45.8669/11.2244", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-marcesina, gebiet: osm-marcesina, name: "Loipennetz Marcesina (Valsugana)", laenge_km: 13.8, technik: beides, schwierigkeit: mittel, lat: 45.95959, lon: 11.63331, url: "https://www.openstreetmap.org/#map=14/45.979/11.606", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+        - {key: osm-regole-di-malosco, gebiet: osm-regole-di-malosco, name: "Loipennetz Regole di Malosco", laenge_km: 5.7, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 46.44114, lon: 11.17852, url: "https://www.openstreetmap.org/#map=14/46.4385/11.178", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
+# OSM-ALPEN-ENDE
 # OSM-LAGE-BEGINN
   - key: osm-lage-bayern
     adapter: handloipen
@@ -2343,6 +2461,286 @@ quellen:
         zubringerloipe-muehlenkopfschanze-willingen: {name: "Zubringer Mühlenkopfschanze"}
         zubringerloipe-ettelsberg-willingen: {name: "Zubringer Ettelsberg"}
 
+  # Salzburger Land, Oberoesterreich und Klostertal (P80-P84, 24.12.2026, Ben): Luecken gegenueber loipe.it, je Region die
+  # eigene Seite des Betreibers. Alle nur_test, Anfragen im Doc Mail-Ausgang.
+  - key: salzburger-sportwelt
+    adapter: tourismus_mco
+    name: Salzburger Sportwelt (Langlauf-Touren)
+    base_url: https://www.salzburgersportwelt.com
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /de/aktivitaeten/winter/langlauf-touren.html
+      liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=19"
+      default_gebiet: flachau
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
+      # Dieselbe Strecke steht mehrfach in der Liste (gleicher Start, gleiche Laenge); ein Eintrag ist nur ein Entwurf ohne Zustand
+      auslassen: [tauern-loipe-1, tauernloipe-altenmarkt-1, hoehenloipe-rossbrand-kleine-runde, hoehenloipe-rossbrand-leicht,
+                  verbindung-karhuette-67, loipe-filzmoos-mit-variante-skating-leicht-61, loipe-oberhalb-peilsteingut]
+      gebiet_je_loipe:
+        hoehenloipe-rossbrand-67: rossbrand
+        hoehenloipe-rossbrand-neu-67: rossbrand
+        hoehenloipe-rossbrand-kleine-runde-68-1: rossbrand
+        hoehenloipe-rossbrand-verbindung-karhuette: rossbrand
+        hoehenloipe-obergassalm-72: obergassalm
+        ortsloipe-untertauern-26: untertauern
+        loipe-walchhof-untertauern-30: untertauern
+        gnadenalm-loipe-blau-27: gnadenalm
+        gnadenalm-loipe-rot-28: gnadenalm
+        gnadenalm-loipe-schwarz-29: gnadenalm
+        tauernloipe-1: altenmarkt-zauchensee
+        ortsloipe-altenmarkt-12: altenmarkt-zauchensee
+        ennstal-loipe-21: radstadt
+        1-ortsloipe-eben-im-pongau-anschluss-tauernloipe: eben-im-pongau
+        thermenloipe-13: altenmarkt-zauchensee
+      gebiet_map:
+        Flachau: flachau
+        Filzmoos: filzmoos
+        Wagrain: wagrain
+        Kleinarl: kleinarl
+        Radstadt: radstadt
+        Altenmarkt - Zauchensee: altenmarkt-zauchensee
+        Eben im Pongau: eben-im-pongau
+        St. Johann in Salzburg: st-johann-pongau
+
+  - key: hochkoenig
+    adapter: tourismus_mco
+    name: Hochkönig Tourismus (Langlauf-Touren)
+    base_url: https://www.hochkoenig.at
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
+      liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=7"
+      default_gebiet: maria-alm
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
+      gebiet_je_loipe:
+        hochmaisloipe: hinterthal
+        talschluss-loipe-hinterthal: hinterthal
+        birgkarloipe: dienten
+        langlaufloipe-beim-dachegg: dienten
+        hoehenloipe-am-arthurhaus: arthurhaus
+
+  # Grossarltal: beide Loipen am 24.12.2026 geschlossen, daher offen nur mit Beleg
+  - key: grossarltal
+    adapter: tourismus_mco
+    name: Großarltal Tourismus (Langlauf-Touren)
+    base_url: https://www.grossarltal.info
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /de/winter/sport-freizeit/langlaufen-und-skaten.html
+      liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=10"
+      default_gebiet: grossarltal
+      offen_beleg: pflicht   # kein Stand, Pflege nicht belegt
+
+  - key: mittersill
+    adapter: tourismus_mco
+    name: Mittersill Plus (Langlauf-Touren)
+    base_url: https://www.mittersill.info
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Stammdaten ohne Zustand. Anfrage steht aus."}
+    config:
+      pfad: /
+      liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=14"
+      default_gebiet: mittersill
+      offen_beleg: pflicht   # die Seite nennt keinen Zustand
+      gebiet_je_loipe:
+        hochmoor-loipe-tauernblick-runde-1a: pass-thurn
+        hochmoor-loipe-stueberl-runde-1b: pass-thurn
+        hochmoor-loipe-hochrainreith-runde-1c: pass-thurn
+        mittersill-hochmoor-loipe: pass-thurn
+        mittersill-loipe-resterhoehe: resterhoehe
+
+  - key: wildkogel
+    adapter: tourismus_mco
+    name: Wildkogel-Arena (Langlaufen in Bramberg und Neukirchen)
+    base_url: https://www.wildkogel-arena.at
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /de/aktivitaeten-erleben/langlaufen.html
+      default_gebiet: wildkogel
+      offen_beleg: pflicht   # kein Stand; am 24.12.2026 waren alle vier geschlossen, die Pflege ist nicht belegt
+
+  # Lammertal (P81): die Seite von Annaberg-Lungoetz fuehrt auch St. Martin, Abtenau und die Postalm mit Zustand und Tag.
+  # Gosau steht dort ohne Zustand und kommt aus oberoesterreich.
+  - key: lammertal
+    adapter: lammertal
+    name: Tourismusverband Annaberg-Lungötz (Loipen im Lammertal)
+    base_url: https://www.annaberg-lungoetz.com
+    art: portal
+    rang: 3
+    strecke_hinweis: "Die Loipenliste nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /assets/...; Laengen dort teils aus Outdooractive (E-40: Einzelangaben ja, Texte, Bilder und Strecken nein). Anfrage steht aus."}
+    config:
+      pfad: /de/winter/langlaufen.html
+      default_gebiet: annaberg-lungoetz
+      offen_beleg: pflicht   # offen nur mit Tag der Meldung (hoechstens 7 Tage alt)
+      auslassen_orte: [Gosau]
+      gebiet_map:
+        Annaberg-Lungötz: annaberg-lungoetz
+        St. Martin am Tennengebirge: st-martin-tennengebirge
+        Abtenau: abtenau
+        Postalm: postalm
+
+  - key: raurisertal
+    adapter: rauris
+    name: Tourismusverband Rauris (Loipen Info)
+    base_url: https://www.raurisertal.at
+    art: ortsseite
+    schliesst: [rauris]
+    rang: 2
+    strecke_hinweis: "Die Loipen Info von Rauris nennt nur den Einstieg, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles. Anfrage steht aus."}
+    config:
+      pfad: /de/winter/aktiv-im-winter/langlauf
+      default_gebiet: rauris
+      offen_beleg: pflicht   # offen nur mit "Stand" der Loipen Info
+      gebiet_map: {3: rauris-bodenhaus, 4: rauris-bodenhaus}
+
+  # Oberoesterreich (P82): Stefan am 18.12.2026 "anbinden". 67 Loipengebiete aus der Sitemap der Seite; Nordic Verein Neukirchen,
+  # Almtal-Gesamtinformation, zweite Seite Sauwald und Postalm (Quelle lammertal) sind doppelt und fehlen hier.
+  - key: oberoesterreich
+    adapter: oberoesterreich
+    name: Oberösterreich Tourismus (Loipenberichte)
+    base_url: https://www.oberoesterreich.at
+    art: portal
+    rang: 3
+    strecke_hinweis: "Oberösterreich Tourismus nennt den Startpunkt der Loipe; der Verlauf steht auf der Seite des Betreibers."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt */poi/detail/ und *index.php*, nicht /oesterreich-poi/detail/ (Grenzfall, Stefan 18.12.2026: anbinden); Touren nur privat nutzbar, keine kommerziellen Seiten. Anfrage steht aus."}
+    # rund 70 Seiten je Lauf (5 s Abstand laut Crawl-delay, etwa 6 Minuten)
+    zeitplan:
+      saison_uhrzeiten: [8, 14]
+      nebensaison_uhrzeiten: [8]
+    config:
+      default_gebiet: hinterstoder
+      offen_beleg: pflicht   # offen nur mit "Bericht vom" (hoechstens 7 Tage alt)
+      auslassen: ["430001552"]   # Gosauschmied Winterwanderweg steht in der Loipenliste von Gosau
+      orte:
+        - {pfad: "430009608/langlaufloipen-hinterstoder", gebiet: hinterstoder, name: "Loipennetz Hinterstoder"}
+        - {pfad: "430009616/hinterstoder-hoehenloipe-hutterer-boeden-h2", gebiet: hutterer-boeden, name: "Loipennetz Hutterer Böden"}
+        - {pfad: "430009632/langlaufloipe-vorderstoder", gebiet: vorderstoder, name: "Loipennetz Vorderstoder"}
+        - {pfad: "430009644/langlaufzentrum-windischgarstner-tal-windischgarsten-edlbach-rossleithen", gebiet: windischgarsten, name: "Loipennetz Windischgarsten, Edlbach und Roßleithen"}
+        - {pfad: "430009642/langlaufloipen-spital-am-pyhrn", gebiet: spital-am-pyhrn, name: "Loipennetz Spital am Pyhrn"}
+        - {pfad: "430009639/oberwenger-winklertal-langlaufloipe-s3", gebiet: oberweng, name: "Loipennetz Oberweng"}
+        - {pfad: "430009641/wurzeralm-hoehenloipe-s5", gebiet: wurzeralm, name: "Loipennetz Wurzeralm"}
+        - {pfad: "430013894/biathlon-und-langlaufarena-pyhrn-priel-rosenau", gebiet: rosenau-hengstpass, name: "Loipennetz Rosenau am Hengstpaß"}
+        - {pfad: "430009643/steyrlinger-langlaufloipen", gebiet: steyrling, name: "Loipennetz Steyrling"}
+        - {pfad: "430009631/langlaufzentrum-loipen-liezen-pyhrn", gebiet: liezen-pyhrn, name: "Loipennetz Liezen-Pyhrn"}
+        - {pfad: "200253/langlaufarena-weyer-waldhuette", gebiet: weyer, name: "Loipennetz Weyer", ohne_liste: true}
+        - {pfad: "430026752/langlaufloipe-heiligenstein-gaflenz", gebiet: gaflenz, name: "Loipe Heiligenstein (Gaflenz)", ohne_liste: true}
+        - {pfad: "430026753/langlaufloipe-neudorf-gaflenz", gebiet: gaflenz, name: "Loipe Neudorf (Gaflenz)", ohne_liste: true}
+        - {pfad: "430026750/langlaufloipe-moosgraben-maria-neustift", gebiet: maria-neustift, name: "Loipennetz Maria Neustift", ohne_liste: true}
+        - {pfad: "202583/langlaufloipen-molln", gebiet: molln, name: "Loipennetz Molln", ohne_liste: true}
+        - {pfad: "430027474/langlaufloipe-in-der-krems", gebiet: micheldorf, name: "Loipennetz Micheldorf", ohne_liste: true}
+        - {pfad: "200980/gosauer-loipen", gebiet: gosau, name: "Loipennetz Gosau"}
+        - {pfad: "203269/langlaufloipe-obertraun", gebiet: obertraun, name: "Loipennetz Obertraun"}
+        - {pfad: "430018359/hoehenloipe-dachstein-krippenstein-gjaid-alm", gebiet: krippenstein, name: "Loipennetz Krippenstein und Gjaid Alm"}
+        - {pfad: "201655/st-agatha-loipe-im-tal", gebiet: bad-goisern, name: "Loipennetz Bad Goisern"}
+        - {pfad: "202876/ramsau-loipen-naehe-nordisches-zentrum", gebiet: bad-goisern, name: "Loipennetz Bad Goisern"}
+        - {pfad: "203220/hoehenloipen-predigstuhl", gebiet: predigstuhl-goisern, name: "Loipennetz Predigstuhl"}
+        - {pfad: "203261/langlaufparadies-rettenbachalm", gebiet: rettenbachalm, name: "Loipennetz Rettenbachalm"}
+        - {pfad: "430002688/langlaufloipe-langbathsee", gebiet: langbathsee, name: "Loipennetz Langbathsee", ohne_liste: true}
+        - {pfad: "430001932/loipe-traunkirchen-mitterndorf", gebiet: traunkirchen, name: "Loipennetz Traunkirchen"}
+        - {pfad: "430003746/polar-loipe-neukirchen-sportplatz-viechtau", gebiet: neukirchen-viechtau, name: "Loipennetz Neukirchen-Viechtau"}
+        - {pfad: "430014139/almtal-loipe-muehldorf-5-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
+        - {pfad: "430014140/almtal-loipe-almegg-12-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
+        - {pfad: "430014141/almtal-loipe-viechtwang-4-km", gebiet: scharnstein, name: "Loipennetz Scharnstein"}
+        - {pfad: "201221/ortsloipe-gruenau-bahnhof", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal"}
+        - {pfad: "203372/ortsloipe-gruenau-sportplatz-kesselboden", gebiet: gruenau-almtal, name: "Loipennetz Grünau im Almtal"}
+        - {pfad: "430013905/loipe-almsee", gebiet: almsee, name: "Loipennetz Almsee"}
+        - {pfad: "200797/attergauer-sonnenloipen", gebiet: attergau, name: "Loipennetz Attergau"}
+        - {pfad: "201004/langlaufregion-nussdorf-oberwang", gebiet: nussdorf-oberwang, name: "Loipennetz Nußdorf und Oberwang"}
+        - {pfad: "200391/langlaufen-von-lenzing-nach-seewalchen", gebiet: seewalchen, name: "Loipennetz Seewalchen und Lenzing", ohne_liste: true}
+        - {pfad: "430032045/wolfgangsee-langlaufloipen", gebiet: st-wolfgang, name: "Loipennetz St. Wolfgang"}
+        - {pfad: "200153/langlauf-loipen-st-georgen-am-walde", gebiet: st-georgen-am-walde, name: "Loipennetz St. Georgen am Walde"}
+        - {pfad: "200916/langlauf-loipe-in-pierbach", gebiet: pierbach, name: "Loipennetz Pierbach"}
+        - {pfad: "201051/loipennetz-st-stefan-afiesl", gebiet: st-stefan-afiesl, name: "Loipennetz St. Stefan-Afiesl"}
+        - {pfad: "201201/langlaufloipen-oberneukirchen-traberg-und-zwettl", gebiet: oberneukirchen, name: "Loipennetz Oberneukirchen, Traberg und Zwettl"}
+        - {pfad: "201561/langlauf-loipen-in-windhaag-bei-freistadt", gebiet: windhaag-freistadt, name: "Loipennetz Windhaag bei Freistadt"}
+        - {pfad: "201606/panoramaloipe", gebiet: st-johann-am-wimberg, name: "Loipennetz St. Johann am Wimberg", ohne_liste: true}
+        - {pfad: "201753/langlauf-loipen-unterweissenbach", gebiet: unterweissenbach, name: "Loipennetz Unterweißenbach"}
+        - {pfad: "201892/langlaufloipen-neustift-im-muehlkreis", gebiet: neustift-muehlkreis, name: "Loipennetz Neustift im Mühlkreis", ohne_liste: true}
+        - {pfad: "202125/langlauf-loipen-in-leopoldschlag", gebiet: leopoldschlag, name: "Loipennetz Leopoldschlag"}
+        - {pfad: "202138/langlauf-loipen-in-sandl", gebiet: sandl, name: "Loipennetz Sandl"}
+        - {pfad: "202584/langlauf-loipen-in-koenigswiesen", gebiet: koenigswiesen, name: "Loipennetz Königswiesen"}
+        - {pfad: "202798/langlauf-loipen-in-mitterbach-gruenbach", gebiet: gruenbach, name: "Loipennetz Grünbach bei Freistadt"}
+        - {pfad: "202864/langlauf-loipen-in-rainbach", gebiet: rainbach, name: "Loipennetz Rainbach im Mühlkreis"}
+        - {pfad: "203266/langlaufloipen-in-windhaag-bei-perg", gebiet: windhaag-perg, name: "Loipennetz Windhaag bei Perg"}
+        - {pfad: "203383/sonnenloipe", gebiet: vorderweissenbach, name: "Loipennetz Vorderweißenbach", ohne_liste: true}
+        - {pfad: "430001698/loipennetz-klaffer-am-hochficht", gebiet: klaffer, name: "Loipennetz Klaffer am Hochficht"}
+        - {pfad: "430001699/loipennetz-schwarzenberg-am-boehmerwald", gebiet: schwarzenberg-boehmerwald, name: "Loipennetz Schwarzenberg am Böhmerwald"}
+        - {pfad: "430001701/loipennetz-rohrbach-berg", gebiet: rohrbach-berg, name: "Loipennetz Rohrbach-Berg"}
+        - {pfad: "430001705/langlauf-loipen-in-hirschbach", gebiet: hirschbach, name: "Loipennetz Hirschbach im Mühlkreis"}
+        - {pfad: "430003073/nachtloipe-und-loipe", gebiet: st-peter-am-wimberg, name: "Loipennetz St. Peter am Wimberg", ohne_liste: true}
+        - {pfad: "430009645/loipennetz-kollerschlag-nebelberg", gebiet: kollerschlag, name: "Loipennetz Kollerschlag und Nebelberg"}
+        - {pfad: "430010037/langlauf-loipen-in-st-oswald-bei-freistadt", gebiet: st-oswald-freistadt, name: "Loipennetz St. Oswald bei Freistadt"}
+        - {pfad: "430016207/langlaufzentrum-liebenau", gebiet: liebenau, name: "Loipennetz Liebenau"}
+        - {pfad: "430020839/langlauf-loipen-in-freistadt", gebiet: freistadt, name: "Loipennetz Freistadt", ohne_liste: true}
+        - {pfad: "430022497/nordicarena-oberaigen-hellmonsoedt", gebiet: hellmonsoedt, name: "Loipennetz Hellmonsödt"}
+        - {pfad: "430024216/loipe-peilstein", gebiet: peilstein, name: "Loipennetz Peilstein im Mühlviertel"}
+        - {pfad: "430027710/familienloipen-boeheimschlag", gebiet: bad-leonfelden, name: "Loipennetz Bad Leonfelden"}
+        - {pfad: "430028930/langlauf-loipen-alberndorf-in-der-riedmark", gebiet: alberndorf, name: "Loipennetz Alberndorf in der Riedmark"}
+        - {pfad: "201503/tips-langlaufloipen", gebiet: waldzell, name: "Loipennetz Waldzell", ohne_liste: true}
+        - {pfad: "170860/haugstein-sauwaldloipen", gebiet: sauwald, name: "Loipennetz Sauwald", ohne_liste: true}
+        - {pfad: "201154/haibacher-langlaufloipe", gebiet: haibach-donau, name: "Loipennetz Haibach ob der Donau", ohne_liste: true}
+
+  - key: alpenregion-klostertal
+    adapter: montafon
+    name: Alpenregion Vorarlberg (Loipenbericht Klostertal)
+    base_url: https://www.vorarlberg-alpenregion.at/de/klostertal
+    art: portal
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /loipenbericht.html
+      default_gebiet: kloesterle
+      nur_muster: "loipe"    # im selben Kasten stehen Winterwanderwege, Rodelbahnen und ein Lift
+      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
+      gebiet_regeln:
+        - {muster: "Dalaas", gebiet: dalaas}
+        - {muster: "Braz", gebiet: braz}
+        - {muster: "Klösterle|Wald am Arlberg", gebiet: kloesterle}
+
+  - key: alpenregion-brandnertal
+    adapter: montafon
+    name: Alpenregion Vorarlberg (Loipenbericht Brandnertal)
+    base_url: https://www.vorarlberg-alpenregion.at/de/brandnertal
+    art: portal
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    config:
+      pfad: /loipenbericht.html
+      default_gebiet: buers
+      nur_muster: "loipe"    # im selben Kasten stehen Winterwanderwege, Rodelbahnen und ein Lift
+      offen_beleg: pflicht   # kein Stand, beide Loipen am 24.12.2026 geschlossen
+      gebiet_regeln:
+        - {muster: "Bürserberg", gebiet: buerserberg}
+        - {muster: "Bürs$", gebiet: buers}
+
   # LLG Hohtann-Belchen (P65, 23.12.2026): Vereinsseite mit Spurdatum je Loipe, noerdlich des Belchen im Suedschwarzwald.
   - key: hohtann-belchen
     adapter: hohtann
@@ -2449,10 +2847,10 @@ quellen:
 
   - key: bregenzerwald-loipenbericht
     adapter: bregenzerwald_bericht
-    name: Bregenzerwald Tourismus (Loipenbericht Hittisau und Sulzberg)
+    name: Bregenzerwald Tourismus (Loipenbericht)
     base_url: https://www.bregenzerwald.at
     art: ortsseite
-    schliesst: [hittisau, sulzberg-vorarlberg]
+    schliesst: [hittisau, sulzberg-vorarlberg, au-schoppernau, boedele, bezau, hochhaederich, sibratsgfaell, bizau]
     rang: 3
     strecke_hinweis: "Der Loipenbericht des Bregenzerwalds nennt je Ort nur gespurte Kilometer und Zustand, keinen Streckenverlauf."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
@@ -2464,6 +2862,14 @@ quellen:
       berichtsorte:
         Hittisau: {gebiet: hittisau, name: "Loipen Hittisau"}
         Sulzberg: {gebiet: sulzberg-vorarlberg, name: "Nordic Sport Park Sulzberg"}
+        # Uebrige Orte des Berichts (24.12.2026); Damuels und Mellau liefert P63 mit Einzelloipen
+        Warth-Schröcken: {gebiet: warth, name: "Loipen Warth-Schröcken"}
+        Au-Schoppernau: {gebiet: au-schoppernau, name: "Loipen Au-Schoppernau"}
+        Skigebiet Bödele-Schwarzenberg: {gebiet: boedele, name: "Loipen Bödele"}
+        Bezau/Schönenbach: {gebiet: bezau, name: "Loipen Bezau und Schönenbach"}
+        Riefensberg Hochhäderich: {gebiet: hochhaederich, name: "Loipen Hochhäderich"}
+        Sibratsgfäll: {gebiet: sibratsgfaell, name: "Loipen Sibratsgfäll"}
+        Bizau: {gebiet: bizau, name: "Loipen Bizau"}
 
   # Oberreute (P72, 24.12.2026, Raum Lindau): Gemeinde pflegt den Loipenbericht von Hand im HTML (Stand, 5 Loipen mit Laenge, Stil, Status).
   - key: oberreute

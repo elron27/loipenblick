@@ -1,0 +1,845 @@
+# Stammdaten der Loipen in Oberoesterreich (P82), erzeugt von scripts/oberoesterreich_loipen.py aus den Tourenseiten von
+# oberoesterreich.at. Nur Einzelangaben: km, Schwierigkeit, Technik, Start. Nicht von Hand aendern.
+loipen:
+  '430000722':
+    km: 3.3
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.50565
+    lon: 14.40707
+  '430000723':
+    km: 2.3
+    schwierigkeit: mittel
+    technik: skating
+    lat: 48.51012
+    lon: 14.41324
+  '430000724':
+    km: 6.5
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.49113
+    lon: 14.40962
+  '430000725':
+    km: 7.5
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.49123
+    lon: 14.4094
+  '430000726':
+    km: 1.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.48988
+    lon: 14.41104
+  '430000727':
+    km: 1.9
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.56149
+    lon: 14.63637
+  '430000739':
+    km: 5.5
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.49861
+    lon: 14.64164
+  '430000740':
+    km: 13.5
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.49841
+    lon: 14.64036
+  '430000741':
+    km: 4.0
+    schwierigkeit: leicht
+    technik: skating
+    lat: 48.49824
+    lon: 14.64089
+  '430000744':
+    km: 8.5
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.49819
+    lon: 14.64063
+  '430000749':
+    km: 5.0
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.43159
+    lon: 14.863
+  '430000750':
+    km: 9.5
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.40385
+    lon: 14.83588
+  '430000793':
+    km: 1.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.44019
+    lon: 14.86
+  '430000799':
+    km: 4.5
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.40394
+    lon: 14.83609
+  '430000825':
+    km: 16.7
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.43045
+    lon: 14.80167
+  '430000826':
+    km: 8.6
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.44867
+    lon: 14.82021
+  '430000894':
+    km: 1.7
+    technik: beides
+    lat: 48.44879
+    lon: 14.82103
+  '430001047':
+    km: 10.1
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.66587
+    lon: 14.34003
+  '430001048':
+    km: 9.9
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.66556
+    lon: 14.34033
+  '430001050':
+    km: 5.6
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.69461
+    lon: 14.37594
+  '430001051':
+    km: 3.9
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.72269
+    lon: 14.31606
+  '430001052':
+    km: 14.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.72252
+    lon: 14.31733
+  '430001054':
+    km: 2.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.72259
+    lon: 14.31719
+  '430001055':
+    km: 6.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.72282
+    lon: 14.31723
+  '430001057':
+    km: 4.7
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.64873
+    lon: 14.28754
+  '430001059':
+    km: 2.5
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.70323
+    lon: 14.23646
+  '430001060':
+    km: 4.3
+    schwierigkeit: schwer
+    technik: beides
+    lat: 47.67955
+    lon: 14.17026
+  '430001061':
+    km: 2.7
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.80312
+    lon: 14.13656
+  '430001062':
+    km: 8.0
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.80599
+    lon: 14.12612
+  '430001063':
+    km: 25.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.70272
+    lon: 14.15715
+  '430001210':
+    km: 5.4
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.65446
+    lon: 13.63996
+  '430001549':
+    km: 20.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.56396
+    lon: 13.72159
+  '430001550':
+    km: 6.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.58115
+    lon: 13.53593
+  '430001551':
+    km: 7.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.58105
+    lon: 13.53522
+  '430001552':
+    km: 4.0
+    schwierigkeit: leicht
+    lat: 47.55096
+    lon: 13.51614
+  '430001553':
+    km: 2.2
+    schwierigkeit: mittel
+    technik: skating
+    lat: 47.62011
+    lon: 13.61798
+  '430001554':
+    km: 1.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.65437
+    lon: 13.64
+  '430001555':
+    km: 10.9
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.5809
+    lon: 13.5361
+  '430001556':
+    km: 7.3
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.65446
+    lon: 13.63996
+  '430001569':
+    km: 6.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.6425
+    lon: 13.67327
+  '430001570':
+    km: 2.5
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.62654
+    lon: 13.63864
+  '430001571':
+    schwierigkeit: mittel
+    technik: beides
+  '430001928':
+    km: 8.9
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.57706
+    lon: 14.11168
+  '430001931':
+    km: 8.3
+    schwierigkeit: mittel
+    technik: skating
+    lat: 48.57714
+    lon: 14.11112
+  '430001934':
+    km: 2.3
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.41173
+    lon: 14.41141
+  '430001935':
+    km: 8.1
+    schwierigkeit: schwer
+    technik: skating
+    lat: 47.65446
+    lon: 13.63996
+  '430001938':
+    km: 10.7
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.69206
+    lon: 13.71121
+  '430001942':
+    km: 0.9
+    technik: klassisch
+    lat: 47.85416
+    lon: 13.95373
+  '430001943':
+    km: 2.6
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.85135
+    lon: 13.95698
+  '430001945':
+    km: 0.6
+    technik: klassisch
+    lat: 48.54038
+    lon: 14.58918
+  '430001946':
+    km: 3.0
+    schwierigkeit: leicht
+    technik: skating
+    lat: 48.54038
+    lon: 14.58858
+  '430001947':
+    km: 6.0
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.53363
+    lon: 14.58173
+  '430001948':
+    km: 4.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.54039
+    lon: 14.58849
+  '430001949':
+    km: 6.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.55187
+    lon: 14.60245
+  '430001950':
+    km: 10.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.53018
+    lon: 14.57506
+  '430001968':
+    km: 4.2
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.61737
+    lon: 14.49843
+  '430001969':
+    km: 5.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.61725
+    lon: 14.49995
+  '430001970':
+    km: 9.6
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.61722
+    lon: 14.50009
+  '430001971':
+    km: 9.8
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.61692
+    lon: 14.50074
+  '430001985':
+    km: 2.1
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.86177
+    lon: 13.76937
+  '430001987':
+    km: 7.3
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.9168
+    lon: 13.42911
+  '430001988':
+    km: 8.9
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.90863
+    lon: 13.44847
+  '430001989':
+    km: 5.6
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.47191
+    lon: 14.23164
+  '430001995':
+    km: 7.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.51534
+    lon: 14.20173
+  '430001997':
+    km: 4.2
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.51511
+    lon: 14.20166
+  '430002002':
+    km: 5.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.7192
+    lon: 13.55961
+  '430002003':
+    km: 2.4
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.73172
+    lon: 13.51591
+  '430002004':
+    km: 13.4
+    schwierigkeit: mittel
+    technik: skating
+    lat: 47.73138
+    lon: 13.51718
+  '430002005':
+    km: 4.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.72323
+    lon: 13.49689
+  '430002010':
+    km: 3.6
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.57695
+    lon: 14.11226
+  '430002012':
+    km: 8.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.53636
+    lon: 14.80446
+  '430002013':
+    km: 2.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.53227
+    lon: 14.80843
+  '430002016':
+    km: 7.0
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.35031
+    lon: 14.75317
+  '430002025':
+    km: 3.8
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.55956
+    lon: 14.47798
+  '430002026':
+    km: 7.5
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.55959
+    lon: 14.47795
+  '430002028':
+    km: 10.3
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.51272
+    lon: 14.4808
+  '430002029':
+    km: 10.8
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.89951
+    lon: 13.93927
+  '430002031':
+    km: 4.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.89973
+    lon: 13.93955
+  '430002032':
+    km: 4.7
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.8993
+    lon: 13.93683
+  '430002042':
+    km: 16.5
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.6011
+    lon: 14.28429
+  '430002047':
+    km: 9.0
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.69556
+    lon: 13.88079
+  '430002050':
+    km: 3.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.73033
+    lon: 13.83355
+  '430002073':
+    km: 3.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.66583
+    lon: 14.34005
+  '430002078':
+    km: 3.5
+    schwierigkeit: mittel
+    technik: skating
+    lat: 47.66838
+    lon: 14.10743
+  '430002079':
+    km: 2.3
+    schwierigkeit: mittel
+    technik: skating
+    lat: 47.68638
+    lon: 14.11842
+  '430002080':
+    km: 0.7
+    schwierigkeit: mittel
+    technik: skating
+    lat: 47.64543
+    lon: 14.09573
+  '430002082':
+    km: 4.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.69098
+    lon: 14.43517
+  '430002084':
+    km: 1.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.68918
+    lon: 14.43721
+  '430002086':
+    km: 2.9
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.69216
+    lon: 14.43502
+  '430002088':
+    km: 8.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.6011
+    lon: 14.28429
+  '430002105':
+    km: 5.0
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.93039
+    lon: 13.4896
+  '430002212':
+    km: 16.4
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.60791
+    lon: 13.84479
+  '430002214':
+    km: 5.9
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.57475
+    lon: 13.97624
+  '430002215':
+    km: 18.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.71357
+    lon: 13.48518
+  '430002216':
+    km: 3.8
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.7138
+    lon: 13.4853
+  '430002536':
+    km: 4.1
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.58099
+    lon: 13.53533
+  '430002558':
+    km: 4.1
+    schwierigkeit: leicht
+    technik: skating
+    lat: 47.58119
+    lon: 13.53601
+  '430002990':
+    km: 6.3
+    schwierigkeit: schwer
+    technik: beides
+    lat: 48.73032
+    lon: 13.83391
+  '430002993':
+    km: 1.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.60351
+    lon: 13.8388
+  '430005624':
+    km: 1.2
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.51773
+    lon: 13.67023
+  '430005828':
+    km: 1.2
+    technik: beides
+    lat: 48.53504
+    lon: 14.80161
+  '430006083':
+    km: 2.0
+    schwierigkeit: schwer
+    technik: beides
+    lat: 47.69098
+    lon: 14.43517
+  '430006084':
+    km: 2.5
+    schwierigkeit: schwer
+    technik: beides
+    lat: 47.69098
+    lon: 14.43517
+  '430006244':
+    km: 2.8
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.87447
+    lon: 13.72979
+  '430006356':
+    km: 8.0
+    schwierigkeit: mittel
+    technik: skating
+  '430006560':
+    km: 0.8
+    technik: beides
+    lat: 48.41226
+    lon: 14.41296
+  '430006808':
+    km: 1.7
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.55921
+    lon: 14.64525
+  '430006820':
+    km: 10.7
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.5592
+    lon: 14.64528
+  '430006821':
+    km: 3.5
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 47.85238
+    lon: 13.49379
+  '430006828':
+    km: 3.7
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.8523
+    lon: 13.49428
+  '430006829':
+    km: 2.8
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 47.84671
+    lon: 13.49288
+  '430006830':
+    km: 4.7
+    schwierigkeit: mittel
+    technik: beides
+    lat: 47.84349
+    lon: 13.48361
+  '430006861':
+    km: 4.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.6129
+    lon: 13.90556
+  '430006958':
+    km: 2.1
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.40905
+    lon: 14.40853
+  '430006959':
+    km: 6.3
+    schwierigkeit: mittel
+    lat: 48.40217
+    lon: 14.4119
+  '430007206':
+    km: 1.1
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.48469
+    lon: 14.25111
+  '430007212':
+    km: 9.0
+    schwierigkeit: schwer
+    technik: beides
+    lat: 48.54926
+    lon: 14.31023
+  '430007230':
+    km: 6.4
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.3583
+    lon: 14.9263
+  '430007231':
+    km: 4.6
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.36965
+    lon: 14.93754
+  '430007232':
+    km: 3.2
+    schwierigkeit: leicht
+    technik: klassisch
+    lat: 48.38077
+    lon: 14.93909
+  '430007690':
+    km: 1.7
+    technik: klassisch
+    lat: 47.74428
+    lon: 13.95154
+  '430007691':
+    km: 15.0
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.58463
+    lon: 14.56223
+  '430007692':
+    km: 0.5
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.58658
+    lon: 14.56956
+  '430007693':
+    km: 6.0
+    schwierigkeit: mittel
+    lat: 48.28453
+    lon: 14.67811
+  '430007700':
+    km: 1.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.5354
+    lon: 14.80213
+  '430007704':
+    km: 1.8
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.53522
+    lon: 14.80182
+  '430007705':
+    km: 2.7
+    schwierigkeit: schwer
+    technik: beides
+    lat: 48.53522
+    lon: 14.80191
+  '430008330':
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.65418
+    lon: 13.64001
+  '430008527':
+    km: 7.8
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.55883
+    lon: 14.64563
+  '430009088':
+    km: 4.1
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.55938
+    lon: 14.64536
+  '430009089':
+    km: 3.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.55769
+    lon: 14.63836
+  '430010142':
+    km: 1.4
+    schwierigkeit: leicht
+    technik: beides
+    lat: 47.69967
+    lon: 14.42127
+  '430010358':
+    km: 0.5
+    technik: beides
+    lat: 47.691
+    lon: 14.43522
+  '430010370':
+    km: 6.1
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.54931
+    lon: 14.31023
+  '430010371':
+    km: 2.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.54935
+    lon: 14.31025
+  '430010715':
+    km: 3.1
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.48469
+    lon: 14.25111
+  '430010717':
+    km: 2.6
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.48464
+    lon: 14.25113
+  '430010718':
+    km: 2.5
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.49006
+    lon: 14.25097
+  '430010719':
+    km: 1.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.51628
+    lon: 14.20469
+  '430010720':
+    km: 5.4
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.4643
+    lon: 14.22332
+  '430010721':
+    km: 0.6
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.48464
+    lon: 14.25113
+  '430010722':
+    km: 1.1
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.47191
+    lon: 14.23162
+  '430010755':
+    km: 3.3
+    schwierigkeit: mittel
+    technik: klassisch
+    lat: 48.46497
+    lon: 14.26949

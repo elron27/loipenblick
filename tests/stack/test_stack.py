@@ -62,7 +62,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "pfaffenwinkel": 22,  # P56
            "regionalentwicklung-oberland": 75,  # P52
            "loipenportal": 242,  # P48
-           "myswitzerland": 340, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
+           "myswitzerland": 397, "st-anton": 15, "nassfeld-nlw": 6, "steiermark": 89,
            "alpbachtal": 7, "wildschoenau": 6, "wilderkaiser": 10,
            # P31: Ortsseiten Oetztal bis Paznaun (Oetztal: 6 von 22 Detailseiten im Schnappschuss)
            "oetztal": 6, "pitztal": 14, "tiroler-oberland": 11, "nauders": 11, "serfaus-fiss-ladis": 10, "paznaun": 20,
@@ -73,11 +73,15 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "oberwiesenthal": 12,  # P61
            "wintersport-arena-sauerland": 117, "hohtann-belchen": 6,  # P64, P65
            "montafon": 37,  # P62
+           "osm-lage-alpen": 91,  # P85
+           "salzburger-sportwelt": 40, "hochkoenig": 11, "grossarltal": 2, "mittersill": 7, "wildkogel": 4,  # P80
+           "lammertal": 22, "oberoesterreich": 158, "raurisertal": 4,  # P81, P82, P84
+           "alpenregion-klostertal": 6, "alpenregion-brandnertal": 2,  # P83
            "damuels-mellau": 7,  # P63
            # P38: Allgaeu ueber Ortsseiten
            "oberstdorf": 14, "wertach": 3, "pfronten": 10, "kleinwalsertal": 19, "fuessen": 3, "isny": 12,
            "hoernerdoerfer": 26, "kempten": 6, "leutkirch": 26,
-           "scheidegg": 3, "bregenzerwald-loipenbericht": 2,
+           "scheidegg": 3, "bregenzerwald-loipenbericht": 9,
            "oberreute": 5}  # P71, P72
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.

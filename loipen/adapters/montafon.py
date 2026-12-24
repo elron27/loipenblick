@@ -11,6 +11,10 @@ Befund des Schnappschusses vom 17.12.2026 (tests/fixtures/montafon/2026-12-17/la
   ergaenzen die Loipen des Oeffnungsstatus (Zuordnung ueber den Namen). Fehlt eine Seite, bleibt es bei einer Warnung.
 - Das Gebiet kommt aus config["gebiet_regeln"]: Liste {muster: Regex, gebiet: slug}, die erste passende Regel gilt,
   sonst default_gebiet mit Warnung.
+
+Dieselbe Seite nutzt die Alpenregion Vorarlberg (P83, 24.12.2026, tests/fixtures/alpenregion-{klostertal,brandnertal}/2026-12-24/
+loipenbericht.html). Dort stehen im selben Kasten auch Winterwanderwege, Rodelbahnen und ein Lift: config["nur_muster"] (Regex)
+laesst nur Loipen durch. Der Ort steht am Namen ("Uebungsloipe | Wald am Arlberg") und wird Startpunkt.
 """
 
 import re
@@ -79,6 +83,7 @@ class MontafonAdapter:
             except Exception as fehler:  # noqa: BLE001 - die Karten ergaenzen nur, der Status steht im Akkordeon
                 ergebnis.warnungen.append(f"Listenseite {n} nicht gelesen: {fehler}")
         regeln = [(re.compile(r["muster"], re.I), r["gebiet"]) for r in config.get("gebiet_regeln", [])]
+        nur = re.compile(config["nur_muster"], re.I) if config.get("nur_muster") else None
         zeilen = sel.xpath("//div[contains(@class, 'area--opening-status')]//div[contains(@class, 'item')]"
                            "[span[contains(@class, 'item--status')]]")
         if not zeilen:
@@ -87,7 +92,7 @@ class MontafonAdapter:
             return ergebnis
         for z in zeilen:
             roh = _text(z.xpath("span[contains(@class, 'item--name')]"))
-            if not roh:
+            if not roh or (nur and not nur.search(roh)):
                 continue
             nummer = NUMMER.match(roh)
             name = f"Nr. {nummer.group(1)}: {roh[nummer.end():]}" if nummer else roh
@@ -95,8 +100,9 @@ class MontafonAdapter:
             if gebiet is None:
                 gebiet = config["default_gebiet"]
                 ergebnis.warnungen.append(f"Loipe ohne Gebietsregel: {name}")
-            d = LoipenDaten(source_key=slug(re.sub(r"\s*\([^)]*\)", "", name)), name=name, source_url=url,
-                            gebiet_slug=gebiet)
+            titel, _, ort = name.partition(" | ")
+            d = LoipenDaten(source_key=slug(re.sub(r"\s*\([^)]*\)", "", name)), name=titel, source_url=url,
+                            gebiet_slug=gebiet, startpunkt=ort or None)
             d.technik = technik(name)
             karte = liste.get(_schluessel(name))
             if karte:

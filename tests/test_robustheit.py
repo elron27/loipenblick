@@ -171,6 +171,30 @@ def test_b28_ohne_erste_listenseite_faellt_die_quelle_aus_und_behaelt_alles(db):
     assert len(db.scalars(select(Loipe).where(Loipe.quelle_id == q.id, Loipe.active)).all()) == anzahl
 
 
+@pytest.mark.req("B28", ak=2)
+@pytest.mark.parametrize("gelesen, erwartet", [(True, Status.UNBEKANNT), (False, Status.OFFEN)])
+def test_b28_gelesenes_unbekannt_ersetzt_offen_auch_im_teillauf(db, monkeypatch, gelesen, erwartet):
+    """Oberoesterreich: faellt eine von 67 Seiten aus, darf ein altes "offen" anderer Gebiete nicht stehen bleiben."""
+    q = _quelle(db, "oberoesterreich")
+
+    class Teil:
+        status, voll = Status.OFFEN, True
+
+        def run(self, base_url, config, fetcher):
+            d = LoipenDaten(source_key="x", name="X-Loipe", source_url=base_url, gebiet_slug="gosau", status=self.status,
+                            zustand_gelesen=gelesen)
+            d.quelle_aktualisiert_at = T0
+            return AdapterErgebnis(loipen=[d], vollstaendig=self.voll)
+
+    teil = Teil()
+    monkeypatch.setitem(ADAPTERS, "oberoesterreich", teil)
+    rufe_quelle_ab(db, q, None, T0)
+    teil.status, teil.voll = Status.UNBEKANNT, False
+    rufe_quelle_ab(db, q, None, T0 + timedelta(hours=5))
+    x = db.scalar(select(Loipe).where(Loipe.source_key == "x", Loipe.quelle_id == q.id))
+    assert Status(letzter_zustand(db, x).status) == erwartet
+
+
 def test_ats_teilergebnis_ohne_datenbank():
     q = next(x for x in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if x["key"] == "tegernsee")
     erg = AtsAdapter().run(q["base_url"], q["config"],
