@@ -1495,7 +1495,7 @@ function seiteKarte(q) {
     var ids = {}; liste.forEach(function (l) { ids[l.id] = l; });
     var sel = document.getElementById("sel"), gewaehlt = null, fokusZiel = null;
     var marker = [], linien = [];
-    var ZU = '<button type="button" class="zu" data-zu="%" aria-label="%L"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+    function zuKnopf(wert, label) { return '<button type="button" class="zu" data-zu="' + wert + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'; }
     function alleAus() { return ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].every(function (s) { return KARTE_FILTER[s] === false; }); }
     /* Ein Feld unten: leere Karte, Loipenauswahl oder Hinweis (Issues #97, #98, #99) */
     function zeigeSel() {
@@ -1503,9 +1503,9 @@ function seiteKarte(q) {
         sel.innerHTML = '<span class="fine">Alle Zustände ausgeblendet.</span> <button type="button" class="btn" data-zu="alle">Alle einblenden</button>';
       } else if (gewaehlt) {
         var l = gewaehlt;
-        sel.innerHTML = ZU.replace("%L", "Auswahl schließen").replace("%", "auswahl") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + esc([km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, hmText(l), kostenText(l)].filter(Boolean).join(" · ")) + '</div><div style="margin:8px 0">' + schild(l) + '<div class="fine">' + esc(beleg(l)) + '</div></div><a class="btn prim" ' + lk(l) + '>Details</a>';
+        sel.innerHTML = zuKnopf("auswahl", "Auswahl schließen") + '<b>' + esc(l.name) + '</b><div class="fine">' + esc(l.gebiet.name) + " · " + esc([km(l.laenge_km), l.schwierigkeit !== "unbekannt" ? l.schwierigkeit : null, hmText(l), kostenText(l)].filter(Boolean).join(" · ")) + '</div><div style="margin:8px 0">' + schild(l) + '<div class="fine">' + esc(beleg(l)) + '</div></div><a class="btn prim" ' + lk(l) + '>Details</a>';
       } else if (speicher("karte_hinweis_zu") !== true) {
-        sel.innerHTML = ZU.replace("%L", "Hinweis schließen").replace("%", "hinweis") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
+        sel.innerHTML = zuKnopf("hinweis", "Hinweis schließen") + '<span class="fine">Tippe auf einen Marker oder eine Strecke. ' + liste.length + " Loipen mit Standort.</span>";
       } else { sel.innerHTML = ""; sel.hidden = true; return; }
       sel.hidden = false;
       /* Am Handy liegt das Auswahlfeld sonst unter der Tab-Leiste: der Tipp auf den Marker schien nichts zu tun */
