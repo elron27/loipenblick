@@ -186,7 +186,7 @@ def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: G
             quelle.key, d.name, feld, roh,
         )
     alt = letzte.get(loipe.id)
-    if not vollstaendig and d.status == Status.UNBEKANNT and alt is not None:
+    if not vollstaendig and not d.zustand_gelesen and d.status == Status.UNBEKANNT and alt is not None:
         # B28: Seite mit dem Zustand fehlt in diesem Teillauf, der letzte bekannte Zustand bleibt stehen
         return False, None
     zustand, neu = speichere_zustand(

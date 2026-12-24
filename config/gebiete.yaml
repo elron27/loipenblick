@@ -291,6 +291,58 @@ regionen:
   name: Bregenzerwald
   land: AT
   bundesland: Vorarlberg
+- slug: pongau
+  name: Pongau
+  land: AT
+  bundesland: Salzburg
+- slug: pinzgau
+  name: Pinzgau
+  land: AT
+  bundesland: Salzburg
+- slug: tennengau
+  name: Tennengau
+  land: AT
+  bundesland: Salzburg
+- slug: pyhrn-priel
+  name: Pyhrn-Priel
+  land: AT
+  bundesland: Oberösterreich
+- slug: ennstal-kalkalpen
+  name: Ennstal und Kalkalpen
+  land: AT
+  bundesland: Oberösterreich
+- slug: salzkammergut-ooe
+  name: Salzkammergut (Oberösterreich)
+  land: AT
+  bundesland: Oberösterreich
+- slug: muehlviertel
+  name: Mühlviertel
+  land: AT
+  bundesland: Oberösterreich
+- slug: innviertel-sauwald
+  name: Innviertel und Sauwald
+  land: AT
+  bundesland: Oberösterreich
+- slug: klostertal-brandnertal
+  name: Klostertal und Brandnertal
+  land: AT
+  bundesland: Vorarlberg
+- slug: kaernten-mitte
+  name: "Kärnten: Nockberge und Karawanken"
+  land: AT
+  bundesland: Kärnten
+- slug: niederoesterreich-alpen
+  name: "Niederösterreich: Ötscher bis Semmering"
+  land: AT
+  bundesland: Niederösterreich
+- slug: lech-arlberg
+  name: "Lech am Arlberg"
+  land: AT
+  bundesland: Vorarlberg
+- slug: trentino
+  name: "Trentino"
+  land: IT
+  bundesland: Trentino
 - slug: erzgebirge
   name: Erzgebirge
   land: DE
@@ -6269,6 +6321,2256 @@ gebiete:
     name: Breitnau
     hoehe_m: 1000
     automatisch: true
+# Salzburger Land, Oberoesterreich, Klostertal und Brandnertal (P80-P84, 24.12.2026): Lage vom Loipenstart oder von der
+# Seite des Loipengebiets, Hoehe aus dem Copernicus-Hoehenmodell gerundet, naechste GeoSphere-Station mit Schneehoehe.
+- slug: flachau
+  name: Flachau
+  hoehe_m: 930
+  region: pongau
+  lat: 47.344
+  lon: 13.391
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: wagrain
+  name: Wagrain
+  hoehe_m: 870
+  region: pongau
+  lat: 47.3355
+  lon: 13.2985
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: kleinarl
+  name: Kleinarl
+  hoehe_m: 1014
+  region: pongau
+  lat: 47.2757
+  lon: 13.3181
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: altenmarkt-zauchensee
+  name: Altenmarkt-Zauchensee
+  hoehe_m: 842
+  region: pongau
+  lat: 47.3764
+  lon: 13.4274
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: radstadt
+  name: Radstadt
+  hoehe_m: 830
+  region: pongau
+  lat: 47.3769
+  lon: 13.4675
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: eben-im-pongau
+  name: Eben im Pongau
+  hoehe_m: 855
+  region: pongau
+  lat: 47.4041
+  lon: 13.3948
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: filzmoos
+  name: Filzmoos
+  hoehe_m: 1057
+  region: pongau
+  lat: 47.4336
+  lon: 13.5036
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '179'
+    name: Ramsau am Dachstein
+    dienst: geosphere
+    hoehe_m: 1207
+- slug: rossbrand
+  name: Rossbrand (Filzmoos und Radstadt)
+  hoehe_m: 1580
+  region: pongau
+  lat: 47.418
+  lon: 13.5193
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '179'
+    name: Ramsau am Dachstein
+    dienst: geosphere
+    hoehe_m: 1207
+- slug: untertauern
+  name: Untertauern
+  hoehe_m: 980
+  region: pongau
+  lat: 47.3006
+  lon: 13.5054
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: gnadenalm
+  name: Gnadenalm (Obertauern)
+  hoehe_m: 1275
+  region: pongau
+  lat: 47.2677
+  lon: 13.4971
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '179'
+    name: Ramsau am Dachstein
+    dienst: geosphere
+    hoehe_m: 1207
+- slug: st-johann-pongau
+  name: St. Johann im Pongau und Alpendorf
+  hoehe_m: 800
+  region: pongau
+  lat: 47.3269
+  lon: 13.2042
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '12513'
+    name: St. Veit im Pongau
+    dienst: geosphere
+    hoehe_m: 749
+- slug: obergassalm
+  name: Obergaßalm (St. Johann im Pongau)
+  hoehe_m: 1540
+  region: pongau
+  lat: 47.3104
+  lon: 13.2239
+  tourist_url: https://www.salzburgersportwelt.com/de/aktivitaeten/winter/langlauf-touren.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '68'
+    name: Obertauern
+    dienst: geosphere
+    hoehe_m: 1772
+- slug: grossarltal
+  name: Großarltal (Großarl und Hüttschlag)
+  hoehe_m: 930
+  region: pongau
+  lat: 47.2369
+  lon: 13.1965
+  tourist_url: https://www.grossarltal.info/de/winter/sport-freizeit/langlaufen-und-skaten.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '78'
+    name: Rauris
+    dienst: geosphere
+    hoehe_m: 934
+- slug: arthurhaus
+  name: Arthurhaus (Mühlbach am Hochkönig)
+  hoehe_m: 1500
+  region: pongau
+  lat: 47.41
+  lon: 13.1312
+  tourist_url: https://www.hochkoenig.at/de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '12513'
+    name: St. Veit im Pongau
+    dienst: geosphere
+    hoehe_m: 749
+- slug: st-martin-tennengebirge
+  name: St. Martin am Tennengebirge
+  hoehe_m: 950
+  region: pongau
+  lat: 47.464
+  lon: 13.379
+  tourist_url: https://www.stmartin.info/
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: maria-alm
+  name: Maria Alm
+  hoehe_m: 810
+  region: pinzgau
+  lat: 47.4088
+  lon: 12.9129
+  tourist_url: https://www.hochkoenig.at/de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '113'
+    name: Zell am See
+    dienst: geosphere
+    hoehe_m: 754
+- slug: hinterthal
+  name: Hinterthal (Maria Alm)
+  hoehe_m: 1020
+  region: pinzgau
+  lat: 47.4146
+  lon: 12.9818
+  tourist_url: https://www.hochkoenig.at/de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '78'
+    name: Rauris
+    dienst: geosphere
+    hoehe_m: 934
+- slug: dienten
+  name: Dienten am Hochkönig
+  hoehe_m: 1250
+  region: pinzgau
+  lat: 47.3905
+  lon: 13.0347
+  tourist_url: https://www.hochkoenig.at/de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '78'
+    name: Rauris
+    dienst: geosphere
+    hoehe_m: 934
+- slug: rauris
+  name: Rauris und Bucheben
+  hoehe_m: 950
+  region: pinzgau
+  lat: 47.226
+  lon: 12.993
+  tourist_url: https://www.raurisertal.at/de/winter/aktiv-im-winter/langlauf
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '78'
+    name: Rauris
+    dienst: geosphere
+    hoehe_m: 934
+- slug: rauris-bodenhaus
+  name: Bodenhaus (Raurisertal)
+  hoehe_m: 1230
+  region: pinzgau
+  lat: 47.096
+  lon: 12.99
+  tourist_url: https://www.raurisertal.at/de/winter/aktiv-im-winter/langlauf
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '149'
+    name: Mallnitz
+    dienst: geosphere
+    hoehe_m: 1197
+- slug: wildkogel
+  name: Wildkogel (Bramberg und Neukirchen)
+  hoehe_m: 830
+  region: pinzgau
+  lat: 47.268
+  lon: 12.33
+  tourist_url: https://www.wildkogel-arena.at/de/aktivitaeten-erleben/langlaufen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '195'
+    name: Mittersill
+    dienst: geosphere
+    hoehe_m: 783
+- slug: mittersill
+  name: Mittersill und Hollersbach
+  hoehe_m: 790
+  region: pinzgau
+  lat: 47.2772
+  lon: 12.4777
+  tourist_url: https://www.mittersill.info/
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '195'
+    name: Mittersill
+    dienst: geosphere
+    hoehe_m: 783
+- slug: pass-thurn
+  name: Pass Thurn (Mittersill)
+  hoehe_m: 1220
+  region: pinzgau
+  lat: 47.3009
+  lon: 12.4124
+  tourist_url: https://www.mittersill.info/
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '195'
+    name: Mittersill
+    dienst: geosphere
+    hoehe_m: 783
+- slug: resterhoehe
+  name: Resterhöhe (Mittersill)
+  hoehe_m: 1770
+  region: pinzgau
+  lat: 47.3091
+  lon: 12.3789
+  tourist_url: https://www.mittersill.info/
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '82'
+    name: Rudolfshütte
+    dienst: geosphere
+    hoehe_m: 2317
+- slug: abtenau
+  name: Abtenau
+  hoehe_m: 712
+  region: tennengau
+  lat: 47.563
+  lon: 13.346
+  tourist_url: https://www.annaberg-lungoetz.com/de/winter/langlaufen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '165'
+    name: Abtenau
+    dienst: geosphere
+    hoehe_m: 709
+- slug: postalm
+  name: Postalm
+  hoehe_m: 1200
+  region: tennengau
+  lat: 47.6498
+  lon: 13.4326
+  tourist_url: https://www.annaberg-lungoetz.com/de/winter/langlaufen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '179'
+    name: Ramsau am Dachstein
+    dienst: geosphere
+    hoehe_m: 1207
+- slug: annaberg-lungoetz
+  name: Annaberg-Lungötz
+  hoehe_m: 780
+  region: tennengau
+  lat: 47.5167
+  lon: 13.4333
+  tourist_url: https://www.annaberg-lungoetz.com/de/winter/langlaufen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A10 (Tauernautobahn) mit Vignette.'
+  wetterstation:
+    id: '165'
+    name: Abtenau
+    dienst: geosphere
+    hoehe_m: 709
+- slug: kloesterle
+  name: Klösterle und Wald am Arlberg
+  hoehe_m: 1070
+  region: klostertal-brandnertal
+  lat: 47.131
+  lon: 10.088
+  tourist_url: https://www.vorarlberg-alpenregion.at/de/klostertal/loipenbericht.html
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14311'
+    name: Langen am Arlberg
+    dienst: geosphere
+    hoehe_m: 1221
+- slug: dalaas
+  name: Dalaas
+  hoehe_m: 835
+  region: klostertal-brandnertal
+  lat: 47.125
+  lon: 9.993
+  tourist_url: https://www.vorarlberg-alpenregion.at/de/klostertal/loipenbericht.html
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '172'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: braz
+  name: Braz
+  hoehe_m: 705
+  region: klostertal-brandnertal
+  lat: 47.14
+  lon: 9.915
+  tourist_url: https://www.vorarlberg-alpenregion.at/de/klostertal/loipenbericht.html
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14105'
+    name: Bludenz
+    dienst: geosphere
+    hoehe_m: 575
+- slug: buerserberg
+  name: Bürserberg
+  hoehe_m: 1200
+  region: klostertal-brandnertal
+  lat: 47.145
+  lon: 9.76
+  tourist_url: https://www.vorarlberg-alpenregion.at/de/brandnertal/loipenbericht.html
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14115'
+    name: Brand
+    dienst: geosphere
+    hoehe_m: 1029
+- slug: buers
+  name: Bürs
+  hoehe_m: 570
+  region: klostertal-brandnertal
+  lat: 47.15
+  lon: 9.803
+  tourist_url: https://www.vorarlberg-alpenregion.at/de/brandnertal/loipenbericht.html
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; die übliche Anfahrt über die A14 (Rheintal) bis Bludenz braucht eine Vignette.'
+  wetterstation:
+    id: '14105'
+    name: Bludenz
+    dienst: geosphere
+    hoehe_m: 575
+- slug: hinterstoder
+  name: Hinterstoder
+  hoehe_m: 591
+  region: pyhrn-priel
+  lat: 47.6995
+  lon: 14.1533
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: hutterer-boeden
+  name: Hutterer Böden (Hinterstoder)
+  hoehe_m: 1408
+  region: pyhrn-priel
+  lat: 47.6797
+  lon: 14.1706
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009616/hinterstoder-hoehenloipe-hutterer-boeden-h2.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '205'
+    name: Feuerkogel
+    dienst: geosphere
+    hoehe_m: 1618
+- slug: vorderstoder
+  name: Vorderstoder
+  hoehe_m: 884
+  region: pyhrn-priel
+  lat: 47.7022
+  lon: 14.2354
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009632/langlaufloipe-vorderstoder.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: windischgarsten
+  name: Windischgarsten, Edlbach und Roßleithen
+  hoehe_m: 592
+  region: pyhrn-priel
+  lat: 47.7226
+  lon: 14.3158
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009644/langlaufzentrum-windischgarstner-tal-windischgarsten-edlbach-rossleithen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: spital-am-pyhrn
+  name: Spital am Pyhrn
+  hoehe_m: 643
+  region: pyhrn-priel
+  lat: 47.6645
+  lon: 14.3407
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009642/langlaufloipen-spital-am-pyhrn.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: oberweng
+  name: Oberweng (Spital am Pyhrn)
+  hoehe_m: 834
+  region: pyhrn-priel
+  lat: 47.6931
+  lon: 14.3753
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009639/oberwenger-winklertal-langlaufloipe-s3.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: wurzeralm
+  name: Wurzeralm
+  hoehe_m: 1455
+  region: pyhrn-priel
+  lat: 47.6356
+  lon: 14.281
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009641/wurzeralm-hoehenloipe-s5.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: rosenau-hengstpass
+  name: Rosenau am Hengstpaß
+  hoehe_m: 849
+  region: pyhrn-priel
+  lat: 47.6912
+  lon: 14.4355
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430013894/biathlon-und-langlaufarena-pyhrn-priel-rosenau.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: steyrling
+  name: Steyrling
+  hoehe_m: 510
+  region: pyhrn-priel
+  lat: 47.8032
+  lon: 14.1367
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009643/steyrlinger-langlaufloipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn) mit Vignette, der Bosrucktunnel kostet extra Maut.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: liezen-pyhrn
+  name: Liezen-Pyhrn
+  hoehe_m: 805
+  region: gesaeuse
+  lat: 47.5934
+  lon: 14.2796
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009631/langlaufzentrum-loipen-liezen-pyhrn.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A9 (Pyhrnautobahn, Bosrucktunnel mit Maut) mit Vignette.'
+  wetterstation:
+    id: '2'
+    name: Aigen im Ennstal
+    dienst: geosphere
+    hoehe_m: 641
+- slug: weyer
+  name: Weyer
+  hoehe_m: 479
+  region: ennstal-kalkalpen
+  lat: 47.8394
+  lon: 14.6949
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200253/langlaufarena-weyer-waldhuette.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '104'
+    name: Weyer
+    dienst: geosphere
+    hoehe_m: 426
+- slug: gaflenz
+  name: Gaflenz
+  hoehe_m: 469
+  region: ennstal-kalkalpen
+  lat: 47.8679
+  lon: 14.6698
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026752/langlaufloipe-heiligenstein-gaflenz.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '104'
+    name: Weyer
+    dienst: geosphere
+    hoehe_m: 426
+- slug: maria-neustift
+  name: Maria Neustift
+  hoehe_m: 583
+  region: ennstal-kalkalpen
+  lat: 47.9308
+  lon: 14.6413
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430026750/langlaufloipe-moosgraben-maria-neustift.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '104'
+    name: Weyer
+    dienst: geosphere
+    hoehe_m: 426
+- slug: molln
+  name: Molln
+  hoehe_m: 480
+  region: ennstal-kalkalpen
+  lat: 47.8761
+  lon: 14.2662
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202583/langlaufloipen-molln.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: micheldorf
+  name: Micheldorf (Krems)
+  hoehe_m: 595
+  region: ennstal-kalkalpen
+  lat: 47.864
+  lon: 14.1212
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430027474/langlaufloipe-in-der-krems.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '108'
+    name: Windischgarsten
+    dienst: geosphere
+    hoehe_m: 600
+- slug: gosau
+  name: Gosau
+  hoehe_m: 725
+  region: salzkammergut-ooe
+  lat: 47.5813
+  lon: 13.5374
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200980/gosauer-loipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '165'
+    name: Abtenau
+    dienst: geosphere
+    hoehe_m: 709
+- slug: obertraun
+  name: Obertraun
+  hoehe_m: 514
+  region: salzkammergut-ooe
+  lat: 47.5555
+  lon: 13.6898
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/203269/langlaufloipe-obertraun.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '132'
+    name: Bad Ischl
+    dienst: geosphere
+    hoehe_m: 507
+- slug: krippenstein
+  name: Krippenstein und Gjaid Alm
+  hoehe_m: 1723
+  region: salzkammergut-ooe
+  lat: 47.5173
+  lon: 13.6694
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430018359/hoehenloipe-dachstein-krippenstein-gjaid-alm.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '68'
+    name: Obertauern
+    dienst: geosphere
+    hoehe_m: 1772
+- slug: bad-goisern
+  name: Bad Goisern
+  hoehe_m: 538
+  region: salzkammergut-ooe
+  lat: 47.6242
+  lon: 13.643
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201655/st-agatha-loipe-im-tal.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '132'
+    name: Bad Ischl
+    dienst: geosphere
+    hoehe_m: 507
+- slug: predigstuhl-goisern
+  name: Predigstuhl (Bad Goisern)
+  hoehe_m: 950
+  region: salzkammergut-ooe
+  lat: 47.6533
+  lon: 13.64
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/203220/hoehenloipen-predigstuhl.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '5'
+    name: Bad Aussee
+    dienst: geosphere
+    hoehe_m: 743
+- slug: rettenbachalm
+  name: Rettenbachalm (Bad Ischl)
+  hoehe_m: 628
+  region: salzkammergut-ooe
+  lat: 47.6912
+  lon: 13.7192
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/203261/langlaufparadies-rettenbachalm.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '132'
+    name: Bad Ischl
+    dienst: geosphere
+    hoehe_m: 507
+- slug: langbathsee
+  name: Langbathsee (Ebensee)
+  hoehe_m: 675
+  region: salzkammergut-ooe
+  lat: 47.8348
+  lon: 13.6915
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430002688/langlaufloipe-langbathsee.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: traunkirchen
+  name: Traunkirchen
+  hoehe_m: 459
+  region: salzkammergut-ooe
+  lat: 47.8617
+  lon: 13.7696
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001932/loipe-traunkirchen-mitterndorf.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: neukirchen-viechtau
+  name: Neukirchen-Viechtau (Altmünster)
+  hoehe_m: 562
+  region: salzkammergut-ooe
+  lat: 47.8746
+  lon: 13.7295
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430003746/polar-loipe-neukirchen-sportplatz-viechtau.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: scharnstein
+  name: Scharnstein (Almtal)
+  hoehe_m: 534
+  region: salzkammergut-ooe
+  lat: 47.8995
+  lon: 13.9394
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430014139/almtal-loipe-muehldorf-5-km.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: gruenau-almtal
+  name: Grünau im Almtal
+  hoehe_m: 515
+  region: salzkammergut-ooe
+  lat: 47.8541
+  lon: 13.9533
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201221/ortsloipe-gruenau-bahnhof.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: almsee
+  name: Almsee (Grünau im Almtal)
+  hoehe_m: 590
+  region: salzkammergut-ooe
+  lat: 47.7436
+  lon: 13.9514
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430013905/loipe-almsee.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: attergau
+  name: Attergau (St. Georgen)
+  hoehe_m: 571
+  region: salzkammergut-ooe
+  lat: 47.9292
+  lon: 13.508
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200797/attergauer-sonnenloipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '4821'
+    name: Vöcklabruck
+    dienst: geosphere
+    hoehe_m: 434
+- slug: nussdorf-oberwang
+  name: Nußdorf und Oberwang
+  hoehe_m: 729
+  region: salzkammergut-ooe
+  lat: 47.851
+  lon: 13.4916
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201004/langlaufregion-nussdorf-oberwang.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '132'
+    name: Bad Ischl
+    dienst: geosphere
+    hoehe_m: 507
+- slug: seewalchen
+  name: Seewalchen und Lenzing
+  hoehe_m: 514
+  region: salzkammergut-ooe
+  lat: 47.9526
+  lon: 13.5662
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200391/langlaufen-von-lenzing-nach-seewalchen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '4821'
+    name: Vöcklabruck
+    dienst: geosphere
+    hoehe_m: 434
+- slug: st-wolfgang
+  name: St. Wolfgang
+  hoehe_m: 563
+  region: salzkammergut-ooe
+  lat: 47.7369
+  lon: 13.4527
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430032045/wolfgangsee-langlaufloipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A1 (Westautobahn) mit Vignette.'
+  wetterstation:
+    id: '132'
+    name: Bad Ischl
+    dienst: geosphere
+    hoehe_m: 507
+- slug: st-georgen-am-walde
+  name: St. Georgen am Walde
+  hoehe_m: 790
+  region: muehlviertel
+  lat: 48.3597
+  lon: 14.8973
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200153/langlauf-loipen-st-georgen-am-walde.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '3520'
+    name: Bärnkopf
+    dienst: geosphere
+    hoehe_m: 969
+- slug: pierbach
+  name: Pierbach
+  hoehe_m: 502
+  region: muehlviertel
+  lat: 48.3481
+  lon: 14.7566
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/200916/langlauf-loipe-in-pierbach.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: st-stefan-afiesl
+  name: St. Stefan-Afiesl
+  hoehe_m: 910
+  region: muehlviertel
+  lat: 48.577
+  lon: 14.112
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201051/loipennetz-st-stefan-afiesl.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: oberneukirchen
+  name: Oberneukirchen, Traberg und Zwettl
+  hoehe_m: 686
+  region: muehlviertel
+  lat: 48.4722
+  lon: 14.2325
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201201/langlaufloipen-oberneukirchen-traberg-und-zwettl.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: windhaag-freistadt
+  name: Windhaag bei Freistadt
+  hoehe_m: 734
+  region: muehlviertel
+  lat: 48.5864
+  lon: 14.5648
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201561/langlauf-loipen-in-windhaag-bei-freistadt.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: st-johann-am-wimberg
+  name: St. Johann am Wimberg
+  hoehe_m: 740
+  region: muehlviertel
+  lat: 48.4876
+  lon: 14.1349
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201606/panoramaloipe.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: unterweissenbach
+  name: Unterweißenbach
+  hoehe_m: 655
+  region: muehlviertel
+  lat: 48.4358
+  lon: 14.7855
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201753/langlauf-loipen-unterweissenbach.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: neustift-muehlkreis
+  name: Neustift im Mühlkreis
+  hoehe_m: 586
+  region: muehlviertel
+  lat: 48.5291
+  lon: 13.7543
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201892/langlaufloipen-neustift-im-muehlkreis.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: leopoldschlag
+  name: Leopoldschlag
+  hoehe_m: 630
+  region: muehlviertel
+  lat: 48.6169
+  lon: 14.4993
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202125/langlauf-loipen-in-leopoldschlag.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: sandl
+  name: Sandl
+  hoehe_m: 930
+  region: muehlviertel
+  lat: 48.5599
+  lon: 14.6446
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202138/langlauf-loipen-in-sandl.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: koenigswiesen
+  name: Königswiesen
+  hoehe_m: 651
+  region: muehlviertel
+  lat: 48.4004
+  lon: 14.8607
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202584/langlauf-loipen-in-koenigswiesen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '3520'
+    name: Bärnkopf
+    dienst: geosphere
+    hoehe_m: 969
+- slug: gruenbach
+  name: Grünbach bei Freistadt
+  hoehe_m: 867
+  region: muehlviertel
+  lat: 48.5397
+  lon: 14.5885
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202798/langlauf-loipen-in-mitterbach-gruenbach.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: rainbach
+  name: Rainbach im Mühlkreis
+  hoehe_m: 709
+  region: muehlviertel
+  lat: 48.5582
+  lon: 14.4769
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/202864/langlauf-loipen-in-rainbach.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: windhaag-perg
+  name: Windhaag bei Perg
+  hoehe_m: 512
+  region: muehlviertel
+  lat: 48.2836
+  lon: 14.6806
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/203266/langlaufloipen-in-windhaag-bei-perg.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: vorderweissenbach
+  name: Vorderweißenbach
+  hoehe_m: 711
+  region: muehlviertel
+  lat: 48.5674
+  lon: 14.1951
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/203383/sonnenloipe.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: klaffer
+  name: Klaffer am Hochficht
+  hoehe_m: 632
+  region: muehlviertel
+  lat: 48.6956
+  lon: 13.8805
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001698/loipennetz-klaffer-am-hochficht.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: schwarzenberg-boehmerwald
+  name: Schwarzenberg am Böhmerwald
+  hoehe_m: 737
+  region: muehlviertel
+  lat: 48.7303
+  lon: 13.8347
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001699/loipennetz-schwarzenberg-am-boehmerwald.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: rohrbach-berg
+  name: Rohrbach-Berg
+  hoehe_m: 607
+  region: muehlviertel
+  lat: 48.5723
+  lon: 13.9911
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001701/loipennetz-rohrbach-berg.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: hirschbach
+  name: Hirschbach im Mühlkreis
+  hoehe_m: 662
+  region: muehlviertel
+  lat: 48.4914
+  lon: 14.4117
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430001705/langlauf-loipen-in-hirschbach.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: st-peter-am-wimberg
+  name: St. Peter am Wimberg
+  hoehe_m: 670
+  region: muehlviertel
+  lat: 48.5006
+  lon: 14.0927
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430003073/nachtloipe-und-loipe.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: kollerschlag
+  name: Kollerschlag und Nebelberg
+  hoehe_m: 722
+  region: muehlviertel
+  lat: 48.6055
+  lon: 13.8412
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009645/loipennetz-kollerschlag-nebelberg.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: st-oswald-freistadt
+  name: St. Oswald bei Freistadt
+  hoehe_m: 859
+  region: muehlviertel
+  lat: 48.4981
+  lon: 14.6412
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430010037/langlauf-loipen-in-st-oswald-bei-freistadt.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: liebenau
+  name: Liebenau
+  hoehe_m: 1010
+  region: muehlviertel
+  lat: 48.5202
+  lon: 14.7986
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430016207/langlaufzentrum-liebenau.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '3520'
+    name: Bärnkopf
+    dienst: geosphere
+    hoehe_m: 969
+- slug: freistadt
+  name: Freistadt
+  hoehe_m: 581
+  region: muehlviertel
+  lat: 48.5105
+  lon: 14.4887
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430020839/langlauf-loipen-in-freistadt.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: hellmonsoedt
+  name: Hellmonsödt
+  hoehe_m: 801
+  region: muehlviertel
+  lat: 48.4618
+  lon: 14.3221
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430022497/nordicarena-oberaigen-hellmonsoedt.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: peilstein
+  name: Peilstein im Mühlviertel
+  hoehe_m: 503
+  region: muehlviertel
+  lat: 48.6187
+  lon: 13.902
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430024216/loipe-peilstein.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: bad-leonfelden
+  name: Bad Leonfelden
+  hoehe_m: 843
+  region: muehlviertel
+  lat: 48.5487
+  lon: 14.3081
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430027710/familienloipen-boeheimschlag.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: alberndorf
+  name: Alberndorf in der Riedmark
+  hoehe_m: 574
+  region: muehlviertel
+  lat: 48.4061
+  lon: 14.4173
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430028930/langlauf-loipen-alberndorf-in-der-riedmark.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: waldzell
+  name: Waldzell
+  hoehe_m: 572
+  region: innviertel-sauwald
+  lat: 48.1003
+  lon: 13.4139
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201503/tips-langlaufloipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8 (Innkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '141'
+    name: Ried im Innkreis
+    dienst: geosphere
+    hoehe_m: 427
+- slug: sauwald
+  name: Sauwald (Haugstein)
+  hoehe_m: 723
+  region: innviertel-sauwald
+  lat: 48.493
+  lon: 13.6873
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/170860/haugstein-sauwaldloipen.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8 (Innkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: haibach-donau
+  name: Haibach ob der Donau
+  hoehe_m: 518
+  region: innviertel-sauwald
+  lat: 48.413
+  lon: 13.9165
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/201154/haibacher-langlaufloipe.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8 (Innkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '160'
+    name: Waizenkirchen
+    dienst: geosphere
+    hoehe_m: 355
+# Schweiz, neun Orte aus der Langlauf-Liste von Schweiz Tourismus ergaenzt (P29, 24.12.2026)
+- slug: bivio
+  name: "Bivio"
+  hoehe_m: 1769
+  region: graubuenden
+  lat: 46.4704
+  lon: 9.65
+  tourist_url: https://snow.myswitzerland.com/schneebericht/bivio-70/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: bugnenets-savagnieres
+  name: "Les Bugnenets - Savagnières"
+  hoehe_m: 1030
+  region: jura-drei-seen-land
+  lat: 47.1274
+  lon: 7.0063
+  tourist_url: https://snow.myswitzerland.com/schneebericht/bugnenets-savagnieres-197/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: mont-soleil-mont-crosin
+  name: "Mont-Soleil - Mont-Crosin"
+  hoehe_m: 1230
+  region: jura-drei-seen-land
+  lat: 47.174
+  lon: 7.01
+  tourist_url: https://snow.myswitzerland.com/schneebericht/mont-soleil-mont-crosin-335/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: champery-morgins
+  name: "Champéry und Morgins"
+  hoehe_m: 1050
+  region: wallis
+  lat: 46.1765
+  lon: 6.8712
+  tourist_url: https://snow.myswitzerland.com/schneebericht/portes-du-soleil-champery-les-crosets-champoussin-morgins-13/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: pres-d-orvin
+  name: "Les Prés-d'Orvin - Chasseral"
+  hoehe_m: 1000
+  region: jura-drei-seen-land
+  lat: 47.1608
+  lon: 7.214
+  tourist_url: https://snow.myswitzerland.com/schneebericht/pres-dorvin-chasseral-206/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: val-de-travers
+  name: "Val-de-Travers"
+  hoehe_m: 800
+  region: jura-drei-seen-land
+  lat: 46.886
+  lon: 6.551
+  tourist_url: https://snow.myswitzerland.com/schneebericht/val-de-traversla-robella-195/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: la-brevine
+  name: "Vallée de La Brévine"
+  hoehe_m: 1045
+  region: jura-drei-seen-land
+  lat: 46.9801
+  lon: 6.607
+  tourist_url: https://snow.myswitzerland.com/schneebericht/vallee-de-la-brevine-198/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: la-sagne
+  name: "Vallée de La Sagne"
+  hoehe_m: 1000
+  region: jura-drei-seen-land
+  lat: 47.045
+  lon: 6.8048
+  tourist_url: https://snow.myswitzerland.com/schneebericht/vallee-de-la-sagne-190/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: vue-des-alpes
+  name: "Vue des Alpes - Tête de Ran"
+  hoehe_m: 1283
+  region: jura-drei-seen-land
+  lat: 47.0712
+  lon: 6.8819
+  tourist_url: https://snow.myswitzerland.com/schneebericht/vue-des-alpestete-de-ran-194/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+# OSM-ALPEN-BEGINN
+- slug: osm-koettmannsdorf
+  name: Köttmannsdorf
+  hoehe_m: 590
+  region: kaernten-mitte
+  lat: 46.5576
+  lon: 14.2543
+  tourist_url: https://www.openstreetmap.org/#map=14/46.5576/14.2543
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '120'
+    name: Ferlach
+    dienst: geosphere
+    hoehe_m: 459
+- slug: osm-bodental
+  name: Bodental
+  hoehe_m: 1040
+  region: kaernten-mitte
+  lat: 46.4705
+  lon: 14.2167
+  tourist_url: https://www.openstreetmap.org/#map=14/46.4705/14.2167
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '206'
+    name: Loibl Tunnel
+    dienst: geosphere
+    hoehe_m: 1097
+- slug: osm-bad-kleinkirchheim
+  name: Bad Kleinkirchheim
+  hoehe_m: 1080
+  region: kaernten-mitte
+  lat: 46.8135
+  lon: 13.8194
+  tourist_url: https://www.openstreetmap.org/#map=14/46.8135/13.8194
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '20105'
+    name: Arriach
+    dienst: geosphere
+    hoehe_m: 890
+- slug: osm-zell-pfarre
+  name: Zell-Pfarre
+  hoehe_m: 930
+  region: kaernten-mitte
+  lat: 46.4726
+  lon: 14.3886
+  tourist_url: https://www.openstreetmap.org/#map=14/46.4726/14.3886
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '206'
+    name: Loibl Tunnel
+    dienst: geosphere
+    hoehe_m: 1097
+- slug: osm-semmering
+  name: Semmering und Feistritzsattel
+  hoehe_m: 1130
+  region: niederoesterreich-alpen
+  lat: 47.5795
+  lon: 15.8566
+  tourist_url: https://www.openstreetmap.org/#map=14/47.5795/15.8566
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '88'
+    name: Semmering
+    dienst: geosphere
+    hoehe_m: 988
+- slug: osm-st-aegyd
+  name: St. Aegyd am Neuwalde
+  hoehe_m: 670
+  region: niederoesterreich-alpen
+  lat: 47.8288
+  lon: 15.5504
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8288/15.5504
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '7301'
+    name: Kernhof-St. Aegyd am Neuwalde
+    dienst: geosphere
+    hoehe_m: 679
+- slug: osm-lackenhof
+  name: Lackenhof am Ötscher
+  hoehe_m: 890
+  region: niederoesterreich-alpen
+  lat: 47.874
+  lon: 15.1717
+  tourist_url: https://www.openstreetmap.org/#map=14/47.874/15.1717
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '59'
+    name: Mariazell/St.Sebastian Flugfeld
+    dienst: geosphere
+    hoehe_m: 864
+- slug: osm-goeller
+  name: Göller (Gscheid)
+  hoehe_m: 960
+  region: niederoesterreich-alpen
+  lat: 47.8271
+  lon: 15.478
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8271/15.478
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '59'
+    name: Mariazell/St.Sebastian Flugfeld
+    dienst: geosphere
+    hoehe_m: 864
+- slug: osm-rohr-im-gebirge
+  name: Rohr im Gebirge
+  hoehe_m: 680
+  region: niederoesterreich-alpen
+  lat: 47.8922
+  lon: 15.7227
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8922/15.7227
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '7610'
+    name: Gutenstein Mariahilfberg
+    dienst: geosphere
+    hoehe_m: 709
+- slug: osm-puchberg
+  name: Puchberg am Schneeberg
+  hoehe_m: 640
+  region: niederoesterreich-alpen
+  lat: 47.7885
+  lon: 15.8778
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7885/15.8778
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '7610'
+    name: Gutenstein Mariahilfberg
+    dienst: geosphere
+    hoehe_m: 709
+- slug: osm-langeau
+  name: Langeau (St. Aegyd)
+  hoehe_m: 680
+  region: niederoesterreich-alpen
+  lat: 47.8325
+  lon: 15.6044
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8325/15.6044
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '7301'
+    name: Kernhof-St. Aegyd am Neuwalde
+    dienst: geosphere
+    hoehe_m: 679
+- slug: osm-lunz-am-see
+  name: Lunz am See
+  hoehe_m: 610
+  region: niederoesterreich-alpen
+  lat: 47.8565
+  lon: 15.0398
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8565/15.0398
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '7110'
+    name: Lunz am See
+    dienst: geosphere
+    hoehe_m: 612
+- slug: osm-boehmerwald-schoeneben
+  name: Böhmerwald (Grünwald und Aigen-Schlägl)
+  hoehe_m: 1000
+  region: muehlviertel
+  lat: 48.6782
+  lon: 13.985
+  tourist_url: https://www.openstreetmap.org/#map=14/48.6782/13.985
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
+- slug: osm-gutau
+  name: Gutau
+  hoehe_m: 640
+  region: muehlviertel
+  lat: 48.4253
+  lon: 14.5842
+  tourist_url: https://www.openstreetmap.org/#map=14/48.4253/14.5842
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '26'
+    name: Freistadt
+    dienst: geosphere
+    hoehe_m: 539
+- slug: osm-st-johann-am-walde
+  name: St. Johann am Walde
+  hoehe_m: 580
+  region: innviertel-sauwald
+  lat: 48.1037
+  lon: 13.2894
+  tourist_url: https://www.openstreetmap.org/#map=14/48.1037/13.2894
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '4611'
+    name: Mattighofen
+    dienst: geosphere
+    hoehe_m: 460
+- slug: osm-geboltskirchen
+  name: Geboltskirchen
+  hoehe_m: 580
+  region: innviertel-sauwald
+  lat: 48.1595
+  lon: 13.6244
+  tourist_url: https://www.openstreetmap.org/#map=14/48.1595/13.6244
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '111'
+    name: Wolfsegg
+    dienst: geosphere
+    hoehe_m: 635
+- slug: osm-habernau
+  name: Habernau (Grünau im Almtal)
+  hoehe_m: 580
+  region: salzkammergut-ooe
+  lat: 47.78
+  lon: 13.9611
+  tourist_url: https://www.openstreetmap.org/#map=14/47.78/13.9611
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '6621'
+    name: Altmünster
+    dienst: geosphere
+    hoehe_m: 438
+- slug: osm-waldhausen
+  name: Waldhausen im Strudengau
+  hoehe_m: 430
+  region: muehlviertel
+  lat: 48.2834
+  lon: 14.9265
+  tourist_url: https://www.openstreetmap.org/#map=14/48.2834/14.9265
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '155'
+    name: Oberndorf an der Melk
+    dienst: geosphere
+    hoehe_m: 295
+- slug: osm-saalfelden
+  name: Saalfelden
+  hoehe_m: 730
+  region: pinzgau
+  lat: 47.4168
+  lon: 12.8204
+  tourist_url: https://www.openstreetmap.org/#map=14/47.4168/12.8204
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '113'
+    name: Zell am See
+    dienst: geosphere
+    hoehe_m: 754
+- slug: osm-goldegg
+  name: Goldegg und St. Veit im Pongau
+  hoehe_m: 820
+  region: pongau
+  lat: 47.3202
+  lon: 13.101
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3202/13.101
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '12513'
+    name: St. Veit im Pongau
+    dienst: geosphere
+    hoehe_m: 749
+- slug: osm-weisspriach
+  name: Weißpriach und Mariapfarr
+  hoehe_m: 1100
+  region: lungau
+  lat: 47.1743
+  lon: 13.7098
+  tourist_url: https://www.openstreetmap.org/#map=14/47.1743/13.7098
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '98'
+    name: Tamsweg
+    dienst: geosphere
+    hoehe_m: 1025
+- slug: osm-krimml-wald
+  name: Krimml und Wald im Pinzgau
+  hoehe_m: 870
+  region: pinzgau
+  lat: 47.2427
+  lon: 12.2185
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2427/12.2185
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '47'
+    name: Krimml
+    dienst: geosphere
+    hoehe_m: 1009
+- slug: osm-zell-am-see-kaprun
+  name: Zell am See, Bruck und Kaprun
+  hoehe_m: 750
+  region: pinzgau
+  lat: 47.2849
+  lon: 12.7807
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2849/12.7807
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '113'
+    name: Zell am See
+    dienst: geosphere
+    hoehe_m: 754
+- slug: osm-uttendorf-niedernsill
+  name: Uttendorf und Niedernsill
+  hoehe_m: 770
+  region: pinzgau
+  lat: 47.2801
+  lon: 12.6219
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2801/12.6219
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '195'
+    name: Mittersill
+    dienst: geosphere
+    hoehe_m: 783
+- slug: osm-obertauern
+  name: Obertauern
+  hoehe_m: 1660
+  region: pongau
+  lat: 47.2503
+  lon: 13.542
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2503/13.542
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '68'
+    name: Obertauern
+    dienst: geosphere
+    hoehe_m: 1772
+- slug: osm-embach
+  name: Embach
+  hoehe_m: 1030
+  region: pinzgau
+  lat: 47.2865
+  lon: 12.9918
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2865/12.9918
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '78'
+    name: Rauris
+    dienst: geosphere
+    hoehe_m: 934
+- slug: osm-schoenfeld
+  name: Schönfeld
+  hoehe_m: 1740
+  region: lungau
+  lat: 46.9835
+  lon: 13.7737
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9835/13.7737
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '15715'
+    name: Katschberg
+    dienst: geosphere
+    hoehe_m: 1635
+- slug: osm-hellbrunn
+  name: Hellbrunn (Salzburg)
+  hoehe_m: 440
+  region: tennengau
+  lat: 47.7523
+  lon: 13.0606
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7523/13.0606
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '145'
+    name: Salzburg Freisaal
+    dienst: geosphere
+    hoehe_m: 419
+- slug: osm-werfenweng
+  name: Werfenweng
+  hoehe_m: 940
+  region: pongau
+  lat: 47.4706
+  lon: 13.266
+  tourist_url: https://www.openstreetmap.org/#map=14/47.4706/13.266
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '73'
+    name: Radstadt-Tandalier
+    dienst: geosphere
+    hoehe_m: 835
+- slug: osm-st-andrae-lungau
+  name: St. Andrä im Lungau
+  hoehe_m: 1050
+  region: lungau
+  lat: 47.1454
+  lon: 13.7814
+  tourist_url: https://www.openstreetmap.org/#map=14/47.1454/13.7814
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '98'
+    name: Tamsweg
+    dienst: geosphere
+    hoehe_m: 1025
+- slug: osm-thalgauberg
+  name: Thalgauberg
+  hoehe_m: 780
+  region: fuschlseeregion
+  lat: 47.8707
+  lon: 13.2536
+  tourist_url: https://www.openstreetmap.org/#map=14/47.8707/13.2536
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '60'
+    name: Mattsee
+    dienst: geosphere
+    hoehe_m: 502
+- slug: osm-golling-bluntautal
+  name: Bluntautal (Golling)
+  hoehe_m: 490
+  region: tennengau
+  lat: 47.5767
+  lon: 13.1378
+  tourist_url: https://www.openstreetmap.org/#map=14/47.5767/13.1378
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '14'
+    name: Bischofshofen
+    dienst: geosphere
+    hoehe_m: 550
+- slug: osm-kuchl
+  name: Kuchl
+  hoehe_m: 650
+  region: tennengau
+  lat: 47.6068
+  lon: 13.1194
+  tourist_url: https://www.openstreetmap.org/#map=14/47.6068/13.1194
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '165'
+    name: Abtenau
+    dienst: geosphere
+    hoehe_m: 709
+- slug: osm-koenigsleiten
+  name: Königsleiten
+  hoehe_m: 1660
+  region: pinzgau
+  lat: 47.2365
+  lon: 12.1455
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2365/12.1455
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '47'
+    name: Krimml
+    dienst: geosphere
+    hoehe_m: 1009
+- slug: osm-schmittenhoehe
+  name: Schmittenhöhe (Zell am See)
+  hoehe_m: 1300
+  region: pinzgau
+  lat: 47.3145
+  lon: 12.7783
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3145/12.7783
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '83'
+    name: Saalbach
+    dienst: geosphere
+    hoehe_m: 975
+- slug: osm-mariazell
+  name: Mariazell
+  hoehe_m: 830
+  region: hochsteiermark
+  lat: 47.7936
+  lon: 15.297
+  tourist_url: https://www.openstreetmap.org/#map=14/47.7936/15.297
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '59'
+    name: Mariazell/St.Sebastian Flugfeld
+    dienst: geosphere
+    hoehe_m: 864
+- slug: osm-eisenerzer-ramsau
+  name: Eisenerzer Ramsau
+  hoehe_m: 1010
+  region: hochsteiermark
+  lat: 47.5133
+  lon: 14.8371
+  tourist_url: https://www.openstreetmap.org/#map=14/47.5133/14.8371
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '124'
+    name: Seckau
+    dienst: geosphere
+    hoehe_m: 872
+- slug: osm-trofaiach
+  name: Trofaiach
+  hoehe_m: 770
+  region: hochsteiermark
+  lat: 47.451
+  lon: 14.9812
+  tourist_url: https://www.openstreetmap.org/#map=14/47.451/14.9812
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '1'
+    name: Aflenz
+    dienst: geosphere
+    hoehe_m: 783
+- slug: osm-kapellen-neuberg
+  name: Kapellen und Neuberg an der Mürz
+  hoehe_m: 700
+  region: hochsteiermark
+  lat: 47.6397
+  lon: 15.6409
+  tourist_url: https://www.openstreetmap.org/#map=14/47.6397/15.6409
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '167'
+    name: Mürzzuschlag
+    dienst: geosphere
+    hoehe_m: 705
+- slug: osm-tragoess
+  name: Tragöß
+  hoehe_m: 760
+  region: hochsteiermark
+  lat: 47.5316
+  lon: 15.073
+  tourist_url: https://www.openstreetmap.org/#map=14/47.5316/15.073
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '1'
+    name: Aflenz
+    dienst: geosphere
+    hoehe_m: 783
+- slug: osm-irdning
+  name: Irdning
+  hoehe_m: 700
+  region: gesaeuse
+  lat: 47.5004
+  lon: 14.122
+  tourist_url: https://www.openstreetmap.org/#map=14/47.5004/14.122
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '40'
+    name: Irdning-Gumpenstein
+    dienst: geosphere
+    hoehe_m: 697
+- slug: osm-aschau-spertental
+  name: Aschau im Spertental
+  hoehe_m: 1010
+  region: kitzbueheler-alpen
+  lat: 47.3776
+  lon: 12.3085
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3776/12.3085
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '47'
+    name: Krimml
+    dienst: geosphere
+    hoehe_m: 1009
+- slug: osm-lech-zug
+  name: Lech und Zug
+  hoehe_m: 1590
+  region: lech-arlberg
+  lat: 47.197
+  lon: 10.0768
+  tourist_url: https://www.openstreetmap.org/#map=14/47.197/10.0768
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '11305'
+    name: Warth
+    dienst: geosphere
+    hoehe_m: 1478
+- slug: osm-grimmialp
+  name: Grimmialp (Diemtigtal)
+  hoehe_m: 1210
+  region: berner-oberland
+  lat: 46.5719
+  lon: 7.4829
+  tourist_url: https://www.openstreetmap.org/#map=14/46.5719/7.4829
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-magglingen
+  name: Magglingen
+  hoehe_m: 1080
+  region: jura-drei-seen-land
+  lat: 47.1325
+  lon: 7.1872
+  tourist_url: https://www.openstreetmap.org/#map=14/47.1325/7.1872
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-trub
+  name: Trub
+  hoehe_m: 790
+  region: berner-oberland
+  lat: 46.9414
+  lon: 7.8793
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9414/7.8793
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-langnau-emmental
+  name: Langnau im Emmental
+  hoehe_m: 700
+  region: berner-oberland
+  lat: 46.925
+  lon: 7.8138
+  tourist_url: https://www.openstreetmap.org/#map=14/46.925/7.8138
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-rossberg
+  name: Rossberg (Oberwil im Simmental)
+  hoehe_m: 1130
+  region: berner-oberland
+  lat: 46.6405
+  lon: 7.4453
+  tourist_url: https://www.openstreetmap.org/#map=14/46.6405/7.4453
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-le-cret
+  name: Le Crêt
+  hoehe_m: 900
+  region: freiburg
+  lat: 46.6054
+  lon: 6.8975
+  tourist_url: https://www.openstreetmap.org/#map=14/46.6054/6.8975
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-matt-engi
+  name: Matt und Engi
+  hoehe_m: 820
+  region: ostschweiz
+  lat: 46.9643
+  lon: 9.1659
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9643/9.1659
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-bonaduz-rhaezuens
+  name: Bonaduz und Rhäzüns
+  hoehe_m: 670
+  region: graubuenden
+  lat: 46.806
+  lon: 9.3886
+  tourist_url: https://www.openstreetmap.org/#map=14/46.806/9.3886
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-thalkirch
+  name: Thalkirch (Safiental)
+  hoehe_m: 1700
+  region: graubuenden
+  lat: 46.6196
+  lon: 9.2778
+  tourist_url: https://www.openstreetmap.org/#map=14/46.6196/9.2778
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-flond
+  name: Flond
+  hoehe_m: 1120
+  region: graubuenden
+  lat: 46.7676
+  lon: 9.1495
+  tourist_url: https://www.openstreetmap.org/#map=14/46.7676/9.1495
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-degen
+  name: Degen (Val Lumnezia)
+  hoehe_m: 1130
+  region: graubuenden
+  lat: 46.7086
+  lon: 9.1744
+  tourist_url: https://www.openstreetmap.org/#map=14/46.7086/9.1744
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-marbach-escholzmatt
+  name: Marbach und Escholzmatt
+  hoehe_m: 820
+  region: zentralschweiz
+  lat: 46.8743
+  lon: 7.9076
+  tourist_url: https://www.openstreetmap.org/#map=14/46.8743/7.9076
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-finsterwald-entlebuch
+  name: Finsterwald (Entlebuch)
+  hoehe_m: 1080
+  region: zentralschweiz
+  lat: 46.9749
+  lon: 8.1057
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9749/8.1057
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-eigenthal
+  name: Eigenthal
+  hoehe_m: 980
+  region: zentralschweiz
+  lat: 47.0011
+  lon: 8.2203
+  tourist_url: https://www.openstreetmap.org/#map=14/47.0011/8.2203
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-muotathal
+  name: Muotathal
+  hoehe_m: 610
+  region: zentralschweiz
+  lat: 46.9721
+  lon: 8.7557
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9721/8.7557
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-gonten
+  name: Gonten
+  hoehe_m: 930
+  region: ostschweiz
+  lat: 47.3227
+  lon: 9.3621
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3227/9.3621
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-gais
+  name: Gais und Appenzell
+  hoehe_m: 940
+  region: ostschweiz
+  lat: 47.3539
+  lon: 9.4662
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3539/9.4662
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-schoenengrund
+  name: Schönengrund
+  hoehe_m: 890
+  region: ostschweiz
+  lat: 47.3369
+  lon: 9.2458
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3369/9.2458
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-ricken
+  name: Ricken
+  hoehe_m: 890
+  region: ostschweiz
+  lat: 47.2497
+  lon: 9.0399
+  tourist_url: https://www.openstreetmap.org/#map=14/47.2497/9.0399
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-ebnat-kappel
+  name: Ebnat-Kappel
+  hoehe_m: 620
+  region: ostschweiz
+  lat: 47.277
+  lon: 9.1026
+  tourist_url: https://www.openstreetmap.org/#map=14/47.277/9.1026
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-urnaesch
+  name: Urnäsch
+  hoehe_m: 820
+  region: ostschweiz
+  lat: 47.3087
+  lon: 9.2789
+  tourist_url: https://www.openstreetmap.org/#map=14/47.3087/9.2789
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-vaettis
+  name: Vättis
+  hoehe_m: 960
+  region: ostschweiz
+  lat: 46.9161
+  lon: 9.449
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9161/9.449
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-wald-ar
+  name: Wald AR
+  hoehe_m: 990
+  region: ostschweiz
+  lat: 47.4248
+  lon: 9.5138
+  tourist_url: https://www.openstreetmap.org/#map=14/47.4248/9.5138
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-heiden
+  name: Heiden
+  hoehe_m: 790
+  region: ostschweiz
+  lat: 47.4369
+  lon: 9.5417
+  tourist_url: https://www.openstreetmap.org/#map=14/47.4369/9.5417
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-campra
+  name: Campra
+  hoehe_m: 1420
+  region: tessin
+  lat: 46.5202
+  lon: 8.8767
+  tourist_url: https://www.openstreetmap.org/#map=14/46.5202/8.8767
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-dalpe
+  name: Dalpe und Prato Leventina
+  hoehe_m: 1240
+  region: tessin
+  lat: 46.4788
+  lon: 8.7642
+  tourist_url: https://www.openstreetmap.org/#map=14/46.4788/8.7642
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-bedretto
+  name: Bedretto
+  hoehe_m: 1360
+  region: tessin
+  lat: 46.5072
+  lon: 8.5175
+  tourist_url: https://www.openstreetmap.org/#map=14/46.5072/8.5175
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-urnerboden
+  name: Urnerboden
+  hoehe_m: 1340
+  region: zentralschweiz
+  lat: 46.8987
+  lon: 8.9249
+  tourist_url: https://www.openstreetmap.org/#map=14/46.8987/8.9249
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-unterschaechen
+  name: Unterschächen
+  hoehe_m: 1000
+  region: zentralschweiz
+  lat: 46.8633
+  lon: 8.7724
+  tourist_url: https://www.openstreetmap.org/#map=14/46.8633/8.7724
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-evolene
+  name: Evolène und Les Haudères
+  hoehe_m: 1400
+  region: wallis
+  lat: 46.0959
+  lon: 7.5028
+  tourist_url: https://www.openstreetmap.org/#map=14/46.0959/7.5028
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-arolla
+  name: Arolla
+  hoehe_m: 1900
+  region: wallis
+  lat: 46.028
+  lon: 7.4865
+  tourist_url: https://www.openstreetmap.org/#map=14/46.028/7.4865
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-taesch-randa
+  name: Täsch und Randa
+  hoehe_m: 1420
+  region: wallis
+  lat: 46.0817
+  lon: 7.7788
+  tourist_url: https://www.openstreetmap.org/#map=14/46.0817/7.7788
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-pralong
+  name: Pralong (Val des Dix)
+  hoehe_m: 1610
+  region: wallis
+  lat: 46.1137
+  lon: 7.3971
+  tourist_url: https://www.openstreetmap.org/#map=14/46.1137/7.3971
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-champsec
+  name: Champsec (Val de Bagnes)
+  hoehe_m: 910
+  region: wallis
+  lat: 46.0569
+  lon: 7.2406
+  tourist_url: https://www.openstreetmap.org/#map=14/46.0569/7.2406
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-le-brassus
+  name: Le Brassus (Vallée de Joux)
+  hoehe_m: 1110
+  region: waadtlaender-alpen
+  lat: 46.5831
+  lon: 6.1826
+  tourist_url: https://www.openstreetmap.org/#map=14/46.5831/6.1826
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-le-lieu-le-pont
+  name: Le Lieu und Le Pont (Vallée de Joux)
+  hoehe_m: 1230
+  region: waadtlaender-alpen
+  lat: 46.6679
+  lon: 6.2723
+  tourist_url: https://www.openstreetmap.org/#map=14/46.6679/6.2723
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-vaulion
+  name: Vaulion und La Praz
+  hoehe_m: 1240
+  region: waadtlaender-alpen
+  lat: 46.665
+  lon: 6.3902
+  tourist_url: https://www.openstreetmap.org/#map=14/46.665/6.3902
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-villars-col-de-la-croix
+  name: Villars und Col de la Croix
+  hoehe_m: 1480
+  region: waadtlaender-alpen
+  lat: 46.3086
+  lon: 7.1118
+  tourist_url: https://www.openstreetmap.org/#map=14/46.3086/7.1118
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-zugerberg
+  name: Zugerberg und Unterägeri
+  hoehe_m: 770
+  region: zentralschweiz
+  lat: 47.1329
+  lon: 8.5559
+  tourist_url: https://www.openstreetmap.org/#map=14/47.1329/8.5559
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-menzingen
+  name: Menzingen
+  hoehe_m: 830
+  region: zentralschweiz
+  lat: 47.1681
+  lon: 8.5942
+  tourist_url: https://www.openstreetmap.org/#map=14/47.1681/8.5942
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: osm-viote-monte-bondone
+  name: Viote (Monte Bondone)
+  hoehe_m: 1560
+  region: trentino
+  lat: 46.0168
+  lon: 11.0444
+  tourist_url: https://www.openstreetmap.org/#map=14/46.0168/11.0444
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Viote del Monte Bondone}
+- slug: osm-val-di-fiemme
+  name: Val di Fiemme
+  hoehe_m: 910
+  region: trentino
+  lat: 46.2815
+  lon: 11.5135
+  tourist_url: https://www.openstreetmap.org/#map=14/46.2815/11.5135
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Val di Fiemme}
+- slug: osm-lavarone-millegrobbe
+  name: Lavarone und Millegrobbe
+  hoehe_m: 1450
+  region: trentino
+  lat: 45.9362
+  lon: 11.3321
+  tourist_url: https://www.openstreetmap.org/#map=14/45.9362/11.3321
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Lavarone e Millegrobbe}
+- slug: osm-passo-san-pellegrino
+  name: Passo San Pellegrino
+  hoehe_m: 1820
+  region: trentino
+  lat: 46.3757
+  lon: 11.7732
+  tourist_url: https://www.openstreetmap.org/#map=14/46.3757/11.7732
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Passo San Pellegrino}
+- slug: osm-rein-in-taufers
+  name: Rein in Taufers
+  hoehe_m: 1560
+  region: pustertal
+  lat: 46.9432
+  lon: 12.066
+  tourist_url: https://www.openstreetmap.org/#map=14/46.9432/12.066
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Riva di Tures}
+- slug: osm-passo-coe
+  name: Passo Coe (Folgaria)
+  hoehe_m: 1620
+  region: trentino
+  lat: 45.8669
+  lon: 11.2244
+  tourist_url: https://www.openstreetmap.org/#map=14/45.8669/11.2244
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Passo Coe (Folgaria)}
+- slug: osm-marcesina
+  name: Marcesina (Valsugana)
+  hoehe_m: 1400
+  region: trentino
+  lat: 45.979
+  lon: 11.606
+  tourist_url: https://www.openstreetmap.org/#map=14/45.979/11.606
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Marcesina (Valsugana)}
+- slug: osm-regole-di-malosco
+  name: Regole di Malosco
+  hoehe_m: 1320
+  region: trentino
+  lat: 46.4385
+  lon: 11.178
+  tourist_url: https://www.openstreetmap.org/#map=14/46.4385/11.178
+  grenzinfo: 'Italien: Anfahrt über Österreich mit Vignette (A12/A13) und Brenner-Maut, in Italien Autobahnmaut (A22); Winterausrüstung vom 15.11. bis 15.4. Pflicht.'
+  namen: {it: Regole di Malosco}
+# OSM-ALPEN-ENDE
 # OSM-GEBIETE-BEGINN
 - slug: osm-roth
   name: Roth
@@ -7748,6 +10050,84 @@ gebiete:
     name: Oberreute
     hoehe_m: 896
     automatisch: true
+- slug: au-schoppernau
+  name: Au-Schoppernau
+  hoehe_m: 826
+  region: bregenzerwald
+  lat: 47.31383
+  lon: 10.0032
+  tourist_url: https://www.au-schoppernau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: boedele
+  name: Bödele (Schwarzenberg)
+  hoehe_m: 1153
+  region: bregenzerwald
+  lat: 47.41899
+  lon: 9.80882
+  tourist_url: https://www.schwarzenberg.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: bezau
+  name: Bezau und Schönenbach
+  hoehe_m: 651
+  region: bregenzerwald
+  lat: 47.38379
+  lon: 9.90382
+  tourist_url: https://www.bezau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: hochhaederich
+  name: Riefensberg (Hochhäderich)
+  hoehe_m: 1278
+  region: bregenzerwald
+  lat: 47.49106
+  lon: 10.00635
+  tourist_url: https://www.alpenarena.com/de
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: sibratsgfaell
+  name: Sibratsgfäll
+  hoehe_m: 840
+  region: bregenzerwald
+  lat: 47.42444
+  lon: 10.02667
+  tourist_url: https://www.bregenzerwald.at/berichte/loipenbericht/
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
+- slug: bizau
+  name: Bizau
+  hoehe_m: 681
+  region: bregenzerwald
+  lat: 47.36599
+  lon: 9.92961
+  tourist_url: https://www.bizau.at
+  grenzinfo: 'Österreich (Vorarlberg): Vignettenpflicht auf Autobahnen; über Oberstaufen und Hittisau ohne Autobahn erreichbar, also ohne Vignette.'
+  wetterstation:
+    id: '11203'
+    name: Schoppernau
+    dienst: geosphere
+    hoehe_m: 839
 - slug: hittisau
   name: Hittisau
   hoehe_m: 790

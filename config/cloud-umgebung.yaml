@@ -81,6 +81,16 @@ hosts:
   # P64/P65 (23.12.2026): Zustand je Loipe im Sauerland und am Belchen (nur Test)
   - www.wintersport-arena.de
   - www.hohtann-belchen.de
+  # P80-P84 (24.12.2026): Salzburger Land, Oberoesterreich, Klostertal und Brandnertal (nur Test)
+  - www.salzburgersportwelt.com
+  - www.hochkoenig.at
+  - www.grossarltal.info
+  - www.mittersill.info
+  - www.wildkogel-arena.at
+  - www.annaberg-lungoetz.com
+  - www.raurisertal.at
+  - www.oberoesterreich.at
+  - www.vorarlberg-alpenregion.at
   # P62 (17.12.2026): Montafon, Oeffnungsstatus (nur Test)
   - www.montafon.at
   - srm.intermaps.com  # P63 (Damüls-Mellau, nur Test)
