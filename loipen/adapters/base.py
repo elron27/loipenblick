@@ -40,6 +40,9 @@ class LoipenDaten:
     # D21/P43: Stammdaten aus Detailseiten, z. B. {"hoechster_punkt_m": 803, "merkmale": [...]}
     stammdaten: dict = field(default_factory=dict)
     quelle_aktualisiert_at: datetime | None = None
+    # True, wenn quelle_aktualisiert_at die letzte Spurung dieser Loipe meint (nicht den Stand eines
+    # Berichts): nur dann meldet ein neuerer Zeitpunkt "frisch gespurt" (N1)
+    stand_ist_spurung: bool = False
     lat: float | None = None
     lon: float | None = None
     startpunkt: str | None = None

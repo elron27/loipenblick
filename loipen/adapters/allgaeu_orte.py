@@ -189,6 +189,7 @@ class TraminoBoxAdapter:
             if stufe and not bekannt:
                 d.unbekannte_begriffe.append(("schwierigkeit", stufe))
             d.quelle_aktualisiert_at = parse_datum(_zeile(box, "Zuletzt gespurt"))
+            d.stand_ist_spurung = True
             hinweis = _text(box.xpath("./p"))
             d.rohtext = f"{roh}; {hinweis}".strip("; ")
             ergebnis.loipen.append(d)

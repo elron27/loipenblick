@@ -28,7 +28,7 @@ html.mac .glass,html.mac header.top{backdrop-filter:none;-webkit-backdrop-filter
 /* Kopf */
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
 @media (min-width:980px){header.top{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
-html.mac header.top{background:color-mix(in srgb,var(--bg) 98%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
+html.mac header.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 header .in{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#7fd6ff,#7af0d0);display:grid;place-items:center}
@@ -488,20 +488,28 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .kv.k8{grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,1fr)}}
 .kv.k8 .gpane{grid-column:1/-1;padding:12px 16px}.gpane p{margin:0 0 6px}.gpane[hidden]{display:none}
 .dt{color:var(--cy);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+/* "Details" klebt nicht am Wert (Stefan 23.12.): am Handy in eigener Zeile, am Rechner rechts unten in der Kachel */
+#gebuehr{position:relative}#gebuehr .gtog{display:flex}@media(min-width:1000px){#gebuehr .gtog{position:absolute;right:14px;bottom:2px}}
 /* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
 .kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
 @media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}
 
-/* Loipenseite (22.12.): Stand und Wetter gleich unter dem Zustand, Verlauf neben der Karte */
+/* Loipenseite (22.12.): Stand gleich unter dem Zustand, Verlauf neben der Karte */
 .standz{margin:0 0 10px;color:var(--mute);font-size:15px}
-.wzeile{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;padding:12px 16px;margin:0 0 10px}
-.wzeile span{display:grid;line-height:1.35}.wzeile small{color:var(--mute);font-size:12px}.wzeile b{font-size:16px}
-.wzeile a{display:inline-flex;align-items:center;min-height:44px}
-.kartehist+.wzeile{margin-top:18px}
 .kartehist{display:grid;grid-template-columns:minmax(0,1fr);gap:0 24px}
 /* am Rechner sind Karte und Kalender gleich hoch (Stefan 23.12.) */
 @media(min-width:980px){.kartehist{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.kartehist .minimap{max-width:none;height:440px}.verlauf{display:flex;flex-direction:column;height:440px;margin:6px 0}
 .verlauf h2.sec{margin:0 0 8px;line-height:1.2}.verlauf .hist{flex:1;grid-template-rows:auto repeat(3,minmax(0,1fr))}.verlauf .hist small{font-size:14px}.verlauf .hist i{font-size:20px}}
+/* Leiste unter Karte und Kalender (Entwurf C, 23.12.): zwei Haelften, die mit Karte und Kalender fluchten, gleich breite Felder */
+.leiste{display:grid;gap:24px;margin:22px 0 8px}
+.leiste section{border-top:2px solid var(--ink);min-width:0}
+.leiste h2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px;font-size:17px;min-height:44px}.leiste h2 a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:400}
+.felder{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);text-align:center}
+.felder>div{display:grid;justify-items:center;align-content:space-between;gap:3px;min-height:80px;padding:2px 6px}.felder>div+div{border-left:1px solid var(--line)}
+.felder small{min-height:1.3em;color:var(--mute);font-size:13px;line-height:1.3}.felder b{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.leiste .fine{margin:8px 0 0}
+@media(min-width:980px){.leiste{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.leiste section:only-child{grid-column:1/-1}}
+@media(max-width:600px){#saison .felder{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:16px 0}#saison .felder>div{min-height:66px}#saison .felder>div:nth-child(odd){border-left:0}.felder>div{padding:2px 3px}}
 /* Vorhersage am Handy: eine Zeile zum Wischen statt vieler Reihen */
 @media(max-width:600px){.wx{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.wx>div{flex:0 0 112px;scroll-snap-align:start}}
 /* Abdeckung: je Region ein Satz */
