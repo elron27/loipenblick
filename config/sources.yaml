@@ -2462,7 +2462,7 @@ quellen:
         zubringerloipe-ettelsberg-willingen: {name: "Zubringer Ettelsberg"}
 
   # Salzburger Land, Oberoesterreich und Klostertal (P80-P84, 24.12.2026, Ben): Luecken gegenueber loipe.it, je Region die
-  # eigene Seite des Betreibers. Alle nur_test, Anfragen im Doc Mail-Ausgang.
+  # eigene Seite des Betreibers. Seit 24.12.2026 ausstehend (oeffentlich mit Quellenhinweis, Stefan), Anfragen im Doc Mail-Ausgang.
   - key: salzburger-sportwelt
     adapter: tourismus_mco
     name: Salzburger Sportwelt (Langlauf-Touren)
