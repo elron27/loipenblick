@@ -1,0 +1,124 @@
+# D24/U49: Websites fuer Verleihe aus dem OSM-Auszug, die dort ohne website-Angabe stehen (Stand 23.12.2026).
+# Von Hand geprueft (eigene Seite, sonst Eintrag des Tourismusverbands bzw. der Verleihkette).
+# Getrennt von config/osm/, weil jene Dateien erzeugt werden. Treffer: gleicher Name und hoechstens 150 m Abstand.
+# Ohne belegbare Website bleibt der OSM-Link (Knopf "OpenStreetMap").
+- name: Busslehner Sports
+  lat: 47.511731
+  lon: 11.69743
+  url: https://busslehner-sports.com/
+- name: Schischule und Schiverleih Kostenzer
+  lat: 47.340537
+  lon: 11.844372
+  url: https://www.skischule-kostenzer.at/
+- name: Skischule Kurz
+  lat: 47.446538
+  lon: 12.161894
+  url: https://www.skiverleih-kurz.com/
+- name: Snowsports
+  lat: 47.4323
+  lon: 12.21847
+  url: https://www.skischoolwestendorf.com/
+- name: Sport 2000
+  lat: 47.40104
+  lon: 10.883777
+  url: https://www.sport2000rent.com/en/skirental/destinations/austria/tyrol/berwang
+- name: Brandauer Skiverleih
+  lat: 47.638116
+  lon: 12.289461
+  url: https://www.tyrol.com/infrastructure/skirental-brandauer-walchsee-1
+- name: Schweizer Ski- und Snowboard Schule Lenk
+  lat: 46.457147
+  lon: 7.442398
+  url: https://www.lenksportundevents.ch/
+- name: Glatthard Sport
+  lat: 46.733355
+  lon: 8.208364
+  url: https://www.glatthardsport.ch/
+- name: Glatthard Sport
+  lat: 46.744289
+  lon: 8.219402
+  url: https://www.glatthardsport.ch/
+- name: Nordic Center
+  lat: 47.669543
+  lon: 12.397149
+  url: https://www.nordic-center.com/
+- name: Giacometti
+  lat: 46.400147
+  lon: 9.695926
+  url: https://giacomettisport.ch/de/
+- name: Wasescha Sport
+  lat: 46.596004
+  lon: 9.592031
+  url: https://www.waseschasport.ch/
+- name: Schiladl - Gwandladl
+  lat: 47.378126
+  lon: 12.418754
+  url: https://www.schiladl.at/
+- name: Schischule Schwaiger
+  lat: 47.51301
+  lon: 12.326465
+  url: https://www.schischule-going.at/
+- name: Ifen Sport
+  lat: 47.348931
+  lon: 10.171264
+  url: https://www.kleinwalsertal.com/en/poi/ifensport~1762
+- name: Skiverleih Sport Mayr
+  lat: 47.50482
+  lon: 12.193848
+  url: https://www.sportmayr.info/
+- name: Hoffmann
+  lat: 48.628835
+  lon: 8.207117
+  url: https://unterstmatt.de/
+- name: Patscheider Take Off Snow & Fun Center
+  lat: 47.040517
+  lon: 10.562647
+  url: https://www.patscheider.com/de
+- name: Sport Loisl
+  lat: 47.071391
+  lon: 10.646337
+  url: https://sportloisl.at/
+- name: Schiverleih Kirschner
+  lat: 47.055775
+  lon: 10.854939
+  url: https://www.ski-verleih-kirschner.at/
+- name: Vreni Schneider Sportshop
+  lat: 46.913096
+  lon: 9.161944
+  url: https://www.vrenischneidersport.ch/
+- name: Sport Sunny 2000
+  lat: 46.750646
+  lon: 12.433088
+  url: https://sport-sunny.at/
+- name: Sportrent Speikboden
+  lat: 46.932875
+  lon: 11.937779
+  url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoifd077a7a51d54ec69096b84c2ef373d9.sportrent-skiverleih-speikboden.sand-in-taufers
+- name: Skicenter St. Johann
+  lat: 46.967417
+  lon: 11.925031
+  url: https://www.suedtirol.info/de/de/erlebnisse-und-events/plp-erlebnisse/erlebnisse-suedtirol/pdp-erlebnisse.smgpoif89027613235033ddeefbaeff362ac9e.skicenter---st--johann.st--johann
+- name: Ski-Lenz
+  lat: 47.383365
+  lon: 13.669139
+  url: https://www.skilenz.at/
+- name: Sportshop Heinz Pitzer
+  lat: 47.425595
+  lon: 13.650241
+  url: https://www.schladming-dachstein.at/en/info-and-service/regional-infrastructure/pois/DAC/00e856a1-576a-436f-9591-72f78c778d3d/private-ski-and-cross-country-school-and-ski-rental-sport-pitzer
+- name: Skiverleih Gufler
+  lat: 46.79712
+  lon: 11.092151
+  url: https://www.skiverleih-gufler.com/de
+- name: Bürcher Alpin
+  lat: 46.380457
+  lon: 8.038523
+  url: https://www.intersportrent.at/en/ski-rental/shops/intersport-buercheralpin/moosfluh-glacier-railway
+- name: Ski Service Le Signal
+  lat: 46.312961
+  lon: 7.479411
+  url: https://zermattensports.ch/
+- name: Gaby Sports
+  lat: 46.134599
+  lon: 7.31638
+  url: https://www.intersportrent.at/en/ski-rental/shops/intersport-gaby-sports/opposite-tracouet-base-station
