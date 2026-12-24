@@ -119,9 +119,11 @@ class OberoesterreichAdapter:
                     d.unbekannte_begriffe.append(("status", e["schild"]))
                 d.zustand_gelesen = True  # die Seite dieses Gebiets war da, auch wenn eine andere ausfiel (B28)
                 d.status = zustand(e["schild"], zeilen, mit_schild, len(liste), jetzt)
-                d.quelle_aktualisiert_at = tag(zeilen.get("Bericht vom"))
+                stand = tag(zeilen.get("Bericht vom"))
+                # Ohne Zustand gehoert das Datum des Berichts nicht an die Loipe (U30 sortiert sonst falsch ein)
+                d.quelle_aktualisiert_at = stand if d.status != Status.UNBEKANNT else None
                 d.status_rohtext = e["schild"] or f"Loipen in Betrieb: {zeilen['Loipen in Betrieb']}"
-                frisch = ist_frisch(d.quelle_aktualisiert_at, jetzt)
+                frisch = ist_frisch(stand, jetzt)
                 schnee = parse_zahl(zeilen.get("Schneehöhe")) if frisch else None
                 d.schneehoehe_cm = int(schnee) if schnee is not None else None
                 if frisch and len(liste) == 1:
