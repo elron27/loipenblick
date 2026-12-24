@@ -1,0 +1,1597 @@
+# Tage mit mindestens 15 cm Schnee von Dezember bis Maerz, Mittel der letzten zehn Winter je Gebiet.
+# Erzeugt mit scripts/schneetage.py (dort stehen Quellen und Regeln), nicht von Hand aendern.
+von: 2016/17
+bis: 2025/26
+gebiete:
+  adelboden:
+    station: Adelboden
+    hoehe_m: 1325
+    dienst: slf
+    tage: 48
+    min: 17
+    max: 92
+    winter: 10
+  admont:
+    station: Hall bei Admont
+    hoehe_m: 637
+    dienst: geosphere
+    tage: 34
+    min: 0
+    max: 89
+    winter: 10
+  altaussee:
+    station: Bad Aussee
+    hoehe_m: 743
+    dienst: geosphere
+    tage: 45
+    min: 5
+    max: 95
+    winter: 10
+  andermatt-sedrun:
+    station: Andermatt
+    hoehe_m: 1440
+    dienst: slf
+    tage: 110
+    min: 86
+    max: 122
+    winter: 10
+  ardning:
+    station: Hall bei Admont
+    hoehe_m: 637
+    dienst: geosphere
+    tage: 34
+    min: 0
+    max: 89
+    winter: 10
+  arosa-lenzerheide:
+    station: Arosa
+    hoehe_m: 1845
+    dienst: slf
+    tage: 114
+    min: 86
+    max: 122
+    winter: 10
+  bad-aussee:
+    station: Bad Aussee
+    hoehe_m: 743
+    dienst: geosphere
+    tage: 45
+    min: 5
+    max: 95
+    winter: 10
+  bad-kohlgrub:
+    station: Bayersoien, Bad
+    hoehe_m: 811
+    dienst: dwd
+    tage: 19
+    min: 0
+    max: 56
+    winter: 10
+  bad-mitterndorf:
+    station: Bad Mitterndorf
+    hoehe_m: 814
+    dienst: geosphere
+    tage: 42
+    min: 12
+    max: 94
+    winter: 10
+  bad-steben:
+    station: Steben, Bad
+    hoehe_m: 605
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 23
+    winter: 10
+  balderschwang:
+    station: Balderschwang
+    hoehe_m: 1039
+    dienst: dwd
+    tage: 93
+    min: 65
+    max: 121
+    winter: 10
+  berguen-filisur:
+    station: Bergün
+    hoehe_m: 1380
+    dienst: slf
+    tage: 84
+    min: 40
+    max: 117
+    winter: 10
+  bernbeuren:
+    station: Bernbeuren-Prachtsried
+    hoehe_m: 936
+    dienst: dwd
+    tage: 16
+    min: 0
+    max: 60
+    winter: 9
+  bischofswiesen:
+    station: Berchtesgaden
+    hoehe_m: 599
+    dienst: dwd
+    tage: 29
+    min: 0
+    max: 71
+    winter: 10
+  blaubeuren-seissen:
+    station: Blaubeuren-Wennenden
+    hoehe_m: 705
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 13
+    winter: 10
+  bodenmais:
+    station: Brennes
+    hoehe_m: 1035
+    dienst: dwd
+    tage: 74
+    min: 25
+    max: 120
+    winter: 10
+  bosco-gurin:
+    station: Bosco Gurin
+    hoehe_m: 1525
+    dienst: slf
+    tage: 80
+    min: 7
+    max: 122
+    winter: 10
+  braunwald:
+    station: Braunwald
+    hoehe_m: 1310
+    dienst: slf
+    tage: 102
+    min: 66
+    max: 121
+    winter: 10
+  brigels:
+    station: Obersaxen
+    hoehe_m: 1420
+    dienst: slf
+    tage: 99
+    min: 46
+    max: 118
+    winter: 10
+  buechlberg:
+    station: Büchlberg-Tannöd
+    hoehe_m: 455
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 35
+    winter: 8
+  chieming:
+    station: Chieming
+    hoehe_m: 551
+    dienst: dwd
+    tage: 1
+    min: 0
+    max: 5
+    winter: 9
+  crans-montana:
+    station: Montana
+    hoehe_m: 1590
+    dienst: slf
+    tage: 99
+    min: 52
+    max: 121
+    winter: 10
+  davos:
+    station: Davos Flüelastr.
+    hoehe_m: 1560
+    dienst: slf
+    tage: 112
+    min: 86
+    max: 122
+    winter: 10
+  defereggental:
+    station: St.Jakob im Defereggental
+    hoehe_m: 1383
+    dienst: geosphere
+    tage: 85
+    min: 15
+    max: 121
+    winter: 10
+  dellach-gailtal:
+    station: Kötschach-Mauthen
+    hoehe_m: 705
+    dienst: geosphere
+    tage: 39
+    min: 0
+    max: 117
+    winter: 10
+  disentis:
+    station: Curaglia
+    hoehe_m: 1345
+    dienst: slf
+    tage: 53
+    min: 4
+    max: 101
+    winter: 10
+  dreisessel-neureichenau:
+    station: Neureichenau-Klafferstraß
+    hoehe_m: 669
+    dienst: dwd
+    tage: 29
+    min: 0
+    max: 68
+    winter: 10
+  ebbs:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  ebersberg:
+    station: Ebersberg-Halbing
+    hoehe_m: 592
+    dienst: dwd
+    tage: 5
+    min: 0
+    max: 35
+    winter: 10
+  engelberg:
+    station: Engelberg
+    hoehe_m: 1023
+    dienst: slf
+    tage: 43
+    min: 3
+    max: 97
+    winter: 10
+  engstligenalp:
+    station: Adelboden
+    hoehe_m: 1325
+    dienst: slf
+    tage: 48
+    min: 17
+    max: 92
+    winter: 10
+  flumserberg:
+    station: Flumserberg
+    hoehe_m: 1310
+    dienst: slf
+    tage: 101
+    min: 65
+    max: 121
+    winter: 10
+  geiersberg:
+    station: Sonnen
+    hoehe_m: 847
+    dienst: dwd
+    tage: 36
+    min: 1
+    max: 83
+    winter: 10
+  geroldsgruen:
+    station: Steben, Bad
+    hoehe_m: 605
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 23
+    winter: 10
+  gmund:
+    station: Miesbach (Kläranlage)
+    hoehe_m: 650
+    dienst: dwd
+    tage: 22
+    min: 0
+    max: 62
+    winter: 8
+  gomadingen:
+    station: Münsingen-Apfelstetten
+    hoehe_m: 755
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 37
+    winter: 10
+  goms-muenster:
+    station: Münster
+    hoehe_m: 1430
+    dienst: slf
+    tage: 105
+    min: 68
+    max: 122
+    winter: 10
+  graefenberg:
+    station: Gräfenberg-Kasberg
+    hoehe_m: 506
+    dienst: dwd
+    tage: 4
+    min: 0
+    max: 13
+    winter: 10
+  grimentz-zinal-anniviers:
+    station: Grimentz
+    hoehe_m: 1560
+    dienst: slf
+    tage: 79
+    min: 48
+    max: 113
+    winter: 10
+  grundlsee:
+    station: Bad Aussee
+    hoehe_m: 743
+    dienst: geosphere
+    tage: 45
+    min: 5
+    max: 95
+    winter: 10
+  heroldstatt:
+    station: Blaubeuren-Wennenden
+    hoehe_m: 705
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 13
+    winter: 10
+  hochschwarzwald:
+    station: Breitnau
+    hoehe_m: 1000
+    dienst: dwd
+    tage: 28
+    min: 7
+    max: 58
+    winter: 10
+  hohenfurch:
+    station: Wessobrunn-Puitl
+    hoehe_m: 755
+    dienst: dwd
+    tage: 10
+    min: 0
+    max: 49
+    winter: 10
+  hohenstein:
+    station: Münsingen-Apfelstetten
+    hoehe_m: 755
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 37
+    winter: 10
+  holzkirchen:
+    station: Holzkirchen
+    hoehe_m: 685
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 54
+    winter: 10
+  ingenried:
+    station: Osterzell
+    hoehe_m: 724
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 43
+    winter: 10
+  inzell:
+    station: Anger-Stoißberg
+    hoehe_m: 828
+    dienst: dwd
+    tage: 23
+    min: 0
+    max: 76
+    winter: 10
+  isny:
+    station: Buchenberg-Kreuzthal
+    hoehe_m: 845
+    dienst: dwd
+    tage: 45
+    min: 4
+    max: 104
+    winter: 9
+  jachenau:
+    station: Jachenau-Tannern
+    hoehe_m: 724
+    dienst: dwd
+    tage: 47
+    min: 2
+    max: 97
+    winter: 9
+  jungholz:
+    station: Tannheim
+    hoehe_m: 1100
+    dienst: geosphere
+    tage: 56
+    min: 26
+    max: 81
+    winter: 10
+  kempten:
+    station: Kempten
+    hoehe_m: 705
+    dienst: dwd
+    tage: 8
+    min: 0
+    max: 41
+    winter: 9
+  kiefersfelden:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  klosters:
+    station: Klosters KW
+    hoehe_m: 1190
+    dienst: slf
+    tage: 95
+    min: 40
+    max: 121
+    winter: 10
+  kniebis-freudenstadt:
+    station: Freudenstadt-Kniebis
+    hoehe_m: 898
+    dienst: dwd
+    tage: 40
+    min: 11
+    max: 83
+    winter: 10
+  koesseine-luisenburg:
+    station: Wunsiedel-Schönbrunn
+    hoehe_m: 622
+    dienst: dwd
+    tage: 6
+    min: 0
+    max: 18
+    winter: 9
+  koetschach-mauthen:
+    station: Kötschach-Mauthen
+    hoehe_m: 705
+    dienst: geosphere
+    tage: 39
+    min: 0
+    max: 117
+    winter: 10
+  kornberg:
+    station: Schönwald/Ofr.-Brunn
+    hoehe_m: 608
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 32
+    winter: 10
+  kreuth:
+    station: Kreuth-Glashütte
+    hoehe_m: 897
+    dienst: dwd
+    tage: 90
+    min: 72
+    max: 121
+    winter: 10
+  kruen-klais:
+    station: Mittenwald-Buckelwiesen
+    hoehe_m: 983
+    dienst: dwd
+    tage: 33
+    min: 4
+    max: 80
+    winter: 8
+  kufstein:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  laichingen:
+    station: Westerheim
+    hoehe_m: 825
+    dienst: dwd
+    tage: 13
+    min: 0
+    max: 50
+    winter: 10
+  landeck:
+    station: Landeck
+    hoehe_m: 796
+    dienst: geosphere
+    tage: 20
+    min: 0
+    max: 75
+    winter: 10
+  langkampfen:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  lauchernalp-loetschental:
+    station: Wiler
+    hoehe_m: 1450
+    dienst: slf
+    tage: 92
+    min: 44
+    max: 114
+    winter: 10
+  lauterbrunnen:
+    station: Lauterbrunnen
+    hoehe_m: 800
+    dienst: slf
+    tage: 28
+    min: 3
+    max: 86
+    winter: 10
+  lenggries:
+    station: Lenggries
+    hoehe_m: 697
+    dienst: dwd
+    tage: 12
+    min: 0
+    max: 48
+    winter: 9
+  lenningen-schopfloch:
+    station: Westerheim
+    hoehe_m: 825
+    dienst: dwd
+    tage: 13
+    min: 0
+    max: 50
+    winter: 10
+  les-mosses-la-lecherette:
+    station: La Comballaz
+    hoehe_m: 1360
+    dienst: slf
+    tage: 80
+    min: 43
+    max: 117
+    winter: 10
+  leysin:
+    station: Leysin
+    hoehe_m: 1300
+    dienst: slf
+    tage: 60
+    min: 13
+    max: 119
+    winter: 10
+  lichtenberg:
+    station: Steben, Bad
+    hoehe_m: 605
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 23
+    winter: 10
+  liezen:
+    station: Aigen im Ennstal
+    hoehe_m: 641
+    dienst: geosphere
+    tage: 15
+    min: 0
+    max: 47
+    winter: 10
+  malbun-steg:
+    station: Malbun
+    hoehe_m: 1610
+    dienst: slf
+    tage: 108
+    min: 86
+    max: 121
+    winter: 10
+  marktrodach:
+    station: Steinwiesen
+    hoehe_m: 374
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 33
+    winter: 10
+  marquartstein-grassau:
+    station: Grassau
+    hoehe_m: 540
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 42
+    winter: 8
+  mauth-finsterau:
+    station: Philippsreut
+    hoehe_m: 922
+    dienst: dwd
+    tage: 78
+    min: 15
+    max: 121
+    winter: 10
+  mehrstetten:
+    station: Münsingen-Apfelstetten
+    hoehe_m: 755
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 37
+    winter: 10
+  mittenwald:
+    station: Mittenwald-Buckelwiesen
+    hoehe_m: 983
+    dienst: dwd
+    tage: 33
+    min: 4
+    max: 80
+    winter: 8
+  muensingen:
+    station: Münsingen-Apfelstetten
+    hoehe_m: 755
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 37
+    winter: 10
+  naila:
+    station: Naila-Lippertsgrün
+    hoehe_m: 637
+    dienst: dwd
+    tage: 21
+    min: 0
+    max: 46
+    winter: 10
+  nationalpark-grafenau:
+    station: Sankt Oswald-Riedlhütte
+    hoehe_m: 755
+    dienst: dwd
+    tage: 33
+    min: 3
+    max: 67
+    winter: 10
+  niederndorf:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  nordhalben:
+    station: Steinwiesen
+    hoehe_m: 374
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 33
+    winter: 10
+  oberammergau-ettal:
+    station: Oberammergau
+    hoehe_m: 832
+    dienst: dwd
+    tage: 24
+    min: 1
+    max: 58
+    winter: 10
+  oberaudorf:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  obergoms:
+    station: Ulrichen
+    hoehe_m: 1345
+    dienst: slf
+    tage: 114
+    min: 82
+    max: 122
+    winter: 10
+  obergurgl:
+    station: Obergurgl
+    hoehe_m: 1941
+    dienst: geosphere
+    tage: 115
+    min: 84
+    max: 121
+    winter: 10
+  oberstaufen:
+    station: Oberreute
+    hoehe_m: 896
+    dienst: dwd
+    tage: 32
+    min: 3
+    max: 61
+    winter: 10
+  oberstdorf:
+    station: Oberstdorf
+    hoehe_m: 806
+    dienst: dwd
+    tage: 32
+    min: 3
+    max: 74
+    winter: 9
+  obertal-buhlbach:
+    station: Baiersbronn-Mitteltal
+    hoehe_m: 597
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 31
+    winter: 10
+  ochsenkopf:
+    station: Bischofsgrün (Hohe Reuth)
+    hoehe_m: 664
+    dienst: dwd
+    tage: 25
+    min: 1
+    max: 55
+    winter: 10
+  oetztal:
+    station: Umhausen
+    hoehe_m: 1035
+    dienst: geosphere
+    tage: 35
+    min: 0
+    max: 111
+    winter: 10
+  osm-amerdingen:
+    station: Finningen (Brunnenmühle)
+    hoehe_m: 434
+    dienst: dwd
+    tage: 0
+    min: 0
+    max: 2
+    winter: 9
+  osm-atzing:
+    station: Aschau-Innerkoy
+    hoehe_m: 607
+    dienst: dwd
+    tage: 10
+    min: 0
+    max: 51
+    winter: 10
+  osm-baierbrunn:
+    station: Schäftlarn-Kloster Schäftlarn
+    hoehe_m: 555
+    dienst: dwd
+    tage: 8
+    min: 0
+    max: 47
+    winter: 9
+  osm-brux:
+    station: Rödental-Schönstädt (Speicher)
+    hoehe_m: 365
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 18
+    winter: 8
+  osm-egenried:
+    station: Obersöchering-Reinthal
+    hoehe_m: 672
+    dienst: dwd
+    tage: 6
+    min: 0
+    max: 29
+    winter: 10
+  osm-elbersreuth:
+    station: Presseck
+    hoehe_m: 640
+    dienst: dwd
+    tage: 22
+    min: 1
+    max: 48
+    winter: 10
+  osm-fassmannsreuth:
+    station: Eichigt-Tiefenbrunn
+    hoehe_m: 593
+    dienst: dwd
+    tage: 8
+    min: 0
+    max: 29
+    winter: 10
+  osm-flintsbach-am-inn:
+    station: Brannenburg-Degerndorf
+    hoehe_m: 483
+    dienst: dwd
+    tage: 5
+    min: 0
+    max: 25
+    winter: 10
+  osm-glonn:
+    station: Aying (Brauerei)
+    hoehe_m: 600
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 42
+    winter: 8
+  osm-habichsthal:
+    station: Heinrichsthal
+    hoehe_m: 446
+    dienst: dwd
+    tage: 5
+    min: 0
+    max: 14
+    winter: 10
+  osm-hegendorf:
+    station: Pommelsbrunn-Mittelburg
+    hoehe_m: 522
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 30
+    winter: 10
+  osm-hogen:
+    station: Pommelsbrunn-Mittelburg
+    hoehe_m: 522
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 30
+    winter: 10
+  osm-hohenkirchen-siegertsbrunn:
+    station: Oberpframmern
+    hoehe_m: 606
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 46
+    winter: 10
+  osm-holzkirchen:
+    station: Holzkirchen
+    hoehe_m: 685
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 54
+    winter: 10
+  osm-kleintettau:
+    station: Föritztal-Neuenbau
+    hoehe_m: 734
+    dienst: dwd
+    tage: 30
+    min: 0
+    max: 50
+    winter: 10
+  osm-lauterbach:
+    station: Steingaden-Lauterbach
+    hoehe_m: 779
+    dienst: dwd
+    tage: 14
+    min: 0
+    max: 48
+    winter: 10
+  osm-leinburg:
+    station: Nürnberg-Netzstall
+    hoehe_m: 369
+    dienst: dwd
+    tage: 2
+    min: 0
+    max: 12
+    winter: 10
+  osm-letzau:
+    station: Weiden
+    hoehe_m: 440
+    dienst: dwd
+    tage: 1
+    min: 0
+    max: 5
+    winter: 9
+  osm-niederpframmern:
+    station: Oberpframmern
+    hoehe_m: 606
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 46
+    winter: 10
+  osm-nordhalben:
+    station: Teuschnitz
+    hoehe_m: 633
+    dienst: dwd
+    tage: 23
+    min: 0
+    max: 48
+    winter: 10
+  osm-oberdiessen:
+    station: Westendorf, Kreis Ostallgäu
+    hoehe_m: 679
+    dienst: dwd
+    tage: 8
+    min: 0
+    max: 42
+    winter: 10
+  osm-oberhochstatt:
+    station: Raitenbuch
+    hoehe_m: 559
+    dienst: dwd
+    tage: 4
+    min: 0
+    max: 9
+    winter: 9
+  osm-ohlangen:
+    station: Thalmässing
+    hoehe_m: 416
+    dienst: dwd
+    tage: 0
+    min: 0
+    max: 2
+    winter: 10
+  osm-reichenbach:
+    station: Teuschnitz
+    hoehe_m: 633
+    dienst: dwd
+    tage: 23
+    min: 0
+    max: 48
+    winter: 10
+  osm-richt:
+    station: Kastl, Kreis Amberg-Sulzbach
+    hoehe_m: 425
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 12
+    winter: 10
+  osm-riedelhof:
+    station: Kastl, Kreis Amberg-Sulzbach
+    hoehe_m: 425
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 12
+    winter: 10
+  osm-riegelstein:
+    station: Plech
+    hoehe_m: 443
+    dienst: dwd
+    tage: 6
+    min: 0
+    max: 26
+    winter: 10
+  osm-roth:
+    station: Birx/Rhön
+    hoehe_m: 747
+    dienst: dwd
+    tage: 20
+    min: 0
+    max: 43
+    winter: 10
+  osm-samerberg:
+    station: Samerberg-Geisenkam
+    hoehe_m: 687
+    dienst: dwd
+    tage: 15
+    min: 0
+    max: 49
+    winter: 9
+  osm-sauerlach:
+    station: Oberhaching-Laufzorn
+    hoehe_m: 604
+    dienst: dwd
+    tage: 8
+    min: 0
+    max: 51
+    winter: 10
+  osm-schwarzenbach-am-wald:
+    station: Naila-Lippertsgrün
+    hoehe_m: 637
+    dienst: dwd
+    tage: 21
+    min: 0
+    max: 46
+    winter: 10
+  osm-traunfeld:
+    station: Lauterhofen-Traunfeld
+    hoehe_m: 541
+    dienst: dwd
+    tage: 10
+    min: 0
+    max: 26
+    winter: 10
+  osm-waldzell:
+    station: Lohr/Main-Halsbach
+    hoehe_m: 288
+    dienst: dwd
+    tage: 0
+    min: 0
+    max: 2
+    winter: 10
+  osm-winzer:
+    station: Eppishausen-Haselbach
+    hoehe_m: 531
+    dienst: dwd
+    tage: 1
+    min: 0
+    max: 5
+    winter: 10
+  osttirol-lienz:
+    station: Lienz
+    hoehe_m: 661
+    dienst: geosphere
+    tage: 27
+    min: 0
+    max: 116
+    winter: 10
+  otterfing:
+    station: Holzkirchen
+    hoehe_m: 685
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 54
+    winter: 10
+  pegnitz:
+    station: Pegnitz
+    hoehe_m: 420
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 14
+    winter: 8
+  peiting:
+    station: Hohenpeißenberg
+    hoehe_m: 977
+    dienst: dwd
+    tage: 15
+    min: 0
+    max: 50
+    winter: 10
+  pfronten:
+    station: Pfronten-Rehbichel
+    hoehe_m: 884
+    dienst: dwd
+    tage: 18
+    min: 2
+    max: 46
+    winter: 10
+  pontresina:
+    station: St.Moritz
+    hoehe_m: 1850
+    dienst: slf
+    tage: 97
+    min: 29
+    max: 122
+    winter: 10
+  pottenstein:
+    station: Obertrubach
+    hoehe_m: 435
+    dienst: dwd
+    tage: 5
+    min: 0
+    max: 23
+    winter: 10
+  presseck:
+    station: Presseck
+    hoehe_m: 640
+    dienst: dwd
+    tage: 22
+    min: 1
+    max: 48
+    winter: 10
+  pressig:
+    station: Föritztal-Neuhaus-Schierschnitz
+    hoehe_m: 388
+    dienst: dwd
+    tage: 5
+    min: 0
+    max: 27
+    winter: 10
+  ramsau:
+    station: Bischofswiesen-Loipl
+    hoehe_m: 867
+    dienst: dwd
+    tage: 54
+    min: 7
+    max: 106
+    winter: 10
+  ramsau-am-dachstein:
+    station: Ramsau am Dachstein
+    hoehe_m: 1207
+    dienst: geosphere
+    tage: 72
+    min: 13
+    max: 119
+    winter: 10
+  roemerstein:
+    station: Westerheim
+    hoehe_m: 825
+    dienst: dwd
+    tage: 13
+    min: 0
+    max: 50
+    winter: 10
+  rottenbuch:
+    station: Bayersoien, Bad
+    hoehe_m: 811
+    dienst: dwd
+    tage: 19
+    min: 0
+    max: 56
+    winter: 10
+  ruhpolding:
+    station: Ruhpolding-Seehaus
+    hoehe_m: 746
+    dienst: dwd
+    tage: 65
+    min: 12
+    max: 121
+    winter: 10
+  rusel-deggendorf:
+    station: Kirchberg/Niederbayern -Zell
+    hoehe_m: 684
+    dienst: dwd
+    tage: 26
+    min: 0
+    max: 55
+    winter: 10
+  saas-almagell:
+    station: Saas Fee
+    hoehe_m: 1790
+    dienst: slf
+    tage: 114
+    min: 78
+    max: 122
+    winter: 10
+  saas-fee:
+    station: Saas Fee
+    hoehe_m: 1790
+    dienst: slf
+    tage: 114
+    min: 78
+    max: 122
+    winter: 10
+  sachrang:
+    station: Aschau-Stein
+    hoehe_m: 681
+    dienst: dwd
+    tage: 43
+    min: 1
+    max: 113
+    winter: 10
+  samedan-bever:
+    station: Samedan
+    hoehe_m: 1750
+    dienst: slf
+    tage: 99
+    min: 58
+    max: 122
+    winter: 10
+  samnaun:
+    station: Samnaun
+    hoehe_m: 1750
+    dienst: slf
+    tage: 112
+    min: 82
+    max: 122
+    winter: 10
+  san-bernardino:
+    station: San Bernardino
+    hoehe_m: 1640
+    dienst: slf
+    tage: 92
+    min: 26
+    max: 122
+    winter: 10
+  sankt-englmar:
+    station: Sankt Englmar
+    hoehe_m: 805
+    dienst: dwd
+    tage: 32
+    min: 0
+    max: 78
+    winter: 10
+  schliersee:
+    station: Miesbach (Kläranlage)
+    hoehe_m: 650
+    dienst: dwd
+    tage: 22
+    min: 0
+    max: 62
+    winter: 8
+  schoefweg-dreiburgenland:
+    station: Schöfweg
+    hoehe_m: 754
+    dienst: dwd
+    tage: 36
+    min: 1
+    max: 80
+    winter: 10
+  schwarzenbach-am-wald:
+    station: Naila-Lippertsgrün
+    hoehe_m: 637
+    dienst: dwd
+    tage: 21
+    min: 0
+    max: 46
+    winter: 10
+  schwoich:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  selbitz:
+    station: Naila-Lippertsgrün
+    hoehe_m: 637
+    dienst: dwd
+    tage: 21
+    min: 0
+    max: 46
+    winter: 10
+  sl-altastenberg:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-brilon:
+    station: Willingen/Hochsauerland
+    hoehe_m: 584
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 32
+    winter: 10
+  sl-hunau:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-langewiese:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-medebach:
+    station: Medebach-Berge
+    hoehe_m: 375
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 19
+    winter: 10
+  sl-neuastenberg:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-niedersfeld:
+    station: Willingen/Hochsauerland
+    hoehe_m: 584
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 32
+    winter: 10
+  sl-pastorenwiese:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-rhein-weser-turm:
+    station: Erndtebrück-Birkelbach
+    hoehe_m: 500
+    dienst: dwd
+    tage: 7
+    min: 0
+    max: 25
+    winter: 10
+  sl-westfeld-ohlenbach:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  sl-willingen:
+    station: Willingen/Hochsauerland
+    hoehe_m: 584
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 32
+    winter: 10
+  sl-winterberg:
+    station: Kahler Asten
+    hoehe_m: 839
+    dienst: dwd
+    tage: 40
+    min: 17
+    max: 65
+    winter: 10
+  soerenberg:
+    station: Sörenberg
+    hoehe_m: 1150
+    dienst: slf
+    tage: 31
+    min: 9
+    max: 64
+    winter: 10
+  spluegen:
+    station: Splügen
+    hoehe_m: 1470
+    dienst: slf
+    tage: 89
+    min: 20
+    max: 120
+    winter: 10
+  st-moritz:
+    station: St.Moritz
+    hoehe_m: 1850
+    dienst: slf
+    tage: 97
+    min: 29
+    max: 122
+    winter: 10
+  steingaden:
+    station: Steingaden-Lauterbach
+    hoehe_m: 779
+    dienst: dwd
+    tage: 14
+    min: 0
+    max: 48
+    winter: 10
+  steinwald:
+    station: Waldershof-Schafbruck
+    hoehe_m: 723
+    dienst: dwd
+    tage: 17
+    min: 0
+    max: 42
+    winter: 10
+  stoos:
+    station: Stoos
+    hoehe_m: 1280
+    dienst: slf
+    tage: 104
+    min: 81
+    max: 121
+    winter: 10
+  stubai:
+    station: Neustift/Milders
+    hoehe_m: 1007
+    dienst: geosphere
+    tage: 42
+    min: 0
+    max: 99
+    winter: 10
+  suedschwarzwald:
+    station: Sankt Blasien-Menzenschwand
+    hoehe_m: 882
+    dienst: dwd
+    tage: 34
+    min: 8
+    max: 71
+    winter: 10
+  tannheimer-tal:
+    station: Tannheim
+    hoehe_m: 1100
+    dienst: geosphere
+    tage: 56
+    min: 26
+    max: 81
+    winter: 10
+  teuschnitz:
+    station: Teuschnitz
+    hoehe_m: 633
+    dienst: dwd
+    tage: 23
+    min: 0
+    max: 48
+    winter: 10
+  thiersee:
+    station: Kufstein
+    hoehe_m: 490
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
+  tiroler-oberland:
+    station: Nauders
+    hoehe_m: 1330
+    dienst: geosphere
+    tage: 67
+    min: 8
+    max: 115
+    winter: 10
+  tw-dreiherrenstein:
+    station: Ilmenau-Frauenwald
+    hoehe_m: 768
+    dienst: dwd
+    tage: 39
+    min: 0
+    max: 77
+    winter: 10
+  tw-masserberg-schleusegrund:
+    station: Neuhaus-Steinheid
+    hoehe_m: 792
+    dienst: dwd
+    tage: 41
+    min: 1
+    max: 80
+    winter: 10
+  tw-neuhaus-oberland:
+    station: Neuhaus am Rennweg
+    hoehe_m: 845
+    dienst: dwd
+    tage: 56
+    min: 5
+    max: 121
+    winter: 9
+  tw-rennsteig-mitte:
+    station: Ilmenau-Frauenwald
+    hoehe_m: 768
+    dienst: dwd
+    tage: 39
+    min: 0
+    max: 77
+    winter: 10
+  tw-schiefergebirge:
+    station: Steben, Bad
+    hoehe_m: 605
+    dienst: dwd
+    tage: 9
+    min: 0
+    max: 23
+    winter: 10
+  tw-schmiedefeld-suhl:
+    station: Schmücke
+    hoehe_m: 938
+    dienst: dwd
+    tage: 64
+    min: 16
+    max: 121
+    winter: 8
+  unterammergau-saulgrub:
+    station: Oberammergau
+    hoehe_m: 832
+    dienst: dwd
+    tage: 24
+    min: 1
+    max: 58
+    winter: 10
+  valley:
+    station: Miesbach (Kläranlage)
+    hoehe_m: 650
+    dienst: dwd
+    tage: 22
+    min: 0
+    max: 62
+    winter: 8
+  vals:
+    station: Vals
+    hoehe_m: 1260
+    dienst: slf
+    tage: 64
+    min: 4
+    max: 117
+    winter: 10
+  vent:
+    station: Obergurgl
+    hoehe_m: 1941
+    dienst: geosphere
+    tage: 115
+    min: 84
+    max: 121
+    winter: 10
+  vorderer-bayerischer-wald:
+    station: Zell/Oberpfalz-Mattenzell
+    hoehe_m: 500
+    dienst: dwd
+    tage: 6
+    min: 0
+    max: 27
+    winter: 10
+  waakirchen:
+    station: Miesbach (Kläranlage)
+    hoehe_m: 650
+    dienst: dwd
+    tage: 22
+    min: 0
+    max: 62
+    winter: 8
+  waldstein:
+    station: Bischofsgrün (Hohe Reuth)
+    hoehe_m: 664
+    dienst: dwd
+    tage: 25
+    min: 1
+    max: 55
+    winter: 10
+  wallgau:
+    station: Krün
+    hoehe_m: 873
+    dienst: dwd
+    tage: 30
+    min: 10
+    max: 72
+    winter: 8
+  warngau:
+    station: Miesbach (Kläranlage)
+    hoehe_m: 650
+    dienst: dwd
+    tage: 22
+    min: 0
+    max: 62
+    winter: 8
+  wertach:
+    station: Wertach-Bichel
+    hoehe_m: 974
+    dienst: dwd
+    tage: 36
+    min: 4
+    max: 68
+    winter: 10
+  westerheim:
+    station: Blaubeuren-Wennenden
+    hoehe_m: 705
+    dienst: dwd
+    tage: 3
+    min: 0
+    max: 13
+    winter: 10
+  weyarn:
+    station: Holzkirchen
+    hoehe_m: 685
+    dienst: dwd
+    tage: 11
+    min: 0
+    max: 54
+    winter: 10
+  wiesensteig:
+    station: Westerheim
+    hoehe_m: 825
+    dienst: dwd
+    tage: 13
+    min: 0
+    max: 50
+    winter: 10
+  wildsteig:
+    station: Bayersoien, Bad
+    hoehe_m: 811
+    dienst: dwd
+    tage: 19
+    min: 0
+    max: 56
+    winter: 10
+  zellerreit:
+    station: Wasserburg/Inn-Reisach
+    hoehe_m: 482
+    dienst: dwd
+    tage: 2
+    min: 0
+    max: 7
+    winter: 9
+  zuoz-s-chanf:
+    station: Zuoz
+    hoehe_m: 1710
+    dienst: slf
+    tage: 108
+    min: 66
+    max: 121
+    winter: 10
+  zwiesel-eisenstein:
+    station: Zwiesel
+    hoehe_m: 615
+    dienst: dwd
+    tage: 26
+    min: 0
+    max: 66
+    winter: 9
