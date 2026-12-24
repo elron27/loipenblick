@@ -4,6 +4,11 @@ Geprüft wurde der Code auf `main` (ae1ef23): Die Parser liefen live gegen die B
 mit den in demselben Lauf gespeicherten Antworten verglichen. Nicht geprüft ist der Stand auf dem NAS: Testseite und
 Live-Seite zeigten um 22:26 Uhr Daten von 21:06/21:07 Uhr mit Image 4629299, also ohne PR 320 bis 328.
 
+**Nachtrag 24.12., 23:10 Uhr:** Die Testseite zeigt jetzt Image ae1ef23 mit den neuen Quellen (Stand 22:51 Uhr). Die Zahl
+der offenen Loipen stimmt bei allen verglichenen Quellen mit dem direkten Lauf überein. Mehr Loipen als dort stehen auf
+„geschlossen“ statt „unbekannt“ (Oberösterreich, Oberreute, Mittersill, Lammertal); der direkte Lauf lief ohne Wetter,
+also ohne die Schneeregel.
+
 ## Ergebnis
 
 **Keine falschen Zustände gefunden.** Kein Code geändert.
