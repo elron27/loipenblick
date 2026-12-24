@@ -2072,7 +2072,7 @@ quellen:
     base_url: https://www.openstreetmap.org
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "OSM-Auszug 24.12.2026 (ODbL, © OpenStreetMap-Mitwirkende), kein Abruf"}
     zeitplan:
       saison_uhrzeiten: [7]
@@ -2462,7 +2462,7 @@ quellen:
         zubringerloipe-ettelsberg-willingen: {name: "Zubringer Ettelsberg"}
 
   # Salzburger Land, Oberoesterreich und Klostertal (P80-P84, 24.12.2026, Ben): Luecken gegenueber loipe.it, je Region die
-  # eigene Seite des Betreibers. Alle nur_test, Anfragen im Doc Mail-Ausgang.
+  # eigene Seite des Betreibers. Seit 24.12.2026 ausstehend (oeffentlich mit Quellenhinweis, Stefan), Anfragen im Doc Mail-Ausgang.
   - key: salzburger-sportwelt
     adapter: tourismus_mco
     name: Salzburger Sportwelt (Langlauf-Touren)
@@ -2470,7 +2470,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /de/aktivitaeten/winter/langlauf-touren.html
@@ -2513,7 +2513,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
@@ -2535,7 +2535,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /de/winter/sport-freizeit/langlaufen-und-skaten.html
@@ -2550,7 +2550,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Stammdaten ohne Zustand. Anfrage steht aus."}
     config:
       pfad: /
@@ -2571,7 +2571,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt nur den Startpunkt, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /de/aktivitaeten-erleben/langlaufen.html
@@ -2587,7 +2587,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Die Loipenliste nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /assets/...; Laengen dort teils aus Outdooractive (E-40: Einzelangaben ja, Texte, Bilder und Strecken nein). Anfrage steht aus."}
     config:
       pfad: /de/winter/langlaufen.html
@@ -2608,7 +2608,7 @@ quellen:
     schliesst: [rauris]
     rang: 2
     strecke_hinweis: "Die Loipen Info von Rauris nennt nur den Einstieg, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles. Anfrage steht aus."}
     config:
       pfad: /de/winter/aktiv-im-winter/langlauf
@@ -2625,7 +2625,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Oberösterreich Tourismus nennt den Startpunkt der Loipe; der Verlauf steht auf der Seite des Betreibers."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt */poi/detail/ und *index.php*, nicht /oesterreich-poi/detail/ (Grenzfall, Stefan 18.12.2026: anbinden); Touren nur privat nutzbar, keine kommerziellen Seiten. Anfrage steht aus."}
     # rund 70 Seiten je Lauf (5 s Abstand laut Crawl-delay, etwa 6 Minuten)
     zeitplan:
@@ -2711,7 +2711,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /loipenbericht.html
@@ -2730,7 +2730,7 @@ quellen:
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
     config:
       pfad: /loipenbericht.html

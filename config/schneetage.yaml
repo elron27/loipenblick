@@ -3,6 +3,14 @@
 von: 2016/17
 bis: 2025/26
 gebiete:
+  abtenau:
+    station: Abtenau
+    hoehe_m: 709
+    dienst: geosphere
+    tage: 40
+    min: 0
+    max: 88
+    winter: 10
   adelboden:
     station: Adelboden
     hoehe_m: 1325
@@ -35,6 +43,14 @@ gebiete:
     min: 86
     max: 122
     winter: 10
+  annaberg-lungoetz:
+    station: Abtenau
+    hoehe_m: 709
+    dienst: geosphere
+    tage: 40
+    min: 0
+    max: 88
+    winter: 10
   ardning:
     station: Hall bei Admont
     hoehe_m: 637
@@ -58,6 +74,14 @@ gebiete:
     tage: 45
     min: 5
     max: 95
+    winter: 10
+  bad-goisern:
+    station: Bad Ischl
+    hoehe_m: 507
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
     winter: 10
   bad-kohlgrub:
     station: Bayersoien, Bad
@@ -115,6 +139,14 @@ gebiete:
     min: 0
     max: 71
     winter: 10
+  bivio:
+    station: Bivio
+    hoehe_m: 1770
+    dienst: slf
+    tage: 106
+    min: 71
+    max: 122
+    winter: 10
   blaubeuren-seissen:
     station: Blaubeuren-Wennenden
     hoehe_m: 705
@@ -147,6 +179,14 @@ gebiete:
     min: 66
     max: 121
     winter: 10
+  braz:
+    station: Bludenz
+    hoehe_m: 575
+    dienst: geosphere
+    tage: 11
+    min: 0
+    max: 47
+    winter: 10
   brigels:
     station: Obersaxen
     hoehe_m: 1420
@@ -163,6 +203,22 @@ gebiete:
     min: 0
     max: 35
     winter: 8
+  buers:
+    station: Bludenz
+    hoehe_m: 575
+    dienst: geosphere
+    tage: 11
+    min: 0
+    max: 47
+    winter: 10
+  buerserberg:
+    station: Brand
+    hoehe_m: 1029
+    dienst: geosphere
+    tage: 48
+    min: 14
+    max: 104
+    winter: 10
   chieming:
     station: Chieming
     hoehe_m: 551
@@ -251,6 +307,14 @@ gebiete:
     min: 17
     max: 92
     winter: 10
+  filzmoos:
+    station: Ramsau am Dachstein
+    hoehe_m: 1207
+    dienst: geosphere
+    tage: 72
+    min: 13
+    max: 119
+    winter: 10
   flumserberg:
     station: Flumserberg
     hoehe_m: 1310
@@ -258,6 +322,14 @@ gebiete:
     tage: 101
     min: 65
     max: 121
+    winter: 10
+  gaflenz:
+    station: Weyer
+    hoehe_m: 426
+    dienst: geosphere
+    tage: 7
+    min: 0
+    max: 19
     winter: 10
   geiersberg:
     station: Sonnen
@@ -579,6 +651,14 @@ gebiete:
     min: 86
     max: 121
     winter: 10
+  maria-neustift:
+    station: Weyer
+    hoehe_m: 426
+    dienst: geosphere
+    tage: 7
+    min: 0
+    max: 19
+    winter: 10
   marktrodach:
     station: Steinwiesen
     hoehe_m: 374
@@ -691,6 +771,14 @@ gebiete:
     min: 84
     max: 121
     winter: 10
+  oberreute:
+    station: Oberreute
+    hoehe_m: 896
+    dienst: dwd
+    tage: 32
+    min: 3
+    max: 61
+    winter: 10
   oberstaufen:
     station: Oberreute
     hoehe_m: 896
@@ -739,6 +827,14 @@ gebiete:
     min: 0
     max: 2
     winter: 9
+  osm-arolla:
+    station: Arolla
+    hoehe_m: 2070
+    dienst: slf
+    tage: 115
+    min: 68
+    max: 122
+    winter: 10
   osm-atzing:
     station: Aschau-Innerkoy
     hoehe_m: 607
@@ -755,6 +851,14 @@ gebiete:
     min: 0
     max: 47
     winter: 9
+  osm-bodental:
+    station: Loibl Tunnel
+    hoehe_m: 1097
+    dienst: geosphere
+    tage: 64
+    min: 25
+    max: 117
+    winter: 10
   osm-brux:
     station: Rödental-Schönstädt (Speicher)
     hoehe_m: 365
@@ -779,6 +883,14 @@ gebiete:
     min: 1
     max: 48
     winter: 10
+  osm-embach:
+    station: Rauris
+    hoehe_m: 934
+    dienst: geosphere
+    tage: 48
+    min: 17
+    max: 85
+    winter: 10
   osm-fassmannsreuth:
     station: Eichigt-Tiefenbrunn
     hoehe_m: 593
@@ -795,6 +907,22 @@ gebiete:
     min: 0
     max: 25
     winter: 10
+  osm-flond:
+    station: Siat
+    hoehe_m: 1273
+    dienst: slf
+    tage: 64
+    min: 7
+    max: 111
+    winter: 10
+  osm-geboltskirchen:
+    station: Wolfsegg
+    hoehe_m: 635
+    dienst: geosphere
+    tage: 14
+    min: 0
+    max: 49
+    winter: 8
   osm-glonn:
     station: Aying (Brauerei)
     hoehe_m: 600
@@ -803,6 +931,14 @@ gebiete:
     min: 0
     max: 42
     winter: 8
+  osm-goldegg:
+    station: St. Veit im Pongau
+    hoehe_m: 749
+    dienst: geosphere
+    tage: 40
+    min: 11
+    max: 90
+    winter: 10
   osm-habichsthal:
     station: Heinrichsthal
     hoehe_m: 446
@@ -818,6 +954,14 @@ gebiete:
     tage: 9
     min: 0
     max: 30
+    winter: 10
+  osm-hellbrunn:
+    station: Salzburg Freisaal
+    hoehe_m: 419
+    dienst: geosphere
+    tage: 6
+    min: 0
+    max: 25
     winter: 10
   osm-hogen:
     station: Pommelsbrunn-Mittelburg
@@ -843,6 +987,22 @@ gebiete:
     min: 0
     max: 54
     winter: 10
+  osm-irdning:
+    station: Irdning-Gumpenstein
+    hoehe_m: 697
+    dienst: geosphere
+    tage: 21
+    min: 0
+    max: 56
+    winter: 10
+  osm-kapellen-neuberg:
+    station: Mürzzuschlag
+    hoehe_m: 705
+    dienst: geosphere
+    tage: 31
+    min: 1
+    max: 68
+    winter: 10
   osm-kleintettau:
     station: Föritztal-Neuenbau
     hoehe_m: 734
@@ -850,6 +1010,22 @@ gebiete:
     tage: 30
     min: 0
     max: 50
+    winter: 10
+  osm-koettmannsdorf:
+    station: Ferlach
+    hoehe_m: 459
+    dienst: geosphere
+    tage: 20
+    min: 0
+    max: 61
+    winter: 10
+  osm-krimml-wald:
+    station: Krimml
+    hoehe_m: 1009
+    dienst: geosphere
+    tage: 59
+    min: 4
+    max: 110
     winter: 10
   osm-lauterbach:
     station: Steingaden-Lauterbach
@@ -875,6 +1051,22 @@ gebiete:
     min: 0
     max: 5
     winter: 9
+  osm-lunz-am-see:
+    station: Lunz am See
+    hoehe_m: 612
+    dienst: geosphere
+    tage: 33
+    min: 2
+    max: 77
+    winter: 10
+  osm-mariazell:
+    station: Mariazell/St.Sebastian Flugfeld
+    hoehe_m: 864
+    dienst: geosphere
+    tage: 27
+    min: 0
+    max: 69
+    winter: 10
   osm-niederpframmern:
     station: Oberpframmern
     hoehe_m: 606
@@ -907,6 +1099,14 @@ gebiete:
     min: 0
     max: 9
     winter: 9
+  osm-obertauern:
+    station: Obertauern
+    hoehe_m: 1772
+    dienst: geosphere
+    tage: 118
+    min: 96
+    max: 122
+    winter: 10
   osm-ohlangen:
     station: Thalmässing
     hoehe_m: 416
@@ -914,6 +1114,14 @@ gebiete:
     tage: 0
     min: 0
     max: 2
+    winter: 10
+  osm-puchberg:
+    station: Gutenstein Mariahilfberg
+    hoehe_m: 709
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 52
     winter: 10
   osm-reichenbach:
     station: Teuschnitz
@@ -979,6 +1187,22 @@ gebiete:
     min: 0
     max: 46
     winter: 10
+  osm-semmering:
+    station: Semmering
+    hoehe_m: 988
+    dienst: geosphere
+    tage: 50
+    min: 6
+    max: 73
+    winter: 8
+  osm-st-andrae-lungau:
+    station: Tamsweg
+    hoehe_m: 1025
+    dienst: geosphere
+    tage: 24
+    min: 1
+    max: 68
+    winter: 10
   osm-traunfeld:
     station: Lauterhofen-Traunfeld
     hoehe_m: 541
@@ -995,6 +1219,14 @@ gebiete:
     min: 0
     max: 2
     winter: 10
+  osm-weisspriach:
+    station: Tamsweg
+    hoehe_m: 1025
+    dienst: geosphere
+    tage: 24
+    min: 1
+    max: 68
+    winter: 10
   osm-winzer:
     station: Eppishausen-Haselbach
     hoehe_m: 531
@@ -1002,6 +1234,14 @@ gebiete:
     tage: 1
     min: 0
     max: 5
+    winter: 10
+  osm-zell-am-see-kaprun:
+    station: Zell am See
+    hoehe_m: 754
+    dienst: geosphere
+    tage: 35
+    min: 0
+    max: 81
     winter: 10
   osttirol-lienz:
     station: Lienz
@@ -1027,6 +1267,14 @@ gebiete:
     min: 0
     max: 14
     winter: 8
+  peilstein:
+    station: Rohrbach
+    hoehe_m: 613
+    dienst: geosphere
+    tage: 11
+    min: 0
+    max: 41
+    winter: 10
   peiting:
     station: Hohenpeißenberg
     hoehe_m: 977
@@ -1091,6 +1339,22 @@ gebiete:
     min: 13
     max: 119
     winter: 10
+  rauris:
+    station: Rauris
+    hoehe_m: 934
+    dienst: geosphere
+    tage: 48
+    min: 17
+    max: 85
+    winter: 10
+  rettenbachalm:
+    station: Bad Ischl
+    hoehe_m: 507
+    dienst: geosphere
+    tage: 16
+    min: 0
+    max: 64
+    winter: 10
   roemerstein:
     station: Westerheim
     hoehe_m: 825
@@ -1098,6 +1362,14 @@ gebiete:
     tage: 13
     min: 0
     max: 50
+    winter: 10
+  rohrbach-berg:
+    station: Rohrbach
+    hoehe_m: 613
+    dienst: geosphere
+    tage: 11
+    min: 0
+    max: 41
     winter: 10
   rottenbuch:
     station: Bayersoien, Bad
@@ -1179,6 +1451,14 @@ gebiete:
     min: 0
     max: 78
     winter: 10
+  scheidegg:
+    station: Oberreute
+    hoehe_m: 896
+    dienst: dwd
+    tage: 32
+    min: 3
+    max: 61
+    winter: 10
   schliersee:
     station: Miesbach (Kläranlage)
     hoehe_m: 650
@@ -1210,6 +1490,14 @@ gebiete:
     tage: 16
     min: 0
     max: 64
+    winter: 10
+  seewalchen:
+    station: Vöcklabruck
+    hoehe_m: 434
+    dienst: geosphere
+    tage: 5
+    min: 0
+    max: 21
     winter: 10
   selbitz:
     station: Naila-Lippertsgrün
@@ -1323,6 +1611,14 @@ gebiete:
     min: 9
     max: 64
     winter: 10
+  spital-am-pyhrn:
+    station: Windischgarsten
+    hoehe_m: 600
+    dienst: geosphere
+    tage: 31
+    min: 0
+    max: 85
+    winter: 9
   spluegen:
     station: Splügen
     hoehe_m: 1470
@@ -1331,6 +1627,22 @@ gebiete:
     min: 20
     max: 120
     winter: 10
+  st-georgen-am-walde:
+    station: Bärnkopf
+    hoehe_m: 969
+    dienst: geosphere
+    tage: 32
+    min: 1
+    max: 80
+    winter: 10
+  st-johann-pongau:
+    station: St. Veit im Pongau
+    hoehe_m: 749
+    dienst: geosphere
+    tage: 40
+    min: 11
+    max: 90
+    winter: 10
   st-moritz:
     station: St.Moritz
     hoehe_m: 1850
@@ -1338,6 +1650,14 @@ gebiete:
     tage: 97
     min: 29
     max: 122
+    winter: 10
+  st-peter-am-wimberg:
+    station: Rohrbach
+    hoehe_m: 613
+    dienst: geosphere
+    tage: 11
+    min: 0
+    max: 41
     winter: 10
   steingaden:
     station: Steingaden-Lauterbach
@@ -1555,6 +1875,14 @@ gebiete:
     min: 0
     max: 54
     winter: 10
+  weyer:
+    station: Weyer
+    hoehe_m: 426
+    dienst: geosphere
+    tage: 7
+    min: 0
+    max: 19
+    winter: 10
   wiesensteig:
     station: Westerheim
     hoehe_m: 825
@@ -1571,6 +1899,14 @@ gebiete:
     min: 0
     max: 56
     winter: 10
+  windischgarsten:
+    station: Windischgarsten
+    hoehe_m: 600
+    dienst: geosphere
+    tage: 31
+    min: 0
+    max: 85
+    winter: 9
   zellerreit:
     station: Wasserburg/Inn-Reisach
     hoehe_m: 482
