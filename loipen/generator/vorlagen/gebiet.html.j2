@@ -9,9 +9,12 @@
 {% endfor %}
 </ul>
 
-{% if g.parkplaetze or gebuehr.text or gebuehr.eur %}
+{% if g.parkplaetze or gebuehr.text or gebuehr.eur or gebuehr.paesse %}
 <h2>Parken und Loipengebühr</h2>
 {% if gebuehr.eur or gebuehr.text %}<p>Loipengebühr: {% if gebuehr.kurz %}{{ gebuehr.kurz }}.{% elif gebuehr.eur %}{{ "%.2f"|format(gebuehr.eur)|replace(".", ",") }} €{% endif %}{% if gebuehr.text %} {{ gebuehr.text }}{% endif %}{% if gebuehr.url %} (<a href="{{ gebuehr.url }}" rel="noopener">Quelle</a>){% endif %}</p>{% endif %}
+{% if gebuehr.paesse %}<p>Langlaufpass:</p><ul>
+{% for x in gebuehr.paesse %}  <li>{{ x.name }}: {{ x.gilt }}{% if x.preis %} · {{ x.preis }}{% endif %} (<a href="{{ x.url }}" rel="noopener">Quelle</a>, geprüft am {{ x.geprueft }})</li>
+{% endfor %}</ul>{% endif %}
 {% if g.parkplaetze %}<ul>
 {% for p in g.parkplaetze %}  <li>{{ p.name }}{% if p.gebuehr_text %}: {{ p.gebuehr_text }}{% elif p.gebuehr_eur_tag is number %}: {{ "%.2f"|format(p.gebuehr_eur_tag)|replace(".", ",") }} € am Tag{% endif %}</li>
 {% endfor %}</ul>{% endif %}

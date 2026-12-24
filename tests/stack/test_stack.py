@@ -137,6 +137,14 @@ def warte_auf_startlauf(timeout_s: int = 180) -> None:
     pytest.fail("Worker hat den Start-Lauf nicht beendet:\n" + compose("logs", "worker").stdout.decode()[-3000:])
 
 
+def sekunden_bis_ruhe(sek_der_stunde: float, dauer_s: int = 240, stundenlauf_s: int = 90) -> float:
+    """Wartezeit, damit ein Test von dauer_s nicht mit dem Stundenlauf des Workers (Minute 0) zusammenfaellt."""
+    if sek_der_stunde < stundenlauf_s:
+        return stundenlauf_s - sek_der_stunde
+    rest = 3600 - sek_der_stunde
+    return rest + stundenlauf_s if rest < dauer_s else 0
+
+
 @pytest.fixture(scope="module", autouse=True)
 def stack_bereit():
     steuere()
@@ -198,6 +206,8 @@ def test_alle_abrufe_mit_user_agent_und_robots():
 @pytest.mark.req("B2", ak=1)
 @pytest.mark.req("B26", ak=[2, 3])
 def test_push_bei_oeffnung_und_bei_ausfall_einer_quelle():
+    # Der Stundenlauf im Worker saehe den Ausfall als zweiten in Folge, der Waechter meldete dann zu frueh (24.12.2026)
+    time.sleep(sekunden_bis_ruhe(time.time() % 3600))
     vorher = len(ntfy_nachrichten())
     steuere(offen="1", ausfall="bayrischzell")
     worker("lauf")

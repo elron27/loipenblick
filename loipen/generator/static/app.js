@@ -1327,22 +1327,38 @@ function standHand(g) {
   var aktuell = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;
   return saison < aktuell ? '<p class="fine">Gebühr, Parkplätze und Webcams: Stand Winter ' + saison + "/" + String(saison + 1).slice(2) + ".</p>" : "";
 }
+/* Toilette am Parkplatz (OpenStreetMap): nur belegte Angaben, Gebuehr nur wenn bekannt */
+function toiletteText(t) {
+  var w = ["Toilette " + (t.entfernung_m <= 20 ? "am Parkplatz" : t.entfernung_m + " m entfernt")];
+  if (t.nur_gaeste) w.push("nur für Gäste");
+  else if (t.gebuehr === false) w.push("kostenlos");
+  else if (t.gebuehr === true) w.push("kostenpflichtig");
+  if (t.rollstuhl === "yes") w.push("rollstuhlgerecht");
+  return w.join(", ") + " (laut OpenStreetMap)";
+}
 function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz " + x.name; }
 /* Loipengebuehr: Kachel zeigt nur ja, nein oder unbekannt (eur 0 = nein, eur > 0 = ja, null = unbekannt, D8), der Langtext steht hinter "Details" */
 function gebuehrInfo(g) {
   var f = g.loipengebuehr || {}, e = f.eur;
   return {wort: f.wort || (e == null ? "unbekannt" : e === 0 ? "nein" : "ja"),
     kurz: f.kurz ? f.kurz : e == null ? "" : e === 0 ? "kostenlos" : zahl(e, e % 1 ? 2 : 0) + " € pro Tag",
-    text: f.text || "", url: f.url || "", geprueft: f.geprueft_am || ""};
+    text: f.text || "", url: f.url || "", geprueft: f.geprueft_am || "", paesse: g.langlaufpaesse || []};
+}
+/* D29: Langlaufpaesse, die in mehreren Gebieten gelten, mit Link zur Quelle des Anbieters */
+function paesseHtml(p) {
+  if (!p.length) return "";
+  return '<p><b>Langlaufpass</b></p><div id="langlaufpass">' + p.map(function (x) {
+    return '<p class="pass"><b>' + esc(x.name) + "</b>: " + esc(x.gilt) + (x.preis ? " · " + esc(x.preis) : "") + ' <a href="' + esc(safeUrl(x.url)) + '" rel="noopener">Quelle</a> <span class="fine">geprüft am ' + esc(datum(x.geprueft_am)) + "</span></p>";
+  }).join("") + "</div>";
 }
 function gebuehrDetails(i) {
-  if (!i.text && !i.url) return "";
-  return (i.text ? "<p>" + esc(i.text) + "</p>" : "") + (i.url ? '<a href="' + esc(safeUrl(i.url)) + '" rel="noopener">Quelle der Angabe</a>' : "") + (i.geprueft ? ' <span class="fine">geprüft am ' + esc(datum(i.geprueft)) + "</span>" : "");
+  if (!i.text && !i.url && !i.paesse.length) return "";
+  return paesseHtml(i.paesse) + (i.text ? "<p>" + esc(i.text) + "</p>" : "") + (i.url ? '<a href="' + esc(safeUrl(i.url)) + '" rel="noopener">Quelle der Angabe</a>' : "") + (i.geprueft ? ' <span class="fine">geprüft am ' + esc(datum(i.geprueft)) + "</span>" : "");
 }
 /* Kachel: nur ja/nein/unbekannt plus Betrag; Langtext in eigener Zeile (grid-column 1/-1) */
 function gebuehrKachel(g, l) {
   var i = gebuehrInfo(g), d = gebuehrDetails(i);
-  return '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(i.wort) + "</b>" + (i.kurz ? '<span class="fine">' + esc(i.kurz) + "</span>" : "") + wissenLink(l, "loipengebuehr") +
+  return '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(i.wort) + "</b>" + (i.kurz ? '<span class="fine">' + esc(i.kurz) + "</span>" : "") + (i.paesse.length ? '<span class="fine">Langlaufpass: ' + esc(i.paesse.map(function (x) { return x.name; }).join(", ")) + "</span>" : "") + wissenLink(l, "loipengebuehr") +
     (d ? '<button type="button" class="dt gtog" aria-expanded="false" aria-controls="gpane">Details</button>' : "") + "</div>" +
     (d ? '<div class="glass gpane" id="gpane" hidden>' + d + "</div>" : "");
 }
@@ -1356,6 +1372,7 @@ function anreiseHtml(l) {
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
     if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));
     if (x.quelle === "OpenStreetMap") teile.push("laut OpenStreetMap, nicht von der Loipenquelle bestätigt");
+    if (x.toilette) teile.push(toiletteText(x.toilette));
     return zeile("park", x.name, teile.join(" · "), knopf(navLink(x.lat, x.lon), "Navigation", "nav"), "", x.frage ? wissenLink(l, "parkgebuehr", x.frage) : "");
   }).join("");
   if (!p.length) a += zeile("park", "Parkplatz", "noch keiner bekannt") +
