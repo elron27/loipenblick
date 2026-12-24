@@ -386,7 +386,7 @@ function vorhersageHtml(g) {
     var d = new Date(t.datum + "T12:00:00");
     var info = [];
     if (t.niederschlag_mm != null) info.push(zahl(t.niederschlag_mm) + " mm");
-    if (t.sonne_h != null && t.sonne_h >= 0.5) info.push(zahl(t.sonne_h) + " h Sonne");
+    if (t.sonne_h != null && t.sonne_h >= 0.5) info.push(zahl(t.sonne_h) + "\u00a0h Sonne");
     return '<div class="' + (istWochenende(t.datum) ? "we" : "") + '"><b>' + TAGE[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + ".</b>" + wxIcon(t.symbol) +
       (t.symbol ? '<em class="wxn">' + WX_NAME[t.symbol] + "</em>" : "") + "<span>" + (t.tmin == null ? "–" : Math.round(t.tmin)) + " / " + (t.tmax == null ? "–" : Math.round(t.tmax)) + " °C</span><small class=\"fine\">" + info.join(" · ") + "</small></div>";
   }).join("") + "</div>";
@@ -687,13 +687,15 @@ function wohinGrund(l, a) {
   if (x.lang != null && y.lang != null && x.lang - y.lang >= 1) return "Längere Loipe";
   return meldung(l).art === "frisch" && meldung(a).art !== "frisch" ? "Frischer gemeldet" : "Auch gut";
 }
+/* Kurze Angaben mit Punkt dazwischen; bricht die Zeile um, bleibt kein Punkt am Zeilenende stehen (.pkt in app.css) */
+function punkte(teile) { return '<span class="pkt"><span>' + teile.map(function (t) { return '<span class="nw">' + esc(t) + "</span>"; }).join(" ") + "</span></span>"; }
 /* Umschalter unter dem Tal (Stefan 24.12., Entwurf 1): waehlt denselben Ort wie ein Tippen im Tal */
 function wohinHtml(drei, wahl) {
   if (drei.length < 2) return "";
   return '<div class="wohin" role="group" aria-label="Wohin heute?">' + drei.map(function (l) {
     var w = ortWerte(l);
     return '<button type="button" data-ort="' + esc(l.gebiet.slug) + '" aria-pressed="' + (l.gebiet === wahl) + '"><em>' + wohinGrund(l, drei[0]) + "</em><b>" + esc(ortName(l.gebiet)) + "</b><small>" +
-      [zahl(w.km, 0) + " km entfernt", w.lang == null ? null : "Loipe bis " + kurzZahl(w.lang) + " km", w.schnee == null ? null : zahl(w.schnee, 0) + " cm Schnee" + (w.neu >= 1 ? ", " + zahl(w.neu, 0) + " neu" : "")].filter(Boolean).map(function (t) { return '<span class="nw">' + esc(t) + "</span>"; }).join(" · ") + "</small></button>";
+      punkte([zahl(w.km, 0) + " km entfernt", w.lang == null ? null : "Loipe bis " + kurzZahl(w.lang) + " km", w.schnee == null ? null : zahl(w.schnee, 0) + " cm Schnee" + (w.neu >= 1 ? ", " + zahl(w.neu, 0) + " neu" : "")].filter(Boolean)) + "</small></button>";
   }).join("") + "</div>";
 }
 /* Vergleich der Orte unter dem Wetter (Stefan 24.12., aus Entwurf 3). Hervorgehoben ist ein Wert nur, wenn er allein vorn liegt. */
@@ -721,7 +723,7 @@ function ortPanel(g, e, zahlLink) {
     '<div class="fakten4">' + (g.hoehe_m == null ? "" : fakt(zahl(g.hoehe_m, 0) + " m", "Höhe")) + schneeFakt(g) + wetterFakt(g, 0) + wetterFakt(g, 1) + "</div>" +
     (offen.length ? '<div class="ortl">' + offen.slice(0, 3).map(function (x) {
       return "<a " + (x === l ? 'id="reco-link" ' : "") + lk(x) + '><span class="n"><b>' + esc(leseName(x)) + "</b>" + sonderBadge(x) + "</span>" + schild(x) + "<small>" +
-        esc([x.gespurt_km > 0 ? zahl(x.gespurt_km) + " km gespurt" : x.laenge_km != null ? zahl(x.laenge_km) + " km lang" : null, {klassisch: "Klassisch", skating: "Skating", beides: "Klassisch und Skating"}[x.technik], x.schwierigkeit !== "unbekannt" ? x.schwierigkeit : null].filter(Boolean).join(" · ")) + "</small></a>";
+        punkte([x.gespurt_km > 0 ? zahl(x.gespurt_km) + " km gespurt" : x.laenge_km != null ? zahl(x.laenge_km) + " km lang" : null, {klassisch: "Klassisch", skating: "Skating", beides: "Klassisch und Skating"}[x.technik], x.schwierigkeit !== "unbekannt" ? x.schwierigkeit : null].filter(Boolean)) + "</small></a>";
     }).join("") + "</div>" : '<p class="ortzu">Hier ist gerade keine Loipe offen.' + (l ? ' <button type="button" class="link" data-ort="' + esc(l.gebiet.slug) + '">' + (l.entf != null && l.entf > NAH_KM ? "Nächster offener Ort" : "Bester Ort heute") + ": " + esc(l.gebiet.name) + "</button>" : S.ortGeraten ? "" : S.teil ? " Auch in der Umgebung ist nichts offen, wir laden noch die weiter entfernten Gebiete." : " Auch alle anderen Quellen melden die Loipen als geschlossen oder ohne Angabe. Wir prüfen in der Saison dreimal täglich.") + "</p>") +
     (saetze.length ? '<p class="lage">' + esc(saetze.join(". ")) + ".</p>" : "") +
     '<div class="facts"><a class="btn prim" ' + gk(g) + ">Zum Ort</a>" + (S.ortGeraten ? "" : zahlLink) + "</div></section>";
