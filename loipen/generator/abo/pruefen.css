@@ -77,7 +77,8 @@ kbd{font:inherit;font-weight:700;padding:0 6px;border:1px solid var(--line);bord
 .bereiche a[aria-current=page]{background:var(--solid);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 @media (min-width:640px){.bereiche a{flex:none;padding:0 18px}}
 .pruefen main>h1{margin:8px 0 14px}
-.stats.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats.zwei,.stats.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.stats.vier{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pruefen .stat span{display:block;margin-top:6px;line-height:1.3}
 .pruefen .stat:hover{border-color:var(--line)}
 .monatwahl{display:flex;align-items:center;gap:10px;margin:22px 0 12px}

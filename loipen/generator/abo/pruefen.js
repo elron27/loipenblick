@@ -271,7 +271,8 @@
 
   /* ---------- Besucher (M12) ---------- */
   function n(x) { return x.toLocaleString("de-DE"); }
-  function kachel(w, text) { return el("div", {class: "stat glass"}, [el("b", {}, n(w)), el("span", {}, text)]); }
+  function zeit(s) { return s === null || s === undefined ? "–" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " min"; }
+  function kachel(w, text) { return el("div", {class: "stat glass"}, [el("b", {}, typeof w === "string" ? w : n(w)), el("span", {}, text)]); }
   function monatsname(m) { return new Date(m + "-15T12:00:00").toLocaleDateString("de-DE", {month: "long", year: "numeric"}); }
   function tabelle(kopf, zeilen, id) {
     return el("div", {class: "tabw"}, el("table", {class: "tab", id: id}, [
@@ -279,7 +280,7 @@
       el("tbody", {}, zeilen.map(function (z) { return el("tr", {}, z.map(function (x) { return el("td", {}, x); })); }))]));
   }
   function rangliste(titel, werte, spalte) {
-    return el("section", {}, [el("h2", {}, titel), werte.length ? tabelle(["Name", spalte], werte.map(function (w) { return [w[0], n(w[1])]; }))
+    return el("section", {}, [el("h2", {}, titel), werte.length ? tabelle(["Name", spalte].concat(werte[0].length > 2 ? "Zeit im Schnitt" : []), werte.map(function (w) { return [w[0], n(w[1])].concat(w.length > 2 ? zeit(w[2]) : []); }))
       : el("p", {class: "fine"}, "Noch nichts gezählt.")]);
   }
   function balken(w, max) { var b = el("span", {class: "zbar"}); b.style.width = Math.round(100 * w / max) + "%"; return b; }
@@ -293,15 +294,16 @@
     return [kopf,
       el("div", {class: "stats zwei", id: "heute"}, [kachel(z.heute[0], "Besucher heute"), kachel(z.heute[1], "Aufrufe heute")]),
       el("div", {class: "monatwahl"}, [el("label", {for: "monat"}, "Monat"), wahl]),
-      el("div", {class: "stats", id: "summen"}, [kachel(z.besucher, "Besucher"), kachel(z.aufrufe, "Aufrufe"),
-        kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, "Besucher pro Tag")]),
+      el("div", {class: "stats vier", id: "summen"}, [kachel(z.besucher, "Besucher"), kachel(z.aufrufe, "Aufrufe"),
+        kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, "Besucher pro Tag"),
+        kachel(zeit(z.dauer), "Zeit je Seite im Schnitt")]),
       el("div", {class: "listen"}, [
         el("section", {}, [el("h2", {}, "Tage"), z.tage.length ? tabelle(["Tag", "Besucher", "Aufrufe", ""], z.tage.slice().reverse().map(function (t) {
           return [t[0].slice(8) + "." + t[0].slice(5, 7) + ".", n(t[1]), n(t[2]), balken(t[1], max)];
         }), "tage") : el("p", {class: "fine"}, "In diesem Monat wurde noch nichts gezählt.")]),
         rangliste("Woher sie kommen", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
         rangliste("Gebiete", z.listen.gebiete, "Aufrufe"), rangliste("Loipen", z.listen.loipen, "Aufrufe"), rangliste("Seiten", z.listen.seiten, "Aufrufe")]),
-      el("p", {class: "fine"}, "Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal. Bots zählen nicht."),
+      el("p", {class: "fine"}, "Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal. Bots zählen nicht. Die Zeit läuft nur, solange die Seite zu sehen ist, höchstens zwei Minuten ohne Eingabe und 15 Minuten je Ansicht. Manche Browser melden sie beim Schließen nicht."),
       schalter("mitzaehlen", "Meine Besuche auf diesem Gerät mitzählen", !aus, function () { setze(NICHT_ZAEHLEN, aus ? "" : "1"); zeichne(); })];
   }
   function ladeZahlen() {

@@ -148,6 +148,60 @@ def test_b13_app_meldet_ansichten_einmal_je_wechsel(browser, webspace):
     ctx.close()
 
 
+def zeiten(webspace) -> dict:
+    """Verweildauer je Seite aus den Monatsdateien: {"karte": [Sekunden, Ansichten]}."""
+    z = {}
+    for datei in (webspace["ordner"] / "daten").glob("monat-*.php"):
+        for t in json.loads(datei.read_text().split("\n", 1)[1]).values():
+            z.update({k: [v["0"], v["1"]] for k, v in t.get("dauer", {}).get("seiten", {}).items()})
+    return z
+
+
+SICHTBAR = "h => { Object.defineProperty(document, 'hidden', {value: !h, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); }"
+
+
+@pytest.mark.req("B13", ak=9)
+def test_b13_verweildauer_nur_solange_die_seite_zu_sehen_ist(browser, webspace):
+    leeren(webspace)
+    ctx = kontext(browser)
+    page = ctx.new_page()
+    page.clock.install()
+    oeffne(page, webspace["url"] + "/#/karte")
+
+    def warte(seite, sekunden, ansichten):
+        ende = time.time() + 6
+        while time.time() < ende:
+            s, n = zeiten(webspace).get(seite, [0, 0])
+            if n == ansichten and sekunden <= s <= sekunden + 5:  # die Uhr laeuft im Test nebenher weiter
+                return
+            time.sleep(0.1)
+        raise AssertionError((seite, zeiten(webspace)))
+
+    page.clock.fast_forward(40_000)
+    page.evaluate(SICHTBAR, False)
+    warte("karte", 40, 1)
+    page.clock.fast_forward(600_000)  # verdeckt: zaehlt nicht
+    page.evaluate(SICHTBAR, True)
+    page.clock.fast_forward(20_000)
+    page.evaluate("location.hash = '#/loipen'")
+    warte("karte", 60, 1)  # dieselbe Ansicht, nur mehr Zeit
+    page.clock.fast_forward(100_000)
+    page.mouse.move(200, 200)
+    page.clock.fast_forward(3_600_000)  # eine Stunde ohne Eingabe: hoechstens zwei Minuten davon
+    page.evaluate("location.hash = '#/statistik'")
+    warte("loipen", 220, 1)
+    for _ in range(12):
+        page.clock.fast_forward(110_000)
+        page.keyboard.press("Shift")
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))")
+    warte("statistik", 900, 1)  # hoechstens 15 Minuten je Ansicht
+    page.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))")
+    time.sleep(0.5)
+    assert zeiten(webspace)["statistik"][1] == 1 and summe(webspace)["aufrufe"] == 3
+    assert ctx.cookies() == [] and page.evaluate("Object.keys(localStorage).filter(k => /zeit|dauer/i.test(k))") == []
+    ctx.close()
+
+
 @pytest.mark.req("B13", ak=4)
 def test_b13_automatischer_browser_zaehlt_nicht(browser, webspace):
     leeren(webspace)
@@ -201,7 +255,8 @@ def test_b13_auswertung_bildschirmfotos(browser, webspace):
             her = zufall.choice(["www.google.de", "www.google.de", "", "", "www.bergfex.at", "m.facebook.com", "skiclub.example"])
             ger = zufall.choice(["handy", "handy", "handy", "pc", "tablet", "app"])
             befehle.append(f"z_zaehle('{seite}', '{gebiet}', '{loipe}', '10.0.{tag}.{i}', '{CHROME}', {tag0 + tag * 86400}, "
-                           f"['herkunft' => '{her}', 'geraet' => '{ger}']);")
+                           f"['herkunft' => '{her}', 'geraet' => '{ger}']); "
+                           f"z_dauer('{seite}', '{gebiet}', '{loipe}', {zufall.randint(8, 240)}, true, '10.0.{tag}.{i}', '{CHROME}', {tag0 + tag * 86400});")
     subprocess.run(["php", "-r", f"require '{webspace['ordner']}/_kern.php'; " + " ".join(befehle)], check=True)
     for name, groesse, handy in (("desktop", (1280, 900), False), ("handy", (390, 844), True)):
         ctx = kontext(browser, breite=groesse[0], hoehe=groesse[1], handy=handy)

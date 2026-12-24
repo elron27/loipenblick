@@ -2219,14 +2219,15 @@ function betreiberZeigen() {
 var gezaehlt = null, eingestiegen = false;
 function zaehlen(p) {
   if (!S.idx || !S.idx.zaehler || S.demo || p === gezaehlt || navigator.webdriver || !navigator.sendBeacon) return;
+  zeitMelden(); ZEIT = null;
   gezaehlt = p;
   try { if (localStorage.getItem("loipen_nicht_zaehlen") === "1") return; } catch (e) {}
   var seite = p === "/" ? "heute" : p.indexOf("/gebiet/") === 0 ? "gebiet" : p.indexOf("/loipe/") === 0 ? "loipe" : p.replace(/^\//, "");
   if (["heute", "karte", "loipen", "gebiet", "loipe", "statistik", "abdeckung", "meine"].indexOf(seite) < 0) seite = "sonst";
-  var d = new FormData();
-  d.append("s", seite);
-  if (seite === "gebiet") d.append("g", entschluesseln(p.slice(8)));
-  if (seite === "loipe") d.append("l", entschluesseln(p.slice(7)));
+  var was = {s: seite};
+  if (seite === "gebiet") was.g = entschluesseln(p.slice(8));
+  if (seite === "loipe") was.l = entschluesseln(p.slice(7));
+  var d = zaehlerDaten(was);
   if (!eingestiegen) {  /* nur beim ersten Aufruf je Seitenladen: woher (nur der Name der Seite) und welches Geraet */
     eingestiegen = true;
     var r = "", intern = false;
@@ -2234,7 +2235,35 @@ function zaehlen(p) {
     if (!intern) d.append("e", "1"), d.append("r", r), d.append("d", alsApp() ? "app" : /ipad|tablet/i.test(navigator.userAgent) || (/android/i.test(navigator.userAgent) && !/mobile/i.test(navigator.userAgent)) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "tablet" : /mobi|iphone|android/i.test(navigator.userAgent) ? "handy" : "pc");
   }
   try { navigator.sendBeacon("zaehler/z.php", d); } catch (e) {}
+  ZEIT = {was: was, ms: 0, summe: 0, seit: document.hidden ? null : performance.now(), neu: true};
 }
+function zaehlerDaten(was) { var d = new FormData(); Object.keys(was).forEach(function (k) { d.append(k, was[k]); }); return d; }
+/* B13 AK 9: wie lange die gezaehlte Ansicht zu sehen war. Die Zeit laeuft nur, solange das Fenster sichtbar ist, und endet zwei
+   Minuten nach der letzten Eingabe. Gemeldet werden nur Sekunden, beim Wechsel der Ansicht und wenn die Seite verdeckt oder
+   verlassen wird. Kommt sie wieder hervor, folgt eine weitere Meldung ohne "n", damit die Ansicht nur einmal zaehlt. */
+var ZEIT = null, ZEIT_PAUSE = 120000, ZEIT_MAX = 900000;
+function zeitTakt() {
+  if (!ZEIT || ZEIT.seit === null) return;
+  var jetzt = performance.now(), ms = Math.max(0, Math.min(jetzt - ZEIT.seit, ZEIT_PAUSE, ZEIT_MAX - ZEIT.summe));
+  ZEIT.ms += ms; ZEIT.summe += ms; ZEIT.seit = jetzt;
+}
+function zeitMelden() {
+  zeitTakt();
+  if (!ZEIT || ZEIT.seit === null) return;
+  ZEIT.seit = null;
+  var s = Math.floor(ZEIT.ms / 1000);
+  if (!s && !ZEIT.neu) return;
+  var d = zaehlerDaten(ZEIT.was);
+  d.append("t", s);
+  if (ZEIT.neu) d.append("n", "1");
+  ZEIT.ms -= s * 1000; ZEIT.neu = false;
+  try { navigator.sendBeacon("zaehler/z.php", d); } catch (e) {}
+}
+function zeitWeiter() { if (document.hidden) zeitMelden(); else if (ZEIT && ZEIT.seit === null) ZEIT.seit = performance.now(); }
+document.addEventListener("visibilitychange", zeitWeiter);
+window.addEventListener("pageshow", zeitWeiter);
+window.addEventListener("pagehide", zeitMelden);  /* Safari meldet beim Verlassen nicht immer visibilitychange */
+["pointerdown", "pointermove", "keydown", "scroll"].forEach(function (e) { window.addEventListener(e, zeitTakt, {passive: true, capture: true}); });
 var letzterPfad = null;
 /* 30: Beim Neuzeichnen (Filter, nachgeladene Regionen) behaelt dasselbe Bedienelement den Fokus */
 function fokusMerken() {

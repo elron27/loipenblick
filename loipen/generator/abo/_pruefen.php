@@ -212,13 +212,13 @@ function besucher_monat(string $monat): array
     foreach (['herkunft' => 15, 'geraete' => 10, 'gebiete' => 10, 'loipen' => 10, 'seiten' => 20] as $feld => $max) {
         $listen[$feld] = [];
         foreach (array_slice($s[$feld], 0, $max, true) as $k => $n) {
-            $listen[$feld][] = [z_name($feld, (string)$k), $n];
+            $listen[$feld][] = [z_name($feld, (string)$k), $n, ...(isset($s['dauer'][$feld]) ? [z_schnitt($s['dauer'][$feld][$k] ?? null)] : [])];
         }
     }
     $heute = z_monat(substr(z_heute(), 0, 7))[z_heute()] ?? [];
     return [
         'monat' => $monat, 'monate' => $monate ?: [$monat], 'heute' => [$heute['besucher'] ?? 0, $heute['aufrufe'] ?? 0],
-        'besucher' => $s['besucher'], 'aufrufe' => $s['aufrufe'], 'listen' => $listen,
+        'besucher' => $s['besucher'], 'aufrufe' => $s['aufrufe'], 'dauer' => z_schnitt($s['dauer']['alle']), 'listen' => $listen,
         'tage' => array_map(fn($tag, $t) => [$tag, $t['besucher'] ?? 0, $t['aufrufe'] ?? 0], array_keys($tage), $tage),
     ];
 }
