@@ -16,7 +16,8 @@ from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, angaben, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, toiletten, waechter, webcam
+from loipen import (ableitung, angaben, lage_loipe_it, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, toiletten,
+                    waechter, webcam)
 from loipen.models import BesucherAngabe, Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
@@ -521,6 +522,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     for a in session.scalars(select(BesucherAngabe).order_by(BesucherAngabe.bestaetigt_at, BesucherAngabe.id)):
         vom_besucher.setdefault(a.gebiet, []).append(a)
     osm_strecken = osmstrecke.lade(config_dir)  # GPX-Plan C: OSM-Strecken ohne Namen, nach Lage und Laenge
+    loipe_it_lage = {} if oeffentlich else lage_loipe_it.lade(config_dir)  # D28 AK 12: nur Testseite
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
                          key=lambda r: (LAND_REIHENFOLGE.get(r.land, 9), r.bundesland or "", r.name)):
@@ -675,8 +677,13 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         linien = osm.linien_fuer_seite(os_["linien"])
                         verlaeufe[str(l.id)] = linien[0] if len(linien) == 1 else linien
                         d["strecke_von"], d["strecke_hinweis"] = osm.QUELLE, None
-                        d["strecke_osm"] = {"name": osmstrecke.HINWEIS, "url": f"https://www.openstreetmap.org/{os_['osm'][0]}",
+                        d["strecke_osm"] = {"name": os_.get("name") or osmstrecke.HINWEIS,
+                                            "url": f"https://www.openstreetmap.org/{os_['osm'][0]}",
                                             "laenge_km": os_["laenge_km"]}
+                        _start_aus_verlauf(d, {"coordinates": [[p[1], p[0]] for p in linien[0]]}, osm.QUELLE)
+                if d["lat"] is None and (l.quelle.key, str(l.source_key)) in loipe_it_lage:
+                    d["lat"], d["lon"] = loipe_it_lage[(l.quelle.key, str(l.source_key))]
+                    d["lage_von"] = lage_loipe_it.QUELLE
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 for pp in d["parken"]:
