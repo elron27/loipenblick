@@ -270,6 +270,7 @@ ABO_ATTRAPPE = """
   const daten = %s;
   const neu = () => ({endpoint: daten.url, options: {applicationServerKey: JSON.parse(sessionStorage.getItem('abo'))}, unsubscribe: async () => { sessionStorage.removeItem('abo'); return true; },
                       toJSON: () => ({endpoint: daten.url, keys: {p256dh: daten.p, auth: daten.a}})});
+  Object.defineProperty(Notification, 'permission', {get: () => 'granted'});  // chrome-headless-shell sagt immer denied
   PushManager.prototype.getSubscription = async () => sessionStorage.getItem('abo') ? neu() : null;
   PushManager.prototype.subscribe = async (o) => {
     if (!o.userVisibleOnly || o.applicationServerKey.length !== 65) throw new Error('falsch');
@@ -279,10 +280,21 @@ ABO_ATTRAPPE = """
 """
 
 
+# Der Browser ohne Fenster in der CI (chrome-headless-shell) erlaubt nie Mitteilungen. Deshalb schreibt der Service Worker im Test mit,
+# was er anzeigen will, und zeigt es zusaetzlich an, wo der Browser das kann.
+MITSCHREIBEN = """
+const zeigen = self.registration.showNotification.bind(self.registration);
+self.registration.showNotification = async (titel, o) => {
+  for (const c of await self.clients.matchAll({includeUncontrolled: true})) c.postMessage({gezeigt: [titel, o.body, o.data.seite]});
+  await zeigen(titel, o).catch(() => null);
+};
+"""
+
+
 def app_dazu(ws):
     """Service Worker und Gestaltung der App, ohne die Liste der vorab geladenen Dateien (die gibt es hier nicht)."""
     sw = (STATIC / "sw.js").read_text(encoding="utf-8").replace("addAll(SCHALE)", "addAll([])")
-    (ws.wurzel / "sw.js").write_text(sw, encoding="utf-8")
+    (ws.wurzel / "sw.js").write_text(MITSCHREIBEN + sw, encoding="utf-8")
     shutil.copy(STATIC / "app.css", ws.wurzel / "app.css")
     (ws.wurzel / "icon-192.png").write_bytes(b"")
 
@@ -319,13 +331,13 @@ def test_m13_im_browser_einschalten_empfangen_und_abmelden(browser, ws, dienst):
     cdp.on("ServiceWorker.workerRegistrationUpdated", lambda e: da.extend(e["registrations"]))
     cdp.send("ServiceWorker.enable")
     warte(lambda: page.wait_for_timeout(50) or da)
+    page.evaluate("window.gezeigt = []; navigator.serviceWorker.addEventListener('message', e => e.data.gezeigt && gezeigt.push(e.data.gezeigt))")
     ws.melden(text="ganz neu")
     page.click("#bereiche a[href='#meldungen']")
     cdp.send("ServiceWorker.deliverPushMessage", {"origin": ws.url, "registrationId": da[0]["registrationId"], "data": nachricht})
     page.locator("#karte", has_text="ganz neu").wait_for()  # der offene Bereich laedt gleich neu
-    zeigen = "navigator.serviceWorker.ready.then(r => r.getNotifications()).then(l => l.map(n => [n.title, n.body, n.data.seite]))"
-    warte(lambda: page.evaluate(zeigen))  # die Seite erfaehrt es, bevor die Nachricht angezeigt ist
-    assert page.evaluate(zeigen) == [["Loipenblick: Test", "So kommen neue Meldungen an.", "abo/pruefen.php#meldungen"]]
+    warte(lambda: page.wait_for_timeout(50) or page.evaluate("gezeigt.length"))
+    assert page.evaluate("gezeigt") == [["Loipenblick: Test", "So kommen neue Meldungen an.", "abo/pruefen.php#meldungen"]]
     # nach dem Neuladen bleibt der Schalter an, Abmelden beendet den Push auf diesem Geraet
     page.reload()
     page.click("#bereiche a[href='#push']")
