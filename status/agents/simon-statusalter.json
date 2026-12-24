@@ -3,9 +3,13 @@
   "title": "Zeige Statusalter und Wohin heute (Simon)",
   "role": "agent",
   "started_by": "klaus",
-  "state": "working",
-  "needs": "",
+  "state": "review-ready",
+  "needs": "Fertige Bilder zu Wohin heute und Alter der Meldung freigeben",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyWE5NGMW6bBDgtAcyZoMjnR",
-  "updated": "2026-12-24T07:15:10.842Z"
+  "pr": {
+    "url": "https://github.com/elron27/loipenblick/pull/315",
+    "state": "open"
+  },
+  "updated": "2026-12-24T07:48:16.574Z"
 }
