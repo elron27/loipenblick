@@ -8,7 +8,7 @@
   var view = document.getElementById("view"), ansage = document.getElementById("ansage"), raus = document.getElementById("abmelden"), bereiche = document.getElementById("bereiche");
   var S = {token: lies(), alle: [], verlauf: [], filter: "alle", tage: 7, hinweisTage: 30, fehler: "", kette: Promise.resolve(), belegt: false, wartend: 0, veraltet: false, ladeFehler: "",
     monat: "", zahlen: null, push: null, pushFehler: ""};
-  var FILTER = [["alle", "Alle"], ["langlauf", "Von Langläufern"], ["hinweis", "Angabe falsch"], ["geloescht", "Gelöscht"]];
+  var FILTER = [["alle", "Alle"], ["langlauf", "Von Langläufern"], ["hinweis", "Angabe falsch"], ["angabe", "Weißt du das?"], ["geloescht", "Gelöscht"]];
   var ICON = {
     loeschen: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13", behalten: "M5 12.5l4.5 4.5L19 7.5", zurueck: "M9 7L4 12l5 5M4 12h10a5 5 0 0 1 5 5v1"
   };
@@ -59,7 +59,7 @@
     return d.toLocaleDateString("de-DE", {weekday: "short", day: "numeric", month: "numeric"}) + ", " + uhr;
   }
   function marken(m) {
-    var t = m.sorte === "hinweis" ? [m.was] : [m.spur, m.schnee, m.technik, m.wann === "gerade eben" ? "" : "war " + m.wann + " dort"];
+    var t = m.sorte === "hinweis" ? [m.was] : m.sorte === "angabe" ? [m.was, m.ort, m.mal > 1 && m.mal + "-mal genannt"] : [m.spur, m.schnee, m.technik, m.wann === "gerade eben" ? "" : "war " + m.wann + " dort"];
     return el("div", {class: "marken"}, t.filter(Boolean).map(function (x) { return el("span", {class: "marke"}, x); }));
   }
   function stand(m) {
@@ -73,6 +73,7 @@
   }
   function lage(m) {
     if (m.sorte === "hinweis") return "Hinweis „Angabe falsch?“, nur für dich sichtbar." + (m.kontakt ? " Eine Adresse für Rückfragen steht in der Mail." : "");
+    if (m.sorte === "angabe") return "Antwort auf „Weißt du das?“. Behalten zeigt den Wert nach dem nächsten Lauf des NAS auf der Seite.";
     if (!m.sichtbar) return "Zurzeit für Besucher ausgeblendet. Behalten zeigt sie wieder.";
     return m.text_wartet ? "Auswahl sichtbar, der Text wartet auf dich. Behalten zeigt ihn." : "Für alle Besucher sichtbar.";
   }
@@ -163,7 +164,7 @@
       el("p", {class: "wann"}, zeit(m.zeit)),
       el("h3", {}, vorn ? name(m) : m.name),
       marken(m), warnung(m),
-      el("p", {class: m.text ? "worte" : "worte fine"}, m.text || "Ohne Text."),
+      el("p", {class: m.text ? "worte" : "worte fine"}, m.text || (m.sorte === "angabe" ? "" : "Ohne Text.")),
       el("p", {class: "unten"}, lage(m)),
       vorn && el("span", {class: "stempel behalten", "aria-hidden": "true"}, "Behalten"),
       vorn && el("span", {class: "stempel loeschen", "aria-hidden": "true"}, "Löschen")
@@ -215,7 +216,7 @@
         return el("button", {type: "button", class: "btn", "data-filter": f[0], "aria-pressed": String(S.filter === f[0]), onclick: function () { S.filter = f[0]; zeichne(); }}, f[1] + " " + n);
       })),
       l.length ? el("ul", {class: "zeilen"}, l.map(zeile)) : el("p", {class: "fine"}, "Hier steht gerade nichts."),
-      el("p", {class: "fine"}, "Langläufer-Meldungen verschwinden nach " + S.tage + " von selbst, Hinweise nach " + S.hinweisTage + " Tagen. Gelöschtes lässt sich 24 Stunden lang zurückholen.")
+      el("p", {class: "fine"}, "Langläufer-Meldungen verschwinden nach " + S.tage + " von selbst, Hinweise und Antworten nach " + S.hinweisTage + " Tagen. Gelöschtes lässt sich 24 Stunden lang zurückholen.")
     ]);
   }
   function ansicht() { var h = location.hash.slice(1); return h === "besucher" || h === "push" ? h : "meldungen"; }

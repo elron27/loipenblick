@@ -23,6 +23,8 @@ from markupsafe import Markup
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen import angaben
+from loipen.generator import abo as abo_mod
 from loipen.generator import mithilfe as mithilfe_mod
 from loipen.generator import seiten as seiten_mod
 from loipen.generator.daten import baue, sichtbar
@@ -152,6 +154,10 @@ def erzeuge(
             g["pfad"] = g_pfad.get(g["slug"])
             for l in g["loipen"]:
                 l["pfad"] = l_pfad.get(l["id"])
+
+    if abo_dateien and "abo/angabe.php" in abo_dateien:  # M14: "Weißt du das?", nur wo der Betreiber bestaetigen kann
+        abo_dateien = {**abo_dateien, "abo/luecken.php": abo_mod.php_array(
+            angaben.fragen(daten["regionen"], abo_mod.ziele(session, Path(config_dir) if config_dir else CONFIG_DIR))).encode()}
 
     # B21: zuerst die Daten mit Inhalts-Hash, der Index (daten.json) verweist erst danach auf sie
     index = daten["index"]

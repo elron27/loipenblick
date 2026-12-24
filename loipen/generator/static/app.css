@@ -547,3 +547,9 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .mapw .legende{position:static;order:-1;width:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0;flex:none}
 .mapw .legende li{flex:none}
 }
+/* M14: "Weißt du das?" klein neben dem fehlenden Wert, die Tippflaeche ist trotzdem 44 px hoch */
+.wissen{display:block;position:relative;margin-top:4px;font-size:13px;text-align:left}.wissen::after{content:"";position:absolute;inset:-13px -10px}
+.wissenbox{padding:14px 16px}.kv .wissenbox{grid-column:1/-1}li.wissenbox{display:block}
+.wissenbox form{display:grid;gap:12px;justify-items:start}.wissenbox p{margin:0}.wissenbox .antwort:empty{display:none}
+.wissenbox .betrag{display:none;align-items:center;gap:8px;min-height:44px}.wissenbox .betrag.immer,.wissenbox .lm-seg:has(input[value=kostet]:checked) .betrag{display:inline-flex}
+.wissenbox .betrag input{position:static;opacity:1;width:5.5em;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);border-radius:12px;background:var(--glass);color:var(--ink);font:inherit;cursor:text}

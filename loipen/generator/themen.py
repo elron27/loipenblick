@@ -42,10 +42,15 @@ def _quellen(loipen: list[dict]) -> list[dict]:
     return [aus[n] for n in sorted(aus)]
 
 
+def _beleuchtet(l: dict) -> bool:
+    """Flutlicht laut Quelle; eine Angabe von Besuchern zaehlt hier nicht (M14 AK 4)."""
+    return bool(l.get("nachtloipe")) and ((l.get("felder_von") or {}).get("nachtloipe") or {}).get("art") != "besucher"
+
+
 def nachtloipen(daten: dict, schneetage: dict) -> dict | None:
     zeiten, je_land, alle = [], {}, []
     for region, g in _gebiete(daten):
-        treffer = [l for l in g["loipen"] if l.get("nachtloipe")]
+        treffer = [l for l in g["loipen"] if _beleuchtet(l)]
         for b in g.get("beleuchtet") or []:
             if b.get("zeiten"):
                 zeiten.append({"slug": g["slug"], "name": g["name"], "klein": b["name"], "rechts": b["zeiten"]})
@@ -75,7 +80,7 @@ def nachtloipen(daten: dict, schneetage: dict) -> dict | None:
             "spätestens gegen 21 oder 22 Uhr wieder aus.",
         ],
         "gruppen": gruppen, "klapptitel": "Alle beleuchteten Loipen", "quellen": _quellen(alle),
-        "gebiete": {g["slug"] for _, g in _gebiete(daten) if any(l.get("nachtloipe") for l in g["loipen"])},
+        "gebiete": {g["slug"] for _, g in _gebiete(daten) if any(_beleuchtet(l) for l in g["loipen"])},
     }
 
 
@@ -178,6 +183,8 @@ def _freie_parkplaetze(g: dict) -> tuple[list[dict], list[dict]]:
     hand, osm = {}, {}
     for p in [*(g.get("parkplaetze") or []), *(p for l in g["loipen"] for p in l.get("parken") or [])]:
         text = p.get("gebuehr_text") or ""
+        if (p.get("gebuehr_von") or {}).get("art") == "besucher":  # M14: hier steht nur, was eine Quelle nennt
+            continue
         if p.get("gebuehr_eur_tag") or not FREI.match(text or ("kostenlos" if p.get("gebuehr_eur_tag") == 0 else "")):
             continue
         schluessel = (p["name"], p["lat"], p["lon"])
@@ -199,7 +206,8 @@ def frei_parken(daten: dict, schneetage: dict) -> dict | None:
         if not hand and not osm:
             continue
         slugs.add(g["slug"])
-        gratis = (g.get("loipengebuehr") or {}).get("eur") == 0
+        gebuehr = g.get("loipengebuehr") or {}
+        gratis = gebuehr.get("eur") == 0 and gebuehr.get("art") != "besucher"
         ohne_gebuehr += gratis
         zeile = {"slug": g["slug"], "name": g["name"], "befahrbar": "Loipe auch ohne Gebühr" if gratis else None}
         if hand:

@@ -3,9 +3,10 @@
  * Betreiber-Bereich: Anmeldung, alle Meldungen von Besuchern (M11, E-49) und die Zahlen des Besucherzaehlers (M12, E-50).
  * Push an seine Geraete steht in _push.php (M13).
  *
- * Zwei Arten:
+ * Drei Arten:
  *   langlauf  Meldungen "Ich war heute da" (oeffentlich, _meldungen.php)
  *   hinweis   "Angabe falsch? Melden" (nur fuer den Betreiber, hinweise_besucher.php im Datenordner)
+ *   angabe    "Weißt du das?" bei einem fehlenden Wert (M14, angabe.php): erscheint erst, wenn der Betreiber sie behaelt
  *
  * Anmeldung ohne Cookie: Das Passwort ergibt ein signiertes Token (30 Tage), das die Seite im Browser des Betreibers
  * merkt und bei jeder Anfrage im POST-Rumpf mitschickt. Auf dem Webspace liegt nur ein PBKDF2-Wert des Passworts;
@@ -62,10 +63,10 @@ function pruefen_token_ok(string $token): bool
 
 // ---------------------------------------------------------------- Hinweise "Angabe falsch?"
 
-/** Wie meldungen_bearbeiten, fuer die Hinweise: nach 30 Tagen oder 24 h nach dem Loeschen weg. */
-function hinweise_bearbeiten(callable $aendern): mixed
+/** Wie meldungen_bearbeiten, fuer Hinweise und Angaben: nach 30 Tagen oder 24 h nach dem Loeschen weg. */
+function hinweise_bearbeiten(callable $aendern, string $datei = 'hinweise_besucher'): mixed
 {
-    return abo_datei('hinweise_besucher', function (array $zeilen) use ($aendern) {
+    return abo_datei($datei, function (array $zeilen) use ($aendern) {
         $liste = [];
         foreach ($zeilen as $z) {
             $h = json_decode($z, true);
@@ -91,6 +92,49 @@ function hinweis_merken(string $ziel, string $art, string $text, bool $kontakt):
     });
 }
 
+// ---------------------------------------------------------------- Angaben "Weißt du das?" (M14)
+
+const ANGABE_AUSWAHL = [
+    'schwierigkeit' => ['leicht' => 'leicht', 'mittel' => 'mittel', 'schwer' => 'schwer'],
+    'technik' => ['klassisch' => 'klassisch', 'skating' => 'Skating', 'beides' => 'klassisch und Skating'],
+    'rundkurs' => ['ja' => 'ja', 'nein' => 'nein'],
+    'nachtloipe' => ['ja' => 'ja', 'nein' => 'nein'],
+];
+const ANGABE_NAMEN = [
+    'schwierigkeit' => 'Schwierigkeit', 'technik' => 'Technik', 'rundkurs' => 'Rundkurs', 'nachtloipe' => 'Flutlicht',
+    'laenge_km' => 'Länge', 'parkgebuehr' => 'Parkgebühr', 'loipengebuehr' => 'Loipengebühr im ganzen Gebiet',
+];
+
+/** Wonach die Seite fragt: "l:12|parkgebuehr|47.63210,11.70120" -> "€|Parkplatz Kreuth", erzeugt vom NAS. */
+function angabe_luecken(): array
+{
+    static $l = null;
+    return $l ??= is_file(__DIR__ . '/luecken.php') ? require __DIR__ . '/luecken.php' : [];
+}
+
+/** "Parkgebühr: 5 € pro Tag" */
+function angabe_text(array $a): string
+{
+    $w = $a['wert'];
+    if (isset(ANGABE_AUSWAHL[$a['feld']])) {
+        $w = ANGABE_AUSWAHL[$a['feld']][$w] ?? $w;
+    } elseif ($w === 'kostet') {
+        $w = 'kostet etwas, Betrag unbekannt';
+    } elseif ($w !== 'kostenlos') {
+        $w = str_replace('.', ',', $a['feld'] === 'laenge_km' ? rtrim(rtrim($w, '0'), '.') . ' km'
+            : preg_replace('/\.00$/', '', $w) . ' ' . $a['einheit'] . ' pro Tag');
+    }
+    return ANGABE_NAMEN[$a['feld']] . ': ' . $w;
+}
+
+/** Was das NAS von einer Angabe bekommt, wenn der Betreiber sie bestaetigt oder das zuruecknimmt. */
+function angabe_ans_nas(array $a, bool $bestaetigt): void
+{
+    abo_warteschlange_anhaengen($bestaetigt
+        ? ['typ' => 'angabe_bestaetigt', 'zeit' => gmdate('c')] + array_intersect_key($a, array_flip(['id', 'ziel', 'gebiet', 'feld', 'ort', 'wert']))
+        : ['typ' => 'angabe_zurueck', 'id' => $a['id'], 'zeit' => gmdate('c')]);
+}
+
 // ---------------------------------------------------------------- Liste und Entscheidung
 
 /** Eintrag fuer die Uebersicht. Der Anschluss-Hash geht auch an den Betreiber nicht hinaus. */
@@ -103,6 +147,9 @@ function pruefen_eintrag(string $sorte, array $m): array
     ];
     if ($sorte === 'hinweis') {
         return $e + ['was' => MELDE_ARTEN[$m['art']] ?? '', 'kontakt' => !empty($m['kontakt'])];
+    }
+    if ($sorte === 'angabe') {
+        return $e + ['was' => angabe_text($m), 'ort' => $m['ort_name'], 'mal' => $m['mal']];
     }
     return $e + [
         'wann' => MELDUNG_WANN[$m['wann']] ?? '', 'spur' => MELDUNG_SPUR[$m['spur']] ?? '',
@@ -118,6 +165,7 @@ function pruefen_liste(): array
     $alle = array_merge(
         array_map(fn($m) => pruefen_eintrag('langlauf', $m), meldungen_bearbeiten(fn(array $l) => [null, $l])),
         array_map(fn($h) => pruefen_eintrag('hinweis', $h), hinweise_bearbeiten(fn(array $l) => [null, $l])),
+        array_map(fn($a) => pruefen_eintrag('angabe', $a), hinweise_bearbeiten(fn(array $l) => [null, $l], 'angaben_besucher')),
     );
     $offen = fn(array $e): bool => !$e['geprueft'] && !$e['geloescht'];
     usort($alle, fn($a, $b) => [$offen($b), $b['zeit']] <=> [$offen($a), $a['zeit']]);
@@ -174,7 +222,11 @@ function pruefen_ausfuehren(string $sorte, string $id, string $aktion, int $gese
         }
         return [null, null];
     };
-    $ergebnis = $sorte === 'hinweis' ? hinweise_bearbeiten($f) : meldungen_bearbeiten($f);
+    $ergebnis = match ($sorte) {
+        'hinweis' => hinweise_bearbeiten($f),
+        'angabe' => hinweise_bearbeiten($f, 'angaben_besucher'),
+        default => meldungen_bearbeiten($f),
+    };
     if (!is_array($ergebnis)) {
         return $ergebnis;
     }
@@ -182,6 +234,10 @@ function pruefen_ausfuehren(string $sorte, string $id, string $aktion, int $gese
     if ($sorte === 'langlauf' && empty($alt['weg']) !== empty($neu['weg'])) {  // M8 AK 3: zaehlt am NAS nicht mehr bzw. wieder
         abo_warteschlange_anhaengen(['typ' => empty($neu['weg']) ? 'langlauf_meldung_zurueck' : 'langlauf_meldung_entfernt',
                                      'id' => $id, 'zeit' => gmdate('c')]);
+    }
+    $gilt = fn(array $a): bool => !empty($a['geprueft']) && empty($a['weg']);
+    if ($sorte === 'angabe' && $gilt($alt) !== $gilt($neu)) {
+        angabe_ans_nas($neu, $gilt($neu));
     }
     return pruefen_eintrag($sorte, $neu);
 }

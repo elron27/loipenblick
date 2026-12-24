@@ -37,8 +37,9 @@ if ((abo_einstellungen()['meldungen_aktiv'] ?? '') === '1' && is_file(__DIR__ . 
     require_once __DIR__ . '/_pruefen.php';
     meldungen_bearbeiten(fn(array $l) => [null, null]);
     hinweise_bearbeiten(fn(array $l) => [null, null]);
+    hinweise_bearbeiten(fn(array $l) => [null, null], 'angaben_besucher');
 } else {  // Meldungen oder Uebersicht abgeschaltet: Texte von Besuchern bleiben trotzdem nicht liegen (M7 AK 1, M11 AK 4)
-    foreach (['langlauf_meldungen' => 14, 'hinweise_besucher' => 30] as $name => $tage) {
+    foreach (['langlauf_meldungen' => 14, 'hinweise_besucher' => 30, 'angaben_besucher' => 30] as $name => $tage) {
         abo_datei($name, function (array $zeilen) use ($tage) {
             $rest = array_values(array_filter($zeilen, function ($z) use ($tage) {
                 $m = json_decode($z, true);

@@ -16,8 +16,8 @@ from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
-from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
+from loipen import ableitung, angaben, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
+from loipen.models import BesucherAngabe, Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
 from loipen.wetter import gebiet_position, schnee_uebersicht
 
@@ -506,6 +506,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
     handfelder = loipenfelder.lade(config_dir)  # Pflichtfelder von Hand (config/loipenfelder/)
+    vom_besucher: dict[str, list[BesucherAngabe]] = {}  # M14: bestaetigte Angaben je Gebiet, aelteste zuerst
+    for a in session.scalars(select(BesucherAngabe).order_by(BesucherAngabe.bestaetigt_at, BesucherAngabe.id)):
+        vom_besucher.setdefault(a.gebiet, []).append(a)
     osm_strecken = osmstrecke.lade(config_dir)  # GPX-Plan C: OSM-Strecken ohne Namen, nach Lage und Laenge
     # D16: nach Land (Deutschland zuerst), Bundesland und Region geordnet
     for region in sorted(session.scalars(select(Region)),
@@ -664,7 +667,11 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))
                 loipenfelder.ergaenze(d, l.quelle.key, l.source_key, verlaeufe.get(str(l.id)), handfelder, g.slug)
+                besucher = vom_besucher.get(g.slug, [])
+                angaben.fuelle(d, besucher, region.land, ("technik",))  # vorher: daraus folgen Klassisch und Skating
                 ableitung.ableiten(d, verlaeufe.get(str(l.id)))  # D28: abgeleitete Pflichtfelder mit Kennzeichnung
+                angaben.fuelle(d, besucher, region.land)  # M14: nur, was auch die Berechnung offen laesst
+                angaben.kennzeichne_technik(d)
                 loipenfelder.belege_luecken(d)  # D28: Rest mit Quelle und Datum als "Quelle nennt keine Angabe"
                 loipen.append(d)
                 kennzahl[d["status"]] += 1
@@ -684,7 +691,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 "tourist_url": g.tourist_url,
                 "nur_test": test_gebiete.get(g.slug),  # B30 AK 5: Grund, nur in der Testversion gesetzt
                 "nachbarn": sorted(n.slug for n in g.nachbarn if n.slug not in gebiete_aus),
-                "loipengebuehr": {"eur": g.loipengebuehr_eur, "text": g.loipengebuehr_text, "url": g.loipengebuehr_url},
+                "loipengebuehr": angaben.loipengebuehr(
+                    {"eur": g.loipengebuehr_eur, "text": g.loipengebuehr_text, "url": g.loipengebuehr_url},
+                    vom_besucher.get(g.slug, []), region.land),
                 "parkplaetze": [
                     {"name": p.name, "lat": p.lat, "lon": p.lon, "gebuehr_eur_tag": p.gebuehr_eur_tag,
                      "gebuehr_text": None if p.gebuehr_text == "unbekannt" else p.gebuehr_text, "url": p.quelle_url, "geschaetzt": p.koordinate_geschaetzt}

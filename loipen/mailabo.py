@@ -28,8 +28,9 @@ import httpx
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from loipen import angaben
 from loipen.ereignisse import ARTEN, Ereignis
-from loipen.models import Abonnent, LanglaufMeldung, utcnow
+from loipen.models import Abonnent, BesucherAngabe, LanglaufMeldung, utcnow
 
 log = logging.getLogger("loipen.mailabo")
 
@@ -171,6 +172,18 @@ def uebernimm(session: Session, eintraege: list[dict]) -> Abgleich:
             if m is not None:
                 m.entfernt = typ == "langlauf_meldung_entfernt"  # M8 AK 3; zurueck: Loeschen in der Uebersicht zurueckgenommen
                 session.flush()
+        elif typ == "angabe_bestaetigt":  # M14
+            if not _angabe_gueltig(e):
+                log.warning("Angabe eines Besuchers ungueltig, uebersprungen")
+                continue
+            session.merge(BesucherAngabe(id=e["id"], ziel=e["ziel"], gebiet=e["gebiet"], feld=e["feld"], ort=e["ort"],
+                                         wert=e["wert"], bestaetigt_at=_zeit(e.get("zeit"))))
+            session.flush()
+        elif typ == "angabe_zurueck":
+            angabe = session.get(BesucherAngabe, str(e.get("id", "")))
+            if angabe is not None:
+                session.delete(angabe)
+                session.flush()
     return ergebnis
 
 
@@ -182,11 +195,21 @@ LANGLAUF_WERTE = {
 }
 
 
-def _langlauf_gueltig(e: dict) -> bool:
+def _ziel_gueltig(e: dict) -> bool:
     return (
         isinstance(e.get("id"), str) and len(e["id"]) == 16 and all(c in "0123456789abcdef" for c in e["id"])
         and isinstance(e.get("ziel"), str) and e["ziel"][:2] in ("l:", "g:") and len(e["ziel"]) <= 40
         and isinstance(e.get("gebiet"), str) and 0 < len(e["gebiet"]) <= 80
+    )
+
+
+def _angabe_gueltig(e: dict) -> bool:
+    return _ziel_gueltig(e) and angaben.gueltig(e.get("feld"), e.get("wert"), e.get("ort"))
+
+
+def _langlauf_gueltig(e: dict) -> bool:
+    return (
+        _ziel_gueltig(e)
         and all(e.get(k) in werte for k, werte in LANGLAUF_WERTE.items())
     )
 
