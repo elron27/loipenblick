@@ -192,6 +192,17 @@ def _betrieb(b: Bericht, betrieb: dict | None) -> None:
     for f in (betrieb.get("fehler") or [])[:10]:
         b.befunde.append(Befund("info", f"Worker {f.get('stufe')}: {f.get('logger')} {f.get('klasse') or ''} "
                                         f"{f.get('code') or ''} {f.get('stelle') or ''} (x{f.get('anzahl')})".replace("  ", " ")))
+    wege = betrieb.get("meldewege") or {}
+    if wege and not (wege.get("push") or wege.get("mail")):
+        b.befunde.append(Befund("gelb", "Das NAS kann keine Störung melden: weder Push noch Mail eingerichtet"))
+    for weg, name in (("push", "Push"), ("mail", "Mail")):
+        if wege.get(f"test_{weg}") is False:
+            b.befunde.append(Befund("gelb", f"Testmeldung per {name} vom NAS ist fehlgeschlagen"))
+    if wege.get("abo") and not wege.get("mail"):
+        b.befunde.append(Befund("gelb", "Mail-Abo ist an, aber das NAS hat keinen Mailversand (LOIPEN_SMTP_*)"))
+    abo = betrieb.get("abo_vorher") or {}
+    if wege.get("abo") and abo.get("ok") is False:
+        b.befunde.append(Befund("gelb", f"Mail-Abo: Abgleich oder Versand am {abo.get('zeit')} fehlgeschlagen"))
     up = betrieb.get("upload_vorher") or {}
     if up and up.get("ok") is False:
         ursache = " ".join(str(x) for x in (up.get("klasse"), up.get("code")) if x) or "Ursache nur im NAS-Log"

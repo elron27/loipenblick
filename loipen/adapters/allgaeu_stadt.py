@@ -98,6 +98,7 @@ class LeutkirchAdapter:
             d.technik = technik
             d.startpunkt = ortsteil or None
             d.quelle_aktualisiert_at = gespurt_am
+            d.stand_ist_spurung = True
             km = re.search(r"([\d,.]+)\s*Ki\s*lo\s*meter|([\d,.]+)\s*km", name.replace(" ", " "))
             d.laenge_km = parse_zahl(next(g for g in km.groups() if g)) if km else None
             if gespurt_am is None:

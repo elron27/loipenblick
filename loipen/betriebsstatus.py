@@ -116,7 +116,8 @@ def _hart_beendet(log_dir: Path | None) -> list[str]:
 
 
 def schreibe(site_dir, backup_dir, beginn: datetime, ende: datetime, quellen_fehler: int,
-             version: str | None = None, log_dir=None, sammler: FehlerSammler | None = None) -> None:
+             version: str | None = None, log_dir=None, sammler: FehlerSammler | None = None,
+             meldewege: dict | None = None, abo_vorher: dict | None = None) -> None:
     """Schreibt betrieb.json in den Seitenordner. ``upload`` ist der Upload des vorigen Laufs, weil dieser
     Lauf erst nach dem Schreiben hochlaedt. Ein Fehler hier darf den Lauf nie stoppen."""
     try:
@@ -129,6 +130,8 @@ def schreibe(site_dir, backup_dir, beginn: datetime, ende: datetime, quellen_feh
             "hart_beendet": _hart_beendet(log_dir or Path(backup_dir) / "logs"),
             "phasen_s": dict(sammler.phasen) if sammler else {},
             "fehler": list(sammler.eintraege.values()) if sammler else [],
+            "meldewege": meldewege,  # B38: nur Wahrheitswerte je Weg
+            "abo_vorher": abo_vorher,  # Abgleich und Versand des vorigen Laufs
         }
         Path(site_dir).mkdir(parents=True, exist_ok=True)
         (Path(site_dir) / DATEI).write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")

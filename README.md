@@ -83,6 +83,16 @@ Liefert eine Quelle eine Woche lang stabil weniger, gilt das als neuer Normalwer
 Block `waechter` in `config/sources.yaml`, je Quelle überschreibbar, z. B. `waechter: {aus: true}`.
 Die Mail sagt auch, was zu tun ist: Schnappschuss holen, Fixture-Test, dann Adapter reparieren.
 
+**Ausfall-Wache (B37).** Steht das NAS selbst, kann es nichts melden. Deshalb prüft der GitHub-Workflow
+`ausfallwache.yml` von November bis April zweimal je Stunde (GitHub startet geplante Läufe auch später) die
+öffentliche `daten.json`: Seite erreichbar, Stand höchstens drei Stunden alt, keine wichtige Quelle (ab 30
+Loipen) mit Wächter-Alarm oder ohne Erfolg seit 30 Stunden. Bei einem Problem legt er ein Issue mit dem Label
+`ausfall` an und erwähnt den Besitzer, was eine GitHub-Mail auslöst; bei Besserung schließt er es wieder.
+Testen: Workflow von Hand mit `test` starten.
+
+**Testmeldung (B38).** Nach dem Start schickt der Worker je eingerichtetem Weg (Push, Mail) einmal eine
+Testmeldung, erneut nur nach geänderten Werten oder einem Fehlschlag. `betrieb.json` nennt je Weg nur Ja/Nein.
+
 **Push (N1, N4).** In `.env` `LOIPEN_NTFY_URL=https://ntfy.sh/<geheimes-thema>` setzen (Thema wie ein
 Passwort wählen, in der ntfy-App abonnieren). Wer wofür benachrichtigt wird, steht in `config/abos.yaml`:
 Abos auf Loipen, Gebiete oder Regionen mit den Ereignissen `oeffnet`, `frisch_gespurt`, `schliesst`.

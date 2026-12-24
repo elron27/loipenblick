@@ -190,6 +190,7 @@ class TourinfraAdapter:
                 datum = (e.get(feld) or "").strip()
                 if re.search(r"\d", datum):
                     d.quelle_aktualisiert_at = parse_datum(datum)
+                    d.stand_ist_spurung = feld == "praep_datum"
                     if d.quelle_aktualisiert_at is None:
                         ergebnis.warnungen.append(f"{name}: Datum {datum!r} nicht lesbar")
                     break
