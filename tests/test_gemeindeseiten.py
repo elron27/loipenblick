@@ -97,6 +97,8 @@ def test_p86_bis_p90_umgebaute_seite_gibt_warnung_und_unvollstaendigen_lauf(key)
     ("Die Loipe ist kaum befahrbar", FRAGLICH, False), ("Die Loipe ist nirgends gespurt", FRAGLICH, False),
     ("Die Loipe ist morgen geöffnet", FRAGLICH, False), ("Der Loipenbetrieb ist möglich.", OFFEN, True),
     ("Der Loipenbetrieb ist eingeschränkt möglich.", ENG, True), ("Die Loipen sind wieder sehr gut gespurt.", OFFEN, True),
+    ("Der Loipenbetrieb ist möglich ab Freitag", FRAGLICH, False), ("Die Loipe ist möglich, sowie Schnee fällt", FRAGLICH, False),
+    ("Die Loipe ist gespurt, die Nutzung wird aber nicht empfohlen", FRAGLICH, False), ("Die Loipe ist befahrbar ab Parkplatz", OFFEN, True),
     ("gespurt am 19.12., inzwischen abgetaut", FRAGLICH, False), ("gespurt am 19.12. kein Schnee mehr", FRAGLICH, False),
     ("gespurt am 19.12., mit Kunstschnee beschneit", OFFEN, True), ("gespurt am 19.12. beleuchtet bis 20:00 Uhr", OFFEN, True),
     ("Wunderpiste", FRAGLICH, False)])
