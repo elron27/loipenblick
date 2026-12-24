@@ -2,7 +2,7 @@
 
 from loipen.adapters.allgaeu_stadt import KemptenAdapter, LeutkirchAdapter
 from loipen.adapters.allgaeu_orte import FuessenAdapter, IntermapsListeAdapter, KleinwalsertalAdapter, TraminoBoxAdapter
-from loipen.adapters.westallgaeu import BregenzerwaldBerichtAdapter, ScheideggAdapter
+from loipen.adapters.westallgaeu import BregenzerwaldBerichtAdapter, OberreuteAdapter, ScheideggAdapter
 from loipen.adapters.alb import SphaereAlbAdapter
 from loipen.adapters.aschau import AschauAdapter
 from loipen.adapters.chiemgau_web import ChiemgauWebAdapter
@@ -83,7 +83,7 @@ ADAPTERS: dict[str, Adapter] = {
     "kleinwalsertal": KleinwalsertalAdapter(), "fuessen": FuessenAdapter(), "intermaps_liste": IntermapsListeAdapter(),
     # Allgaeu-Nachtrag 30.11.2026: Staedte Kempten und Leutkirch (nur Test)
     "kempten": KemptenAdapter(), "leutkirch": LeutkirchAdapter(),
-    "scheidegg": ScheideggAdapter(), "bregenzerwald_bericht": BregenzerwaldBerichtAdapter(),
+    "scheidegg": ScheideggAdapter(), "bregenzerwald_bericht": BregenzerwaldBerichtAdapter(), "oberreute": OberreuteAdapter(),
     # P45: Oberland (Alpenwelt Karwendel, Kochel/Walchensee), nur Test
     "alpenwelt_karwendel": AlpenweltKarwendelAdapter(), "zwei_seen_land": ZweiSeenLandAdapter(), "lenggries": LenggriesAdapter(),
     # P49/P50: Nordschwarzwald und Schwaebische Alb (nur Test)

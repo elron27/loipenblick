@@ -21,7 +21,8 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  # Allgaeu-Nachtrag 30.11.2026
                  "kempten": "2026-11-30", "leutkirch": "2026-11-30",
                  # P71 (24.12.2026)
-                 "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24"}
+                 "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24",
+                 "oberreute": "2026-12-24"}
 
 
 class FixtureFetcher:
