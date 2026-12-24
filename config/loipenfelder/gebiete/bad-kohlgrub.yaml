@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 24.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.694411, 11.003257]], text: 'kostenpflichtig von 8 bis 18 Uhr, Betrag unbekannt', url: 'https://www.zugspitz-region.de/poi/parkplatz-kirmesauer-strasse-bad-bayersoien', geprueft_am: '2026-12-24'}

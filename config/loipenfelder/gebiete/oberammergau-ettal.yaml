@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 24.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer_lage: [[47.569857, 11.075299], [47.570272, 11.021919]], text: '4 Stunden 3 €, Tagesticket 6 €', url: 'https://www.gemeinde-ettal.de/leben-in-saulgrub/mobilitaet-in-saulgrub/parkplaetze', geprueft_am: '2026-12-24'}

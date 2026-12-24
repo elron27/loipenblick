@@ -2,6 +2,9 @@
 # Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
 # Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Geigelstein', 'Hainbach'], text: 'Tageskarte 5 €, Saisonkarte (Dezember bis April) 30 €', url: 'https://www.aschau.de/langlauf', geprueft_am: '2026-12-24'}
 quellen:
   sachrang:
     # aschau.de/langlauf: Rundkurs Sachrang (klassisch und Skating), beleuchtete Loipe (Di bis Fr 17:30 bis 21 Uhr),

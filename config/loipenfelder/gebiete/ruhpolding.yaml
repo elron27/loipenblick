@@ -1,0 +1,4 @@
+# Parkgebühr, nachgelesen am 24.12.2026.
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Mittersee'], text: 'bis 31.12.2026 Tagesticket 5 €, danach 7 € (4 Stunden 5 €)', url: 'https://www.ruhpolding-rathaus.de/wanderparkplaetze', geprueft_am: '2026-12-24'}

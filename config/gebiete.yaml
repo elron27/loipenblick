@@ -823,13 +823,13 @@ gebiete:
   - name: Parkplatz Chiemgau Arena (Start Fritz-Fischer-Loipe)
     lat: 47.715987
     lon: 12.6433
-    gebuehr_text: gebührenpflichtig (Betrag unbekannt)
-    url: https://www.chiemsee-chiemgau.info/fritz-fischer-loipe
+    gebuehr_text: bis 31.12.2026 Tagesticket 9 €, danach 7 € (4 Stunden 5 €)
+    url: https://www.ruhpolding-rathaus.de/wanderparkplaetze
     koordinate_geschaetzt: true
   parkplaetze_ohne_koordinate:
   - name: Parkplatz Seehaus (Drei-Seen-Loipe)
-    gebuehr_text: gebührenpflichtig (Betrag unbekannt)
-    url: https://www.chiemsee-chiemgau.info/drei-seen-loipe-1
+    gebuehr_text: bis 31.12.2026 Tagesticket 9 €, danach 7 € (4 Stunden 5 €)
+    url: https://www.ruhpolding-rathaus.de/wanderparkplaetze
   haltestellen:
   - name: Chiemgau Arena
     art: Bus
@@ -975,8 +975,8 @@ gebiete:
   - name: Parkplatz Baumgarten, Mühlau (Start Andi-Birnbacher-Loipe, Mettenham-Runde)
     lat: 47.7235733114
     lon: 12.4050632283
-    gebuehr_text: überwiegend gebührenpflichtig (Sammelangabe für Schlechinger Parkplätze), Betrag unbekannt
-    url: https://www.chiemsee-chiemgau.info/spitzberg-loipe
+    gebuehr_text: Tagesticket 5 €
+    url: https://www.schleching.de/orte/parkplaetze/
     koordinate_geschaetzt: true
   parkplaetze_ohne_koordinate:
   - name: 'weitere laut Quelle: Parkplatz Schule/Tourist-Information, Parkplatz Sportplatz, Geigelsteinparkplatz, Parkplatz an der Achenbrücke'

@@ -2,6 +2,10 @@
 # Fuellt nur Luecken; was die Quelle liefert, gilt weiter. Jede Angabe nennt Beleg-Seite und Pruefdatum.
 # Uebernommen aus config/loipenfelder/oberbayern-ost.yaml (10.12.2026).
 # Offene Luecken: docs/pflichtfelder-oberbayern-ost.md
+gebiet:
+  parkgebuehr:
+    - {gilt_fuer: ['Talstation Geigelstein'], text: 'Tagesticket 5 €', url: 'https://www.schleching.de/ort/parkplatz-ettenhausen/', geprueft_am: '2026-12-24'}
+    - {gilt_fuer: ['Parkplatz am Baumgarten'], text: 'Tagesticket 5 €', url: 'https://www.schleching.de/orte/parkplaetze/', geprueft_am: '2026-12-24'}
 quellen:
   chiemgau:
     '118339':
