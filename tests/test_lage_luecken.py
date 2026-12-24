@@ -8,8 +8,10 @@ from zoneinfo import ZoneInfo
 
 import pytest
 import yaml
+from sqlalchemy import select
 
 from loipen import generator, osmstrecke
+from loipen.details import lade_stammdaten
 from loipen.lage_seite import start_von_seite
 from loipen.models import Gebiet, Loipe, Quelle, Region
 from scripts.lage_luecken import passt, suchname, wahl
@@ -53,6 +55,9 @@ def test_suchname_und_zuordnung_nur_bei_passendem_namen_ort_und_laenge():
     andere = {**nah, "id": "relation/4", "namen": ["Grosse Runde Elbach"]}
     assert passt(z, nah) == 1.0
     assert passt(z, weit) is None and passt(z, lang) is None and passt(z, andere) is None
+    mit_start = {**z, "lat": 47.80, "lon": 11.95}  # bekannter Start 9 km von der Route: nicht zuordnen
+    assert passt(mit_start, nah) is None
+    assert passt({**z, "lat": 47.721, "lon": 11.951}, nah) == 1.0
     assert wahl(z, [weit, lang, andere, nah])["id"] == "relation/1"
     assert wahl(z, [weit, lang, andere]) is None
 
@@ -99,9 +104,13 @@ def test_osm_strecke_mit_namen_gibt_start_und_name(session, tmp_path):
 def test_loipe_it_lage_nur_auf_der_testseite(session, tmp_path):
     _gebiet(session)
     konf = tmp_path / "config"
-    (konf / "stammdaten").mkdir(parents=True)
-    (konf / "stammdaten" / "loipe-it-lage.yaml").write_text(yaml.safe_dump({"quellen": {"portal": {"a": {
+    (konf / "lage-loipe-it").mkdir(parents=True)
+    (konf / "stammdaten").mkdir()
+    (konf / "lage-loipe-it" / "lage.yaml").write_text(yaml.safe_dump({"quellen": {"portal": {"a": {
         "lat": 47.55, "lon": 11.55, "url": "https://loipe.it/de/trails/1", "geprueft_am": "2026-12-24"}}}}), encoding="utf-8")
+    lade_stammdaten(session, konf / "stammdaten")  # der Loader darf die Lage nicht in die Datenbank schreiben
+    session.expire_all()
+    assert session.scalars(select(Loipe).where(Loipe.lat.is_not(None))).first() is None
     generator.erzeuge(session, tmp_path / "test", JETZT, config_dir=konf)
     generator.erzeuge(session, tmp_path / "oeffentlich", JETZT, config_dir=konf, oeffentlich=True)
     test, _ = _loipen(tmp_path / "test")["Loipe a"]
@@ -109,3 +118,31 @@ def test_loipe_it_lage_nur_auf_der_testseite(session, tmp_path):
     oeff, _ = _loipen(tmp_path / "oeffentlich")["Loipe a"]
     assert oeff["lat"] is None and oeff.get("lage_von") is None
     assert "loipe.it" not in json.dumps(oeff)
+
+
+@pytest.mark.req("D28", ak=12)
+def test_bereinige_laesst_eine_route_nur_der_besten_loipe(tmp_path, monkeypatch):
+    import scripts.lage_luecken as ll
+
+    def zeile(key, name, laenge):
+        return {"quelle_key": "q", "source_key": key, "name": name, "gebiet_name": "Ort", "gebiet_lat": 47.0, "gebiet_lon": 11.0,
+                "lat": None, "lon": None, "laenge_km": laenge, "hat_strecke": False}
+
+    zeilen = [zeile("a", "Ort Schleife Arzbach", 15.0), zeile("b", "Ort Schleife", 9.3),
+              zeile("c", "Ort Hochmoorloipe Classic", 5.0), zeile("d", "Ort Hochmoorloipe Skating", 5.0)]
+    luecken = tmp_path / "l.json"
+    luecken.write_text(json.dumps(zeilen), encoding="utf-8")
+    linien = [[[47.0, 11.0], [47.01, 11.01]]]
+    ziel = tmp_path / "config" / "stammdaten" / osmstrecke.DATEI
+    ziel.parent.mkdir(parents=True)
+    eintrag = lambda name, km, osm_id: {"linien": linien, "osm": [osm_id], "laenge_km": km, "name": name, "geprueft_am": "x"}  # noqa: E731
+    ziel.write_text(json.dumps({"strecken": {"q": {
+        "a": eintrag("Ort Schleife Arzbach", 14.6, "relation/1"), "b": eintrag("Ort Schleife Arzbach", 14.6, "relation/1"),
+        "c": eintrag("Ort Hochmoorloipe", 5.2, "relation/2"), "d": eintrag("Ort Hochmoorloipe", 5.2, "relation/2")}}}), encoding="utf-8")
+    monkeypatch.setattr(ll, "ROOT", tmp_path)
+    class Args:  # noqa: E301
+        pass
+    Args.luecken = str(luecken)
+    ll.bereinige_schritt(Args)
+    rest = json.loads(ziel.read_text(encoding="utf-8"))["strecken"]["q"]
+    assert set(rest) == {"a", "c", "d"}  # b: Route gehoert zu "Arzbach"; Classic/Skating derselben Loipe teilen sich eine Route

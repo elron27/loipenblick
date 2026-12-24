@@ -15,13 +15,16 @@ Drei Schritte, jeder wiederholbar. Reihenfolge laut Stefan (24.12.2026): erst Op
         Loipen ohne Lage, deren Quelle eine eigene Detailseite je Loipe hat: Startpunkt aus der Seite (loipen/lage_seite.py).
         Schreibt config/stammdaten/betreiber-lage.yaml.
 
-    python scripts/lage_luecken.py loipe-it --luecken .lage/luecken.json
-        Nur fuer Loipen, die weder Lage noch Strecke haben (siehe lage_loipe_it.py).
+    python scripts/lage_luecken.py bereinige --luecken .lage/luecken.json
+        Prueft die Eintraege in osm-strecken.json erneut mit den Regeln unten und entfernt, was nicht besteht.
+
+loipe.it: scripts/lage_loipe_it.py (eigener Schritt, nur Testseite).
 """
 
 import argparse
 import json
 import logging
+import math
 import re
 import sys
 from datetime import date
@@ -35,6 +38,7 @@ from loipen import osm, osmstrecke  # noqa: E402
 
 log = logging.getLogger("lage_luecken")
 UA = "Loipenblick/1.0 (Abgleich fehlender Lagen)"
+LAENGE_FAKTOR = 1.4  # enger als im Generator (2): Teilstrecken und Doppelschleifen nicht zuordnen
 GEBIET_KM = 12.0  # etwas weiter als beim Abgleich in der Seite (8 km): die Gebietsmitte ist nur eine Naeherung
 SUCHE = f"{osm.WMT}/list/search?query={{q}}&limit=15"
 DETAILS = f"{osm.WMT}/details/relation/{{id}}"
@@ -47,7 +51,7 @@ def luecken_aus_seite(seite: Path) -> list[dict]:
     from loipen.models import Loipe
 
     with session_scope() as s:
-        schluessel = {l.id: (l.quelle.key, str(l.source_key)) for l in s.scalars(select(Loipe))}
+        schluessel = {l.id: (l.quelle.key, str(l.source_key), l.source_url) for l in s.scalars(select(Loipe))}
     index = json.loads((seite / "daten.json").read_text(encoding="utf-8"))
     zeilen = []
     for r in index["regionen"]:
@@ -57,11 +61,11 @@ def luecken_aus_seite(seite: Path) -> list[dict]:
             for l in g["loipen"]:
                 if l["lat"] is not None and str(l["id"]) in strecken:
                     continue
-                q, k = schluessel[l["id"]]
+                q, k, url = schluessel[l["id"]]
                 zeilen.append({"id": l["id"], "region": r["slug"], "gebiet": g["slug"], "gebiet_name": g["name"],
                                "gebiet_lat": g["lat"], "gebiet_lon": g["lon"], "name": l["name"], "laenge_km": l.get("laenge_km"),
                                "lat": l["lat"], "lon": l["lon"], "hat_strecke": str(l["id"]) in strecken,
-                               "quelle_key": q, "source_key": k, "quelle": (l.get("quelle") or {}).get("name")})
+                               "quelle_key": q, "source_key": k, "source_url": url, "quelle": (l.get("quelle") or {}).get("name")})
     return zeilen
 
 
@@ -69,7 +73,7 @@ def suchname(name: str) -> str:
     """Loipenname ohne Laengen, Technik-Zusaetze und Klammern fuer die Namenssuche."""
     n = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", name)
     n = re.sub(r"\d+(?:[,.]\d+)?\s*km\b", " ", n, flags=re.I)
-    n = re.sub(r"\b(klassisch|skating|skatingloipe|nachtloipe)\b", " ", n, flags=re.I)
+    n = re.sub(r"\b(klassisch|skating|skatingloipe|nachtloipe|classic|skate|freistil|cl|sk)\b", " ", n, flags=re.I)
     return re.sub(r"\s+", " ", n).strip(" -–:,")
 
 
@@ -78,11 +82,14 @@ def passt(zeile: dict, route: dict) -> float | None:
     wert = osm.name_wert(zeile["name"], route["namen"], zeile["gebiet_name"])
     if wert < osm.NAME_MIN or zeile["gebiet_lat"] is None:
         return None
-    if osm._abstand_zur_linie((zeile["gebiet_lat"], zeile["gebiet_lon"]), route["linien"]) > GEBIET_KM:
+    if zeile.get("lat") is not None:  # bekannte Startlage: wie osm.strecke_fuer hoechstens 1,5 km
+        if osm._abstand_zur_linie((zeile["lat"], zeile["lon"]), route["linien"]) > osm.STRECKE_NAH_KM:
+            return None
+    elif osm._abstand_zur_linie((zeile["gebiet_lat"], zeile["gebiet_lon"]), route["linien"]) > GEBIET_KM:
         return None
     if zeile.get("laenge_km") and route["laenge_km"]:
         v = route["laenge_km"] / zeile["laenge_km"]
-        if not 1 / osm.LAENGE_FAKTOR <= v <= osm.LAENGE_FAKTOR:
+        if not 1 / LAENGE_FAKTOR <= v <= LAENGE_FAKTOR:
             return None
     return wert
 
@@ -147,6 +154,41 @@ def osm_schritt(args) -> int:
             ziel.write_text(json.dumps(bestand, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     ziel.write_text(json.dumps(bestand, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{versucht} Loipen gesucht, {neu} Strecken zugeordnet")
+    return 0
+
+
+def bereinige_schritt(args) -> int:
+    """Wendet passt() auf bestehende Eintraege an und laesst eine Route nur der best passenden Loipe je Quelle
+    (Klassisch/Skating derselben Loipe teilen sich eine Route)."""
+    zeilen = {(z["quelle_key"], z["source_key"]): z for z in json.loads(Path(args.luecken).read_text(encoding="utf-8"))}
+    ziel = ROOT / "config" / "stammdaten" / osmstrecke.DATEI
+    bestand = json.loads(ziel.read_text(encoding="utf-8"))
+    bewertet: dict[tuple[str, str], list] = {}
+    entfernt = 0
+    for q, eintraege in bestand["strecken"].items():
+        for k in list(eintraege):
+            z, e = zeilen.get((q, k)), eintraege[k]
+            if z is None or not e.get("name"):
+                continue  # Altbestand (ohne Namen) bleibt
+            route = {"namen": [e["name"]], "linien": e["linien"], "laenge_km": e["laenge_km"]}
+            wert = passt(z, route)
+            if wert is None:
+                del eintraege[k]
+                entfernt += 1
+                log.info("entfernt: %s (%s)", z["name"], e["name"])
+                continue
+            abw = abs(math.log(e["laenge_km"] / z["laenge_km"])) if z.get("laenge_km") and e["laenge_km"] else 0.0
+            bewertet.setdefault((q, e["osm"][0]), []).append((-wert, abw, suchname(z["name"]).lower(), k))
+    for (q, _), liste in bewertet.items():
+        if len({x[2] for x in liste}) > 1:
+            liste.sort()
+            for x in liste:
+                if x[2] != liste[0][2]:
+                    del bestand["strecken"][q][x[3]]
+                    entfernt += 1
+                    log.info("entfernt (Route schon besser vergeben): %s", x[3])
+    ziel.write_text(json.dumps(bestand, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{entfernt} Eintraege entfernt")
     return 0
 
 
@@ -222,7 +264,11 @@ def main() -> int:
     c.add_argument("--luecken", required=True)
     c.add_argument("--abstand", type=float, default=3.0)
     c.add_argument("--umkreis-km", type=float, default=30.0)
+    d = sub.add_parser("bereinige")
+    d.add_argument("--luecken", required=True)
     args = ap.parse_args()
+    if args.cmd == "bereinige":
+        return bereinige_schritt(args)
     if args.cmd == "betreiber":
         return betreiber_schritt(args)
     if args.cmd == "luecken":
