@@ -29,6 +29,8 @@ def lauf(key: str, ersetze: dict | None = None):
 def seite(key: str, name: str) -> str:
     return (FixtureFetcher(key, quelle(key)["base_url"])._lies(quelle(key)["base_url"] + "/" + name)).decode("utf-8")
 
+WALD = {"hittisau", "sulzberg-vorarlberg", "au-schoppernau", "boedele", "bezau", "hochhaederich", "sibratsgfaell", "bizau"}
+
 
 @pytest.mark.req("P71", ak=1)
 def test_p71_scheidegg_liest_drei_loipen_mit_zustand_technik_und_stand():
@@ -58,7 +60,11 @@ def test_p71_bregenzerwald_bericht_liefert_je_ort_einen_eintrag():
     e = lauf("bregenzerwald-loipenbericht")
     assert e.vollstaendig and e.warnungen == []
     nach = {d.gebiet_slug: d for d in e.loipen}
-    assert set(nach) == {"hittisau", "sulzberg-vorarlberg"}
+    assert set(nach) == WALD | {"warth"}
+    warth, au = nach["warth"], nach["au-schoppernau"]
+    assert (warth.status, warth.gespurt_klassisch_km, warth.gespurt_skating_km, warth.gespurt_gesamt_km) == (Status.OFFEN, 5.8, 11.5, 11.5)
+    assert (au.status, au.gespurt_gesamt_km, au.technik) == (Status.OFFEN, 2.0, Technik.BEIDES)
+    assert {o for o, d in nach.items() if d.status == Status.UNBEKANNT} == {"sulzberg-vorarlberg", "boedele", "bezau"}
     hittisau, sulzberg = nach["hittisau"], nach["sulzberg-vorarlberg"]
     assert (hittisau.status, hittisau.gespurt_klassisch_km, hittisau.gespurt_skating_km) == (Status.GESCHLOSSEN, 0.0, 0.0)
     assert (sulzberg.status, sulzberg.gespurt_klassisch_km) == (Status.UNBEKANNT, None)
@@ -81,11 +87,12 @@ def test_p71_gespurte_kilometer_sind_offen_und_fehlender_ort_gibt_warnung():
 
 @pytest.mark.req("P71", ak=3)
 def test_p71_quellen_sind_nur_test_gebiete_stehen_in_der_region():
-    for key, gebiete in (("scheidegg", {"scheidegg"}), ("bregenzerwald-loipenbericht", {"hittisau", "sulzberg-vorarlberg"})):
+    for key, gebiete in (("scheidegg", {"scheidegg"}), ("bregenzerwald-loipenbericht", WALD)):
         q = quelle(key)
         assert q["nutzung"]["erlaubnis"] == "nur_test" and set(q["schliesst"]) == gebiete
     assert quelle("bregenzerwald-loipenbericht")["config"]["offen_beleg"] == "pflicht"
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert {regionen[o] for o in WALD} == {"bregenzerwald"}
     assert (regionen["scheidegg"], regionen["hittisau"], regionen["sulzberg-vorarlberg"]) == ("westallgaeu", "bregenzerwald", "bregenzerwald")
 
 

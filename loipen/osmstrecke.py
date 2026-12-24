@@ -22,6 +22,7 @@ LAENGE_UNTEN = 0.8     # Komponente mindestens so lang wie 80 % der genannten L�
 LAENGE_OBEN = 1.25     # und höchstens 125 %
 RASTER = 1e-4          # Berührpunkte auf ~10 m gerastert
 DATEI = "osm-strecken.json"
+DATEI_ALPEN = "osm-strecken-alpen.json"  # P85: Netze der Quelle osm-lage-alpen (scripts/osm_netze_alpen.py)
 HINWEIS = "laut OpenStreetMap, nach Lage und Länge zugeordnet (ohne Namen)"
 
 
@@ -96,9 +97,11 @@ def eintrag(netz: dict, max_punkte: int = 150) -> dict:
 
 
 def lade(config_dir: Path) -> dict[tuple[str, str], dict]:
-    """{(Quelle, source_key): Eintrag} aus config/stammdaten/osm-strecken.json."""
-    datei = Path(config_dir) / "stammdaten" / DATEI
-    if not datei.exists():
-        return {}
-    d = json.loads(datei.read_text(encoding="utf-8"))
-    return {(q, str(k)): e for q, eintraege in (d.get("strecken") or {}).items() for k, e in eintraege.items()}
+    """{(Quelle, source_key): Eintrag} aus config/stammdaten/osm-strecken.json und osm-strecken-alpen.json."""
+    ergebnis = {}
+    for name in (DATEI, DATEI_ALPEN):
+        datei = Path(config_dir) / "stammdaten" / name
+        if datei.exists():
+            strecken = json.loads(datei.read_text(encoding="utf-8")).get("strecken") or {}
+            ergebnis |= {(q, str(k)): e for q, eintraege in strecken.items() for k, e in eintraege.items()}
+    return ergebnis

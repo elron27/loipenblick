@@ -50,6 +50,9 @@ class LoipenDaten:
     # Streckenverlauf als Liste von (lat, lon), falls die Quelle ihn liefert
     verlauf: list[tuple[float, float]] | None = None
     # (Feld, Rohtext) fuer Woerter, die keine Zuordnungstabelle kennt (P5)
+    # True: die Seite mit dem Zustand dieser Loipe wurde gelesen. Dann gilt "unbekannt" auch in einem Teillauf (B28), in dem
+    # nur andere Seiten der Quelle fehlen.
+    zustand_gelesen: bool = False
     unbekannte_begriffe: list[tuple[str, str]] = field(default_factory=list)
 
 

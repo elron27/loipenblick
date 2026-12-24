@@ -11,7 +11,7 @@ requirement-type: functional
 acceptance-criteria:
   - "Das System liest im Schneebericht von Scheidegg je Loipe Name, Technik, Zustand (kein Schnee = geschlossen, unbekannte Wörter = unbekannt und gemeldet), den Parkplatz als Hinweis und den Stand laut Seite; ohne Loipentabelle ergibt der Abruf eine Warnung."
   - "Das System liest im Loipenbericht des Bregenzerwalds je konfiguriertem Ort einen Eintrag mit gespurten Kilometern (klassisch und skating): 0 km = geschlossen, mehr als 0 km = offen, Keine Meldung = unbekannt; ein fehlender Ort ergibt eine Warnung. Offen zählt nur mit Beleg (offen_beleg pflicht), weil der Bericht keinen Stand nennt."
-  - "Die Quellen scheidegg und bregenzerwald-loipenbericht haben erlaubnis nur_test; die Gebiete scheidegg (Region Westallgäu), hittisau und sulzberg-vorarlberg (Region Bregenzerwald) sind angelegt."
+  - "Die Quellen scheidegg und bregenzerwald-loipenbericht haben erlaubnis nur_test; die Gebiete scheidegg (Region Westallgäu), hittisau, sulzberg-vorarlberg, au-schoppernau, boedele, bezau, hochhaederich, sibratsgfaell und bizau (Region Bregenzerwald) sind angelegt; Warth-Schröcken gehört zum bestehenden Gebiet warth."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:
