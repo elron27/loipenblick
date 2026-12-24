@@ -95,3 +95,29 @@ def test_d22_parkplatz_als_flaeche_und_punkt_zaehlt_einmal_und_ids_werden_links(
     assert len(ohne_doppelte_parkplaetze(p)) == 2
     zeile = '{"type":"Feature","id":"w42","geometry":{"type":"Point","coordinates":[12.0,47.6]},"properties":{"amenity":"parking"}}'
     assert pois_aus_geojson(zeile)[0]["url"] == "https://www.openstreetmap.org/way/42"
+
+
+@pytest.mark.req("D22", ak=4)
+def test_d22_gepruefte_website_geht_dem_osm_link_vor(tmp_path):
+    osm = "https://www.openstreetmap.org/node/1"
+    ordner = tmp_path / "osm"
+    ordner.mkdir()
+    verleih = [{"name": "Sport A", "lat": 47.0, "lon": 11.0, "url": osm, "herkunft": "osm"},
+               {"name": "Sport B", "lat": 47.1, "lon": 11.1, "herkunft": "osm"},
+               {"name": "Sport C", "lat": 47.2, "lon": 11.2, "url": "https://c.example/", "herkunft": "osm"},
+               {"name": "Sport A", "lat": 48.0, "lon": 11.0, "url": osm, "herkunft": "osm"}]   # anderer Ort
+    (ordner / "r.yaml").write_text(json.dumps({"gebiete": {"g": {"verleih": verleih}}}), encoding="utf-8")
+    websites = [{"name": n, "lat": lat, "lon": lon, "url": f"https://neu.example/{n[-1]}"}
+                for n, lat, lon in (("Sport A", 47.0, 11.0), ("Sport B", 47.1, 11.1), ("Sport C", 47.2, 11.2))]
+    (tmp_path / "verleih_websites.yaml").write_text(json.dumps(websites), encoding="utf-8")
+    assert [v.get("url") for v in oa.lade(tmp_path)["g"]["verleih"]] == [
+        "https://neu.example/A", "https://neu.example/B", "https://c.example/", osm]
+
+
+@pytest.mark.req("D22", ak=3)
+def test_d22_handeintrag_ohne_lage_uebernimmt_osm_wege_statt_doppelt():
+    hand = [{"name": "Nordic Center Ort (Verleih)", "url": "https://n.example/"}]
+    osm = [{"name": "Nordic Center", "url": "https://n.example/", "lat": 47.6, "lon": 12.3, "auto_min": 3,
+            "herkunft": "osm"}]
+    assert oa.zusammen(hand, osm) == [{"name": "Nordic Center Ort (Verleih)", "url": "https://n.example/",
+                                       "herkunft": "hand", "lat": 47.6, "lon": 12.3, "auto_min": 3}]
