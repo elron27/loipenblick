@@ -56,6 +56,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "pongau", "pinzgau", "tennengau", "pyhrn-priel", "ennstal-kalkalpen", "salzkammergut-ooe", "muehlviertel",  # P80-P82
         "innviertel-sauwald", "klostertal-brandnertal",  # P82, P83
         "kaernten-mitte", "niederoesterreich-alpen", "lech-arlberg", "trentino",  # P85
+        "harz", "hessische-rhoen", "nordhessen", "vogtland", "saalachtal",  # P86, P87, P89
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
         "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland", "pfaffenwinkel",  # P56
