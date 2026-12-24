@@ -24,6 +24,7 @@
 #   reo_cloud  REO-Cloud Landkreis Miesbach (P52, GraphQL per POST)
 #   alpenwelt_karwendel, zwei_seen_land  Oberland (P45): Loipenbericht Mittenwald/Kruen/Wallgau, Tourenseiten Kochel/Walchensee
 #   lenggries                          Lenggries (11.12.2026): Schneebericht-Liste mit Gesamtstatus aus dem Text
+#   oberharz ... gais (17 Leseregeln)   Gemeinde- und Vereinsseiten mit Loipenbericht (P86 bis P90, adapters/gemeindeseiten.py)
 #   tourinfra wird auch fuer Engadin, Davos Klosters, Goms, Gastein, Ramsau und Seefeld genutzt (E-20)
 #
 # Pflichtangaben je Quelle (P17, P20, D15):
@@ -2886,6 +2887,313 @@ quellen:
       pfad: /langlauf
       offen_beleg: pflicht   # Stand von Hand gepflegt: offen zaehlt mit Stand der letzten 7 Tage
       default_gebiet: oberreute
+
+  # Gemeinde- und Vereinsseiten (P86 bis P90, 24.12.2026): Durchgang durch rund 480 Seiten, Leseregeln in adapters/gemeindeseiten.py.
+  # Erst einbinden, dann fragen: alle nur_test. Orte ohne belastbaren Zustand stehen als Gebietsliste im Projektplan.
+  - key: oberharz
+    adapter: oberharz
+    name: Oberharz (Wintersportbericht)
+    base_url: https://www.oberharz.de
+    art: ortsseite
+    schliesst: [oberharz-altenau, oberharz-buntenbock, oberharz-clausthal, oberharz-schulenberg, oberharz-torfhaus, oberharz-wildemann]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten); der Bericht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/aktivitaeten/wintersport/wintersportbericht-oberharz]
+      default_gebiet: oberharz-clausthal
+      gebiet_map: {Altenau: oberharz-altenau, Buntenbock: oberharz-buntenbock, Clausthal-Zellerfeld: oberharz-clausthal, Schulenberg: oberharz-schulenberg,
+                   Torfhaus: oberharz-torfhaus, Wildemann: oberharz-wildemann}
+  - key: loipenpark-rhoen
+    adapter: loipenpark_rhoen
+    name: Loipenpark Rhön
+    base_url: https://loipenpark.de
+    art: ortsseite
+    schliesst: [rhoen-rotes-moor, rhoen-kreuzberg, rhoen-schwarze-berge, vogelsberg]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten:
+        - /
+        - {pfad: /loipentabellen/, gebiet: rhoen-kreuzberg}
+        - {pfad: /loipen-schwarzeberge/, gebiet: rhoen-schwarze-berge}
+      default_gebiet: rhoen-rotes-moor
+      gebiet_map: {taufsteinloipe-im-vogelsberg: vogelsberg}
+      namen: {"Loipenzentrum": "Loipenzentrum Rotes Moor", "Rhönwaldloipe - hilders.de": "Rhönwaldloipe (Hilders)", "Taufsteinloipe im Vogelsberg": "Taufsteinloipe"}
+  - key: hoher-meissner
+    adapter: hoher_meissner
+    name: Naturpark Frau-Holle-Land (Schneebericht Hoher Meißner)
+    base_url: https://www.naturparkfrauholle.land
+    art: ortsseite
+    schliesst: [hoher-meissner]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/tourismus/aktiv-unterwegs-sein/wintersport/schneebericht]
+      default_gebiet: hoher-meissner
+      namen: {"9 km, Loipe": "Loipe Hoher Meißner", "1,5 km, Schnupperrunde": "Schnupperrunde Hoher Meißner", "5 km, Skating": "Skatingstrecke Hoher Meißner",
+              "5 km, Loipe (liegt auf der Skatingstrecke)": "Loipe auf der Skatingstrecke"}
+  - key: johanngeorgenstadt
+    adapter: johanngeorgenstadt
+    name: Stadt Johanngeorgenstadt (Wintersportbericht)
+    base_url: https://johanngeorgenstadt.de
+    art: ortsseite
+    schliesst: [johanngeorgenstadt]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/startseite/tourismus/johanngeorgenstadt-erleben/wintersport/wintersportbericht/]
+      default_gebiet: johanngeorgenstadt
+      namen: {"Kammloipe Johann´stadt - Weitersglashütte": "Kammloipe Johanngeorgenstadt - Weitersglashütte", "Skimagistrale bis Grenzübergang": "Skimagistrale bis zum Grenzübergang"}
+  - key: muldenhammer
+    adapter: muldenhammer
+    name: Gemeinde Muldenhammer (Winterbericht)
+    base_url: https://muldenhammer.com
+    art: ortsseite
+    schliesst: [muldenhammer]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/winterbericht]
+      default_gebiet: muldenhammer
+      namen: {"Ortsteil Schneckenstein": "Loipen Schneckenstein"}
+  - key: seiffen
+    adapter: seiffen
+    name: Kurort Seiffen (Skigebiet Seiffen und Neuhausen)
+    base_url: https://www.seiffen.de
+    art: ortsseite
+    schliesst: [seiffen]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/nachrichten/skigebiet-seiffen-und-neuhausen/]
+      default_gebiet: seiffen
+      namen: {"Ortsloipe": "Ortsloipe Seiffen"}
+  - key: schoeneck
+    adapter: schoeneck
+    name: Stadt Schöneck/Vogtland (Wintersportbericht)
+    base_url: https://www.schoeneck-vogtland.de
+    art: ortsseite
+    schliesst: [schoeneck]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/winter/langlauf/wintersportbericht]
+      default_gebiet: schoeneck
+      namen: {"Kammloipe": "Kammloipe Schöneck", "Ortsloipen": "Ortsloipen Schöneck"}
+  - key: marienberg
+    adapter: marienberg
+    name: Stadt Marienberg (Wintersportbericht)
+    base_url: https://www.marienberg.de
+    art: ortsseite
+    schliesst: [marienberg]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/de/kultur-tourismus/natur-sport/wintersport/wintersportbericht]
+      default_gebiet: marienberg
+  - key: koenigsfeld
+    adapter: koenigsfeld
+    name: Gemeinde Königsfeld im Schwarzwald (Loipen)
+    base_url: https://www.koenigsfeld.de
+    art: ortsseite
+    schliesst: [ferienland-schwarzwald]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt den Abruf für alle nicht genannten Programme; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/Loipen]
+      default_gebiet: ferienland-schwarzwald   # wie im Loipenportal; gleiche Namen werden zusammengefuehrt (D15)
+      namen: {"Buchenberg Loipe": "Buchenberg Loipe", "Dörfle": "Loipe Dörfle (Königsfeld)", "Verbindung zur St. Georgener Loipe": "Verbindung Königsfeld - St. Georgener Loipe",
+              "Verbindung Loipe Buchenberg Verbindung Loipe Enzianwiese": "Verbindung Buchenberg - Enzianwiese"}
+  - key: lossburg
+    adapter: lossburg
+    name: Loßburg Information (Schneebericht)
+    base_url: https://www.lossburg.de
+    art: ortsseite
+    schliesst: [lossburg]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; der Bericht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/de/schneebericht/]
+      default_gebiet: lossburg
+  - key: heuberg
+    adapter: heuberg
+    name: Heuberger Loipen e.V.
+    base_url: https://heuberger-loipen.de
+    art: ortsseite
+    schliesst: [heuberg]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/]
+      default_gebiet: heuberg
+  - key: argenbuehl
+    adapter: argenbuehl
+    name: Gemeinde Argenbühl (Langlaufen)
+    base_url: https://www.argenbuehl.de
+    art: ortsseite
+    schliesst: [argenbuehl]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; die Tabelle nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/de/Tourismus-Freizeit/Bewegen/Langlaufen]
+      default_gebiet: argenbuehl
+  - key: traunstein
+    adapter: traunstein
+    name: Stadt Traunstein (Langlaufloipen)
+    base_url: https://www.traunstein.de
+    art: ortsseite
+    schliesst: [traunstein]
+    rang: 2
+    strecke_hinweis: "Die Stadt zeigt den Streckenverlauf nur als PDF."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/Tourismus-Freizeit/Sport-Freizeit/Langlaufloipen/]
+      default_gebiet: traunstein
+  - key: saalachtal
+    adapter: saalachtal
+    name: Salzburger Saalachtal Tourismus (Langlaufen)
+    base_url: https://www.lofer.com
+    art: ortsseite
+    schliesst: [lofer, heutal-unken, weissbach-lofer]
+    rang: 2
+    strecke_hinweis: "Die Loipenliste nennt nur den Einstieg, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; die Liste nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: ["/de/aktivitaeten/abseits-der-piste/langlaufen?page=1"]
+      default_gebiet: lofer
+      gebiet_map: {heutal-loipe-u1: heutal-unken, loipe-wildalm: heutal-unken, moarlack-runde: heutal-unken, winklmoos-loipe-u2: heutal-unken,
+                   loipe-hintertal-w3: weissbach-lofer, oberweissbach-loipe-w1: weissbach-lofer, unterweissbach-loipe-w2: weissbach-lofer}
+      auslassen: [nordic-plus-heutal-reit-im-winkl-heutal]   # 48 km aus Teilstuecken, die schon einzeln in der Liste stehen
+      lagen:   # Startpunkt laut Detailseite, 24.12.2026
+        au-loipe-l3: [47.58344, 12.70128]
+        heutal-loipe-u1: [47.66137, 12.65205]
+        hochmoosloipe-s1: [47.57095, 12.6939]
+        hoehenloipe-almenwelt-lofer-l4: [47.60716, 12.65017]
+        kellerwald-loipe-s2: [47.56653, 12.70285]
+        loipe-hintertal-w3: [47.53217, 12.77456]
+        loipe-wildalm: [47.6607, 12.64901]
+        luftensteinloipe-s1: [47.56656, 12.70287]
+        moarlack-runde: [47.66097, 12.65003]
+        moos-loipe-l1: [47.58281, 12.69509]
+        oberweissbach-loipe-w1: [47.51959, 12.75517]
+        scheffsnoth-loipe-l2: [47.58344, 12.70125]
+        unterweissbach-loipe-w2: [47.52182, 12.75121]
+        winklmoos-loipe-u2: [47.6615, 12.65068]
+  - key: lungau
+    adapter: lungau
+    name: Ferienregion Salzburger Lungau (Loipenübersicht)
+    base_url: https://www.lungau.at
+    art: ortsseite
+    schliesst: [mauterndorf, mariapfarr, st-andrae-goeriach, schoenfeld-thomatal, zederhaus, murtal-lungau, obertauern]
+    rang: 2
+    strecke_hinweis: "Die Loipenübersicht nennt nur den Einstieg, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur die Verwaltung; die Übersicht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/de/winter/abseits-der-piste/langlaufen/loipenuebersicht]   # nicht /loipenbericht: der zeigt bergfex-Daten
+      default_gebiet: mariapfarr
+      gebiet_map: {beschneit-panoramaloipe-mauterndorf: mauterndorf, hammer-twenger-lantschfeldloipe: mauterndorf, beschneit-taurachloipe-st-andrae-neu-2026: st-andrae-goeriach,
+                   goeriacher-winkel-loipe: st-andrae-goeriach, romantikloipe-lessach: st-andrae-goeriach, hoehenloipe-schoenfeld-bundschuh: schoenfeld-thomatal,
+                   hoehenloipe-schoenfeld-rosanin: schoenfeld-thomatal, loipe-zederhaus: zederhaus, murtalloipe-121805498: murtal-lungau, hoehenloipe-preber-122286256: prebersee,
+                   obertauern-hundsfeldloipe: obertauern, obertauern-weltcuploipe: obertauern}
+      auslassen:   # Gnadenalm fuehrt schon die Quelle salzburger-sportwelt
+        - obertauern-langlaufloipe-gnadenalm-cross-country-spirit
+        - obertauern-langlaufloipe-gnadenalm-nordic-dream
+        - obertauern-langlaufloipe-gnadenalm-tauern-power
+      namen: {"beschneite Lignitzloipe": "Lignitzloipe", "beschneite Panoramaloipe": "Panoramaloipe Mauterndorf", "beschneite Taurachloipe": "Taurachloipe"}
+      lagen:   # Startpunkt laut Detailseite, 24.12.2026
+        beschneit-hoehenloipe-lignitz: [47.19216, 13.72056]
+        beschneit-panoramaloipe-mauterndorf: [47.13569, 13.71883]
+        beschneit-taurachloipe-st-andrae-neu-2026: [47.14274, 13.77278]
+        goeriacher-winkel-loipe: [47.17559, 13.76377]
+        hammer-twenger-lantschfeldloipe: [47.14288, 13.66199]
+        obertauern-hundsfeldloipe: [47.25087, 13.55976]
+        murtalloipe-121805498: [47.09554, 13.51007]
+        hoehenloipe-preber-122286256: [47.18841, 13.86713]
+        romantikloipe-lessach: [47.22348, 13.80608]
+        hoehenloipe-schoenfeld-bundschuh: [47.00336, 13.76485]
+        hoehenloipe-schoenfeld-rosanin: [46.98313, 13.77495]
+        loipe-weisspriach: [47.17867, 13.7038]
+        obertauern-weltcuploipe: [47.25017, 13.54158]
+        loipe-zederhaus: [47.16809, 13.46694]
+  - key: zell-am-see-kaprun
+    adapter: zellamsee
+    name: Zell am See-Kaprun Tourismus (Loipen)
+    base_url: https://www.zellamsee-kaprun.com
+    art: ortsseite
+    schliesst: [zell-am-see-kaprun]
+    rang: 2
+    strecke_hinweis: "Streckenverlauf laut Zell am See-Kaprun Tourismus."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt ohne Sperre; die Seiten nennen keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten:   # Adressen aus der Sitemap (Touren), die Uebersicht entsteht erst im Browser
+        - /de/tour/1-schlossloipe~11073
+        - /de/tour/2-brunnwiesenloipe~11074
+        - /de/tour/3-nachtloipe~11070
+        - /de/tour/4-golfplatzloipe~10377
+        - /de/tour/5-schuettdorf-loipe~10380
+        - /de/tour/6-tauern-spa-loipe~11086
+        - /de/tour/hoehenloipe-plettsaukopf~10371
+        - /de/tour/loipe-bruck~10379
+        - /de/tour/loipen-piesendorf-und-niedernsill~10375
+      default_gebiet: zell-am-see-kaprun
+  - key: gais
+    adapter: gais
+    name: Langlauf Gais
+    base_url: https://langlauf-gais.ch
+    art: ortsseite
+    schliesst: [gais]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur die Verwaltung; die Tabelle nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      seiten: [/]
+      default_gebiet: gais
 
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).

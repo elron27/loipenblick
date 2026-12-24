@@ -180,7 +180,9 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "damuels-mellau",  # P63
         "oberstdorf", "wertach", "pfronten", "kleinwalsertal", "fuessen", "isny", "hoernerdoerfer",
         "kempten", "leutkirch",  # P38
-        "scheidegg", "bregenzerwald-loipenbericht", "oberreute"}  # P71, P72
+        "scheidegg", "bregenzerwald-loipenbericht", "oberreute",  # P71, P72
+        "oberharz", "loipenpark-rhoen", "hoher-meissner", "johanngeorgenstadt", "muldenhammer", "seiffen", "schoeneck", "marienberg",
+        "koenigsfeld", "lossburg", "heuberg", "argenbuehl", "traunstein", "saalachtal", "lungau", "zell-am-see-kaprun", "gais"}  # P86-P90
 
 
 @pytest.mark.req("U6", ak=1)

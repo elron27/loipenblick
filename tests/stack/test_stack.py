@@ -82,7 +82,11 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "oberstdorf": 14, "wertach": 3, "pfronten": 10, "kleinwalsertal": 19, "fuessen": 3, "isny": 12,
            "hoernerdoerfer": 26, "kempten": 6, "leutkirch": 26,
            "scheidegg": 3, "bregenzerwald-loipenbericht": 9,
-           "oberreute": 5}  # P71, P72
+           "oberreute": 5,  # P71, P72
+           # P86-P90 (24.12.2026): Gemeinde- und Vereinsseiten
+           "oberharz": 27, "loipenpark-rhoen": 23, "hoher-meissner": 4, "johanngeorgenstadt": 9, "muldenhammer": 5, "seiffen": 4,
+           "schoeneck": 2, "marienberg": 6, "koenigsfeld": 6, "lossburg": 5, "heuberg": 15, "argenbuehl": 9, "traunstein": 4,
+           "saalachtal": 14, "lungau": 14, "zell-am-see-kaprun": 9, "gais": 8}
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0
