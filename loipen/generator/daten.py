@@ -435,11 +435,14 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if (quer and zv and zv[-1].schneehoehe_cm == 0
                 and v.quelle.name not in ohne_schnee.get(fuehrend, [])):
             ohne_schnee.setdefault(fuehrend, []).append(v.quelle.name)
-        aktuell = (bool(zv) and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
-                   and (zv[-1].quelle_aktualisiert_at is None
-                        or jetzt - zv[-1].quelle_aktualisiert_at <= timedelta(days=plausibel.STAND_MAX_TAGE)))
+        abgerufen = bool(zv) and jetzt - zv[-1].zuletzt_bestaetigt_at <= timedelta(hours=plausibel.FRISCH_STUNDEN)
+        stand_v = zv[-1].quelle_aktualisiert_at if zv else None
+        aktuell = abgerufen and (stand_v is None or jetzt - stand_v <= timedelta(days=plausibel.STAND_MAX_TAGE))
+        # AK 13: ein "geschlossen" aus diesem Winter gilt, bis die Quelle es aendert; nur "offen" veraltet nach 7 Tagen
+        gilt = aktuell or (abgerufen and zv[-1].status == Status.GESCHLOSSEN.value
+                           and stand_v >= plausibel.winterbeginn(jetzt.astimezone(BERLIN)))
         # D19 AK 13: der Zustand der verdeckten Quelle mit dem kleinsten Rang springt ein
-        if aktuell and zv[-1].status != Status.UNBEKANNT.value and (
+        if gilt and zv[-1].status != Status.UNBEKANNT.value and (
                 fuehrend not in ersatz
                 or int(vcfg.get("rang", 10)) < int((ersatz[fuehrend].quelle.config or {}).get("rang", 10))):
             ersatz[fuehrend] = v
