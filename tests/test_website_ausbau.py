@@ -43,7 +43,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
-                       "Österreich · Kärnten", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
+                       "Österreich · Kärnten", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
                        "Österreich · Vorarlberg",
                        "Italien · Südtirol", "Italien · Venetien",
                        "Schweiz · Basel-Landschaft", "Schweiz · Bern", "Schweiz · Freiburg", "Schweiz · Graubünden",
