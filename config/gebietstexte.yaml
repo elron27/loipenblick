@@ -551,3 +551,35 @@ arosa-lenzerheide:
   quellen:
   - {name: Arosa Lenzerheide, url: "https://www.arosalenzerheide.swiss/en/Lenzerheide/Winter/Cross-country-skiing"}
   - {name: Schweiz Tourismus, url: "https://snow.myswitzerland.com/schneebericht/arosa-lenzerheide-66/"}
+damuels:
+  text: >-
+    In Damüls ist die Höhenloipe Stofel ein Rundkurs von 2,7 Kilometern über das Plateau zwischen rund 1.610 und
+    1.700 m, mit Start und Ziel am Gasthaus Zimba. Je 93 Höhenmeter rauf und runter machen sie zu einer mittleren
+    Runde für etwa eine Stunde, klassisch wie im Skating. Ohne Auto kommt man mit dem Landbus L570 bis Oberdamüls.
+    Umkleiden gibt es an der Loipe nicht, Langlaufausrüstung verleihen die Sportgeschäfte im Ort, am besten vorab
+    reservieren. Wetterbedingt wird nicht jeden Tag frisch gespurt.
+  stand: 2026-12-24
+  quellen:
+  - {name: Vorarlberg Alpenregion, url: "https://www.vorarlberg-alpenregion.at/de/hoehenloipe-stofel-damuels-2_vc5606"}
+tw-masserberg-schleusegrund:
+  text: >-
+    Masserberg liegt am Rennsteig, und die Gemeinde nennt rund 70 Kilometer gespurte und beschilderte Loipen und
+    Skiwanderwege. Zum Einlaufen gibt es den doppelspurigen Loipengarten am Skistadion mit LED-Beleuchtung, gut einen
+    Kilometer lang. Im nahen Heubach kommt eine Skiarena mit Flutlicht und Skilift dazu, praktisch für Familien, die
+    nicht nur Loipe wollen. An der Messstation {station} auf {hoehe} m lagen zwischen Dezember und März in den
+    letzten {winter} Wintern im Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten Winter an {min}.
+  stand: 2026-12-24
+  quellen:
+  - {name: Gemeinde Masserberg, url: "https://masserberg.de/masserberg-erleben/herbst-winter/ski-rodeln"}
+  - {name: Thüringer Wald, url: "https://www.thueringer-wald.com/urlaub-wandern-winter/loipengarten-masserberg-am-skistadion-115270.html"}
+sl-willingen:
+  text: >-
+    Rund um Willingen reicht das Netz von kurzen Zubringern, etwa zur Mühlenkopfschanze mit knapp einem Kilometer,
+    bis zur Skating-Loipe mit 11,5 Kilometern. Das Gebiet gehört zur Wintersport-Arena Sauerland, zu der auch
+    Winterberg sowie Bad Berleburg und Kirchhundem zählen. Langlauftickets verkaufen unter anderem die
+    Tourist-Information Willingen, die Mühlenkopfschanze und die Graf-Stolberg-Hütte. Schnee ist hier knapp: An der
+    Messstation {station} auf {hoehe} m lagen in den letzten {winter} Wintern im Schnitt nur an {tage} Tagen
+    mindestens 15 cm, im schwächsten Winter an {min}.
+  stand: 2026-12-24
+  quellen:
+  - {name: Wintersport-Arena Sauerland, url: "https://www.wintersport-arena.de/en/alpine/nordic-and-hiking/book-online-ski-ticket"}

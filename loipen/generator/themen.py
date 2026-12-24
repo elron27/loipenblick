@@ -317,6 +317,19 @@ THEMEN = {"nachtloipen": ("Nachtloipen mit Flutlicht", nachtloipen),
               "Heute offen in Salzburg, Steiermark und Kärnten",
               partial(heute_offen, _bundesland("Salzburg", "Steiermark", "Kärnten"), "Salzburg, Steiermark und Kärnten")),
           "heute-offen-suedtirol": ("Heute offen in Südtirol", partial(heute_offen, _bundesland("Südtirol"), "Südtirol")),
+          "heute-offen-vorarlberg": ("Heute offen in Vorarlberg",
+                                     partial(heute_offen, _bundesland("Vorarlberg"), "Vorarlberg")),
+          "heute-offen-oberoesterreich-niederoesterreich": (
+              "Heute offen in Ober- und Niederösterreich",
+              partial(heute_offen, _bundesland("Oberösterreich", "Niederösterreich"),
+                      "Oberösterreich und Niederösterreich")),
+          "heute-offen-baden-wuerttemberg": (
+              "Heute offen in Baden-Württemberg",
+              partial(heute_offen, _bundesland("Baden-Württemberg"), "Baden-Württemberg")),
+          "heute-offen-mittelgebirge": (
+              "Heute offen in Thüringen, Sachsen und im Sauerland",
+              partial(heute_offen, _bundesland("Thüringen", "Sachsen", "Nordrhein-Westfalen"),
+                      "Thüringen, Sachsen und im Sauerland")),
           "heute-offen-schweiz": ("Heute offen in der Schweiz",
                                   partial(heute_offen, lambda region: region["land"] == "CH", "der Schweiz"))}
 

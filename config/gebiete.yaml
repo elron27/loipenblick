@@ -7507,7 +7507,7 @@ gebiete:
     dienst: geosphere
     hoehe_m: 539
 - slug: waldzell
-  name: Waldzell
+  name: Waldzell (Innviertel)
   hoehe_m: 572
   region: innviertel-sauwald
   lat: 48.1003
