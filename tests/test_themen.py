@@ -180,3 +180,20 @@ def test_schneetage_leser():
     assert schneetage.lies_geosphere(geo) == {date(2024, 12, 1): 0.0, date(2024, 12, 2): 12.0}
     slf = "station_code,measure_date,hyear,HS,HN_1D,HNW_1D\n5DF0,2026-12-19 06:00:00+00:00,2027,49.0,0.0,\n5DF0,2026-12-20 06:00:00+00:00,2027,,,\n"
     assert schneetage.lies_slf(slf) == {date(2026, 12, 19): 49.0}
+
+
+@pytest.mark.req("B17", ak=11)
+def test_heute_offen_fuer_alle_weiteren_laender():
+    """Jedes Bundesland mit Gebieten hat eine eigene Seite, damit neue Regionen in Google und in der Sitemap stehen."""
+    def regionen(*orte):
+        return {"regionen": {name: {"region": {"slug": name, "name": name, "land": land, "bundesland": bl},
+                                    "gebiete": [gebiet(name + "-g", loipe(i, "x"))]}
+                             for i, (name, land, bl) in enumerate(orte)}}
+    d = regionen(("vbg", "AT", "Vorarlberg"), ("ooe", "AT", "Oberösterreich"), ("bw", "DE", "Baden-Württemberg"),
+                 ("th", "DE", "Thüringen"), ("sn", "DE", "Sachsen"), ("nrw", "DE", "Nordrhein-Westfalen"))
+    themen = baue_themen(d, {})
+    assert {a for a in themen if a.startswith("heute-offen")} == {
+        "heute-offen-vorarlberg", "heute-offen-oberoesterreich-niederoesterreich",
+        "heute-offen-baden-wuerttemberg", "heute-offen-mittelgebirge"}
+    assert themen["heute-offen-mittelgebirge"]["absaetze"][0].startswith("3 von 3 Loipen in Thüringen, Sachsen")
+    assert themen["heute-offen-vorarlberg"]["gebiete"] == {"vbg-g"}
