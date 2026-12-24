@@ -1,0 +1,53 @@
+# P91: Loipen, die zwei Quellen unter verschiedenen Namen fuehren. Der Namensvergleich (loipen/dubletten.py) findet sie nicht,
+# deshalb stehen sie hier von Hand. Namen genau wie in der Quelle; "beleg" sagt, woran die Zuordnung haengt.
+#
+# gleich: beide Eintraege sind dieselbe Loipe. Es fuehrt wie immer die Quelle mit dem kleineren Rang.
+# teile:  eine Quelle fuehrt die ganze Loipe ohne Zustand, die andere meldet jedes Teilstueck. Alle Teile offen = offen, alle
+#         geschlossen = geschlossen, gemischt = eingeschraenkt; ohne Zustand auch nur eines Teils bleibt es bei "unbekannt".
+
+gleich:
+  # Sellrain: Innsbruck Tourismus nennt den Ort in der Ueberschrift (Praxmar/Luesens), tirol.at im Namen
+  - {gebiet: sellraintal, tirol: "Fernerboden Loipe Lüsens", innsbruck: "Fernerboden Loipe (klassisch & skating)", beleg: "beide 5,5 km"}
+  - {gebiet: sellraintal, tirol: "Sport Loipe Lüsens", innsbruck: "Sport Loipe (klassisch & skating)", beleg: "beide 11 km"}
+  - {gebiet: sellraintal, tirol: "Tiroler Loipe Lüsens", innsbruck: "Tiroler Loipe (klassisch & skating)", beleg: "beide 5,5 km"}
+  - {gebiet: sellraintal, tirol: "Trainings Loipe Lüsens", innsbruck: "Trainingsloipe (klassisch & skating)", beleg: "0,7 und 0,6 km"}
+  - {gebiet: sellraintal, tirol: "Waldwegloipe Praxmar - Lüsens", innsbruck: "Waldweg Loipe (klassisch)", beleg: "einzige Waldwegloipe, beide klassisch"}
+  - {gebiet: sellraintal, tirol: "Wasserfall Loipe Lüsens", innsbruck: "Wasserfall Loipe (skating)", beleg: "0,8 und 0,7 km"}
+  # Mieminger Plateau: gleiche Nummern, in Mieming und Obsteig je eigene Zaehlung
+  - {gebiet: mieming, tirol: "Loipe Mieming - Obermieming/Affenhausen Nr. 1", innsbruck: "1 Obermieming - Affenhausen", beleg: "beide Nr. 1, 4,6 km"}
+  - {gebiet: mieming, tirol: "Loipe Mieming - Mieming/Gschwent Nr. 2", innsbruck: "2 Mieming - Gschwent", beleg: "beide Nr. 2, 6 km"}
+  - {gebiet: mieming, tirol: "Loipe Obsteig - Gschwent Nr. 2", innsbruck: "2 Gschwent", beleg: "beide Nr. 2 in Obsteig, 6,4 und 6 km"}
+  - {gebiet: mieming, tirol: "Loipe Obsteig - Arzkasten Nr. 3", innsbruck: "3 Arzkasten", beleg: "beide Nr. 3, 13 km"}
+  - {gebiet: mieming, tirol: "Loipe Obsteig - Thal/Wald Nr. 5", innsbruck: "5 Thal - Wald", beleg: "beide Nr. 5, 4,6 km"}
+  - {gebiet: mieming, tirol: "Loipe Obsteig - Burkleite Nr. 6", innsbruck: "6 Burkleite", beleg: "beide Nr. 6, 8 km"}
+  # St. Anton: der Verband nennt Laenge und Lage im Namen
+  - {gebiet: st-anton, tirol: "Loipe Ganderau", st-anton: "Loipe und Winterwanderweg Ganderau 3 km (St. Jakob - Übergang von Loipe und Winterwanderweg Stanzertal)", beleg: "beide 3 km"}
+  - {gebiet: st-anton, tirol: "Loipe Reit", st-anton: "Loipe und Winterwanderweg Reit 2 km (Pettneu - Abzweigung von Loipe und Winterwanderweg Stanzertal)", beleg: "beide 2 km"}
+  - {gebiet: st-anton, tirol: "Loipe St. Christoph", st-anton: "Loipe und Winterwanderweg St. Christoph 2,5 km", beleg: "beide 2,5 km"}
+  - {gebiet: st-anton, tirol: "Loipe Pofel- Runde", st-anton: "Loipe Pofel 1,5 km (Pettneu - Abzweigung von Loipe Stanzertal)", beleg: "beide 1,5 km"}
+  - {gebiet: st-anton, tirol: "Loipe Wellnesspark Pettneu mit Nachtlanglauf", st-anton: "Night cross-country skiing Pettneu (Monday, Friday with floodlights - south of the Rosanna 2 km)", beleg: "einzige Nachtloipe in Pettneu, beide 2 km"}
+  # Kaiserwinkl
+  - {gebiet: koessen, tirol: "Loipe Kössen", kaiserwinkl: "Beschneite Loipe Kaiserwinkl – Hochau Motorikpark", beleg: "einzige beschneite Loipe in Kössen, beide 2,1 km, bis 22.12.2026 'Beschneite Loipe Kössen'"}
+  - {gebiet: koessen, tirol: "Kaiserwinklloipe", kaiserwinkl: "Kaiserwinklloipe - Start Kössen Nr. 1", beleg: "beide 21,5 km, gleicher Start"}
+  - {gebiet: koessen, tirol: "Peternhof Übungsrunde", kaiserwinkl: "Peternhof Übungsloipe", beleg: "beide 1,4 km"}
+
+teile:
+  - gebiet: st-anton
+    ganz: {quelle: tirol, name: "Loipe Verwall"}
+    teile_quelle: st-anton
+    teile:
+      - "Loipe Verwall 10 km (Start bis Arlenbach 2,5 km)"
+      - "Loipe Verwall 10 km (Arlenbach bis Salzhütte 2,5 km)"
+      - "Loipe und Winterwanderweg Verwall 10 km (Salzhütte bis Wagner Hütte 2,5 km)"
+    beleg: "tirol.at 10,3 km, der Verband nennt 10 km in drei Teilstuecken"
+  - gebiet: st-anton
+    ganz: {quelle: tirol, name: "Loipe Stanzertal"}
+    teile_quelle: st-anton
+    teile:
+      - "Loipe und Winterwanderweg Stanzertal 22 km (St. Anton bis St. Jakob 3 km)"
+      - "Loipe und Winterwanderweg Stanzertal 22 km (St. Jakob bis Pettneu nördl. der Rosanna 3 km)"
+      - "Loipe und Winterwanderweg Stanzertal 22 km (St. Jakob bis Pettneu südl. der Rosanna 3 km)"
+      - "Loipe und Winterwanderweg Stanzertal 22 km (Pettneu bis Schnann nördl. der Rosanna 3 km)"
+      - "Loipe und Winterwanderweg Stanzertal 22 km (Pettneu bis Schnann südl. der Rosanna 3 km)"
+      - "Loipe und Winterwanderweg Stanzertal 22 km (Schnann bis Flirsch 2 km)"
+    beleg: "tirol.at fuehrt die Talloipe St. Anton bis Flirsch als eine Loipe"
