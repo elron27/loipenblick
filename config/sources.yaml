@@ -2428,6 +2428,43 @@ quellen:
       gebiet_map:
         Langlaufloipen Mellau: mellau
 
+  # Scheidegg, Hittisau, Sulzberg (P71, 24.12.2026, Rueckmeldung eines Besuchers): Scheidegg liefert den Zustand der drei Loipen als
+  # reines HTML (scheidegg.de/schneebericht); die frueher als "nur Browser-Widget" gefuehrte Seite hat sich geaendert. Hittisau und
+  # Sulzberg (Vorarlberg) stehen nur im Loipenbericht von Bregenzerwald Tourismus (gespurte km je Ort); die Einzelloipen kommen dort
+  # ueber ein bergfex-Skript und werden nicht gelesen. Beide Quellen nur Testversion, Anfrage steht im Mail-Ausgang.
+  - key: scheidegg
+    adapter: scheidegg
+    name: Markt Scheidegg (Schneebericht, Langlaufloipen)
+    base_url: https://www.scheidegg.de
+    art: ortsseite
+    schliesst: [scheidegg]
+    rang: 2
+    strecke_hinweis: "Der Schneebericht Scheidegg nennt keinen Streckenverlauf (Outdooractive-Links je Loipe, nicht abgerufen)."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "scheidegg.de hat keine robots.txt (404) = keine Sperre; Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang), Stand je Abruf steht auf der Seite"}
+    config:
+      pfad: /schneebericht/
+      offen_beleg: pflicht   # Stand steht auf der Seite; offen zaehlt mit Stand der letzten 7 Tage
+      default_gebiet: scheidegg
+
+  - key: bregenzerwald-loipenbericht
+    adapter: bregenzerwald_bericht
+    name: Bregenzerwald Tourismus (Loipenbericht Hittisau und Sulzberg)
+    base_url: https://www.bregenzerwald.at
+    art: ortsseite
+    schliesst: [hittisau, sulzberg-vorarlberg]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht des Bregenzerwalds nennt je Ort nur gespurte Kilometer und Zustand, keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles (Disallow leer); Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang). Die Einzelloipen liefert ein bergfex-Skript, bergfex ist Sammeldienst und wird nicht abgerufen"}
+    config:
+      pfad: /berichte/loipenbericht/
+      offen_beleg: pflicht   # der Bericht nennt keinen Stand: offen zaehlt erst mit Beleg
+      default_gebiet: hittisau
+      berichtsorte:
+        Hittisau: {gebiet: hittisau, name: "Loipen Hittisau"}
+        Sulzberg: {gebiet: sulzberg-vorarlberg, name: "Nordic Sport Park Sulzberg"}
+
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
   # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser
