@@ -215,11 +215,32 @@ function meldung_beschreibung(array $m): string
         . (($m['technik'] ?? '') !== '' ? ', ' . (MELDUNG_TECHNIK[$m['technik']] ?? '') : '') . ' (' . (MELDUNG_WANN[$m['wann']] ?? '?') . ')' . (($m['text'] ?? '') !== '' ? "\n„" . $m['text'] . '“' : '');
 }
 
+/** Gibt es den Betreiber-Bereich (M11, M13)? Dann laedt der Aufruf auch den Push an seine Geraete. */
+function betreiber_push_da(): bool
+{
+    if (!meldungen_aktiv() || meldungen_uebersicht() === '' || !is_file(__DIR__ . '/_push.php')) {
+        return false;
+    }
+    require_once __DIR__ . '/_push.php';
+    return true;
+}
+
 /**
- * Push direkt vom Webspace an Stefans ntfy-Thema (M5 AK 1). Gibt true zurueck, wenn ntfy die Nachricht
- * angenommen hat. Ohne Thema oder bei Fehler meldet das NAS beim naechsten Lauf (M5 AK 4).
+ * Push direkt vom Webspace (M5 AK 1): an die Geraete, auf denen der Betreiber ihn eingeschaltet hat (M13), und an sein
+ * ntfy-Thema, solange er das nicht abgeschaltet hat. Gibt true zurueck, wenn die Nachricht angekommen oder auf keinem Weg
+ * gewuenscht ist. Sonst meldet das NAS beim naechsten Lauf (M5 AK 4), auch wenn nur noch die Geraete gewuenscht waren.
  */
-function meldung_push(string $titel, string $text, array $knoepfe): bool
+function meldung_push(string $titel, string $text, array $knoepfe, string $marke): bool
+{
+    if (betreiber_push_da()) {
+        $geraete = push_geraete(fn(array $liste) => [null, count($liste)]);
+        $app = push_senden($titel, $text, $marke) > 0;
+        return push_ntfy_aus() ? $app || $geraete === 0 : meldung_ntfy($titel, $text, $knoepfe) || $app;
+    }
+    return meldung_ntfy($titel, $text, $knoepfe);
+}
+
+function meldung_ntfy(string $titel, string $text, array $knoepfe): bool
 {
     $url = (string)(abo_einstellungen()['meldungen_ntfy'] ?? '');
     if (!preg_match('~^(https://|http://127\.0\.0\.1[:/])~', $url)) {  // 127.0.0.1 nur fuer die Tests

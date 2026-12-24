@@ -348,6 +348,8 @@ def lauf_abo(session_factory, cfg: AboKonfig, ereignisse: list[Ereignis], push: 
         return None, 0
     if push:
         for m in abgleich.meldungen:
+            if m.get("push") is False:  # M13: der Betreiber hat ntfy im Betreiber-Bereich abgeschaltet
+                continue
             try:
                 push(*meldung_als_push(m))
             except Exception:

@@ -319,6 +319,8 @@ h2.sec.land{margin-top:34px}
 .antwort.gut{color:var(--ok)}.antwort.schlecht{color:var(--bad)}
 /* U41: Offline-Hinweis unter der Kopfzeile, U40: Als App installieren */
 .netz{background:var(--mid-bg);color:var(--mid);border-bottom:1px solid var(--line);font-size:.92rem}
+.betreiber-zeile{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 16px;border-bottom:1px solid var(--line);background:var(--solid);color:var(--cy);font-weight:600}
+.betreiber-zeile[hidden]{display:none}
 .netz .wrap{padding-top:8px;padding-bottom:8px}
 .netz .link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;min-height:24px}
 .app-hinweis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;margin:12px 0;border-radius:14px;border:1px solid var(--line)}

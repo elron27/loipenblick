@@ -2296,6 +2296,22 @@ function spendenZeigen() {
   p.append("Loipenblick ist kostenlos und ohne Werbung. Wer mag, kann es ", a, ".");
   p.hidden = false;
 }
+/* M12: Weg zum Betreiber-Bereich. Fuer alle nur ein Link im Fuss; wer sich dort angemeldet hat, sieht oben eine Zeile mit den
+   offenen Meldungen und den Besuchern von heute. Fuer andere Besucher geht keine Anfrage hinaus. */
+function betreiberZeigen() {
+  document.getElementById("betreiber").hidden = !S.idx.betreiber;
+  var a = document.getElementById("betreiber-zeile"), token = "";
+  try { token = localStorage.getItem("loipenblick-meldungen") || ""; } catch (e) {}
+  if (!S.idx.betreiber || !token) { a.hidden = true; return; }
+  if (!a.textContent) a.textContent = "Betreiber-Bereich";
+  a.hidden = false;
+  var f = new FormData(); f.append("aktion", "kurz"); f.append("token", token);
+  fetch("abo/pruefen.php", {method: "POST", body: f, cache: "no-store"}).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.ok) return;
+    a.textContent = (d.offen ? d.offen + (d.offen === 1 ? " neue Meldung" : " neue Meldungen") : "Keine neuen Meldungen") +
+      (d.besucher === null ? "" : ", heute " + Number(d.besucher).toLocaleString("de-DE") + " Besucher");
+  }).catch(function () { /* offline: der Link bleibt */ });
+}
 /* B13: Seitenaufruf an den Besucherzaehler melden, ohne Cookie und ohne etwas zu speichern. Nur wenn der
    Webspace zaehlt (daten.json "zaehler"), nicht in der Beispielansicht, nicht fuer automatische Browser und
    nicht in Browsern, die die Auswertung ausgenommen hat. Filter und Sortierung zaehlen nicht als neuer Aufruf. */
@@ -2421,9 +2437,9 @@ function start() {
     dk.addEventListener("click", function () { try { if (S.demo) sessionStorage.removeItem("demo"); else sessionStorage.setItem("demo", "1"); } catch (e) {} location.reload(); });
     externeLinksBeobachten();
     window.addEventListener("hashchange", route);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) auffrischen(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - letztePruefung > 10 * 60000) { auffrischen(); betreiberZeigen(); } });
     formulareBinden(); merkenBinden();
-    installBinden(); netzBinden();
+    installBinden(); netzBinden(); betreiberZeigen();
     route();
     gpsBeimStart(parseQuery(location.hash));
     /* Suchfeld der statischen Seiten (/<gebiet>/<loipe>/): "./?suche=Text" fuellt das Feld und zeigt die Vorschlaege */

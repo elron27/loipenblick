@@ -9,8 +9,8 @@ umfang: meldungen
 rationale: "E-46: nachträgliche Moderation; Haftung entfällt nur bei unverzüglichem Entfernen ab Kenntnis (DSA Art. 6)."
 requirement-type: functional
 acceptance-criteria:
-  - Der Webspace schickt bei jeder gespeicherten Meldung sofort einen ntfy-Push an Stefans Betriebsthema mit Loipe, Auswahlen und Text.
-  - Der Push enthält einen Löschlink, der mit einem geheimen Schlüssel signiert ist und nur diese eine Meldung entfernt; ein veränderter Link wird abgelehnt.
+  - Der Webspace schickt bei jeder gespeicherten Meldung sofort einen Push mit Loipe, Auswahlen und Text, an Stefans Betriebsthema bei ntfy und an seine Geräte (M13), solange er den jeweiligen Weg nicht abgeschaltet hat.
+  - Der Push über ntfy enthält einen Löschlink, der mit einem geheimen Schlüssel signiert ist und nur diese eine Meldung entfernt; ein veränderter Link wird abgelehnt.
   - Der Löschlink zeigt beim Öffnen nur einen Knopf „Meldung entfernen“, erst dessen Bestätigung löscht (Schutz vor Linkvorschau und Virenscanner).
   - Kommt der Push vom Webspace nicht an, meldet das NAS die Meldung beim nächsten Lauf über die Warteschlange.
   - Eine entfernte Meldung ist für alle Besucher sofort verschwunden.
@@ -21,6 +21,7 @@ derives-from:
 based-on:
   - { id: adc026db-e348-4a0e-bf75-5882b5377db0, version: n2:22b0303ec030d854, title: "Langläufer-Meldungen zum Loipenzustand über PHP im Ordner abo/, sofort sichtbar" }
   - { id: 061819e1-52ed-491c-8e09-5c0ecb309d33, version: n2:22b0303ec030d854, title: E-Mail-Abo und Fehlermeldungen über ein kleines PHP-Skript am Webspace }
+  - { id: 107aed40-6fc9-4b14-8fe1-cfa1e7423f76, version: n2:36a0172651ed4446, title: "Betreiber-Bereich in der App mit einer Anmeldung, Push direkt vom Webspace" }
 ---
 
 Das System muss Stefan jede neue Meldung als Push schicken, mit einem Link, der die Meldung entfernt.
