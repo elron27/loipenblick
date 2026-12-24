@@ -351,6 +351,21 @@ class LanglaufMeldung(Base):
     entfernt: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class BesucherAngabe(Base):
+    """Angabe eines Besuchers zu einer Datenluecke, vom Betreiber bestaetigt (M14, E-51). Ohne Bezug zur Person.
+    Nimmt der Betreiber die Bestaetigung zurueck, verschwindet die Zeile."""
+
+    __tablename__ = "besucher_angaben"
+
+    id: Mapped[str] = mapped_column(String(16), primary_key=True)  # vergibt der Webspace
+    ziel: Mapped[str] = mapped_column(String(40))  # "l:<loipen-id>"
+    gebiet: Mapped[str] = mapped_column(String(80), index=True)  # die Loipengebuehr gilt fuers ganze Gebiet
+    feld: Mapped[str] = mapped_column(String(20))  # siehe loipen/angaben.py
+    ort: Mapped[str] = mapped_column(String(24), default="")  # "lat,lon" des Parkplatzes, nur bei parkgebuehr
+    wert: Mapped[str] = mapped_column(String(12))
+    bestaetigt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class OsmDaten(Base):
     """Verdichtete OpenStreetMap-Daten je Region (P40, P39): benannte Loipen (piste:type=nordic) und
     Parkplaetze. Lizenz ODbL; wird woechentlich neu geholt (loipen/osm.py)."""

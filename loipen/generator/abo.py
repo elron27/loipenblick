@@ -24,8 +24,9 @@ log = logging.getLogger(__name__)
 PHP = Path(__file__).parent / "abo"
 # E-46: Skripte der Langlaeufer-Meldungen, nur wenn Meldungen eingeschaltet sind (M9 AK 1)
 MELDE_SKRIPTE = {"_meldungen.php", "meldung.php", "meldungen.php", "beanstanden.php", "moderation.php"}
-# E-49, E-50: Betreiber-Bereich mit Meldungen, Besucherzahlen und Push (M11-M13), nur mit Passwort
-PRUEF_SKRIPTE = {"_pruefen.php", "_push.php", "pruefen.php", "pruefen.js", "pruefen.css"}
+# E-49, E-50: Betreiber-Bereich mit Meldungen, Besucherzahlen und Push (M11-M13), nur mit Passwort. angabe.php (M14)
+# gehoert dazu, weil jede Angabe dort bestaetigt werden muss
+PRUEF_SKRIPTE = {"angabe.php", "_pruefen.php", "_push.php", "pruefen.php", "pruefen.js", "pruefen.css"}
 PASSWORT_MIN = 12
 
 

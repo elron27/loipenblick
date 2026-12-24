@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $sorte = (string)($_POST['sorte'] ?? '');
     $id = (string)($_POST['id'] ?? '');
-    if (!in_array($aktion, ['behalten', 'loeschen', 'zurueck'], true) || !in_array($sorte, ['langlauf', 'hinweis'], true)
+    if (!in_array($aktion, ['behalten', 'loeschen', 'zurueck'], true) || !in_array($sorte, ['langlauf', 'hinweis', 'angabe'], true)
         || !preg_match('/^[a-f0-9]{16}$/D', $id)) {
         meldung_json(400, ['ok' => false, 'text' => 'Unbekannte Anfrage.']);
     }

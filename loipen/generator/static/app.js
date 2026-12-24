@@ -261,7 +261,7 @@ function hmWert(l) { var d = l.details; return d && d.hoehenmeter != null ? d.ho
 /* Tageskarte in EUR: 0 = kostenlos belegt, null = unbekannt. Loipengebuehr des Gebiets, sonst Merkmal "kostenlos" der Loipe */
 function kostenWert(l) {
   var m = l.details && l.details.merkmale, g = l.gebiet && l.gebiet.loipengebuehr;
-  if (g && g.eur != null) return g.eur;
+  if (g && g.eur != null && g.art !== "besucher") return g.eur;  /* M14: der Filter zählt nur, was eine Quelle nennt */
   return m && m.indexOf("kostenlos") >= 0 ? 0 : null;
 }
 function kostenPasst(l, k) { var e = kostenWert(l), m = k === "frei" ? 0 : parseFloat(String(k).replace(",", ".")); return e != null && !isNaN(m) && e <= m; }
@@ -1218,7 +1218,7 @@ function kernVon(l, feld) {
   if (!v && l.keine_angabe && l.keine_angabe[feld]) return keineAngabe(l, feld);
   return v && (v.hinweis || HERKUNFT[v.herkunft]) ? '<span class="fine">' + esc(v.hinweis || HERKUNFT[v.herkunft]) + "</span>" : "";
 }
-var HERKUNFT = {quelle: "laut Quelle", hand: "von Hand recherchiert", osm: "laut OpenStreetMap", berechnet: "aus dem Höhenmodell berechnet"};
+var HERKUNFT = {quelle: "laut Quelle", hand: "von Hand recherchiert", osm: "laut OpenStreetMap", berechnet: "aus dem Höhenmodell berechnet", besucher: "Angabe eines Besuchers"};
 function dauerText(min) { return min >= 60 ? Math.floor(min / 60) + " h " + (min % 60 ? (min % 60) + " min" : "") : min + " min"; }
 function herkunftText(d, felder) {
   var gesehen = {}, teile = [];
@@ -1263,8 +1263,8 @@ var IK = {
 };
 function ik(n) { return '<svg class="ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IK[n] + "</svg>"; }
 function knopf(href, text, icon) { return '<a class="btn" href="' + esc(href) + '" rel="noopener">' + ik(icon) + text + "</a>"; }
-function zeile(icon, titel, sub, knoepfe, attr) {
-  return "<li class=\"glass zeile\"" + (attr || "") + '><span class="chip">' + ik(icon) + '</span><span class="t"><b>' + esc(titel) + "</b>" + (sub ? '<span class="fine">' + esc(sub) + "</span>" : "") + "</span>" +
+function zeile(icon, titel, sub, knoepfe, attr, mehr) {
+  return "<li class=\"glass zeile\"" + (attr || "") + '><span class="chip">' + ik(icon) + '</span><span class="t"><b>' + esc(titel) + "</b>" + (sub ? '<span class="fine">' + esc(sub) + "</span>" : "") + (mehr || "") + "</span>" +
     (knoepfe ? '<span class="bt">' + knoepfe + "</span>" : "") + "</li>";
 }
 /* U49, D24: Haltestellen mit Fussweg, Skiverleih mit Fahrzeit, Webcams nur als Link */
@@ -1331,8 +1331,8 @@ function parkName(x) { return /^parkplatz/i.test(x.name) ? x.name : "Parkplatz "
 /* Loipengebuehr: Kachel zeigt nur ja, nein oder unbekannt (eur 0 = nein, eur > 0 = ja, null = unbekannt, D8), der Langtext steht hinter "Details" */
 function gebuehrInfo(g) {
   var f = g.loipengebuehr || {}, e = f.eur;
-  return {wort: e == null ? "unbekannt" : e === 0 ? "nein" : "ja",
-    kurz: e == null ? "" : e === 0 ? "kostenlos" : zahl(e, e % 1 ? 2 : 0) + " € pro Tag",
+  return {wort: f.wort || (e == null ? "unbekannt" : e === 0 ? "nein" : "ja"),
+    kurz: f.kurz ? f.kurz : e == null ? "" : e === 0 ? "kostenlos" : zahl(e, e % 1 ? 2 : 0) + " € pro Tag",
     text: f.text || "", url: f.url || "", geprueft: f.geprueft_am || ""};
 }
 function gebuehrDetails(i) {
@@ -1340,9 +1340,9 @@ function gebuehrDetails(i) {
   return (i.text ? "<p>" + esc(i.text) + "</p>" : "") + (i.url ? '<a href="' + esc(safeUrl(i.url)) + '" rel="noopener">Quelle der Angabe</a>' : "") + (i.geprueft ? ' <span class="fine">geprüft am ' + esc(datum(i.geprueft)) + "</span>" : "");
 }
 /* Kachel: nur ja/nein/unbekannt plus Betrag; Langtext in eigener Zeile (grid-column 1/-1) */
-function gebuehrKachel(g) {
+function gebuehrKachel(g, l) {
   var i = gebuehrInfo(g), d = gebuehrDetails(i);
-  return '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(i.wort) + "</b>" + (i.kurz ? '<span class="fine">' + esc(i.kurz) + "</span>" : "") +
+  return '<div class="glass" id="gebuehr"><small>Loipengebühr</small><b>' + esc(i.wort) + "</b>" + (i.kurz ? '<span class="fine">' + esc(i.kurz) + "</span>" : "") + wissenLink(l, "loipengebuehr") +
     (d ? '<button type="button" class="dt gtog" aria-expanded="false" aria-controls="gpane">Details</button>' : "") + "</div>" +
     (d ? '<div class="glass gpane" id="gpane" hidden>' + d + "</div>" : "");
 }
@@ -1356,7 +1356,7 @@ function anreiseHtml(l) {
     if (x.geschaetzt) teile.push("Lage ungefähr (Loipenstart)");
     if (x.im_gebiet) teile.push("im Gebiet" + (x.fuss_min != null ? ", " + x.fuss_min + " min zu Fuß zu den Loipen" : ""));
     if (x.quelle === "OpenStreetMap") teile.push("laut OpenStreetMap, nicht von der Loipenquelle bestätigt");
-    return zeile("park", x.name, teile.join(" · "), knopf(navLink(x.lat, x.lon), "Navigation", "nav"));
+    return zeile("park", x.name, teile.join(" · "), knopf(navLink(x.lat, x.lon), "Navigation", "nav"), "", x.frage ? wissenLink(l, "parkgebuehr", x.frage) : "");
   }).join("");
   if (!p.length) a += zeile("park", "Parkplatz", "noch keiner bekannt") +
     (l.lat != null ? zeile("nav", "Start der Loipe", "", knopf(navLink(l.lat, l.lon), "Navigation", "nav")) : "");
@@ -1442,7 +1442,7 @@ function zeichneLoipe(l) {
       (l.ohne_meldung ? '<p class="hinweis glass" id="ohne-meldung"><b>' + esc(l.quelle.name) + " meldet für diese Loipe keinen Zustand.</b> " + esc(l.ohne_meldung.join(". ")) + '. Wir zeigen sie deshalb geschlossen, bis die Quelle sie offen meldet. <a href="hinweise.html#zustand">So entsteht der Zustand</a></p>' : "") +
       webcamHinweis(l) +
       (l.sonder ? '<p class="hinweis glass" id="sonder"><b>Sonderloipe: ' + esc(l.sonder.kurz) + ".</b> " + esc(l.sonder.text) + (offenGemeldet(l) ? " Sie zählt deshalb nicht zu den befahrbaren Loipen des Gebiets." : "") + "</p>" : "") +
-      '<div class="kv k8"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + '</div>' + gebuehrKachel(g) + "</div>" +
+      '<div class="kv k8"><div class="glass"><small>Länge</small><b>' + km(l.laenge_km) + "</b>" + (l.laenge_von ? '<span class="fine">laut ' + esc(l.laenge_von) + "</span>" : "") + abg(l, "laenge_km") + kernVon(l, "laenge_km") + wissenLink(l, "laenge_km") + '</div><div class="glass"><small>Gespurt</small><b>' + (l.gespurt_km != null ? zahl(l.gespurt_km) + " km" : l.gespurt_geschaetzt_km != null ? zahl(l.gespurt_geschaetzt_km) + " km" : "keine Angabe der Quelle") + '</b>' + abg(l, "gespurt_km") + '</div><div class="glass"><small>Klassisch</small><b>' + (l.status_klassisch ? WORT[l.status_klassisch] : "keine Angabe") + '</b>' + abg(l, "status_klassisch") + technikVomBesucher(l) + wissenLink(l, "technik") + '</div><div class="glass"><small>Skating</small><b>' + (l.status_skating ? WORT[l.status_skating] : "keine Angabe") + '</b>' + abg(l, "status_skating") + '</div><div class="glass"><small>Schwierigkeit</small><b>' + esc(l.schwierigkeit === "unbekannt" ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.schwierigkeit) + '</b>' + abg(l, "schwierigkeit") + kernVon(l, "schwierigkeit") + wissenLink(l, "schwierigkeit") + '</div><div class="glass"><small>Rundkurs</small><b>' + (l.rundkurs == null ? (l.loipennetz ? "Netz aus mehreren Loipen" : "keine Angabe") : l.rundkurs ? "ja" : "nein") + '</b>' + abg(l, "rundkurs") + kernVon(l, "rundkurs") + wissenLink(l, "rundkurs") + '</div><div class="glass"><small>Flutlicht</small><b>' + (l.nachtloipe == null ? "keine Angabe" : l.nachtloipe ? "ja" : "nein") + "</b>" + abg(l, "nachtloipe") + kernVon(l, "nachtloipe") + wissenLink(l, "nachtloipe") + '</div>' + gebuehrKachel(g, l) + "</div>" +
       (l.nur_test ? '<p class="hinweis glass" id="nur-test"><b>Nur in der Testversion, nicht öffentlich.</b> ' + esc(l.nur_test) + "</p>" : "") +
       ((l.hinweis || l.sperrgrund) ? '<p class="hinweis glass" id="betreiber-hinweis"><b>' + esc(l.hinweis_titel || "Hinweis des Betreibers") + ':</b> ' + esc([l.sperrgrund ? "gesperrt wegen " + l.sperrgrund : "", l.hinweis || ""].filter(Boolean).join(". ")) + "</p>" : "") +
       lmPlatz("l:" + l.id, l.status) + detailsHtml(l) + '<div class="kartehist"><div>' + miniKarte(l) + '</div><div class="verlauf"><h2 class="sec">' + histKopf(l.historie) + '</h2><div class="hist" role="img" aria-label="Status der letzten ' + l.historie.length + ' Tage: ' + esc(histText(l.historie)) + '">' + hist + '</div><p class="histleg" aria-hidden="true">' + histLeg + '</p></div></div>' + leisteHtml(l) +
@@ -2063,7 +2063,7 @@ function formulareBinden() {
     if (!f.dataset || !f.dataset.formular || !window.fetch) return; // ohne fetch: normales Absenden, PHP zeigt eine Seite
     ev.preventDefault();
     var knopf = f.querySelector("button[type=submit]"), antwort = f.querySelector(".antwort");
-    if (f.dataset.formular === "langlauf") f.elements.dauer.value = String(Date.now() - Number(f.dataset.start || 0));
+    if (f.elements.dauer) f.elements.dauer.value = String(Date.now() - Number(f.dataset.start || 0));
     knopf.disabled = true; antwort.textContent = "Wird gesendet …"; antwort.className = "antwort";
     fetch(f.action, {method: "POST", body: new FormData(f), headers: {Accept: "application/json"}})
       .then(function (r) { return r.json(); })
@@ -2072,7 +2072,7 @@ function formulareBinden() {
         antwort.className = "antwort " + (d.ok ? "gut" : "schlecht");
         if (d.ok) f.querySelectorAll("input:not([type=hidden]),textarea,button").forEach(function (x) { x.disabled = true; });
         if (d.ok && d.meldung && f.dataset.formular === "langlauf") lmNeu(d.meldung);  /* M3 AK 1 */
-        else knopf.disabled = false;
+        else if (!d.ok) knopf.disabled = false;
       })
       .catch(function () { antwort.textContent = "Das hat nicht geklappt. Bitte später noch einmal versuchen."; antwort.className = "antwort schlecht"; knopf.disabled = false; });
   });
@@ -2086,6 +2086,63 @@ function formulareBinden() {
     if (z) z.textContent = (t.maxLength - t.value.length) + " Zeichen übrig";
   });
 }
+
+/* ---------- E-51: "Weißt du das?" (M14) ----------
+   Ein kleiner Link nur dort, wo ein Wert fehlt; die Frage geht erst nach dem Antippen auf. Wonach gefragt wird, legt der
+   Datenstand fest (l.fragen, Parkplatz x.frage). Auf die Seite kommt eine Antwort erst, wenn der Betreiber sie bestaetigt. */
+var WISSEN = {
+  schwierigkeit: ["Wie schwer ist die Loipe?", [["leicht", "leicht"], ["mittel", "mittel"], ["schwer", "schwer"]]],
+  technik: ["Was wird hier gespurt?", [["klassisch", "klassisch"], ["skating", "Skating"], ["beides", "beides"]]],
+  rundkurs: ["Führt die Loipe im Kreis zurück zum Start?", [["ja", "ja"], ["nein", "nein"]]],
+  nachtloipe: ["Ist die Loipe abends beleuchtet?", [["ja", "ja"], ["nein", "nein"]]],
+  laenge_km: ["Wie lang ist die Loipe?", []],
+  parkgebuehr: ["Was kostet der Parkplatz am Tag?", [["kostenlos", "nichts"], ["kostet", "kostet etwas"]]],
+  loipengebuehr: ["Was kostet die Loipe am Tag?", [["kostenlos", "nichts"], ["kostet", "kostet etwas"]]]
+};
+/* Ohne Zustand zeigen die Kacheln Klassisch und Skating die Technik nicht: dann steht die Angabe des Besuchers hier */
+function technikVomBesucher(l) {
+  var v = l.kern_von && l.kern_von.technik;
+  if (!v || v.herkunft !== "besucher" || l.status_klassisch) return "";
+  return '<span class="fine">Gespurt wird ' + (l.technik === "beides" ? "klassisch und Skating" : l.technik === "skating" ? "Skating" : "klassisch") + ". " + HERKUNFT.besucher + "</span>";
+}
+function wissenLink(l, feld, ort) {
+  if (!l || !ort && !(l.fragen && l.fragen.indexOf(feld) >= 0)) return "";
+  return '<button type="button" class="link wissen" data-wissen="' + feld + '" data-loipe="' + esc(l.id) + '" data-ort="' + esc(ort || "") + '" aria-expanded="false">Weißt du das?</button>';
+}
+function wissenForm(l, feld, ort) {
+  /* OpenStreetMap sagt schon "kostenpflichtig": dann fehlt nur der Betrag */
+  var nurBetrag = feld === "parkgebuehr" && (l.parken || []).some(function (x) { return x.frage === ort && x.frage_betrag; });
+  var w = nurBetrag ? [WISSEN[feld][0], []] : WISSEN[feld], zahlFeld = nurBetrag || feld === "laenge_km" || w[1].length === 2 && w[1][1][0] === "kostet";
+  var einheit = feld === "laenge_km" ? "km" : (/^(CH|LI)$/.test(l.gebiet.land) ? "CHF" : "€") + " pro Tag";
+  return '<form method="post" action="abo/angabe.php" data-formular="wissen" data-start="' + Date.now() + '"><input type="hidden" name="ziel" value="l:' + esc(l.id) + '"><input type="hidden" name="feld" value="' + feld +
+    '"><input type="hidden" name="ort" value="' + esc(ort) + '"><input type="hidden" name="dauer" value="0">' +
+    (nurBetrag ? '<input type="hidden" name="wert" value="kostet">' : "") +
+    '<fieldset class="lm-seg"><legend>' + w[0] + "</legend>" + w[1].map(function (x) { return '<label><input type="radio" name="wert" value="' + x[0] + '" required><span>' + x[1] + "</span></label>"; }).join("") +
+    (zahlFeld ? '<label class="betrag' + (w[1].length ? "" : " immer") + '"><input type="text" inputmode="decimal" name="betrag"' + (w[1].length ? "" : " required") + ' maxlength="6" autocomplete="off" aria-label="' + (feld === "laenge_km" ? "Länge" : "Betrag, wenn du ihn weißt") + '"> ' + einheit + "</label>" : "") + "</fieldset>" + HONIG +
+    '<p class="fine">Ohne Name. Wir schauen drüber, bevor es hier steht. <a href="datenschutz.html#wissen">Datenschutz</a></p>' +
+    '<button class="btn" type="submit">Senden</button><p class="antwort" role="status" aria-live="polite"></p></form>';
+}
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest("[data-wissen]");
+  if (!b) return;
+  var war = b.getAttribute("aria-expanded") === "true", alt = document.getElementById("wissen");
+  if (alt) alt.remove();
+  document.querySelectorAll("[data-wissen][aria-expanded=true]").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+  var l = S.loipen.filter(function (x) { return String(x.id) === b.dataset.loipe; })[0];
+  if (war || !l) return;
+  var zeileEl = b.closest(".zeile"), box = document.createElement(zeileEl ? "li" : "div");
+  box.id = "wissen"; box.className = "glass wissenbox";
+  box.innerHTML = wissenForm(l, b.dataset.wissen, b.dataset.ort);
+  if (zeileEl) zeileEl.after(box);
+  else {  /* unter die Reihe, in der die Kachel steht, damit Frage und Kachel beisammen bleiben */
+    var k = b.closest(".glass"), n = k;
+    while (n.nextElementSibling && n.nextElementSibling.offsetTop === k.offsetTop) n = n.nextElementSibling;
+    n.after(box);
+  }
+  b.setAttribute("aria-expanded", "true");
+  box.querySelector("input:not([type=hidden])").focus({preventScroll: true});
+  box.scrollIntoView({block: "nearest"});
+});
 
 /* ---------- E-46: Meldungen von Langlaeufern (M1, M3, M4, M6) ----------
    Die Meldungen kommen direkt vom eigenen Webspace (abo/meldungen.php), nicht aus dem statischen Datenstand,

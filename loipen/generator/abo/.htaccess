@@ -1,11 +1,11 @@
 # E-Mail-Abo (E-18): nur diese Skripte sind von aussen erreichbar.
 # Neues Skript = hier eintragen, sonst antwortet der Webspace mit 403 (so fehlten die Langlaeufer-Meldungen, 22.12.2026).
 # pruefen.js und pruefen.css gehoeren zur Uebersicht des Betreibers (M11), sie enthalten keine Daten.
-# Dateien mit "_" am Anfang, einstellungen.php, ziele.php und meldeziele.php bleiben gesperrt.
+# Dateien mit "_" am Anfang, einstellungen.php, ziele.php, meldeziele.php und luecken.php bleiben gesperrt.
 Options -Indexes
 <IfModule mod_authz_core.c>
   Require all denied
-  <FilesMatch "^(anmelden|bestaetigen|abmelden|melden|export|meldungen|meldung|beanstanden|moderation|pruefen)\.php$">
+  <FilesMatch "^(anmelden|bestaetigen|abmelden|melden|export|meldungen|meldung|beanstanden|moderation|pruefen|angabe)\.php$">
     Require all granted
   </FilesMatch>
   <FilesMatch "^pruefen\.(js|css)$">
@@ -15,7 +15,7 @@ Options -Indexes
 <IfModule !mod_authz_core.c>
   Order deny,allow
   Deny from all
-  <FilesMatch "^(anmelden|bestaetigen|abmelden|melden|export|meldungen|meldung|beanstanden|moderation|pruefen)\.php$">
+  <FilesMatch "^(anmelden|bestaetigen|abmelden|melden|export|meldungen|meldung|beanstanden|moderation|pruefen|angabe)\.php$">
     Allow from all
   </FilesMatch>
   <FilesMatch "^pruefen\.(js|css)$">

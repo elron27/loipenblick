@@ -23,7 +23,7 @@ SYMBOL = {
 }
 TECHNIK = {"klassisch": "klassisch", "skating": "Skating", "beides": "klassisch und Skating"}
 HERKUNFT = {"quelle": "laut Quelle", "hand": "von Hand recherchiert", "osm": "laut OpenStreetMap",
-            "berechnet": "aus dem Höhenmodell berechnet"}
+            "berechnet": "aus dem Höhenmodell berechnet", "besucher": "Angabe eines Besuchers"}
 # Kennfelder der Kachelzeile "Länge ... Flutlicht" in der Reihenfolge der App
 KERN_FELDER = ("laenge_km", "gespurt_km", "status_klassisch", "status_skating", "schwierigkeit", "technik",
                "rundkurs", "nachtloipe")
@@ -158,8 +158,8 @@ def gebuehr_info(g: dict) -> dict:
     kurz mit Betrag, text/url/geprueft fuer 'Details'."""
     gb = g.get("loipengebuehr") or {}
     e = gb.get("eur")
-    return {"wort": "unbekannt" if e is None else "nein" if e == 0 else "ja",
-            "kurz": "" if e is None else "kostenlos" if e == 0 else f"{zahl(e, 2 if e % 1 else 0)} € pro Tag",
+    return {"wort": gb.get("wort") or ("unbekannt" if e is None else "nein" if e == 0 else "ja"),
+            "kurz": gb.get("kurz") or ("" if e is None else "kostenlos" if e == 0 else f"{zahl(e, 2 if e % 1 else 0)} € pro Tag"),
             "text": gb.get("text") or "", "url": gb.get("url") or "",
             "geprueft": datum(gb["geprueft_am"]) if gb.get("geprueft_am") else ""}
 

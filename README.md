@@ -204,6 +204,10 @@ Webspace schickt den Push selbst und verschlüsselt (Web Push, `abo/_push.php`);
 Gebrauch im Datenordner. Auf iPhone und iPad geht Push nur in der installierten App. Der bisherige Push über ntfy lässt sich
 dort für Meldungen abschalten.
 
+**„Weißt du das?“ (E-51, M14).** Fehlt bei einer Loipe ein Wert, können Besucher ihn mit festen Antworten ergänzen
+(`abo/angabe.php`). Die Antwort liegt als Karte im Betreiber-Bereich; rechts wischen bestätigt sie, und das NAS füllt damit
+beim nächsten Lauf die Lücke. Wonach gefragt wird, legt `loipen/angaben.py` fest. Ohne Betreiber-Bereich gibt es die Frage nicht.
+
 1. Beim Hoster ein Postfach für den Absender anlegen, z. B. `abo@<domain>`.
 2. In der `.env` die Werte unter „E-Mail-Abo“ aus `.env.example` eintragen, den Schlüssel einmal mit
    `openssl rand -hex 32` erzeugen. Ohne `LOIPEN_OEFFENTLICHE_URL`, Schlüssel und Absender gibt es
