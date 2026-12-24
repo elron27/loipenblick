@@ -3,7 +3,8 @@
  * Besucherzaehler von Loipenblick, Teil auf dem Webspace (B13, E-42).
  *
  * Zaehlt Seitenaufrufe und Besucher pro Tag, Seite, Gebiet und Loipe, ohne Cookies und ohne etwas
- * im Browser zu speichern. Gespeichert werden nur Summen pro Tag.
+ * im Browser zu speichern. Gespeichert werden nur Summen pro Tag, auch bei der Verweildauer: Sekunden und Zahl
+ * der gemessenen Ansichten je Seite, Gebiet und Loipe, nie wer wie lange da war.
  *
  * Besucher: Aus IP-Adresse und Browserkennung entsteht ein Pruefwert mit einem Zufallssalz, das
  * jeden Tag neu gewuerfelt und am naechsten Tag mit allen Pruefwerten verworfen wird. Die IP-Adresse
@@ -20,6 +21,8 @@ const Z_SEITEN = ['heute', 'karte', 'loipen', 'gebiet', 'loipe', 'statistik', 'a
 const Z_MAX_BESUCHER_TAG = 100000;   // Obergrenze der Pruefwerte pro Tag (Schutz vor Flut)
 const Z_MAX_BESUCHER_ANSCHLUSS = 50; // verschiedene Browser je Internetanschluss und Tag (Familie, Hotel, Mobilfunk)
 const Z_MAX_AUFRUFE_ANSCHLUSS = 2000; // Aufrufe je Internetanschluss und Tag
+const Z_MAX_DAUER_ANSCHLUSS = 1000;  // Zeitmeldungen je Internetanschluss und Tag
+const Z_MAX_DAUER_S = 900;           // so viele Sekunden zaehlen je Meldung hoechstens (die App misst je Ansicht nicht laenger)
 const Z_BOTS = '/bot|crawl|spider|slurp|curl|wget|python|httpx|aiohttp|java\/|go-http|okhttp|libwww|headless|'
     . 'phantom|selenium|playwright|puppeteer|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|statuscake|'
     . 'preview|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|scan|check|feed|fetch/i';
@@ -172,6 +175,18 @@ function z_tagesdaten(string $heute): array
     return $d;
 }
 
+/** Nur bekannte Gebiete und Loipen; eine Loipenseite zaehlt auch fuer ihr Gebiet. */
+function z_ziel(string $gebiet, string $loipe): array
+{
+    $ziele = z_ziele();
+    $gebiet = isset($ziele['gebiete'][$gebiet]) ? $gebiet : '';
+    $loipe = isset($ziele['loipen'][$loipe]) ? $loipe : '';
+    if ($loipe !== '' && $gebiet === '') {
+        $gebiet = (string) ($ziele['loipen'][$loipe][1] ?? '');
+    }
+    return [$gebiet, $loipe];
+}
+
 /**
  * Einen Aufruf zaehlen. $seite ist eine der Z_SEITEN, $gebiet ein Gebiets-Slug, $loipe eine Loipen-ID.
  * Unbekannte Werte werden verworfen, damit niemand beliebige Eintraege erzeugen kann.
@@ -183,12 +198,7 @@ function z_zaehle(string $seite, string $gebiet, string $loipe, string $ip, stri
     if (z_ist_bot($ua) || !in_array($seite, Z_SEITEN, true)) {
         return false;
     }
-    $ziele = z_ziele();
-    $gebiet = isset($ziele['gebiete'][$gebiet]) ? $gebiet : '';
-    $loipe = isset($ziele['loipen'][$loipe]) ? $loipe : '';
-    if ($loipe !== '' && $gebiet === '') {
-        $gebiet = (string) ($ziele['loipen'][$loipe][1] ?? '');  // Loipenseite zaehlt auch fuer ihr Gebiet
-    }
+    [$gebiet, $loipe] = z_ziel($gebiet, $loipe);
     $heute = z_heute($zeit);
     // Einstieg (erster Aufruf je Seitenladen): Herkunft und Geraet, siehe app.js
     $herkunft = $einstieg !== null ? z_herkunft((string) ($einstieg['herkunft'] ?? '')) : '';
@@ -246,6 +256,47 @@ function z_zaehle(string $seite, string $gebiet, string $loipe, string $ip, stri
     });
 }
 
+/**
+ * Verweildauer einer Ansicht zu den Summen des Tages zaehlen (B13 AK 9). $neu: erste Meldung dieser Ansicht; war die Seite
+ * zwischendurch verdeckt, folgen weitere Meldungen ohne $neu. Nur wer heute schon als Besucher zaehlt, kann Zeit beitragen.
+ * Je Anschluss wird nur die Zahl der Meldungen gemerkt (bis zum naechsten Tag), nie eine Zeit.
+ */
+function z_dauer(string $seite, string $gebiet, string $loipe, int $sekunden, bool $neu, string $ip, string $ua, ?int $zeit = null): bool
+{
+    if (z_ist_bot($ua) || !in_array($seite, Z_SEITEN, true) || $sekunden < 0) {
+        return false;
+    }
+    $sekunden = min($sekunden, Z_MAX_DAUER_S);
+    [$gebiet, $loipe] = z_ziel($gebiet, $loipe);
+    $heute = z_heute($zeit);
+    return z_gesperrt(function () use ($seite, $gebiet, $loipe, $sekunden, $neu, $ip, $ua, $heute) {
+        $tag = z_tagesdaten($heute);
+        $a = substr(hash_hmac('sha256', $ip, hex2bin($tag['salz'])), 0, 16);
+        $meldungen = $tag['dauer'][$a] ?? 0;
+        if (!isset($tag['besucher'][substr(hash_hmac('sha256', $ip . '|' . $ua, hex2bin($tag['salz'])), 0, 16)])
+            || $meldungen >= Z_MAX_DAUER_ANSCHLUSS) {
+            return false;
+        }
+        $monat = z_datenordner() . '/monat-' . substr($heute, 0, 7) . '.php';
+        $m = z_lies($monat) ?? [];
+        if (!isset($m[$heute])) {
+            return false;
+        }
+        $tag['dauer'][$a] = $meldungen + 1;
+        z_schreibe(z_datenordner() . '/heute.php', $tag);
+        foreach (['seiten' => $seite, 'gebiete' => $gebiet, 'loipen' => $loipe] as $feld => $k) {
+            if ($k !== '') {
+                [$s, $n] = $m[$heute]['dauer'][$feld][$k] ?? [0, 0];
+                $n += $neu ? 1 : 0;
+                // Nie mehr als 15 Minuten je gemessener Ansicht: So hebt keine Folgemeldung (auch keine nach Mitternacht) den Schnitt darueber
+                $m[$heute]['dauer'][$feld][$k] = [min($s + $sekunden, $n * Z_MAX_DAUER_S), $n];
+            }
+        }
+        z_schreibe($monat, $m);
+        return true;
+    });
+}
+
 /** Alle Monate mit Daten, neueste zuerst. */
 function z_monate(): array
 {
@@ -267,11 +318,12 @@ function z_monat(string $monat): array
     return z_lies(z_datenordner() . '/monat-' . $monat . '.php') ?? [];
 }
 
-/** Summen eines Monats: Aufrufe, Besucher (Summe der Tagesbesucher) und Ranglisten. */
+/** Summen eines Monats: Aufrufe, Besucher (Summe der Tagesbesucher), Ranglisten und Verweildauer als [Sekunden, Ansichten]. */
 function z_auswerten(array $tage): array
 {
     $felder = ['seiten', 'gebiete', 'loipen', 'herkunft', 'geraete'];
-    $s = ['aufrufe' => 0, 'besucher' => 0, 'einstiege' => 0, 'tage' => count($tage)] + array_fill_keys($felder, []);
+    $s = ['aufrufe' => 0, 'besucher' => 0, 'einstiege' => 0, 'tage' => count($tage),
+        'dauer' => ['seiten' => [], 'gebiete' => [], 'loipen' => [], 'alle' => [0, 0]]] + array_fill_keys($felder, []);
     foreach ($tage as $t) {
         $s['aufrufe'] += $t['aufrufe'] ?? 0;
         $s['besucher'] += $t['besucher'] ?? 0;
@@ -281,11 +333,33 @@ function z_auswerten(array $tage): array
                 $s[$feld][$k] = ($s[$feld][$k] ?? 0) + $n;
             }
         }
+        foreach ($t['dauer'] ?? [] as $feld => $werte) {
+            foreach ($werte as $k => [$sek, $n]) {
+                [$s0, $n0] = $s['dauer'][$feld][$k] ?? [0, 0];
+                $s['dauer'][$feld][$k] = [$s0 + $sek, $n0 + $n];
+                if ($feld === 'seiten') {  // jede Ansicht hat genau eine Seite
+                    $s['dauer']['alle'][0] += $sek;
+                    $s['dauer']['alle'][1] += $n;
+                }
+            }
+        }
     }
     foreach ($felder as $feld) {
         arsort($s[$feld]);
     }
     return $s;
+}
+
+/** Durchschnittliche Sekunden aus [Sekunden, Ansichten], null = nichts gemessen. */
+function z_schnitt(?array $d): ?int
+{
+    return $d && $d[1] > 0 ? (int) round($d[0] / $d[1]) : null;
+}
+
+/** 85 Sekunden als "1:25 min". */
+function z_zeit(?int $s): string
+{
+    return $s === null ? '–' : sprintf('%d:%02d min', intdiv($s, 60), $s % 60);
 }
 
 /** Anzeigename eines Eintrags der Ranglisten. */

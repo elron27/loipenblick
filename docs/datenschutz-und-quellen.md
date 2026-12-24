@@ -17,7 +17,7 @@ Geprüft im Code am 28.11.2026 (`loipen/generator/static/app.js`, `sw.js`, `vorl
 | Was | Wohin geht etwas | Wann | In der Vorlage |
 |---|---|---|---|
 | Seitenaufruf | Webspace netcup, Zugriffsprotokoll mit IP | immer | ja, „Hosting und Server-Protokolle“, AVV mit netcup liegt vor |
-| Besucherzähler (B13) | eigener Webspace `zaehler/`, nur Tagessummen, Tages-Prüfwert ohne IP | bei jedem Ansichtswechsel, wenn `LOIPEN_ZAEHLER_PASSWORT` gesetzt | ja, „Besucherzähler“ |
+| Besucherzähler (B13) | eigener Webspace `zaehler/`, nur Tagessummen (auch Sekunden je Ansicht), Tages-Prüfwert ohne IP | bei jedem Ansichtswechsel und beim Verdecken der Seite, wenn `LOIPEN_ZAEHLER_PASSWORT` gesetzt | ja, „Besucherzähler“ |
 | Kartenkacheln | `tile.openstreetmap.org` (OSMF) | in Ansichten mit Karte, ohne Abfrage (berechtigtes Interesse, Stefan 23.12.2026) | ja, „Karte“ |
 | GPS-Standort | bleibt im Browser | beim ersten Besuch fragt die Seite einmal, sonst auf Knopfdruck | **korrigiert:** stand vorher „nur wenn du tippst“ |
 | Online-Ortssuche | `photon.komoot.io` (komoot), Suchbegriff + IP | nur nach Klick auf „Suchen“ in der Ortswahl | **neu:** Abschnitt „Ortssuche im Internet“, dazu CSP `connect-src` freigegeben |

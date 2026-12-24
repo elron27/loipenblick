@@ -109,7 +109,8 @@ def zaehler_dazu(ws):
     (ordner / "daten").mkdir()
     heute = time.strftime("%Y-%m-%d", time.localtime())
     tag = {"aufrufe": 1200, "besucher": 40, "einstiege": 30, "seiten": {"heute": 700, "loipe": 500}, "gebiete": {"tegernsee": 500},
-           "loipen": {"1": 480, "77": 20}, "herkunft": {"Google": 20, "direkt": 10}, "geraete": {"handy": 25, "app": 5}}
+           "loipen": {"1": 480, "77": 20}, "herkunft": {"Google": 20, "direkt": 10}, "geraete": {"handy": 25, "app": 5},
+           "dauer": {"seiten": {"heute": [18000, 600], "loipe": [42000, 400]}, "gebiete": {"tegernsee": [42000, 400]}, "loipen": {"1": [42000, 400]}}}
     for monat, tage in {heute[:7]: {heute: tag}, "2026-01": {"2026-01-05": {**tag, "besucher": 7}, "2026-01-06": tag}}.items():
         (ordner / "daten" / f"monat-{monat}.php").write_text("<?php exit; ?>\n" + json.dumps(tage))
     return heute
@@ -130,8 +131,8 @@ def test_m12_besucherzahlen_mit_derselben_anmeldung(ws, monkeypatch):
     assert post(ws, aktion="kurz", token=t).json() == {"ok": True, "offen": 1, "besucher": 40}
     d = post(ws, aktion="besucher", token=t).json()
     assert d["monat"] == heute[:7] and d["heute"] == [40, 1200] and d["tage"] == [[heute, 40, 1200]]
-    assert d["listen"]["loipen"] == [["Ringseeloipe (Tegernsee)", 480], ["Loipe 77", 20]]
-    assert d["listen"]["seiten"] == [["Heute", 700], ["Loipenseiten", 500]] and d["listen"]["geraete"][0] == ["Handy", 25]
+    assert d["listen"]["loipen"] == [["Ringseeloipe (Tegernsee)", 480, 105], ["Loipe 77", 20, None]]
+    assert d["listen"]["seiten"] == [["Heute", 700, 30], ["Loipenseiten", 500, 105]] and d["dauer"] == 60 and d["listen"]["geraete"][0] == ["Handy", 25]
     alt = post(ws, aktion="besucher", token=t, monat="2026-01").json()
     assert alt["besucher"] == 47 and alt["heute"] == [40, 1200] and len(alt["tage"]) == 2
     assert post(ws, aktion="besucher", token=t, monat="../x").json()["monat"] == heute[:7]
@@ -385,6 +386,9 @@ def test_m12_besucher_im_browser(browser, ws):
         assert page.inner_text("#heute .stat >> nth=0").split() == ["40", "Besucher", "heute"] and "1.200" in page.inner_text("#heute")
         foto(page, "handy-besucher" if handy else "desktop-besucher")
         assert page.evaluate("document.documentElement.scrollWidth") <= breite
+        assert "1:00 min" in page.inner_text("#summen")
+        zeile = page.locator(".listen tr", has_text="Ringseeloipe")
+        assert zeile.locator("td").all_inner_texts()[1:] == ["480", "1:45 min"]
         page.select_option("#monat", "2026-01")
         page.locator("#tage tbody tr >> nth=1").wait_for()
         assert "47" in page.inner_text("#summen") and "05.01." in page.inner_text("#tage")

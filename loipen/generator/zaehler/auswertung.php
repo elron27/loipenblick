@@ -46,14 +46,16 @@ $monatsnamen = ['01' => 'Januar', '02' => 'Februar', '03' => 'März', '04' => 'A
 $monatsname = fn(string $m) => ($monatsnamen[substr($m, 5, 2)] ?? '') . ' ' . substr($m, 0, 4);
 $zahl = fn(int $n) => number_format($n, 0, ',', '.');
 
-function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte = 'Aufrufe'): string
+/** $dauer: [Sekunden, Ansichten] je Eintrag, dann gibt es eine Spalte mit der durchschnittlichen Zeit. */
+function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte = 'Aufrufe', ?array $dauer = null): string
 {
     if (!$werte) {
         return '<p class="fine">Noch keine Aufrufe.</p>';
     }
-    $h = '<div class="tabw"><table class="tab"><thead><tr><th>Name</th><th>' . z_h($spalte) . '</th></tr></thead><tbody>';
+    $h = '<div class="tabw"><table class="tab"><thead><tr><th>Name</th><th>' . z_h($spalte) . '</th>' . ($dauer === null ? '' : '<th>Zeit im Schnitt</th>') . '</tr></thead><tbody>';
     foreach (array_slice($werte, 0, $max, true) as $k => $n) {
-        $h .= '<tr><td>' . z_h($name((string) $k)) . '</td><td>' . number_format($n, 0, ',', '.') . '</td></tr>';
+        $h .= '<tr><td>' . z_h($name((string) $k)) . '</td><td>' . number_format($n, 0, ',', '.') . '</td>'
+            . ($dauer === null ? '' : '<td>' . z_zeit(z_schnitt($dauer[$k] ?? null)) . '</td>') . '</tr>';
     }
     return $h . '</tbody></table></div>';
 }
@@ -69,7 +71,8 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <link rel="stylesheet" href="../app.css">
 <style>
 .zbar{display:block;height:8px;border-radius:4px;background:var(--cy);min-width:2px}
-.zt td.bar{width:45%;text-align:left}
+#summen{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.zt td.zb{width:45%;text-align:left}
 .anmeldung{display:grid;gap:12px;max-width:360px;padding:20px}
 .monatwahl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .monatwahl select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);font:inherit}
@@ -108,8 +111,9 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
   <div class="stat glass"><b><?= $zahl($s['besucher']) ?></b><span>Besucher (Summe der Tage)</span></div>
   <div class="stat glass"><b><?= $zahl($s['aufrufe']) ?></b><span>Seitenaufrufe</span></div>
   <div class="stat glass"><b><?= $s['tage'] ? $zahl((int) round($s['besucher'] / $s['tage'])) : '0' ?></b><span>Besucher pro Tag im Schnitt</span></div>
+  <div class="stat glass"><b><?= z_h(z_zeit(z_schnitt($s['dauer']['alle']))) ?></b><span>Zeit je Seite im Schnitt</span></div>
 </div>
-<p class="fine">Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal, darum ist „Besucher“ die Summe der Tagesbesucher. Bots, automatische Browser und Browser, in denen du angemeldet warst, zählen nicht.</p>
+<p class="fine">Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal, darum ist „Besucher“ die Summe der Tagesbesucher. Bots, automatische Browser und Browser, in denen du angemeldet warst, zählen nicht. Die Zeit läuft nur, solange die Seite zu sehen ist, höchstens zwei Minuten ohne Eingabe und 15 Minuten je Ansicht. Manche Browser melden sie beim Schließen nicht.</p>
 
 <h2>Woher die Besucher kommen</h2>
 <p class="fine">Gezählt wird beim ersten Aufruf, nur der Name der Seite, von der jemand kam. „direkt“ heißt: Adresse eingetippt, Lesezeichen, App vom Startbildschirm oder eine Seite, die die Herkunft nicht verrät.</p>
@@ -119,20 +123,20 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <?= z_rangliste($s['geraete'], fn($k) => z_name('geraete', $k), 10, 'Einstiege') ?>
 
 <h2>Meistgesehene Gebiete</h2>
-<?= z_rangliste($s['gebiete'], fn($k) => z_name('gebiete', $k)) ?>
+<?= z_rangliste($s['gebiete'], fn($k) => z_name('gebiete', $k), dauer: $s['dauer']['gebiete']) ?>
 
 <h2>Meistgesehene Loipen</h2>
-<?= z_rangliste($s['loipen'], fn($k) => z_name('loipen', $k)) ?>
+<?= z_rangliste($s['loipen'], fn($k) => z_name('loipen', $k), dauer: $s['dauer']['loipen']) ?>
 
 <h2>Seiten</h2>
-<?= z_rangliste($s['seiten'], fn($k) => z_name('seiten', $k), 20) ?>
+<?= z_rangliste($s['seiten'], fn($k) => z_name('seiten', $k), 20, dauer: $s['dauer']['seiten']) ?>
 
 <h2>Tage</h2>
 <?php if (!$tage): ?><p class="fine">In diesem Monat wurde noch nichts gezählt.</p>
 <?php else: $max = max(array_map(fn($t) => $t['besucher'] ?? 0, $tage)) ?: 1; ?>
 <div class="tabw"><table class="tab zt" id="tage"><thead><tr><th>Tag</th><th>Besucher</th><th>Aufrufe</th><th class="vh">Verlauf</th></tr></thead><tbody>
 <?php foreach (array_reverse($tage, true) as $tag => $t): ?>
-<tr><td><?= z_h(substr($tag, 8, 2) . '.' . substr($tag, 5, 2) . '.') ?></td><td><?= $zahl($t['besucher'] ?? 0) ?></td><td><?= $zahl($t['aufrufe'] ?? 0) ?></td><td class="bar"><span class="zbar" style="width:<?= round(100 * ($t['besucher'] ?? 0) / $max) ?>%"></span></td></tr>
+<tr><td><?= z_h(substr($tag, 8, 2) . '.' . substr($tag, 5, 2) . '.') ?></td><td><?= $zahl($t['besucher'] ?? 0) ?></td><td><?= $zahl($t['aufrufe'] ?? 0) ?></td><td class="zb"><span class="zbar" style="width:<?= round(100 * ($t['besucher'] ?? 0) / $max) ?>%"></span></td></tr>
 <?php endforeach; ?>
 </tbody></table></div>
 <?php endif; ?>

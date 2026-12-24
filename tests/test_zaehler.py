@@ -278,6 +278,63 @@ def test_b13_herkunft_per_http_und_in_der_auswertung(tmp_path):
         assert "spam.example" not in r.text
 
 
+def dauer(ordner, sekunden, seite="heute", gebiet="", loipe="", neu=True, ip="203.0.113.7", ua=CHROME, zeit=TAG1) -> bool:
+    return php(ordner, f"echo z_dauer('{seite}', '{gebiet}', '{loipe}', {sekunden}, {'true' if neu else 'false'}, '{ip}', '{ua}', {zeit})"
+                       " ? 'ja' : 'nein';") == "ja"
+
+
+@ohne_php
+@pytest.mark.req("B13", ak=9)
+def test_b13_verweildauer_nur_als_summe_je_tag(tmp_path):
+    o = zaehler_ordner(tmp_path)
+    assert not dauer(o, 10) and monat(o) == {}  # wer heute nicht als Besucher zaehlt, traegt keine Zeit bei
+    zaehle(o)
+    zaehle(o, "loipe", loipe="1")
+    assert dauer(o, 30) and dauer(o, 20, neu=False)  # Seite war zwischendurch verdeckt: eine Ansicht, 50 Sekunden
+    assert dauer(o, 5000, "loipe", loipe="1") and dauer(o, 100, "loipe", loipe="1")  # hoechstens 900 je Meldung
+    assert dauer(o, 7, "gebiet", gebiet="gibtsnicht")
+    assert not dauer(o, -5) and not dauer(o, 5, "xx") and not dauer(o, 5, ua="Googlebot/2.1") and not dauer(o, 5, zeit=TAG2)
+    t = monat(o)["2026-12-10"]
+    werte = {feld: {k: list(v.values()) for k, v in e.items()} for feld, e in t["dauer"].items()}
+    assert werte == {"seiten": {"heute": [50, 1], "loipe": [1000, 2], "gebiet": [7, 1]}, "gebiete": {"tegernsee": [1000, 2]},
+                     "loipen": {"1": [1000, 2]}}
+    assert t["aufrufe"] == 2 and t["besucher"] == 1
+    # Folgemeldungen ohne gemessene Ansicht (nach Mitternacht, von Hand gebaut) heben den Schnitt nie ueber 15 Minuten
+    o2 = zaehler_ordner(tmp_path / "zwei")
+    zaehle(o2)
+    assert dauer(o2, 60) and dauer(o2, 900, neu=False) and dauer(o2, 900, neu=False) and dauer(o2, 900, "karte", neu=False)
+    assert monat(o2)["2026-12-10"]["dauer"]["seiten"] == {"heute": {"0": 900, "1": 1}, "karte": {"0": 0, "1": 0}}
+    # der Tagesstand kennt nur die Zahl der Meldungen je Anschluss, keine Zeit und keine Seite
+    tag = json.loads((o / "daten" / "heute.php").read_text().split("\n", 1)[1])
+    assert set(tag) == {"tag", "salz", "besucher", "anschluss", "dauer"} and list(tag["dauer"].values()) == [5]
+    # zwei Tage zusammen: Schnitt ueber alle Ansichten; Tage von vor der Messung stoeren nicht
+    zaehle(o, zeit=TAG2)
+    dauer(o, 150, zeit=TAG2)
+    schnitt = "$s = z_auswerten(z_monat('2026-12') + ['2026-12-01' => ['aufrufe' => 3, 'besucher' => 1]]); "
+    assert php(o, schnitt + "echo z_zeit(z_schnitt($s['dauer']['seiten']['heute'])), '|', z_zeit(z_schnitt($s['dauer']['alle'])), '|', "
+                            "z_zeit(z_schnitt($s['dauer']['seiten']['karte'] ?? null));") == "1:40 min|4:01 min|–"
+
+
+@ohne_php
+@pytest.mark.req("B13", ak=[2, 9])
+def test_b13_verweildauer_per_http_und_grenze_je_anschluss(tmp_path):
+    with webspace(tmp_path) as (o, http):
+        kopf = {"Sec-Fetch-Site": "same-origin"}
+        http.post("/zaehler/z.php", data={"s": "karte"}, headers=kopf)
+        r = http.post("/zaehler/z.php", data={"s": "karte", "t": "85", "n": "1"}, headers=kopf)
+        assert r.status_code == 204 and "set-cookie" not in r.headers
+        for falsch in ("-3", "1e3", "", "12\n", "999999"):
+            http.post("/zaehler/z.php", data={"s": "karte", "t": falsch, "n": "1"}, headers=kopf)
+        http.post("/zaehler/z.php", data={"s": "karte", "t": "50", "n": "1"}, headers={"Sec-Fetch-Site": "cross-site"})
+        (tag,) = monat(o, time.strftime("%Y-%m")).values()
+        assert tag["aufrufe"] == 1 and tag["dauer"] == {"seiten": {"karte": {"0": 85, "1": 1}}}
+        r = http.post("/zaehler/auswertung.php", data={"passwort": PASSWORT})
+        assert "Zeit je Seite im Schnitt" in r.text and r.text.count("1:25 min") == 2  # Kachel und Zeile "Karte"
+    zaehle(o)
+    php(o, f"for ($i = 0; $i < 1010; $i++) z_dauer('heute', '', '', 1, true, '203.0.113.7', '{CHROME}', {TAG1});")
+    assert monat(o)["2026-12-10"]["dauer"]["seiten"]["heute"] == {"0": 1000, "1": 1000}
+
+
 @ohne_php
 @pytest.mark.req("B13", ak=2)
 def test_b13_ein_anschluss_kann_die_zahlen_nicht_hochtreiben(tmp_path):
