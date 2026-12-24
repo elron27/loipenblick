@@ -3,13 +3,13 @@
   "title": "Baue Meldungs-Übersicht zum Wischen (Helene)",
   "role": "agent",
   "started_by": "klaus",
-  "state": "blocked",
+  "state": "review-ready",
   "needs": "Betreiber-Bereich mit Besucherzahlen und Push so mergen?",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7cDDLu59jxU9UZPMTGgbZP",
   "pr": {
-    "url": "https://github.com/elron27/loipenblick/pull/306",
+    "url": "https://github.com/elron27/loipenblick/pull/314",
     "state": "open"
   },
-  "updated": "2026-12-24T02:36:04.134Z"
+  "updated": "2026-12-24T04:20:19.237Z"
 }
