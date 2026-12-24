@@ -3021,7 +3021,7 @@ quellen:
     base_url: https://www.koenigsfeld.de
     art: ortsseite
     schliesst: [ferienland-schwarzwald]
-    rang: 2
+    rang: 4   # wie das Loipenportal: Königsfeld kennt nur seine sechs Loipen und darf den Rest des Gebiets nicht zurückstufen (P22 AK 3)
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
               hinweis: "robots.txt erlaubt den Abruf für alle nicht genannten Programme; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
@@ -3141,7 +3141,8 @@ quellen:
         - obertauern-langlaufloipe-gnadenalm-cross-country-spirit
         - obertauern-langlaufloipe-gnadenalm-nordic-dream
         - obertauern-langlaufloipe-gnadenalm-tauern-power
-      namen: {"beschneite Lignitzloipe": "Lignitzloipe", "beschneite Panoramaloipe": "Panoramaloipe Mauterndorf", "beschneite Taurachloipe": "Taurachloipe"}
+      namen: {"beschneite Lignitzloipe": "Lignitzloipe", "beschneite Panoramaloipe": "Panoramaloipe Mauterndorf", "beschneite Taurachloipe": "Taurachloipe",
+              "Preberloipe": "Höhenloipe Prebersee"}   # so heißt sie bei der Quelle steiermark (D15)
       lagen:   # Startpunkt laut Detailseite, 24.12.2026
         beschneit-hoehenloipe-lignitz: [47.19216, 13.72056]
         beschneit-panoramaloipe-mauterndorf: [47.13569, 13.71883]

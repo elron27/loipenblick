@@ -17,7 +17,7 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
 from parsel import Selector
@@ -29,6 +29,7 @@ from loipen.fetcher import HttpFehler
 from loipen.models import Status, Technik
 
 SEITEN_MAX = 10
+BELEG_TAGE = 7  # wie BELEG_STAND_TAGE in ablauf.py
 
 
 def _text(sel) -> str:
@@ -41,8 +42,12 @@ _NEGATIV = re.compile(r"\b(?:noch )?nicht (?:mehr )?(?:befahrbar|gespurt|präpar
                       r"|\b(?:gesperrt|geschlossen)\b", re.I)
 _POSITIV = re.compile(r"\b(?:befahrbar|gespurt|präpariert|gewalzt|geöffnet|möglich)\b", re.I)
 _EINGESCHRAENKT = re.compile(r"\b(?:teilweise|eingeschränkt|bedingt|stellenweise)\b", re.I)
-_GESPURT_AM = re.compile(r"^(?:frisch )?gespurt am \d{1,2}\.\s?\d{1,2}\.", re.I)
-_IST_OFFEN = re.compile(r"\b(?:ist|sind)(?: \w+)? (?:befahrbar|gespurt|präpariert|geöffnet)\b", re.I)
+_GESPURT_AM = re.compile(r"^(?:frisch )?gespurt am (\d{1,2})\.\s?(\d{1,2})\.(?:\d{4})?", re.I)
+# Zusatz nach "gespurt am ...", der am Zustand nichts aendert; jeder andere ("inzwischen abgetaut") macht ihn unbekannt
+_GESPURT_ZUSATZ = re.compile(r"^[\s,;.]*(?:(?:mit kunstschnee|beschneit|teilweise|eingeschränkt|stellenweise)[\s,;.]*)*(?:beleuchtet\b.*)?$", re.I)
+# Zwischen "ist" und dem Zustand nur bekannte Beiwoerter: "ist kaum befahrbar" und "ist morgen geoeffnet" sind nicht offen
+_IST_OFFEN = re.compile(r"\b(?:ist|sind)(?: (?:frisch|wieder|gut|sehr|bestens|derzeit|aktuell|teilweise|eingeschränkt|bedingt|stellenweise)){0,3}"
+                        r" (?:befahrbar|gespurt|präpariert|geöffnet|möglich)\b", re.I)
 _BEDINGUNG = re.compile(r"\b(?:wenn|sobald|sofern|falls|bis)\b", re.I)
 _OHNE_AUSSAGE = {"", "-", "–"}
 
@@ -59,11 +64,28 @@ def deute_zustand(roh: str) -> tuple[Status, bool]:
     if _NEGATIV.search(roh):
         rest = _NEGATIV.sub(" ", roh)
         return (Status.UNBEKANNT, False) if _POSITIV.search(rest) else (Status.GESCHLOSSEN, True)
-    if _BEDINGUNG.search(roh) and not _GESPURT_AM.search(roh):
+    if m := _GESPURT_AM.match(roh.strip()):
+        if not _GESPURT_ZUSATZ.match(roh.strip()[m.end():]):
+            return Status.UNBEKANNT, False
+    elif _BEDINGUNG.search(roh):
         return Status.UNBEKANNT, False
-    if _GESPURT_AM.search(roh) or _IST_OFFEN.search(roh):
+    if m or _IST_OFFEN.search(roh):
         return (Status.EINGESCHRAENKT if _EINGESCHRAENKT.search(roh) else Status.OFFEN), True
     return Status.UNBEKANNT, False
+
+
+def _stand_der_spur(roh: str, stand: datetime | None) -> datetime | None:
+    """Liegt "gespurt am 05.12." mehr als BELEG_TAGE vor dem Stand des Berichts, zaehlt der Tag der Spur, nicht der Bericht."""
+    m = _GESPURT_AM.match(roh.strip())
+    if not m or stand is None:
+        return stand
+    try:
+        spur = datetime(stand.year, int(m.group(2)), int(m.group(1)), tzinfo=BERLIN)
+        if spur > stand + timedelta(days=1):  # "gespurt am 30.12." im Bericht vom Januar
+            spur = spur.replace(year=stand.year - 1)
+    except ValueError:
+        return stand
+    return spur if stand - spur > timedelta(days=BELEG_TAGE) else stand
 
 
 def _zusammen(klassisch: Status | None, skating: Status | None) -> Status:
@@ -214,8 +236,11 @@ class GemeindeseitenAdapter:
         if not bekannt:
             d.unbekannte_begriffe.append(("schwierigkeit", z.schwierigkeit))
         d.laenge_km, d.schneehoehe_cm, d.kunstschnee = z.laenge_km, z.schneehoehe_cm, z.kunstschnee
+        if z.kunstschnee:
+            d.stammdaten["merkmale"] = ["kunstschnee"]  # D19 AK 7: beschneite Loipen misst man nicht am Schnee im Tal
         d.nachtloipe, d.verlauf = z.nachtloipe, z.verlauf
-        d.quelle_aktualisiert_at = stand
+        d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, stand)
+        d.zustand_gelesen = True  # diese Seite war da, auch wenn eine andere der Quelle ausfiel (B28)
         lage = (config.get("lagen") or {}).get(key) or (z.verlauf[0] if z.verlauf else None)
         if lage:
             d.lat, d.lon = lage
@@ -302,7 +327,7 @@ def lese_muldenhammer(sel: Selector, url: str) -> Bericht:
     schnee = _text(sel.xpath("//table[contains(@class,'report')]//th[contains(.,'Schneehöhe')]/following-sibling::td[1]")[:1])
     for tr in sel.css("table.report tr"):
         name, text = _text(tr.xpath("./th")).rstrip(":"), _text(tr.xpath("./td[1]"))
-        if "loipe" in name.lower() or "loipenbetrieb" in text.lower():
+        if "loipe" in name.lower() or name.startswith("Ortsteil"):
             b.zeilen.append(Zeile(name, zustand=text, nachtloipe=True if "nachtloipe" in name.lower() else None,
                                   zusatz=f"Schneehöhe {schnee}" if schnee else ""))
     return b
@@ -420,7 +445,7 @@ def lese_heuberg(sel: Selector, url: str) -> Bericht:
             elif m := re.match(r"Schneehöhe\s+(\d+)\s*cm", w):
                 z.schneehoehe_cm = int(m.group(1))
             elif w.startswith("Flutlicht"):
-                z.nachtloipe, z.zusatz = True, w
+                z.nachtloipe, z.zusatz = w != "Flutlicht Nein", w
         b.zeilen.append(z)
     return b
 

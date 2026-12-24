@@ -14,6 +14,7 @@ import pytest
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
 from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, deute_zustand
+from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
@@ -93,6 +94,11 @@ def test_p86_bis_p90_umgebaute_seite_gibt_warnung_und_unvollstaendigen_lauf(key)
     ("Die Loipe ist gespurt, stellenweise wenig Schnee.", ENG, True),
     ("Klassisch gespurt, Skating nicht gespurt", FRAGLICH, False), ("gespurt am 19.12., nicht befahrbar", FRAGLICH, False),
     ("Die Loipe ist gespurt, sobald genug Schnee liegt.", FRAGLICH, False), ("Wird morgen gespurt", FRAGLICH, False),
+    ("Die Loipe ist kaum befahrbar", FRAGLICH, False), ("Die Loipe ist nirgends gespurt", FRAGLICH, False),
+    ("Die Loipe ist morgen geöffnet", FRAGLICH, False), ("Der Loipenbetrieb ist möglich.", OFFEN, True),
+    ("Der Loipenbetrieb ist eingeschränkt möglich.", ENG, True), ("Die Loipen sind wieder sehr gut gespurt.", OFFEN, True),
+    ("gespurt am 19.12., inzwischen abgetaut", FRAGLICH, False), ("gespurt am 19.12. kein Schnee mehr", FRAGLICH, False),
+    ("gespurt am 19.12., mit Kunstschnee beschneit", OFFEN, True), ("gespurt am 19.12. beleuchtet bis 20:00 Uhr", OFFEN, True),
     ("Wunderpiste", FRAGLICH, False)])
 def test_p87_satzmuster_widerspruch_und_bedingung_bleiben_unbekannt(text, erwartet, bekannt):
     assert deute_zustand(text) == (erwartet, bekannt)
@@ -145,6 +151,10 @@ def test_p87_johanngeorgenstadt_gespurt_mit_stand():
     assert (magistrale.laenge_km, familie.status, familie.laenge_km) == (2.5, ZU, 4.5)
     assert n["rollerbahn-am-loipenhaus"].nachtloipe and n["wettkampfloipe-am-nachwuchszentrum-sven-hannawald"].kunstschnee
     assert "loipenhaus" not in n
+    assert n["wettkampfloipe-am-nachwuchszentrum-sven-hannawald"].stammdaten == {"merkmale": ["kunstschnee"]}
+    alt = nach_key(geaendert("johanngeorgenstadt", "gespurt am 19.12.", "gespurt am 05.12.", anzahl=-1))["kammloipe-johann-stadt-weitersglashuette"]
+    assert alt.quelle_aktualisiert_at == datetime(2026, 12, 5, tzinfo=BERLIN)  # der Tag der Spur, nicht der Bericht vom 23.12.
+    assert wende_beleg_pflicht_an(alt, datetime(2026, 12, 24, tzinfo=BERLIN)) and alt.status == FRAGLICH
     jetzt = datetime(2026, 12, 24, 12, tzinfo=BERLIN)
     assert not wende_beleg_pflicht_an(kamm, jetzt) and kamm.status == OFFEN  # Stand vom Vortag belegt "gespurt"
 
@@ -157,6 +167,9 @@ def test_p87_muldenhammer_freitext_und_schneehoehe_nur_im_rohtext():
     assert "Schneehöhe 5 cm" in e.loipen[0].rohtext and e.loipen[0].schneehoehe_cm is None
     offen = geaendert("muldenhammer", "Der Loipenbetrieb ist leider noch nicht möglich.", "Die Loipe ist gespurt.").loipen[1]
     assert offen.status == OFFEN
+    satz = "Der Loipenbetrieb ist leider aufgrund des warmen Regenwetters nicht mehr möglich."
+    e = geaendert("muldenhammer", satz, "Die Loipen sind frisch gespurt.", anzahl=-1)
+    assert len(e.loipen) == 5 and nach_key(e)["ortsteil-schneckenstein"].status == OFFEN
     assert wende_beleg_pflicht_an(offen, datetime(2026, 12, 30, tzinfo=BERLIN)) and offen.status == FRAGLICH  # Bericht 12 Tage alt
 
 
@@ -203,6 +216,7 @@ def test_p88_heuberg_je_technik_mit_schneehoehe_ohne_stand():
     d = n["birental"]
     assert (d.status_klassisch, d.status_skating, d.laenge_km, d.schneehoehe_cm, d.quelle_aktualisiert_at) == (ZU, ZU, 4.8, 0, None)
     assert n["bubsheimer-loipe"].technik == Technik.KLASSISCH and n["steighof-flutlichtloipe"].nachtloipe
+    assert [d.name for d in n.values() if d.nachtloipe is False] == ["Mahlstetter Loipe"]
     gespurt = geaendert("heuberg", "Skating nicht gewalzt", "Skating gewalzt").loipen[0]
     assert (gespurt.status, gespurt.status_klassisch, gespurt.status_skating) == (OFFEN, ZU, OFFEN)
 
@@ -253,6 +267,7 @@ def test_p89_zell_am_see_kaprun_verlauf_und_fehlende_seite():
     q["config"]["seiten"] = ["/de/tour/gibt-es-nicht~1", *q["config"]["seiten"]]
     e = ADAPTERS["zellamsee"].run(q["base_url"], q["config"], fetcher("zell-am-see-kaprun"))
     assert len(e.loipen) == 9 and not e.vollstaendig and len(e.warnungen) == 1
+    assert all(x.zustand_gelesen for x in e.loipen)  # B28: "unbekannt" ersetzt den alten Zustand auch im Teillauf
 
 
 @pytest.mark.req("P90", ak=1)
@@ -264,3 +279,18 @@ def test_p90_gais_symbole_je_technik():
     for symbol, status in (("icon-offen", OFFEN), ("icon-kritisch", ENG)):
         x = geaendert("gais", "icon-geschlossen", symbol).loipen[0]
         assert (x.status, x.status_klassisch, x.status_skating) == (status, status, ZU)
+
+
+@pytest.mark.req("P87", ak=3)
+@pytest.mark.req("P88", ak=1)
+@pytest.mark.req("P89", ak=2)
+def test_p87_bis_p89_neue_quellen_verdecken_keine_fremden_loipen():
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    paare = [(k, d) for k in QUELLEN for d in lauf(k).loipen]
+    eintraege = [Eintrag(i, d.name, k, quelle(k)["rang"], d.gebiet_slug, gebiete[d.gebiet_slug]["name"], d.lat, d.lon,
+                         gebiete[d.gebiet_slug]["region"], d.laenge_km, d.technik.value) for i, (k, d) in enumerate(paare)]
+    steiermark = Eintrag(9999, "Höhenloipe Prebersee", "steiermark", 3, "prebersee", gebiete["prebersee"]["name"], 47.1875, 13.8600, "lungau", 10.0, "")
+    gleich = finde_dubletten([*eintraege, steiermark])
+    assert set(gleich) == {9999} and paare[gleich[9999]][1].name == "Höhenloipe Prebersee"
+    rang = {q["key"]: q.get("rang") for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
+    assert rang["koenigsfeld"] == rang["loipenportal"] == 4  # sonst stuft P22 AK 3 die uebrigen Loipen im Ferienland zurueck
