@@ -221,7 +221,7 @@ def anreise(l: dict, g: dict) -> dict:
             t.append("laut OpenStreetMap")
         k = []
         if v.get("url"):
-            k.append((v["url"], "Website", "web"))
+            k.append((v["url"], "OpenStreetMap" if "openstreetmap.org/" in v["url"] else "Website", "web"))
         if v.get("lat") is not None:
             k.append((nav(v["lat"], v["lon"]), "Navigation", "nav"))
         ausr.append({"icon": "schule" if "schule" in v["name"].lower() else "ski", "titel": v["name"],
