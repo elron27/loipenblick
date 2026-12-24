@@ -113,7 +113,8 @@ def _hilfe(probleme: list[Problem]) -> list[str]:
 
 def text_neu(an: str, probleme: list[Problem]) -> str:
     z = [f"@{an} bei Loipenblick steht etwas:", ""] + [f"- {_ohne_erwaehnung(p.text)}" for p in probleme]
-    return "\n".join(z + _hilfe(probleme) + ["", marke({p.schluessel for p in probleme})])
+    z += _hilfe(probleme) + ["", "Bitte offen lassen: Das Issue schließt sich selbst, wenn alles wieder läuft."]
+    return "\n".join(z + ["", marke({p.schluessel for p in probleme})])
 
 
 def text_aenderung(an: str, neu: list[Problem], behoben: set[str], offen: set[str]) -> str:

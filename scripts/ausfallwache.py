@@ -52,7 +52,9 @@ def anlegen(repo: str, an: str, titel: str, text: str, api=gh) -> int:
 
 def melde(repo: str, an: str, probleme: list[aw.Problem], beurteilbar: bool, api=gh) -> str:
     """Haelt das Issue aktuell. Gibt zurueck, was passiert ist: angelegt, geaendert, entwarnt oder nichts."""
-    offene_issues = api(f"repos/{repo}/issues?labels={LABEL}&state=open&per_page=1") or []
+    # nur eigene Issues anfassen: die Liste enthaelt auch Pull Requests und von Hand angelegte mit dem Label
+    offene_issues = [i for i in api(f"repos/{repo}/issues?labels={LABEL}&state=open&per_page=100") or []
+                     if "pull_request" not in i and aw.MARKE.search(i.get("body") or "")]
     if not offene_issues:
         if not probleme:
             return "nichts"
@@ -70,8 +72,7 @@ def melde(repo: str, an: str, probleme: list[aw.Problem], beurteilbar: bool, api
     if not neu and not behoben:
         return "nichts"
     api(f"repos/{repo}/issues/{nr}/comments", {"body": aw.text_aenderung(an, neu, behoben, offen)})
-    koerper = aw.MARKE.sub(aw.marke(offen), body) if aw.MARKE.search(body) else body + "\n\n" + aw.marke(offen)
-    api(f"repos/{repo}/issues/{nr}", {"body": koerper}, "PATCH")
+    api(f"repos/{repo}/issues/{nr}", {"body": aw.MARKE.sub(aw.marke(offen), body)}, "PATCH")
     return "geaendert"
 
 

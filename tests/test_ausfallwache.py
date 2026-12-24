@@ -65,7 +65,7 @@ class Github:
 
     def __call__(self, pfad, daten=None, methode=None):
         if daten is None:
-            return [i for i in self.issues if i["state"] == "open"][:1]
+            return [i for i in self.issues if i["state"] == "open"]
         if pfad.endswith("/comments"):
             self.kommentare.append(daten["body"])
         elif methode == "PATCH":
@@ -104,6 +104,17 @@ def test_b37_quellentext_erwaehnt_niemanden():
     gh = Github()
     lauf(gh, daten({**q(alarm="fehler"), "name": "Ort @jemand"}))
     assert "@jemand" not in gh.issues[0]["body"]
+
+
+@pytest.mark.req("B37", ak=3)
+def test_b37_fremde_issues_und_pull_requests_bleiben_unberuehrt():
+    gh = Github()
+    gh.issues += [{"number": 1, "state": "open", "body": "mein PR", "pull_request": {}},
+                  {"number": 2, "state": "open", "body": "von Hand angelegt"}]
+    assert lauf(gh, daten(q())) == "nichts"
+    assert lauf(gh, daten(q(alarm="fehler"))) == "angelegt"
+    assert [i["body"] for i in gh.issues[:2]] == ["mein PR", "von Hand angelegt"]
+    assert gh.kommentare == [] and all(i["state"] == "open" for i in gh.issues)
 
 
 @pytest.mark.req("B37", ak=4)

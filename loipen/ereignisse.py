@@ -6,15 +6,13 @@ Loipe loest nichts aus, sonst gaebe es beim Start eine Flut von Meldungen.
 - oeffnet:        vorher geschlossen oder unbekannt, jetzt offen oder eingeschraenkt
 - schliesst:      vorher offen oder eingeschraenkt, jetzt geschlossen
 - frisch_gespurt: vorher und jetzt befahrbar, aber die Quelle meldet mehr gespurte Kilometer oder
-                  einen neueren Zeitstempel fuer diese Loipe. Ein Zeitstempel, den alle Loipen der
-                  Quelle gemeinsam tragen, ist der Stand des Berichts und belegt kein Spuren.
+                  einen neueren Spurzeitpunkt. Der Stand eines Berichts oder Eintrags belegt kein
+                  Spuren; nur Adapter, deren Zeit die Spurung meint, setzen stand_ist_spurung.
 """
 
 import logging
-from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -27,7 +25,6 @@ log = logging.getLogger("loipen.ereignisse")
 
 ARTEN = ("oeffnet", "frisch_gespurt", "schliesst")
 BEFAHRBAR = {Status.OFFEN.value, Status.EINGESCHRAENKT.value}
-BERICHT_ANTEIL = 0.9  # so viele gleiche Zeitstempel in einer Quelle = Stand des Berichts, nicht der Spur
 Sender = Callable[[str, str], None]  # (Titel, Text)
 
 
@@ -50,16 +47,9 @@ class Ereignis:
         return f"{self.loipe} ({self.gebiet_name}) {satz}{km}"
 
 
-def ist_berichtsstempel(stempel: list[datetime | None]) -> bool:
-    """Traegt (fast) jede Loipe eines Abrufs denselben Zeitstempel, stammt er vom Bericht als Ganzem.
-    Bei nur einer Loipe mit Zeitstempel laesst sich das nicht unterscheiden."""
-    werte = [s for s in stempel if s is not None]
-    return len(werte) >= 2 and Counter(werte).most_common(1)[0][1] >= len(werte) * BERICHT_ANTEIL
-
-
-def erkenne(alt: Zustand | None, neu: Zustand, berichtsstempel: bool = False) -> str | None:
-    """Gibt die Art des Ereignisses zurueck oder None. berichtsstempel: die Zeitstempel dieses Abrufs
-    gelten fuer den ganzen Bericht (ist_berichtsstempel)."""
+def erkenne(alt: Zustand | None, neu: Zustand, stand_ist_spurung: bool = False) -> str | None:
+    """Gibt die Art des Ereignisses zurueck oder None. stand_ist_spurung: quelle_aktualisiert_at ist der
+    Zeitpunkt der letzten Spurung dieser Loipe."""
     if alt is None:
         return None
     war, ist = alt.status in BEFAHRBAR, neu.status in BEFAHRBAR
@@ -69,7 +59,7 @@ def erkenne(alt: Zustand | None, neu: Zustand, berichtsstempel: bool = False) ->
         return "schliesst"
     if war and ist:
         neuer = (
-            not berichtsstempel
+            stand_ist_spurung
             and neu.quelle_aktualisiert_at is not None
             and alt.quelle_aktualisiert_at is not None
             and neu.quelle_aktualisiert_at > alt.quelle_aktualisiert_at
@@ -82,8 +72,8 @@ def erkenne(alt: Zustand | None, neu: Zustand, berichtsstempel: bool = False) ->
 
 
 def ereignis_fuer(loipe: Loipe, alt: Zustand | None, neu: Zustand,
-                  berichtsstempel: bool = False) -> Ereignis | None:
-    art = erkenne(alt, neu, berichtsstempel)
+                  stand_ist_spurung: bool = False) -> Ereignis | None:
+    art = erkenne(alt, neu, stand_ist_spurung)
     if art is None:
         return None
     g = loipe.gebiet

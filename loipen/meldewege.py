@@ -42,7 +42,9 @@ def _lies(datei: Path) -> dict:
 
 
 def _kennung(*werte) -> str:
-    return hashlib.sha256("\x1f".join(str(w or "") for w in werte).encode()).hexdigest()[:16]
+    """Erkennt geaenderte Werte. Langsam gerechnet, weil ein Passwort dabei ist."""
+    roh = "\x1f".join(str(w or "") for w in werte).encode()
+    return hashlib.pbkdf2_hmac("sha256", roh, b"loipenblick-testmeldung", 100_000).hex()[:32]
 
 
 def testmeldung(s, push: Callable[[str, str], None] | None,
@@ -63,7 +65,8 @@ def testmeldung(s, push: Callable[[str, str], None] | None,
         msg["Message-ID"] = make_msgid(domain=absender.rpartition("@")[2] or "localhost")
         msg["Auto-Submitted"] = "auto-generated"
         msg.set_content(TEXT + "\n")
-        wege["mail"] = (_kennung(s.smtp_host, s.smtp_port, s.smtp_benutzer, an, absender), lambda: mail(msg))
+        werte = (s.smtp_host, s.smtp_port, s.smtp_benutzer, s.smtp_passwort, s.smtp_starttls, an, absender)
+        wege["mail"] = (_kennung(*werte), lambda: mail(msg))
     for name, (kennung, sende) in wege.items():
         alt = stand.get(name) or {}
         if alt.get("kennung") == kennung and alt.get("ok"):

@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from loipen.ablauf import rufe_quelle_ab
 from loipen.ereignisse import (
-    Ereignis, benachrichtige, betriebsmeldung, erkenne, ist_berichtsstempel, lade_abos, ntfy_sender, passt, pruefe_abos,
+    Ereignis, benachrichtige, betriebsmeldung, erkenne, lade_abos, ntfy_sender, passt, pruefe_abos,
 )
 from loipen.konfig import lade_und_abgleichen, lade_yaml
 from loipen.models import Quelle, Zustand
@@ -76,7 +76,8 @@ def test_erkenne_ereignisse():
     assert erkenne(zustand("unbekannt"), zustand("eingeschraenkt")) == "oeffnet"
     assert erkenne(zustand("offen"), zustand("geschlossen")) == "schliesst"
     assert erkenne(zustand("offen", 5), zustand("offen", 8)) == "frisch_gespurt"
-    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, T0 + timedelta(hours=3))) == "frisch_gespurt"
+    spaeter = T0 + timedelta(hours=3)
+    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, spaeter), stand_ist_spurung=True) == "frisch_gespurt"
     assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, T0)) is None
     assert erkenne(zustand("geschlossen"), zustand("geschlossen")) is None
     assert erkenne(zustand("offen", 8), zustand("offen", 5)) is None  # weniger gespurt ist kein Ereignis
@@ -272,19 +273,18 @@ def test_b14_backup_ordner_kommt_aus_der_env_und_ist_dokumentiert():
 
 
 @pytest.mark.req("N1", ak=3)
-def test_n1_stand_des_ganzen_berichts_ist_kein_frisches_spuren():
-    """Viele Quellen stempeln alle Loipen mit dem Stand ihres Berichts: ein neuer Bericht ist kein Spuren."""
+def test_n1_stand_eines_berichts_ist_kein_frisches_spuren():
+    """Viele Quellen nennen nur, wann ihr Bericht oder Eintrag geaendert wurde: das ist kein Spuren."""
     spaeter = T0 + timedelta(hours=24)
-    assert ist_berichtsstempel([spaeter] * 9) and ist_berichtsstempel([spaeter] * 23 + [T0] * 2)
-    assert not ist_berichtsstempel([spaeter, T0, T0 + timedelta(hours=1)])  # je Loipe verschieden
-    assert not ist_berichtsstempel([spaeter]) and not ist_berichtsstempel([None, None])
-    assert erkenne(zustand("offen", 5, T0), zustand("offen", 5, spaeter), berichtsstempel=True) is None
-    assert erkenne(zustand("offen", 5, T0), zustand("offen", 8, spaeter), berichtsstempel=True) == "frisch_gespurt"
-    assert erkenne(zustand("geschlossen", None, T0), zustand("offen", None, spaeter), berichtsstempel=True) == "oeffnet"
+    alt, neu = zustand("offen", 5, T0), zustand("offen", 5, spaeter)
+    assert erkenne(alt, neu) is None
+    assert erkenne(alt, neu, stand_ist_spurung=True) == "frisch_gespurt"
+    assert erkenne(alt, zustand("offen", 8, spaeter)) == "frisch_gespurt"  # mehr Kilometer zaehlen immer
+    assert erkenne(zustand("geschlossen", None, T0), zustand("offen", None, spaeter)) == "oeffnet"
 
 
 @pytest.mark.req("N1", ak=3)
 def test_n1_auftauchende_angabe_ist_kein_zuwachs():
     assert erkenne(zustand("offen"), zustand("offen", 8)) is None
-    assert erkenne(zustand("offen"), zustand("offen", None, T0)) is None
+    assert erkenne(zustand("offen"), zustand("offen", None, T0), stand_ist_spurung=True) is None
     assert erkenne(zustand("offen", 0), zustand("offen", 8)) == "frisch_gespurt"

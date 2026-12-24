@@ -33,6 +33,7 @@ def test_b38_testmeldung_einmal_je_einrichtung(tmp_path):
     assert los(s) == {}  # Neustart oder Image-Update: nichts
     assert los(einstellungen(tmp_path, waechter_mail="neu@example.org")) == {"mail": True}
     assert mails[-1]["To"] == "neu@example.org"
+    assert los(einstellungen(tmp_path, waechter_mail="neu@example.org", smtp_passwort="anders")) == {"mail": True}
     stand = (tmp_path / meldewege.TEST_DATEI).read_text()
     assert "geheim" not in stand and "example" not in stand
 
