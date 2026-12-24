@@ -2695,6 +2695,11 @@ gebiete:
     hoehe_m: 841
 - slug: tannheimer-tal
   name: Tannheimer Tal
+  hunde:
+    erlaubt: false
+    text: 'nicht erlaubt'
+    url: https://www.tannheimertal.com/de/erleben/winter/langlaufen
+    geprueft_am: 2026-12-23
   hoehe_m: 1100
   region: ausserfern
   lat: 47.496
@@ -5844,6 +5849,11 @@ gebiete:
     automatisch: true
 - slug: lenggries
   name: Lenggries
+  hunde:
+    erlaubt: false
+    text: 'nicht erlaubt'
+    url: https://www.lenggries.de/aktiv/winter/langlauf-skaten
+    geprueft_am: 2026-12-23
   hoehe_m: 680
   region: isarwinkel
   lat: 47.68
