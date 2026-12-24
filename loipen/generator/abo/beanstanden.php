@@ -30,12 +30,14 @@ if (!abo_limit('beanstanden', gmdate('Y-m-d') . abo_adresse(), BEANSTANDUNG_LIMI
     abo_antwort(429, 'Zu viele Hinweise', 'Bitte versuche es in einer Stunde noch einmal.');
 }
 $anschluss = meldung_anschluss();
-$m = meldungen_bearbeiten(function (array $liste) use ($id, $anschluss) {
+$m = meldungen_bearbeiten(function (array $liste) use ($id, $anschluss, $grund) {
     foreach ($liste as $i => $m) {
-        if ($m['id'] === $id) {
+        if ($m['id'] === $id && empty($m['weg'])) {
             $schon = array_filter($m['b'], fn($b) => ($b['a'] ?? '') === $anschluss);
             if (!$schon) {
                 $liste[$i]['b'][] = ['a' => $anschluss, 't' => time()];
+                $liste[$i]['gruende'][] = $grund;
+                unset($liste[$i]['geprueft'], $liste[$i]['vor']);  // Stefan bekommt sie wieder vorgelegt (M11 AK 3)
                 // Ausgeblendet bis zur Pruefung, auch wenn sie vorher freigegeben war
                 if (count(array_unique(array_map(fn($b) => $b['a'], $liste[$i]['b']))) >= BEANSTANDUNG_AUSBLENDEN) {
                     $liste[$i]['frei'] = false;

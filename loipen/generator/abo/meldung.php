@@ -2,9 +2,10 @@
 /*
  * Neue Langlaeufer-Meldung (M1, M2, M5). Nur POST aus dem Formular der Loipen- oder Gebietsseite.
  *
- * Pflicht: ziel, wann, spur, schnee. Freiwillig: text (bis 200 Zeichen). Keine Namen, keine Adressen.
+ * Pflicht: ziel, wann, spur, schnee und das Haekchen "Ich halte die Regeln ein" (regeln=1). Freiwillig: technik
+ * und text (bis 200 Zeichen). Keine Namen, keine Adressen.
  * Bots (verstecktes Feld "webseite" oder schneller als 3 s) bekommen "Danke", gespeichert wird nichts.
- * Die Meldung ist sofort sichtbar, ausser bei Vorab-Freigabe (M9 AK 2).
+ * Die Meldung ist samt Text sofort sichtbar; nur bei Vorab-Freigabe wartet der Text (M9 AK 2).
  */
 declare(strict_types=1);
 require __DIR__ . '/_meldungen.php';
@@ -19,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $danke_titel = 'Danke für deine Meldung';
 $danke_text = meldungen_vorab()
     ? 'Deine Angaben sind jetzt sichtbar. Ein Text erscheint, sobald wir ihn geprüft haben.'
-    : 'Sie ist jetzt für alle sichtbar, ' . meldungen_stunden() . ' Stunden lang.';
+    : 'Sie ist jetzt für alle sichtbar.';
 $dauer = (int)($_POST['dauer'] ?? 0);
 if (trim((string)($_POST['webseite'] ?? '')) !== '' || $dauer < MELDUNG_MIN_DAUER_MS) {
     abo_antwort(200, $danke_titel, $danke_text);  // M2 AK 2: Bot, nichts speichern
@@ -40,6 +41,9 @@ $technik = (string)($_POST['technik'] ?? '');
 if ($technik !== '' && !isset(MELDUNG_TECHNIK[$technik])) {
     abo_antwort(400, 'Technik unbekannt', 'Bitte wähle klassisch, Skating oder beides.');
 }
+if (($_POST['regeln'] ?? '') !== '1') {  // M2 AK 6
+    abo_antwort(400, 'Bitte bestätige die Regeln', 'Setz das Häkchen bei „Ich halte die Regeln ein“. Fehlt es im Formular, lade die Seite neu.');
+}
 $text = meldung_text_saeubern((string)($_POST['text'] ?? ''));
 if (mb_strlen($text) > MELDUNG_TEXT_MAX) {
     abo_antwort(400, 'Text zu lang', 'Bitte höchstens ' . MELDUNG_TEXT_MAX . ' Zeichen.');
@@ -55,7 +59,7 @@ if (!abo_limit('meldung', gmdate('Y-m-d') . abo_adresse(), MELDUNG_LIMIT_IP, 360
 $m = [
     'id' => bin2hex(random_bytes(8)), 'ziel' => $ziel, 'gebiet' => $gebiete[$ziel], 't' => time(),
     'wann' => $wann, 'spur' => $spur, 'schnee' => $schnee, 'technik' => $technik, 'text' => $text,
-    'a' => meldung_anschluss(), 'b' => [], 'frei' => !meldungen_vorab(),
+    'b' => [], 'frei' => meldungen_vorab() ? false : 'auto',
 ];
 meldungen_bearbeiten(function (array $liste) use ($m) {
     $liste[] = $m;

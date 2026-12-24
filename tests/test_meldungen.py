@@ -3,6 +3,7 @@ Push mit Loeschlink bei Ausfall des Webspace-Push (M5 AK 4), Regeln und Datensch
 Der PHP-Teil steht in test_meldungen_php.py."""
 
 import json
+import re
 from contextlib import contextmanager
 from datetime import datetime
 from types import SimpleNamespace
@@ -27,7 +28,8 @@ AN = abo_vorlage.MeldungenKonfig(aktiv=True, ntfy_url="https://ntfy.example/stef
 
 def einstellungen(**kw):
     basis = dict(meldungen_aktiv=False, meldungen_oeffentlich=False, meldungen_vorab_freigabe=False,
-                 meldungen_stunden=72, oeffentlich=False, ntfy_url="https://ntfy.example/stefan")
+                 meldungen_stunden=72, oeffentlich=False, ntfy_url="https://ntfy.example/stefan",
+                 meldungen_passwort=None, zaehler_passwort=None)
     return SimpleNamespace(**{**basis, **kw})
 
 
@@ -101,13 +103,70 @@ def test_m10_regeln_und_datenschutz_mit_meldungen(session, tmp_path):
     generator.erzeuge(session, tmp_path, JETZT, rechtliches=RECHT, abo_dateien=d)
     assert json.loads((tmp_path / "daten.json").read_text())["meldungen"] is True
     ds = (tmp_path / "datenschutz.html").read_text(encoding="utf-8")
-    for teil in ('id="langlaeufer-meldungen"', "sofort für alle Besucher sichtbar", "nach 48 Stunden",
+    for teil in ('id="langlaeufer-meldungen"', "samt Text sofort für alle Besucher sichtbar", "nach 48 Stunden",
                  "ntfy", "Art. 6 Abs. 1 lit. f DSGVO", "höchstens 24 Stunden", "hinweise.html#regeln-meldungen"):
         assert teil in ds, teil
     hw = (tmp_path / "hinweise.html").read_text(encoding="utf-8")
-    for teil in ('id="regeln-meldungen"', "ändert ihn nie", "Keine Personen", "Keine Werbung, keine Links",
+    assert "passwortgeschützten Übersicht" not in ds  # ohne Passwort keine Uebersicht, also auch kein Satz dazu
+    for teil in ('id="regeln-meldungen"', "Sie erscheinen sofort", "Ich halte die Regeln ein", "ändert ihn nie", "Keine Personen", "Keine Werbung, keine Links",
                  "beanstanden", "nach 48 Stunden"):
         assert teil in hw, teil
+
+
+@pytest.mark.req("M10", ak=[2, 4])
+def test_m10_datenschutz_nennt_uebersicht_und_vorab_freigabe(session, tmp_path):
+    lade_alle_fixtures(session, JETZT, mit_wetter=False)
+    d = abo_vorlage.dateien(session, CFG, meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, vorab=True, passwort=PASSWORT))
+    generator.erzeuge(session, tmp_path, JETZT, rechtliches=RECHT, abo_dateien=d)
+    ds = (tmp_path / "datenschutz.html").read_text(encoding="utf-8")
+    for teil in ("ein Text erst nach unserer Prüfung", "passwortgeschützten Übersicht", "nach 24 Stunden endgültig entfernt",
+                 "höchstens 30 Tage", "Anmeldung zur Übersicht der Meldungen (nur für den Betreiber)"):
+        assert teil in ds, teil
+    assert "Texte zeigen wir erst, nachdem wir sie gelesen haben" in (tmp_path / "hinweise.html").read_text(encoding="utf-8")
+
+
+# ---------- M11: Uebersicht des Betreibers ----------
+
+PASSWORT = "nur-fuer-den-test-1"
+
+
+@pytest.mark.req("M11", ak=1)
+def test_m11_uebersicht_nur_mit_passwort_und_ohne_klartext(session):
+    lade_alle_fixtures(session, JETZT, mit_wetter=False)
+    for passwort in (None, "zu-kurz"):
+        d = abo_vorlage.dateien(session, CFG, meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, passwort=passwort))
+        assert not {f"abo/{n}" for n in abo_vorlage.PRUEF_SKRIPTE} & set(d)
+        assert "pruefen_" not in d["abo/einstellungen.php"].decode()
+    d = abo_vorlage.dateien(session, CFG, meldungen=abo_vorlage.MeldungenKonfig(aktiv=True, passwort=PASSWORT))
+    assert {f"abo/{n}" for n in abo_vorlage.PRUEF_SKRIPTE} <= set(d)
+    assert "'pruefen_pbkdf2' => '" in d["abo/einstellungen.php"].decode()
+    assert not [n for n, inhalt in d.items() if PASSWORT.encode() in inhalt]
+    # ohne Meldungen auch mit Passwort keine Uebersicht
+    aus = abo_vorlage.dateien(session, CFG, meldungen=abo_vorlage.MeldungenKonfig(aktiv=False, passwort=PASSWORT))
+    assert not {f"abo/{n}" for n in abo_vorlage.PRUEF_SKRIPTE} & set(aus)
+
+
+@pytest.mark.req("M11", ak=1)
+def test_m11_eigenes_passwort_vor_zaehler_passwort():
+    def passwort(**kw):
+        return abo_vorlage.MeldungenKonfig.aus_settings(einstellungen(meldungen_aktiv=True, **kw)).passwort
+    assert passwort(zaehler_passwort="zaehler-passwort") == "zaehler-passwort"
+    assert passwort(zaehler_passwort="zaehler-passwort", meldungen_passwort=PASSWORT) == PASSWORT
+    assert passwort() is None
+
+
+@pytest.mark.req("M11", ak=1)
+def test_m11_dateien_sind_am_webspace_erlaubt():
+    """Eine Datei, die in der .htaccess fehlt, antwortet mit 403 (so fehlten die Meldungen bis 22.12.2026)."""
+    htaccess = (abo_vorlage.PHP / ".htaccess").read_text(encoding="utf-8")
+    muster = re.findall(r'<FilesMatch "([^"]+)">', htaccess)
+    assert len(muster) == 4 and muster[:2] == muster[2:]  # Apache 2.4 und aelter
+    erlaubt = re.compile("|".join(muster[:2]))
+    for name in ("pruefen.php", "pruefen.js", "pruefen.css", "meldung.php", "export.php"):
+        assert erlaubt.search(name) and freigegeben(f"abo/{name}"), name
+    for name in ("_pruefen.php", "_meldungen.php", "einstellungen.php", "ziele.php", "pruefen.js.bak"):
+        assert not erlaubt.search(name), name
+    assert not freigegeben("abo/daten/hinweise_besucher.php")
 
 
 # ---------- M7 AK 3: Daten des Webspace werden nie hochgeladen ----------
@@ -149,6 +208,9 @@ def test_m8_entfernte_meldung_wird_markiert(session):
     mailabo.uebernimm(session, [{"typ": "langlauf_meldung_entfernt", "id": "0123456789abcdef"},
                                 {"typ": "langlauf_meldung_entfernt", "id": "ffffffffffffffff"}])
     assert session.get(LanglaufMeldung, "0123456789abcdef").entfernt is True
+    # M11: Loeschen in der Uebersicht zurueckgenommen, die Meldung zaehlt wieder
+    mailabo.uebernimm(session, [{"typ": "langlauf_meldung_zurueck", "id": "0123456789abcdef"}])
+    assert session.get(LanglaufMeldung, "0123456789abcdef").entfernt is False
 
 
 @pytest.mark.req("M5", ak=4)

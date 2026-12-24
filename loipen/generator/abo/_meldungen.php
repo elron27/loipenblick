@@ -3,8 +3,8 @@
  * Langlaeufer-Meldungen zum Loipenzustand (E-46, M1-M10).
  *
  * Besucher melden mit festen Knoepfen (wann, Spur, Schnee) und optional bis 200 Zeichen Text.
- * Die Meldung ist sofort sichtbar (M3), Stefan moderiert nachtraeglich ueber einen Push mit
- * signiertem Loeschlink (M5). Meldungen aendern nie den Status der Loipe (M4).
+ * Die Meldung ist samt Text sofort sichtbar (M3), Stefan moderiert nachtraeglich ueber einen Push mit
+ * signiertem Loeschlink (M5) oder in der Uebersicht pruefen.php (M11). Meldungen aendern nie den Status der Loipe (M4).
  *
  * Gespeichert wird in einer Datei im Datenordner (wie die Warteschlange, mit Sperre und
  * "<?php exit; ?>"-Kopf). Nach meldungen_stunden (Standard 168 = 7 Tage) loescht der Webspace die Meldung
@@ -29,6 +29,7 @@ const MELDUNG_MIN_DAUER_MS = 3000;     // schneller abgeschickt = Bot (M2 AK 2)
 const MELDUNG_LIMIT_IP = 3;            // Meldungen je Anschluss und Stunde (M2 AK 3)
 const BEANSTANDUNG_LIMIT_IP = 5;       // Beanstandungen je Anschluss und Stunde (M6 AK 4)
 const BEANSTANDUNG_AUSBLENDEN = 2;     // ab so vielen verschiedenen Anschluessen ausgeblendet (M6 AK 3)
+const MELDUNG_PAPIERKORB_S = 86400;    // in der Uebersicht geloescht: so lange zurueckholbar, dann endgueltig weg (M11 AK 4)
 const MELDUNG_MAX_GESPEICHERT = 5000;  // Schutz gegen volle Platte, aelteste fallen weg
 
 /** Woerter, die eine Meldung ablehnen (M2 AK 4). Klein geschrieben, als Wortanfang geprueft. */
@@ -50,10 +51,10 @@ function meldungen_stunden(): int
     return $h > 0 ? min($h, 24 * 14) : 168;
 }
 
-/** Freitext erst nach Freigabe zeigen (Standard). Die festen Auswahlfelder sind immer sofort sichtbar. */
+/** Freitext erst nach Freigabe zeigen (Notbremse, Standard aus). Die Auswahlfelder sind immer sofort sichtbar. */
 function meldungen_vorab(): bool
 {
-    return (abo_einstellungen()['meldungen_vorab'] ?? '1') === '1';
+    return (abo_einstellungen()['meldungen_vorab'] ?? '0') === '1';
 }
 
 /** Ziel -> Gebiet (z. B. "l:12" -> "kreuth", "g:kreuth" -> "kreuth"), erzeugt vom NAS. */
@@ -130,7 +131,14 @@ function meldungen_bearbeiten(callable $aendern): mixed
             if (!is_array($m) || ($m['t'] ?? 0) < $grenze) {
                 continue;
             }
+            if (!empty($m['weg']) && $m['weg'] < time() - MELDUNG_PAPIERKORB_S) {
+                continue;
+            }
             $m['b'] = array_values(array_filter($m['b'] ?? [], fn($b) => ($b['t'] ?? 0) > $tag));
+            if (isset($m['vor']['b'])) {
+                $m['vor']['b'] = array_values(array_filter($m['vor']['b'], fn($b) => ($b['t'] ?? 0) > $tag));
+            }
+            unset($m['a']);  // Anschluss-Hash aus aelteren Fassungen, wird nicht gebraucht (M7 AK 2)
             $liste[] = $m;
         }
         $vorher = count($zeilen);
@@ -154,11 +162,22 @@ function meldung_sichtbar(array $m): bool
     return count($anschluesse) < BEANSTANDUNG_AUSBLENDEN || !empty($m['frei']);
 }
 
+/**
+ * Darf der Freitext erscheinen? "frei" ist true nach einer Freigabe durch den Betreiber und "auto", wenn die Meldung
+ * ohne Freigabe hinausging. Mit der Notbremse (meldungen_vorab) warten auch die "auto"-Texte. Umgekehrt erscheinen
+ * Texte, die beim Abschalten der Notbremse noch warteten, nicht von selbst.
+ */
+function meldung_text_frei(array $m): bool
+{
+    $frei = $m['frei'] ?? false;
+    return $frei === 'auto' ? !meldungen_vorab() : (bool)$frei;
+}
+
 /** Oeffentliche Form einer Meldung, ohne Anschluss und Beanstandungen. */
 function meldung_oeffentlich(array $m): array
 {
     $text = (string)($m['text'] ?? '');
-    $gezeigt = $text !== '' && (!meldungen_vorab() || !empty($m['frei']));
+    $gezeigt = $text !== '' && meldung_text_frei($m);
     return [
         'id' => $m['id'], 'ziel' => $m['ziel'], 'zeit' => gmdate('c', (int)$m['t']),
         'wann' => $m['wann'], 'spur' => $m['spur'], 'schnee' => $m['schnee'], 'technik' => $m['technik'] ?? '',
@@ -181,6 +200,13 @@ function meldung_moderation_gueltig(string $aktion, string $id, string $sig): bo
     return hash_equals(substr(abo_hmac('moderation', $aktion . '|' . $id), 0, 32), $sig);
 }
 
+/** Adresse der Uebersicht zum Durchgehen (M11), leer ohne Passwort. */
+function meldungen_uebersicht(): string
+{
+    $e = abo_einstellungen();
+    return ($e['pruefen_pbkdf2'] ?? '') === '' ? '' : rtrim($e['seite_url'] ?? '', '/') . '/abo/pruefen.php';
+}
+
 /** Kurztext einer Meldung fuer Push und Mail. Der Text ist Besucher-Eingabe und wird nur angezeigt. */
 function meldung_beschreibung(array $m): string
 {
@@ -198,6 +224,9 @@ function meldung_push(string $titel, string $text, array $knoepfe): bool
     $url = (string)(abo_einstellungen()['meldungen_ntfy'] ?? '');
     if (!preg_match('~^(https://|http://127\.0\.0\.1[:/])~', $url)) {  // 127.0.0.1 nur fuer die Tests
         return false;
+    }
+    if (meldungen_uebersicht() !== '') {
+        $knoepfe[] = ['Alle ansehen', meldungen_uebersicht()];  // ntfy zeigt hoechstens drei Knoepfe
     }
     $aktionen = implode('; ', array_map(fn($k) => 'view, ' . str_replace([',', ';'], ' ', $k[0]) . ', ' . $k[1] . ', clear=true', $knoepfe));
     $kopf = [

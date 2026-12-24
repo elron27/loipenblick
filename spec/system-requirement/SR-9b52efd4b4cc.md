@@ -14,6 +14,7 @@ acceptance-criteria:
   - Ein Freitext ist freiwillig und auf 200 Zeichen begrenzt; ein Zähler zeigt die verbleibenden Zeichen.
   - Das Formular fragt weder Name noch Mailadresse noch Foto ab und verweist auf die Regeln für Meldungen und die Datenschutzerklärung.
   - Am Handy (390 px breit) passt das Formular ohne seitliches Scrollen, alle Knöpfe sind mindestens 44 px hoch.
+  - Vor dem Absenden ist das Häkchen „Ich halte die Regeln ein“ Pflicht; daneben stehen die Regeln in Kurzform mit Link zu allen Regeln (E-49).
 packages:
   - { id: 7b29aa02-4a82-499c-9654-8d13c0c2d64c, version: n2:22b0303ec030d854, title: Oberfläche }
 derives-from:

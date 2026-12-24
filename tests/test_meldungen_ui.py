@@ -125,16 +125,23 @@ def test_m1_melden_am_handy_und_sofort_sichtbar(browser, webspace):
     assert form.locator("input[name=schnee]").count() == 6
     # M1 AK 3: weder Name noch Mail noch Foto, Verweis auf Regeln und Datenschutz
     assert form.locator("input[type=email], input[type=file], input[name=name]").count() == 0
-    assert form.locator("a[href='hinweise.html#regeln-meldungen']").count() == 1
+    assert form.locator("a[href='hinweise.html#regeln-meldungen']").count() == 1  # beim Haekchen
     assert form.locator("a[href='datenschutz.html#langlaeufer-meldungen']").count() == 1
     # M1 AK 4: kein seitliches Scrollen, Knoepfe mindestens 44 px hoch
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
-    for sel in ("#lm-melden .lm-seg span", "#lm-melden .lm-kach label", "#lm-melden button[type=submit]"):
+    for sel in ("#lm-melden .lm-seg span", "#lm-melden .lm-kach label", "#lm-melden .lm-regeln label", "#lm-melden button[type=submit]"):
         hoehen = page.eval_on_selector_all(sel, "els => els.map(e => e.getBoundingClientRect().height)")
         assert hoehen and min(hoehen) >= 44, (sel, hoehen)
     page.click("#lm-melden .lm-seg label:has(input[value=jetzt])")
     page.click("#lm-melden .lm-seg label:has(input[value=frisch])")
     page.click("#lm-melden .lm-kach label:has(input[value=griffig])")
+    # M1 AK 6: ohne Haekchen geht das Formular nicht hinaus
+    assert "Ich halte die Regeln ein." in form.locator(".lm-regeln").inner_text()
+    page.click("#lm-melden button[type=submit]")
+    assert page.inner_text("#lm-melden .antwort") == "" and form.evaluate("f => f.checkValidity()") is False
+    page.check("#lm-melden input[name=regeln]")
+    assert form.evaluate("f => f.checkValidity()") is True
+    assert "erst, nachdem wir ihn geprüft" not in form.inner_text()
     # M1 AK 2: Zaehler
     page.fill("#lm-melden textarea", "Klassisch top <b>fett</b>")
     assert page.inner_text("#lm-melden .zaehl") == f"{200 - 25} Zeichen übrig"
