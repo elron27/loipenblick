@@ -225,8 +225,8 @@ def test_startseite_tippen_im_tal_zeigt_den_ort(oeffne):
     p.wait_for_selector("#ortpanel")
     p.wait_for_function("LB.S.teil === false")
     assert p.evaluate("document.querySelector('.heute > .sky, .demo + .sky') !== null")
-    assert re.search(r"\d+\. \w+ · .+", p.locator(".sky .eyebrow").inner_text())
-    assert p.locator("#ortpanel .marke").inner_text() == "Bester Ort heute"
+    assert re.search(r"\d+\. \w+ · Bester Ort heute", p.locator(".sky .eyebrow").inner_text())
+    assert p.locator(".sky .marke").inner_text() == "Bester Ort heute"
     bester = p.locator("#ortpanel").get_attribute("data-ort")
     assert p.locator(".sky a[aria-pressed=true]").evaluate_all("els => els.map(e => e.dataset.ort)") == [bester]
     assert p.locator("#ortpanel .fakten4 > div").count() >= 2
@@ -237,10 +237,11 @@ def test_startseite_tippen_im_tal_zeigt_den_ort(oeffne):
     anderer.focus()
     p.keyboard.press("Space")
     p.wait_for_selector(f"#ortpanel[data-ort='{slug}']")
-    assert p.locator("#ortpanel .marke").count() == 0 and p.evaluate("location.hash") == hash_
+    assert p.locator(".sky .marke").count() == 0 and p.evaluate("location.hash") == hash_
     assert p.evaluate("document.activeElement.dataset.ort") == slug  # Fokus bleibt am Kopf
     p.locator(f".sky a[data-ort='{bester}'] .kopf").click()
-    p.wait_for_selector(f"#ortpanel[data-ort='{bester}'] .marke")
+    p.wait_for_selector(f"#ortpanel[data-ort='{bester}']")
+    assert p.locator(".sky .marke").count() == 1
 
 
 def _region_fehlt(*welche):

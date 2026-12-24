@@ -95,8 +95,8 @@ def startseite(browser, seiten, name):  # noqa: F811
     page.on("pageerror", lambda e: fehler.append(str(e)))
     page.goto(f"{seiten}/{name}/#/?ort=Fischbachau")
     page.wait_for_selector("#ortpanel")
-    karte = {"marke": page.locator("#ortpanel .marke").inner_text(), "ort": page.locator("#ortpanel h1").inner_text(), "loipe": "".join(page.locator("#reco-link b").all_inner_texts()),
-             "zeile": page.locator("#ortpanel .lage").inner_text(), "chip": page.locator("#ort-schnee").inner_text().replace("\n", " ")}
+    karte = {"marke": page.locator(".sky .marke").inner_text(), "ort": page.locator(".sky h1").inner_text(), "loipe": "".join(page.locator("#reco-link b").all_inner_texts()),
+             "zeile": page.locator(".sky .lage").inner_text(), "stand": page.locator("#ortpanel > .lage").inner_text(), "chip": page.locator("#ort-schnee").inner_text().replace("\n", " ")}
     ctx.close()
     assert fehler == []
     return karte
@@ -121,7 +121,7 @@ def test_u48_ohne_messung_kein_fremder_wert(browser, seiten):  # noqa: F811
 def test_u48_weit_entfernte_empfehlung_nennt_die_entfernung(browser, seiten):  # noqa: F811
     k = startseite(browser, seiten, "schnee")
     assert k["marke"] == "Nächster Ort mit offener Loipe"
-    assert re.fullmatch(r".*\d+ km entfernt · Stand .*", k["zeile"]), k["zeile"]
+    assert re.fullmatch(r"\d+ von \d+ Loipen? befahrbar · \d+ km entfernt", k["zeile"]) and k["stand"].startswith("Stand "), k
 
 
 @pytest.mark.req("U48", ak=1)

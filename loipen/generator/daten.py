@@ -14,6 +14,7 @@ from loipen.adapters.normalisierung import bereinige_text
 from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
+from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
 from loipen import ableitung, loipenfelder, osm, osmauszug, osmstrecke, plausibel, waechter, webcam
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
@@ -643,6 +644,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 "lat": pos[0] if pos else None,
                 "lon": pos[1] if pos else None,
                 "hoehe_m": g.hoehe_m,
+                "relief_m": relief_m(*pos) if pos else None,  # U54 AK 9: nur fuer die Form der Berge im Talprofil
                 "tourist_url": g.tourist_url,
                 "nur_test": test_gebiete.get(g.slug),  # B30 AK 5: Grund, nur in der Testversion gesetzt
                 "nachbarn": sorted(n.slug for n in g.nachbarn if n.slug not in gebiete_aus),
