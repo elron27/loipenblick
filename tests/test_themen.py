@@ -69,7 +69,7 @@ def test_mit_hund_nennt_loipen_und_verbote():
     hundeloipen, regeln = t["gruppen"]
     assert [e["id"] for e in hundeloipen["eintraege"]] == [1, 3]
     assert {e["slug"]: e["rechts"] for e in regeln["eintraege"]} == {"c": "nicht erlaubt", "d": "nur Hundeloipe"}
-    assert "example.org" in [q["name"] for q in t["quellen"]] and t["gebiete"] == {"a", "b", "c", "d"}
+    assert any(q["name"] == "example.org" for q in t["quellen"]) and t["gebiete"] == {"a", "b", "c", "d"}
 
 
 def parkplatz(name, text, quelle="OpenStreetMap", entfernung=100, **extra):
@@ -87,7 +87,8 @@ def test_frei_parken_nur_ohne_bedingung_und_nah_an_der_loipe():
         gebiet("haken", {**loipe(3, "x"), "parken": [
             parkplatz("A", "1 Stunde kostenlos, dann 5 €"), parkplatz("B", "4 € am Tag, für Gäste kostenlos"),
             parkplatz("C", "in der Wintersaison gebührenfrei, nur 1 € Buchungsgebühr", "hand", gebuehr_eur_tag=0),
-            parkplatz("D", osm, entfernung=None)]}))
+            parkplatz("D", osm, entfernung=None),
+            {**parkplatz("E", "kostenlos", entfernung=501), "url": "https://www.openstreetmap.org/node/1"}]}))
     t = baue_themen(d, {})["kostenlos-parken"]
     hand, bayern = t["gruppen"]
     assert [(e["slug"], e["klein"], e["befahrbar"]) for e in hand["eintraege"]] == [("hand", "Bad", "Loipe auch ohne Gebühr")]

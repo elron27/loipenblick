@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 LAND = {"DE": "Deutschland", "AT": "Österreich", "IT": "Italien", "CH": "Schweiz", "LI": "Liechtenstein"}
 BEFAHRBAR = ("offen", "eingeschraenkt")
 MIN_SCHNEETAGE = 60  # "schneesicher": mindestens die halbe Saison (121 Tage von Dezember bis Maerz)
+OSM_HOSTS = {"openstreetmap.org", "www.openstreetmap.org"}
 PARKEN_NAH_M = 500  # Parkplaetze aus OpenStreetMap zaehlen nur so nah an der Loipe
 # kostenlos ohne Haken; "1 Stunde kostenlos, dann ..." oder "mit Skipass kostenlos" zaehlt nicht
 FREI = re.compile(r"(kostenlos|kostenfrei|gebührenfrei|im Winter kostenlos|bei Skibetrieb kostenlos)\b", re.IGNORECASE)
@@ -181,7 +182,7 @@ def _freie_parkplaetze(g: dict) -> tuple[list[dict], list[dict]]:
             continue
         schluessel = (p["name"], p["lat"], p["lon"])
         url = (p.get("gebuehr_von") or p).get("url") or ""
-        if "OpenStreetMap" in text or "openstreetmap.org" in url:
+        if "OpenStreetMap" in text or urlsplit(url).hostname in OSM_HOSTS:
             if p.get("entfernung_m") is not None and p["entfernung_m"] <= PARKEN_NAH_M:
                 if schluessel not in osm or p["entfernung_m"] < osm[schluessel]["entfernung_m"]:
                     osm[schluessel] = p
