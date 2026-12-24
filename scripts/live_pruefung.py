@@ -108,7 +108,9 @@ def ist_sperre(fehler: str | None, gefunden: int | None = None, warnungen: list[
     """
     if fehler:
         return fehler.rstrip().endswith("HTTP 403")
-    return gefunden == 0 and bool(warnungen) and all("HTTP 403" in w for w in warnungen)
+    # "Nur 0 Loipen gefunden" ist die Folge der Sperre, kein eigener Fehler (24.12.2026)
+    ursachen = [w for w in warnungen or [] if not w.startswith("Nur 0 Loipen gefunden")]
+    return gefunden == 0 and bool(ursachen) and all("HTTP 403" in w for w in ursachen)
 
 
 from loipen import betriebsbericht  # noqa: E402

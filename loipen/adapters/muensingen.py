@@ -20,7 +20,7 @@ from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import normiere_schwierigkeit
-from loipen.fetcher import HttpFehler
+from loipen.fetcher import HttpFehler, RobotsVerbot
 from loipen.models import Status, Technik
 
 STATUS = {"open": Status.OFFEN, "closed": Status.GESCHLOSSEN, "none": Status.UNBEKANNT}
@@ -152,12 +152,13 @@ class MuensingenAdapter:
                 if "lat" in det:
                     d.lat, d.lon = det["lat"], det["lon"]
                 if det.get("gpx_url"):
-                    # Stand 15.12.2026: die Seite bietet je Loipe die GPX-Datei zum Download an (robots.txt sperrt nur /storage/)
+                    # Stand 15.12.2026: die Seite bietet je Loipe die GPX-Datei zum Download an (der Datei-Host kann sie per robots.txt sperren, dann ohne Verlauf)
                     try:
                         from loipen.gpx import lies_gpx  # lokal: loipen.gpx zieht loipen.osm und damit die Adapter
                         punkte = lies_gpx(fetcher.get_bytes(det["gpx_url"]).decode("utf-8", "replace"))
                         d.verlauf = [(p[0], p[1]) for p in punkte] if len(punkte) >= 2 else None
-                    except HttpFehler as e:
+                    except (HttpFehler, RobotsVerbot) as e:
+                        # RobotsVerbot (24.12.2026, mein.toubiz.de): Datei nicht abrufen, Zustaende bleiben nutzbar
                         ergebnis.warnungen.append(f"GPX {name} nicht gelesen: {e}")
                 if "hoechster_punkt_m" in det:
                     d.stammdaten["hoechster_punkt_m"] = det["hoechster_punkt_m"]
