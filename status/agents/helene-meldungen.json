@@ -3,13 +3,13 @@
   "title": "Baue Meldungs-Übersicht zum Wischen (Helene)",
   "role": "agent",
   "started_by": "klaus",
-  "state": "review-ready",
-  "needs": "Verweildauer im Besucherzähler so mergen?",
+  "state": "working",
+  "needs": "",
   "confirmed": false,
   "link": "https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGy7cDDLu59jxU9UZPMTGgbZP",
   "pr": {
     "url": "https://github.com/elron27/loipenblick/pull/316",
     "state": "open"
   },
-  "updated": "2026-12-24T08:36:01.512Z"
+  "updated": "2026-12-24T09:12:43.524Z"
 }
