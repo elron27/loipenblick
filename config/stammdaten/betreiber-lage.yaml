@@ -1,0 +1,93 @@
+# D28 AK 12: Startpunkt aus der Detailseite des Betreibers (JSON-LD geo), erzeugt von scripts/lage_luecken.py betreiber.
+# Nur Fakten. Handangaben gehoeren nach config/stammdaten/hand.yaml.
+herkunft: quelle
+quellen:
+  alpenwelt-karwendel:
+    a-langlaufen-auf-der-isarloipe-bei-wallgau:
+      geprueft_am: '2026-12-24'
+      lat: 47.52322
+      lon: 11.28472
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-isarloipe-bei-wallgau
+    a-langlaufen-auf-der-kanadaloipe-in-wallgau:
+      geprueft_am: '2026-12-24'
+      lat: 47.51906
+      lon: 11.29516
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-kanadaloipe-in-wallgau
+    a-langlaufen-auf-der-panoramaloipe-bei-kruen:
+      geprueft_am: '2026-12-24'
+      lat: 47.50772
+      lon: 11.27543
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-panoramaloipe-bei-kruen
+    a-langlaufen-auf-der-panoramaloipe-in-wallgau:
+      geprueft_am: '2026-12-24'
+      lat: 47.51786
+      lon: 11.27699
+      url: https://www.alpenwelt-karwendel.de/a-langlaufen-auf-der-panoramaloipe-in-wallgau
+  kitzbueheler-alpen:
+    loipe-itter:
+      geprueft_am: '2026-12-24'
+      lat: 47.46966
+      lon: 12.14424
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-itter.html
+    loipe-kelchsau:
+      geprueft_am: '2026-12-24'
+      lat: 47.37044
+      lon: 12.13025
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-kelchsau.html
+    loipe-kurzer-grund:
+      geprueft_am: '2026-12-24'
+      lat: 47.37035
+      lon: 12.13022
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-kurzer-grund.html
+    loipe-penningberg:
+      geprueft_am: '2026-12-24'
+      lat: 47.42911
+      lon: 12.13206
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/loipe-penningberg.html
+    verbindungsloipe-niederau:
+      geprueft_am: '2026-12-24'
+      lat: 47.44334
+      lon: 12.12906
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/verbindungsloipe-niederau.html
+    verbindungsloipe-roggenboden-und-loipe-penningberg:
+      geprueft_am: '2026-12-24'
+      lat: 47.43398
+      lon: 12.13464
+      url: https://www.kitzbueheler-alpen.com/de/hosa/touren/verbindungsloipe-roggenboden-und-loipe-penningberg.html
+  lenggries:
+    fall-vorderri:
+      geprueft_am: '2026-12-24'
+      lat: 47.57182
+      lon: 11.53267
+      url: https://www.lenggries.de/touren/klassische-loipe-fall-vorderriss-8km
+    hinterri-eng:
+      geprueft_am: '2026-12-24'
+      lat: 47.47223
+      lon: 11.46737
+      url: https://www.lenggries.de/touren/klassische-loipe-hinterriss-eng-13-km
+    lenggries-rundkurs:
+      geprueft_am: '2026-12-24'
+      lat: 47.68005
+      lon: 11.56251
+      url: https://www.lenggries.de/touren/skating-loipe-lenggries-rundkurs-5km
+    lenggries-schlegldorf:
+      geprueft_am: '2026-12-24'
+      lat: 47.68013
+      lon: 11.56257
+      url: https://www.lenggries.de/touren/skating-loipe-lenggries-schlegldorf-8km
+    vorderri-wallgau:
+      geprueft_am: '2026-12-24'
+      lat: 47.55857
+      lon: 11.43547
+      url: https://www.lenggries.de/touren/klassische-und-skating-loipe-vorderriss-wallgau-9-km
+  wintersport-arena-sauerland:
+    willingen-loipe-alter-hagen-5:
+      geprueft_am: '2026-12-24'
+      lat: 51.27807
+      lon: 8.6211
+      url: https://www.wintersport-arena.de/nordisch/tour-detailseite/willingen-loipe-alter-hagen-5
+    zubringerloipe-stryckparkplatz-hohe-poen-willingen:
+      geprueft_am: '2026-12-24'
+      lat: 51.2731
+      lon: 8.653
+      url: https://www.wintersport-arena.de/nordisch/tour-detailseite/zubringerloipe-stryckparkplatz-hohe-poen-willingen
