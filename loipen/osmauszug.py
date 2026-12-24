@@ -228,7 +228,21 @@ def lade(config_dir: Path) -> dict[str, dict]:
         inhalt = yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}
         for slug, werte in (inhalt.get("gebiete") or {}).items():
             ergebnis[slug] = werte or {}
+    websites = Path(config_dir) / "verleih_websites.yaml"
+    if websites.is_file():
+        mit_websites(ergebnis, yaml.safe_load(websites.read_text(encoding="utf-8")) or [])
     return ergebnis
+
+
+def mit_websites(gebiete: dict[str, dict], websites: list[dict]) -> None:
+    """D22 AK 5: die gepruefte Website ersetzt den OSM-Link (oder ergaenzt einen Verleih ohne Link)."""
+    for werte in gebiete.values():
+        for v in werte.get("verleih") or []:
+            if v.get("url") and "openstreetmap.org/" not in v["url"]:
+                continue    # eigene website-Angabe aus OSM geht vor
+            for w in websites:
+                if _gleich({"lat": v.get("lat"), "lon": v.get("lon")}, w) and v.get("name") == w["name"]:
+                    v["url"] = w["url"]
 
 
 def _gleich(a: dict, b: dict) -> bool:
@@ -243,6 +257,12 @@ def zusammen(hand: list[dict] | None, osm: list[dict] | None) -> list[dict]:
     """D22 AK 3: Handangaben zuerst; OSM-Eintraege nur, wenn kein Handeintrag gleichen Namens oder in 150 m Naehe."""
     liste = [dict(h, herkunft=h.get("herkunft", "hand")) for h in (hand or [])]
     for o in osm or []:
-        if not any(_gleich(h, o) for h in liste):
+        gleiche_seite = next((h for h in liste if h["herkunft"] == "hand" and o.get("url")
+                              and h.get("url") == o["url"]), None)
+        if gleiche_seite is not None:
+            # derselbe Verleih ohne Koordinate von Hand: Lage und Wege aus OSM uebernehmen, nicht doppelt zeigen
+            if gleiche_seite.get("lat") is None:
+                gleiche_seite.update({k: o[k] for k in ("lat", "lon", "auto_min", "fuss_min") if k in o})
+        elif not any(_gleich(h, o) for h in liste):
             liste.append(o)
     return liste
