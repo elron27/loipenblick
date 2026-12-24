@@ -675,7 +675,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         linien = osm.linien_fuer_seite(os_["linien"])
                         verlaeufe[str(l.id)] = linien[0] if len(linien) == 1 else linien
                         d["strecke_von"], d["strecke_hinweis"] = osm.QUELLE, None
-                        d["strecke_osm"] = {"name": osmstrecke.HINWEIS, "url": f"https://www.openstreetmap.org/{os_['osm'][0]}",
+                        d["strecke_osm"] = {"name": os_.get("name") or osmstrecke.HINWEIS, "url": f"https://www.openstreetmap.org/{os_['osm'][0]}",
                                             "laenge_km": os_["laenge_km"]}
                 d["parken"] = _parken(d, verlaeufe.get(str(l.id)), g, osm_region.get("parkplaetze", []),
                                       (osm_auszug.get(g.slug) or {}).get("parkplaetze"))

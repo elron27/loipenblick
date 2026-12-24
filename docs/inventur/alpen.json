@@ -1,0 +1,1949 @@
+{
+ "hinweis": "Auszug vom 24.12.2026 (Geofabrik europe-latest), piste:type=nordic, © OpenStreetMap-Mitwirkende, ODbL 1.0. Netze über 2,5 km vom nächsten bekannten Loipenpunkt entfernt, von Hand gesichtet (Ben).",
+ "netze": [
+  {
+   "slug": "osm-koettmannsdorf",
+   "ort": "Köttmannsdorf",
+   "region": "kaernten-mitte",
+   "land": "AT",
+   "lat": 46.5576,
+   "lon": 14.2543,
+   "hoehe_m": 590,
+   "laenge_km": 10.0,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.55538,
+    14.25308
+   ],
+   "station": {
+    "id": "120",
+    "name": "Ferlach",
+    "hoehe_m": 459
+   },
+   "wege": 4
+  },
+  {
+   "slug": "osm-bodental",
+   "ort": "Bodental",
+   "region": "kaernten-mitte",
+   "land": "AT",
+   "lat": 46.4705,
+   "lon": 14.2167,
+   "hoehe_m": 1040,
+   "laenge_km": 7.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": null,
+   "start": [
+    46.46072,
+    14.20898
+   ],
+   "station": {
+    "id": "206",
+    "name": "Loibl Tunnel",
+    "hoehe_m": 1097
+   },
+   "wege": 12
+  },
+  {
+   "slug": "osm-bad-kleinkirchheim",
+   "ort": "Bad Kleinkirchheim",
+   "region": "kaernten-mitte",
+   "land": "AT",
+   "lat": 46.8135,
+   "lon": 13.8194,
+   "hoehe_m": 1080,
+   "laenge_km": 5.0,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.81358,
+    13.80395
+   ],
+   "station": {
+    "id": "20105",
+    "name": "Arriach",
+    "hoehe_m": 890
+   },
+   "wege": 5
+  },
+  {
+   "slug": "osm-zell-pfarre",
+   "ort": "Zell-Pfarre",
+   "region": "kaernten-mitte",
+   "land": "AT",
+   "lat": 46.4726,
+   "lon": 14.3886,
+   "hoehe_m": 930,
+   "laenge_km": 3.2,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.47195,
+    14.38592
+   ],
+   "station": {
+    "id": "206",
+    "name": "Loibl Tunnel",
+    "hoehe_m": 1097
+   },
+   "wege": 1
+  },
+  {
+   "slug": "osm-semmering",
+   "ort": "Semmering und Feistritzsattel",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.5795,
+   "lon": 15.8566,
+   "hoehe_m": 1130,
+   "laenge_km": 55.8,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.52288,
+    15.97091
+   ],
+   "station": {
+    "id": "88",
+    "name": "Semmering",
+    "hoehe_m": 988
+   },
+   "wege": 98
+  },
+  {
+   "slug": "osm-st-aegyd",
+   "ort": "St. Aegyd am Neuwalde",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.8288,
+   "lon": 15.5504,
+   "hoehe_m": 670,
+   "laenge_km": 18.3,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.80911,
+    15.54806
+   ],
+   "station": {
+    "id": "7301",
+    "name": "Kernhof-St. Aegyd am Neuwalde",
+    "hoehe_m": 679
+   },
+   "wege": 30
+  },
+  {
+   "slug": "osm-lackenhof",
+   "ort": "Lackenhof am Ötscher",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.874,
+   "lon": 15.1717,
+   "hoehe_m": 890,
+   "laenge_km": 13.1,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.877,
+    15.17614
+   ],
+   "station": {
+    "id": "59",
+    "name": "Mariazell/St.Sebastian Flugfeld",
+    "hoehe_m": 864
+   },
+   "wege": 29
+  },
+  {
+   "slug": "osm-goeller",
+   "ort": "Göller (Gscheid)",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.8271,
+   "lon": 15.478,
+   "hoehe_m": 960,
+   "laenge_km": 8.8,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.82414,
+    15.47031
+   ],
+   "station": {
+    "id": "59",
+    "name": "Mariazell/St.Sebastian Flugfeld",
+    "hoehe_m": 864
+   },
+   "wege": 15
+  },
+  {
+   "slug": "osm-rohr-im-gebirge",
+   "ort": "Rohr im Gebirge",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.8922,
+   "lon": 15.7227,
+   "hoehe_m": 680,
+   "laenge_km": 7.6,
+   "technik": "klassisch",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.894,
+    15.73178
+   ],
+   "station": {
+    "id": "7610",
+    "name": "Gutenstein Mariahilfberg",
+    "hoehe_m": 709
+   },
+   "wege": 32
+  },
+  {
+   "slug": "osm-puchberg",
+   "ort": "Puchberg am Schneeberg",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.7885,
+   "lon": 15.8778,
+   "hoehe_m": 640,
+   "laenge_km": 6.6,
+   "technik": "klassisch",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.78766,
+    15.87638
+   ],
+   "station": {
+    "id": "7610",
+    "name": "Gutenstein Mariahilfberg",
+    "hoehe_m": 709
+   },
+   "wege": 3
+  },
+  {
+   "slug": "osm-langeau",
+   "ort": "Langeau (St. Aegyd)",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.8325,
+   "lon": 15.6044,
+   "hoehe_m": 680,
+   "laenge_km": 6.4,
+   "technik": null,
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.82931,
+    15.60501
+   ],
+   "station": {
+    "id": "7301",
+    "name": "Kernhof-St. Aegyd am Neuwalde",
+    "hoehe_m": 679
+   },
+   "wege": 13
+  },
+  {
+   "slug": "osm-lunz-am-see",
+   "ort": "Lunz am See",
+   "region": "niederoesterreich-alpen",
+   "land": "AT",
+   "lat": 47.8565,
+   "lon": 15.0398,
+   "hoehe_m": 610,
+   "laenge_km": 3.4,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.85541,
+    15.04016
+   ],
+   "station": {
+    "id": "7110",
+    "name": "Lunz am See",
+    "hoehe_m": 612
+   },
+   "wege": 3
+  },
+  {
+   "slug": "osm-boehmerwald-schoeneben",
+   "ort": "Böhmerwald (Grünwald und Aigen-Schlägl)",
+   "region": "muehlviertel",
+   "land": "AT",
+   "lat": 48.6782,
+   "lon": 13.985,
+   "hoehe_m": 1000,
+   "laenge_km": 20.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    48.69391,
+    13.96823
+   ],
+   "station": {
+    "id": "77",
+    "name": "Rohrbach",
+    "hoehe_m": 613
+   },
+   "wege": 35
+  },
+  {
+   "slug": "osm-gutau",
+   "ort": "Gutau",
+   "region": "muehlviertel",
+   "land": "AT",
+   "lat": 48.4253,
+   "lon": 14.5842,
+   "hoehe_m": 640,
+   "laenge_km": 11.5,
+   "technik": "klassisch",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    48.42947,
+    14.57892
+   ],
+   "station": {
+    "id": "26",
+    "name": "Freistadt",
+    "hoehe_m": 539
+   },
+   "wege": 8
+  },
+  {
+   "slug": "osm-st-johann-am-walde",
+   "ort": "St. Johann am Walde",
+   "region": "innviertel-sauwald",
+   "land": "AT",
+   "lat": 48.1037,
+   "lon": 13.2894,
+   "hoehe_m": 580,
+   "laenge_km": 9.0,
+   "technik": "klassisch",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    48.11575,
+    13.28912
+   ],
+   "station": {
+    "id": "4611",
+    "name": "Mattighofen",
+    "hoehe_m": 460
+   },
+   "wege": 1
+  },
+  {
+   "slug": "osm-geboltskirchen",
+   "ort": "Geboltskirchen",
+   "region": "innviertel-sauwald",
+   "land": "AT",
+   "lat": 48.1595,
+   "lon": 13.6244,
+   "hoehe_m": 580,
+   "laenge_km": 8.2,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    48.15136,
+    13.63175
+   ],
+   "station": {
+    "id": "111",
+    "name": "Wolfsegg",
+    "hoehe_m": 635
+   },
+   "wege": 1
+  },
+  {
+   "slug": "osm-habernau",
+   "ort": "Habernau (Grünau im Almtal)",
+   "region": "salzkammergut-ooe",
+   "land": "AT",
+   "lat": 47.78,
+   "lon": 13.9611,
+   "hoehe_m": 580,
+   "laenge_km": 7.7,
+   "technik": "klassisch",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.77412,
+    13.97919
+   ],
+   "station": {
+    "id": "6621",
+    "name": "Altmünster",
+    "hoehe_m": 438
+   },
+   "wege": 26
+  },
+  {
+   "slug": "osm-waldhausen",
+   "ort": "Waldhausen im Strudengau",
+   "region": "muehlviertel",
+   "land": "AT",
+   "lat": 48.2834,
+   "lon": 14.9265,
+   "hoehe_m": 430,
+   "laenge_km": 6.1,
+   "technik": "klassisch",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    48.27631,
+    14.92292
+   ],
+   "station": {
+    "id": "155",
+    "name": "Oberndorf an der Melk",
+    "hoehe_m": 295
+   },
+   "wege": 2
+  },
+  {
+   "slug": "osm-saalfelden",
+   "ort": "Saalfelden",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.4168,
+   "lon": 12.8204,
+   "hoehe_m": 730,
+   "laenge_km": 43.5,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    47.37363,
+    12.82105
+   ],
+   "station": {
+    "id": "113",
+    "name": "Zell am See",
+    "hoehe_m": 754
+   },
+   "wege": 63
+  },
+  {
+   "slug": "osm-goldegg",
+   "ort": "Goldegg und St. Veit im Pongau",
+   "region": "pongau",
+   "land": "AT",
+   "lat": 47.3202,
+   "lon": 13.101,
+   "hoehe_m": 820,
+   "laenge_km": 30.7,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": true,
+   "rundkurs": true,
+   "start": [
+    47.32246,
+    13.09659
+   ],
+   "station": {
+    "id": "12513",
+    "name": "St. Veit im Pongau",
+    "hoehe_m": 749
+   },
+   "wege": 91
+  },
+  {
+   "slug": "osm-weisspriach",
+   "ort": "Weißpriach und Mariapfarr",
+   "region": "lungau",
+   "land": "AT",
+   "lat": 47.1743,
+   "lon": 13.7098,
+   "hoehe_m": 1100,
+   "laenge_km": 27.7,
+   "technik": null,
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.1723,
+    13.71363
+   ],
+   "station": {
+    "id": "98",
+    "name": "Tamsweg",
+    "hoehe_m": 1025
+   },
+   "wege": 17
+  },
+  {
+   "slug": "osm-krimml-wald",
+   "ort": "Krimml und Wald im Pinzgau",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.2427,
+   "lon": 12.2185,
+   "hoehe_m": 870,
+   "laenge_km": 19.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.24201,
+    12.26069
+   ],
+   "station": {
+    "id": "47",
+    "name": "Krimml",
+    "hoehe_m": 1009
+   },
+   "wege": 17
+  },
+  {
+   "slug": "osm-zell-am-see-kaprun",
+   "ort": "Zell am See, Bruck und Kaprun",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.2849,
+   "lon": 12.7807,
+   "hoehe_m": 750,
+   "laenge_km": 17.9,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": true,
+   "rundkurs": null,
+   "start": [
+    47.29244,
+    12.81492
+   ],
+   "station": {
+    "id": "113",
+    "name": "Zell am See",
+    "hoehe_m": 754
+   },
+   "wege": 45
+  },
+  {
+   "slug": "osm-uttendorf-niedernsill",
+   "ort": "Uttendorf und Niedernsill",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.2801,
+   "lon": 12.6219,
+   "hoehe_m": 770,
+   "laenge_km": 13.5,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.27953,
+    12.56992
+   ],
+   "station": {
+    "id": "195",
+    "name": "Mittersill",
+    "hoehe_m": 783
+   },
+   "wege": 5
+  },
+  {
+   "slug": "osm-obertauern",
+   "ort": "Obertauern",
+   "region": "pongau",
+   "land": "AT",
+   "lat": 47.2503,
+   "lon": 13.542,
+   "hoehe_m": 1660,
+   "laenge_km": 10.8,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.25244,
+    13.56164
+   ],
+   "station": {
+    "id": "68",
+    "name": "Obertauern",
+    "hoehe_m": 1772
+   },
+   "wege": 16
+  },
+  {
+   "slug": "osm-embach",
+   "ort": "Embach",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.2865,
+   "lon": 12.9918,
+   "hoehe_m": 1030,
+   "laenge_km": 10.4,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    47.2905,
+    12.99883
+   ],
+   "station": {
+    "id": "78",
+    "name": "Rauris",
+    "hoehe_m": 934
+   },
+   "wege": 19
+  },
+  {
+   "slug": "osm-schoenfeld",
+   "ort": "Schönfeld",
+   "region": "lungau",
+   "land": "AT",
+   "lat": 46.9835,
+   "lon": 13.7737,
+   "hoehe_m": 1740,
+   "laenge_km": 10.1,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.98242,
+    13.7756
+   ],
+   "station": {
+    "id": "15715",
+    "name": "Katschberg",
+    "hoehe_m": 1635
+   },
+   "wege": 10
+  },
+  {
+   "slug": "osm-hellbrunn",
+   "ort": "Hellbrunn (Salzburg)",
+   "region": "tennengau",
+   "land": "AT",
+   "lat": 47.7523,
+   "lon": 13.0606,
+   "hoehe_m": 440,
+   "laenge_km": 7.6,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    47.74429,
+    13.05043
+   ],
+   "station": {
+    "id": "145",
+    "name": "Salzburg Freisaal",
+    "hoehe_m": 419
+   },
+   "wege": 7
+  },
+  {
+   "slug": "osm-werfenweng",
+   "ort": "Werfenweng",
+   "region": "pongau",
+   "land": "AT",
+   "lat": 47.4706,
+   "lon": 13.266,
+   "hoehe_m": 940,
+   "laenge_km": 8.6,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.45915,
+    13.27304
+   ],
+   "station": {
+    "id": "73",
+    "name": "Radstadt-Tandalier",
+    "hoehe_m": 835
+   },
+   "wege": 2
+  },
+  {
+   "slug": "osm-st-andrae-lungau",
+   "ort": "St. Andrä im Lungau",
+   "region": "lungau",
+   "land": "AT",
+   "lat": 47.1454,
+   "lon": 13.7814,
+   "hoehe_m": 1050,
+   "laenge_km": 7.9,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.14573,
+    13.78596
+   ],
+   "station": {
+    "id": "98",
+    "name": "Tamsweg",
+    "hoehe_m": 1025
+   },
+   "wege": 5
+  },
+  {
+   "slug": "osm-thalgauberg",
+   "ort": "Thalgauberg",
+   "region": "fuschlseeregion",
+   "land": "AT",
+   "lat": 47.8707,
+   "lon": 13.2536,
+   "hoehe_m": 780,
+   "laenge_km": 7.3,
+   "technik": "beides",
+   "schwierigkeit": "schwer",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.87147,
+    13.25423
+   ],
+   "station": {
+    "id": "60",
+    "name": "Mattsee",
+    "hoehe_m": 502
+   },
+   "wege": 14
+  },
+  {
+   "slug": "osm-golling-bluntautal",
+   "ort": "Bluntautal (Golling)",
+   "region": "tennengau",
+   "land": "AT",
+   "lat": 47.5767,
+   "lon": 13.1378,
+   "hoehe_m": 490,
+   "laenge_km": 6.5,
+   "technik": "klassisch",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.57166,
+    13.12399
+   ],
+   "station": {
+    "id": "14",
+    "name": "Bischofshofen",
+    "hoehe_m": 550
+   },
+   "wege": 21
+  },
+  {
+   "slug": "osm-kuchl",
+   "ort": "Kuchl",
+   "region": "tennengau",
+   "land": "AT",
+   "lat": 47.6068,
+   "lon": 13.1194,
+   "hoehe_m": 650,
+   "laenge_km": 4.3,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.60584,
+    13.11471
+   ],
+   "station": {
+    "id": "165",
+    "name": "Abtenau",
+    "hoehe_m": 709
+   },
+   "wege": 11
+  },
+  {
+   "slug": "osm-koenigsleiten",
+   "ort": "Königsleiten",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.2365,
+   "lon": 12.1455,
+   "hoehe_m": 1660,
+   "laenge_km": 3.4,
+   "technik": "klassisch",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.23313,
+    12.15625
+   ],
+   "station": {
+    "id": "47",
+    "name": "Krimml",
+    "hoehe_m": 1009
+   },
+   "wege": 2
+  },
+  {
+   "slug": "osm-schmittenhoehe",
+   "ort": "Schmittenhöhe (Zell am See)",
+   "region": "pinzgau",
+   "land": "AT",
+   "lat": 47.3145,
+   "lon": 12.7783,
+   "hoehe_m": 1300,
+   "laenge_km": 3.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": true,
+   "rundkurs": null,
+   "start": [
+    47.31435,
+    12.77954
+   ],
+   "station": {
+    "id": "83",
+    "name": "Saalbach",
+    "hoehe_m": 975
+   },
+   "wege": 13
+  },
+  {
+   "slug": "osm-mariazell",
+   "ort": "Mariazell",
+   "region": "hochsteiermark",
+   "land": "AT",
+   "lat": 47.7936,
+   "lon": 15.297,
+   "hoehe_m": 830,
+   "laenge_km": 12.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.80116,
+    15.29381
+   ],
+   "station": {
+    "id": "59",
+    "name": "Mariazell/St.Sebastian Flugfeld",
+    "hoehe_m": 864
+   },
+   "wege": 13
+  },
+  {
+   "slug": "osm-eisenerzer-ramsau",
+   "ort": "Eisenerzer Ramsau",
+   "region": "hochsteiermark",
+   "land": "AT",
+   "lat": 47.5133,
+   "lon": 14.8371,
+   "hoehe_m": 1010,
+   "laenge_km": 11.0,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.5137,
+    14.83466
+   ],
+   "station": {
+    "id": "124",
+    "name": "Seckau",
+    "hoehe_m": 872
+   },
+   "wege": 53
+  },
+  {
+   "slug": "osm-trofaiach",
+   "ort": "Trofaiach",
+   "region": "hochsteiermark",
+   "land": "AT",
+   "lat": 47.451,
+   "lon": 14.9812,
+   "hoehe_m": 770,
+   "laenge_km": 9.6,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.43857,
+    14.99553
+   ],
+   "station": {
+    "id": "1",
+    "name": "Aflenz",
+    "hoehe_m": 783
+   },
+   "wege": 1
+  },
+  {
+   "slug": "osm-kapellen-neuberg",
+   "ort": "Kapellen und Neuberg an der Mürz",
+   "region": "hochsteiermark",
+   "land": "AT",
+   "lat": 47.6397,
+   "lon": 15.6409,
+   "hoehe_m": 700,
+   "laenge_km": 8.4,
+   "technik": null,
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.62242,
+    15.66136
+   ],
+   "station": {
+    "id": "167",
+    "name": "Mürzzuschlag",
+    "hoehe_m": 705
+   },
+   "wege": 17
+  },
+  {
+   "slug": "osm-tragoess",
+   "ort": "Tragöß",
+   "region": "hochsteiermark",
+   "land": "AT",
+   "lat": 47.5316,
+   "lon": 15.073,
+   "hoehe_m": 760,
+   "laenge_km": 7.4,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.535,
+    15.06995
+   ],
+   "station": {
+    "id": "1",
+    "name": "Aflenz",
+    "hoehe_m": 783
+   },
+   "wege": 1
+  },
+  {
+   "slug": "osm-irdning",
+   "ort": "Irdning",
+   "region": "gesaeuse",
+   "land": "AT",
+   "lat": 47.5004,
+   "lon": 14.122,
+   "hoehe_m": 700,
+   "laenge_km": 4.4,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": null,
+   "start": [
+    47.49874,
+    14.11988
+   ],
+   "station": {
+    "id": "40",
+    "name": "Irdning-Gumpenstein",
+    "hoehe_m": 697
+   },
+   "wege": 6
+  },
+  {
+   "slug": "osm-aschau-spertental",
+   "ort": "Aschau im Spertental",
+   "region": "kitzbueheler-alpen",
+   "land": "AT",
+   "lat": 47.3776,
+   "lon": 12.3085,
+   "hoehe_m": 1010,
+   "laenge_km": 4.3,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.37767,
+    12.30528
+   ],
+   "station": {
+    "id": "47",
+    "name": "Krimml",
+    "hoehe_m": 1009
+   },
+   "wege": 5
+  },
+  {
+   "slug": "osm-lech-zug",
+   "ort": "Lech und Zug",
+   "region": "lech-arlberg",
+   "land": "AT",
+   "lat": 47.197,
+   "lon": 10.0768,
+   "hoehe_m": 1590,
+   "laenge_km": 18.4,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": false,
+   "rundkurs": null,
+   "start": [
+    47.19016,
+    10.05198
+   ],
+   "station": {
+    "id": "11305",
+    "name": "Warth",
+    "hoehe_m": 1478
+   },
+   "wege": 32
+  },
+  {
+   "slug": "osm-grimmialp",
+   "ort": "Grimmialp (Diemtigtal)",
+   "region": "berner-oberland",
+   "land": "CH",
+   "lat": 46.5719,
+   "lon": 7.4829,
+   "hoehe_m": 1210,
+   "laenge_km": 17.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    46.59923,
+    7.50335
+   ],
+   "wege": 35
+  },
+  {
+   "slug": "osm-magglingen",
+   "ort": "Magglingen",
+   "region": "jura-drei-seen-land",
+   "land": "CH",
+   "lat": 47.1325,
+   "lon": 7.1872,
+   "hoehe_m": 1080,
+   "laenge_km": 10.6,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.1318,
+    7.18331
+   ],
+   "wege": 16
+  },
+  {
+   "slug": "osm-trub",
+   "ort": "Trub",
+   "region": "berner-oberland",
+   "land": "CH",
+   "lat": 46.9414,
+   "lon": 7.8793,
+   "hoehe_m": 790,
+   "laenge_km": 8.9,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.94003,
+    7.87875
+   ],
+   "wege": 8
+  },
+  {
+   "slug": "osm-langnau-emmental",
+   "ort": "Langnau im Emmental",
+   "region": "berner-oberland",
+   "land": "CH",
+   "lat": 46.925,
+   "lon": 7.8138,
+   "hoehe_m": 700,
+   "laenge_km": 4.5,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.92294,
+    7.83473
+   ],
+   "wege": 2
+  },
+  {
+   "slug": "osm-rossberg",
+   "ort": "Rossberg (Oberwil im Simmental)",
+   "region": "berner-oberland",
+   "land": "CH",
+   "lat": 46.6405,
+   "lon": 7.4453,
+   "hoehe_m": 1130,
+   "laenge_km": 3.5,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.64013,
+    7.44323
+   ],
+   "wege": 1
+  },
+  {
+   "slug": "osm-le-cret",
+   "ort": "Le Crêt",
+   "region": "freiburg",
+   "land": "CH",
+   "lat": 46.6054,
+   "lon": 6.8975,
+   "hoehe_m": 900,
+   "laenge_km": 7.3,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.60965,
+    6.90914
+   ],
+   "wege": 1
+  },
+  {
+   "slug": "osm-matt-engi",
+   "ort": "Matt und Engi",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 46.9643,
+   "lon": 9.1659,
+   "hoehe_m": 820,
+   "laenge_km": 3.9,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.97188,
+    9.16195
+   ],
+   "wege": 3
+  },
+  {
+   "slug": "osm-bonaduz-rhaezuens",
+   "ort": "Bonaduz und Rhäzüns",
+   "region": "graubuenden",
+   "land": "CH",
+   "lat": 46.806,
+   "lon": 9.3886,
+   "hoehe_m": 670,
+   "laenge_km": 7.7,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.80174,
+    9.39378
+   ],
+   "wege": 5
+  },
+  {
+   "slug": "osm-thalkirch",
+   "ort": "Thalkirch (Safiental)",
+   "region": "graubuenden",
+   "land": "CH",
+   "lat": 46.6196,
+   "lon": 9.2778,
+   "hoehe_m": 1700,
+   "laenge_km": 6.7,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.63111,
+    9.2798
+   ],
+   "wege": 14
+  },
+  {
+   "slug": "osm-flond",
+   "ort": "Flond",
+   "region": "graubuenden",
+   "land": "CH",
+   "lat": 46.7676,
+   "lon": 9.1495,
+   "hoehe_m": 1120,
+   "laenge_km": 6.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.76724,
+    9.15952
+   ],
+   "wege": 1
+  },
+  {
+   "slug": "osm-degen",
+   "ort": "Degen (Val Lumnezia)",
+   "region": "graubuenden",
+   "land": "CH",
+   "lat": 46.7086,
+   "lon": 9.1744,
+   "hoehe_m": 1130,
+   "laenge_km": 3.6,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.70744,
+    9.17339
+   ],
+   "wege": 4
+  },
+  {
+   "slug": "osm-marbach-escholzmatt",
+   "ort": "Marbach und Escholzmatt",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 46.8743,
+   "lon": 7.9076,
+   "hoehe_m": 820,
+   "laenge_km": 31.9,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.84037,
+    7.88469
+   ],
+   "wege": 39
+  },
+  {
+   "slug": "osm-finsterwald-entlebuch",
+   "ort": "Finsterwald (Entlebuch)",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 46.9749,
+   "lon": 8.1057,
+   "hoehe_m": 1080,
+   "laenge_km": 17.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.97413,
+    8.09924
+   ],
+   "wege": 13
+  },
+  {
+   "slug": "osm-eigenthal",
+   "ort": "Eigenthal",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 47.0011,
+   "lon": 8.2203,
+   "hoehe_m": 980,
+   "laenge_km": 16.0,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.00512,
+    8.22024
+   ],
+   "wege": 25
+  },
+  {
+   "slug": "osm-muotathal",
+   "ort": "Muotathal",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 46.9721,
+   "lon": 8.7557,
+   "hoehe_m": 610,
+   "laenge_km": 6.1,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.97121,
+    8.75832
+   ],
+   "wege": 2
+  },
+  {
+   "slug": "osm-gonten",
+   "ort": "Gonten",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.3227,
+   "lon": 9.3621,
+   "hoehe_m": 930,
+   "laenge_km": 28.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": null,
+   "start": [
+    47.32619,
+    9.35073
+   ],
+   "wege": 38
+  },
+  {
+   "slug": "osm-gais",
+   "ort": "Gais und Appenzell",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.3539,
+   "lon": 9.4662,
+   "hoehe_m": 940,
+   "laenge_km": 20.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.35623,
+    9.47152
+   ],
+   "wege": 28
+  },
+  {
+   "slug": "osm-schoenengrund",
+   "ort": "Schönengrund",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.3369,
+   "lon": 9.2458,
+   "hoehe_m": 890,
+   "laenge_km": 13.1,
+   "technik": null,
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.33176,
+    9.24075
+   ],
+   "wege": 9
+  },
+  {
+   "slug": "osm-ricken",
+   "ort": "Ricken",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.2497,
+   "lon": 9.0399,
+   "hoehe_m": 890,
+   "laenge_km": 11.0,
+   "technik": null,
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.25087,
+    9.03133
+   ],
+   "wege": 8
+  },
+  {
+   "slug": "osm-ebnat-kappel",
+   "ort": "Ebnat-Kappel",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.277,
+   "lon": 9.1026,
+   "hoehe_m": 620,
+   "laenge_km": 11.0,
+   "technik": null,
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.27813,
+    9.10009
+   ],
+   "wege": 17
+  },
+  {
+   "slug": "osm-urnaesch",
+   "ort": "Urnäsch",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.3087,
+   "lon": 9.2789,
+   "hoehe_m": 820,
+   "laenge_km": 5.4,
+   "technik": null,
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.31273,
+    9.2807
+   ],
+   "wege": 3
+  },
+  {
+   "slug": "osm-vaettis",
+   "ort": "Vättis",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 46.9161,
+   "lon": 9.449,
+   "hoehe_m": 960,
+   "laenge_km": 4.1,
+   "technik": "skating",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.91133,
+    9.44431
+   ],
+   "wege": 5
+  },
+  {
+   "slug": "osm-wald-ar",
+   "ort": "Wald AR",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.4248,
+   "lon": 9.5138,
+   "hoehe_m": 990,
+   "laenge_km": 3.4,
+   "technik": null,
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.42461,
+    9.51137
+   ],
+   "wege": 2
+  },
+  {
+   "slug": "osm-heiden",
+   "ort": "Heiden",
+   "region": "ostschweiz",
+   "land": "CH",
+   "lat": 47.4369,
+   "lon": 9.5417,
+   "hoehe_m": 790,
+   "laenge_km": 3.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    47.43694,
+    9.5442
+   ],
+   "wege": 8
+  },
+  {
+   "slug": "osm-campra",
+   "ort": "Campra",
+   "region": "tessin",
+   "land": "CH",
+   "lat": 46.5202,
+   "lon": 8.8767,
+   "hoehe_m": 1420,
+   "laenge_km": 13.9,
+   "technik": null,
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.5198,
+    8.8842
+   ],
+   "wege": 10
+  },
+  {
+   "slug": "osm-dalpe",
+   "ort": "Dalpe und Prato Leventina",
+   "region": "tessin",
+   "land": "CH",
+   "lat": 46.4788,
+   "lon": 8.7642,
+   "hoehe_m": 1240,
+   "laenge_km": 7.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.47832,
+    8.76744
+   ],
+   "wege": 6
+  },
+  {
+   "slug": "osm-bedretto",
+   "ort": "Bedretto",
+   "region": "tessin",
+   "land": "CH",
+   "lat": 46.5072,
+   "lon": 8.5175,
+   "hoehe_m": 1360,
+   "laenge_km": 3.0,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.50508,
+    8.51171
+   ],
+   "wege": 6
+  },
+  {
+   "slug": "osm-urnerboden",
+   "ort": "Urnerboden",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 46.8987,
+   "lon": 8.9249,
+   "hoehe_m": 1340,
+   "laenge_km": 9.4,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.89448,
+    8.9147
+   ],
+   "wege": 7
+  },
+  {
+   "slug": "osm-unterschaechen",
+   "ort": "Unterschächen",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 46.8633,
+   "lon": 8.7724,
+   "hoehe_m": 1000,
+   "laenge_km": 6.0,
+   "technik": "beides",
+   "schwierigkeit": null,
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.86366,
+    8.76654
+   ],
+   "wege": 1
+  },
+  {
+   "slug": "osm-evolene",
+   "ort": "Evolène und Les Haudères",
+   "region": "wallis",
+   "land": "CH",
+   "lat": 46.0959,
+   "lon": 7.5028,
+   "hoehe_m": 1400,
+   "laenge_km": 19.7,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.11012,
+    7.49328
+   ],
+   "wege": 24
+  },
+  {
+   "slug": "osm-arolla",
+   "ort": "Arolla",
+   "region": "wallis",
+   "land": "CH",
+   "lat": 46.028,
+   "lon": 7.4865,
+   "hoehe_m": 1900,
+   "laenge_km": 15.4,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.01184,
+    7.48506
+   ],
+   "wege": 19
+  },
+  {
+   "slug": "osm-taesch-randa",
+   "ort": "Täsch und Randa",
+   "region": "wallis",
+   "land": "CH",
+   "lat": 46.0817,
+   "lon": 7.7788,
+   "hoehe_m": 1420,
+   "laenge_km": 11.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.07296,
+    7.77723
+   ],
+   "wege": 38
+  },
+  {
+   "slug": "osm-pralong",
+   "ort": "Pralong (Val des Dix)",
+   "region": "wallis",
+   "land": "CH",
+   "lat": 46.1137,
+   "lon": 7.3971,
+   "hoehe_m": 1610,
+   "laenge_km": 3.4,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.11243,
+    7.39681
+   ],
+   "wege": 5
+  },
+  {
+   "slug": "osm-champsec",
+   "ort": "Champsec (Val de Bagnes)",
+   "region": "wallis",
+   "land": "CH",
+   "lat": 46.0569,
+   "lon": 7.2406,
+   "hoehe_m": 910,
+   "laenge_km": 3.3,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.0555,
+    7.24289
+   ],
+   "wege": 2
+  },
+  {
+   "slug": "osm-le-brassus",
+   "ort": "Le Brassus (Vallée de Joux)",
+   "region": "waadtlaender-alpen",
+   "land": "CH",
+   "lat": 46.5831,
+   "lon": 6.1826,
+   "hoehe_m": 1110,
+   "laenge_km": 48.7,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.64167,
+    6.30599
+   ],
+   "wege": 86
+  },
+  {
+   "slug": "osm-le-lieu-le-pont",
+   "ort": "Le Lieu und Le Pont (Vallée de Joux)",
+   "region": "waadtlaender-alpen",
+   "land": "CH",
+   "lat": 46.6679,
+   "lon": 6.2723,
+   "hoehe_m": 1230,
+   "laenge_km": 36.5,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.63897,
+    6.23993
+   ],
+   "wege": 63
+  },
+  {
+   "slug": "osm-vaulion",
+   "ort": "Vaulion und La Praz",
+   "region": "waadtlaender-alpen",
+   "land": "CH",
+   "lat": 46.665,
+   "lon": 6.3902,
+   "hoehe_m": 1240,
+   "laenge_km": 18.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.67349,
+    6.40472
+   ],
+   "wege": 23
+  },
+  {
+   "slug": "osm-villars-col-de-la-croix",
+   "ort": "Villars und Col de la Croix",
+   "region": "waadtlaender-alpen",
+   "land": "CH",
+   "lat": 46.3086,
+   "lon": 7.1118,
+   "hoehe_m": 1480,
+   "laenge_km": 14.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.30834,
+    7.12059
+   ],
+   "wege": 48
+  },
+  {
+   "slug": "osm-zugerberg",
+   "ort": "Zugerberg und Unterägeri",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 47.1329,
+   "lon": 8.5559,
+   "hoehe_m": 770,
+   "laenge_km": 32.6,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.13741,
+    8.53242
+   ],
+   "wege": 21
+  },
+  {
+   "slug": "osm-menzingen",
+   "ort": "Menzingen",
+   "region": "zentralschweiz",
+   "land": "CH",
+   "lat": 47.1681,
+   "lon": 8.5942,
+   "hoehe_m": 830,
+   "laenge_km": 5.1,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    47.16885,
+    8.59294
+   ],
+   "wege": 1
+  },
+  {
+   "slug": "osm-viote-monte-bondone",
+   "ort": "Viote (Monte Bondone)",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 46.0168,
+   "lon": 11.0444,
+   "hoehe_m": 1560,
+   "laenge_km": 24.3,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    46.01384,
+    11.03494
+   ],
+   "wege": 37
+  },
+  {
+   "slug": "osm-val-di-fiemme",
+   "ort": "Val di Fiemme",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 46.2815,
+   "lon": 11.5135,
+   "hoehe_m": 910,
+   "laenge_km": 21.2,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.27081,
+    11.42317
+   ],
+   "wege": 67
+  },
+  {
+   "slug": "osm-lavarone-millegrobbe",
+   "ort": "Lavarone und Millegrobbe",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 45.9362,
+   "lon": 11.3321,
+   "hoehe_m": 1450,
+   "laenge_km": 19.0,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    45.93571,
+    11.33044
+   ],
+   "wege": 21
+  },
+  {
+   "slug": "osm-passo-san-pellegrino",
+   "ort": "Passo San Pellegrino",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 46.3757,
+   "lon": 11.7732,
+   "hoehe_m": 1820,
+   "laenge_km": 17.5,
+   "technik": "beides",
+   "schwierigkeit": "schwer",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    46.37676,
+    11.79471
+   ],
+   "wege": 24
+  },
+  {
+   "slug": "osm-rein-in-taufers",
+   "ort": "Rein in Taufers",
+   "region": "pustertal",
+   "land": "IT",
+   "lat": 46.9432,
+   "lon": 12.066,
+   "hoehe_m": 1560,
+   "laenge_km": 16.8,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.94413,
+    12.07626
+   ],
+   "wege": 54
+  },
+  {
+   "slug": "osm-passo-coe",
+   "ort": "Passo Coe (Folgaria)",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 45.8669,
+   "lon": 11.2244,
+   "hoehe_m": 1620,
+   "laenge_km": 16.5,
+   "technik": "beides",
+   "schwierigkeit": "schwer",
+   "nachtloipe": false,
+   "rundkurs": true,
+   "start": [
+    45.86595,
+    11.23059
+   ],
+   "wege": 30
+  },
+  {
+   "slug": "osm-marcesina",
+   "ort": "Marcesina (Valsugana)",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 45.979,
+   "lon": 11.606,
+   "hoehe_m": 1400,
+   "laenge_km": 13.8,
+   "technik": "beides",
+   "schwierigkeit": "mittel",
+   "nachtloipe": null,
+   "rundkurs": null,
+   "start": [
+    45.95959,
+    11.63331
+   ],
+   "wege": 13
+  },
+  {
+   "slug": "osm-regole-di-malosco",
+   "ort": "Regole di Malosco",
+   "region": "trentino",
+   "land": "IT",
+   "lat": 46.4385,
+   "lon": 11.178,
+   "hoehe_m": 1320,
+   "laenge_km": 5.7,
+   "technik": "beides",
+   "schwierigkeit": "leicht",
+   "nachtloipe": null,
+   "rundkurs": true,
+   "start": [
+    46.44114,
+    11.17852
+   ],
+   "wege": 1
+  }
+ ]
+}

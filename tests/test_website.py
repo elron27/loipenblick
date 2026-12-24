@@ -55,6 +55,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "thueringer-wald", "sauerland", "erzgebirge", "montafon", "bregenzerwald",  # P60-P63
         "pongau", "pinzgau", "tennengau", "pyhrn-priel", "ennstal-kalkalpen", "salzkammergut-ooe", "muehlviertel",  # P80-P82
         "innviertel-sauwald", "klostertal-brandnertal",  # P82, P83
+        "kaernten-mitte", "niederoesterreich-alpen", "lech-arlberg", "trentino",  # P85
         "bayerisches-inntal",  # Handloipen 30.11.
         "fraenkische-schweiz", "osm-rhoen", "osm-frankenwald", "osm-franken", "osm-spessart", "osm-oberpfalz",  # P46, P47
         "osm-miesbacher-land", "osm-rosenheimer-land", "osm-voralpenland", "pfaffenwinkel",  # P56
@@ -172,6 +173,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "loipenportal-mittelgebirge",  # P60
         "oberwiesenthal",  # P61
         "wintersport-arena-sauerland", "hohtann-belchen",  # P64, P65
+        "osm-lage-alpen",  # P85
         "salzburger-sportwelt", "hochkoenig", "grossarltal", "mittersill", "wildkogel", "lammertal", "raurisertal",  # P80, P81, P84
         "oberoesterreich", "alpenregion-klostertal", "alpenregion-brandnertal",  # P82, P83
         "montafon",  # P62
