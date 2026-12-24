@@ -117,6 +117,19 @@ def test_b37_fremde_issues_und_pull_requests_bleiben_unberuehrt():
     assert gh.kommentare == [] and all(i["state"] == "open" for i in gh.issues)
 
 
+@pytest.mark.req("B37", ak=1)
+def test_b37_unerreichbar_meldet_erst_der_zweite_rechner(monkeypatch, tmp_path):
+    gemeldet, ausgabe = [], tmp_path / "output"
+    monkeypatch.setattr(skript, "lade_daten", lambda seite: None)
+    monkeypatch.setattr(skript, "melde", lambda repo, an, probleme, beurteilbar: gemeldet.append(probleme) or "angelegt")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(ausgabe))
+    monkeypatch.setattr("sys.argv", ["ausfallwache.py", "--erstpruefung"])
+    assert skript.main() == 0 and gemeldet == []
+    assert ausgabe.read_text() == "nachpruefen=true\n"
+    monkeypatch.setattr("sys.argv", ["ausfallwache.py"])
+    assert skript.main() == 0 and [p.schluessel for p in gemeldet[0]] == ["seite"]
+
+
 @pytest.mark.req("B37", ak=4)
 def test_b37_probe_schickt_und_schliesst():
     gh = Github()
