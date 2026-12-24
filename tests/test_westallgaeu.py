@@ -120,6 +120,13 @@ def test_p72_oberreute_liest_fuenf_loipen_mit_laenge_technik_status_und_stand():
     html = seite("oberreute", "langlauf").replace("nicht&nbsp;gespurt", "bestens gespurt", 1)
     e = lauf("oberreute", ersetze={"langlauf": html})
     assert e.loipen[1].status == Status.UNBEKANNT and ("status", "bestens gespurt") in e.loipen[1].unbekannte_begriffe
+    for variante in ('<strong>Status: </strong><span class="text-highlight">gespurt</span>', "<strong>Status: gespurt</strong>",
+                     "<strong>Status</strong>: <strong>gespurt</strong>"):
+        h = seite("oberreute", "langlauf").replace("<strong>Status</strong>: nicht gespurt", variante, 1)
+        e = lauf("oberreute", ersetze={"langlauf": h})
+        assert e.loipen[0].status_rohtext == "gespurt" and e.loipen[0].status != Status.GESCHLOSSEN, variante  # Markup-Varianten
+    ohne = seite("oberreute", "langlauf").replace("<strong>Status</strong>: nicht gespurt", "", 1)
+    assert lauf("oberreute", ersetze={"langlauf": ohne}).warnungen  # fehlender Status wird gemeldet
     leer = lauf("oberreute", ersetze={"langlauf": "<html><body>nichts</body></html>"})
     assert leer.loipen == [] and leer.warnungen
 

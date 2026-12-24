@@ -153,11 +153,10 @@ class OberreuteAdapter:
         if stand is None:
             ergebnis.warnungen.append("Kein Stand im Loipenbericht von Oberreute gefunden")
         for li in rahmen.xpath(".//ul/li"):
-            felder = {}
-            for strong in li.xpath("./strong"):
-                label = _text(strong).rstrip(": ").strip()
-                text = " ".join(strong.xpath("following-sibling::text()[1]").getall())
-                felder[label] = re.sub(r"\s+", " ", text.replace("\xa0", " ")).lstrip(": ").strip()
+            # ganzer Text des li, an den Feldnamen geteilt: unabhaengig davon, wie die Gemeinde das Markup setzt
+            text = re.sub(r"\s+", " ", " ".join(li.xpath(".//text()").getall()).replace("\xa0", " "))
+            teile = re.split(r"\b(Name|L\u00e4nge|Stil|Status)\s*:", text)
+            felder = {teile[i]: teile[i + 1].strip() for i in range(1, len(teile) - 1, 2)}
             name = felder.get("Name", "")
             if not name:
                 continue
@@ -166,6 +165,8 @@ class OberreuteAdapter:
             d.laenge_km = parse_zahl(laenge.group(1)) if laenge else None
             d.technik = _technik(felder.get("Stil", ""))
             roh = felder.get("Status", "")
+            if not roh:
+                ergebnis.warnungen.append(f"Kein Status bei der Loipe {name} im Loipenbericht von Oberreute, Seitenaufbau geaendert?")
             d.status_rohtext = roh or None
             if roh.lower() == "nicht gespurt":
                 d.status = Status.GESCHLOSSEN
