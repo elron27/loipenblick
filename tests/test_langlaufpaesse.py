@@ -48,7 +48,7 @@ def test_d29_ansicht_nennt_paesse_mit_quelle_und_pruefdatum():
     g = {"slug": "davos", "loipengebuehr": {}, "langlaufpaesse": langlaufpass.lade(CONFIG_DIR)["davos"]}
     i = ansicht.gebuehr_info(g)
     assert [x["name"] for x in i["paesse"]] == ["Schweizer Langlaufpass", "Saisonpass Davos Klosters"]
-    assert i["paesse"][0]["geprueft"] == "24.12.2026" and i["paesse"][0]["url"].startswith("https://www.langlauf.ch")
+    assert i["paesse"][0]["geprueft"] == "24.12.2026" and i["paesse"][0]["url"] == "https://www.langlauf.ch/de/langlaufpass"
     assert ansicht.gebuehr_info({"loipengebuehr": {}})["paesse"] == []
 
 
