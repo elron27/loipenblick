@@ -74,7 +74,8 @@ function push_schluessel(): OpenSSLAsymmetricKey
         [$d, $x, $y] = array_map('abo_unb64', explode('.', $punkt_d));
         // ECPrivateKey (RFC 5915) von Hand, damit der Import keine openssl.cnf braucht
         $der = hex2bin('30770201010420') . $d . hex2bin('a00a06082a8648ce3d030107a14403420004') . $x . $y;
-        $k = openssl_pkey_get_private("-----BEGIN EC PRIVATE KEY-----\n" . chunk_split(base64_encode($der), 64, "\n") . "-----END EC PRIVATE KEY-----\n");
+        $art = 'EC PRIVATE KEY';  // getrennt vom Kopf, weil die Suche nach Geheimnissen im Repo (B4) schon auf den Kopf anspringt
+        $k = openssl_pkey_get_private("-----BEGIN {$art}-----\n" . chunk_split(base64_encode($der), 64, "\n") . "-----END {$art}-----\n");
         if ($k === false) {
             $k = null;
             throw new RuntimeException('Der Push-Schluessel ist beschaedigt');

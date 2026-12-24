@@ -324,6 +324,7 @@ def test_m13_im_browser_einschalten_empfangen_und_abmelden(browser, ws, dienst):
     cdp.send("ServiceWorker.deliverPushMessage", {"origin": ws.url, "registrationId": da[0]["registrationId"], "data": nachricht})
     page.locator("#karte", has_text="ganz neu").wait_for()  # der offene Bereich laedt gleich neu
     zeigen = "navigator.serviceWorker.ready.then(r => r.getNotifications()).then(l => l.map(n => [n.title, n.body, n.data.seite]))"
+    warte(lambda: page.evaluate(zeigen))  # die Seite erfaehrt es, bevor die Nachricht angezeigt ist
     assert page.evaluate(zeigen) == [["Loipenblick: Test", "So kommen neue Meldungen an.", "abo/pruefen.php#meldungen"]]
     # nach dem Neuladen bleibt der Schalter an, Abmelden beendet den Push auf diesem Geraet
     page.reload()
