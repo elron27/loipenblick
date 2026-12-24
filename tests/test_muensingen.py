@@ -111,3 +111,19 @@ def test_p53_technik_aus_den_beiden_listen():
                       "Münsingen: Heutal-Loipe", "Münsingen: Katzenloch-Loipe"}
     assert [d.name for d in r.loipen if d.technik == Technik.SKATING] == ["Münsingen: Ziegelhäuser-Loipe"]
     assert sum(1 for d in r.loipen if d.technik == Technik.KLASSISCH) == 15
+
+
+@pytest.mark.req("P53", ak=1)
+def test_p53_gpx_von_robots_gesperrtem_host_ist_nur_eine_warnung():
+    """Live-Pruefung 24.12.2026: robots.txt von mein.toubiz.de verbietet die GPX-Datei; das darf die Quelle nicht kippen."""
+    from loipen.fetcher import RobotsVerbot
+
+    q = quelle("muensingen")
+
+    class F(FixtureFetcher):
+        def get_bytes(self, url):
+            raise RobotsVerbot(f"robots.txt verbietet {url}")
+
+    r = MuensingenAdapter().run(q["base_url"], q["config"], F("muensingen", q["base_url"], seiten=SEITEN_QUELLEN["muensingen"]))
+    assert len(r.loipen) >= 15
+    assert any(w.startswith("GPX ") and "robots.txt" in w for w in r.warnungen)
