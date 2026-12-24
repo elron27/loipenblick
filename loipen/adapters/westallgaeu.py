@@ -130,3 +130,53 @@ class BregenzerwaldBerichtAdapter:
         if not ergebnis.loipen:
             ergebnis.warnungen.append("Kein Ort im Loipenbericht des Bregenzerwalds gefunden, Seitenaufbau geaendert?")
         return ergebnis
+
+
+class OberreuteAdapter:
+    """oberreute.de/langlauf: Abschnitt "Aktueller Loipenbericht Oberreute" (P72, 24.12.2026).
+
+    HTML mit "Stand: 23.02.2026 10:30 Uhr" und je Loipe einem li mit fettem Namen, Laenge, Stil und Status
+    ("nicht gespurt"). Die Gemeinde pflegt den Bericht von Hand; der Schnappschuss vom 24.12.2026 zeigt noch den
+    Stand vom 23.02.2026 (letzter Winter).
+    """
+
+    def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
+        ergebnis = AdapterErgebnis()
+        url = base_url.rstrip("/") + config["pfad"]
+        sel = Selector(fetcher.get(url))
+        rahmen = next((f for f in sel.xpath("//div[contains(@class,'frame-accordion')]")
+                       if "Aktueller Loipenbericht" in _text(f.xpath(".//h2[contains(@class,'frame-title')]"))), None)
+        if rahmen is None:
+            ergebnis.warnungen.append("Kein Abschnitt 'Aktueller Loipenbericht' auf oberreute.de gefunden, Seitenaufbau geaendert?")
+            return ergebnis
+        stand = parse_datum(_text(rahmen.xpath(".//p[contains(.,'Stand')]")[:1]))
+        if stand is None:
+            ergebnis.warnungen.append("Kein Stand im Loipenbericht von Oberreute gefunden")
+        for li in rahmen.xpath(".//ul/li"):
+            # ganzer Text des li, an den Feldnamen geteilt: unabhaengig davon, wie die Gemeinde das Markup setzt
+            text = re.sub(r"\s+", " ", " ".join(li.xpath(".//text()").getall()).replace("\xa0", " "))
+            teile = re.split(r"\b(Name|L\u00e4nge|Stil|Status)\s*:", text)
+            felder = {teile[i]: teile[i + 1].strip() for i in range(1, len(teile) - 1, 2)}
+            name = felder.get("Name", "")
+            if not name:
+                continue
+            d = LoipenDaten(source_key=slugify(name), name=name, source_url=url, gebiet_slug=config["default_gebiet"])
+            laenge = re.search(r"([\d.,]+)\s*km", felder.get("L\u00e4nge", ""))
+            d.laenge_km = parse_zahl(laenge.group(1)) if laenge else None
+            d.technik = _technik(felder.get("Stil", ""))
+            roh = felder.get("Status", "")
+            if not roh:
+                ergebnis.warnungen.append(f"Kein Status bei der Loipe {name} im Loipenbericht von Oberreute, Seitenaufbau geaendert?")
+            d.status_rohtext = roh or None
+            if roh.lower() == "nicht gespurt":
+                d.status = Status.GESCHLOSSEN
+            else:
+                d.status, bekannt = normiere_zustand(roh)
+                if roh and not bekannt:
+                    d.unbekannte_begriffe.append(("status", roh))
+            d.quelle_aktualisiert_at = stand
+            d.rohtext = "; ".join(f"{k} {v}" for k, v in felder.items())
+            ergebnis.loipen.append(d)
+        if not ergebnis.loipen:
+            ergebnis.warnungen.append("Keine Loipen im Loipenbericht von Oberreute gefunden, Seitenaufbau geaendert?")
+        return ergebnis

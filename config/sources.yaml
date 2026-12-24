@@ -2871,6 +2871,22 @@ quellen:
         Sibratsgfäll: {gebiet: sibratsgfaell, name: "Loipen Sibratsgfäll"}
         Bizau: {gebiet: bizau, name: "Loipen Bizau"}
 
+  # Oberreute (P72, 24.12.2026, Raum Lindau): Gemeinde pflegt den Loipenbericht von Hand im HTML (Stand, 5 Loipen mit Laenge, Stil, Status).
+  - key: oberreute
+    adapter: oberreute
+    name: Gemeinde Oberreute (Aktueller Loipenbericht)
+    base_url: https://www.oberreute.de
+    art: ortsseite
+    schliesst: [oberreute]
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht Oberreute nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur Bilddateien; Impressum nicht auf Freigabe zur Datenuebernahme geprueft; nicht angefragt (Entwurf im Mail-Ausgang); Stand je Bericht steht auf der Seite"}
+    config:
+      pfad: /langlauf
+      offen_beleg: pflicht   # Stand von Hand gepflegt: offen zaehlt mit Stand der letzten 7 Tage
+      default_gebiet: oberreute
+
   # Schwaebische Alb (P50, 2.12.2026): Loipen- und Schneebericht von Sphaere-Online (Verlag, ALBentdecken). Eine von Hand
   # gepflegte Tabelle mit einem Zustand je Ort; die Loipen je Ort stehen hier (siehe Adapter).
   # Sphaere (Felix Fuchs, Redaktion alb#entdecken) hat am 10.12.2026 schriftlich abgelehnt: "koennen Ihnen unser

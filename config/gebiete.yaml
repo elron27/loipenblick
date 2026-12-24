@@ -10164,3 +10164,15 @@ gebiete:
     name: Schoppernau
     dienst: geosphere
     hoehe_m: 839
+# Oberreute (P72, 24.12.2026): Lage und Hoehe der DWD-Station Oberreute (Stationsliste), Ortsmitte ungefaehr
+- slug: oberreute
+  name: Oberreute
+  hoehe_m: 896
+  region: westallgaeu
+  lat: 47.554
+  lon: 9.941
+  tourist_url: https://www.oberreute.de/langlauf
+  wetterstation:
+    id: '03714'
+    name: Oberreute
+    hoehe_m: 896

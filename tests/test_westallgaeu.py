@@ -111,3 +111,36 @@ def test_p71_bregenzerwald_technik_gesamtkilometer_und_fehlende_felder():
     umbenannt = html.replace("Loipen gespurt:", "Gespurte Loipen:")
     e = lauf("bregenzerwald-loipenbericht", ersetze={"berichte/loipenbericht": umbenannt})
     assert e.loipen == [] and len(e.warnungen) >= 3  # zwei Orte mit fehlendem Feld und kein Ort uebrig
+
+
+# ---------- P72: Oberreute (Raum Lindau) ----------
+
+@pytest.mark.req("P72", ak=1)
+def test_p72_oberreute_liest_fuenf_loipen_mit_laenge_technik_status_und_stand():
+    e = lauf("oberreute")
+    assert e.vollstaendig and e.warnungen == []
+    assert [(d.name, d.laenge_km) for d in e.loipen] == [
+        ("Familien-Loipe", 2.3), ("Sonnen-Loipe", 5.8), ("Höhen-Loipe", 4.5), ("Kremlerbad-Loipe", 4.1),
+        ("Verbindungsloipe Oberreute-Sulzberg", 5.8)]
+    assert all(d.status == Status.GESCHLOSSEN and d.technik == Technik.BEIDES and d.gebiet_slug == "oberreute" for d in e.loipen)
+    assert all(d.quelle_aktualisiert_at == datetime(2026, 2, 23, 10, 30, tzinfo=ZoneInfo("Europe/Berlin")) for d in e.loipen)  # Stand des Vorwinters
+    html = seite("oberreute", "langlauf").replace("nicht&nbsp;gespurt", "bestens gespurt", 1)
+    e = lauf("oberreute", ersetze={"langlauf": html})
+    assert e.loipen[1].status == Status.UNBEKANNT and ("status", "bestens gespurt") in e.loipen[1].unbekannte_begriffe
+    for variante in ('<strong>Status: </strong><span class="text-highlight">gespurt</span>', "<strong>Status: gespurt</strong>",
+                     "<strong>Status</strong>: <strong>gespurt</strong>"):
+        h = seite("oberreute", "langlauf").replace("<strong>Status</strong>: nicht gespurt", variante, 1)
+        e = lauf("oberreute", ersetze={"langlauf": h})
+        assert e.loipen[0].status_rohtext == "gespurt" and e.loipen[0].status != Status.GESCHLOSSEN, variante  # Markup-Varianten
+    ohne = seite("oberreute", "langlauf").replace("<strong>Status</strong>: nicht gespurt", "", 1)
+    assert lauf("oberreute", ersetze={"langlauf": ohne}).warnungen  # fehlender Status wird gemeldet
+    leer = lauf("oberreute", ersetze={"langlauf": "<html><body>nichts</body></html>"})
+    assert leer.loipen == [] and leer.warnungen
+
+
+@pytest.mark.req("P72", ak=2)
+def test_p72_quelle_nur_test_und_gebiet_in_der_region():
+    q = quelle("oberreute")
+    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht" and q["schliesst"] == ["oberreute"]
+    regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert regionen["oberreute"] == "westallgaeu"

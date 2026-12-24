@@ -24,7 +24,8 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  "wildkogel": "2026-12-24", "lammertal": "2026-12-24", "raurisertal": "2026-12-24", "oberoesterreich": "2026-12-24",
                  "alpenregion-klostertal": "2026-12-24", "alpenregion-brandnertal": "2026-12-24",
                  # P71 (24.12.2026)
-                 "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24"}
+                 "scheidegg": "2026-12-24", "bregenzerwald-loipenbericht": "2026-12-24",
+                 "oberreute": "2026-12-24"}
 
 
 class FixtureFetcher:
