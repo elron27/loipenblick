@@ -187,7 +187,15 @@ def test_loipenseite_stand_wetter_und_verlauf_mit_tagen(oeffne):
     kalender = """els => { const r = els.map(e => e.getBoundingClientRect());
       return [r.length, new Set(r.map(x => Math.round(x.left))).size, new Set(r.map(x => Math.round(x.top))).size]; }"""
     assert p.locator(".hist span").evaluate_all(kalender) == [21, 7, 3]  # drei Wochen, je Zeile sieben Tage
-    assert p.locator("#wetter-kurz").bounding_box()["y"] > karte["y"] + karte["height"] - 1
+    # Leiste unter der Karte: Saison unter der Karte, Wetter unter dem Kalender, Felder gleich breit; danach die Anreise
+    saison, wetter = p.locator(".leiste section").first.bounding_box(), p.locator("#wetter-kurz").bounding_box()
+    assert min(saison["y"], wetter["y"]) > karte["y"] + karte["height"] - 1
+    assert abs(saison["x"] - karte["x"]) < 2 and abs(wetter["x"] - verlauf["x"]) < 2
+    for teil in ("#saison", "#wetter-kurz"):
+        breiten = p.locator(f"{teil} .felder > div").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
+        assert breiten and max(breiten) - min(breiten) < 2, teil
+    assert p.locator("#anreise").bounding_box()["y"] > max(saison["y"] + saison["height"], wetter["y"] + wetter["height"]) - 1
+    assert re.match(r"(An \d+ von \d+ Tagen( mit Angabe)? befahrbar|Letzte 21 Tage: keine Angabe)$", p.locator(".verlauf h2").inner_text())
     p.set_viewport_size({"width": 390, "height": 844})
     assert p.locator(".hist span").evaluate_all(kalender) == [21, 7, 3]
 
@@ -284,3 +292,17 @@ def test_beispielwerte_nur_auf_der_testseite(oeffne, basis):  # noqa: F811
     assert p.evaluate("LB.S.demo") is False
     assert p.locator(".demo").count() == 0
     assert oeffne("#/loipen?demo=1").evaluate("LB.S.demo") is True
+
+
+@pytest.mark.req("U6")
+def test_gebuehr_details_kleben_nicht_am_wert(oeffne):
+    p = oeffne("#/gebiet/bayrischzell")
+    p.locator("#gloipen a[data-h^='#/loipe/']").first.click()
+    p.wait_for_selector("#gebuehr")
+    p.evaluate("""() => { const k = document.getElementById('gebuehr');
+      k.innerHTML = '<small>Loipengebühr</small><b>unbekannt</b><button type="button" class="dt gtog">Details</button>'; }""")
+    for breite in (1440, 390):
+        p.set_viewport_size({"width": breite, "height": 844})
+        waagrecht, senkrecht = p.evaluate("""() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#gebuehr b'));
+          const w = r.getBoundingClientRect(), d = document.querySelector('#gebuehr .gtog').getBoundingClientRect(); return [d.left - w.right, d.top - w.bottom]; }""")
+        assert waagrecht >= 8 or senkrecht >= -1, breite  # daneben mit Abstand oder in eigener Zeile

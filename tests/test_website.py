@@ -210,7 +210,7 @@ def test_u5_detaildaten_historie_21_tage_und_quelle(site):
     assert l["historie"][0]["status"] is None  # vor dem ersten Abruf keine Daten, nicht erfunden
     assert l["laenge_km"] and l["quelle"]["url"].startswith("https://www.tegernsee.com")
     js = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert "3 Wochen" in js and "Karte der Loipe" in js and "Navigation" in js
+    assert "histKopf(l.historie)" in js and "Karte der Loipe" in js and "Navigation" in js  # Ueberschrift "An x von 21 Tagen befahrbar"
 
 
 @pytest.mark.req("U14", ak=2)

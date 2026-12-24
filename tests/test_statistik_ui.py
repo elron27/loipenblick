@@ -4,6 +4,8 @@ Echte Daten gibt es im November erst ab dem ersten Abruf; den vollen Winter zeig
 (?demo=1) mit einem erfundenen Winter 2025/26.
 """
 
+import copy
+
 import pytest
 
 from tests.test_website_ui import aktion, basis, browser, seite  # noqa: F401  (Fixtures wiederverwenden)
@@ -62,15 +64,41 @@ def test_u38_rangliste_region_und_gebiet_auswaehlen(seite):
 def test_u19_loipenseite_zeigt_saisonstatistik(seite):
     seite.open("#/gebiet/bayrischzell?demo=1")
     aktion(seite, lambda: seite.locator("#gloipen a[data-h^=\"#/loipe/\"]").first.click())
-    seite.wait_for_selector("#saison-tab")
-    zeile = seite.locator("#saison-tab tbody tr").first.inner_text()
-    assert "2025/26" in zeile and "Tage" in zeile
+    seite.wait_for_selector("#saison .felder")
+    felder = seite.locator("#saison .felder").inner_text()
+    assert all(w in felder for w in ("Winter 2025/26", "befahrbar", "Erster Tag", "Letzter Tag", "Tage mit Daten"))
+    assert seite.locator("#saison-tab").count() == 0  # Tabelle erst, wenn es einen Vorwinter gibt
     seite.open("#/statistik?demo=0")
     seite.wait_for_timeout(500)
     seite.open("#/gebiet/bayrischzell")
     aktion(seite, lambda: seite.locator("#gloipen a[data-h^=\"#/loipe/\"]").first.click())
-    seite.wait_for_selector("#saison .tab, #saison p.fine:not(:empty)")
+    seite.wait_for_selector("#saison .felder, #saison p.fine:not(:empty)")
     assert "2025/26" not in seite.locator("#saison").inner_text()
+
+
+@pytest.mark.req("U19", ak=[1, 3])
+def test_u19_loipenseite_vergleicht_mit_dem_vorwinter(browser, basis):  # noqa: F811
+    ctx = browser.new_context(locale="de-DE", service_workers="block")  # eigener Kontext: ohne Zwischenspeicher der anderen Tests
+    p = ctx.new_page()
+
+    def mit_vorwinter(route):
+        st = route.fetch().json()
+        vor = copy.deepcopy(st["winter"][0])
+        vor["name"], vor["bis"] = "2024/25", vor["ende"]
+        for x in vor["loipen"].values():
+            x["tage"] += 3
+        st["winter"].append(vor)
+        route.fulfill(json=st)
+    p.route("**/statistik/beispiel*.json", mit_vorwinter)
+    p.goto(f"{basis}/#/gebiet/bayrischzell?demo=1")
+    p.locator("#gloipen a[data-h^=\"#/loipe/\"]").first.click()
+    p.wait_for_selector("#saison .felder")
+    felder = p.locator("#saison .felder").inner_text()
+    assert "Winter 2024/25" in felder and "jetzt −3" in felder
+    p.locator("#saison summary").click()
+    zeilen = p.locator("#saison-tab tbody tr").all_inner_texts()
+    assert len(zeilen) == 2 and "−3 zum Vorwinter" in zeilen[0] and "2024/25" in zeilen[1]
+    ctx.close()
 
 
 @pytest.mark.req("U39", ak=[2, 3])
