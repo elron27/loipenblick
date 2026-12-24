@@ -1,0 +1,553 @@
+# Eigene Texte je Gebiet (B17), gezeigt auf der Gebietsseite unter Loipen und Parken.
+#
+# Regeln (Stefan 21.12. und 23.12.2026):
+# - Selbst formuliert, drei bis fuenf Saetze, nichts von anderen Seiten uebernommen. Nur belegte Fakten.
+# - Jeder Text sagt etwas, das nur fuer dieses Gebiet stimmt. Passt er auch woanders, wird er gestrichen.
+# - Keine Preise, Uhrzeiten und Zustaende: die stehen schon auf der Seite und wuerden im Text veralten.
+# - Schneetage nur aus config/schneetage.yaml (Platzhalter {tage}, {min}, {station}, {hoehe}, {winter}).
+# - Keine Texte ueber Gebiete, deren Betreiber abgelehnt hat (erlaubnis: abgelehnt in sources.yaml).
+# - quellen: woher die Fakten stammen, mit Link; stand: Tag der Recherche.
+bayrischzell:
+  text: >-
+    Bayrischzell geht gut ohne Auto: Die Regionalbahn RB 55 fährt aus München ohne Umsteigen hierher, vom Bahnhof sind
+    es etwa zehn Minuten zu Fuß zum Einstieg an der Sportalm. Bei Loipenbetrieb bringt ein kostenloser Skibus weiter
+    nach Geitau, zum Stocker und ins Ursprungtal, wo nah an der Grenze zu Tirol auch die Runde ins Kloo-Ascher-Tal
+    liegt. Zum Üben passen die Hauswies-Runde und die Melkstatt-Runde mit knapp zwei Kilometern, für einen langen Tag
+    die Route 36 mit rund 36 Kilometern. Wer doch mit dem Auto kommt: Das Loipenticket gilt an den Einstiegen auch als
+    Parkticket.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourist-Info Bayrischzell, url: "https://www.bayrischzell.de/langlaufen"}
+  - {name: Bergwelten, url: "https://www.bergwelten.com/t/l/43826"}
+  - {name: Bayerische Regiobahn, url: "https://www.brb.de"}
+kreuth:
+  text: >-
+    Für Kreuth spricht der Schnee: An der Messstation {station} auf {hoehe} m lagen in den letzten {winter} Wintern
+    zwischen Dezember und März im Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten Winter noch an {min}. Ist
+    es unten am Tegernsee grün, lohnt sich deshalb zuerst der Blick auf die Loipe von der Klamm über Bayerwald nach
+    Glashütte, elf Kilometer klassisch und leicht. Zum Skaten gibt es dort hinten nur kurze Stücke, die längere Spur
+    liegt talauswärts zwischen Kreuth und Scharling. An der Klamm und in Wildbad Kreuth hält der Bus direkt am
+    Einstieg.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tegernseer Tal Tourismus, url: "https://www.tegernsee.com/langlaufen"}
+seefeld:
+  text: >-
+    Die Loipen verteilen sich auf ein Hochplateau und reichen von knapp 1.000 m in Scharnitz bis über 1.300 m im
+    Wildmoos und am Möserer See. Fehlt unten der Schnee, sind die oberen Runden oft die bessere Wahl. Beim Aussuchen
+    hilft der Buchstabe im Namen: A-Loipen sind leicht, B-Loipen meist mittel, C-Loipen meist schwer. Der Bahnhof
+    Seefeld liegt am Ostrand des Zentrums an der Strecke München–Garmisch–Innsbruck, und das Loipenticket gilt auch im
+    Bus ins Wildmoos. Wer mit Hund läuft, darf nur auf die A3 im Wildmoos, und zwar mit Leine.
+  stand: 2026-12-23
+  quellen:
+  - {name: Olympiaregion Seefeld, url: "https://www.seefeld.com/en/cross-country-skiing.html"}
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Bahnhof_Seefeld_in_Tirol"}
+hochschwarzwald:
+  text: >-
+    Hochschwarzwald heißt nicht ein Loipengebiet, sondern viele: Thurner, Notschrei, Schauinsland und Feldberg haben
+    ihre eigenen Einstiege. Auf Schnee verlassen kann man sich hier nicht. An der Station {station} auf {hoehe} m
+    lagen im Schnitt der letzten {winter} Winter an {tage} Tagen mindestens 15 cm, im schwächsten Winter an {min}.
+    Also erst den Zustand ansehen und dann den Ort wählen, die Thurnerspur zeigt dazu ein eigenes Kamerabild. Wer
+    lieber eine Strecke als eine Runde läuft, findet den Fernskiwanderweg von Hinterzarten nach Schluchsee: rund 30
+    km, klassisch und schwer.
+  stand: 2026-12-23
+  quellen:
+  - {name: Hochschwarzwald Tourismus, url: "https://www.hochschwarzwald.de/langlauf"}
+  - {name: Thurnerspur, url: "https://www.thurnerspur.de/"}
+ferienland-schwarzwald:
+  text: >-
+    In Schonach beginnt der Fernskiwanderweg zum Belchen: 100 km in 14 Etappen, durch den ganzen Südschwarzwald.
+    Orange Stangen zeigen den Weg, und zwar nur in Richtung Süden, denn für den Gegenverkehr ist er nicht gedacht.
+    Nicht jede Etappe wird mit der Maschine gespurt. Beim Rucksacklauf geht es auf dieser Strecke um die Wette. Für
+    einen normalen Tag reichen die rund 40 km Loipen um Schonach. Sie starten am Loipenhaus Wittenbach, wo es
+    Wachsraum, Umkleiden und Toiletten gibt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Fernskiwanderweg, url: "https://www.fernskiwanderweg.de/"}
+  - {name: Schonach im Schwarzwald, url: "https://www.schonach.de/freizeit+_+aktiv/sport+_+aktiv+-+winter/loipenbeitrag"}
+kniebis-freudenstadt:
+  text: >-
+    Der Kniebis liegt oben auf der Höhe, aber selbst dort schwankt der Winter stark: An der Station auf {hoehe} m
+    lagen im Schnitt an {tage} Tagen mindestens 15 cm Schnee, im schwächsten der letzten {winter} Winter nur an {min}.
+    Für den Feierabend passt das Gebiet gut, denn neben der Nachtloipe sind mehrere Spuren beleuchtet, darunter die
+    leichte Kienberg-Spur. Das andere Ende der Skala ist der Skifernwanderweg nach Herrenwies: 49 km, nur klassisch.
+  stand: 2026-12-23
+  quellen:
+  - {name: Freudenstadt-Loipen, url: "https://www.freudenstadt-loipen.de/"}
+reit-im-winkl:
+  text: >-
+    Drei Stockwerke hat das Loipennetz: das Tal, die Winklmoos-Alm und die Hemmersuppenalm, die beiden Almen auf über
+    1.200 m. Ist es im Ort grün, wird oben oft noch gelaufen. Auf die Winklmoos-Alm kommt man mit der Gondel oder über
+    eine eigene Aufstiegsloipe. Die Nordic-Plus-Runde ist bis zu 50 km lang und nur etwas für sehr Geübte, lässt sich
+    aber abkürzen. Kinder üben im Nordic Park auf der Bärenloipe, die gerade einmal 300 m misst.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourist-Info Reit im Winkl, url: "https://www.reitimwinkl.de/langlaufen"}
+mauth-finsterau:
+  text: >-
+    Hier oben an der tschechischen Grenze hält sich der Schnee besser als in den meisten Mittelgebirgen: In {station}
+    auf {hoehe} m lagen im Schnitt der letzten {winter} Winter an {tage} Tagen mindestens 15 cm, wobei ein schwacher
+    Winter auch nur auf {min} kam. Am höchsten liegt die Haidelloipe mit bis zu 1.143 m. Von Mauth nach Finsterau
+    steigt die Bayerwaldloipe auf knapp 13 km um rund 300 Höhenmeter. Sie wird wie die Dreikönigsloipe nur klassisch
+    gespurt, zum Skaten passt eher die flachere Runde bei Haidmühle.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bayerischer Wald (Loipenmanager), url: "https://module.tourinfra.com/bayerischer-wald/details.php?id=97621"}
+bodenmais:
+  text: >-
+    Gelaufen wird vor allem am Bretterschachten, hoch über dem Ort auf 1.100 bis 1.300 m. Die Höhe zahlt sich aus: An
+    der Station {station} auf {hoehe} m lagen im Schnitt an {tage} Tagen mindestens 15 cm Schnee, im schwächsten der
+    letzten {winter} Winter an {min}. Rund ums Stadion gibt es eine kurze Runde für Einsteiger, die Auerhahn-Loipe und
+    die Chamer-Hütten-Loipe sind mit 14 bis 16 km schon ein halber Tag. Einkehren kann man direkt an der Spur, in der
+    Chamer Hütte und der Berghütte Schareben.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bodenmais Tourismus, url: "https://www.bodenmais.de/langlaufen"}
+zwiesel-eisenstein:
+  text: >-
+    Vier Orte teilen sich dieses Netz: Am Hohenzollern-Skistadion in Bayerisch Eisenstein beginnt eine Runde von gut
+    10 km, in Zwieslerwaldhaus sind die Loipen nach Farben sortiert, und Zwiesel und Frauenau haben beleuchtete Spuren
+    für den Abend. Alles liegt zwischen 600 und 890 m, und das ist die Schwäche: In {station} auf {hoehe} m lagen im
+    Schnitt nur an {tage} Tagen mindestens 15 cm Schnee, im schwächsten der letzten {winter} Winter an keinem. Reicht
+    es hier nicht, liegt der Bretterschachten bei Bodenmais deutlich höher.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bayerischer Wald (Loipenmanager), url: "https://module.tourinfra.com/bayerischer-wald/details.php?id=88307"}
+  - {name: Tourismusverband Ostbayern, url: "https://www.bayerischer-wald.de/urlaub/winterurlaub/langlauf/flutlichtloipen-im-bayerischen-wald"}
+nationalpark-grafenau:
+  text: >-
+    Zwischen Grafenau, Spiegelau und Neuschönau liegen fast alle Loipen auf 650 bis 850 m. Die Ausnahme ist die
+    Höhenloipe bei Waldhäuser: gut 8 km, schwer, bis auf 1.114 m und damit die erste Adresse, wenn unten der Schnee
+    fehlt. Das kommt vor, denn in {station} auf {hoehe} m lagen im Schnitt an {tage} Tagen mindestens 15 cm, im
+    schwächsten Winter an {min}. Lang und ruhig ist der Rundkurs Filzwald mit 13 km, er wird nur klassisch gespurt.
+    Zum Skaten eignen sich die Runden bei Haslach.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bayerischer Wald (Loipenmanager), url: "https://module.tourinfra.com/bayerischer-wald/details.php?id=88238"}
+sankt-englmar:
+  text: >-
+    Das Langlaufzentrum am Hirschenstein betreiben drei Gemeinden zusammen: Sankt Englmar, Schwarzach und Achslach.
+    Die Hirschensteinloipe steigt auf knapp 15 km bis 1.071 m, ähnlich hoch führen die Loipen über Ödwies. Leichter
+    und rund 200 m tiefer ist das Gelände bei Schön und Zottling. Sicher ist der Schnee nicht: An der Station im Ort
+    auf {hoehe} m lagen im Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten der letzten {winter} Winter an
+    keinem einzigen.
+  stand: 2026-12-23
+  quellen:
+  - {name: Gemeinde Sankt Englmar, url: "https://www.sankt-englmar.de/langlauf"}
+  - {name: Bayerischer Wald (Loipenmanager), url: "https://module.tourinfra.com/bayerischer-wald/details.php?id=147079"}
+ochsenkopf:
+  text: >-
+    Zwei Ringe umrunden den Ochsenkopf, mit 1.024 m der zweithöchste Berg im Fichtelgebirge. Der untere ist gut 14 km
+    lang und bleibt auf 745 bis 831 m, der obere misst nur 6 km, liegt aber fast 80 m höher und ist die leichtere
+    Runde. Einsteigen kann man unter anderem am Parkplatz Vogelherd in Bischofsgrün. Unten im Ort, auf {hoehe} m,
+    lagen im Schnitt der letzten {winter} Winter nur an {tage} Tagen mindestens 15 cm Schnee, ein Blick auf den
+    Zustand vor der Fahrt ist also Pflicht.
+  stand: 2026-12-23
+  quellen:
+  - {name: Fichtelgebirge (Loipenmanager), url: "https://module.tourinfra.com/fichtelgebirge/details.php?id=60778"}
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Ochsenkopf_(Fichtelgebirge)"}
+oberstdorf:
+  text: >-
+    Weiter südlich als hier geht Langlaufen in Deutschland nicht: Die Loipe von Faistenoy nach Birgsau führt tief ins
+    Stillachtal. Sportlich wird es am Nordic Zentrum auf den Strecken der Weltmeisterschaft, von denen sich zehn
+    Kilometer beschneien lassen. Das hilft, denn im Tal lagen im Schnitt an {tage} Tagen mindestens 15 cm Schnee, im
+    schwächsten der letzten {winter} Winter an {min}. Als schneesicher gilt die Runde im abgelegenen Rohrmoos. Die
+    meisten Loipen hängen zusammen, sodass man auch vom Quartier aus starten kann.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismus Oberstdorf, url: "https://www.oberstdorf.de/winter/langlaufen/"}
+lenggries:
+  text: >-
+    Direkt am Ort ist Schnee Glückssache: An der Station auf {hoehe} m lagen im Schnitt der letzten {winter} Winter
+    nur an {tage} Tagen mindestens 15 cm. Die Tourist-Info empfiehlt deshalb selbst die Jachenau und das Rißbachtal.
+    Von Hinterriß in die Eng sind es fast 14 km, gespurt wird dort klassisch. Liegt im Tal genug, ist die Loipe über
+    Schlegldorf nach Arzbach die längste, und am Fuß des Braunecks gibt es bei den Gilgenhöfen eine kurze beleuchtete
+    Runde. Hunde dürfen auf keine der Lenggrieser Loipen.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismus Lenggries, url: "https://www.lenggries.de/aktiv/winter/langlauf-skaten"}
+ruhpolding:
+  text: >-
+    Der bessere Schnee liegt nicht im Ort, sondern hinten bei den Seen. An der Station Seehaus auf {hoehe} m lagen im
+    Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten der letzten {winter} Winter an {min}. Genau dort, am
+    Förchensee, beginnt die Drei-Seen-Loipe: 12 km, leicht, mit der Mitterseehütte zum Einkehren. Über das
+    Dürrfeldkreuz ist sie mit den Loipen von Reit im Winkl verbunden, da wird schnell ein ganzer Tag daraus. Der
+    Biathlon-Weltcup läuft auf eigenen Strecken in der Chiemgau Arena.
+  stand: 2026-12-23
+  quellen:
+  - {name: Ruhpolding Tourismus, url: "https://www.ruhpolding.de/langlaufen"}
+  - {name: Chiemgau Tourismus, url: "https://www.chiemsee-chiemgau.info/drei-seen-loipe-1"}
+inzell:
+  text: >-
+    Die Filzenloipe ist die, die man sich merken sollte: gut 4 km klassisch und fast eben durch das Inzeller Moor, vom
+    Parkplatz Schwarzberg an der Roten Traun entlang und wieder zurück. Ähnlich ruhig, aber auch zum Skaten gespurt,
+    ist die Loipe am Falkenstein. Wer mehr will, hängt sich an die Inzell-Runde mit 13 km, sie startet am Badepark und
+    ist als schwer eingestuft. Für den Abend gibt es eine beleuchtete Runde am Campingplatz.
+  stand: 2026-12-23
+  quellen:
+  - {name: Chiemgau Tourismus, url: "https://www.chiemsee-chiemgau.info/inzell-filzenloipe"}
+fischbachau:
+  text: >-
+    Vom Warmfreibad aus zieht sich die längste Loipe durch das Leitzachtal: über Elbach bis Hundham und zurück, gut 17
+    km für klassisch und Skating. Wer nur klassisch läuft, hat mit den beiden Schreiern-Runden zwei kürzere
+    Alternativen. In Hundham und an der Lippmühle liegen Übungsrunden von weniger als einem Kilometer, dort kann man
+    in Ruhe das Bremsen lernen. Reicht der Schnee nicht, lohnt der Blick weiter hinauf im Tal nach Bayrischzell.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourist-Info Fischbachau, url: "https://www.fischbachau.de/langlaufen"}
+bischofswiesen:
+  text: >-
+    Acht Loipen treffen sich am Langlaufzentrum Aschauerweiher, vor sich hat man den Watzmann. Wichtig ist die
+    Stadionrunde: Sie wird beschneit und an einigen Abenden beleuchtet. Ohne Kunstschnee wäre es oft knapp, denn in
+    {station} auf {hoehe} m lagen im Schnitt an {tage} Tagen mindestens 15 cm, im schwächsten der letzten {winter}
+    Winter an keinem. Wer echten Winterwald sucht, fährt weiter zur Scharitzkehl am Obersalzberg, die Höhenloipe dort
+    liegt auf 1.100 m.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bergerlebnis Berchtesgaden, url: "https://www.berchtesgaden.de/touren/langlaufzentrum-aschauerweiher-bischofswiesen"}
+  - {name: Langlaufen in Berchtesgaden, url: "https://www.berchtesgaden.de/winter/langlaufen"}
+tw-oberhof-schneekopf:
+  text: >-
+    Oberhof ist der Ort, an dem man auch ohne Winter auf Ski stehen kann: In der Skisporthalle wird das ganze Jahr auf
+    Schnee gelaufen. Draußen gibt es seit Dezember 2026 eine präparierte Runde von 1,4 km neben den Weltcupstrecken,
+    zwischen Biathlonarena und Fallbachhang. Liegt genug Naturschnee, führt der Rennsteig direkt am Grenzadler vorbei,
+    und die Runde um den Schneekopf ist mit gut 8 km ein ruhiger klassischer Ausflug. Die Parkplätze an der Halle sind
+    deren Gästen vorbehalten.
+  stand: 2026-12-23
+  quellen:
+  - {name: Skisporthalle Oberhof, url: "https://www.oberhof-skisporthalle.de/"}
+  - {name: Tourismusnetzwerk Thüringen, url: "https://thueringen.tourismusnetzwerk.info/2026/12/21/oberhof-oeffnet-die-spur-fuer-langlaufgaeste/"}
+oberwiesenthal:
+  text: >-
+    Ein L oder ein S vor der Nummer macht am Fichtelberg den Unterschied. L steht für Loipen, die bei genug Schnee
+    gespurt werden. S steht für Skiwanderwege, die zwar beschildert sind, aber nur bei großem Andrang eine Spur
+    bekommen, etwa der fast 20 km lange Weg nach Tellerhäuser. Über die Grenze geht es ohne Unterbrechung weiter nach
+    Boží Dar, zusammen kommt das Netz auf rund 150 km. Fehlt der Naturschnee, werden bei Bedarf die Eliteloipen
+    beschneit.
+  stand: 2026-12-23
+  quellen:
+  - {name: Kurort Oberwiesenthal, url: "https://www.oberwiesenthal.de/langlauf/"}
+sl-winterberg:
+  text: >-
+    Winterberg hat zwei Loipengebiete für zwei Stile: Am Kuhlenberg und am Rauhen Busch wird nur klassisch gespurt, am
+    Bremberg laufen auch die Skater. Vom Bahnhof führt ein kurzer Zubringer zum Rauhen Busch, man kann also mit dem
+    Zug kommen. Am nahen Kahlen Asten auf {hoehe} m lagen im Schnitt an {tage} Tagen mindestens 15 cm Schnee, im
+    schwächsten der letzten {winter} Winter an {min}. Das Spuren übernehmen im Sauerland zum großen Teil Ehrenamtliche
+    aus den Skiklubs, dafür ist das Loipenticket da.
+  stand: 2026-12-23
+  quellen:
+  - {name: Wintersport-Arena Sauerland, url: "https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/"}
+sl-westfeld-ohlenbach:
+  text: >-
+    Westfeld ist im Sauerland ein Sonderfall: Das Skilanglaufzentrum verkauft eigene Tickets, die Karte der
+    Wintersport-Arena gilt hier nicht. Dafür gibt es einen Snowpark mit Beschneiung, wenn es in der Umgebung noch grün
+    ist. Bei Naturschnee kommen die Loipen um Westfeld, Ohlenbach und Nordenau dazu, die Hirschberg-Loipe ist mit gut
+    10 km die längste. Sie ist wie die schwere Waldhausloipe nur klassisch gespurt. Skater laufen auf der
+    Lennetal-Loipe und am Höhenrundweg.
+  stand: 2026-12-23
+  quellen:
+  - {name: Skilanglaufzentrum Hochsauerland, url: "https://www.skilanglaufzentrum.de/offnungszeiten-preise/"}
+  - {name: Wintersport-Arena Sauerland, url: "https://www.wintersport-arena.de/nordisch-wandern/loipen-schneit-es-nicht-vom-himmel/"}
+tw-schmiedefeld-suhl:
+  text: >-
+    Mitten durch das Gebiet läuft der Rennsteig-Skiwanderweg, gut 140 km von Ascherbrück bei Ruhla bis Brennersgrün.
+    Hier, am Kamm des Thüringer Waldes, liegt einer seiner schneereicheren Abschnitte: An der Schmücke auf {hoehe} m
+    waren es im Schnitt {tage} Tage mit mindestens 15 cm, in einem schwachen Winter aber auch nur {min}. Gespurt ist
+    der Rennsteig klassisch. Für eine Runde statt einer Strecke bieten sich die Beerbergloipe mit 11 km und das
+    leichte obere Vessertal an.
+  stand: 2026-12-23
+  quellen:
+  - {name: Thüringer Wald (Loipenportal), url: "https://www.loipenportal.de/thueringerwald"}
+  - {name: Regionalverbund Thüringer Wald, url: "https://www.thueringer-wald.com/rennsteig-skiwanderweg"}
+paznaun:
+  text: >-
+    Startpunkt für die hohen Loipen ist der Weiler Wirl am Talende von Galtür. Von dort geht es entweder zum
+    Zeinisjoch auf rund 1.850 m oder steil hinauf zur Bielerhöhe auf über 2.000 m, wo neben dem Silvretta-Stausee
+    flache Runden liegen. Der Aufstieg ist lang und als schwer eingestuft. Gemütlicher sind die Loipen im Talboden bei
+    Mathon und Tschafein, und die Loipe von Galtür nach Wirl wird beschneit. Ohne Auto kommt man mit dem Linienbus vom
+    Bahnhof Landeck-Zams bis nach Wirl.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-silvretta-bielerhoehe"}
+  - {name: Tourismusverband Paznaun, url: "https://www.kappl.com/en/activities/tours/l-10-bielerhoehe-trail_tour_101945221"}
+tannheimer-tal:
+  text: >-
+    Ein breites, fast ebenes Hochtal auf 1.100 m: Darum sind hier so viele Loipen als leicht eingestuft, sogar die 20
+    km lange Runde am Gaichtpass. Schön für einen halben Tag ist der Abstecher zum Vilsalpsee, sportlich die kurze
+    Expertenrunde nur für Skater. In {station} lagen im Schnitt der letzten {winter} Winter an {tage} Tagen mindestens
+    15 cm Schnee, im schwächsten an {min}. In Nesselwängle ist an einigen Abenden eine Loipe beleuchtet. Hunde sind
+    auf den Loipen im ganzen Tal nicht erlaubt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismusverband Tannheimer Tal, url: "https://www.tannheimertal.com/de/erleben/winter/langlaufen"}
+st-johann-in-tirol:
+  text: >-
+    St. Johann, Oberndorf, Kirchdorf und Erpfendorf haben je einen eigenen Einstieg mitten im Ort, und die Loipen
+    hängen zusammen. Unten im Talboden ist es weit und flach, etwa auf der Sonnenloipe mit 13 km. Anstiege findet man
+    erst in Gasteig und im Bichlach. Weil das Tal nur auf rund 660 m liegt, ist die Zeit mit Naturschnee kürzer als in
+    den Hochtälern. Am Koasastadion wird auch abends unter Licht gelaufen. Hunde sind auf den Loipen nicht erlaubt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Kitzbüheler Alpen St. Johann, url: "https://www.kitzbueheler-alpen.com/de/stjo/wi/langlaufen/urlaub.html"}
+leutasch:
+  text: >-
+    Im März gehört die Leutasch dem Ganghoferlauf, nach Angaben der Veranstalter Österreichs größter und ältester
+    Volkslauf. An den übrigen Tagen ist das lange, offene Tal eher etwas für Genießer: Die A9 nach Unterleutasch ist
+    fast 14 km lang und trotzdem leicht. Höhenmeter sammelt man auf der Katzenkopf-Runde, die von 1.112 auf 1.390 m
+    klettert, oder auf der Höhenloipe hinüber ins Wildmoos. Praktisch für Strecken in eine Richtung: Das Loipenticket
+    gilt auf dem ganzen Seefelder Plateau auch im Bus.
+  stand: 2026-12-23
+  quellen:
+  - {name: Olympiaregion Seefeld, url: "https://www.seefeld.com/langlaufen"}
+  - {name: Ganghoferlauf, url: "https://www.ganghoferlauf.at/"}
+pillerseetal:
+  text: >-
+    Im Biathlonstadion von Hochfilzen dürfen Freizeitläufer nicht auf die Strecke. Wer Wettkampfluft will, nimmt
+    stattdessen die Dominik-Landertinger-Loipe, knapp 5 km und schwer, benannt nach dem Biathlon-Weltmeister. Ruhiger
+    ist es rund um St. Ulrich am Pillersee, wo die leichteren Loipen liegen, und an der Weißache bei Fieberbrunn. Am
+    höchsten, auf knapp 1.000 m, liegen die Loipen in Hochfilzen. Abends wird präpariert, dann sind nur die
+    Nachtloipen in Hochfilzen, Waidring und Fieberbrunn frei.
+  stand: 2026-12-23
+  quellen:
+  - {name: Kitzbüheler Alpen Pillerseetal, url: "https://www.kitzbueheler-alpen.com/de/pital/wi/langlaufen/urlaub.html"}
+obertilliach:
+  text: >-
+    Schon ab Mitte November wird hier gelaufen: Für das erste Band von knapp 3 km nutzt das Biathlonzentrum Schnee,
+    der über den Sommer gelagert wurde. Bis Ende November haben Trainingsgruppen Vorrang. Später im Winter wartet die
+    Grenzlandloipe, 23 km durch das obere Gailtal nahe an Italien und mit rund 240 Höhenmetern nichts für den ersten
+    Skitag. Ganz anders ist die Höhenloipe am Golzentipp: Man fährt mit der Bahn hinauf und läuft auf über 2.200 m in
+    der Sonne.
+  stand: 2026-12-23
+  quellen:
+  - {name: Bergbahnen Obertilliach, url: "https://bergbahnen-obertilliach.com/winter/langlaufen"}
+  - {name: Biathlonzentrum Obertilliach, url: "https://www.biathlon-obertilliach.com/"}
+koessen:
+  text: >-
+    Mit 590 m liegt Kössen tief für einen Langlaufort. Darum lagert der Kaiserwinkl Schnee über den Sommer ein und
+    legt damit zwei kurze Loipen an, eine in Kössen und eine in Walchsee. Kommt der Winter, verbindet die
+    Kaiserwinklloipe beide Orte auf 21 km. Zum Anfangen ist die Hochauloipe die richtige, sie ist leicht und hat eine
+    kürzere Variante. Über die Grenze ist es nicht weit nach Reit im Winkl, wo es mit den Almen auch hoch gelegene
+    Loipen gibt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismusverband Kaiserwinkl, url: "https://www.kaiserwinkl.com/de/langlaufen-tirol/koessen-walchsee-schwendt-rettenschoess.html"}
+st-anton:
+  text: >-
+    Abseits der Pisten gibt es zwei sehr verschiedene Loipen. Die eine folgt der Rosanna talauswärts, von St. Anton
+    über St. Jakob, Pettneu und Schnann bis Flirsch, leicht und mit rund 20 km lang genug für einen Tag. Die andere
+    steigt ins Verwall hinein, ein stilles Seitental, bis auf 1.520 m. Dort gibt es unterwegs eine Einkehr. Beide Wege
+    teilen sich Langläufer und Winterwanderer, etwas Rücksicht gehört also dazu. In Pettneu ist an manchen Abenden ein
+    Stück beleuchtet.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismusverband St. Anton am Arlberg, url: "https://www.stantonamarlberg.com/de/service/aktueller-loipenzustand"}
+kitzbuehel:
+  text: >-
+    Am zuverlässigsten ist die Sportloipe am Golfplatz Schwarzsee: Sie wird beschneit und abends beleuchtet. Wer sie
+    mit knapp 6 km zu sportlich findet, läuft nebenan die Runde zwischen Schwarzsee und Seebichl. Sie ist nach Markus
+    Gandler benannt, der 1998 in Nagano olympisches Silber holte. Eine zweite Loipe trägt den Namen der Biathletin
+    Lisa Hauser. Lang und leicht ist die Stadtloipe, die über Aurach bis Jochberg führt, knapp 18 km immer im Tal und
+    damit auf Naturschnee angewiesen.
+  stand: 2026-12-23
+  quellen:
+  - {name: Kitzbühel Tourismus, url: "https://www.kitzbuehel.com/aktivitaeten/langlaufen/"}
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/lisa-hauser-loipe"}
+lechtal:
+  text: >-
+    Eine einzige Loipe prägt das Tal: Die Lechtal-Loipe reiht auf 42 km Dorf an Dorf und ist trotz der Länge als
+    leicht eingestuft. Man muss sie nicht ganz laufen, denn in Bach, Elbigenalp und Holzgau gibt es kurze Runden von
+    zwei bis vier Kilometern. Ein Stück in Holzgau wird beschneit. Stiller und deutlich höher liegt Gramais in einem
+    Seitental, die Rundloipe dort reicht bis 1.353 m und wird nur klassisch gespurt. Zwischen den Dörfern fährt der
+    Bus.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/bacher-feldrunde"}
+  - {name: Lechtal Tourismus, url: "https://www.lechtal.at/"}
+pitztaler-gletscher:
+  text: >-
+    Kaum irgendwo in Tirol beginnt die Saison so früh: Auf dem Gletscher wird schon im Herbst eine Höhenloipe gespurt,
+    gut 2.700 m hoch und nur kurz, allerdings für Gruppen mit Voranmeldung. Im Winter ist der Rifflsee auf knapp 2.270
+    m die schönere Wahl, 5 km oben am See. Unten im Tal gibt es eine kleine Trainingsloipe in Mandarfen und die
+    Talloipe mit gut 21 km. In die Höhe geht es jeweils mit der Bahn, das kostet extra.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismusverband Pitztal, url: "https://www.pitztal.com/en/cross-country-skiing.html"}
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/hoehenloipe-am-pitztaler-gletscher-im-herbst-fuer-gruppen-mit-voranmeldung"}
+walchsee:
+  text: >-
+    Walchsee teilt sich das Netz mit Kössen und hat trotzdem ein eigenes Gesicht: Die Seeloipe führt auf 8 km an den
+    namensgebenden See, die Dorfloipe reicht für eine Stunde mit Kindern. Die Miesbergloipe ist mit 13 km die
+    schwerste. Fehlt der Schnee, bleibt oft die beschneite Runde von gut zwei Kilometern oder die kleine Höhenloipe an
+    der Aschinger Alm, die mit 960 m fast 300 m über dem See liegt und bei der man gleich einkehren kann.
+  stand: 2026-12-23
+  quellen:
+  - {name: Tourismusverband Kaiserwinkl, url: "https://www.kaiserwinkl.com/de/langlaufen-tirol/koessen-walchsee-schwendt-rettenschoess.html"}
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/eb2-hoehenloipe-aschinger-alm"}
+mieming:
+  text: >-
+    Auf diesem sonnigen Plateau über dem Inntal gibt es nur Naturschnee, und der reicht nicht mehr jeden Winter von
+    Dezember bis April. Wer nach einem ordentlichen Schneefall kommt, hat dafür viel Platz. Zuerst lohnt sich Obsteig:
+    Es liegt höher als Mieming, die Loipe über Arzkasten steigt bis 1.163 m, und bei Holzleiten geht es leicht durch
+    die Lärchenwiesen. Rund um Obermieming auf knapp 870 m verschwindet der Schnee meist zuerst. Nicht immer sind alle
+    Runden gespurt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Rucksackträger, url: "https://rucksacktraeger.com/langlaufen-in-obsteig-und-mieming/"}
+  - {name: Tirol Werbung, url: "https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/loipe-gerhardhof-nr-3"}
+ramsau-am-dachstein:
+  text: >-
+    Von 700 bis gut 2.600 m reicht die Auswahl: unten die Kufsteinloipe in Weißenbach, in der Mitte das breite
+    Plateau, ganz oben die Gletscherloipe am Dachstein. Die meisten bleiben auf dem Plateau, wo auch der Weltcup der
+    Nordischen Kombination läuft. Dort lagen auf {hoehe} m im Schnitt an {tage} Tagen mindestens 15 cm Schnee, in
+    einem schwachen Winter aber auch nur an {min}. Ausgewählte Loipen werden dann beschneit. Zum Einstieg passen die
+    Standardloipen, klassisch und schwer sind Rittis- und Rössingloipe.
+  stand: 2026-12-23
+  quellen:
+  - {name: Schladming-Dachstein, url: "https://www.schladming-dachstein.at/de/aktivitaeten/langlaufen"}
+bad-mitterndorf:
+  text: >-
+    Es gibt hier ein Unten und ein Oben. Unten liegen flache Runden wie die um den Ödensee und die Krungl-Loipe, dort
+    lagen auf {hoehe} m im Schnitt an {tage} Tagen mindestens 15 cm Schnee, im schwächsten der letzten {winter} Winter
+    an {min}. Oben auf der Tauplitzalm warten die Lärchwald- und die Sturzhahn-Loipe, wenn es im Tal taut. Hinauf geht
+    es mit dem Bus über die Alpenstraße oder mit dem Sessellift. Vor dem Kauf auf das Ticket achten: Die Fahrt ist nur
+    bei manchen Karten dabei.
+  stand: 2026-12-23
+  quellen:
+  - {name: Ausseerland Salzkammergut, url: "https://www.steiermark.com/loipengebuehren"}
+kleinwalsertal:
+  text: >-
+    Drei Loipen, und jede hat ihren Stil. Die Schwarzwasserloipe von der Au über Egg ins Wäldele ist die schwerste,
+    mit vielen kurzen Anstiegen und nur für klassische Ski. Skater sind auf der Schwendeloipe bei Riezlern besser
+    aufgehoben. Die Steinbockloipe zieht von Mittelberg über Bödmen bis Baad am Talende und ist auf der klassischen
+    Runde leicht. Alle liegen auf 1.050 bis 1.260 m und sind mit dem Walserbus zu erreichen. Das lohnt sich, denn die
+    Parkplätze kosten, die Loipen nicht.
+  stand: 2026-12-23
+  quellen:
+  - {name: Mein Kleinwalsertal, url: "https://mein-kleinwalsertal.at/kleinwalsertal/langlauf/"}
+gastein:
+  text: >-
+    Ob es sich lohnt, entscheidet hier die Höhe. Dorfgastein und Bad Hofgastein liegen auf knapp 850 m, Böckstein
+    schon auf 1.100 m und Sportgastein ganz hinten im Tal auf 1.600 m. Dort oben ist der Schnee am sichersten, und
+    eine Runde wird zusätzlich beschneit. Es ist auch der einzige Teil, in dem man ein Ticket braucht. Ein guter
+    Mittelweg ist die Angertalloipe auf rund 1.200 m, leicht und nur klassisch. In Böckstein gibt es eine eigene Loipe
+    für Läufer mit Hund.
+  stand: 2026-12-23
+  quellen:
+  - {name: Gastein Tourismus, url: "https://www.gastein.com/erlebnisse/sport-natur/langlaufen/"}
+toblach:
+  text: >-
+    In der Nordic Arena läuft man über das Dach: Im Winter wird die Spur oben über das Stadiongebäude gelegt. Die
+    Fisloipen dort sind schwer, auch der Weltcup macht hier Station. Entspannter ist die Strecke durch das
+    Höhlensteintal nach Gemärk, gut 15 km in Richtung Cortina, oder die leichte Runde ums Dorf. Mit dem Zug ist
+    Toblach gut zu erreichen, die Pustertalbahn hält auf 1.210 m unweit vom Eingang des Höhlensteintals.
+  stand: 2026-12-23
+  quellen:
+  - {name: suedtirol.live, url: "https://suedtirol.live/de/geschaeft/langlaufstadion-nordic-arena-toblach-p56914"}
+  - {name: Drei Zinnen Dolomites, url: "https://www.dreizinnen.com/en/activity/05-nordic-arena-fisloipe-saskia_50033"}
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Bahnhof_Toblach"}
+gsies:
+  text: >-
+    Ein ganzes Tal, eine Loipe: Die Gsieser Loipe kommt auf 38 km und gilt trotzdem als leicht. Weil sie in viele
+    Teilstücke gegliedert ist, kann man fast in jedem Dorf ein- und aussteigen, vom Talschluss in St. Magdalena bis
+    hinaus nach Taisten und Welsberg. Am dritten Wochenende im Februar gehört sie dem Gsieser-Tal-Lauf, der größten
+    Wintersportveranstaltung für Hobbyläufer in Südtirol. Wer an dem Wochenende Ruhe sucht, weicht besser auf die
+    Loipen der Drei Zinnen aus, eine Verbindung gibt es.
+  stand: 2026-12-23
+  quellen:
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Gsieser_Tal-Lauf"}
+  - {name: Dolomiti NordicSki, url: "https://www.dolomitinordicski.com/de/regionen/alta-badia/geoeffnete-loipen/2.html"}
+seiser-alm:
+  text: >-
+    Schon der Einstieg liegt auf 1.800 m, und gelaufen wird nur auf Naturschnee. Mit der Seilbahn geht es nach
+    Compatsch, von dort auf einer Verbindungsloipe oder mit dem Almbus nach Ritsch, wo die anderen Runden beginnen.
+    Zum Einlaufen eignen sich Möser und Wolfsbühl, beide leicht. Die Jochloipe ist mit 15 km die längste und schwer.
+    Dasselbe Ticket gilt auch in Gröden, die Seilbahn ist darin aber nicht enthalten. Dafür gibt es eine eigene Karte,
+    die beides abdeckt.
+  stand: 2026-12-23
+  quellen:
+  - {name: Seiser Alm, url: "https://www.seiseralm.it/de/aktiv/winter/langlaufen.html"}
+  - {name: Langlauftickets Seiser Alm, url: "https://www.seiseralm.it/de/aktiv/winter/langlaufen/langlauftickets.html"}
+antholz:
+  text: >-
+    Ganz hinten im Tal liegt das Stadion, in dem 2026 die olympischen Biathlonrennen stattfanden. Die Strecken dort
+    sind anspruchsvoll, wie die Runde mit dem Namen WM 2020. Ruhiger ist die Talloipe, die in Abschnitten von
+    Niederrasen über Oberrasen und Niedertal nach Mittertal führt. Leicht sind der untere Teil zwischen den beiden
+    Rasen und die Sonnenloipe, nach oben hin wird es anspruchsvoller.
+  stand: 2026-12-23
+  quellen:
+  - {name: Wikipedia, url: "https://de.wikipedia.org/wiki/Südtirol_Arena"}
+  - {name: Dolomiti NordicSki, url: "https://www.dolomitinordicski.com/de/regionen/alta-badia/geoeffnete-loipen/2.html"}
+lavaze:
+  text: >-
+    Der Lavazèpass ist eine Hochebene auf gut 1.800 m zwischen Eggental und Fleimstal, mit Blick auf Latemar und
+    Rosengarten. Oben gibt es alles für einen Tag: Parkplatz, Umkleiden mit Duschen, Verleih und Skischule. Einige
+    Kilometer lassen sich beschneien. Die Touren zur Auerleger und zur Lieg Alm sind 11 bis 13 km lang und
+    mittelschwer, kürzer und leicht ist die große Campiol-Runde. Eine zweite Ecke ist das Jochgrimm mit seinen
+    Panoramaloipen, die als schwer eingestuft sind.
+  stand: 2026-12-23
+  quellen:
+  - {name: Langlaufzentrum Lavazè, url: "https://lavaze.com/de/preise-angebote"}
+davos:
+  text: >-
+    Mehr Verlass geht kaum: Auf {hoehe} m lagen von Dezember bis März im Schnitt an {tage} von 121 Tagen mindestens 15
+    cm Schnee, selbst im schwächsten der letzten {winter} Winter an {min}. Die schönsten Loipen ziehen in die
+    Seitentäler. Der Sertiger Klassiker steigt bis 1.864 m und wird nur klassisch gespurt, ins Dischmatal führt ein
+    ruhigerer Anstieg. Flach ist es im Haupttal, und wer mit Hund kommt, darf auf fünf eigene Trails. Sportlich und
+    beschneit ist die Weltcup-Strecke.
+  stand: 2026-12-23
+  quellen:
+  - {name: Destination Davos Klosters, url: "https://www.davos.ch/en/activities/snowsports/cross-country-skiing"}
+obergoms:
+  text: >-
+    Im Goms läuft man in eine Richtung und fährt mit dem Zug zurück: Die Matterhorn-Gotthard-Bahn hält in den Dörfern
+    und ist im Loipenticket enthalten. Die Rottenloipe folgt der jungen Rhone 26 km weit, leicht und mit wenig
+    Gefälle, die Hangloipe darüber hat mehr Auf und Ab. Schnee ist selten ein Thema, in {station} auf {hoehe} m lagen
+    im Schnitt an {tage} von 121 Tagen mindestens 15 cm. Am letzten Februarwochenende ist Gommerlauf, dann wird es
+    voll.
+  stand: 2026-12-23
+  quellen:
+  - {name: Obergoms Tourismus, url: "https://www.obergoms.ch/langlauf"}
+  - {name: Goms Tourismus, url: "https://www.goms.ch/en/cross-country-skiing/prices-and-points-of-sale"}
+oberengadin-seen:
+  text: >-
+    Sind die Seen zugefroren, läuft man zwischen Maloja und Silvaplana mitten über das Eis. Dieselbe Spur nimmt am
+    zweiten Sonntag im März der Engadin Skimarathon, 42 km von Maloja bis S-chanf. An Tagen mit viel Wind auf den Seen
+    ist das Fextal bei Sils die bessere Wahl: Der Anstieg nach Fex Platta ist schwer, danach geht es weiter bis auf
+    2.079 m unter den Gletscher. Leicht bleibt die Rundloipe bei Isola. Alle Loipen liegen auf rund 1.800 m oder
+    höher.
+  stand: 2026-12-23
+  quellen:
+  - {name: Engadin Tourismus, url: "https://www.engadin.ch/de/langlauf/"}
+  - {name: Engadin Skimarathon, url: "https://www.engadin-skimarathon.ch/"}
+pontresina:
+  text: >-
+    Zwei Loipen führen von Pontresina aus zu den Gletschern. Ins Val Roseg steigt die Spur stetig bis zum Restaurant
+    auf 2.005 m, links und rechts stehen Dreitausender. Nach Morteratsch ist es zuerst leicht, das letzte Stück bis
+    auf 2.139 m dagegen schwer. Auf über 2.000 m liegt auch die Runde an der Talstation der Diavolezza. Ende November
+    beginnt die Saison meist auf der beschneiten Loipe Cuntschet. Bei genug Schnee ist der Ort in beide Richtungen mit
+    der Marathonstrecke verbunden.
+  stand: 2026-12-23
+  quellen:
+  - {name: Pontresina Tourismus, url: "https://www.pontresina.ch/langlauf"}
+andermatt-sedrun:
+  text: >-
+    Das Urserntal hat einen langen, flachen Talboden, und die Loipe nutzt ihn ganz: von Andermatt über Hospental und
+    Zumdorf bis Realp. Schnee gibt es reichlich, auf {hoehe} m lagen im Schnitt an {tage} von 121 Tagen mindestens 15
+    cm, im schwächsten der letzten {winter} Winter an {min}. Umziehen und duschen kann man in Andermatt, Zumdorf und
+    Realp, dort ist abends auch ein Stück beleuchtet. Sedrun liegt jenseits des Oberalppasses und hat eine eigene
+    Runde und ein eigenes Ticket.
+  stand: 2026-12-23
+  quellen:
+  - {name: Ferienregion Andermatt, url: "https://www.andermatt.ch/langlauf"}
+  - {name: Nordic Surselva, url: "https://www.nordic-surselva.ch/"}
+arosa-lenzerheide:
+  text: >-
+    Die Bergbahnen verbinden beide Orte, für Langläufer sind es zwei Gebiete. Arosa liegt am Ende eines langen Tals,
+    dort lagen auf {hoehe} m im Schnitt an {tage} von 121 Tagen mindestens 15 cm Schnee. Gelaufen wird an der Isel,
+    zur Prätschalp und zur Ochsenalp. Auf der Lenzerheide steigt man in Parpan, Valbella oder Lantsch ein, hin kommt
+    man auch mit dem Sportbus. Von Parpan nach Mittelberg ist es leicht, in Lantsch gibt es Wettkampfstrecken und eine
+    Nachtloipe.
+  stand: 2026-12-23
+  quellen:
+  - {name: Arosa Lenzerheide, url: "https://www.arosalenzerheide.swiss/en/Lenzerheide/Winter/Cross-country-skiing"}
+  - {name: Schweiz Tourismus, url: "https://snow.myswitzerland.com/schneebericht/arosa-lenzerheide-66/"}
