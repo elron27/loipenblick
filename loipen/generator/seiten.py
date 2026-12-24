@@ -356,7 +356,7 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                     "text": eigener_text(texte.get(g["slug"]), (schneetage.get("gebiete") or {}).get(g["slug"])),
                     "themen": [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()
                                if g["slug"] in t["gebiete"]],
-                    "gebuehr": g.get("loipengebuehr") or {},
+                    "gebuehr": {**(g.get("loipengebuehr") or {}), "paesse": ansicht.gebuehr_info(g)["paesse"]},
                 },
                 "jsonld": [x for x in (
                     _krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"), (g["name"], gp)]),

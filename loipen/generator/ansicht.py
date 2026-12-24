@@ -161,7 +161,8 @@ def gebuehr_info(g: dict) -> dict:
     return {"wort": gb.get("wort") or ("unbekannt" if e is None else "nein" if e == 0 else "ja"),
             "kurz": gb.get("kurz") or ("" if e is None else "kostenlos" if e == 0 else f"{zahl(e, 2 if e % 1 else 0)} € pro Tag"),
             "text": gb.get("text") or "", "url": gb.get("url") or "",
-            "geprueft": datum(gb["geprueft_am"]) if gb.get("geprueft_am") else ""}
+            "geprueft": datum(gb["geprueft_am"]) if gb.get("geprueft_am") else "",
+            "paesse": [{**x, "geprueft": datum(x["geprueft_am"])} for x in g.get("langlaufpaesse") or []]}
 
 
 def anreise(l: dict, g: dict) -> dict:
