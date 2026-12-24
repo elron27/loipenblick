@@ -57,9 +57,9 @@ def test_p85_zustand_immer_unbekannt_mit_herkunft():
 
 
 @pytest.mark.req("P85", ak=3)
-def test_p85_nur_test_und_kein_netz_an_einer_bekannten_loipe():
+def test_p85_oeffentlich_mit_lizenzhinweis_und_kein_netz_an_einer_bekannten_loipe():
     q = quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and "ODbL" in q["nutzung"]["hinweis"]
+    assert q["nutzung"]["erlaubnis"] == "ausstehend" and "ODbL" in q["nutzung"]["hinweis"]
     eigene = {n["slug"] for n in netze()}
     strecken = osmstrecke.lade(CONFIG_DIR)
     punkte = [(g["lat"], g["lon"], g["slug"]) for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]

@@ -34,7 +34,7 @@ KOPF = """  - key: osm-lage-alpen
     base_url: https://www.openstreetmap.org
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
               hinweis: "OSM-Auszug 24.12.2026 (ODbL, © OpenStreetMap-Mitwirkende), kein Abruf"}
     zeitplan:
       saison_uhrzeiten: [7]

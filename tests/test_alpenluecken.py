@@ -306,12 +306,12 @@ def test_p29_neun_orte_ergaenzt():
 @pytest.mark.req("P82", ak=5)
 @pytest.mark.req("P83", ak=2)
 @pytest.mark.req("P84", ak=2)
-def test_neue_quellen_nur_test_mit_beleg_regel_und_kontaktliste():
+def test_neue_quellen_ausstehend_mit_beleg_regel_und_kontaktliste():
     kontakte = (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
     belegt = set()
     for key in NEU:
         q = quelle(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["robots"] == "erlaubt", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["nutzung"]["robots"] == "erlaubt", key
         assert q["base_url"].split("//www.")[1].split("/")[0] in kontakte, key
         if q["config"]["offen_beleg"] == "quelle_belegt":
             belegt.add(key)
