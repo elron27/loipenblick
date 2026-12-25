@@ -10943,7 +10943,7 @@ gebiete:
   region: ostallgaeu
   lat: 47.836
   lon: 10.420
-  tourist_url: http://www.langlauf-oberguenzburg.de
+  tourist_url: https://www.oberguenzburg.de/
   wetterstation:
     id: '03689'
     name: Untrasried-Maneberg
@@ -11075,7 +11075,7 @@ gebiete:
   region: oberallgaeu
   lat: 47.766
   lon: 10.40
-  tourist_url: http://www.ssv-wildpoldsried.de/index.php?plink=loipenstatus-und-plan
+  tourist_url: https://www.wildpoldsried.de/
   wetterstation:
     id: '05169'
     name: Kraftisried

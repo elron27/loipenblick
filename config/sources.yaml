@@ -3659,6 +3659,13 @@ quellen:
         - /wintersportbericht/detail/buehler-loipe/
         - /wintersportbericht/detail/kalvarienbergloipe/
         - /wintersportbericht/detail/hinterhaselbachloipe/
+        - /wintersportbericht/detail/schwandrunde/
+        - /wintersportbericht/detail/traumrunde/
+        - /wintersportbericht/detail/trainingsrunde/
+        - /wintersportbericht/detail/talrunde-leicht/
+        - /wintersportbericht/detail/talrunde-schwer/
+        - /wintersportbericht/detail/obere-moosrunde/
+        - /wintersportbericht/detail/untere-moosrunde/
       default_gebiet: immenstadt
 
   # Westallgaeu (P97, 25.12.2026): Loipenseiten von westallgaeu.de. Scheidegg, Oberreute, Isny (mit Maierhoefen) und Argenbuehl haben
@@ -3859,7 +3866,7 @@ quellen:
     rang: 4
     strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt sechs Loipen; ihr Wintersportbericht meldet nur Lifte; nicht angefragt"}
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt sechs Loipen; ihr Wintersportbericht meldet nur Lifte, den Zustand liefert wintersportbericht-oberallgaeu; nicht angefragt"}
     config:
       offen_beleg: pflicht
       default_gebiet: missen-wilhams
@@ -3878,7 +3885,7 @@ quellen:
     rang: 4
     strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Tourenseiten nennen Laenge und Schwierigkeit, der Zustand kommt nur aus einem Browser-Widget; nicht angefragt"}
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Tourenseiten nennen Laenge und Schwierigkeit, der Zustand steht dort nur in einem Browser-Widget (zwei Loipen ueber wintersportbericht-oberallgaeu); nicht angefragt"}
     config:
       offen_beleg: pflicht
       default_gebiet: rettenberg
@@ -3896,7 +3903,7 @@ quellen:
     rang: 4
     strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Drei Loipen mit Laenge auf der Seite; der Zustand kommt nur aus einem Browser-Widget; nicht angefragt"}
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Drei Loipen mit Laenge auf der Seite, der Zustand steht dort nur in einem Browser-Widget (zwei ueber wintersportbericht-oberallgaeu); nicht angefragt"}
     config:
       offen_beleg: pflicht
       default_gebiet: bad-hindelang
@@ -3951,3 +3958,43 @@ quellen:
       default_gebiet: heimenkirch
       loipen:
         - {key: wolfertshofen, name: "Loipen Wolfertshofen", technik: unbekannt, hinweis: "Für Einsteiger und Hobbylangläufer laut Markt Heimenkirch, Karten im Rathaus. Zustand nennt der Betreiber nicht.", url: "https://www.heimenkirch.de/de/leben-wohnen-und-freizeit/sport-freizeiteinrichtungen/langlauf"}
+
+  # P99 (25.12.2026): Der Wintersportbericht von Oy-Mittelberg fuehrt auch Loipen anderer Orte im Oberallgaeu, die ihren Zustand auf
+  # der eigenen Seite nur im Browser-Widget zeigen. Jeder Ort pflegt seine Eintraege selbst.
+  - key: wintersportbericht-oberallgaeu
+    adapter: eo_detail
+    name: Wintersportbericht Oberallgäu (Oy-Mittelberg Tourismus)
+    base_url: https://www.oy-mittelberg.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Detailseiten; gelesen wird nur das HTML der Seite, nicht die Schnittstelle des Anbieters; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten:
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/dorfloipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/stixner-loipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/trettenbachloipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/tuffenmoosrunde/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/thaler-hoehe-loipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/hochmoorrunde-oberjoch/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/vorsaessrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/wiesenrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/ostrachloipe/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/schwandenrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sportplatzrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/emmereiser-moos-loipe/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/moosloipe/, gebiet: burgberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/wm-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/kalzhofer-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/huendle-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/konstanzer-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/weissachtal-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/schwarzenbach-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/traumrunde-hochstraess/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-gunzesried/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-gunzesried-saege/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-rehmadmoos/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sonnenloipe/, gebiet: sonthofen}
+      default_gebiet: missen-wilhams

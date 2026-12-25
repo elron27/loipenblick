@@ -5,7 +5,6 @@ tests/fixtures/<quelle>/2026-12-25, der Befund je Seite steht an der Leseregel. 
 Seite desselben Betreibers nennt, stehen in config/stammdaten/allgaeu.yaml.
 """
 
-import html
 import json
 import re
 from datetime import timedelta
@@ -207,13 +206,24 @@ def _flutlicht(poi: dict, st: dict) -> bool | None:
     return True if st.get("floodlightFrom") else None
 
 
+_ORT_IM_TITEL = re.compile(r"\s+(?:-\s+(?:Immenstadt|Burgberg|Sonthofen)\b|in Kranzegg/).*$")  # der Ort steht schon im Gebiet
+
+
+def _json_im_html(seite: str) -> str:
+    """Anfuehrungszeichen in Beschreibungen stehen als &quot; im HTML; ohne Rueckstrich zerbricht das JSON beim Lesen (Gunzesried)."""
+    return re.sub(r"(?<!\\)&quot;", r"\\&quot;", seite)
+
+
 def lese_eo_detail(sel: Selector, url: str) -> Bericht:
     """stadt-immenstadt.de und oy-mittelberg.de, Detailseite je Loipe: dasselbe eo-POI-Objekt wie in Pfronten (eopoi.py) steht
-    schon im HTML (div.eopoi-dv-widget-initial-data). Der Schluessel der Schnittstelle in der Seite wird nicht benutzt."""
+    schon im HTML (div.eopoi-dv-widget-initial-data). Der Schluessel der Schnittstelle in der Seite wird nicht benutzt.
+    Stand ist bei "geschlossen" die letzte Spur oder, wenn neuer, die letzte Aenderung des Eintrags durch den Ort (updatedAt), damit
+    die Regel fuer ein "geschlossen" vom letzten Winter greift (D19 AK 14). Sonst zaehlt nur die Spur: updatedAt aendert sich auch,
+    wenn der Ort nur den Text bearbeitet, und belegt kein "offen"."""
     b = Bericht()
     for roh in sel.css("div.eopoi-dv-widget-initial-data::text").getall():
         try:
-            poi = json.loads(html.unescape(roh.strip()))
+            poi = json.loads(roh)
         except ValueError:
             continue
         st = poi.get("state") if isinstance(poi, dict) else None
@@ -221,8 +231,10 @@ def lese_eo_detail(sel: Selector, url: str) -> Bericht:
             continue
         geo = poi.get("geo") or {}
         stufe = SCHWIERIGKEIT.get("difficult" if st.get("difficulty") == "hard" else st.get("difficulty") or "")
-        b.zeilen.append(Zeile(re.split(r"\s+-\s+Immenstadt", poi["title"])[0].strip(), key=poi.get("slug"), zustand=st.get("state") or "-",
-                              stand=_zeitpunkt(st.get("lastDateGroomed")), stand_ist_spurung=True,
+        spur, geaendert = _zeitpunkt(st.get("lastDateGroomed")), _zeitpunkt(poi.get("updatedAt"))
+        stand = max((t for t in (spur, geaendert) if t), default=None) if st.get("state") == "closed" else spur
+        b.zeilen.append(Zeile(_ORT_IM_TITEL.sub("", poi["title"]).strip(), key=poi.get("slug"), zustand=st.get("state") or "-",
+                              stand=stand, stand_ist_spurung=stand is not None and stand == spur,
                               technik=TECHNIK.get(st["trackType"].lower(), Technik.UNBEKANNT), schwierigkeit=stufe.value if stufe else "",
                               laenge_km=round(st["length"] / 1000, 1) if st.get("length") else None,
                               nachtloipe=_flutlicht(poi, st),
@@ -329,6 +341,6 @@ ALLGAEU_SEITEN = {
     "kaufbeuren": GemeindeseitenAdapter(lese_tablepress, stand_pflicht=True), "stoettwang": GemeindeseitenAdapter(lese_tablepress),
     "oberguenzburg": GemeindeseitenAdapter(lese_eschenloh, stand_pflicht=True), "eggenthal": GemeindeseitenAdapter(lese_eggenthal, stand_pflicht=True),
     "nesselwang": GemeindeseitenAdapter(lese_nesselwang), "wildpoldsried": GemeindeseitenAdapter(lese_wildpoldsried),
-    "dietmannsried": GemeindeseitenAdapter(lese_dietmannsried), "eo_detail": GemeindeseitenAdapter(lese_eo_detail),
+    "dietmannsried": GemeindeseitenAdapter(lese_dietmannsried), "eo_detail": GemeindeseitenAdapter(lese_eo_detail, vorab=_json_im_html),
     "westallgaeu": GemeindeseitenAdapter(lese_westallgaeu),
 }

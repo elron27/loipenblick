@@ -162,10 +162,12 @@ Leser = Callable[[Selector, str], Bericht]
 
 
 class GemeindeseitenAdapter:
-    """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung."""
+    """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung.
+    vorab: aendert den Quelltext, bevor er zerlegt wird."""
 
-    def __init__(self, leser: Leser, stand_pflicht: bool = False):
+    def __init__(self, leser: Leser, stand_pflicht: bool = False, vorab: Callable[[str], str] | None = None):
         self.leser = leser
+        self.vorab = vorab or (lambda seite: seite)
         self.stand_pflicht = stand_pflicht
 
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
@@ -181,7 +183,7 @@ class GemeindeseitenAdapter:
                 continue
             gelesen.add(url)
             try:
-                bericht = self.leser(Selector(fetcher.get(url)), url)
+                bericht = self.leser(Selector(self.vorab(fetcher.get(url))), url)
             except HttpFehler as e:
                 if len(config["seiten"]) == 1 and not folge:
                     raise  # die einzige Seite fehlt: der Lauf gilt als fehlgeschlagen

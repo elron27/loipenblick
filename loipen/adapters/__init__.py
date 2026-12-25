@@ -110,7 +110,7 @@ ADAPTERS: dict[str, Adapter] = {
     "lammertal": LammertalAdapter(), "rauris": RaurisAdapter(), "oberoesterreich": OberoesterreichAdapter(),
     # P86-P90 (24.12.2026): Gemeinde- und Vereinsseiten mit Loipenbericht, nur Test
     **GEMEINDESEITEN,
-    # P95-P97 (25.12.2026): Vereins- und Gemeindeseiten im Allgaeu, nur Test
+    # P95-P97 (25.12.2026): Vereins- und Gemeindeseiten im Allgaeu
     **ALLGAEU_SEITEN,
     **NETZSEITEN,
 }

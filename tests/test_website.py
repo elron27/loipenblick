@@ -187,7 +187,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "trentino-bollettino", "malosco", "ahrntal", "bedretto", "campra", "vallee-de-joux", "gonten", "le-cret", "finsterwald", "evolene",
         "grimmialp", "taesch", "lech", "gnadenalm",  # P92-P94
         "kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried", "oy-mittelberg",
-        "immenstadt-stadt", "westallgaeu",  # P95-P97
+        "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu",  # P95-P97, P99
         "ostallgaeu", "lechbruck-gemeinde", "goerisried", "wald-allgaeu", "aitrang", "buchenberg", "haldenwang", "altusried", "weitnau",
         "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch"}  # P98
 

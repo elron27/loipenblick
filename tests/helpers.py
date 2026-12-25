@@ -35,7 +35,7 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                                   "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24"),
                  # P95-P97 (25.12.2026): Loipenberichte im Allgaeu (Ausschnitte der Seiten)
                  **dict.fromkeys(("kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried",
-                                  "oy-mittelberg", "immenstadt-stadt", "westallgaeu"), "2026-12-25")}
+                                  "oy-mittelberg", "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu"), "2026-12-25")}
 
 
 class FixtureFetcher:
