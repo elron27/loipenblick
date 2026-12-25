@@ -286,6 +286,8 @@ def erzeuge(
                 krumen.append((s["werte"]["region"]["name"], s["pfad"]))
             elif s["vorlage"] == "thema.html.j2":
                 krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["werte"]["t"]["name"], s["pfad"])]
+            elif s["vorlage"] == "ohne-status.html.j2":
+                krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["h1"], s["pfad"])]
             elif s["vorlage"] == "entdecken.html.j2":
                 krumen = [krumen[0], (s["h1"], s["pfad"])]
             elif s["vorlage"] == "loipe.html.j2":
@@ -308,7 +310,7 @@ def erzeuge(
             titel=s["h1"], kopf_titel=s["titel"], beschreibung=s["beschreibung"], inhalt=inhalt, stand=stand,
             oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(TESTBAND), krumen_html=krumen_html,
             robots=None if s["index"] else "noindex, follow", seitenart="einzelseite",
-            voll=s["vorlage"] in ("thema.html.j2", "entdecken.html.j2"),
+            voll=s["vorlage"] in ("thema.html.j2", "entdecken.html.j2", "ohne-status.html.j2"),
             canonical=f"{basis}/{s['pfad']}" if basis and s["index"] else None,
             jsonld=[Markup(j) for j in s["jsonld"]])
         schreibe(s["pfad"] + "index.html", html)

@@ -206,7 +206,7 @@ def _flutlicht(poi: dict, st: dict) -> bool | None:
     return True if st.get("floodlightFrom") else None
 
 
-_ORT_IM_TITEL = re.compile(r"\s+(?:-\s+(?:Immenstadt|Burgberg|Sonthofen)\b|in Kranzegg/).*$")  # der Ort steht schon im Gebiet
+_ORT_IM_TITEL = re.compile(r"\s+(?:-\s+(?:Immenstadt|Burgberg|Sonthofen)\b|in Kranzegg/|\(Rettenberg\)).*$")  # der Ort steht schon im Gebiet
 
 
 def _json_im_html(seite: str) -> str:
