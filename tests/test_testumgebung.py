@@ -88,7 +88,7 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
     assert session.scalar(select(func.count()).select_from(Loipe)) == 253 + 75 + 26 + 9 + 7 + 4 + 701 + 71 + 5 + 6 + 21 + 49 + 21 + 23 + 118 + 190 \
         + 27 + 15 + 2 + 8 + 1 \
         + 75 \
-        + 242 \
+        + 246 \
         + 108 + 36 + 39 + 15 + 42 + 42 + 340 + 15 + 6 + 89 \
         + 7 + 6 + 10 + 12 \
         + 6 + 14 + 11 + 11 + 10 + 20 \

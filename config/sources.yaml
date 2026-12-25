@@ -1976,7 +1976,7 @@ quellen:
       default_gebiet: schliersee
       # Nur Orte ohne bessere eigene Quelle (Tegernsee, Bayrischzell, Fischbachau, Oberstdorf fehlen mit Absicht)
       # Seite schwarzwald (12.12.2026, Hochschwarzwald-Thread): Suedschwarzwald mit 194 Loipen; Orte ausserhalb der drei
-      # Gebiete (Waldkirch-Kandel, Hohtann-Belchen u. a.) fehlen mit Absicht, sie haben keine eigene Gebietszuordnung.
+      # Gebiete (Hohtann-Belchen, eigene Quelle) fehlen mit Absicht; Waldkirch-Kandel und Zeller Bergland seit 25.12.2026 mit eigenem Gebiet.
       gebiet_map:
         Titisee-Neustadt: hochschwarzwald
         Bernau: hochschwarzwald
@@ -2005,6 +2005,8 @@ quellen:
         Höchenschwand: suedschwarzwald
         Ibach: suedschwarzwald
         Rothauser Land: suedschwarzwald
+        Waldkirch-Kandel: waldkirch-kandel
+        Zeller Bergland - Fröhnd: zeller-bergland-froehnd
         Lipple-Kreuzweg: suedschwarzwald
         Schliersee: schliersee
         Immenstadt: immenstadt

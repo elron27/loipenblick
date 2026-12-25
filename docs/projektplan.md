@@ -398,6 +398,7 @@ Ausführlich mit Loipen-IDs und Screenshots: Projektdatei `seitenpruefung/befund
 
 ## 5. Erledigt
 
+- [x] 25.12. Schwarzwald (Thread „Baue den Schwarzwald aus (Benedikt)“): Loipenportal-Seite /schwarzwald hatte 4 Loipen ohne Gebiet (Waldkirch-Kandel 2, Zeller Bergland-Fröhnd 2); eigene Gebiete angelegt, Zuordnung ergänzt, Test P48 AK 7. Alle derzeit „geschlossen“ (nur Testseite wie die Quelle). Lage und Wetterstation der zwei Gebiete sind gerundete Näherungen. Übrige Lücken im Nordschwarzwald (Kaltenbronn, Hundseck, Mehliskopf, Enzklösterle) haben keine Quelle mit Zustand im Loipenportal, bleiben offen. Wer: `Claude`.
 - [x] 25.12. Altenberg geprüft ([Thread „Nimm die Loipen Altenberg auf (Theresa)“](https://claude.ai/code/project/chan_01DKFdFAarXDXNkyNmJP3vGy?thread=cmsg_01DKFdFAarXDXNkyNmJP3vGyTvCfQX7aZjARvc4bMYJ7Cc)): 16 Strecken mit Zustand auf der Seite, automatischer Abruf durch Anubis blockiert, deshalb kein Parser; Entscheidung siehe „Entscheidungen“. Kein Code geändert.
 - [x] 25.12. Live-Pruefung: Bedretto liest „PISTA MOMENTANEAMENTE CHIUSA“ als geschlossen; gezielter Probelauf (Eingabe „quelle“) nimmt mehrere Quellen mit Komma und lässt das Wetter weg
 - [x] 25.12. Nutzerhinweise werden alle 3 Tage ausgewertet (Stefan 25.12.): geplanter Lauf „Nutzerhinweise Loipenblick auswerten“, erster Lauf 28.12. Er prüft öffentliche Meldungen beim Betreiber und trägt nur mit Beleg ein; Hinweise aus „Angabe falsch? Melden“ sind passwortgeschützt und bleiben bei Stefan.

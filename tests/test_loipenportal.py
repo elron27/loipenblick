@@ -36,7 +36,8 @@ def test_p48_nur_luecken_orte_und_alle_zugeordnet():
     for d in e.loipen:
         nach.setdefault(d.gebiet_slug, []).append(d)
     assert set(nach) == {"schliersee", "immenstadt", "sonthofen", "blaichach", "oberstaufen",
-                         "hochschwarzwald", "ferienland-schwarzwald", "suedschwarzwald"}  # Schwarzwald: 12.12.2026
+                         "hochschwarzwald", "ferienland-schwarzwald", "suedschwarzwald",
+                         "waldkirch-kandel", "zeller-bergland-froehnd"}  # Schwarzwald: 12.12.2026, Kandel/Froehnd 25.12.2026
     assert (len(nach["schliersee"]), len(nach["immenstadt"]), len(nach["sonthofen"]),
             len(nach["blaichach"]), len(nach["oberstaufen"])) == (6, 18, 17, 4, 13)
     gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
@@ -115,6 +116,18 @@ def test_p48_suedschwarzwald_ohne_erfundenen_zustand():
     assert {"ferienland-schwarzwald", "suedschwarzwald"} <= gebiete
 
 
+@pytest.mark.req("P48", ak=7)
+def test_p48_kandel_und_froehnd_haben_eigene_gebiete():
+    """Schnappschuss 12.12.2026: Waldkirch-Kandel (2 Loipen) und Zeller Bergland-Froehnd (2) kamen vorher nicht vor."""
+    e = lauf()
+    neu = {d.name: d.gebiet_slug for d in e.loipen if d.gebiet_slug in ("waldkirch-kandel", "zeller-bergland-froehnd")}
+    assert len(neu) == 4
+    assert set(neu.values()) == {"waldkirch-kandel", "zeller-bergland-froehnd"}
+    assert not any(d.status == Status.OFFEN for d in e.loipen if d.gebiet_slug in neu.values())
+    gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    assert {"waldkirch-kandel", "zeller-bergland-froehnd"} <= gebiete
+
+
 def _km(verlauf) -> float:
     import math
     return sum(math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * math.cos(math.radians(a[0])))
@@ -148,7 +161,7 @@ def test_p48_schwierigkeit_aus_dem_technik_symbol_und_licht_aus_dem_infotext():
     """Echte Schnappschuesse, kein Mock. Verbindungen und Fernloipen haben im Portal keine Schwierigkeit."""
     e = lauf()
     zahl = {s: sum(1 for d in e.loipen if d.schwierigkeit == s) for s in Schwierigkeit}
-    assert zahl == {Schwierigkeit.LEICHT: 67, Schwierigkeit.MITTEL: 73, Schwierigkeit.SCHWER: 65, Schwierigkeit.UNBEKANNT: 37}
+    assert zahl == {Schwierigkeit.LEICHT: 69, Schwierigkeit.MITTEL: 74, Schwierigkeit.SCHWER: 66, Schwierigkeit.UNBEKANNT: 37}
     kalzhofen = next(d for d in e.loipen if d.name == "Kalzhofer-Loipe")
     assert kalzhofen.nachtloipe is True  # "Während der Abendstunden täglich beleuchtet"
     assert all(d.nachtloipe is not False for d in e.loipen)  # Schweigen ist kein "nein"
