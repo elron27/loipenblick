@@ -1,0 +1,23 @@
+# Winterlandschaften der Themenseiten (B17 AK 13). scripts/landschaft.py berechnet daraus die Bilder unter
+# loipen/generator/static/bilder/, der Generator nimmt Gebiet und Blickrichtung fuer die Bildunterschrift.
+# Ein Bild erscheint nur, solange sein Gebiet oeffentlich gezeigt wird.
+#
+# richtung: Blick in Grad (0 = Norden) · abstand, hoehe, ziel: Meter bis zur Mitte der Loipen, darueber und Blickziel
+# winkel: Bildwinkel in Grad · mitte: Mitte des Handy-Ausschnitts, Anteil der Bildbreite
+# nacht: nur die Nachtloipen leuchten · km: Kantenlaenge des feinen Gelaendes
+ramsau: {gebiet: ramsau-am-dachstein, richtung: 0, abstand: 4300, hoehe: 760, ziel: 560, winkel: 60, mitte: 0.46, km: 17}
+ramsau-west: {gebiet: ramsau-am-dachstein, richtung: 120, abstand: 4600, hoehe: 850, ziel: 380, winkel: 58, mitte: 0.5, km: 17}
+obergoms: {gebiet: obergoms, richtung: 240, abstand: 4300, hoehe: 900, ziel: 150, winkel: 56, mitte: 0.72}
+kreuth: {gebiet: kreuth, richtung: 60, abstand: 2600, hoehe: 900, ziel: 480, winkel: 56, mitte: 0.42}
+st-johann: {gebiet: st-johann-in-tirol, richtung: 300, abstand: 3000, hoehe: 620, ziel: 400, winkel: 60, mitte: 0.62, nacht: true, km: 15}
+seefeld: {gebiet: seefeld, richtung: 60, abstand: 2500, hoehe: 520, ziel: 380, winkel: 54, mitte: 0.48, nacht: true}
+davos: {gebiet: davos, richtung: 60, abstand: 4000, hoehe: 800, ziel: 380, winkel: 56, mitte: 0.3}
+bayrischzell: {gebiet: bayrischzell, richtung: 0, abstand: 4000, hoehe: 800, ziel: 480, winkel: 56, mitte: 0.6}
+reit-im-winkl: {gebiet: reit-im-winkl, richtung: 0, abstand: 3600, hoehe: 760, ziel: 260, winkel: 56, mitte: 0.6}
+tannheimer-tal: {gebiet: tannheimer-tal, richtung: 90, abstand: 4000, hoehe: 760, ziel: 380, winkel: 58, mitte: 0.5}
+gosau: {gebiet: gosau, richtung: 45, abstand: 3600, hoehe: 700, ziel: 440, winkel: 56, mitte: 0.4}
+seiser-alm: {gebiet: seiser-alm, richtung: 90, abstand: 4000, hoehe: 620, ziel: 300, winkel: 56, mitte: 0.68}
+kleinwalsertal: {gebiet: kleinwalsertal, richtung: 225, abstand: 3800, hoehe: 760, ziel: 620, winkel: 58, mitte: 0.62}
+hochschwarzwald: {gebiet: hochschwarzwald, richtung: 180, abstand: 3600, hoehe: 560, ziel: 60, winkel: 56, mitte: 0.45}
+oberwiesenthal: {gebiet: oberwiesenthal, richtung: 270, abstand: 4000, hoehe: 620, ziel: 60, winkel: 56, mitte: 0.5}
+oberengadin: {gebiet: oberengadin-seen, richtung: 225, abstand: 4000, hoehe: 800, ziel: 420, winkel: 58, mitte: 0.72}

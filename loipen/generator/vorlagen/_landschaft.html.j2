@@ -1,0 +1,29 @@
+{# Bausteine der Themenseiten und von /entdecken/: Bild, Kapitel, Kachel (B17 AK 13) #}
+{% macro landschaft(b, erstes=false) %}
+<picture><source media="(max-width:760px)" srcset="{{ b.datei }}-hoch.webp?v={{ stand }}"><img src="{{ b.datei }}.webp?v={{ stand }}" alt="{{ b.alt }}" width="2000" height="1100"{% if erstes %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture>
+{% endmacro %}
+
+{% macro kapitel(k, pfad) %}
+<section class="sz kap{% if k.bild.nacht %} nacht{% endif %}">
+{{ landschaft(k.bild) }}
+<div class="wrap"><div class="glass">
+<p class="zahl">{{ k.zahl }}</p>
+<h2>{{ k.titel }}</h2>
+<p>{{ k.text }}</p>
+{% if k.fein %}<p class="fine">{{ k.fein }}</p>{% endif %}
+{% if pfad %}<p><a class="weiter" href="{{ pfad }}">Zum Gebiet</a></p>{% endif %}
+</div></div>
+</section>
+{% endmacro %}
+
+{% macro kacheln(themen, klasse="") %}
+<ul class="kach{% if klasse %} {{ klasse }}{% endif %}">
+{% for t in themen %}
+<li><a href="{{ t.pfad }}"{% if t.bild and t.bild.nacht %} class="nacht"{% endif %}>{% if t.bild %}<img src="{{ t.bild.datei }}-klein.webp?v={{ stand }}" alt="" width="1000" height="550" loading="lazy">{% endif %}<span class="glass"><b>{{ t.kachel }}</b><span class="d">{{ t.kurz }}</span></span></a></li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro nachweis() %}
+<p class="fine">Die Landschaften sind keine Fotos, wir haben sie aus Geländedaten berechnet. Die Loipen darin zeigen den Verlauf, nicht den heutigen Zustand. Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" rel="noopener">Terrain Tiles von Mapzen</a> (offene Daten Österreichs, DGM Österreich; Copernicus-Daten der Europäischen Union, EU-DEM; U.S. Geological Survey). Wald, Orte und Seen: <a href="https://esa-worldcover.org" rel="noopener">© ESA WorldCover project 2021</a>, enthält veränderte Copernicus-Sentinel-Daten (2021), verarbeitet vom ESA-WorldCover-Konsortium, CC BY 4.0. Loipen: Betreiber und <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap-Mitwirkende</a>.</p>
+{% endmacro %}

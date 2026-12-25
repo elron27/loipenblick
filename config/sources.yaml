@@ -2102,21 +2102,15 @@ quellen:
         - {key: osm-waldhausen, gebiet: osm-waldhausen, name: "Loipennetz Waldhausen im Strudengau", laenge_km: 6.1, technik: klassisch, schwierigkeit: leicht, lat: 48.27631, lon: 14.92292, url: "https://www.openstreetmap.org/#map=14/48.2834/14.9265", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-saalfelden, gebiet: osm-saalfelden, name: "Loipennetz Saalfelden", laenge_km: 43.5, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 47.37363, lon: 12.82105, url: "https://www.openstreetmap.org/#map=14/47.4168/12.8204", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-goldegg, gebiet: osm-goldegg, name: "Loipennetz Goldegg und St. Veit im Pongau", laenge_km: 30.7, technik: beides, schwierigkeit: mittel, nachtloipe: true, rundkurs: true, lat: 47.32246, lon: 13.09659, url: "https://www.openstreetmap.org/#map=14/47.3202/13.101", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-weisspriach, gebiet: osm-weisspriach, name: "Loipennetz Weißpriach und Mariapfarr", laenge_km: 27.7, technik: unbekannt, schwierigkeit: leicht, lat: 47.1723, lon: 13.71363, url: "https://www.openstreetmap.org/#map=14/47.1743/13.7098", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-krimml-wald, gebiet: osm-krimml-wald, name: "Loipennetz Krimml und Wald im Pinzgau", laenge_km: 19.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.24201, lon: 12.26069, url: "https://www.openstreetmap.org/#map=14/47.2427/12.2185", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-zell-am-see-kaprun, gebiet: osm-zell-am-see-kaprun, name: "Loipennetz Zell am See, Bruck und Kaprun", laenge_km: 17.9, technik: beides, schwierigkeit: leicht, nachtloipe: true, lat: 47.29244, lon: 12.81492, url: "https://www.openstreetmap.org/#map=14/47.2849/12.7807", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-uttendorf-niedernsill, gebiet: osm-uttendorf-niedernsill, name: "Loipennetz Uttendorf und Niedernsill", laenge_km: 13.5, technik: beides, lat: 47.27953, lon: 12.56992, url: "https://www.openstreetmap.org/#map=14/47.2801/12.6219", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-obertauern, gebiet: osm-obertauern, name: "Loipennetz Obertauern", laenge_km: 10.8, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.25244, lon: 13.56164, url: "https://www.openstreetmap.org/#map=14/47.2503/13.542", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-embach, gebiet: osm-embach, name: "Loipennetz Embach", laenge_km: 10.4, technik: beides, schwierigkeit: mittel, nachtloipe: false, rundkurs: true, lat: 47.2905, lon: 12.99883, url: "https://www.openstreetmap.org/#map=14/47.2865/12.9918", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-schoenfeld, gebiet: osm-schoenfeld, name: "Loipennetz Schönfeld", laenge_km: 10.1, technik: beides, lat: 46.98242, lon: 13.7756, url: "https://www.openstreetmap.org/#map=14/46.9835/13.7737", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-hellbrunn, gebiet: osm-hellbrunn, name: "Loipennetz Hellbrunn (Salzburg)", laenge_km: 7.6, technik: beides, schwierigkeit: leicht, nachtloipe: false, rundkurs: true, lat: 47.74429, lon: 13.05043, url: "https://www.openstreetmap.org/#map=14/47.7523/13.0606", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-werfenweng, gebiet: osm-werfenweng, name: "Loipennetz Werfenweng", laenge_km: 8.6, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.45915, lon: 13.27304, url: "https://www.openstreetmap.org/#map=14/47.4706/13.266", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-st-andrae-lungau, gebiet: osm-st-andrae-lungau, name: "Loipennetz St. Andrä im Lungau", laenge_km: 7.9, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.14573, lon: 13.78596, url: "https://www.openstreetmap.org/#map=14/47.1454/13.7814", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-thalgauberg, gebiet: osm-thalgauberg, name: "Loipennetz Thalgauberg", laenge_km: 7.3, technik: beides, schwierigkeit: schwer, rundkurs: true, lat: 47.87147, lon: 13.25423, url: "https://www.openstreetmap.org/#map=14/47.8707/13.2536", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-golling-bluntautal, gebiet: osm-golling-bluntautal, name: "Loipennetz Bluntautal (Golling)", laenge_km: 6.5, technik: klassisch, schwierigkeit: leicht, lat: 47.57166, lon: 13.12399, url: "https://www.openstreetmap.org/#map=14/47.5767/13.1378", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-kuchl, gebiet: osm-kuchl, name: "Loipennetz Kuchl", laenge_km: 4.3, technik: beides, schwierigkeit: mittel, lat: 47.60584, lon: 13.11471, url: "https://www.openstreetmap.org/#map=14/47.6068/13.1194", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-koenigsleiten, gebiet: osm-koenigsleiten, name: "Loipennetz Königsleiten", laenge_km: 3.4, technik: klassisch, schwierigkeit: leicht, lat: 47.23313, lon: 12.15625, url: "https://www.openstreetmap.org/#map=14/47.2365/12.1455", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-schmittenhoehe, gebiet: osm-schmittenhoehe, name: "Loipennetz Schmittenhöhe (Zell am See)", laenge_km: 3.1, technik: beides, schwierigkeit: leicht, nachtloipe: true, lat: 47.31435, lon: 12.77954, url: "https://www.openstreetmap.org/#map=14/47.3145/12.7783", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-mariazell, gebiet: osm-mariazell, name: "Loipennetz Mariazell", laenge_km: 12.1, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.80116, lon: 15.29381, url: "https://www.openstreetmap.org/#map=14/47.7936/15.297", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-eisenerzer-ramsau, gebiet: osm-eisenerzer-ramsau, name: "Loipennetz Eisenerzer Ramsau", laenge_km: 11.0, technik: beides, schwierigkeit: mittel, lat: 47.5137, lon: 14.83466, url: "https://www.openstreetmap.org/#map=14/47.5133/14.8371", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-trofaiach, gebiet: osm-trofaiach, name: "Loipennetz Trofaiach", laenge_km: 9.6, technik: beides, lat: 47.43857, lon: 14.99553, url: "https://www.openstreetmap.org/#map=14/47.451/14.9812", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
@@ -2141,7 +2135,6 @@ quellen:
         - {key: osm-eigenthal, gebiet: osm-eigenthal, name: "Loipennetz Eigenthal", laenge_km: 16.0, technik: beides, schwierigkeit: leicht, lat: 47.00512, lon: 8.22024, url: "https://www.openstreetmap.org/#map=14/47.0011/8.2203", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-muotathal, gebiet: osm-muotathal, name: "Loipennetz Muotathal", laenge_km: 6.1, technik: beides, rundkurs: true, lat: 46.97121, lon: 8.75832, url: "https://www.openstreetmap.org/#map=14/46.9721/8.7557", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-gonten, gebiet: osm-gonten, name: "Loipennetz Gonten", laenge_km: 28.1, technik: beides, schwierigkeit: leicht, nachtloipe: false, lat: 47.32619, lon: 9.35073, url: "https://www.openstreetmap.org/#map=14/47.3227/9.3621", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
-        - {key: osm-gais, gebiet: osm-gais, name: "Loipennetz Gais und Appenzell", laenge_km: 20.2, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.35623, lon: 9.47152, url: "https://www.openstreetmap.org/#map=14/47.3539/9.4662", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-schoenengrund, gebiet: osm-schoenengrund, name: "Loipennetz Schönengrund", laenge_km: 13.1, technik: unbekannt, schwierigkeit: mittel, rundkurs: true, lat: 47.33176, lon: 9.24075, url: "https://www.openstreetmap.org/#map=14/47.3369/9.2458", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-ricken, gebiet: osm-ricken, name: "Loipennetz Ricken", laenge_km: 11.0, technik: unbekannt, rundkurs: true, lat: 47.25087, lon: 9.03133, url: "https://www.openstreetmap.org/#map=14/47.2497/9.0399", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
         - {key: osm-ebnat-kappel, gebiet: osm-ebnat-kappel, name: "Loipennetz Ebnat-Kappel", laenge_km: 11.0, technik: unbekannt, schwierigkeit: leicht, lat: 47.27813, lon: 9.10009, url: "https://www.openstreetmap.org/#map=14/47.277/9.1026", hinweis: "Lage und Strecke aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit und Start aus OSM-Tags und Verlauf"}
@@ -2891,7 +2884,7 @@ quellen:
       default_gebiet: oberreute
 
   # Gemeinde- und Vereinsseiten (P86 bis P90, 24.12.2026): Durchgang durch rund 480 Seiten, Leseregeln in adapters/gemeindeseiten.py.
-  # Erst einbinden, dann fragen: alle nur_test. Orte ohne belastbaren Zustand stehen als Gebietsliste im Projektplan.
+  # Seit 25.12.2026 ausstehend (oeffentlich mit Quellenhinweis, Stefan), Anfragen im Backlog. Orte ohne belastbaren Zustand stehen als Gebietsliste im Projektplan.
   - key: oberharz
     adapter: oberharz
     name: Oberharz (Wintersportbericht)
@@ -2900,7 +2893,7 @@ quellen:
     schliesst: [oberharz-altenau, oberharz-buntenbock, oberharz-clausthal, oberharz-schulenberg, oberharz-torfhaus, oberharz-wildemann]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten); der Bericht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2916,7 +2909,7 @@ quellen:
     schliesst: [rhoen-rotes-moor, rhoen-kreuzberg, rhoen-schwarze-berge, vogelsberg]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2935,7 +2928,7 @@ quellen:
     schliesst: [hoher-meissner]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2951,7 +2944,7 @@ quellen:
     schliesst: [johanngeorgenstadt]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2966,7 +2959,7 @@ quellen:
     schliesst: [muldenhammer]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2981,7 +2974,7 @@ quellen:
     schliesst: [seiffen]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -2996,7 +2989,7 @@ quellen:
     schliesst: [schoeneck]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3011,7 +3004,7 @@ quellen:
     schliesst: [marienberg]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3025,7 +3018,7 @@ quellen:
     schliesst: [ferienland-schwarzwald]
     rang: 4   # wie das Loipenportal: Königsfeld kennt nur seine sechs Loipen und darf den Rest des Gebiets nicht zurückstufen (P22 AK 3)
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt den Abruf für alle nicht genannten Programme; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3041,7 +3034,7 @@ quellen:
     schliesst: [lossburg]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; der Bericht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3055,7 +3048,7 @@ quellen:
     schliesst: [heuberg]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3069,7 +3062,7 @@ quellen:
     schliesst: [argenbuehl]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; die Tabelle nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3083,7 +3076,7 @@ quellen:
     schliesst: [traunstein]
     rang: 2
     strecke_hinweis: "Die Stadt zeigt den Streckenverlauf nur als PDF."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt die Seite nicht; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3097,7 +3090,7 @@ quellen:
     schliesst: [lofer, heutal-unken, weissbach-lofer]
     rang: 2
     strecke_hinweis: "Die Loipenliste nennt nur den Einstieg, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; die Liste nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3129,7 +3122,7 @@ quellen:
     schliesst: [mauterndorf, mariapfarr, st-andrae-goeriach, schoenfeld-thomatal, zederhaus, murtal-lungau, obertauern]
     rang: 2
     strecke_hinweis: "Die Loipenübersicht nennt nur den Einstieg, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur die Verwaltung; die Übersicht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3168,7 +3161,7 @@ quellen:
     schliesst: [zell-am-see-kaprun]
     rang: 2
     strecke_hinweis: "Streckenverlauf laut Zell am See-Kaprun Tourismus."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt ohne Sperre; die Seiten nennen keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
@@ -3191,7 +3184,7 @@ quellen:
     schliesst: [gais]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur die Verwaltung; die Tabelle nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe

@@ -18,7 +18,7 @@ pytest.importorskip("playwright.sync_api")
 def test_u37_statistik_mit_echten_daten_zeigt_den_laufenden_winter(seite):
     seite.open("#/statistik")
     seite.wait_for_selector("#s-verlauf svg")
-    assert seite.locator('.tabs a[data-tab="statistik"]').get_attribute("aria-current") == "page"
+    assert seite.locator('.tabs a[data-tab="entdecken"]').get_attribute("aria-current") == "page"
     text = seite.locator("#view").inner_text()
     assert "Winter 2026/27" in text and "Laufender Winter" in text
     assert seite.locator("#s-quellen tbody tr").count() >= 10

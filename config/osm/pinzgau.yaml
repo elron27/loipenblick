@@ -96,7 +96,7 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/313883128
       herkunft: osm
-  osm-zell-am-see-kaprun:
+  zell-am-see-kaprun:
     parkplaetze:
     - id: way/850775393
       name: null

@@ -76,6 +76,6 @@ def test_loipengebuehr_ist_ein_band_mit_ja_nein_unbekannt_und_details():
 def test_kopf_der_statischen_seiten_hat_dieselben_tabs():
     vorlage = (Path(__file__).parent.parent / "loipen/generator/vorlagen/seite.html.j2").read_text(encoding="utf-8")
     index = (Path(__file__).parent.parent / "loipen/generator/static/index.html").read_text(encoding="utf-8")
-    for tab in ("Heute", "Karte", "Loipen", "Statistik"):
+    for tab in ("Heute", "Karte", "Loipen", "Entdecken"):
         assert f">{tab}</a>" in vorlage and f">{tab}</a>" in index
     assert 'id="q"' in vorlage and 'name="suche"' in vorlage
