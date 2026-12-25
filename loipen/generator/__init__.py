@@ -27,6 +27,7 @@ from loipen import angaben
 from loipen.generator import abo as abo_mod
 from loipen.generator import mithilfe as mithilfe_mod
 from loipen.generator import seiten as seiten_mod
+from loipen.generator.themen import verborgene_bilder
 from loipen.generator.daten import baue, sichtbar
 from loipen.generator.icons import png_icon
 from loipen.konfig import CONFIG_DIR, lade_yaml
@@ -193,9 +194,16 @@ def erzeuge(
         index["statistik"][feld] = hash_name("statistik", "statistik" if feld == "datei" else "beispiel", inhalt)
         schreibe(index["statistik"][feld], inhalt)
 
+    konfig = Path(config_dir) if config_dir else CONFIG_DIR
+    texte, schneetage, landschaften = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
+                                       for n in ("gebietstexte.yaml", "schneetage.yaml", "landschaften.yaml"))
+    verborgen = verborgene_bilder(daten, landschaften)
     for quelle in sorted(STATIC.rglob("*")):
         if quelle.is_file():
             rel = quelle.relative_to(STATIC).as_posix()
+            if rel in verborgen:
+                (site / rel).unlink(missing_ok=True)
+                continue
             inhalt = quelle.read_bytes()
             if rel in ("index.html", "sw.js"):
                 inhalt = inhalt.replace(b"__STAND__", stand.encode())  # neue App-Version -> Cache erneuern
@@ -218,6 +226,7 @@ def erzeuge(
     # B6, B16, B25, B24: Textseiten, Server-Konfiguration, robots.txt
     env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=select_autoescape(["j2"]),
                       trim_blocks=True, lstrip_blocks=True)
+    env.globals["stand"] = stand  # auch in Makros: eine neue App-Version holt neue Bilder
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
     quellen = [{"name": q.name, "url": q.base_url, "host": _host(q.base_url)}
                for q in session.scalars(select(Quelle).where(Quelle.enabled).order_by(Quelle.name))
@@ -267,9 +276,6 @@ def erzeuge(
     inhalte: dict[str, str] = {}
     indexiert: list[str] = []
     fehlerhafte = 0
-    konfig = Path(config_dir) if config_dir else CONFIG_DIR
-    texte, schneetage, landschaften = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
-                                       for n in ("gebietstexte.yaml", "schneetage.yaml", "landschaften.yaml"))
     heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date()
     for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage, landschaften, heute):
         krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]

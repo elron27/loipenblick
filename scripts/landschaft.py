@@ -16,6 +16,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import math
+import sys
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
@@ -34,6 +35,9 @@ LIVE = "https://loipen-blick.de/"
 KACHELN = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
 WORLDCOVER = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_"
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from loipen.generator.themen import _beleuchtet  # noqa: E402
+
 LISTE = REPO / "config/landschaften.yaml"
 ZIEL = REPO / "loipen/generator/static/bilder"
 ABLAGE = Path("/tmp/landschaft")
@@ -149,7 +153,8 @@ def _an_spruengen_trennen(linien: list) -> list:
 
 def loipen(gebiet: str) -> tuple[dict, list, list]:
     """(Gebiet, alle Verlaeufe, Verlaeufe der Nachtloipen) von der Live-Seite."""
-    index = json.loads(_hole(LIVE + "daten.json", ABLAGE / "daten.json").read_text(encoding="utf-8"))
+    with urllib.request.urlopen(LIVE + "daten.json", timeout=60) as antwort:  # immer frisch, der Rest hat Inhalts-Hashes
+        index = json.load(antwort)
     for r in index["regionen"]:
         region = json.loads(_hole(LIVE + r["datei"], ABLAGE / r["datei"]).read_text(encoding="utf-8"))
         for g in region["gebiete"]:
@@ -162,7 +167,7 @@ def loipen(gebiet: str) -> tuple[dict, list, list]:
                 if q:
                     teile = _an_spruengen_trennen(q if isinstance(q[0][0], list) else [q])
                     alle += teile
-                    nacht += teile if l.get("nachtloipe") else []
+                    nacht += teile if _beleuchtet(l) else []
             return g, alle, nacht
     raise SystemExit(f"Gebiet {gebiet} gibt es auf der Live-Seite nicht")
 

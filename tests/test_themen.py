@@ -207,6 +207,7 @@ def test_heute_offen_fuer_alle_weiteren_laender():
     ("Di, Mi und Fr ca. 17:00 bis 19:00 Uhr", ({1, 2, 4}, 17.0, 19.0)),
     ("täglich ab Dämmerung bis 21 Uhr", (set(range(7)), None, 21.0)),
     ("bis ca. 21 Uhr", (set(), None, 21.0)),
+    ("Mo 17.30 bis 21 Uhr", ({0}, 17.5, 21.0)),
     ("nach Absprache", (set(), None, None)),
 ])
 def test_leuchtzeit_liest_nur_was_dasteht(text, erwartet):
@@ -219,10 +220,14 @@ def test_nachtloipen_zeigen_den_plan_fuer_heute():
                                                                  {"name": "Wald", "zeiten": "täglich bis 21:30 Uhr"}]),
               gebiet("b", loipe(2, "y", nacht=True), beleuchtet=[{"name": "See", "zeiten": "Mo bis Do 16 bis 19 Uhr"}]))
     dienstag = baue_themen(d, {}, heute=date(2026, 12, 22))["nachtloipen"]
-    assert "an 2\u00a0Orten" in dienstag["h1"]
+    assert "an 2\u00a0Orten" in dienstag["h1"] and dienstag["kurz"] == "heute Abend an 2 Orten"
     a, b = dienstag["gruppen"][0]["eintraege"]
-    assert a["rechts"] == "bis 21:30 Uhr" and a["balken"] == {"von": 17, "bis": 92}
-    assert b["rechts"] == "bis 19 Uhr" and b["balken"] == {"von": 0, "bis": 50}
+    assert a["rechts"] == "bis 21:30 Uhr" and a["balken"] == {"von": 17, "bis": 92, "blass": False}
+    assert b["rechts"] == "bis 19 Uhr" and b["balken"] == {"von": 0, "bis": 50, "blass": False}
+    d["regionen"]["r"]["gebiete"][0]["loipen"][0]["status"] = "geschlossen"
+    zu = baue_themen(d, {}, heute=date(2026, 12, 22))["nachtloipen"]
+    assert zu["h1"] == "Nachtloipen mit Flutlicht" and zu["kurz"] == "2 beleuchtete Loipen"  # Plan allein reicht nicht
+    assert [(e["slug"], e["balken"]["blass"]) for e in zu["gruppen"][0]["eintraege"]] == [("b", False), ("a", True)]
     samstag = baue_themen(d, {}, heute=date(2026, 12, 26))["nachtloipen"]
     assert [e["slug"] for e in samstag["gruppen"][0]["eintraege"]] == ["a"]
     assert samstag["h1"] == "Nachtloipen mit Flutlicht"  # ein einzelner Ort traegt keine Schlagzeile
@@ -246,6 +251,8 @@ def test_bild_nur_von_oeffentlichen_gebieten():
     t = baue_themen(daten(gebiet("bz", loipe(1, "x")), gebiet("kr", loipe(2, "y"))), {}, bilder)["heute-offen-bayern"]
     assert t["bild"]["datei"] == "bilder/bayrischzell" and "Blick nach Norden" in t["bild"]["ort"]
     assert [k["bild"]["datei"] for k in t["kapitel"]] == ["bilder/kreuth"]
+    assert themen.verborgene_bilder(daten(gebiet("bz", loipe(1, "x")), gebiet("kr", loipe(2, "y"), nur_test="Test")),
+                                    bilder) == {"bilder/kreuth.webp", "bilder/kreuth-klein.webp", "bilder/kreuth-hoch.webp"}
     zu = baue_themen(daten(gebiet("bz", loipe(1, "x")), gebiet("kr", loipe(2, "y", status="geschlossen"))), {}, bilder)
     assert zu["heute-offen-bayern"]["kapitel"] == []  # ein Kapitel nur ueber geschlossene Loipen hilft niemandem
     t = baue_themen(daten(gebiet("bz", loipe(1, "x"), nur_test="nur Test"), gebiet("kr", loipe(2, "y"))), {},

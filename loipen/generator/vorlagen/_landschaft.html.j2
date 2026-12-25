@@ -1,6 +1,6 @@
 {# Bausteine der Themenseiten und von /entdecken/: Bild, Kapitel, Kachel (B17 AK 13) #}
 {% macro landschaft(b, erstes=false) %}
-<picture><source media="(max-width:760px)" srcset="{{ b.datei }}-hoch.webp"><img src="{{ b.datei }}.webp" alt="{{ b.alt }}" width="2000" height="1100"{% if erstes %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture>
+<picture><source media="(max-width:760px)" srcset="{{ b.datei }}-hoch.webp?v={{ stand }}"><img src="{{ b.datei }}.webp?v={{ stand }}" alt="{{ b.alt }}" width="2000" height="1100"{% if erstes %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture>
 {% endmacro %}
 
 {% macro kapitel(k, pfad) %}
@@ -19,7 +19,7 @@
 {% macro kacheln(themen, klasse="") %}
 <ul class="kach{% if klasse %} {{ klasse }}{% endif %}">
 {% for t in themen %}
-<li><a href="{{ t.pfad }}"{% if t.bild and t.bild.nacht %} class="nacht"{% endif %}>{% if t.bild %}<img src="{{ t.bild.datei }}-klein.webp" alt="" width="1000" height="550" loading="lazy">{% endif %}<span class="glass"><b>{{ t.kachel }}</b><span class="d">{{ t.kurz }}</span></span></a></li>
+<li><a href="{{ t.pfad }}"{% if t.bild and t.bild.nacht %} class="nacht"{% endif %}>{% if t.bild %}<img src="{{ t.bild.datei }}-klein.webp?v={{ stand }}" alt="" width="1000" height="550" loading="lazy">{% endif %}<span class="glass"><b>{{ t.kachel }}</b><span class="d">{{ t.kurz }}</span></span></a></li>
 {% endfor %}
 </ul>
 {% endmacro %}

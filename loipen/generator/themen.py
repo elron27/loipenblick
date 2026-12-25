@@ -74,7 +74,7 @@ def leuchtzeit(text: str) -> tuple[set[int], float | None, float | None]:
         tage = set(range(WOCHENTAGE.index(spanne[1]), WOCHENTAGE.index(spanne[2]) + 1))
     else:
         tage = {i for i, t in enumerate(WOCHENTAGE) if re.search(rf"\b{t}\b", text)}
-    uhr = r"(\d{1,2})(?::(\d\d))?"
+    uhr = r"(\d{1,2})(?:[:.](\d\d))?"
     stunde = lambda m: int(m[1]) + int(m[2] or 0) / 60 if m else None  # noqa: E731
     von = re.search(uhr + r"(?: Uhr)? bis\b", text) or re.search(r"\bab (?:ca\. )?" + uhr, text)
     return tage, stunde(von), stunde(re.search(r"\bbis (?:ca\. )?" + uhr, text))
@@ -85,8 +85,9 @@ def _uhr(stunde: float) -> str:
     return f"{h}:{m:02d} Uhr" if m else f"{h} Uhr"
 
 
-def _heute_beleuchtet(zeiten: list[dict], heute: date) -> list[dict]:
-    """Eine Zeile je Gebiet, dessen Flutlichtplan den heutigen Wochentag nennt. Der Balken zeigt die Uhrzeit."""
+def _heute_beleuchtet(zeiten: list[dict], offene: dict[str, str], heute: date) -> list[dict]:
+    """Eine Zeile je Gebiet, dessen Flutlichtplan den heutigen Wochentag nennt. Der Balken zeigt die Uhrzeit, blass ohne
+    offene Flutlichtloipe. offene: Gebiet -> "1 von 2 offen", nur mit mindestens einer befahrbaren Flutlichtloipe."""
     aus: dict[str, dict] = {}
     for z in zeiten:
         tage, von, bis = leuchtzeit(z["rechts"])
@@ -102,14 +103,18 @@ def _heute_beleuchtet(zeiten: list[dict], heute: date) -> list[dict]:
         anteil = lambda h: round(min(max((h - ABEND[0]) / (ABEND[1] - ABEND[0]), 0), 1) * 100)  # noqa: E731
         zeilen.append({"slug": e["slug"], "name": e["name"], "klein": " · ".join(e["plan"]),
                        "rechts": f"bis {_uhr(bis)}" if bis else f"ab {_uhr(von)}" if von else "ohne Uhrzeit",
-                       "balken": {"von": anteil(von or ABEND[0]), "bis": anteil(bis or ABEND[1])}})
-    return sorted(zeilen, key=lambda z: z["name"])
+                       "befahrbar": offene.get(e["slug"], "nicht offen gemeldet"), "brennt": e["slug"] in offene,
+                       "balken": {"von": anteil(von or ABEND[0]), "bis": anteil(bis or ABEND[1]),
+                                  "blass": e["slug"] not in offene}})
+    return sorted(zeilen, key=lambda z: (not z["brennt"], z["name"]))
 
 
 def nachtloipen(daten: dict, schneetage: dict, heute: date | None = None) -> dict | None:
-    zeiten, je_land, alle = [], {}, []
+    zeiten, je_land, alle, offene = [], {}, [], {}
     for region, g in _gebiete(daten):
         treffer = [l for l in g["loipen"] if _beleuchtet(l)]
+        if _offen(treffer):
+            offene[g["slug"]] = f"{_offen(treffer)} von {len(treffer)} offen"
         for b in g.get("beleuchtet") or []:
             if b.get("zeiten"):
                 zeiten.append({"slug": g["slug"], "name": g["name"], "klein": b["name"], "rechts": b["zeiten"]})
@@ -118,11 +123,13 @@ def nachtloipen(daten: dict, schneetage: dict, heute: date | None = None) -> dic
     if not alle:
         return None
     gruppen = []
-    abend = _heute_beleuchtet(zeiten, heute) if heute else []
+    abend = _heute_beleuchtet(zeiten, offene, heute) if heute else []
+    brennt = sum(z["brennt"] for z in abend)  # Schlagzeile nur mit Orten, an denen man heute wirklich laufen kann
     if abend:
         gruppen.append({"titel": "Heute Abend", "eintraege": abend,
                         "text": f"Orte, deren Flutlichtplan den heutigen {WOCHENTAGE_LANG[heute.weekday()]} nennt. Der Balken "
-                                f"reicht von {ABEND[0]} bis {ABEND[1]} Uhr. Nennt der Betreiber keinen Beginn, fängt er links an."})
+                                f"reicht von {ABEND[0]} bis {ABEND[1]} Uhr. Nennt der Betreiber keinen Beginn, fängt er links "
+                                "an. Blasse Balken: Dort ist gerade keine Flutlichtloipe als befahrbar gemeldet."})
     if zeiten:
         gruppen.append({"titel": "Alle Beleuchtungszeiten" if abend else "Beleuchtungszeiten",
                         "eintraege": sorted(zeiten, key=lambda e: e["name"]),
@@ -145,8 +152,8 @@ def nachtloipen(daten: dict, schneetage: dict, heute: date | None = None) -> dic
                         "fein": f"{_offen(licht)} von {len(licht)} Flutlichtloipen gerade als befahrbar gemeldet."})
     return {
         "titel": "Nachtloipen mit Flutlicht: Zeiten und Zustand heute",
-        "h1": (f"Nachtloipen: Heute brennt an {len(abend)}\u00a0Orten Licht" if len(abend) > 1 else "Nachtloipen mit Flutlicht"),
-        "kurz": f"heute Abend an {len(abend)} Orten" if len(abend) > 1 else f"{len(alle)} beleuchtete Loipen",
+        "h1": (f"Nachtloipen: Heute brennt an {brennt}\u00a0Orten Licht" if brennt > 1 else "Nachtloipen mit Flutlicht"),
+        "kurz": f"heute Abend an {brennt} Orten" if brennt > 1 else f"{len(alle)} beleuchtete Loipen",
         "kapitel": kapitel,
         "beschreibung": (f"{len(alle)} beleuchtete Loipen in Bayern, Tirol, dem Schwarzwald und der Schweiz mit "
                          "Zustand, Länge und Beleuchtungszeiten. Täglich aktualisiert."),
@@ -197,10 +204,12 @@ def schneesicher(daten: dict, schneetage: dict, heute: date | None = None) -> di
                         "fein": f"{_offen(g['loipen'])} von {len(g['loipen'])} Loipen gerade als befahrbar gemeldet."})
     if {"kreuth", "st-moritz"} <= slugs and messung["kreuth"]["min"] > messung["st-moritz"]["min"]:
         s, hoch, g = messung["kreuth"], messung["st-moritz"], _gebiet(daten, "kreuth")
-        kapitel.append({"bild": "kreuth", "zahl": f"{s['tage']} Tage", "titel": "Kreuth schlägt St. Moritz", "slug": "kreuth",
-                        "text": f"Die Messstation in Kreuth steht auf nur {_m(s['hoehe_m'])}. Im schwächsten Winter lag dort "
-                                f"trotzdem an {s['min']} Tagen genug Schnee, in St. Moritz auf {_m(hoch['hoehe_m'])} nur an "
-                                f"{hoch['min']}.",
+        kapitel.append({"bild": "kreuth", "zahl": f"{s['min']} Tage", "titel": "Kreuth schlägt St. Moritz", "slug": "kreuth",
+                        "text": f"So lange lag in Kreuth selbst im schwächsten Winter genug Schnee, und das auf nur "
+                                f"{_m(s['hoehe_m'])}. In St. Moritz auf {_m(hoch['hoehe_m'])} waren es im schwächsten Winter "
+                                f"{hoch['min']}."
+                                + (f" Im Schnitt liegt St. Moritz mit {hoch['tage']} zu {s['tage']} Tagen vorn."
+                                   if hoch["tage"] > s["tage"] else ""),
                         "fein": f"{_offen(g['loipen'])} von {len(g['loipen'])} Loipen gerade als befahrbar gemeldet."})
     return {
         "titel": "Schneesichere Loipen: Schneetage aus zehn Wintern",
@@ -477,6 +486,12 @@ def _bild(name: str, daten: dict, landschaften: dict) -> dict | None:
     farbe = "Hell leuchten die Loipen mit Flutlicht." if b.get("nacht") else "Blau sind die Loipen."
     return {"datei": f"bilder/{name}", "nacht": bool(b.get("nacht")), "ort": f"{g['name']}, Blick nach {blick}. {farbe}",
             "alt": f"Berechnete Winterlandschaft: {g['name']}, Blick nach {blick}", "slug": g["slug"]}
+
+
+def verborgene_bilder(daten: dict, landschaften: dict) -> set[str]:
+    """Bilddateien von Gebieten, die gerade nicht gezeigt werden: Sie kommen gar nicht erst auf die Seite."""
+    return {f"bilder/{name}{endung}.webp" for name in landschaften if not _bild(name, daten, landschaften)
+            for endung in ("", "-klein", "-hoch")}
 
 
 def _gebiet_kapitel(name: str, daten: dict, landschaften: dict) -> dict | None:
