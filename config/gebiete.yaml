@@ -11443,3 +11443,10 @@ gebiete:
     name: Murnau
     hoehe_m: 625
     automatisch: true
+- slug: altenberg
+  name: Altenberg (Osterzgebirge)
+  hoehe_m: 750
+  region: erzgebirge
+  lat: 50.7615
+  lon: 13.7536
+  tourist_url: https://www.altenberg.de/de/p/langlauf/64779534/
