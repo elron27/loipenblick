@@ -29,7 +29,10 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  # P86-P90 (24.12.2026): Gemeinde- und Vereinsseiten (gekuerzt: ohne Skripte, Bilder und Kontaktdaten)
                  **dict.fromkeys(("oberharz", "loipenpark-rhoen", "hoher-meissner", "johanngeorgenstadt", "muldenhammer", "seiffen", "schoeneck",
                                   "marienberg", "koenigsfeld", "lossburg", "heuberg", "argenbuehl", "traunstein", "saalachtal", "lungau",
-                                  "zell-am-see-kaprun", "gais"), "2026-12-24")}
+                                  "zell-am-see-kaprun", "gais"), "2026-12-24"),
+                 # P92-P94 (25.12.2026): Zustand je Loipennetz (Ausschnitte der Seiten vom 24.12.)
+                 **dict.fromkeys(("trentino-bollettino", "malosco", "ahrntal", "bedretto", "campra", "vallee-de-joux", "gonten", "le-cret",
+                                  "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24")}
 
 
 class FixtureFetcher:
@@ -227,6 +230,14 @@ SEITEN_QUELLEN = {
     "loipenpark-rhoen": {"": "2026-12-24/startseite.html"},
     "heuberg": {"": "2026-12-24/startseite.html"},
     "gais": {"": "2026-12-24/startseite.html"},
+    # P92-P94 (25.12.2026)
+    **{k: {"": "2026-12-24/startseite.html"} for k in ("bedretto", "campra", "gonten")},
+    "malosco": {"aree-sciistiche/sci-nordico/centro-fondo-regole-di-malosco_md_2171": "2026-12-24/malosco.html"},
+    "vallee-de-joux": {"en/snow-report-and-trail-conditions": "2026-12-24/snow-report.html"},
+    "finsterwald": {"cms5": "2026-12-24/startseite.html"},
+    "grimmialp": {"~apgmontagne/?type=ajax&tab=web-wi-js&lang=de&id=214&saison=1": "2026-12-24/bericht.html"},
+    "taesch": {"p/langlaufloipe-taesch-01tVj000005EvuqIAC": "2026-12-24/langlaufloipe.html"},
+    "lech": {"crosscountry_report.aspx?lang=de": "2026-12-24/crosscountry_report.html"},
     "saalachtal": {f"{SAALACHTAL_LISTE}{n}": f"2026-12-24/langlaufen_page{n}.html" for n in range(1, 6)},
     "lungau": {LUNGAU_LISTE: "2026-12-24/loipenuebersicht.html", f"{LUNGAU_LISTE}?page_gs156=2": "2026-12-24/loipenuebersicht_page2.html"},
     "zell-am-see-kaprun": {f"de/tour/{n}": f"2026-12-24/{n.split('~')[0]}.html" for n in ZELL_TOUREN},

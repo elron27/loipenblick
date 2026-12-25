@@ -576,6 +576,78 @@ loipen:
     technik: skating
     lat: 47.58119
     lon: 13.53601
+  '430002933':
+    km: 7.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.70672
+    lon: 13.94683
+  '430002934':
+    km: 3.0
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.70645
+    lon: 13.94622
+  '430002935':
+    km: 9.6
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.70604
+    lon: 13.94622
+  '430002936':
+    km: 4.3
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.70519
+    lon: 13.94563
+  '430002937':
+    km: 12.0
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.67241
+    lon: 13.97922
+  '430002939':
+    km: 1.8
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.69253
+    lon: 13.95159
+  '430002940':
+    km: 3.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.70557
+    lon: 13.9456
+  '430002941':
+    km: 14.8
+    schwierigkeit: schwer
+    technik: beides
+    lat: 48.70536
+    lon: 13.94586
+  '430002942':
+    km: 3.8
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.67248
+    lon: 13.97934
+  '430002943':
+    km: 13.2
+    schwierigkeit: mittel
+    technik: beides
+    lat: 48.67245
+    lon: 13.97919
+  '430002944':
+    km: 3.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.65413
+    lon: 14.00813
+  '430002945':
+    km: 4.0
+    schwierigkeit: leicht
+    technik: beides
+    lat: 48.65413
+    lon: 14.00729
   '430002990':
     km: 6.3
     schwierigkeit: schwer

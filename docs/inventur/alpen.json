@@ -290,30 +290,6 @@
    "wege": 3
   },
   {
-   "slug": "osm-boehmerwald-schoeneben",
-   "ort": "Böhmerwald (Grünwald und Aigen-Schlägl)",
-   "region": "muehlviertel",
-   "land": "AT",
-   "lat": 48.6782,
-   "lon": 13.985,
-   "hoehe_m": 1000,
-   "laenge_km": 20.1,
-   "technik": "beides",
-   "schwierigkeit": "leicht",
-   "nachtloipe": null,
-   "rundkurs": null,
-   "start": [
-    48.69391,
-    13.96823
-   ],
-   "station": {
-    "id": "77",
-    "name": "Rohrbach",
-    "hoehe_m": 613
-   },
-   "wege": 35
-  },
-  {
    "slug": "osm-gutau",
    "ort": "Gutau",
    "region": "muehlviertel",

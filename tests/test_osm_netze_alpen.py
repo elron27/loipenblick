@@ -42,7 +42,7 @@ def test_p85_jedes_netz_hat_gebiet_loipe_und_strecke():
     gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     strecken = {k: e for (q, k), e in osmstrecke.lade(CONFIG_DIR).items() if q == KEY}
     alle = loipen()
-    assert len(alle) == 91 and {d.source_key for d in alle} == set(strecken) == {n["slug"] for n in netze()}
+    assert len(alle) == 90 and {d.source_key for d in alle} == set(strecken) == {n["slug"] for n in netze()}
     for d in alle:
         g, linien = gebiete[d.gebiet_slug], strecken[d.source_key]["linien"]
         assert 2.5 <= d.laenge_km < 60 and 400 < g["hoehe_m"] < 2200, d.name
