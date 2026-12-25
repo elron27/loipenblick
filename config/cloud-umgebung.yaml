@@ -146,3 +146,30 @@ hosts:
   - www.infosnow.ch
   - zermatt.swiss
   - www.gnadenalm.com
+  # P95 bis P97 (25.12.2026): Loipenberichte im Allgaeu
+  - skiclub-kaufbeuren.de
+  - sv-stoettwang.de
+  - www.langlauf-oberguenzburg.de
+  - docs.google.com
+  - www.nesselwang.de
+  - www.ssv-wildpoldsried.de
+  - www.dietmannsried.de
+  - www.oy-mittelberg.de
+  - www.stadt-immenstadt.de
+  - www.westallgaeu.de
+  # P98 (25.12.2026): Allgaeu, nur zum Nachsehen der Stammdaten, der Worker ruft diese Seiten nicht ab
+  - dein.ostallgaeu.de
+  - www.lechbruck.de
+  - www.goerisried.de
+  - www.wald-allgaeu.de
+  - tsvaitrang.de
+  - www.buchenberg.de
+  - www.haldenwang.de
+  - www.altusried.de
+  - www.weitnau.de
+  - missen-wilhams.de
+  - www.alpsee-gruenten.de
+  - www.badhindelang.de
+  - www.ottobeuren.de
+  - www.unteregg.de
+  - www.heimenkirch.de
