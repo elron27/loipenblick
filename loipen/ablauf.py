@@ -25,6 +25,16 @@ log = logging.getLogger("loipen.ablauf")
 # B29: Eine Loipe, die ihre Quelle in vollstaendigen Laeufen so lange nicht mehr meldet, wird ausgeblendet
 # (active = False). Meldet die Quelle sie wieder, ist sie sofort wieder da.
 VERSCHWUNDEN_STUNDEN = 48
+# Quellen mit mindestens vier Abrufen am Tag (z. B. Kaiserwinkl, alle 2 Stunden) haben zwischen zwei Abrufen nie mehr
+# als eine Nacht Pause: Eine Loipe, die in drei Abrufen hintereinander fehlt, ist umbenannt oder abgebaut. Ohne diese
+# Verkuerzung blieb eine umbenannte Loipe 2 Tage als "offen, seit 2 Tagen nichts Neues" stehen (Kaiserwinkl, 25.12.2026).
+VERSCHWUNDEN_STUNDEN_OFT = 18
+OFT_ABRUFE_PRO_TAG = 4
+
+
+def verschwunden_stunden(quelle) -> int:
+    uhrzeiten = ((quelle.config or {}).get("zeitplan") or {}).get("saison_uhrzeiten") or []
+    return VERSCHWUNDEN_STUNDEN_OFT if len(uhrzeiten) >= OFT_ABRUFE_PRO_TAG else VERSCHWUNDEN_STUNDEN
 # Laenger ist keine Loipe (laengste echte: Rennsteig, 141 km). Groessere Werte sind Lesefehler, z. B. Meter als km.
 MAX_LAENGE_KM = 200
 STAMMDATEN_DIR = Path(__file__).resolve().parent.parent / "config" / "stammdaten"  # D21, wie loipen/konfig.py
@@ -227,7 +237,7 @@ def _blende_verschwundene_aus(session: Session, quelle: Quelle, gesehen: set[str
     aktive = session.scalars(select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.active)).all()
     if len(gesehen) * 2 < len(aktive):
         return
-    grenze = _aware(jetzt) - timedelta(hours=VERSCHWUNDEN_STUNDEN)
+    grenze = _aware(jetzt) - timedelta(hours=verschwunden_stunden(quelle))
     for loipe in aktive:
         if loipe.source_key in gesehen:
             continue
