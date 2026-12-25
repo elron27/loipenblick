@@ -90,3 +90,90 @@ gebiete:
       url: https://www.openstreetmap.org/way/625631014
       herkunft: osm
     verleih: []
+  osm-eisenerzer-ramsau:
+    parkplaetze:
+    - id: way/148075996
+      name: null
+      lat: 47.514871
+      lon: 14.83208
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/148075996
+      herkunft: osm
+  osm-kapellen-neuberg:
+    parkplaetze:
+    - id: node/1086044110
+      name: null
+      lat: 47.619587
+      lon: 15.66093
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1086044110
+      herkunft: osm
+    - id: way/1013880646
+      name: null
+      lat: 47.646622
+      lon: 15.630903
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1013880646
+      herkunft: osm
+  osm-mariazell:
+    parkplaetze:
+    - id: relation/11217305
+      name: null
+      lat: 47.811143
+      lon: 15.290332
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/relation/11217305
+      herkunft: osm
+    - id: way/1340187414
+      name: null
+      lat: 47.8075
+      lon: 15.287528
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1340187414
+      herkunft: osm
+  osm-tragoess:
+    parkplaetze:
+    - id: way/41675384
+      name: null
+      lat: 47.537045
+      lon: 15.067954
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/41675384
+      herkunft: osm
+    - id: way/41675392
+      name: null
+      lat: 47.536712
+      lon: 15.066716
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/41675392
+      herkunft: osm
+    - id: way/478626147
+      name: null
+      lat: 47.533827
+      lon: 15.077908
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/478626147
+      herkunft: osm
+  osm-trofaiach:
+    parkplaetze:
+    - id: way/234318381
+      name: Parkplatz Krumpenloipe
+      lat: 47.438886
+      lon: 14.995461
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/234318381
+      herkunft: osm
+    - id: way/238039676
+      name: null
+      lat: 47.438782
+      lon: 14.996169
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/238039676
+      herkunft: osm
+    - id: way/862750507
+      name: null
+      lat: 47.452095
+      lon: 14.981016
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/862750507
+      herkunft: osm

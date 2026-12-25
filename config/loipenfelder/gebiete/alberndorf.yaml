@@ -1,0 +1,25 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430006958':  # Loipe Alberndorf - Schlammersdorf
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006958/loipe-alberndorf-schlammersdorf.html
+      geprueft_am: '2026-12-24'
+    '430001934':  # Loipe Sportplatz - Alberndorf - Sportplatz
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz am Sportplatz Alberndorf'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001934/loipe-sportplatz-alberndorf-sportplatz.html
+      geprueft_am: '2026-12-24'
+    '430006959':  # Loipe Sportplatz - Spattendorf - Sportplatz
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006959/loipe-sportplatz-spattendorf-sportplatz.html
+      geprueft_am: '2026-12-24'
+    '430006560':  # Loipe am Sportplatz
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz am Sportplatz Alberndorf'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006560/loipe-am-sportplatz.html
+      geprueft_am: '2026-12-24'

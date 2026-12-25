@@ -1,0 +1,44 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002082':  # Ebentalerloipe - R1
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Innerrosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002082/ebentalerloipe-r1.html
+      geprueft_am: '2026-12-24'
+    '430002086':  # Hinterreitherloipe - R3
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Biathlon- und Langlaufarena Rosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002086/hinterreitherloipe-r3.html
+      geprueft_am: '2026-12-24'
+    '430002084':  # Leopoldenloipe - R2
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Biathlon- und Langlaufarena Rosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002084/leopoldenloipe-r2.html
+      geprueft_am: '2026-12-24'
+    '430010358':  # Stadionrunde - R6
+      parken:
+      - {name: 'Parkplatz Innerrosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010358/stadionrunde-r6.html
+      geprueft_am: '2026-12-24'
+    '430006084':  # Wettkampfloipe GRÜN - R5
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Biathlon- und Langlaufarena Rosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006084/wettkampfloipe-gruen-r5.html
+      geprueft_am: '2026-12-24'
+    '430006083':  # Wettkampfloipe ROT - R4
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Biathlon- und Langlaufarena Rosenau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006083/wettkampfloipe-rot-r4.html
+      geprueft_am: '2026-12-24'

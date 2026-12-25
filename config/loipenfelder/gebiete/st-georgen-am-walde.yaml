@@ -1,0 +1,23 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430007230':  # Gebetsberger-Loipe
+      parken:
+      - {name: 'Parkplatz Jausenstation Gebetsberger, Linden'}
+      - {name: 'Parkplatz Schaureithner, Linden'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007230/gebetsberger-loipe.html
+      geprueft_am: '2026-12-24'
+    '430007231':  # Harucksteiner-Loipe
+      parken:
+      - {name: 'Parkplatz Schaureithner, Linden'}
+      - {name: 'Parkplatz Unterweger, Linden'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007231/harucksteiner-loipe.html
+      geprueft_am: '2026-12-24'
+    '430007232':  # Unterweger-Loipe
+      parken:
+      - {name: 'Parkplatz Unterweger, Linden'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007232/unterweger-loipe.html
+      geprueft_am: '2026-12-24'

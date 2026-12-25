@@ -1,0 +1,33 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430000726':  # Flutlichtloipe
+      rundkurs: true
+      nachtloipe: true
+      parken:
+      - {name: 'Parkplatz Sportplatz Hirschbach'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000726/flutlichtloipe.html
+      geprueft_am: '2026-12-24'
+    '430000725':  # Kräuterloipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000725/kraeuterloipe.html
+      geprueft_am: '2026-12-24'
+    '430000722':  # Probierloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Kulturwirtshaus Pammer, Guttenbrunn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000722/probierloipe.html
+      geprueft_am: '2026-12-24'
+    '430000723':  # Skatingloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Kulturwirtshaus Pammer, Guttenbrunn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000723/skatingloipe.html
+      geprueft_am: '2026-12-24'
+    '430000724':  # Wirtshausloipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000724/wirtshausloipe.html
+      geprueft_am: '2026-12-24'

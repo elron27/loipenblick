@@ -1,0 +1,31 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430000739':  # Hausloipe St. Oswald - Nr. 20
+      rundkurs: true
+      parken:
+      - {name: 'Loipenparkplatz zwischen Holzmühle und Amesreith'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000739/hausloipe-st-oswald-nr-20.html
+      geprueft_am: '2026-12-24'
+    '430000740':  # Oswalderloipe Nr. 21 (Hochplateau-Loipe)
+      rundkurs: true
+      parken:
+      - {name: 'Loipenparkplatz zwischen Holzmühle und Amesreith'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000740/oswalderloipe-nr-21-hochplateau-loipe.html
+      geprueft_am: '2026-12-24'
+    '430000744':  # Plateauloipe - Nr. 32 (Hochplateau-Loipe St. Oswald)
+      rundkurs: true
+      parken:
+      - {name: 'Loipenparkplatz zwischen Holzmühle und Amesreith'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000744/plateauloipe-nr-32-hochplateau-loipe-st-oswald.html
+      geprueft_am: '2026-12-24'
+    '430000741':  # Skatingloipe - Nr. 31
+      rundkurs: true
+      parken:
+      - {name: 'Loipenparkplatz zwischen Holzmühle und Amesreith'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000741/skatingloipe-nr-31.html
+      geprueft_am: '2026-12-24'

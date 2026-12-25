@@ -1,0 +1,242 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  altenmarkt-zauchensee:
+    parkplaetze:
+    - id: way/745219393
+      name: null
+      lat: 47.381624
+      lon: 13.413897
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/745219393
+      herkunft: osm
+  arthurhaus:
+    parkplaetze:
+    - id: way/150237477
+      name: null
+      lat: 47.410084
+      lon: 13.129103
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/150237477
+      herkunft: osm
+  flachau:
+    parkplaetze:
+    - id: way/521612519
+      name: null
+      lat: 47.373636
+      lon: 13.382173
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/521612519
+      herkunft: osm
+    - id: way/521872498
+      name: null
+      lat: 47.366675
+      lon: 13.368078
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/521872498
+      herkunft: osm
+  gnadenalm:
+    parkplaetze:
+    - id: node/194101218
+      name: null
+      lat: 47.268107
+      lon: 13.49712
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/194101218
+      herkunft: osm
+    - id: way/1307901126
+      name: null
+      lat: 47.267928
+      lon: 13.497426
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1307901126
+      herkunft: osm
+  grossarltal:
+    parkplaetze:
+    - id: way/253632570
+      name: Hüttenwirt
+      lat: 47.17596
+      lon: 13.231261
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/253632570
+      herkunft: osm
+    - id: way/253632584
+      name: Parkplatz Hubalmweg
+      lat: 47.173123
+      lon: 13.237615
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/253632584
+      herkunft: osm
+    - id: way/255423763
+      name: null
+      lat: 47.235586
+      lon: 13.200238
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/255423763
+      herkunft: osm
+    - id: way/749206405
+      name: null
+      lat: 47.237492
+      lon: 13.200262
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/749206405
+      herkunft: osm
+  kleinarl:
+    parkplaetze:
+    - id: way/1354211256
+      name: null
+      lat: 47.273818
+      lon: 13.317355
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1354211256
+      herkunft: osm
+    - id: way/1354713542
+      name: null
+      lat: 47.277707
+      lon: 13.319843
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1354713542
+      herkunft: osm
+    - id: way/1354713543
+      name: null
+      lat: 47.277522
+      lon: 13.319522
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1354713543
+      herkunft: osm
+    - id: way/205394670
+      name: null
+      lat: 47.26987
+      lon: 13.323572
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/205394670
+      herkunft: osm
+  osm-goldegg:
+    parkplaetze:
+    - id: way/109934645
+      name: Schlossparkplatz
+      lat: 47.319942
+      lon: 13.100618
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/109934645
+      herkunft: osm
+    - id: way/110262289
+      name: null
+      lat: 47.313949
+      lon: 13.04494
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/110262289
+      herkunft: osm
+    - id: way/1120978619
+      name: null
+      lat: 47.319274
+      lon: 13.098528
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1120978619
+      herkunft: osm
+  osm-obertauern:
+    parkplaetze:
+    - id: way/1243212353
+      name: null
+      lat: 47.251535
+      lon: 13.560533
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1243212353
+      herkunft: osm
+    - id: way/1243212354
+      name: null
+      lat: 47.251298
+      lon: 13.560141
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1243212354
+      herkunft: osm
+    - id: way/23040148
+      name: P2 Zehnerkar
+      lat: 47.250554
+      lon: 13.54217
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/23040148
+      herkunft: osm
+  osm-werfenweng:
+    parkplaetze:
+    - id: way/296937307
+      name: null
+      lat: 47.458563
+      lon: 13.273799
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/296937307
+      herkunft: osm
+    - id: way/425932012
+      name: null
+      lat: 47.459086
+      lon: 13.274688
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/425932012
+      herkunft: osm
+  radstadt:
+    parkplaetze:
+    - id: way/132706597
+      name: null
+      lat: 47.376246
+      lon: 13.466669
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/132706597
+      herkunft: osm
+  rossbrand:
+    parkplaetze:
+    - id: way/82670577
+      name: null
+      lat: 47.414741
+      lon: 13.485163
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/82670577
+      herkunft: osm
+  st-johann-pongau:
+    parkplaetze:
+    - id: way/547259402
+      name: Wanderparkplatz
+      lat: 47.320658
+      lon: 13.205672
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/547259402
+      herkunft: osm
+  untertauern:
+    parkplaetze:
+    - id: way/1118142939
+      name: null
+      lat: 47.304017
+      lon: 13.507747
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1118142939
+      herkunft: osm
+    - id: way/130668919
+      name: null
+      lat: 47.300034
+      lon: 13.5054
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/130668919
+      herkunft: osm
+  wagrain:
+    parkplaetze:
+    - id: way/1129456524
+      name: null
+      lat: 47.336794
+      lon: 13.315231
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1129456524
+      herkunft: osm
+    - id: way/1354211258
+      name: null
+      lat: 47.27438
+      lon: 13.317388
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1354211258
+      herkunft: osm
+    - id: way/205397159
+      name: P1 Rote 8'er
+      lat: 47.35664
+      lon: 13.343317
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/205397159
+      herkunft: osm

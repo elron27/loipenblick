@@ -1,0 +1,31 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  mittersill:
+    'mittersill-hochmoor-loipe':  # Mittersill: Hochmoor-Loipe
+      parken:
+      - {name: 'Parkplatz Hochmoorloipe, gegenüber Mittelstation Panoramabahn', gebuehr_text: 'kostenlos'}
+      - {name: 'Parkplatz Kitzbüheler Alpen Lodge', gebuehr_text: 'kostenlos'}
+      - {name: 'Parkplatz Hochmoorstüberl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/mittersill-hochmoor-loipe.html
+      geprueft_am: '2026-12-24'
+    'hochmoor-loipe-tauernblick-runde-1a':  # Hochmoor-Loipe "Tauernblick-Runde" (1a)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Kitzbüheler Alpen Lodge (früher Tauernblick)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/hochmoor-loipe-tauernblick-runde-1a.html
+      geprueft_am: '2026-12-24'
+    'hochmoor-loipe-stueberl-runde-1b':  # Hochmoor-Loipe "Stüberl-Runde" (1b)
+      parken:
+      - {name: 'Parkplatz Hochmoorstüberl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/hochmoor-loipe-stueberl-runde-1b.html
+      geprueft_am: '2026-12-24'
+    'hochmoor-loipe-hochrainreith-runde-1c':  # Hochmoor-Loipe "Hochrainreith-Runde" (1c)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Hochmoorstüberl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/hochmoor-loipe-hochrainreith-runde-1c.html
+      geprueft_am: '2026-12-24'

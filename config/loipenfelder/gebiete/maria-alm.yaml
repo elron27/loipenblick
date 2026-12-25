@@ -1,0 +1,43 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  hochkoenig:
+    'gastegloipe':  # Gastegloipe
+      nachtloipe: true
+      parken:
+      - {name: 'Parkplatz bei der Ortseinfahrt Maria Alm', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/gastegloipe.html
+      geprueft_am: '2026-12-24'
+    'krallerwinkl-runde':  # Krallerwinkl Runde
+      parken:
+      - {name: 'Parkplätze nahe Erlebnisbad Sommerstein', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/krallerwinkl-runde.html
+      geprueft_am: '2026-12-24'
+    'moeserloipe-variante-1':  # Möserloipe Variante 1
+      parken:
+      - {name: 'Parkplatz an der Weggabelung Grießbachwinkl/Krallerwinkl, nahe Schwimmbad', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/moeserloipe-variante-1.html
+      geprueft_am: '2026-12-24'
+    'moeserloipe-variante-2':  # Möserloipe Variante 2
+      technik: klassisch
+      parken:
+      - {name: 'Parkplatz an der Weggabelung Grießbachwinkl/Krallerwinkl, nahe Schwimmbad', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/moeserloipe-variante-2.html
+      geprueft_am: '2026-12-24'
+    'moeserloipe-variante-3':  # Möserloipe Variante 3
+      technik: klassisch
+      parken:
+      - {name: 'Parkplatz an der Weggabelung Grießbachwinkl/Krallerwinkl, nahe Schwimmbad', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/moeserloipe-variante-3.html
+      geprueft_am: '2026-12-24'
+    'praterloipe':  # Praterloipe
+      technik: beides
+      parken:
+      - {name: 'Parkplatz an der Weggabelung Grießbachwinkl/Krallerwinkl, nahe Schwimmbad', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/praterloipe.html
+      geprueft_am: '2026-12-24'

@@ -1,0 +1,7 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-201606':  # Loipennetz St. Johann am Wimberg
+      technik: beides
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/201606/panoramaloipe.html
+      geprueft_am: '2026-12-24'

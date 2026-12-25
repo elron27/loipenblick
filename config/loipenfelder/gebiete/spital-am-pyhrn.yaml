@@ -1,0 +1,24 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001048':  # Gleinkerauloipe - S1
+      rundkurs: true
+      parken:
+      - {name: 'Kirchenparkplatz am Stiftsplatz, Spital am Pyhrn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001048/gleinkerauloipe-s1.html
+      geprueft_am: '2026-12-24'
+    '430002073':  # Trainingsloipe Spital am Pyhrn - S4
+      rundkurs: true
+      parken:
+      - {name: 'Kirchenparkplatz am Stiftsplatz, Spital am Pyhrn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002073/trainingsloipe-spital-am-pyhrn-s4.html
+      geprueft_am: '2026-12-24'
+    '430001047':  # Wurloipe - S2
+      rundkurs: true
+      parken:
+      - {name: 'Kirchenparkplatz am Stiftsplatz, Spital am Pyhrn'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001047/wurloipe-s2.html
+      geprueft_am: '2026-12-24'

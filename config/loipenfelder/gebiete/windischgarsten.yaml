@@ -1,0 +1,31 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001052':  # Edlbachloipe - RW2
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportarena Windischgarsten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001052/edlbachloipe-rw2.html
+      geprueft_am: '2026-12-24'
+    '430001054':  # Gunstloipe - RW4
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportarena Windischgarsten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001054/gunstloipe-rw4.html
+      geprueft_am: '2026-12-24'
+    '430001055':  # Sonnwendloipe - RW5
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportarena Windischgarsten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001055/sonnwendloipe-rw5.html
+      geprueft_am: '2026-12-24'
+    '430001051':  # Zölskogelloipe - RW1
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportarena Windischgarsten'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001051/zoelskogelloipe-rw1.html
+      geprueft_am: '2026-12-24'

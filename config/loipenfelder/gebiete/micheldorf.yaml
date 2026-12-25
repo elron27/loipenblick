@@ -1,0 +1,8 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-430027474':  # Loipennetz Micheldorf
+      laenge_km: 3
+      technik: beides
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/430027474/langlaufloipe-in-der-krems.html
+      geprueft_am: '2026-12-24'

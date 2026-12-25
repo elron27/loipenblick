@@ -1,0 +1,17 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  hochkoenig:
+    'hochmaisloipe':  # Hochmaisloipe
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Hochmaisbahn oder an der Kirche in Hinterthal', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/hochmaisloipe.html
+      geprueft_am: '2026-12-24'
+    'talschluss-loipe-hinterthal':  # Talschluss-Loipe Hinterthal
+      technik: klassisch
+      parken:
+      - {name: 'Parkplatz Hochmaisbahn oder an der Kirche in Hinterthal', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/talschluss-loipe-hinterthal.html
+      geprueft_am: '2026-12-24'

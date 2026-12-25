@@ -1,0 +1,11 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'loipe-walchhof-untertauern-30':  # Loipe Walchhof-Untertauern (30)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/loipe-walchhof-untertauern-30.html
+      geprueft_am: '2026-12-24'
+    'ortsloipe-untertauern-26':  # Ortsloipe Untertauern (26)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/ortsloipe-untertauern-26.html
+      geprueft_am: '2026-12-24'

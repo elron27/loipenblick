@@ -1,0 +1,8 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-201892':  # Loipennetz Neustift im Mühlkreis
+      laenge_km: 36
+      technik: beides
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/201892/langlaufloipen-neustift-im-muehlkreis.html
+      geprueft_am: '2026-12-24'

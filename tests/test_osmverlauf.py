@@ -98,3 +98,26 @@ def test_d28_gebuehr_geht_nie_an_den_nachbarparkplatz(tmp_path):
     assert [(p["id"], p["gebuehr_text"]) for p in g["a"]["parkplaetze"]] == [
         ("way/1", None), ("way/2", "kostenlos laut OpenStreetMap"), ("way/3", "gebührenpflichtig laut OpenStreetMap")]
     assert len(g["b"]["parkplaetze"]) == 1 and g["b"]["parkplaetze"][0]["gebuehr_text"] == "kostenlos laut OpenStreetMap"
+
+
+@pytest.mark.req("D28")
+def test_overpass_ersetzt_den_europa_auszug_fuer_einzelne_quellen():
+    from scripts import osm_verlauf as skript
+
+    assert skript.kacheln([(47.375, 13.375)]) == {(947, 267)}  # Mitte einer Kachel: der Rand reicht nicht in die Nachbarn
+    assert skript.kacheln([(47.351, 13.375)]) == {(946, 267), (947, 267)}  # am Suedrand kommt die Nachbarkachel dazu
+    abfrage = skript.overpass_abfrage([(947, 267)])
+    assert 'nwr["amenity"="parking"](47.35,13.35,47.40,13.40);' in abfrage
+    assert 'way["piste:type"="nordic"](47.35,13.35,47.40,13.40);' in abfrage
+    roh = skript.lies_overpass([
+        {"type": "way", "id": 1, "center": {"lat": 47.36, "lon": 13.36}, "tags": {"amenity": "parking", "fee": "no", "surface": "asphalt"}},
+        {"type": "way", "id": 1, "center": {"lat": 47.36, "lon": 13.36}, "tags": {"amenity": "parking", "fee": "no"}},
+        {"type": "node", "id": 2, "lat": 47.37, "lon": 13.37, "tags": {"amenity": "parking", "name": "P1"}},
+        {"type": "way", "id": 3, "tags": {"piste:type": "nordic", "lit": "yes"},
+         "geometry": [{"lat": 47.36, "lon": 13.36}, {"lat": 47.37, "lon": 13.37}]},
+        {"type": "way", "id": 4, "tags": {"piste:type": "nordic"}, "geometry": [{"lat": 47.36, "lon": 13.36}]},
+    ])
+    assert [(p["id"], p["tags"]) for p in roh["parkplaetze"]] == [
+        ("way/1", {"amenity": "parking", "fee": "no"}), ("node/2", {"amenity": "parking", "name": "P1"})]
+    assert [w["id"] for w in roh["wege"]] == ["way/3"] and roh["wege"][0]["linie"] == [[47.36, 13.36], [47.37, 13.37]]
+    assert roh["orte"] == []

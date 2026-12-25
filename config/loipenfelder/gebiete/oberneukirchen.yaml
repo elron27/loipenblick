@@ -1,0 +1,63 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430010721':  # Amesschlagloipe - Verbindung zum Golfplatz
+      parken:
+      - {name: 'Parkplatz Restaurant Waldinsel, Golfplatz Sterngartl'}
+      - {name: 'Parkplatz In der Au'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010721/amesschlagloipe-verbindung-zum-golfplatz.html
+      geprueft_am: '2026-12-24'
+    '430010722':  # Amesschlagloipe - Verbindung zur Bergrunde + Fuchsnebn
+      parken:
+      - {name: 'Parkplatz Restaurant Waldinsel, Golfplatz Sterngartl'}
+      - {name: 'Parkplatz In der Au'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010722/amesschlagloipe-verbindung-zur-bergrunde-fuchsnebn.html
+      geprueft_am: '2026-12-24'
+    '430001989':  # Amesschlagloipe Nr. 1
+      parken:
+      - {name: 'Parkplatz In der Au'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001989/amesschlagloipe-nr-1.html
+      geprueft_am: '2026-12-24'
+    '430010720':  # Bergloipe Nr. 2
+      parken:
+      - {name: 'Parkplatz Mittelschule Oberneukirchen'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010720/bergloipe-nr-2.html
+      geprueft_am: '2026-12-24'
+    '430001995':  # Brunnwaldloipe Nr. 3.2
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001995/brunnwaldloipe-nr-3-2.html
+      geprueft_am: '2026-12-24'
+    '430010717':  # Distltalloipe Nr. 5
+      parken:
+      - {name: 'Parkplatz Volksschule Zwettl an der Rodl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010717/distltalloipe-nr-5.html
+      geprueft_am: '2026-12-24'
+    '430010715':  # Golfplatzloipe groß Nr. 4.2
+      parken:
+      - {name: 'Parkplatz Restaurant Waldinsel, Golfplatz Sterngartl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010715/golfplatzloipe-gross-nr-4-2.html
+      geprueft_am: '2026-12-24'
+    '430007206':  # Golfplatzloipe klein Nr. 4.1
+      parken:
+      - {name: 'Parkplatz Restaurant Waldinsel, Golfplatz Sterngartl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430007206/golfplatzloipe-klein-nr-4-1.html
+      geprueft_am: '2026-12-24'
+    '430001997':  # Panoramaloipe Oberbrunnwald Nr. 3.1
+      parken:
+      - {name: 'Parkplatz Sportanlage Traberg'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001997/panoramaloipe-oberbrunnwald-nr-3-1.html
+      geprueft_am: '2026-12-24'
+    '430010755':  # Rodltalloipe Nr. 6
+      parken:
+      - {name: 'Parkplatz Volksschule Zwettl an der Rodl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430010755/rodltalloipe-nr-6.html
+      geprueft_am: '2026-12-24'

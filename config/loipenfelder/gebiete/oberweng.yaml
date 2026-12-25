@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001050':  # Oberwenger Winklertalloipe - S3
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Skilift Hotz, Oberweng'}
+      ersetze_im_gebiet: true
+      url: https://www.360alpenland.com/oesterreich-tour/detail/430001050/oberwenger-winkle
+      geprueft_am: '2026-12-24'

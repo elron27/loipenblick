@@ -1,0 +1,115 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  attergau:
+    parkplaetze:
+    - id: way/1482019578
+      name: null
+      lat: 47.90863
+      lon: 13.448549
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1482019578
+      herkunft: osm
+    - id: way/190908772
+      name: null
+      lat: 47.913699
+      lon: 13.435981
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/190908772
+      herkunft: osm
+  bad-goisern:
+    parkplaetze:
+    - id: node/940724881
+      name: null
+      lat: 47.623345
+      lon: 13.613617
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/940724881
+      herkunft: osm
+  gruenau-almtal:
+    parkplaetze:
+    - id: way/367155135
+      name: null
+      lat: 47.853992
+      lon: 13.957492
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/367155135
+      herkunft: osm
+    - id: way/867793508
+      name: null
+      lat: 47.853625
+      lon: 13.953198
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/867793508
+      herkunft: osm
+  neukirchen-viechtau:
+    parkplaetze:
+    - id: way/129139727
+      name: null
+      lat: 47.874574
+      lon: 13.728903
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/129139727
+      herkunft: osm
+  obertraun:
+    parkplaetze:
+    - id: way/128272827
+      name: Koppenwinkel
+      lat: 47.563512
+      lon: 13.723061
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/128272827
+      herkunft: osm
+  osm-habernau:
+    parkplaetze:
+    - id: way/25159709
+      name: null
+      lat: 47.777551
+      lon: 13.960736
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/25159709
+      herkunft: osm
+  predigstuhl-goisern:
+    parkplaetze:
+    - id: way/127097627
+      name: null
+      lat: 47.654252
+      lon: 13.639298
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/127097627
+      herkunft: osm
+  rettenbachalm:
+    parkplaetze:
+    - id: way/37339692
+      name: Rettenbachalm
+      lat: 47.692356
+      lon: 13.711758
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/37339692
+      herkunft: osm
+  st-wolfgang:
+    parkplaetze:
+    - id: way/1134275616
+      name: null
+      lat: 47.72166
+      lon: 13.485719
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1134275616
+      herkunft: osm
+    - id: way/169986037
+      name: null
+      lat: 47.71652
+      lon: 13.485971
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/169986037
+      herkunft: osm
+  traunkirchen:
+    parkplaetze:
+    - id: way/1035886526
+      name: null
+      lat: 47.860042
+      lon: 13.775839
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1035886526
+      herkunft: osm

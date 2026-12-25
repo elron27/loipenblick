@@ -1,0 +1,31 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'flachauwinkl-loipe-40':  # Flachauwinkl Loipe (40)
+      technik: beides
+      parken:
+      - {name: 'Liftparkplatz Star Jet (rund 500 m zum Einstieg)'}
+      - {name: 'Parkplatz BBF-Center Flachau (rund 500 m zum Einstieg)'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/flachauwinkl-loipe-40.html
+      geprueft_am: '2026-12-24'
+    'ortsloipe-flachau-43':  # Ortsloipe Flachau (43)
+      parken:
+      - {name: 'Parkplatz Achterjet', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/ortsloipe-flachau-43.html
+      geprueft_am: '2026-12-24'
+    'reitdorf-loipe-41':  # Reitdorf Loipe (41)
+      technik: beides
+      parken:
+      - {name: 'Liftparkplatz Space Jet'}
+      - {name: 'Liftparkplatz Achter Jet'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/reitdorf-loipe-41.html
+      geprueft_am: '2026-12-24'
+    'schloss-hoech-loipe-42':  # Schloss Höch Loipe (42)
+      parken:
+      - {name: 'Parkmöglichkeit beim Schloss Höch'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/schloss-hoech-loipe-42.html
+      geprueft_am: '2026-12-24'

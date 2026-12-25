@@ -365,3 +365,19 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-le-cret:
+    parkplaetze:
+    - id: way/692481255
+      name: null
+      lat: 46.609357
+      lon: 6.909205
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/692481255
+      herkunft: osm
+    - id: way/692481256
+      name: null
+      lat: 46.609101
+      lon: 6.90906
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/692481256
+      herkunft: osm

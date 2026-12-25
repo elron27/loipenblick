@@ -1,0 +1,21 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430001968':  # Anbindungsloipe Leopoldschlag bis Rainbach
+      parken:
+      - {name: 'Parkplatz beim Feuerwehrhaus Leopoldschlag'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001968/anbindungsloipe-leopoldschlag-bis-rainbach.html
+      geprueft_am: '2026-12-24'
+    '430001970':  # Franzosenhof-Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001970/franzosenhof-loipe.html
+      geprueft_am: '2026-12-24'
+    '430001971':  # Mardetschläger Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001971/mardetschlaeger-loipe.html
+      geprueft_am: '2026-12-24'
+    '430001969':  # Töpferweg-Loipe
+      rundkurs: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001969/toepferweg-loipe.html
+      geprueft_am: '2026-12-24'

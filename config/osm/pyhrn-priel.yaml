@@ -1,0 +1,54 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  hutterer-boeden:
+    parkplaetze:
+    - id: way/1328234780
+      name: null
+      lat: 47.679164
+      lon: 14.169068
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1328234780
+      herkunft: osm
+    - id: way/867858696
+      name: null
+      lat: 47.67981
+      lon: 14.170236
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/867858696
+      herkunft: osm
+  spital-am-pyhrn:
+    parkplaetze:
+    - id: way/89373389
+      name: null
+      lat: 47.665526
+      lon: 14.34009
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/89373389
+      herkunft: osm
+  steyrling:
+    parkplaetze:
+    - id: way/458565498
+      name: null
+      lat: 47.805598
+      lon: 14.128254
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/458565498
+      herkunft: osm
+    - id: way/460824606
+      name: null
+      lat: 47.806145
+      lon: 14.12297
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/460824606
+      herkunft: osm
+  windischgarsten:
+    parkplaetze:
+    - id: way/1334512923
+      name: null
+      lat: 47.720961
+      lon: 14.32335
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1334512923
+      herkunft: osm

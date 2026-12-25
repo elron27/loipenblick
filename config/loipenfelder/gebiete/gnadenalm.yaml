@@ -1,0 +1,15 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'gnadenalm-loipe-blau-27':  # Gnadenalm Loipe blau (27)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/gnadenalm-loipe-blau-27.html
+      geprueft_am: '2026-12-24'
+    'gnadenalm-loipe-rot-28':  # Gnadenalm Loipe rot (28)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/gnadenalm-loipe-rot-28.html
+      geprueft_am: '2026-12-24'
+    'gnadenalm-loipe-schwarz-29':  # Gnadenalm Loipe schwarz (29)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/gnadenalm-loipe-schwarz-29.html
+      geprueft_am: '2026-12-24'

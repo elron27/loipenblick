@@ -1,0 +1,24 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'ennstal-loipe-21':  # Ennstal Loipe (21)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Langlaufzentrum Radstadt'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/ennstal-loipe-21.html
+      geprueft_am: '2026-12-24'
+    'ortsloipe-radstadt-20':  # Ortsloipe Radstadt (20)
+      technik: beides
+      parken:
+      - {name: 'Dauerparkplätze außerhalb der Stadtmauer Radstadt', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/ortsloipe-radstadt-20.html
+      geprueft_am: '2026-12-24'
+    'taurach-loipe-22':  # Taurach Loipe (22)
+      technik: beides
+      parken:
+      - {name: 'Dauerparkplätze außerhalb der Stadtmauer Radstadt (Stadtteich, Gardeplatz, Sportzentrum)', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/taurach-loipe-22.html
+      geprueft_am: '2026-12-24'

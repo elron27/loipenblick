@@ -1,11 +1,15 @@
 """D28: OpenStreetMap entlang der Loipenstrecken auswerten (Regeln: loipen/osmverlauf.py).
 
-Zwei Schritte, damit die Regeln ohne neuen Download angepasst werden koennen:
+Ernte und Auswertung getrennt, damit die Regeln ohne neuen Download angepasst werden koennen:
 
     python scripts/osm_verlauf.py ernte --seite .stamm/site [--auszug deutschland] --roh .osm-roh
         (Workflow "Stammdaten", Auftrag "osm-verlauf"; braucht das Paket osmium)
         Laedt den Auszug vom GWDG-Spiegel, filtert nordische Pisten, Parkplaetze, Bahnhoefe und Seilbahnstationen und legt alles,
         was naeher als rund 1 km an einer Loipe liegt, als <auszug>.json.gz ab (Artefakt "osm-roh" des Laufs).
+
+    python scripts/osm_verlauf.py overpass --seite <site> --roh <ordner> --quelle salzburger-sportwelt [--quelle ...]
+        Dasselbe fuer einzelne Quellen ueber einen oeffentlichen Overpass-Server, ohne den Europa-Auszug (32 GB). Fragt nur
+        Loipen mit Luecke ab, nacheinander in kleinen Paketen; fertige Pakete liegen im Ordner und werden nicht wiederholt.
 
     python scripts/osm_verlauf.py auswerten --seite <site> --roh <ordner>
         Schreibt config/stammdaten/osm-verlauf.yaml und ergaenzt die Parkplaetze in config/osm/<region>.yaml. Beruecksichtigt nur
@@ -14,11 +18,16 @@ Zwei Schritte, damit die Regeln ohne neuen Download angepasst werden koennen:
 
 import argparse
 import gzip
+import hashlib
 import json
 import logging
+import math
 import os
 import subprocess
 import sys
+import time
+import urllib.parse
+import urllib.request
 from array import array
 from datetime import date
 from pathlib import Path
@@ -42,6 +51,10 @@ UMKREIS_ZELLEN = 2      # Rasterzellen (loipen/osmverlauf.py) rund um jeden Stre
 PARK_TAGS = ("amenity", "name", "access", "fee", "parking", "capacity")
 WEG_TAGS = ("piste:type", "piste:grooming", "piste:difficulty", "lit", "piste:lit", "name", "piste:name")
 ORT_TAGS = ("aerialway", "railway", "name")
+OVERPASS = "https://overpass.private.coffee/api/interpreter"    # am 24.12.2026 aus der Cloud erreichbar, ebenso maps.mail.ru
+OVERPASS_KACHEL = 0.05  # Kantenlaenge in Grad
+OVERPASS_PAKET = 12     # Kacheln je Abfrage
+OVERPASS_PAUSE_S = 3
 ZIEL = ROOT / "config" / "stammdaten" / "osm-verlauf.yaml"
 ZIEL_OSM = ROOT / "config" / "osm"
 
@@ -147,6 +160,82 @@ def ernte(args) -> int:
     return 1 if fehler else 0
 
 
+def kacheln(punkte: list[tuple[float, float]], rand: float = 0.014) -> set[tuple[int, int]]:
+    """Rasterkacheln (Suedwestecke in Schritten von OVERPASS_KACHEL Grad), die alle Punkte samt rund 1 km Rand abdecken."""
+    return {(math.floor((lat + dy) / OVERPASS_KACHEL), math.floor((lon + dx) / OVERPASS_KACHEL))
+            for lat, lon in punkte for dy in (-rand, 0, rand) for dx in (-rand, 0, rand)}
+
+
+def overpass_abfrage(paket: list[tuple[int, int]]) -> str:
+    """Parkplaetze und nordische Wege in den Kacheln."""
+    k = OVERPASS_KACHEL
+    boxen = [f"({y * k:.2f},{x * k:.2f},{(y + 1) * k:.2f},{(x + 1) * k:.2f})" for y, x in paket]
+    parken = "".join(f'nwr["amenity"="parking"]{b};' for b in boxen)
+    wege = "".join(f'way["piste:type"="nordic"]{b};' for b in boxen)
+    return f"[out:json][timeout:90];({parken});out tags center;({wege});out tags geom;"
+
+
+def lies_overpass(elemente: list[dict]) -> dict:
+    """Overpass-Antwort in dieselbe Form wie lies_pbf (ohne Stationen)."""
+    parken, wege = {}, {}
+    for e in elemente:
+        tags, oid = e.get("tags") or {}, f"{e['type']}/{e['id']}"
+        if tags.get("amenity") == "parking":
+            ort = e.get("center") or e
+            if "lat" in ort:
+                parken[oid] = {"id": oid, "lat": round(ort["lat"], 6), "lon": round(ort["lon"], 6),
+                               "tags": {k: tags[k] for k in PARK_TAGS if k in tags}}
+        elif tags.get("piste:type") == "nordic":
+            linie = [[round(p["lat"], 5), round(p["lon"], 5)] for p in e.get("geometry") or [] if p]
+            if len(linie) >= 2:
+                wege[oid] = {"id": oid, "tags": {k: tags[k] for k in WEG_TAGS if k in tags}, "linie": linie}
+    return {"parkplaetze": list(parken.values()), "wege": list(wege.values()), "orte": []}
+
+
+def hole_overpass(server: str, abfrage: str, versuche: int = 4) -> list[dict]:
+    anfrage = urllib.request.Request(server, urllib.parse.urlencode({"data": abfrage}).encode(),
+                                     headers={"User-Agent": os.environ.get("LOIPEN_USER_AGENT") or "LoipenBot/0.1"})
+    for versuch in range(versuche):
+        try:
+            with urllib.request.urlopen(anfrage, timeout=120) as antwort:
+                daten = json.load(antwort)
+            if "remark" in daten:   # Zeit- oder Speichergrenze: die Liste ist dann unvollstaendig
+                raise OSError(daten["remark"])
+            return daten["elements"]
+        except (OSError, ValueError) as e:
+            log.warning("Overpass, Versuch %d: %s", versuch + 1, e)
+            time.sleep(15 * (versuch + 1))
+    raise SystemExit(f"{server} antwortet nicht, fertige Pakete bleiben im Ordner")
+
+
+def ernte_overpass(args) -> int:
+    schluessel = schluessel_aus_db()
+    alle: set[tuple[int, int]] = set()
+    for _, _, l, linien in loipen_der_seite(args.seite):
+        if schluessel[l["id"]][0] not in (args.quelle or ()):
+            continue
+        if all(parkplatz_ok(l.get("parken"))) and all(l.get(f) not in (None, "", "unbekannt") for f in osmverlauf.FELDER):
+            continue
+        punkte = [p for linie in linien for p in osmverlauf.abtasten(linie, 0.5)]
+        if l.get("lat") is not None:
+            punkte.append((l["lat"], l["lon"]))
+        alle |= kacheln(punkte)
+    args.roh.mkdir(parents=True, exist_ok=True)
+    folge = sorted(alle)
+    pakete = [folge[i:i + OVERPASS_PAKET] for i in range(0, len(folge), OVERPASS_PAKET)]
+    print(f"{len(folge)} Kacheln, {len(pakete)} Abfragen", flush=True)
+    for paket in pakete:
+        abfrage = overpass_abfrage(paket)
+        datei = args.roh / f"overpass-{hashlib.sha1(abfrage.encode()).hexdigest()[:12]}.json.gz"
+        if datei.exists():
+            continue
+        roh = lies_overpass(hole_overpass(args.server, abfrage))
+        with gzip.open(datei, "wt", encoding="utf-8") as f:
+            json.dump(roh, f, ensure_ascii=False, separators=(",", ":"))
+        time.sleep(OVERPASS_PAUSE_S)
+    return 0
+
+
 # ---------- Auswertung ----------
 
 def lies_roh(ordner: Path) -> dict:
@@ -244,15 +333,17 @@ def ergaenze_parkplaetze(datei: Path, gebiete: dict[str, dict[str, dict]], stand
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("schritt", choices=("ernte", "auswerten"))
+    ap.add_argument("schritt", choices=("ernte", "overpass", "auswerten"))
     ap.add_argument("--seite", type=Path, required=True)
     ap.add_argument("--roh", type=Path, default=Path(".osm-roh"))
     ap.add_argument("--pbf", type=Path, help="schon geladene Datei statt Download (nur mit einem --auszug)")
     ap.add_argument("--auszug", action="append", choices=list(AUSZUEGE))
+    ap.add_argument("--quelle", action="append", help="Quellenschluessel fuer den Schritt overpass (mehrfach)")
+    ap.add_argument("--server", default=OVERPASS)
     ap.add_argument("--stand", default=date.today().isoformat())
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    return ernte(args) if args.schritt == "ernte" else auswerten(args)
+    return {"ernte": ernte, "overpass": ernte_overpass, "auswerten": auswerten}[args.schritt](args)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002002':  # Golfplatz Loipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz beim Golfhotel Aschau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002002/golfplatz-loipe.html
+      geprueft_am: '2026-12-24'
+    '430002005':  # Mönichsreithrunde
+      parken:
+      - {name: 'Parkplatz Schwarzenbach (200 m zur Loipe)'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002005/moenichsreithrunde.html
+      geprueft_am: '2026-12-24'
+    '430002003':  # Rußbachrunde
+      parken:
+      - {name: 'Parkplatz beim Bierstüberl Kogler, Rußbach'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002003/russbachrunde.html
+      geprueft_am: '2026-12-24'
+    '430002215':  # Seeufer Loipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Sportplatz Strobl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002215/seeufer-loipe.html
+      geprueft_am: '2026-12-24'
+    '430002216':  # Weißenbachrunde / Nummer 2
+      parken:
+      - {name: 'Parkplatz Gasthaus Weberhäusl, Weißenbach'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002216/weissenbachrunde-nummer-2.html
+      geprueft_am: '2026-12-24'
+    '430002004':  # Wolfgangtal Loipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Busbahnhof Strobl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002004/wolfgangtal-loipe.html
+      geprueft_am: '2026-12-24'

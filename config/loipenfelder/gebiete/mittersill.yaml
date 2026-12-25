@@ -1,0 +1,17 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  mittersill:
+    'hollersbach-hollersbach-loipe':  # Hollersbach: Hollersbach Loipe
+      parken:
+      - {name: 'Parkplatz Badesee Hollersbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/hollersbach-hollersbach-loipe.html
+      geprueft_am: '2026-12-24'
+    'mittersill-stadtloipe':  # Mittersill: Stadtloipe
+      technik: beides
+      nachtloipe: true
+      parken:
+      - {name: 'Parkplatz Waldkindergarten Mittersill', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.mittersill.info/de/touren/mittersill-stadtloipe.html
+      geprueft_am: '2026-12-24'

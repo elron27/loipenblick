@@ -1,0 +1,40 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  alpenregion-klostertal:
+    'langlaufloipe-alfenz-2-abschnitt-kloesterle-am-arlberg':  # Langlaufloipe Alfenz - 2. Abschnitt
+      laenge_km: 5.01
+      schwierigkeit: mittel
+      technik: beides
+      rundkurs: false
+      parken:
+      - {name: 'Parkplatz Almwasserpark Klösterle', lat: 47.13079, lon: 10.0942}
+      ersetze_im_gebiet: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/langlaufloipe-alfenz-2-abschnitt-kloesterle-am-arlberg-1_vc5638
+      geprueft_am: '2026-12-24'
+    'schattahalb-loipe-kloesterle-am-arlberg':  # Schattahalb Loipe
+      laenge_km: 0.69
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Almwasserpark Klösterle', lat: 47.13079, lon: 10.0942}
+      ersetze_im_gebiet: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/schattahalb-loipe-kloesterle-am-arlberg-2_vc5640
+      geprueft_am: '2026-12-24'
+    'sunnahalb-loipe-kloesterle-am-arlberg':  # Sunnahalb Loipe
+      laenge_km: 2.26
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/sunnahalb-loipe-kloesterle-am-arlberg-2_vc5635
+      geprueft_am: '2026-12-24'
+    'uebungsloipe-wald-am-arlberg':  # Übungsloipe
+      laenge_km: 0.61
+      schwierigkeit: leicht
+      technik: beides
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz gegenüber Gasthof Spullersee, Wald am Arlberg', lat: 47.13277, lon: 10.05366}
+      ersetze_im_gebiet: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/uebungsloipe-wald-am-arlberg-2_vc5636
+      geprueft_am: '2026-12-24'

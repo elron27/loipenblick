@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  bregenzerwald-loipenbericht:
+    'nordic-sport-park-sulzberg':  # Nordic Sport Park Sulzberg
+      laenge_km: 20
+      technik: beides
+      nachtloipe: true
+      url: https://www.sibra-bregenzerwald.com/aktivitaet/nordic-sport-park-sulzberg/
+      geprueft_am: '2026-12-24'
+      hinweis: '4 km mit Flutlicht'

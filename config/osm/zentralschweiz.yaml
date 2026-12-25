@@ -930,3 +930,152 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
+  osm-eigenthal:
+    parkplaetze:
+    - id: way/1123743300
+      name: null
+      lat: 47.004092
+      lon: 8.22015
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1123743300
+      herkunft: osm
+    - id: way/193582497
+      name: Lindenstübli
+      lat: 47.005065
+      lon: 8.219369
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/193582497
+      herkunft: osm
+  osm-finsterwald-entlebuch:
+    parkplaetze:
+    - id: way/1075497200
+      name: null
+      lat: 46.974892
+      lon: 8.111713
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1075497200
+      herkunft: osm
+    - id: way/1075497202
+      name: null
+      lat: 46.97551
+      lon: 8.110692
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1075497202
+      herkunft: osm
+  osm-marbach-escholzmatt:
+    parkplaetze:
+    - id: way/1177957463
+      name: null
+      lat: 46.84953
+      lon: 7.894258
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1177957463
+      herkunft: osm
+    - id: way/126193261
+      name: null
+      lat: 46.854238
+      lon: 7.90078
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/126193261
+      herkunft: osm
+    - id: way/274145544
+      name: Sportbahnen Marbachegg
+      lat: 46.850521
+      lon: 7.89538
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/274145544
+      herkunft: osm
+  osm-menzingen:
+    parkplaetze:
+    - id: node/676682548
+      name: null
+      lat: 47.178079
+      lon: 8.590046
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/676682548
+      herkunft: osm
+  osm-muotathal:
+    parkplaetze:
+    - id: node/566152134
+      name: null
+      lat: 46.974005
+      lon: 8.74177
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/566152134
+      herkunft: osm
+    - id: relation/5668713
+      name: null
+      lat: 46.973695
+      lon: 8.757781
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/relation/5668713
+      herkunft: osm
+    - id: way/380567887
+      name: null
+      lat: 46.973426
+      lon: 8.759187
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/380567887
+      herkunft: osm
+  osm-unterschaechen:
+    parkplaetze:
+    - id: way/1289729637
+      name: null
+      lat: 46.864716
+      lon: 8.779993
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1289729637
+      herkunft: osm
+    - id: way/1595217284
+      name: null
+      lat: 46.863373
+      lon: 8.769147
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1595217284
+      herkunft: osm
+    - id: way/686660242
+      name: Raiffeisen Langlauf Zentrum
+      lat: 46.863771
+      lon: 8.767047
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/686660242
+      herkunft: osm
+  osm-urnerboden:
+    parkplaetze:
+    - id: way/1302935269
+      name: null
+      lat: 46.89325
+      lon: 8.909975
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1302935269
+      herkunft: osm
+    - id: way/387216396
+      name: null
+      lat: 46.895054
+      lon: 8.914567
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/387216396
+      herkunft: osm
+  osm-zugerberg:
+    parkplaetze:
+    - id: node/1247140097
+      name: null
+      lat: 47.120346
+      lon: 8.540106
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/1247140097
+      herkunft: osm
+    - id: node/2088654722
+      name: null
+      lat: 47.143659
+      lon: 8.532606
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2088654722
+      herkunft: osm
+    - id: relation/6968547
+      name: null
+      lat: 47.146547
+      lon: 8.537802
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/relation/6968547
+      herkunft: osm

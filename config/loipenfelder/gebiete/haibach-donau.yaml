@@ -1,0 +1,7 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-201154':  # Loipennetz Haibach ob der Donau
+      laenge_km: 6
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/201154/haibacher-langlaufloipe.html
+      geprueft_am: '2026-12-24'

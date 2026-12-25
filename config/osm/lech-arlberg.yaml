@@ -1,0 +1,27 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-lech-zug:
+    parkplaetze:
+    - id: way/127731794
+      name: Schlosskopfparkplatz (P4)
+      lat: 47.212969
+      lon: 10.147525
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/127731794
+      herkunft: osm
+    - id: way/130286639
+      name: Parkgarage Mühle
+      lat: 47.205388
+      lon: 10.139997
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/130286639
+      herkunft: osm
+    - id: way/155844827
+      name: null
+      lat: 47.198883
+      lon: 10.101733
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/155844827
+      herkunft: osm

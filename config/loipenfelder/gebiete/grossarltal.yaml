@@ -1,0 +1,14 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  grossarltal:
+    'grossarl-loipe-mit-verbindung-huettschlag':  # Großarl-Loipe (mit Verbindung Hüttschlag)
+      technik: beides
+      nachtloipe: true
+      url: https://www.grossarltal.info/de/winter/sport-freizeit/langlaufen-und-skaten.html
+      geprueft_am: '2026-12-24'
+      hinweis: 'Teilstück Reitwiese (2,5 km) mit Flutlicht'
+    'huettschlag-loipe':  # Hüttschlag-Loipe
+      nachtloipe: true
+      url: https://www.grossarltal.info/de/winter/sport-freizeit/langlaufen-und-skaten.html
+      geprueft_am: '2026-12-24'
+      hinweis: 'Teilstück beim Aschaustüberl (3 km) mit Flutlicht'

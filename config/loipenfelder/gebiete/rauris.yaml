@@ -1,0 +1,35 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  raurisertal:
+    'l1':  # L1 Rauris Loipe
+      schwierigkeit: leicht
+      rundkurs: true
+      url: https://www.rauriserhof.at/en/winter-salzburg/cross-country-skiing
+      geprueft_am: '2026-12-24'
+    'l2':  # L2 Bucheben Loipe
+      schwierigkeit: mittel
+      parken:
+      - {name: 'Parkplatz Niggl, Bucheben', gebuehr_text: 'kostenlos', lat: 47.156451, lon: 12.971807}
+      ersetze_im_gebiet: true
+      url: https://www.nationalpark.at/de/service/anreise/langzeitparkplaetze_
+      geprueft_am: '2026-12-24'
+      belege:
+        schwierigkeit: {url: https://www.rauriserhof.at/en/winter-salzburg/cross-country-skiing, geprueft_am: '2026-12-24'}
+    'l3':  # L3 Lohningwiese Loipe
+      schwierigkeit: mittel
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Krumltal, Bucheben', gebuehr_text: 'kostenpflichtig', lat: 47.127548, lon: 12.981556}
+      - {name: 'Parkplatz Bodenhaus, Bucheben', gebuehr_text: 'kostenpflichtig', lat: 47.1053, lon: 12.991865}
+      ersetze_im_gebiet: true
+      url: https://www.nationalpark.at/de/service/anreise/langzeitparkplaetze_
+      geprueft_am: '2026-12-24'
+      belege:
+        schwierigkeit: {url: https://www.rauriserhof.at/en/winter-salzburg/cross-country-skiing, geprueft_am: '2026-12-24'}
+        rundkurs: {url: https://www.rauriserhof.at/en/winter-salzburg/cross-country-skiing, geprueft_am: '2026-12-24'}
+    'l4':  # L4 Bodenhaus Sonnenloipe
+      parken:
+      - {name: 'Parkplatz Bodenhaus, Bucheben', gebuehr_text: 'kostenpflichtig', lat: 47.1053, lon: 12.991865}
+      ersetze_im_gebiet: true
+      url: https://www.nationalpark.at/de/service/anreise/langzeitparkplaetze_
+      geprueft_am: '2026-12-24'

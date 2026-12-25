@@ -327,3 +327,23 @@ def test_neue_gebiete_haben_loipen_und_liegen_in_der_naehe():
             g = gebiete[d.gebiet_slug]
             if d.lat:
                 assert km((d.lat, d.lon), (g["lat"], g["lon"])) < 12, (d.name, d.gebiet_slug)
+
+
+@pytest.mark.req("D27", ak=[1])
+@pytest.mark.parametrize("gebiet,quelle,key,feld,wert", [
+    ("rauris", "raurisertal", "l2", "schwierigkeit", "mittel"),
+    ("vorderstoder", "oberoesterreich", "430001059", "rundkurs", True),
+    ("dalaas", "alpenregion-klostertal", "langlaufloipe-alfenz-1-abschnitt-dalaas", "laenge_km", 8.4),
+])
+def test_belegte_handangaben_der_alpenquellen(gebiet, quelle, key, feld, wert):
+    from pathlib import Path
+
+    from loipen import loipenfelder
+
+    hand = loipenfelder.lade(Path(__file__).resolve().parent.parent / "config")
+    angabe = hand[(quelle, key)]
+    assert angabe[feld] == wert and angabe["url"].startswith("https://") and angabe["geprueft_am"] == "2026-12-24"
+    d = {"schwierigkeit": "unbekannt", "technik": "unbekannt", "rundkurs": None, "nachtloipe": None, "laenge_km": None,
+         "parken": [], "lat": 47.1, "lon": 13.0}
+    loipenfelder.ergaenze(d, quelle, key, None, hand, gebiet)
+    assert d[feld] == wert and d["parken"] and d["parken"][0]["name"].startswith("Parkplatz")

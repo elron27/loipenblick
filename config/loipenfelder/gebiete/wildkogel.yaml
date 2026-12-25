@@ -1,0 +1,24 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  wildkogel:
+    'loipe-einoed':  # Loipe Einöd
+      parken:
+      - {name: 'Parkplatz Sportplatz Neukirchen', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.wildkogel-arena.at/de/tours/loipe-einoed.html
+      geprueft_am: '2026-12-24'
+    'loipe-neudau':  # Loipe Neudau
+      rundkurs: false
+      parken:
+      - {name: 'Parkplatz Bahnhof/Sportplatz Neukirchen', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.wildkogel-arena.at/de/tours/loipe-neudau.html
+      geprueft_am: '2026-12-24'
+    'loipe-duernbach':  # Loipe Dürnbach
+      rundkurs: false
+      url: https://www.wildkogel-arena.at/de/tours/loipe-duernbach.html
+      geprueft_am: '2026-12-24'
+    'loipe-markteinstieg-stockerfeld':  # Loipe Markteinstieg Stockerfeld
+      rundkurs: true
+      url: https://www.wildkogel-arena.at/de/tours/loipe-markteinstieg-stockerfeld.html
+      geprueft_am: '2026-12-24'

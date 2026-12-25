@@ -1,0 +1,17 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  hochkoenig:
+    'birgkarloipe':  # Birgkarloipe
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Dachegg oder Dientner Sattel', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/birgkarloipe.html
+      geprueft_am: '2026-12-24'
+    'langlaufloipe-beim-dachegg':  # Langlaufloipe beim Dachegg
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Dachegg', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.hochkoenig.at/de/touren/langlaufloipe-beim-dachegg.html
+      geprueft_am: '2026-12-24'

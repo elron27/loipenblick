@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    'gebiet-430003073':  # Loipennetz St. Peter am Wimberg
+      laenge_km: 1
+      technik: beides
+      rundkurs: true
+      nachtloipe: true
+      url: https://www.oberoesterreich.at/oesterreich-poi/detail/430003073/nachtloipe-und-loipe.html
+      geprueft_am: '2026-12-24'

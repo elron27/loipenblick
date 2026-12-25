@@ -106,6 +106,13 @@ gebiete:
       fuss_min: 9
       gebuehr_text: null
       herkunft: osm
+    - id: way/29569990
+      name: null
+      lat: 46.481912
+      lon: 7.559021
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/29569990
+      herkunft: osm
     verleih: []
   aeschi-aeschiried:
     haltestellen:
@@ -1506,3 +1513,60 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-grimmialp:
+    parkplaetze:
+    - id: node/12462850401
+      name: null
+      lat: 46.607277
+      lon: 7.515229
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/12462850401
+      herkunft: osm
+    - id: way/1068829710
+      name: null
+      lat: 46.586746
+      lon: 7.495561
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1068829710
+      herkunft: osm
+    - id: way/219158418
+      name: null
+      lat: 46.565632
+      lon: 7.47904
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/219158418
+      herkunft: osm
+  osm-langnau-emmental:
+    parkplaetze:
+    - id: way/1159046116
+      name: null
+      lat: 46.921667
+      lon: 7.838181
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1159046116
+      herkunft: osm
+    - id: way/210832411
+      name: null
+      lat: 46.921062
+      lon: 7.835924
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/210832411
+      herkunft: osm
+  osm-rossberg:
+    parkplaetze:
+    - id: way/474187660
+      name: null
+      lat: 46.638061
+      lon: 7.445779
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/474187660
+      herkunft: osm
+  osm-trub:
+    parkplaetze:
+    - id: way/207654698
+      name: null
+      lat: 46.942309
+      lon: 7.877604
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/207654698
+      herkunft: osm

@@ -1,0 +1,10 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  alpenregion-klostertal:
+    'tobelfeld-oberfeld-loipe-braz':  # Tobelfeld & Oberfeld Loipe
+      laenge_km: 3.38
+      schwierigkeit: leicht
+      technik: klassisch
+      rundkurs: true
+      url: https://www.vorarlberg-alpenregion.at/klostertal/de/tobelfeld-oberfeld-loipe-braz-2_vc5641
+      geprueft_am: '2026-12-24'

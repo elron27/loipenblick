@@ -1,0 +1,109 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  osm-goeller:
+    parkplaetze:
+    - id: way/181131192
+      name: null
+      lat: 47.828056
+      lon: 15.476915
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/181131192
+      herkunft: osm
+  osm-lackenhof:
+    parkplaetze:
+    - id: way/1070973949
+      name: null
+      lat: 47.879851
+      lon: 15.186611
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1070973949
+      herkunft: osm
+    - id: way/94926129
+      name: null
+      lat: 47.866915
+      lon: 15.16309
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/94926129
+      herkunft: osm
+  osm-langeau:
+    parkplaetze:
+    - id: way/702193465
+      name: null
+      lat: 47.835469
+      lon: 15.602808
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/702193465
+      herkunft: osm
+  osm-lunz-am-see:
+    parkplaetze:
+    - id: way/34957055
+      name: null
+      lat: 47.854841
+      lon: 15.04001
+      gebuehr_text: gebührenpflichtig laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/34957055
+      herkunft: osm
+    - id: way/839597143
+      name: null
+      lat: 47.85922
+      lon: 15.038939
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/839597143
+      herkunft: osm
+  osm-rohr-im-gebirge:
+    parkplaetze:
+    - id: node/6234160190
+      name: null
+      lat: 47.894947
+      lon: 15.735348
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/6234160190
+      herkunft: osm
+    - id: way/1343826913
+      name: null
+      lat: 47.894794
+      lon: 15.734781
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1343826913
+      herkunft: osm
+  osm-semmering:
+    parkplaetze:
+    - id: way/161754458
+      name: null
+      lat: 47.573991
+      lon: 15.908864
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/161754458
+      herkunft: osm
+    - id: way/167630049
+      name: null
+      lat: 47.574529
+      lon: 15.909705
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/167630049
+      herkunft: osm
+    - id: way/302483998
+      name: null
+      lat: 47.631942
+      lon: 15.828532
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/302483998
+      herkunft: osm
+  osm-st-aegyd:
+    parkplaetze:
+    - id: way/149921355
+      name: null
+      lat: 47.815917
+      lon: 15.545887
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/149921355
+      herkunft: osm
+    - id: way/821875455
+      name: null
+      lat: 47.834867
+      lon: 15.549275
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/821875455
+      herkunft: osm

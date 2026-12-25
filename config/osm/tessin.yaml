@@ -1,4 +1,4 @@
-# D22/D24: erzeugt von scripts/osm_auszug.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
 quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
 stand: '2026-12-09'
 gebiete:
@@ -45,3 +45,58 @@ gebiete:
       gebuehr_text: null
       herkunft: osm
     verleih: []
+  osm-bedretto:
+    parkplaetze:
+    - id: way/1395016372
+      name: null
+      lat: 46.505108
+      lon: 8.509913
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1395016372
+      herkunft: osm
+    - id: way/452247441
+      name: null
+      lat: 46.510188
+      lon: 8.522953
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/452247441
+      herkunft: osm
+  osm-campra:
+    parkplaetze:
+    - id: way/1358701819
+      name: null
+      lat: 46.518727
+      lon: 8.882545
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1358701819
+      herkunft: osm
+    - id: way/45777971
+      name: Posteggio Centro Sci Nordico Campra
+      lat: 46.518443
+      lon: 8.883224
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/45777971
+      herkunft: osm
+  osm-dalpe:
+    parkplaetze:
+    - id: node/454649711
+      name: null
+      lat: 46.477727
+      lon: 8.777283
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/454649711
+      herkunft: osm
+    - id: way/348129841
+      name: null
+      lat: 46.471725
+      lon: 8.773619
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/348129841
+      herkunft: osm
+    - id: way/988099179
+      name: null
+      lat: 46.482989
+      lon: 8.756626
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/988099179
+      herkunft: osm

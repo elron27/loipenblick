@@ -658,3 +658,74 @@ gebiete:
       url: https://www.openstreetmap.org/way/60089769
       herkunft: osm
     verleih: []
+  osm-le-brassus:
+    parkplaetze:
+    - id: node/5910198906
+      name: null
+      lat: 46.569514
+      lon: 6.16819
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/node/5910198906
+      herkunft: osm
+    - id: way/195381834
+      name: null
+      lat: 46.642331
+      lon: 6.307411
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/195381834
+      herkunft: osm
+  osm-le-lieu-le-pont:
+    parkplaetze:
+    - id: node/2171802011
+      name: null
+      lat: 46.653074
+      lon: 6.274327
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/2171802011
+      herkunft: osm
+    - id: node/623273048
+      name: null
+      lat: 46.63652
+      lon: 6.246163
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/node/623273048
+      herkunft: osm
+    - id: way/296563704
+      name: null
+      lat: 46.665897
+      lon: 6.3245
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/296563704
+      herkunft: osm
+  osm-vaulion:
+    parkplaetze:
+    - id: way/1184997169
+      name: null
+      lat: 46.676935
+      lon: 6.413635
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1184997169
+      herkunft: osm
+    - id: way/258637492
+      name: null
+      lat: 46.649008
+      lon: 6.368259
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/258637492
+      herkunft: osm
+  osm-villars-col-de-la-croix:
+    parkplaetze:
+    - id: relation/20830244
+      name: null
+      lat: 46.289947
+      lon: 7.102873
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/relation/20830244
+      herkunft: osm
+    - id: way/1388613760
+      name: null
+      lat: 46.30491
+      lon: 7.123489
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1388613760
+      herkunft: osm

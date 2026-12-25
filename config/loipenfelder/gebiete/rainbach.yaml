@@ -1,0 +1,24 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430002025':  # Allernloipe kurz
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Prager Straße 2, Rainbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002025/allernloipe-kurz.html
+      geprueft_am: '2026-12-24'
+    '430002026':  # Allernloipe lang
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Prager Straße 2, Rainbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002026/allernloipe-lang.html
+      geprueft_am: '2026-12-24'
+    '430002028':  # Breitauloipe
+      rundkurs: true
+      parken:
+      - {name: 'Parkplatz Prager Straße 2, Rainbach', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430002028/breitauloipe.html
+      geprueft_am: '2026-12-24'

@@ -1,0 +1,29 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430006829':  # Kapellen Loipe
+      parken:
+      - {name: 'Loipenparkplatz Streit'}
+      - {name: 'Parkplatz Gasthof Waldfrieden'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006829/kapellen-loipe.html
+      geprueft_am: '2026-12-24'
+    '430006821':  # Lichtenbuch-Loipe
+      parken:
+      - {name: 'Loipenparkplatz Streit'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006821/lichtenbuch-loipe.html
+      geprueft_am: '2026-12-24'
+    '430006830':  # Moor Loipe
+      parken:
+      - {name: 'Parkplatz Gasthof Waldfrieden'}
+      - {name: 'Parkplatz Skilift Oberaschau'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006830/moor-loipe.html
+      geprueft_am: '2026-12-24'
+    '430006828':  # Union Loipe
+      parken:
+      - {name: 'Loipenparkplatz Streit'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430006828/union-loipe.html
+      geprueft_am: '2026-12-24'

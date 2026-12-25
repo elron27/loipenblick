@@ -1,0 +1,36 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'moadoerfl-loipe-51':  # Moadörfl Loipe (51)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Moadörfl, Talstation Rote 8er'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/moadoerfl-loipe-51.html
+      geprueft_am: '2026-12-24'
+    'wagrain-loipe-50':  # Wagrain Loipe (50)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz Moadörfl, Talstation Rote 8er'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/wagrain-loipe-50.html
+      geprueft_am: '2026-12-24'
+    'verbindungs-loipe-kirchboden-52':  # Verbindungs- Loipe Kirchboden (52)
+      parken:
+      - {name: 'Parkplatz direkt an der Loipe'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/verbindungs-loipe-kirchboden-52.html
+      geprueft_am: '2026-12-24'
+    'uebungsloipe-wagrain-53':  # Übungsloipe Wagrain (53)
+      parken:
+      - {name: 'Parkplatz direkt an der Loipe'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/uebungsloipe-wagrain-53.html
+      geprueft_am: '2026-12-24'
+    'wagrain-kleinarl-loipe-55':  # Wagrain-Kleinarl Loipe (55)
+      technik: beides
+      parken:
+      - {name: 'Kleiner Parkplatz am Start der Wagrain-Kleinarl-Loipe'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/wagrain-kleinarl-loipe-55.html
+      geprueft_am: '2026-12-24'

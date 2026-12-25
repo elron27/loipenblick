@@ -1,0 +1,357 @@
+# D22/D24: erzeugt von scripts/osm_auszug.py und scripts/osm_verlauf.py, nicht von Hand aendern (Handangaben in gebiete.yaml)
+quelle: © OpenStreetMap-Mitwirkende, ODbL 1.0
+stand: '2026-12-24'
+gebiete:
+  alberndorf:
+    parkplaetze:
+    - id: way/1411912628
+      name: null
+      lat: 48.405218
+      lon: 14.415931
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1411912628
+      herkunft: osm
+    - id: way/361841643
+      name: null
+      lat: 48.404824
+      lon: 14.412038
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/361841643
+      herkunft: osm
+  boehmerwald-schoeneben:
+    parkplaetze:
+    - id: way/27537369
+      name: null
+      lat: 48.672536
+      lon: 13.979392
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27537369
+      herkunft: osm
+    - id: way/411066014
+      name: null
+      lat: 48.694026
+      lon: 13.94173
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/411066014
+      herkunft: osm
+    - id: way/76128427
+      name: null
+      lat: 48.702951
+      lon: 13.972038
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/76128427
+      herkunft: osm
+  hirschbach:
+    parkplaetze:
+    - id: way/807838750
+      name: null
+      lat: 48.488226
+      lon: 14.412036
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/807838750
+      herkunft: osm
+  klaffer:
+    parkplaetze:
+    - id: way/1071665693
+      name: null
+      lat: 48.695176
+      lon: 13.88027
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1071665693
+      herkunft: osm
+    - id: way/1071665721
+      name: null
+      lat: 48.696152
+      lon: 13.880035
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1071665721
+      herkunft: osm
+    - id: way/73813049
+      name: null
+      lat: 48.733756
+      lon: 13.835766
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/73813049
+      herkunft: osm
+    - id: way/82117248
+      name: null
+      lat: 48.731804
+      lon: 13.835506
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/82117248
+      herkunft: osm
+  koenigswiesen:
+    parkplaetze:
+    - id: way/1222247246
+      name: null
+      lat: 48.404313
+      lon: 14.835785
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1222247246
+      herkunft: osm
+    - id: way/1222247247
+      name: null
+      lat: 48.404206
+      lon: 14.835788
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1222247247
+      herkunft: osm
+    - id: way/262243925
+      name: null
+      lat: 48.431634
+      lon: 14.863145
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/262243925
+      herkunft: osm
+    - id: way/389027646
+      name: null
+      lat: 48.407206
+      lon: 14.838918
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/389027646
+      herkunft: osm
+  kollerschlag:
+    parkplaetze:
+    - id: way/32827113
+      name: null
+      lat: 48.605731
+      lon: 13.841335
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/32827113
+      herkunft: osm
+    - id: way/461668424
+      name: null
+      lat: 48.602655
+      lon: 13.837656
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/461668424
+      herkunft: osm
+    - id: way/83854307
+      name: null
+      lat: 48.605303
+      lon: 13.8403
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/83854307
+      herkunft: osm
+    - id: way/83857539
+      name: null
+      lat: 48.602441
+      lon: 13.839039
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/83857539
+      herkunft: osm
+  leopoldschlag:
+    parkplaetze:
+    - id: way/1416255536
+      name: null
+      lat: 48.615974
+      lon: 14.507422
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1416255536
+      herkunft: osm
+    - id: way/224027510
+      name: null
+      lat: 48.616507
+      lon: 14.504423
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/224027510
+      herkunft: osm
+    - id: way/25682270
+      name: null
+      lat: 48.616364
+      lon: 14.501108
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/25682270
+      herkunft: osm
+  liebenau:
+    parkplaetze:
+    - id: way/1163335143
+      name: null
+      lat: 48.531926
+      lon: 14.808248
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1163335143
+      herkunft: osm
+    - id: way/1163341107
+      name: null
+      lat: 48.533799
+      lon: 14.807257
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1163341107
+      herkunft: osm
+    - id: way/1163341110
+      name: null
+      lat: 48.533655
+      lon: 14.807346
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1163341110
+      herkunft: osm
+    - id: way/184573298
+      name: null
+      lat: 48.532946
+      lon: 14.807308
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/184573298
+      herkunft: osm
+  oberneukirchen:
+    parkplaetze:
+    - id: way/180286657
+      name: Pendlerparkplatz
+      lat: 48.463704
+      lon: 14.271317
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/180286657
+      herkunft: osm
+    - id: way/314701414
+      name: null
+      lat: 48.514183
+      lon: 14.200636
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/314701414
+      herkunft: osm
+    - id: way/314701416
+      name: null
+      lat: 48.514578
+      lon: 14.201622
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/314701416
+      herkunft: osm
+  osm-gutau:
+    parkplaetze:
+    - id: way/1315725978
+      name: null
+      lat: 48.41587
+      lon: 14.610944
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/1315725978
+      herkunft: osm
+    - id: way/31248097
+      name: null
+      lat: 48.430992
+      lon: 14.577487
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/31248097
+      herkunft: osm
+  osm-waldhausen:
+    parkplaetze:
+    - id: way/814582852
+      name: null
+      lat: 48.275885
+      lon: 14.923184
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/814582852
+      herkunft: osm
+  peilstein:
+    parkplaetze:
+    - id: way/327247322
+      name: null
+      lat: 48.613227
+      lon: 13.906547
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/327247322
+      herkunft: osm
+    - id: way/331217271
+      name: Pendlerparkplatz Rinnmühle
+      lat: 48.612881
+      lon: 13.904458
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/331217271
+      herkunft: osm
+    - id: way/332525844
+      name: null
+      lat: 48.61753
+      lon: 13.895053
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/332525844
+      herkunft: osm
+  pierbach:
+    parkplaetze:
+    - id: way/231695197
+      name: null
+      lat: 48.348564
+      lon: 14.75651
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/231695197
+      herkunft: osm
+    - id: way/603996112
+      name: null
+      lat: 48.348117
+      lon: 14.757695
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/603996112
+      herkunft: osm
+  rohrbach-berg:
+    parkplaetze:
+    - id: way/995204634
+      name: null
+      lat: 48.575265
+      lon: 13.980932
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/995204634
+      herkunft: osm
+  sandl:
+    parkplaetze:
+    - id: way/31110369
+      name: null
+      lat: 48.560034
+      lon: 14.647739
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/31110369
+      herkunft: osm
+  schwarzenberg-boehmerwald:
+    parkplaetze:
+    - id: way/73813049
+      name: null
+      lat: 48.733756
+      lon: 13.835766
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/73813049
+      herkunft: osm
+    - id: way/82117248
+      name: null
+      lat: 48.731804
+      lon: 13.835506
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/82117248
+      herkunft: osm
+  unterweissenbach:
+    parkplaetze:
+    - id: relation/16087770
+      name: null
+      lat: 48.43101
+      lon: 14.802475
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/relation/16087770
+      herkunft: osm
+    - id: way/1189333096
+      name: null
+      lat: 48.43122
+      lon: 14.80206
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/1189333096
+      herkunft: osm
+  windhaag-freistadt:
+    parkplaetze:
+    - id: way/123770102
+      name: Friedhofsparkplatz
+      lat: 48.584302
+      lon: 14.56396
+      gebuehr_text: null
+      url: https://www.openstreetmap.org/way/123770102
+      herkunft: osm
+    - id: way/978478263
+      name: null
+      lat: 48.585263
+      lon: 14.560532
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/978478263
+      herkunft: osm
+  windhaag-perg:
+    parkplaetze:
+    - id: way/845670151
+      name: null
+      lat: 48.284231
+      lon: 14.682217
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/845670151
+      herkunft: osm

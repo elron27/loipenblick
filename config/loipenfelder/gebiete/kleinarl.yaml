@@ -1,0 +1,14 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'jaegerseeloipe-56':  # Jägerseeloipe (56)
+      technik: beides
+      parken:
+      - {name: 'Parkplatz für Langläufer am Ortsanfang von Kleinarl', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/jaegerseeloipe-56.html
+      geprueft_am: '2026-12-24'
+    'ostloipe-kleinarl-57':  # Ostloipe Kleinarl (57)
+      technik: beides
+      url: https://www.salzburgersportwelt.com/de/touren/ostloipe-kleinarl-57.html
+      geprueft_am: '2026-12-24'

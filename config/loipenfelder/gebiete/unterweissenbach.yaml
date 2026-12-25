@@ -1,0 +1,9 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430000894':  # Skating Rundkurs Greinerschlag
+      parken:
+      - {name: 'Parkplatz Greinerschlag, Unterweißenbach'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430000894/skating-rundkurs-greinerschlag.html
+      geprueft_am: '2026-12-24'

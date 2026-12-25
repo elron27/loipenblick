@@ -1,0 +1,33 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  salzburger-sportwelt:
+    'ortsloipe-altenmarkt-12':  # Ortsloipe Altenmarkt (12)
+      parken:
+      - {name: 'Parkplatz bei der Schule, gegenüber Langlaufzentrum Rosnerfeld'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/ortsloipe-altenmarkt-12.html
+      geprueft_am: '2026-12-24'
+    'uebungsloipe-altenmarkt-14':  # Übungsloipe Altenmarkt (14)
+      parken:
+      - {name: 'Parkplatz bei der Schule, gegenüber Langlaufzentrum Rosnerfeld'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/uebungsloipe-altenmarkt-14.html
+      geprueft_am: '2026-12-24'
+    'zauchenseeloipe-10':  # Zauchenseeloipe (10)
+      parken:
+      - {name: 'Parkplatz bei der Schule, gegenüber Langlaufzentrum Rosnerfeld'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/zauchenseeloipe-10.html
+      geprueft_am: '2026-12-24'
+    'tauernloipe-1':  # Tauernloipe (1)
+      parken:
+      - {name: 'Parkplatz kurz vor dem Ausgangspunkt in Radstadt'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/tauernloipe-1.html
+      geprueft_am: '2026-12-24'
+    'thermenloipe-13':  # Thermenloipe (13)
+      parken:
+      - {name: 'Parkplatz Therme Amadé'}
+      ersetze_im_gebiet: true
+      url: https://www.salzburgersportwelt.com/de/touren/thermenloipe-13.html
+      geprueft_am: '2026-12-24'

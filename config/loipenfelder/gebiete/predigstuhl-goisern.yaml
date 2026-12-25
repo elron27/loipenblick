@@ -1,0 +1,39 @@
+# Angaben der Betreiberseiten, nachgelesen am 24.12.2026 (Datenlücken Alpen). Ohne lat/lon steht der Parkplatz am Loipenstart.
+quellen:
+  oberoesterreich:
+    '430008330':  # Bad Goisern - Wanderloipe
+      parken:
+      - {name: 'Parkplatz Predigstuhl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430008330/bad-goisern-wanderloipe.html
+      geprueft_am: '2026-12-24'
+    '430001569':  # Bad Goisern Flohwiesenloipe
+      parken:
+      - {name: 'Parkplatz Flohwiese', gebuehr_text: 'kostenlos'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001569/bad-goisern-flohwiesenloipe.html
+      geprueft_am: '2026-12-24'
+    '430001556':  # Bad Goisern Kriemoosloipe
+      parken:
+      - {name: 'Parkplatz Predigstuhl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001556/bad-goisern-kriemoosloipe.html
+      geprueft_am: '2026-12-24'
+    '430001935':  # Bad Goisern Murenschleifenloipe
+      parken:
+      - {name: 'Parkplatz Predigstuhl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001935/bad-goisern-murenschleifenloipe.html
+      geprueft_am: '2026-12-24'
+    '430001210':  # Bad Goisern Rossmoosloipe
+      parken:
+      - {name: 'Parkplatz Predigstuhl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001210/bad-goisern-rossmoosloipe.html
+      geprueft_am: '2026-12-24'
+    '430001554':  # Familienloipe Bad Goisern
+      parken:
+      - {name: 'Parkplatz Predigstuhl'}
+      ersetze_im_gebiet: true
+      url: https://www.oberoesterreich.at/oesterreich-tour/detail/430001554/familienloipe-bad-goisern.html
+      geprueft_am: '2026-12-24'
