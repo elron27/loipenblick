@@ -1,0 +1,13 @@
+# P95 bis P97 (25.12.2026): Laenge, Schwierigkeit und Lage der Loipen mit Bericht, die nur eine andere Seite desselben
+# Betreibers nennt. Von Hand nachgesehen, nur Fakten.
+herkunft: hand
+quellen:
+  oberguenzburg:
+    flutlichtrunde: &ueb {geprueft_am: '2026-12-25', url: 'http://www.langlauf-oberguenzburg.de/index.php/LoipenEschenloh.html', lat: 47.83649, lon: 10.42048, rundkurs: true, laenge_km: 1.5}
+    uebungsrunde: {<<: *ueb, laenge_km: 0.6}
+    basisrunde: {<<: *ueb, laenge_km: 2.0, schwierigkeit: leicht}
+    dreilaender-runde: {<<: *ueb, laenge_km: 4.0, schwierigkeit: mittel}
+    romerhof-runde: {<<: *ueb, laenge_km: 3.0, schwierigkeit: schwer}
+  oy-mittelberg:
+    loipe-holz: {geprueft_am: '2026-12-25', url: 'https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-holz/', laenge_km: 3.5, rundkurs: true}
+    loipe: {geprueft_am: '2026-12-25', url: 'https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe/', laenge_km: 20.0}
