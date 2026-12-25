@@ -125,6 +125,10 @@ def test_app_zaehlt_sie_nicht_findet_sie_aber(seite, browser, breite, handy):  #
     p.wait_for_selector('a[href$="ohne-status/"]')
     assert "1 von 1 Loipen, dazu 2 ohne Status" in p.inner_text("#view")
     assert "Waldrunde" not in p.inner_text("#view") and "Hochmoor" not in p.inner_text("#view")
+    p2 = ctx.new_page()  # Ort im Link: wird gesucht, bevor die Gebiete geladen sind
+    p2.goto(url + "#/?ort=Tal")
+    p2.wait_for_selector(".sky")
+    p2.close()
     p.fill("#q", "hochmoor")
     p.wait_for_selector("#vorschlaege li")
     assert "Hochmoor" in p.inner_text("#vorschlaege")

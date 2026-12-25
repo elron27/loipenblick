@@ -40,7 +40,7 @@ var RANG_NADEL = {offen: 0, eingeschraenkt: 1, geschlossen: 2, unbekannt: 3};
 function besterStatus(liste) { return liste.reduce(function (a, s) { return RANG_NADEL[s] < RANG_NADEL[a] ? s : a; }, "unbekannt"); }
 var LAND = {DE: "Deutschland", AT: "Österreich", IT: "Italien", CH: "Schweiz", LI: "Liechtenstein"};
 var TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-var S = {idx: null, regionen: {}, strecken: {}, gebiete: [], leere: [], loipen: [], demo: false, ort: null, ortGeraten: false, orte: [], teil: false, filter: {}, kartePos: null, mehr: {}};
+var S = {idx: null, regionen: {}, strecken: {}, gebiete: [], ohneGebiete: [], ohneLoipen: [], leere: [], loipen: [], demo: false, ort: null, ortGeraten: false, orte: [], teil: false, filter: {}, kartePos: null, mehr: {}};
 var view = document.getElementById("view");
 
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
