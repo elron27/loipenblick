@@ -315,7 +315,7 @@ def test_p24_dolomiti_fuehrt_und_bekommt_die_lage_vom_open_data_hub(suedtirol_si
     assert {regionen[s]["bundesland"] for s in SUEDTIROL} == {"Südtirol"}
     # gut 80 Loipen stehen in beiden Quellen und werden einmal gezeigt
     assert index["dubletten"] >= 80
-    assert index["kennzahlen"]["loipen"] == sum(q["anzahl"] for q in index["quellen"]) - index["dubletten"]
+    assert index["kennzahlen"]["loipen"] + index["kennzahlen"]["ohne_status"] == sum(q["anzahl"] for q in index["quellen"]) - index["dubletten"]
     loipen = [l for r in index["regionen"] for g in _lies(suedtirol_site, r["datei"])["gebiete"] for l in g["loipen"]]
     stadion = [l for l in loipen if l["name"] == "01 Toblacher Stadionrunde"]
     assert len(stadion) == 1
