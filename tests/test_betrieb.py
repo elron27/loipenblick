@@ -175,9 +175,9 @@ def test_d6_migration_ergibt_das_modell(engine):
 
 
 @pytest.mark.req("P8", ak=1)
-def test_p8_saison_dreimal_taeglich():
-    assert uhrzeiten(date(2027, 1, 15)) == [7, 12, 17]
-    assert ist_faellig(datetime(2027, 1, 15, 12, 0))
+def test_p8_saison_viermal_taeglich():
+    assert uhrzeiten(date(2027, 1, 15)) == [7, 10, 13, 17]
+    assert ist_faellig(datetime(2027, 1, 15, 13, 0))
     assert not ist_faellig(datetime(2027, 1, 15, 9, 0))
 
 

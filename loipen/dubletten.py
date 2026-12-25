@@ -68,6 +68,8 @@ def _ohne_loipe(t: str) -> str:
     return t
 
 
+ALLERWELTSNAMEN = {"orts", "dorf", "moos", "verbindungs"}  # Ortsloipe, Dorfloipe, Moosloipe, Verbindungsloipe
+
 NAMEN_MERKEN = 20_000  # reichlich fuer alle Loipennamen, aber nicht unbegrenzt
 
 
@@ -114,6 +116,13 @@ def _selbe_kennung(a: Eintrag, b: Eintrag) -> bool:
     return abs(a.laenge_km - b.laenge_km) <= KENNUNG_LAENGE_ANTEIL * max(a.laenge_km, b.laenge_km)
 
 
+def _nur_eine_nachtrunde(a: Eintrag, b: Eintrag) -> bool:
+    """P99: die kurze beleuchtete Runde am Start der grossen Loipe ("Nachtloipe Emmereiser Moos" 2 km, "Emmereiser Moos Loipe" 9 km)."""
+    if ("nacht" in a.name.lower()) == ("nacht" in b.name.lower()) or not a.laenge_km or not b.laenge_km:
+        return False
+    return max(a.laenge_km, b.laenge_km) > 2 * min(a.laenge_km, b.laenge_km)
+
+
 def gleich(a: Eintrag, b: Eintrag) -> bool:
     if a.quelle == b.quelle:
         if kurzname(a.name).lower() != kurzname(b.name).lower():
@@ -129,6 +138,8 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # P32: der Name besteht nur aus dem Ortsnamen ("Loipe Hinterriss" im Gebiet Hinterriß); gleicher Name im
         # gleichen Gebiet ist dieselbe Loipe
         return a.gebiet == b.gebiet and kurzname(a.name).lower() == kurzname(b.name).lower()
+    if _nur_eine_nachtrunde(a, b):
+        return False
     abstand = _km(a, b)
     if abstand is not None and abstand < KENNUNG_NAH_KM and a.gebiet == b.gebiet and _selbe_kennung(a, b):
         return True
@@ -162,8 +173,9 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # P64: ein Zubringer oder eine Verbindung ist nicht die Loipe, zu der sie fuehrt ("Zubringer Alter Hagen", "Alter Hagen")
         if any(any(w.startswith(art) for w in wa) != any(w.startswith(art) for w in wb) for art in ("zubringer", "verbindung")):
             return False
-        # P87: "Ortsloipe" heisst in jedem Ort eine; ohne Koordinate sind zwei in verschiedenen Gebieten nicht dieselbe
-        if a.gebiet != b.gebiet and wa == wb == {"orts"}:
+        # P87, P98: "Ortsloipe" oder "Moosloipe" heisst in vielen Orten eine; ohne Koordinate sind zwei in verschiedenen
+        # Gebieten nicht dieselbe, ausser beide tragen dieselbe Loipennummer ("133 Zernez Dorfloipe")
+        if a.gebiet != b.gebiet and wa and wa == wb and wa <= ALLERWELTSNAMEN and not (na and na == nb):
             return False
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)

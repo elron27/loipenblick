@@ -32,7 +32,10 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                                   "zell-am-see-kaprun", "gais"), "2026-12-24"),
                  # P92-P94 (25.12.2026): Zustand je Loipennetz (Ausschnitte der Seiten vom 24.12.)
                  **dict.fromkeys(("trentino-bollettino", "malosco", "ahrntal", "bedretto", "campra", "vallee-de-joux", "gonten", "le-cret",
-                                  "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24")}
+                                  "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24"),
+                 # P95-P97 (25.12.2026): Loipenberichte im Allgaeu (Ausschnitte der Seiten)
+                 **dict.fromkeys(("kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried",
+                                  "oy-mittelberg", "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu"), "2026-12-25")}
 
 
 class FixtureFetcher:
@@ -121,11 +124,15 @@ OETZTAL_TOUREN = [("lehen-loipe-umhausen-niederthai.r-23683688", "23683688"),
                   ("uebungsloipe-obergurgl-nr-3.r-6925433", "6925433"),
                   ("uebungsloipe-bergsteigerdorf-vent.r-7100318", "7100318"),
                   ("loipe-ochsengarten.r-7120810", "7120810")]
+EGGENTHAL_TABELLE = ("spreadsheets/d/e/2PACX-1vQsLtuO3BDLOzoG7TK1gRg7cPIiNFfHGlSw3rLzmL84kBVWxKWTMKIqQEsSuxEdQow-u8tema-98XkB/pubhtml/"
+                     "sheet?headers=false&gid=1474673446")
 SAALACHTAL_LISTE = "de/aktivitaeten/abseits-der-piste/langlaufen?page="
 LUNGAU_LISTE = "de/winter/abseits-der-piste/langlaufen/loipenuebersicht"
 ZELL_TOUREN = ["1-schlossloipe~11073", "2-brunnwiesenloipe~11074", "3-nachtloipe~11070", "4-golfplatzloipe~10377", "5-schuettdorf-loipe~10380",
                "6-tauern-spa-loipe~11086", "hoehenloipe-plettsaukopf~10371", "loipe-bruck~10379", "loipen-piesendorf-und-niedernsill~10375"]
 SEITEN_QUELLEN = {
+    "eggenthal": {EGGENTHAL_TABELLE: "2026-12-25/sheet.html"},  # P95
+    "wildpoldsried": {"index.php?plink=loipenstatus-und-plan": "2026-12-25/loipenstatus.html"},  # P96
     "innsbruck": {"innsbruck_new/lebensraum_innsbruck.aspx?lang=de": "2026-11-19/lebensraum_innsbruck.html"},  # P32
     "steiermark": {STEIERMARK_LISTE: "2026-11-14/tourenportal-langlauf-p1.html",
                    **{f"{STEIERMARK_LISTE}&page={n}": f"2026-11-14/tourenportal-langlauf-p{n}.html" for n in range(2, 8)}},
