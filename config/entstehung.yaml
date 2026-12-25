@@ -1,0 +1,16 @@
+# Etappen der Seite /entstehung/ (B17 AK 15): von, bis und eine Ueberschrift von Hand.
+# Gebiete, die spaeter dazukommen, fasst der Generator je Woche zusammen und nennt die Regionen.
+etappen:
+- {von: '2026-11-09', bis: '2026-11-09', titel: 'Tegernsee, Leitzachtal, Sachrang und Chiemgau'}
+- {von: '2026-11-12', bis: '2026-11-12', titel: 'Tirol, Salzburger Umland und Berchtesgaden'}
+- {von: '2026-11-13', bis: '2026-11-13', titel: 'Südtirol und Cortina'}
+- {von: '2026-11-14', bis: '2026-11-14', titel: 'Schweiz, Liechtenstein, Kärnten und Steiermark'}
+- {von: '2026-11-20', bis: '2026-11-20', titel: 'Allgäu und Kleinwalsertal'}
+- {von: '2026-11-29', bis: '2026-11-29', titel: 'Bayerischer Wald und Fichtelgebirge'}
+- {von: '2026-11-30', bis: '2026-11-30', titel: 'Oberland und Bayerisches Inntal'}
+- {von: '2026-12-02', bis: '2026-12-03', titel: 'Franken, Oberpfalz und Voralpenland'}
+- {von: '2026-12-07', bis: '2026-12-07', titel: 'Schwäbische Alb und Schwarzwald'}
+- {von: '2026-12-09', bis: '2026-12-13', titel: 'Frankenwald, Miesbacher Land und Pfaffenwinkel'}
+- {von: '2026-12-18', bis: '2026-12-18', titel: 'Sauerland, Thüringer Wald und Montafon'}
+- {von: '2026-12-23', bis: '2026-12-24', titel: 'Lücken im ganzen Alpenraum'}
+- {von: '2026-12-25', bis: '2026-12-25', titel: 'Harz, Rhön, Erzgebirge und Lungau'}

@@ -44,6 +44,7 @@ log = logging.getLogger(__name__)
 HINWEIS = "Alle Angaben ohne Gewähr. Quelle und Stand stehen bei jedem Wert."
 
 # B30 AK 5: Kopfzeile der Testversion (LOIPEN_OEFFENTLICH=false)
+ENTSTEHUNG_LINK = '<a href="entstehung/">Wie ich entstanden bin</a> · '
 TESTBAND = ('<p class="testband" id="testband" role="note"><b>Testversion, nur Test, nicht öffentlich.</b> Hier stehen auch Gebiete, die die öffentliche Seite nicht zeigt.</p>')
 
 
@@ -208,9 +209,14 @@ def erzeuge(
         schreibe(index["statistik"][feld], inhalt)
 
     konfig = Path(config_dir) if config_dir else CONFIG_DIR
-    texte, schneetage, landschaften = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
-                                       for n in ("gebietstexte.yaml", "schneetage.yaml", "landschaften.yaml"))
+    texte, schneetage, landschaften, seit, entstehung = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
+                                                         for n in ("gebietstexte.yaml", "schneetage.yaml", "landschaften.yaml",
+                                                                   "gebiete-seit.yaml", "entstehung.yaml"))
     verborgen = verborgene_bilder(daten, landschaften)
+    heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date()
+    alle_seiten = seiten_mod.baue_seiten(daten, basis, texte, schneetage, landschaften, heute,
+                                         (seit, entstehung.get("etappen") or []))
+    mit_entstehung = any(x["pfad"] == "entstehung/" for x in alle_seiten)
     for quelle in sorted(STATIC.rglob("*")):
         if quelle.is_file():
             rel = quelle.relative_to(STATIC).as_posix()
@@ -222,6 +228,8 @@ def erzeuge(
                 inhalt = inhalt.replace(b"__STAND__", stand.encode())  # neue App-Version -> Cache erneuern
                 if rel == "index.html":
                     inhalt = inhalt.replace(b"__CSP__", regeln.encode(), 1)
+                if rel == "index.html" and not mit_entstehung:  # B17 AK 15: kein Link auf eine Seite, die es nicht gibt
+                    inhalt = inhalt.replace(ENTSTEHUNG_LINK.encode(), b"")
                 if rel == "index.html" and not oeffentlich:
                     inhalt = inhalt.replace(b"<title>", b'<meta name="robots" content="noindex, nofollow">\n<title>', 1)
                     # B30 AK 5: sichtbarer Hinweis, dass dies die Testversion ist
@@ -242,6 +250,7 @@ def erzeuge(
     env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=select_autoescape(["j2"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.globals["csp"] = Markup(regeln)
+    env.globals["entstehung_link"] = Markup(ENTSTEHUNG_LINK) if mit_entstehung else ""
     env.globals["stand"] = stand  # auch in Makros: eine neue App-Version holt neue Bilder
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
     quellen = [{"name": q.name, "url": q.base_url, "host": _host(q.base_url)}
@@ -291,8 +300,7 @@ def erzeuge(
     inhalte: dict[str, str] = {}
     indexiert: list[str] = []
     fehlerhafte = 0
-    heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date()
-    for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage, landschaften, heute):
+    for s in alle_seiten:
         try:
             krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
             if s["vorlage"] == "gebiet.html.j2":
@@ -301,7 +309,7 @@ def erzeuge(
                 krumen.append((s["werte"]["region"]["name"], s["pfad"]))
             elif s["vorlage"] == "thema.html.j2":
                 krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["werte"]["t"]["name"], s["pfad"])]
-            elif s["vorlage"] == "ohne-status.html.j2":
+            elif s["vorlage"] in ("entstehung.html.j2", "ohne-status.html.j2"):
                 krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["h1"], s["pfad"])]
             elif s["vorlage"] == "entdecken.html.j2":
                 krumen = [krumen[0], (s["h1"], s["pfad"])]
@@ -325,7 +333,7 @@ def erzeuge(
             titel=s["h1"], kopf_titel=s["titel"], beschreibung=s["beschreibung"], inhalt=inhalt, stand=stand,
             oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(TESTBAND), krumen_html=krumen_html,
             robots=None if s["index"] else "noindex, follow", seitenart="einzelseite",
-            voll=s["vorlage"] in ("thema.html.j2", "entdecken.html.j2", "ohne-status.html.j2"),
+            voll=s["vorlage"] in ("thema.html.j2", "entdecken.html.j2", "entstehung.html.j2", "ohne-status.html.j2"),
             canonical=f"{basis}/{s['pfad']}" if basis and s["index"] else None,
             jsonld=[Markup(j) for j in s["jsonld"]])
         schreibe(s["pfad"] + "index.html", html)

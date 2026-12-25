@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="entstehung/entstehung.css?v={{ stand }}">
+<div class="wrap ent" id="ent">
+{{ krumen_html }}
+<h1>Wie ich entstanden bin</h1>
+<p class="lead">Am {{ e.start }} kannte ich {{ e.anfang }} Loipengebiete. {{ e.tage }} Tage später sind es {{ e.anzahl }} in {{ e.laender }} Ländern.</p>
+<noscript><p>Film, Karten und Kurve brauchen JavaScript. <a href="gebiete/">Alle Gebiete als Liste</a></p></noscript>
+<div class="ent-wahl" role="group" aria-label="Ansicht wählen" hidden>
+<button type="button" data-v="film">Film</button><button type="button" data-v="etappen">Etappen</button><button type="button" data-v="tagebuch">Tagebuch</button><button type="button" data-v="kurve">Kurve</button>
+</div>
+<section id="v-film" class="ent-ansicht" aria-label="Film" hidden><div class="film">
+<div class="ctl"><button type="button" class="btn prim" id="play">Abspielen</button><div><div class="bars" id="fb" aria-hidden="true"></div><input id="tag" type="range" min="0" value="0" aria-label="Tag"><div class="axis" id="fx"></div></div></div>
+<div class="ent-karte"><svg id="fm" role="img" aria-label="Karte der Gebiete am gewählten Tag"></svg><div class="seg" role="group" aria-label="Ausschnitt"><button type="button" data-z="alles">Alles</button><button type="button" data-z="alpen">Alpen</button><button type="button" data-z="start">Oberbayern</button></div></div>
+<div class="side"><div><div class="big num" id="fz"></div><p>Gebiete am <b id="fd"></b></p></div><p id="fn"></p><ul id="fl"></ul></div>
+</div></section>
+<section id="v-etappen" class="ent-ansicht" aria-label="Etappen" hidden><p><span class="neu">Pink</span> kam in dieser Etappe dazu, blau war schon da.</p><div class="etappen" id="eg"></div></section>
+<section id="v-tagebuch" class="ent-ansicht" aria-label="Tagebuch" hidden><div class="finden"><label for="ent-q"><b>Seit wann ist ein Gebiet dabei?</b></label><input id="ent-q" type="search" placeholder="Ort oder Region" autocomplete="off"><div id="treffer" aria-live="polite"></div></div><ol class="log" id="lg"></ol></section>
+<section id="v-kurve" class="ent-ansicht" aria-label="Kurve" hidden><p>{{ e.grosser_anteil }} Prozent kamen an nur zwei Tagen dazu, am {{ e.grosse_tage[0] }} und am {{ e.grosse_tage[-1] }}.</p>
+<div class="an"><svg id="kurve" role="img" aria-label="Anzahl der Gebiete je Land im Lauf der Zeit, gestapelt"></svg><div class="ent-stand"><div class="ent-karte"><svg id="am" aria-hidden="true"></svg></div><div><p class="gross" id="ad"></p><div class="leg" id="al"></div></div></div></div>
+<h2>Wo die Gebiete heute liegen</h2><ol class="bl" id="bl"></ol></section>
+<p class="fine">Gezählt wird der Tag, an dem ich ein Gebiet aufgenommen habe; hier auf der Seite stand es oft erst ein paar Tage später. Gezeigt sind nur Gebiete, die heute hier Loipen haben. Letzter Zugang: {{ e.ende }}. Grenzen und Seen: Natural Earth. Relief: Terrain Tiles (Mapzen/Tilezen).</p>
+<div class="tip" id="tip" hidden></div>
+<script type="application/json" id="ent-daten">{{ daten_json }}</script>
+<script src="entstehung/entstehung.js?v={{ stand }}" defer></script>
+</div>

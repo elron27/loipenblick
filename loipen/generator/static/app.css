@@ -382,7 +382,7 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;border:1px solid var(--unk);color:var(--ink)}
 .tag-nein{border-style:dashed;color:var(--unk)}
 /* B17: eigene Seiten je Gebiet und Loipe (statisch, ohne JavaScript) */
-.krumen{margin:18px 0 4px}.krumen a{color:var(--mute)}
+.krumen{margin:18px 0 4px;white-space:normal}.krumen a{color:var(--mute)}
 .text .lead{font-size:17px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .sliste{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
