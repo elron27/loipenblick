@@ -9,7 +9,9 @@
 {{ ls.kacheln(laender) }}
 {% endif %}
 <ul class="mehrwege">
-<li><a href="./#/statistik"><b>Statistik</b><span class="d">Der Winter in Zahlen</span></a></li>
+{% if entstehung %}
+<li><a href="entstehung/"><b>Wie ich entstanden bin</b><span class="d">Der Film: Gebiet für Gebiet auf der Karte</span></a></li>
+{% endif %}<li><a href="./#/statistik"><b>Statistik</b><span class="d">Der Winter in Zahlen</span></a></li>
 <li><a href="gebiete/"><b>Alle Gebiete</b><span class="d">Jedes Gebiet mit eigener Seite</span></a></li>
 <li><a href="./#/abdeckung"><b>Abdeckung und Quellen</b><span class="d">Woher unsere Angaben kommen</span></a></li>
 <li><a href="./#/meine"><b>Meine Loipen</b><span class="d">Was du dir gemerkt hast</span></a></li>

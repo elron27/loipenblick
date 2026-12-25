@@ -27,8 +27,11 @@ from datetime import date, datetime
 from xml.sax.saxutils import escape as xml_escape
 from zoneinfo import ZoneInfo
 
+from markupsafe import Markup
+
 from loipen.details import MERKMALE
 from loipen.generator import ansicht
+from loipen.generator.entstehung import baue_entstehung
 from loipen.generator.themen import DIENST, baue_themen
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -44,7 +47,7 @@ STAND_DATEI = ".seiten-stand.json"  # versteckt: wird nicht hochgeladen (upload.
 # Ordner und Dateien der App: ein Gebiet mit diesem Namen bekommt die Endung "-loipen"
 RESERVIERT = {"daten", "strecken", "statistik", "vendor", "abo", "zaehler", "gebiete", "loipen", "karte",
               "heute", "meine", "abdeckung", "index", "sitemap", "robots", "impressum", "datenschutz",
-              "hinweise", "404", "themen", "entdecken", "bilder", "region", "icon", "app", "sw", "manifest", "well-known"}
+              "hinweise", "404", "themen", "entdecken", "entstehung", "bilder", "region", "icon", "app", "sw", "manifest", "well-known"}
 
 # B17 AK 5: KI-Crawler, die fuer Training sammeln. Die Quellen haben uns das Anzeigen erlaubt, nicht das
 # Weitergeben an Trainingsdaten. Such-Bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) bleiben erlaubt.
@@ -278,10 +281,12 @@ def eigener_text(eintrag: dict | None, messung: dict | None) -> dict | None:
 
 
 def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
-                schneetage: dict | None = None, landschaften: dict | None = None, heute: date | None = None) -> list[dict]:
+                schneetage: dict | None = None, landschaften: dict | None = None, heute: date | None = None,
+                entstehung_quellen: tuple[dict, list] | None = None) -> list[dict]:
     """Alle Seiten als Liste von {pfad, vorlage, werte, titel, beschreibung, index}.
     texte, schneetage, landschaften: Inhalt von config/gebietstexte.yaml, schneetage.yaml und landschaften.yaml.
     heute: Tag in Deutschland, fuer den Flutlichtplan der Nachtloipen.
+    entstehung_quellen: Inhalt von config/gebiete-seit.yaml und die Etappen aus config/entstehung.yaml.
     pfad ohne fuehrenden Schraegstrich, z. B. "tegernsee/ellmaurunde/"."""
     basis = basis.rstrip("/") if basis else None
     g_pfad, l_pfad = adressen(daten["regionen"])
@@ -290,15 +295,28 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
     texte, schneetage = texte or {}, schneetage or {}
     themen = baue_themen(daten, schneetage, landschaften, heute)
     themen_links = [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()]
+    entstehung = baue_entstehung(daten, *(entstehung_quellen or ({}, [])), g_pfad)
     if themen:
         seiten.append({
             "pfad": "entdecken/", "vorlage": "entdecken.html.j2", "index": True,
             "titel": "Langlaufen entdecken: Schnee, Flutlicht, Hund, Parken | Loipenblick", "h1": "Entdecken",
             "beschreibung": ("Schneesichere Loipen, Flutlicht am Abend, Langlaufen mit Hund, kostenlose Parkplätze und "
                              "offene Loipen Land für Land. Jeden Tag neu ausgewertet."),
-            "werte": {"themen": [t for t in themen.values() if not t["land"]],
+            "werte": {"entstehung": bool(entstehung), "themen": [t for t in themen.values() if not t["land"]],
                       "laender": [t for t in themen.values() if t["land"]]},
             "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/")]),) if x],
+        })
+    if entstehung:  # B17 AK 15
+        seiten.append({
+            "pfad": "entstehung/", "vorlage": "entstehung.html.j2", "index": True,
+            "titel": "Wie Loipenblick entstanden ist | Loipenblick",
+            "h1": "Wie ich entstanden bin",
+            "beschreibung": (f"Von {entstehung['anfang']} auf {entstehung['anzahl']} Langlaufgebiete in {entstehung['tage']} "
+                             "Tagen: Film auf der Karte, Etappen, Tagebuch und Kurve je Land."),
+            "werte": {"e": entstehung, "daten_json": Markup(json.dumps(
+                entstehung["json"], ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))},
+            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/"),
+                                                   ("Wie ich entstanden bin", "entstehung/")]),) if x],
         })
     for t in themen.values():
         seiten.append({
