@@ -3523,3 +3523,480 @@ quellen:
       seiten: 12
       mindestens: 100
       default_gebiet: hochschwarzwald
+
+  # P95 bis P98: oeffentlich mit Quellenhinweis (ausstehend, Stefan 25.12.2026).
+  # Ostallgaeu (P95, 25.12.2026): fuenf Vereins- und Betreiberseiten mit Zustand je Loipe. Rang 4 wie die Stammdaten (P98), damit in
+  # einem gemeinsamen Gebiet keine Loipe der anderen Quelle zurueckgestuft wird (P22 AK 3).
+  - key: kaufbeuren
+    adapter: kaufbeuren
+    name: Skiclub Kaufbeuren (Loipenbericht)
+    base_url: https://skiclub-kaufbeuren.de
+    art: ortsseite
+    schliesst: [kaufbeuren]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt den Loipenbericht; nicht angefragt; Seite nennt Tag und Uhrzeit der letzten Aktualisierung"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/langlauf/loipenbericht/]
+      default_gebiet: kaufbeuren
+      auslassen: [auerbergloipe]   # laut Seite nur zum Auerberglauf gespurt
+  - key: stoettwang
+    adapter: stoettwang
+    name: Sportverein Stöttwang (Loipen)
+    base_url: https://sv-stoettwang.de
+    art: ortsseite
+    schliesst: [stoettwang]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; kein Stand auf der Seite; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/loipen/]
+      default_gebiet: stoettwang
+  - key: oberguenzburg
+    adapter: oberguenzburg
+    name: Langlauf Obergünzburg (Loipenzustand)
+    base_url: http://www.langlauf-oberguenzburg.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "keine Sperre in robots.txt; nur http, das Zertifikat der https-Adresse ist ungueltig; nicht angefragt; Stand mit Uhrzeit auf der Seite"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/]
+      default_gebiet: oberguenzburg
+  - key: eggenthal
+    adapter: eggenthal
+    name: SV Eggenthal (Status der Loipen)
+    base_url: https://docs.google.com
+    art: ortsseite
+    schliesst: [eggenthal]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "veroeffentlichte Tabelle, die sv-eggenthal.de/ski/loipen einbindet; robots.txt von docs.google.com erlaubt /spreadsheets, Crawl-delay 1; nicht angefragt; Stand auf der Seite"}
+    config:
+      offen_beleg: pflicht
+      seiten: ["/spreadsheets/d/e/2PACX-1vQsLtuO3BDLOzoG7TK1gRg7cPIiNFfHGlSw3rLzmL84kBVWxKWTMKIqQEsSuxEdQow-u8tema-98XkB/pubhtml/sheet?headers=false&gid=1474673446"]
+      default_gebiet: eggenthal
+  - key: nesselwang
+    adapter: nesselwang
+    name: Alpspitzbahn Nesselwang (Langlaufloipen)
+    base_url: https://www.nesselwang.de
+    art: ortsseite
+    schliesst: [nesselwang]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; kein Stand auf der Seite; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/alpspitzbahn-allgaeu.html]
+      default_gebiet: nesselwang
+
+  # Oberallgaeu (P96, 25.12.2026): vier Seiten mit Zustand je Loipe. Immenstadt nennt drei Loipen, die im Loipenportal ohne Zustand
+  # stehen; Rang 4 wie dort, damit die uebrigen Loipen des Loipenportals sichtbar bleiben.
+  - key: wildpoldsried
+    adapter: wildpoldsried
+    name: SSV Wildpoldsried (Loipenstatus)
+    base_url: http://www.ssv-wildpoldsried.de
+    art: ortsseite
+    schliesst: [wildpoldsried]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "keine robots.txt (404); nur http; Tag der letzten Spur je Loipe und Technik; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: ["/index.php?plink=loipenstatus-und-plan"]
+      default_gebiet: wildpoldsried
+  - key: dietmannsried
+    adapter: dietmannsried
+    name: Markt Dietmannsried (Loipennetz)
+    base_url: https://www.dietmannsried.de
+    art: ortsseite
+    schliesst: [dietmannsried]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; der angezeigte Stand ist immer das heutige Datum und zaehlt nicht; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/sport-freizeit/loipennetz.html]
+      default_gebiet: dietmannsried
+  - key: oy-mittelberg
+    adapter: eo_detail
+    name: Oy-Mittelberg Tourismus (Wintersportbericht)
+    base_url: https://www.oy-mittelberg.de
+    art: ortsseite
+    schliesst: [oy-mittelberg]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Detailseiten; gelesen wird nur das HTML der Seite, nicht die Schnittstelle des Anbieters; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten:
+        - /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-holz/
+        - /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe/
+        - /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/dorfloipe-petersthal/
+        - /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/alpenblickloipe-in-moosbach-s2/
+      default_gebiet: oy-mittelberg
+  - key: immenstadt-stadt
+    adapter: eo_detail
+    name: Stadt Immenstadt (Wintersportbericht)
+    base_url: https://www.stadt-immenstadt.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Detailseiten; gelesen wird nur das HTML der Seite, nicht die Schnittstelle des Anbieters; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten:
+        - /wintersportbericht/detail/buehler-loipe/
+        - /wintersportbericht/detail/kalvarienbergloipe/
+        - /wintersportbericht/detail/hinterhaselbachloipe/
+        - /wintersportbericht/detail/schwandrunde/
+        - /wintersportbericht/detail/traumrunde/
+        - /wintersportbericht/detail/trainingsrunde/
+        - /wintersportbericht/detail/talrunde-leicht/
+        - /wintersportbericht/detail/talrunde-schwer/
+        - /wintersportbericht/detail/obere-moosrunde/
+        - /wintersportbericht/detail/untere-moosrunde/
+      default_gebiet: immenstadt
+
+  # Westallgaeu (P97, 25.12.2026): Loipenseiten von westallgaeu.de. Scheidegg, Oberreute, Isny (mit Maierhoefen) und Argenbuehl haben
+  # eigene Quellen und bleiben hier aussen vor.
+  - key: westallgaeu
+    adapter: westallgaeu
+    name: Westallgäu Tourismus (Loipen)
+    base_url: https://www.westallgaeu.de
+    art: ortsseite
+    schliesst: [lindenberg, weiler-simmerberg, gruenenbach, stiefenhofen]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Loipenseiten, Crawl-delay 5; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten:
+        - {pfad: /loipen-in-lindenberg, gebiet: lindenberg}
+        - {pfad: /loipen-in-weiler-simmerberg, gebiet: weiler-simmerberg}
+        - {pfad: /loipen-in-gruenenbach, gebiet: gruenenbach}
+        - {pfad: /loipen-in-stiefenhofen, gebiet: stiefenhofen}
+      default_gebiet: lindenberg
+
+  # Allgaeu ohne Loipenbericht (P98, 25.12.2026): Orte, deren Betreiber Loipen mit Laenge oder Verlauf nennt, aber keinen Zustand im
+  # HTML. Stammdaten von Hand (Adapter handloipen), der Zustand bleibt unbekannt. Orte ohne Betreiberbeleg: Gebietsliste im Projektplan.
+  # Fuessen und Pfronten haben eigene Quellen; Basis- und Zusatzrunden von Oberguenzburg fuehrt der Verein (Quelle oberguenzburg).
+  - key: ostallgaeu
+    adapter: handloipen
+    name: Tourismusverband Ostallgäu (Loipenverzeichnis)
+    base_url: https://dein.ostallgaeu.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. dein.ostallgaeu.de nennt Laenge, Technik und Start je Loipe, aber keinen Zustand; robots.txt erlaubt die Tourenseiten; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: halblech
+      loipen:
+        - {key: bannwaldsee-loipe-b-1, name: "Bannwaldsee-Loipe (B 1)", laenge_km: 5.64, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.61363, lon: 10.80381, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/bannwaldsee-loipe-b-1"}
+        - {key: trauchgauer-loipe-t-1, name: "Trauchgauer Loipe (T 1)", laenge_km: 3.29, technik: beides, schwierigkeit: leicht, lat: 47.62877, lon: 10.82485, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/trauchgauer-loipe-t-1"}
+        - {key: trauchgauer-loipe-t-2, name: "Bruchseeloipe (T 2)", laenge_km: 4.03, technik: klassisch, schwierigkeit: schwer, lat: 47.63893, lon: 10.83304, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/trauchgauer-loipe-t-2"}
+        - {key: flutlichtloipe-trauchgau-t-3, name: "Birnbaumer Runde (T 3)", laenge_km: 3.47, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.64442, lon: 10.82827, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/flutlichtloipe-trauchgau-t-3"}
+        - {key: verbindungsloipe-loipen-buching-loipen-trauchgau, name: "Verbindungsloipe Buching - Trauchgau (V 1)", laenge_km: 8.48, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.61948, lon: 10.80029, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/verbindungsloipe-loipen-buching-loipen-trauchgau-ueber-halblech-variante-1"}
+        - {key: schwangauer-rundloipe, gebiet: schwangau, name: "Schwangauer Rundloipe", laenge_km: 11.87, technik: beides, schwierigkeit: leicht, rundkurs: true, lat: 47.57127, lon: 10.754, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/schwangauer-rundloipe"}
+        - {key: adlerhorst-loipe, gebiet: schwangau, name: "Adlerhorst-Loipe", laenge_km: 4.78, technik: beides, schwierigkeit: mittel, rundkurs: true, lat: 47.57145, lon: 10.75421, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/adlerhorst-loipe"}
+        - {key: neuschwanstein-runde, gebiet: schwangau, name: "Neuschwanstein-Runde", laenge_km: 1.83, technik: beides, schwierigkeit: leicht, rundkurs: true, nachtloipe: true, lat: 47.56769, lon: 10.75594, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/neuschwanstein-runde"}
+        - {key: rohrach-runde, gebiet: schwangau, name: "Rohrach-Runde", laenge_km: 1.51, technik: unbekannt, schwierigkeit: leicht, lat: 47.56214, lon: 10.73309, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/rohrach-runde"}
+        - {key: verbindung-tegelberg-talschwangau-schlossbrauhaus, gebiet: schwangau, name: "Verbindungsloipe Tegelberg - Schlossbrauhaus", laenge_km: 1.61, technik: beides, lat: 47.57179, lon: 10.75257, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/verbindung-tegelberg-talschwangau-schlossbrauhaus"}
+        - {key: golfplatzloipe, gebiet: lechbruck, name: "Golfplatzloipe", laenge_km: 8.21, technik: beides, lat: 47.7064, lon: 10.78616, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/golfplatzloipe"}
+        - {key: ueber-sameister-und-schmuttersee-lb-1-diagonalspur, gebiet: lechbruck, name: "Über Sameister und Schmuttersee (Lb 1), Diagonalspur", laenge_km: 7.93, technik: klassisch, lat: 47.69355, lon: 10.78671, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/ueber-sameister-und-schmuttersee-lb-1-diagonalspur"}
+        - {key: ueber-sameister-und-schmuttersee-lb-1-skatingspur, gebiet: lechbruck, name: "Über Sameister und Schmuttersee (Lb 1), Skatingspur", laenge_km: 8.06, technik: skating, lat: 47.69355, lon: 10.78671, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/ueber-sameister-und-schmuttersee-lb-1-skatingspur"}
+        - {key: loipenanschluss-lb-1-golfplatzloipe, gebiet: lechbruck, name: "Loipenanschluss Lb 1 - Golfplatzloipe", technik: skating, lat: 47.69142, lon: 10.77404, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipenanschluss-lb-1-golfplatzloipe"}
+        - {key: rund-um-lengenwang-le-1, gebiet: lengenwang, name: "Rund um Lengenwang (Le 1)", laenge_km: 6.38, technik: klassisch, lat: 47.7052, lon: 10.60014, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/rund-um-lengenwang-le-1"}
+        - {key: ueber-luttenried-und-pflaubaumen-le-2, gebiet: lengenwang, name: "Über Luttenried und Pflaubaumen (Le 2)", laenge_km: 4.81, technik: klassisch, lat: 47.69158, lon: 10.57517, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/ueber-luttenried-und-pflaubaumen-le-2"}
+        - {key: oestlich-von-lengenwang-le-3, gebiet: lengenwang, name: "Östlich von Lengenwang (Le 3)", laenge_km: 4.45, technik: beides, lat: 47.69922, lon: 10.60561, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/oestlich-von-lengenwang-le-3"}
+        - {key: loipenanschluss-le-1-le-3, gebiet: lengenwang, name: "Loipenanschluss Le 1 - Le 3", laenge_km: 1.32, technik: klassisch, lat: 47.69704, lon: 10.60557, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipenanschluss-le-1-le-3"}
+        - {key: westlich-von-stoetten-bis-zum-torfwerk-st-1, gebiet: stoetten, name: "Westlich von Stötten bis zum Torfwerk (St 1)", laenge_km: 5.83, technik: klassisch, lat: 47.73667, lon: 10.68001, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/westlich-von-stoetten-bis-zum-torfwerk-st-1"}
+        - {key: westlich-von-stoetten-bis-zum-torfwerk-st-1-erweiterung, gebiet: stoetten, name: "Westlich von Stötten bis zum Torfwerk (St 1), Erweiterung", laenge_km: 1.13, technik: klassisch, lat: 47.73555, lon: 10.66952, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/westlich-von-stoetten-bis-zum-torfwerk-st-1-erweiterung"}
+        - {key: loipenrunde-an-der-rossmoosstrasse-st-3, gebiet: stoetten, name: "Loipenrunde an der Roßmoosstraße (St 3)", laenge_km: 1.04, technik: beides, lat: 47.7368, lon: 10.68339, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipenrunde-an-der-rossmoosstrasse-st-3"}
+        - {key: loipenrunde-an-der-rossmoosstrasse-st-3-suedliche-erweiterung, gebiet: stoetten, name: "Loipenrunde an der Roßmoosstraße (St 3), südliche Erweiterung", laenge_km: 1.26, technik: beides, lat: 47.73673, lon: 10.68346, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipenrunde-an-der-rossmoosstrasse-st-3-suedliche-erweiterung"}
+        - {key: loipe-ebersbach-nord, gebiet: oberguenzburg, name: "Loipe Ebersbach Nord", laenge_km: 9.29, technik: klassisch, lat: 47.8519, lon: 10.45752, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipe-ebersbach-nord"}
+        - {key: loipe-ebersbach-sued, gebiet: oberguenzburg, name: "Loipe Ebersbach Süd", laenge_km: 7.24, technik: klassisch, lat: 47.8479, lon: 10.47474, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/loipe-ebersbach-sued"}
+        - {key: von-oberguenzburg-an-der-guenz-nach-norden, gebiet: oberguenzburg, name: "Von Obergünzburg an der Günz nach Norden", laenge_km: 6.98, technik: klassisch, lat: 47.85093, lon: 10.41496, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/von-oberguenzburg-an-der-guenz-nach-norden"}
+        - {key: von-guenzach-nach-sellthuern-gue-1-grosse-runde, gebiet: oberguenzburg, name: "Von Günzach nach Sellthürn (Gü 1), große Runde", laenge_km: 9.2, technik: klassisch, lat: 47.81892, lon: 10.43857, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue-1-grosse-runde"}
+        - {key: von-guenzach-nach-sellthuern-gue1-mittlere-runde, gebiet: oberguenzburg, name: "Von Günzach nach Sellthürn (Gü 1), mittlere Runde", laenge_km: 8.06, technik: klassisch, lat: 47.81892, lon: 10.43857, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue1-mittlere-runde"}
+        - {key: von-guenzach-nach-sellthuern-gue-1-kleine-runde, gebiet: oberguenzburg, name: "Von Günzach nach Sellthürn (Gü 1), kleine Runde", laenge_km: 7.32, technik: klassisch, lat: 47.81892, lon: 10.43857, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue-1-kleine-runde"}
+        - {key: kleine-diagonal-runde-guenzach, gebiet: oberguenzburg, name: "Kleine Diagonal-Runde Günzach", laenge_km: 1.97, technik: klassisch, lat: 47.81892, lon: 10.43857, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://dein.ostallgaeu.de/touren/kleine-diagonal-runde-guenzach"}
+  - key: lechbruck-gemeinde
+    adapter: handloipen
+    name: Gemeinde Lechbruck am See (Loipen)
+    base_url: https://www.lechbruck.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt Laenge und Schwierigkeit; der verlinkte Loipenbericht steht nicht im HTML; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: lechbruck
+      loipen:
+        - {key: biathlonrunde, name: "Biathlonrunde", laenge_km: 1.3, technik: unbekannt, schwierigkeit: mittel, startpunkt: "Gewerbegebiet Geissenmoos", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.lechbruck.de/loipen.html"}
+  - key: goerisried
+    adapter: handloipen
+    name: Gemeinde Görisried (Langlauf)
+    base_url: https://www.goerisried.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde beschreibt zwei Loipen ohne Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: goerisried
+      loipen:
+        - {key: hasenmahd, name: "Loipe Hasenmahd", laenge_km: 2.0, technik: klassisch, schwierigkeit: leicht, rundkurs: true, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.goerisried.de/aktiv/"}
+        - {key: neuwald, name: "Loipe Neuwald", laenge_km: 5.5, technik: beides, schwierigkeit: mittel, rundkurs: true, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.goerisried.de/aktiv/"}
+  - key: wald-allgaeu
+    adapter: handloipen
+    name: Gemeinde Wald (Loipen)
+    base_url: https://www.wald-allgaeu.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt das Loipennetz und sechs Teilrunden im Plan, keinen Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: wald
+      loipen:
+        - {key: loipennetz-wald, name: "Loipennetz Wald", technik: beides, startpunkt: "Parkplatz WaldHalla", hinweis: "Teilrunden laut Plan der Gemeinde: 5,8, 3,9, 8,4, 6,4, 4,9 und 6,5 km, mit Anschluss nach Leuterschach, Lengenwang und Rückholz-Seeg. Zustand nennt der Betreiber nicht.", url: "https://www.wald-allgaeu.de/cms/leben-in-wald/sport-freizeit/loipen.php"}
+  - key: aitrang
+    adapter: handloipen
+    name: TSV Aitrang (Loipenplan)
+    base_url: https://tsvaitrang.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Der Verein nennt vier Spuren ohne Laenge, die Kaufbeurer Loipe zur Seealpe fuehrt schon der Skiclub Kaufbeuren; den Zustand gibt es nur in einer WhatsApp-Gruppe; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: aitrang
+      loipen:
+        - {key: aitrang-kaufbeurer-loipe, name: "Aitrang zur Kaufbeurer Loipe", technik: skating, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://tsvaitrang.de/sportangebot/wintersport/"}
+        - {key: katzenberg-muenzenried, name: "Aitrang, Am Katzenberg nach Münzenried", technik: klassisch, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://tsvaitrang.de/sportangebot/wintersport/"}
+        - {key: kraehberg-seealpe, name: "Aitrang über Krähberg zur Seealpe", technik: klassisch, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://tsvaitrang.de/sportangebot/wintersport/"}
+  - key: buchenberg
+    adapter: handloipen
+    name: Markt Buchenberg (Langlaufen)
+    base_url: https://www.buchenberg.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Der Markt beschreibt vier Loipen ohne Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: buchenberg
+      loipen:
+        - {key: b1, name: "Loipe Wirlinger Wald (B 1)", laenge_km: 8.0, technik: klassisch, schwierigkeit: leicht, startpunkt: "Birkenweg in Buchenberg", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.buchenberg.de/tourismus-freizeit/winter/langlauf"}
+        - {key: b2, name: "Donau-Rhein-Loipe / Willibald-Loipe (B 2)", laenge_km: 5.0, technik: beides, schwierigkeit: leicht, startpunkt: "Westlicher Ortsrand, Gabelung Eschacher Straße / Heinrich-Rizner-Straße", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.buchenberg.de/tourismus-freizeit/winter/langlauf"}
+        - {key: b3, name: "Panorama-Loipe (B 3)", laenge_km: 10.0, technik: beides, startpunkt: "Landgasthof Sommerau in Buchenberg", hinweis: "Leicht bis mittelschwer laut Markt Buchenberg. Zustand nennt der Betreiber nicht.", url: "https://www.buchenberg.de/tourismus-freizeit/winter/langlauf"}
+        - {key: b4, name: "Eschacher Wettkampfloipe (B 4)", laenge_km: 5.0, technik: beides, startpunkt: "Parkplatz Eschacher Weiher", hinweis: "Stark hügelig, Laufrichtung gegen den Uhrzeigersinn. Zustand nennt der Betreiber nicht.", url: "https://www.buchenberg.de/tourismus-freizeit/winter/langlauf"}
+  - key: haldenwang
+    adapter: handloipen
+    name: Gemeinde Haldenwang (Langlaufloipen)
+    base_url: https://www.haldenwang.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt drei Runden ab Steig ohne Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: haldenwang
+      loipen:
+        - {key: steig-leicht, name: "Runde ab Steig, 2,9 km", laenge_km: 2.9, technik: beides, schwierigkeit: leicht, startpunkt: "Steig", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.haldenwang.de/seite/389330/ski-langlauf-loipen.html"}
+        - {key: steig-mittel, name: "Runde ab Steig, 4,9 km", laenge_km: 4.9, technik: beides, schwierigkeit: mittel, startpunkt: "Steig", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.haldenwang.de/seite/389330/ski-langlauf-loipen.html"}
+        - {key: steig-schwer, name: "Runde ab Steig, 8,1 km", laenge_km: 8.1, technik: beides, schwierigkeit: schwer, startpunkt: "Steig", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.haldenwang.de/seite/389330/ski-langlauf-loipen.html"}
+  - key: altusried
+    adapter: handloipen
+    name: Markt Altusried (Wintersport)
+    base_url: https://www.altusried.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Loipenplaene als PDF, Zustand nur als Text in den Nachrichten; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: altusried
+      loipen:
+        - {key: altusried, name: "Loipe Altusried", laenge_km: 5.0, technik: unbekannt, hinweis: "Den Zustand meldet der Markt nur als Text in den Nachrichten.", url: "https://www.altusried.de/freizeit/wintersport"}
+        - {key: frauenzell, name: "Loipe Frauenzell und Muthmannshofen", laenge_km: 6.9, technik: unbekannt, hinweis: "Den Zustand meldet der Markt nur als Text in den Nachrichten.", url: "https://www.altusried.de/freizeit/wintersport"}
+        - {key: kimratshofen, name: "Loipe Kimratshofen", laenge_km: 4.0, technik: unbekannt, hinweis: "Den Zustand meldet der Markt nur als Text in den Nachrichten.", url: "https://www.altusried.de/freizeit/wintersport"}
+        - {key: krugzell, name: "Loipe Krugzell", laenge_km: 3.0, technik: unbekannt, hinweis: "Den Zustand meldet der Markt nur als Text in den Nachrichten.", url: "https://www.altusried.de/freizeit/wintersport"}
+  - key: weitnau
+    adapter: handloipen
+    name: Markt Weitnau (Wintersport)
+    base_url: https://www.weitnau.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Der Markt nennt zwei Loipen ohne Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: weitnau
+      loipen:
+        - {key: basisloipe, name: "Basisloipe Weitnau", laenge_km: 5.0, technik: unbekannt, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.weitnau.de/markt-weitnau/freizeit/wintersport"}
+        - {key: panoramarunde, name: "Panoramarunde Hellengerst", laenge_km: 3.0, technik: beides, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.weitnau.de/markt-weitnau/freizeit/wintersport"}
+  - key: missen-wilhams
+    adapter: handloipen
+    name: Gemeinde Missen-Wilhams (Langlauf)
+    base_url: https://missen-wilhams.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt sechs Loipen; ihr Wintersportbericht meldet nur Lifte, den Zustand liefert wintersportbericht-oberallgaeu; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: missen-wilhams
+      loipen:
+        - {key: dorfloipe, name: "Dorfloipe Missen", laenge_km: 2.0, technik: beides, startpunkt: "Parkplatz Freibad", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+        - {key: stixner, name: "Stixner-Loipe", laenge_km: 4.5, technik: beides, startpunkt: "Parkplatz Freibad oder Pfarralpe", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+        - {key: verbindung-wilhams, name: "Verbindungsloipe Missen - Wilhams", laenge_km: 2.5, technik: beides, startpunkt: "Parkplatz Freibad", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+        - {key: trettenbach, name: "Trettenbach-Loipe", laenge_km: 5.0, technik: beides, startpunkt: "Parkplatz Skilift Wilhams", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+        - {key: tuffenmoos, name: "Tuffenmoosrunde", laenge_km: 3.5, technik: beides, startpunkt: "Parkplatz Skilift Wiederhofen", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+        - {key: thaler-hoehe, name: "Thaler-Höhe-Loipe", laenge_km: 7.0, technik: beides, startpunkt: "Parkplatz Skilift Wiederhofen", hinweis: "Zustand nennt der Betreiber nicht.", url: "https://missen-wilhams.de/winter/langlauf"}
+  - key: alpsee-gruenten
+    adapter: handloipen
+    name: Alpsee-Grünten Tourismus (Loipen Rettenberg und Burgberg)
+    base_url: https://www.alpsee-gruenten.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Tourenseiten nennen Laenge und Schwierigkeit, der Zustand steht dort nur in einem Browser-Widget (zwei Loipen ueber wintersportbericht-oberallgaeu); nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: rettenberg
+      loipen:
+        - {key: emmereiser-moosloipe, name: "Emmereiser Moosloipe", laenge_km: 9.7, technik: unbekannt, schwierigkeit: mittel, lat: 47.5903, lon: 10.32437, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.alpsee-gruenten.de/tour/emmereiser-moosloipe-1"}
+        - {key: nachtloipe-emmereiser-moos, name: "Nachtloipe Emmereiser Moos", laenge_km: 2.0, technik: unbekannt, schwierigkeit: leicht, nachtloipe: true, lat: 47.59057, lon: 10.32463, hinweis: "Beleuchtet 17 bis 21 Uhr laut Betreiber. Zustand nennt der Betreiber nicht.", url: "https://www.alpsee-gruenten.de/tour/nachtloipe-emmereiser-moos-bei-kranzegg"}
+        - {key: grosser-wald, name: "Großer Wald Loipe", laenge_km: 7.7, technik: unbekannt, schwierigkeit: schwer, rundkurs: true, lat: 47.58375, lon: 10.37137, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.alpsee-gruenten.de/tour/grosser-wald-loipe"}
+        - {key: eschloipe, gebiet: burgberg, name: "Eschloipe", laenge_km: 5.2, technik: unbekannt, schwierigkeit: leicht, lat: 47.53832, lon: 10.27875, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.alpsee-gruenten.de/tour/eschloipe-burgberg"}
+        - {key: moosloipe-burgberg, gebiet: burgberg, name: "Moosloipe Burgberg", laenge_km: 7.8, technik: unbekannt, schwierigkeit: mittel, lat: 47.5403, lon: 10.27972, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.alpsee-gruenten.de/tour/moosloipe-burgberg"}
+  - key: bad-hindelang
+    adapter: handloipen
+    name: Bad Hindelang Tourismus (Langlaufen)
+    base_url: https://www.badhindelang.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Drei Loipen mit Laenge auf der Seite, der Zustand steht dort nur in einem Browser-Widget (zwei ueber wintersportbericht-oberallgaeu); nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: bad-hindelang
+      loipen:
+        - {key: nachtloipe, name: "Nachtloipe Bad Hindelang", laenge_km: 1.0, technik: unbekannt, nachtloipe: true, hinweis: "Eine von drei Loipen, die Bad Hindelang mit Länge nennt; das Netz umfasst laut Gemeinde 90 km. Zustand nennt die Seite nicht.", url: "https://www.badhindelang.de/winter/langlaufen-skating"}
+        - {key: hochmoorrunde, name: "Hochmoorrunde Oberjoch", laenge_km: 1.95, technik: unbekannt, hinweis: "Eine von drei Loipen, die Bad Hindelang mit Länge nennt; das Netz umfasst laut Gemeinde 90 km. Zustand nennt die Seite nicht.", url: "https://www.badhindelang.de/winter/langlaufen-skating"}
+        - {key: vorsaessrunde, name: "Vorsässrunde Hinterstein", laenge_km: 4.68, technik: unbekannt, hinweis: "Eine von drei Loipen, die Bad Hindelang mit Länge nennt; das Netz umfasst laut Gemeinde 90 km. Zustand nennt die Seite nicht.", url: "https://www.badhindelang.de/winter/langlaufen-skating"}
+  - key: ottobeuren
+    adapter: handloipen
+    name: Touristikamt Ottobeuren (Winterkarte)
+    base_url: https://www.ottobeuren.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Winterkarte als PDF vom Dezember 2020, kein Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: ottobeuren
+      loipen:
+        - {key: guenztal-1, name: "Günztalloipe I", laenge_km: 9.0, technik: klassisch, schwierigkeit: mittel, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+        - {key: guenztal-2, name: "Günztalloipe II", laenge_km: 8.0, technik: klassisch, schwierigkeit: leicht, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+        - {key: sternenloipe, name: "Sternenloipe", laenge_km: 3.0, technik: skating, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+        - {key: mondloipe, name: "Mondloipe", laenge_km: 3.0, technik: skating, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+        - {key: sonnenloipe, name: "Sonnenloipe", laenge_km: 11.0, technik: unbekannt, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+        - {key: panoramaloipe, name: "Panoramaloipe Böhen", laenge_km: 6.0, technik: unbekannt, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+  - key: unteregg
+    adapter: handloipen
+    name: Gemeinde Unteregg (Loipe des TTSC)
+    base_url: https://www.unteregg.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt die Loipe des TTSC ohne Laenge und Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: unteregg
+      loipen:
+        - {key: loipe-warmisried, name: "Loipe Unteregg und Warmisried (TTSC)", technik: unbekannt, hinweis: "Der TTSC richtet die Loipe laut Gemeinde Unteregg ein. Länge und Zustand nennt die Seite nicht.", url: "https://www.unteregg.de/"}
+  - key: heimenkirch
+    adapter: handloipen
+    name: Markt Heimenkirch (Langlauf)
+    base_url: https://www.heimenkirch.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Der Markt beschreibt die Loipen bei Wolfertshofen ohne Laenge und Zustand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      default_gebiet: heimenkirch
+      loipen:
+        - {key: wolfertshofen, name: "Loipen Wolfertshofen", technik: unbekannt, hinweis: "Für Einsteiger und Hobbylangläufer laut Markt Heimenkirch, Karten im Rathaus. Zustand nennt der Betreiber nicht.", url: "https://www.heimenkirch.de/de/leben-wohnen-und-freizeit/sport-freizeiteinrichtungen/langlauf"}
+
+  # P99 (25.12.2026): Der Wintersportbericht von Oy-Mittelberg fuehrt auch Loipen anderer Orte im Oberallgaeu, die ihren Zustand auf
+  # der eigenen Seite nur im Browser-Widget zeigen. Jeder Ort pflegt seine Eintraege selbst.
+  - key: wintersportbericht-oberallgaeu
+    adapter: eo_detail
+    name: Wintersportbericht Oberallgäu (Oy-Mittelberg Tourismus)
+    base_url: https://www.oy-mittelberg.de
+    art: portal
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Detailseiten; gelesen wird nur das HTML der Seite, nicht die Schnittstelle des Anbieters; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten:
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/dorfloipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/stixner-loipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/trettenbachloipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/tuffenmoosrunde/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/thaler-hoehe-loipe/, gebiet: missen-wilhams}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/hochmoorrunde-oberjoch/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/vorsaessrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/wiesenrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/ostrachloipe/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/schwandenrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sportplatzrunde/, gebiet: bad-hindelang}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/emmereiser-moos-loipe/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/moosloipe/, gebiet: burgberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/wm-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/kalzhofer-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/huendle-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/konstanzer-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/weissachtal-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/schwarzenbach-loipe/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/traumrunde-hochstraess/, gebiet: oberstaufen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-gunzesried/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-gunzesried-saege/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-rehmadmoos/, gebiet: blaichach}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sonnenloipe/, gebiet: sonthofen}
+      default_gebiet: missen-wilhams

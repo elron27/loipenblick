@@ -145,6 +145,9 @@ class Zeile:
     kunstschnee: bool | None = None
     nachtloipe: bool | None = None
     verlauf: list[tuple[float, float]] | None = None
+    lage: tuple[float, float] | None = None  # Startpunkt laut Seite
+    stand: datetime | None = None     # eigener Stand der Zeile, sonst gilt der Stand der Seite
+    stand_ist_spurung: bool = False   # der eigene Stand ist der Zeitpunkt der letzten Spur
     zusatz: str = ""                  # nur fuer den Rohtext
 
 
@@ -159,10 +162,12 @@ Leser = Callable[[Selector, str], Bericht]
 
 
 class GemeindeseitenAdapter:
-    """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung."""
+    """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung.
+    vorab: aendert den Quelltext, bevor er zerlegt wird."""
 
-    def __init__(self, leser: Leser, stand_pflicht: bool = False):
+    def __init__(self, leser: Leser, stand_pflicht: bool = False, vorab: Callable[[str], str] | None = None):
         self.leser = leser
+        self.vorab = vorab or (lambda seite: seite)
         self.stand_pflicht = stand_pflicht
 
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
@@ -178,7 +183,7 @@ class GemeindeseitenAdapter:
                 continue
             gelesen.add(url)
             try:
-                bericht = self.leser(Selector(fetcher.get(url)), url)
+                bericht = self.leser(Selector(self.vorab(fetcher.get(url))), url)
             except HttpFehler as e:
                 if len(config["seiten"]) == 1 and not folge:
                     raise  # die einzige Seite fehlt: der Lauf gilt als fehlgeschlagen
@@ -241,9 +246,10 @@ class GemeindeseitenAdapter:
         if z.kunstschnee:
             d.stammdaten["merkmale"] = ["kunstschnee"]  # D19 AK 7: beschneite Loipen misst man nicht am Schnee im Tal
         d.nachtloipe, d.verlauf = z.nachtloipe, z.verlauf
-        d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, stand)
+        d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, z.stand or stand)
+        d.stand_ist_spurung = bool(z.stand and z.stand_ist_spurung)
         d.zustand_gelesen = True  # diese Seite war da, auch wenn eine andere der Quelle ausfiel (B28)
-        lage = (config.get("lagen") or {}).get(key) or (z.verlauf[0] if z.verlauf else None)
+        lage = (config.get("lagen") or {}).get(key) or z.lage or (z.verlauf[0] if z.verlauf else None)
         if lage:
             d.lat, d.lon = lage
         # kein d.hinweis: ablauf.py setzt dort bei Offen ohne Beleg die Begruendung (OFFEN_OHNE_BELEG)
