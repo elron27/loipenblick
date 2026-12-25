@@ -64,3 +64,12 @@ def test_d29_saisonpruefung_legt_paesse_vor():
     pass_angaben = [a for a in saison.lade(CONFIG_DIR) if a.art == "Langlaufpass"]
     assert {a.gebiet for a in pass_angaben} >= {"Schweizer Langlaufpass", "Dolomiti NordicSki Pass"}
     assert all(a.url and a.geprueft_am for a in pass_angaben)
+
+
+@pytest.mark.req("D28", ak=[1])
+def test_tux_loipengebuehr_ist_kostenlos_mit_betreiberbeleg():
+    """Nutzerhinweis 24.12.2026 zur Luggi-Gredler-Loipe, belegt durch tirol.at (TVB Tux-Finkenberg)."""
+    tux = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}["tux"]
+    gebuehr = tux["loipengebuehr"]
+    assert gebuehr["eur"] == 0.0
+    assert gebuehr["url"].startswith("https://www.tirol.at/") and str(gebuehr["geprueft_am"]) == "2026-12-25"
