@@ -38,8 +38,8 @@ const Z_HERKUNFT_GRUPPEN = [
     '/(^|\.)(chatgpt\.com|openai\.com)$/' => 'ChatGPT', '/(^|\.)perplexity\.ai$/' => 'Perplexity',
     '/(^|\.)bergfex\.[a-z]+$/' => 'bergfex',
 ];
-const Z_LOGIN_VERSUCHE = 5;          // falsche Passwoerter je Anschluss und Stunde
-const Z_LOGIN_VERSUCHE_ALLE = 30;    // ab so vielen falschen Passwoertern je Stunde nur noch ein Versuch je Anschluss
+const Z_LOGIN_VERSUCHE = 5;          // Anmeldungen je Anschluss und Stunde
+const Z_LOGIN_VERSUCHE_ALLE = 30;    // ab so vielen Anmeldungen je Stunde nur noch ein Versuch je Anschluss
 const Z_SITZUNG_S = 3600;            // so lange gilt die Anmeldung auf der Auswertungsseite
 
 function z_einstellungen(): array
@@ -409,7 +409,7 @@ function z_passwort_ok(string $passwort): bool
     return hash_equals((string) $e['passwort_pbkdf2'], $h);
 }
 
-/** Falsche Passwoerter begrenzen. true = noch erlaubt. $zaehlen = true traegt einen Fehlversuch ein. */
+/** Anmeldungen begrenzen. true = noch erlaubt. $zaehlen = true traegt den Versuch gleich ein, vor der Pruefung des Passworts. */
 function z_login_erlaubt(string $ip, bool $zaehlen = false, ?int $zeit = null): bool
 {
     $stunde = intdiv($zeit ?? time(), 3600);
@@ -424,7 +424,7 @@ function z_login_erlaubt(string $ip, bool $zaehlen = false, ?int $zeit = null): 
         // sonst koennte ein Fremder den Betreiber mit falschen Passwoertern aussperren
         $je = $d['je'][$k] ?? 0;
         $ok = $je < ($d['alle'] < Z_LOGIN_VERSUCHE_ALLE ? Z_LOGIN_VERSUCHE : 1);
-        if ($zaehlen) {
+        if ($zaehlen && $ok) {
             $d['alle']++;
             $d['je'][$k] = ($d['je'][$k] ?? 0) + 1;
             z_schreibe($datei, $d);
