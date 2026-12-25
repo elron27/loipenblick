@@ -153,8 +153,8 @@ def test_p32_quellen_nur_test_rang_4_und_robots_geprueft():
     assert isinstance(ADAPTERS["tourismus_mco"], TourismusMcoAdapter)
     keys = {q["key"] for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
     assert not keys & {"stubai", "wipptal"}  # Stubai sperrt den Abruf, Wipptal hat nur tirol.at-Daten
-    # Intermaps ist nach E-15/P17 ausgeschlossen; Innsbruck nur als Ausnahme fuer die Testversion (Stefan 19.11.2026)
-    assert quelle("innsbruck")["nutzung"]["p17_ausnahme"]
+    # Intermaps ist nach E-15/P17 ausgeschlossen; Innsbruck als Ausnahme, seit 25.12.2026 oeffentlich (Stefan)
+    assert quelle("innsbruck")["nutzung"]["p17_ausnahme"] and quelle("innsbruck")["nutzung"]["erlaubnis"] == "ausstehend"
 
 
 # ---------- Querpruefung braucht die richtige tirol.at-Loipe (D15 mit P32) ----------
