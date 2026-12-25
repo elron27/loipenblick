@@ -2046,6 +2046,12 @@ gebiete:
   - name: 'Hintertux, Eggalm (panomax)'
     url: https://hintertux.panomax.com/eggalm
     geprueft_am: 2026-11-27
+  # Nutzerhinweis 24.12.2026 (Langläufer-Meldung) bestätigt durch Betreiberseite: TVB Tux-Finkenberg, kostenlose Benützung
+  loipengebuehr:
+    eur: 0.0
+    text: 'nein, Benützung kostenlos (Tourismusverband Tux-Finkenberg)'
+    url: https://www.tirol.at/aktivitaeten/sport/langlaufen/loipen/luggi-gredler-loipe
+    geprueft_am: 2026-12-25
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen (A12, A13, S16); Arlberg-, Felbertauern- und Brennerstrecke mit eigener Maut.'
   wetterstation:
     id: '14912'
