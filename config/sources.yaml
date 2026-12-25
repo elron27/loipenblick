@@ -47,7 +47,7 @@
 # Abrufzeiten (P8). Jede Quelle kann einen eigenen Block "zeitplan" haben.
 zeitplan:
   saison: {von: "11-01", bis: "04-30"}
-  saison_uhrzeiten: [7, 12, 17]
+  saison_uhrzeiten: [7, 10, 13, 17]
   nebensaison_uhrzeiten: [8]
 
 # Quellen-Waechter (B26): meldet per Mail und Push, wenn eine Quelle kaputt wirkt, meist weil sich
