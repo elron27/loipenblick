@@ -250,29 +250,34 @@ def _seitenzustand(text: str) -> str | None:
 
 
 _ZUSTANDSWORT = re.compile(r"gespurt|befahrbar|gesperrt|geschlossen|geöffnet|präpariert", re.I)
-_TECHNIKZEILE = re.compile(r"(?:klassisch|diagonal|skating)\b", re.I)
+_NEBENSACHE = re.compile(r"parkpl|kiosk|gasth|gastst|hütte|lift|toilette|strasse|straße|bad\b", re.I)
+
+
+def _technik_der_zeile(text: str) -> Technik:
+    return _technik(re.sub("diagonal", "klassisch", text, flags=re.I))
 
 
 def _eigener_zustand(absaetze: list[str]) -> str | None:
     """Der Zustand, den die Seite zu genau dieser Loipe nennt: in der Zeile mit Technik und Laenge oder in einem Satz ueber die
-    Loipe. Saetze ueber Kiosk oder Parkplatz zaehlen nicht. Was nicht eindeutig ist, geht roh weiter und bleibt unbekannt."""
+    Loipe. Saetze ueber Kiosk oder Parkplatz zaehlen nicht. Alles andere mit einem Zustandswort bleibt unbekannt, damit kein
+    "gesperrt" hinter dem Satz fuer alle Loipen verschwindet."""
     if _UNKLAR in absaetze:
         return _UNKLAR
     for text in absaetze:
         if not _ZUSTANDSWORT.search(text):
             continue
-        if not _TECHNIKZEILE.match(text):
-            if re.search(r"loipe|spur", text, re.I) or _ZUSTANDSWORT.fullmatch(re.sub(r"^nicht |[.!]$", "", text, flags=re.I)):
+        technik = _technik_der_zeile(text)
+        if technik == Technik.UNBEKANNT:
+            if re.search(r"loipe|spur\b", text, re.I) or _ZUSTANDSWORT.fullmatch(re.sub(r"^nicht |[.!]$", "", text, flags=re.I)):
                 return text.rstrip(".! ")
-            continue
-        if len(_ZUSTANDSWORT.findall(text)) > 1:
-            return _UNKLAR  # je Technik verschieden
-        rest = re.sub(r"\d+(?:,\d+)?\s*km|\b(?:klassisch|diagonal|skating|und)\b|[,/]", " ", text, flags=re.I)
-        # nur eine Technik im Zustandsteil genannt: nicht auf die ganze Loipe uebertragen
-        nach_km = re.split(r"\d\s*km", text)[-1]
-        genannt, alle = (_technik(re.sub("diagonal", "klassisch", t, flags=re.I)) for t in (nach_km, text))
-        if genannt not in (Technik.UNBEKANNT, alle):
+            if _NEBENSACHE.search(text):
+                continue
             return _UNKLAR
+        # nur eine Technik im Zustandsteil genannt: nicht auf die ganze Loipe uebertragen
+        zustandsteil = re.split(r"\d\s*km", text)[-1] if re.search(r"\d\s*km", text) else text.rsplit(",", 1)[-1]
+        if len(_ZUSTANDSWORT.findall(text)) > 1 or _technik_der_zeile(zustandsteil) not in (Technik.UNBEKANNT, technik):
+            return _UNKLAR
+        rest = re.sub(r"\d+(?:,\d+)?\s*km|\b(?:klassisch|diagonal|skating|und)\b|[,/]", " ", text, flags=re.I)
         return re.sub(r"\s+", " ", rest).strip(" .")
     return None
 
@@ -294,7 +299,7 @@ def lese_westallgaeu(sel: Selector, url: str) -> Bericht:
         if m := re.match(rf"Stand:?\s*({_TAG})", text):
             b.stand = b.stand or parse_datum(m.group(1))
         elif aktuell is None and not texte and (satz := _seitenzustand(text)):
-            alle = satz
+            alle = _UNKLAR if alle and alle != satz else satz  # zwei verschiedene Saetze
         elif fett and "wanderweg" in text.lower():
             aktuell = None
         elif fett == text and _ZUSTANDSWORT.search(text):  # fetter Hinweis, keine Loipe
@@ -308,6 +313,8 @@ def lese_westallgaeu(sel: Selector, url: str) -> Bericht:
             texte.append((aktuell, []))
         elif aktuell is not None:
             texte[-1][1].append(text)
+        elif not texte and _ZUSTANDSWORT.search(text):  # Ausnahme vor der ersten Loipe
+            alle = _UNKLAR
     for z, teile in texte:
         text = " ".join(teile)
         km = re.search(r"\d+(?:,\d+)?\s*km", text)

@@ -286,6 +286,12 @@ def test_p95_bis_p98_keine_loipe_verdeckt_eine_andere():
     ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km</p><p>Der Kiosk ist geöffnet.", ZU),
     ("Alle Loipen gespurt.", "klassisch und skating, 3,0 km</p><p>Die Loipe ist gesperrt.", ZU),
     ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km, gespurt", OFFEN),
+    ("Alle Loipen gespurt.", "klassisch, 3 km</p><p>Wegen Holzarbeiten gesperrt.", FRAGLICH),
+    ("Alle Loipen gespurt.", "klassisch, 3 km</p><p>Zurzeit nicht befahrbar.", FRAGLICH),
+    ("Alle Loipen gespurt.", "3 km, klassisch, gesperrt", ZU),
+    ("Alle Loipen gespurt.</p><p>Ausnahme: See-Loipe gesperrt.", "klassisch, 3 km", FRAGLICH),
+    ("<strong>Die See-Loipe ist gesperrt.</strong></p><p>Alle Loipen gespurt.", "klassisch, 3 km", FRAGLICH),
+    ("", "klassisch und skating, klassisch gespurt", FRAGLICH),
     ("", "klassisch und skating, 3,0 km, skating nicht gespurt", FRAGLICH),
     ("", "klassisch gespurt, skating nicht gespurt", FRAGLICH),
     ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km</p><p><strong>Achtung: Die Wald-Loipe ist frisch gespurt!</strong>", FRAGLICH)])
