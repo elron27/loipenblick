@@ -86,7 +86,7 @@ def app_version() -> str:
 def csp(kacheln: dict) -> str:
     """B24: Regeln fuer den Browser, was die Seite laden darf. Sie stehen im Kopf jeder HTML-Datei, weil mancher Webspace
     HTML ohne die Kopfzeilen der .htaccess ausliefert. Das kleine Skript in index.html ist ueber seinen Hash erlaubt."""
-    skripte = re.findall(rb"<script>(.*?)</script>", (STATIC / "index.html").read_bytes(), re.S)
+    skripte = [teil.split(b"</script>")[0] for teil in (STATIC / "index.html").read_bytes().split(b"<script>")[1:]]
     hashes = "".join(f" 'sha256-{base64.b64encode(hashlib.sha256(s).digest()).decode()}'" for s in skripte)
     bilder = f" https://{_host(kacheln['url'])}" if kacheln.get("fremd", True) else ""
     return (f"default-src 'self'; img-src 'self' data:{bilder}; style-src 'self' 'unsafe-inline'; script-src 'self'{hashes}; "
