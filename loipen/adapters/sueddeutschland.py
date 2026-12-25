@@ -1,4 +1,4 @@
-"""Vereins-, Gemeinde- und Kreisseiten in Bayern und Baden-Wuerttemberg mit Loipenbericht (P100 bis P102, 25.12.2026, nur Test).
+"""Vereins-, Gemeinde- und Kreisseiten in Bayern und Baden-Wuerttemberg mit Loipenbericht (P100 bis P102, 25.12.2026).
 
 Leseregeln wie in gemeindeseiten.py, eine Funktion lese_* je Seitenaufbau. Schnappschuesse vom 25.12.2026 liegen unter
 tests/fixtures/<quelle>/2026-12-25 (gekuerzt, ohne Kontaktdaten), der Befund je Seite steht an der Leseregel.

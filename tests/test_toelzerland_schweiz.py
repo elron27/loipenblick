@@ -63,9 +63,9 @@ def test_p58_warnung_bei_fehlender_oder_umgebauter_seite():
 
 
 @pytest.mark.req("P58", ak=4)
-def test_p58_nur_test_und_offen_nur_mit_beleg():
+def test_p58_oeffentlich_und_offen_nur_mit_beleg():
     q = quelle("toelzerland")
-    assert q["nutzung"]["erlaubnis"] == "nur_test"
+    assert q["nutzung"]["erlaubnis"] == "ausstehend"  # Stefan 25.12.2026: oeffentlich zeigen
     assert q["config"]["offen_beleg"] == "pflicht"
     assert "jachenau" in gebiete() and regionen()  # Gebiet der Quelle existiert
 

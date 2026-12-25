@@ -8954,18 +8954,6 @@ gebiete:
     name: Lauterhofen-Traunfeld
     hoehe_m: 541
     automatisch: true
-- slug: osm-altglashutte
-  name: Altglashütte
-  region: osm-oberpfalz
-  hoehe_m: 860
-  lat: 49.7512
-  lon: 12.3987
-  tourist_url: https://www.openstreetmap.org/#map=14/49.7512/12.3987
-  wetterstation:
-    id: '01392'
-    name: Flossenbürg
-    hoehe_m: 621
-    automatisch: true
 - slug: osm-holzkirchen
   name: Holzkirchen
   region: osm-miesbacher-land
@@ -9157,18 +9145,6 @@ gebiete:
     id: '06280'
     name: Aying (Brauerei)
     hoehe_m: 600
-    automatisch: true
-- slug: osm-letzau
-  name: Letzau
-  region: osm-oberpfalz
-  hoehe_m: 610
-  lat: 49.6666
-  lon: 12.2448
-  tourist_url: https://www.openstreetmap.org/#map=14/49.6666/12.2448
-  wetterstation:
-    id: '05397'
-    name: Weiden
-    hoehe_m: 440
     automatisch: true
 - slug: osm-egenried
   name: Egenried

@@ -1,4 +1,4 @@
-"""P100 bis P102: Vereins-, Gemeinde- und Kreisseiten in Bayern und Baden-Wuerttemberg mit Loipenbericht (nur Test).
+"""P100 bis P102: Vereins-, Gemeinde- und Kreisseiten in Bayern und Baden-Wuerttemberg mit Loipenbericht.
 
 Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 25.12.2026 unter tests/fixtures/<quelle>/2026-12-25.
 Am 25.12. war nur eine Runde an der Silberhuette eingeschraenkt befahrbar; fuer andere Zustaende ersetzt der Test ein Wort im
@@ -66,11 +66,11 @@ def am_25_dezember(monkeypatch):
 @pytest.mark.req("P100", ak=4)
 @pytest.mark.req("P101", ak=5)
 @pytest.mark.req("P102", ak=4)
-def test_p100_bis_p102_alle_quellen_nur_test_mit_belegpflicht_und_eigenem_gebiet():
+def test_p100_bis_p102_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_gebiet():
     assert set(sued.SUEDDEUTSCHLAND_SEITEN) == {_quellen()[k]["adapter"] for k in BERICHTE}
     for key, anzahl in BERICHTE.items():
         q, e = _quellen()[key], lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert not any(d.unbekannte_begriffe for d in e.loipen), key
         assert {d.gebiet_slug for d in e.loipen} == set(q["schliesst"]) and set(q["schliesst"]) <= set(_gebiete()), key

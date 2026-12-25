@@ -1886,7 +1886,7 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Der Streckenverlauf der Seite wird nicht uebernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /admin/, /ServiceInterface/ und /data/; Erlaubnis noch nicht angefragt, Mailentwurf im Doc Loipenblick Mail-Ausgang; Status ohne Datum, offen nur mit Beleg"}
     config:
       offen_beleg: pflicht
@@ -2198,7 +2198,6 @@ quellen:
       loipen:
         - {key: osm-roth, gebiet: osm-roth, name: "Loipennetz Roth", laenge_km: 50.4, technik: beides, schwierigkeit: mittel, nachtloipe: false, rundkurs: false, lat: 50.49688, lon: 10.08631, url: "https://www.openstreetmap.org/#map=14/50.482/10.0523", startpunkt: "Landkreis Rhön-Grabfeld", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-traunfeld, gebiet: osm-traunfeld, name: "Loipennetz Traunfeld", laenge_km: 40.7, technik: klassisch, schwierigkeit: leicht, rundkurs: true, lat: 49.41601, lon: 11.52354, url: "https://www.openstreetmap.org/#map=14/49.4234/11.4731", startpunkt: "Landkreis Neumarkt in der Oberpfalz", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
-        - {key: osm-altglashutte, gebiet: osm-altglashutte, name: "Loipennetz Altglashütte", laenge_km: 40.4, technik: beides, nachtloipe: true, rundkurs: false, lat: 49.75683, lon: 12.39397, url: "https://www.openstreetmap.org/#map=14/49.7512/12.3987", startpunkt: "Landkreis Neustadt an der Waldnaab", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-holzkirchen, gebiet: osm-holzkirchen, name: "Loipennetz Holzkirchen", laenge_km: 39.7, technik: beides, schwierigkeit: mittel, nachtloipe: true, rundkurs: true, lat: 47.89637, lon: 11.70191, url: "https://www.openstreetmap.org/#map=14/47.876/11.6766", startpunkt: "Landkreis Miesbach", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-oberhochstatt, gebiet: osm-oberhochstatt, name: "Loipennetz Oberhochstatt", laenge_km: 26.1, technik: klassisch, schwierigkeit: leicht, nachtloipe: false, rundkurs: false, lat: 48.9919, lon: 11.09076, url: "https://www.openstreetmap.org/#map=14/49.0054/11.0757", startpunkt: "Landkreis Weißenburg-Gunzenhausen", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-hegendorf, gebiet: osm-hegendorf, name: "Loipennetz Hegendorf", laenge_km: 24.0, technik: unbekannt, rundkurs: true, lat: 49.53628, lon: 11.54577, url: "https://www.openstreetmap.org/#map=14/49.529/11.5446", startpunkt: "Landkreis Nürnberger Land", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
@@ -2215,7 +2214,6 @@ quellen:
         - {key: osm-waldzell, gebiet: osm-waldzell, name: "Loipennetz Waldzell", laenge_km: 9.9, technik: unbekannt, schwierigkeit: leicht, rundkurs: true, lat: 49.94082, lon: 9.62936, url: "https://www.openstreetmap.org/#map=14/49.9337/9.6288", startpunkt: "Landkreis Main-Spessart", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-riegelstein, gebiet: osm-riegelstein, name: "Loipennetz Riegelstein", laenge_km: 9.8, technik: unbekannt, nachtloipe: false, rundkurs: false, lat: 49.6434, lon: 11.43404, url: "https://www.openstreetmap.org/#map=14/49.6349/11.4174", startpunkt: "Landkreis Bayreuth", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-glonn, gebiet: osm-glonn, name: "Loipennetz Glonn", laenge_km: 9.7, technik: beides, schwierigkeit: mittel, rundkurs: false, lat: 47.969, lon: 11.84038, url: "https://www.openstreetmap.org/#map=14/47.9774/11.8446", startpunkt: "Landkreis Ebersberg", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
-        - {key: osm-letzau, gebiet: osm-letzau, name: "Loipennetz Letzau", laenge_km: 9.0, technik: beides, schwierigkeit: mittel, nachtloipe: true, rundkurs: true, lat: 49.66528, lon: 12.2482, url: "https://www.openstreetmap.org/#map=14/49.6666/12.2448", startpunkt: "Weiden in der Oberpfalz", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-egenried, gebiet: osm-egenried, name: "Loipennetz Egenried", laenge_km: 8.8, technik: unbekannt, rundkurs: false, lat: 47.77117, lon: 11.24122, url: "https://www.openstreetmap.org/#map=14/47.7764/11.2372", startpunkt: "Landkreis Weilheim-Schongau", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-amerdingen, gebiet: osm-amerdingen, name: "Loipennetz Amerdingen", laenge_km: 8.8, technik: unbekannt, schwierigkeit: leicht, rundkurs: false, lat: 48.70098, lon: 10.48825, url: "https://www.openstreetmap.org/#map=14/48.7042/10.4752", startpunkt: "Landkreis Donau-Ries", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
         - {key: osm-atzing, gebiet: osm-atzing, name: "Loipennetz Atzing", laenge_km: 8.6, technik: unbekannt, rundkurs: false, lat: 47.84599, lon: 12.31413, url: "https://www.openstreetmap.org/#map=14/47.8441/12.3033", startpunkt: "Landkreis Rosenheim", hinweis: "Lage aus OpenStreetMap, Zustand unbekannt; nicht jede Spur wird gespurt. Technik, Schwierigkeit, Beleuchtung, Rundkurs und Start aus OSM-Tags und Verlauf berechnet"}
@@ -4006,7 +4004,7 @@ quellen:
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sonnenloipe/, gebiet: sonthofen}
       default_gebiet: missen-wilhams
 
-  # Weisse Flecken in Bayern und Baden-Wuerttemberg (P100 bis P102, 25.12.2026, nur Test). Stefan 25.12.2026: nur Loipen, fuer die
+  # Weisse Flecken in Bayern und Baden-Wuerttemberg (P100 bis P102, 25.12.2026). Stefan 25.12.2026: oeffentlich zeigen, nur Loipen, fuer die
   # wir einen Zustand liefern koennen. Orte ohne lesbaren Zustand stehen als Gebietsliste im Projektplan, nicht hier.
   # Oberpfaelzer Wald und Steinwald (P100)
   - key: silberhuette
@@ -4017,7 +4015,7 @@ quellen:
     schliesst: [silberhuette]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /wp-admin/; eigener Stand je Loipe und Technik; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4031,7 +4029,7 @@ quellen:
     schliesst: [letzau]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; ein Stand fuer alle vier Loipen; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4045,7 +4043,7 @@ quellen:
     schliesst: [steinwald]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; laut Betreiber eine Orientierung und keine Echtzeit-Auskunft; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4060,7 +4058,7 @@ quellen:
     schliesst: [kaltenbronn, bad-wildbad-sommerberg, dobel, enzkloesterle, besenfeld]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; Bericht auch fuer Bad Wildbad, Dobel, Enzkloesterle und Besenfeld; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4092,7 +4090,7 @@ quellen:
     schliesst: [nusplingen]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; Zustand je Streckenteil, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4117,7 +4115,7 @@ quellen:
     schliesst: [tieringen]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; mit Uhrzeit des Standes, ohne Schnee bleiben die Zustandsfelder leer; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4131,7 +4129,7 @@ quellen:
     schliesst: [bitz]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4145,7 +4143,7 @@ quellen:
     schliesst: [gerstetten]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; Zustand je Technik fuer alle Loipen, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4166,7 +4164,7 @@ quellen:
     schliesst: [lenningen-schopfloch]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 30; eigene Seite des Landkreises, unabhaengig von der abgelehnten Quelle zur Alb; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4181,7 +4179,7 @@ quellen:
     schliesst: [grainau]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; ein Satz mit Stand fuer alle Loipen; nicht angefragt"}
     config:
       offen_beleg: pflicht
@@ -4199,7 +4197,7 @@ quellen:
     schliesst: [farchant, oberau, eschenlohe]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; ein Satz mit Datum fuer das Loipennetz von Farchant, Oberau und Eschenlohe; nicht angefragt"}
     config:
       offen_beleg: pflicht
