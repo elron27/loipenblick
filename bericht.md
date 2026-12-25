@@ -1,21 +1,14 @@
-# Betrieb 23.12.2026: Rot
+# Betrieb 25.12.2026: Gelb
 
-Seite erzeugt 2026-12-23T14:29+01:00 (1.1 h alt), Image `35ba4f7`. 2994 Loipen: 637 offen, 47 eingeschränkt, 2034 geschlossen, 276 unbekannt, 37 veraltet, 15 unplausibel.
+Seite erzeugt 2026-12-25T15:11+01:00 (0.3 h alt), Image `27becff`. 3382 Loipen: 690 offen, 86 eingeschränkt, 2427 geschlossen, 179 unbekannt, 15 veraltet, 31 unplausibel.
 
-Lauf 1858 s, Upload vorher ok (1585 s).
-Quellen: 68, davon 61 ok, 6 mit Warnung, 1 mit Fehler.
-
-**Rot:**
-- Webspace: abo/meldungen.php antwortet mit 403 (erwartet 200, 400 oder 405)
-- Webspace: abo/meldung.php antwortet mit 403 (erwartet 200, 400 oder 405)
-- Webspace: abo/beanstanden.php antwortet mit 403 (erwartet 200, 400 oder 405)
+Lauf 844 s, Upload vorher ok (18 s).
+Quellen: 79, davon 72 ok, 7 mit Warnung, 0 mit Fehler.
 
 **Gelb:**
-- dolomiti-nordicski: neue Warnung (Dolomiti NordicSki: 7 Loipen ohne Gebiet (gebiet_map ergaenzen): 1B Loipe Südtirol Olympic Arena Alto Adige, 5B Loipe Südtirol Olympic Arena Alto Adige, 4B Loip)
-- muensingen: weiter gestört seit Vortag (RobotsVerbot: robots.txt verbietet https://mein.toubiz.de/api/v1/file/e20b33f5-dfc9-45ba-a5a5-c8a36bba478b/08fc68d99154ddbdf0913b2a0ab4124eaa593afe5aae06db3afc1)
-- Workflow Live-Pruefung: letzter Lauf failure
-- Upload dauerte 26 min (Grenze 15 min)
+- muensingen: neue Warnung (Warnung)
+- tirol: neue Warnung (Warnung)
+- Plausibilitätsregel D19 zeigt 31 von 807 Offen-Meldungen als fraglich (Grenze 30 bzw. 8%): auf Fehlalarme prüfen
 
 **Bekannt:**
-- Graue Loipen: 276 von 2994 (9%), davon 15 fraglich; 345 ohne Meldung wegen Wetter geschlossen
-- Worker WARNING: loipen.ablauf  loipen/ablauf.py:144 (x2)
+- Graue Loipen: 179 von 3382 (5%), davon 31 fraglich; 601 ohne Meldung wegen Wetter geschlossen
