@@ -18,6 +18,7 @@ from loipen.models import Gebiet, Loipe, Quelle, Schwierigkeit, Status, Technik,
 from loipen.ereignisse import Ereignis, ereignis_fuer
 from loipen.details import uebernimm_stammdaten, wende_gepflegte_an
 from loipen.waechter import Meldung, pruefe
+from loipen.zeitplan import uhrzeiten
 from loipen.zustand import letzte_zustaende, letzter_zustand, speichere_zustand
 
 log = logging.getLogger("loipen.ablauf")
@@ -32,9 +33,14 @@ VERSCHWUNDEN_STUNDEN_OFT = 18
 OFT_ABRUFE_PRO_TAG = 4
 
 
-def verschwunden_stunden(quelle) -> int:
-    uhrzeiten = ((quelle.config or {}).get("zeitplan") or {}).get("saison_uhrzeiten") or []
-    return VERSCHWUNDEN_STUNDEN_OFT if len(uhrzeiten) >= OFT_ABRUFE_PRO_TAG else VERSCHWUNDEN_STUNDEN
+def verschwunden_stunden(quelle, jetzt: datetime) -> int:
+    """18 h nur, wenn heute (in der Saison) mindestens vier Abrufe stattfinden; in der Nebensaison (ein Abruf am Tag) 48 h."""
+    plan = (quelle.config or {}).get("zeitplan") or {}
+    if not plan.get("saison_uhrzeiten"):
+        return VERSCHWUNDEN_STUNDEN
+    return VERSCHWUNDEN_STUNDEN_OFT if len(uhrzeiten(jetzt.date(), plan)) >= OFT_ABRUFE_PRO_TAG else VERSCHWUNDEN_STUNDEN
+
+
 # Laenger ist keine Loipe (laengste echte: Rennsteig, 141 km). Groessere Werte sind Lesefehler, z. B. Meter als km.
 MAX_LAENGE_KM = 200
 STAMMDATEN_DIR = Path(__file__).resolve().parent.parent / "config" / "stammdaten"  # D21, wie loipen/konfig.py
@@ -237,7 +243,7 @@ def _blende_verschwundene_aus(session: Session, quelle: Quelle, gesehen: set[str
     aktive = session.scalars(select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.active)).all()
     if len(gesehen) * 2 < len(aktive):
         return
-    grenze = _aware(jetzt) - timedelta(hours=verschwunden_stunden(quelle))
+    grenze = _aware(jetzt) - timedelta(hours=verschwunden_stunden(quelle, jetzt))
     for loipe in aktive:
         if loipe.source_key in gesehen:
             continue
