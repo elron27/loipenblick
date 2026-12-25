@@ -1099,7 +1099,7 @@ gebiete:
     min: 0
     max: 9
     winter: 9
-  osm-obertauern:
+  obertauern:
     station: Obertauern
     hoehe_m: 1772
     dienst: geosphere
@@ -1195,7 +1195,7 @@ gebiete:
     min: 6
     max: 73
     winter: 8
-  osm-st-andrae-lungau:
+  st-andrae-goeriach:
     station: Tamsweg
     hoehe_m: 1025
     dienst: geosphere
@@ -1219,7 +1219,7 @@ gebiete:
     min: 0
     max: 2
     winter: 10
-  osm-weisspriach:
+  mariapfarr:
     station: Tamsweg
     hoehe_m: 1025
     dienst: geosphere
@@ -1235,7 +1235,7 @@ gebiete:
     min: 0
     max: 5
     winter: 10
-  osm-zell-am-see-kaprun:
+  zell-am-see-kaprun:
     station: Zell am See
     hoehe_m: 754
     dienst: geosphere

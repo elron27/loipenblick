@@ -73,7 +73,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "oberwiesenthal": 12,  # P61
            "wintersport-arena-sauerland": 117, "hohtann-belchen": 6,  # P64, P65
            "montafon": 37,  # P62
-           "osm-lage-alpen": 90,  # P85
+           "osm-lage-alpen": 83,  # P85
            "salzburger-sportwelt": 40, "hochkoenig": 11, "grossarltal": 2, "mittersill": 7, "wildkogel": 4,  # P80
            "lammertal": 22, "oberoesterreich": 170, "raurisertal": 4,  # P81, P82, P84
            "alpenregion-klostertal": 6, "alpenregion-brandnertal": 2,  # P83
