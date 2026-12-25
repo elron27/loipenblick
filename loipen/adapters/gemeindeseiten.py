@@ -147,6 +147,7 @@ class Zeile:
     verlauf: list[tuple[float, float]] | None = None
     lage: tuple[float, float] | None = None  # Startpunkt laut Seite
     stand: datetime | None = None     # eigener Stand der Zeile, sonst gilt der Stand der Seite
+    stand_ist_spurung: bool = False   # der eigene Stand ist der Zeitpunkt der letzten Spur
     zusatz: str = ""                  # nur fuer den Rohtext
 
 
@@ -244,6 +245,7 @@ class GemeindeseitenAdapter:
             d.stammdaten["merkmale"] = ["kunstschnee"]  # D19 AK 7: beschneite Loipen misst man nicht am Schnee im Tal
         d.nachtloipe, d.verlauf = z.nachtloipe, z.verlauf
         d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, z.stand or stand)
+        d.stand_ist_spurung = bool(z.stand and z.stand_ist_spurung)
         d.zustand_gelesen = True  # diese Seite war da, auch wenn eine andere der Quelle ausfiel (B28)
         lage = (config.get("lagen") or {}).get(key) or z.lage or (z.verlauf[0] if z.verlauf else None)
         if lage:

@@ -277,3 +277,57 @@ def test_p95_bis_p98_keine_loipe_verdeckt_eine_andere():
     assert [(paare[a][1].name if a < 9999 else "Portal", paare[b][1].name) for a, b in gleich.items()] == [("Portal", "Hinterhaselbachloipe")]
     # Rang 4 ueberall: sonst stuft P22 AK 3 die uebrigen Loipen im gemeinsamen Gebiet zurueck
     assert {quelle(k)["rang"] for k in (*BERICHTE, *STAMMDATEN)} == {quelle("loipenportal")["rang"]} == {4}
+
+
+@pytest.mark.req("P97", ak=2)
+@pytest.mark.parametrize("satz, zeile, erwartet", [
+    ("Alle Loipen gespurt.", "klassisch und skating, nicht gespurt", ZU),  # ohne Laenge gilt trotzdem die eigene Angabe
+    ("Alle Loipen gespurt.", "klassisch und skating, 3,0 km</p><p>Der Parkplatz am Waldsee ist gesperrt.", OFFEN),
+    ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km</p><p>Der Kiosk ist geöffnet.", ZU),
+    ("Alle Loipen gespurt.", "klassisch und skating, 3,0 km</p><p>Die Loipe ist gesperrt.", ZU),
+    ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km, gespurt", OFFEN),
+    ("", "klassisch und skating, 3,0 km, skating nicht gespurt", FRAGLICH),
+    ("", "klassisch gespurt, skating nicht gespurt", FRAGLICH),
+    ("Keine Loipen gespurt.", "klassisch und skating, 3,0 km</p><p><strong>Achtung: Die Wald-Loipe ist frisch gespurt!</strong>", FRAGLICH)])
+def test_p97_eigene_angabe_geht_vor_und_nebensaetze_zaehlen_nicht(satz, zeile, erwartet):
+    kopf = f"<h1>Loipen in Lindenberg</h1><p>{satz}</p><p>Stand: 24.12.26</p>"
+    e = lauf("westallgaeu", {pfad("westallgaeu"): f"{kopf}<p><strong>See-Loipe (Karte):</strong></p><p>{zeile}</p>"})
+    d = [d for d in e.loipen if d.gebiet_slug == "lindenberg"]
+    assert [(x.name, x.status) for x in d] == [("See-Loipe", erwartet)]
+    assert d[0].quelle_aktualisiert_at.date() == date(2026, 12, 24)  # zweistelliges Jahr
+
+
+@pytest.mark.req("P96", ak=1)
+def test_p96_wildpoldsried_alte_spur_leiht_sich_keinen_stand():
+    zeile = "<tr><td>Moosloipe</td><td>10,0</td><td></td><td>leicht</td><td>05.12.2026</td><td>24.12.26</td></tr>"
+    d = lauf("wildpoldsried", {pfad("wildpoldsried"): f"<table><tr><th>gespurt am</th></tr>{zeile}</table>"}).loipen[0]
+    assert (d.status_klassisch, d.status_skating, d.quelle_aktualisiert_at.date()) == (FRAGLICH, OFFEN, date(2026, 12, 24))
+    assert d.stand_ist_spurung  # ein neuer Tag meldet "frisch gespurt"
+
+
+@pytest.mark.req("P95", ak=2)
+def test_p95_stand_ohne_uhrzeit_und_mit_kurzem_jahr():
+    e = geaendert("oberguenzburg", "19.01.2026", "19.01.26 ohne Uhrzeit")
+    assert e.loipen[0].quelle_aktualisiert_at.date() == date(2026, 1, 19) and e.warnungen == []
+    assert geaendert("kaufbeuren", "21.02.2026", "21.02.26").loipen[0].quelle_aktualisiert_at == datetime(2026, 2, 21, 16, 0, tzinfo=BERLIN)
+
+
+@pytest.mark.req("P95", ak=3)
+def test_p95_eggenthal_leere_zelle_verschiebt_die_nachbarrunde_nicht():
+    n = nach_key(geaendert("eggenthal", "nicht befahrbar", ""))
+    assert n["romatsrieder-runde-eg1"].status == FRAGLICH and n["bloecktacher-haid-runde-eg2"].status == ZU
+
+
+@pytest.mark.req("P96", ak=2)
+def test_p96_dietmannsried_strich_ist_kein_kreuz():
+    assert _dietmannsried("-", "–", "X").zustand == "nicht gespurt"
+    z = _dietmannsried("x", "-", "")
+    assert (z.klassisch, z.skating) == ("gespurt", "-")
+    assert _dietmannsried("ab Freitag", "", "").zustand == "ab Freitag"
+
+
+@pytest.mark.req("P98", ak=4)
+def test_p98_name_nur_aus_ortsnamen_bleibt_eine_dublette():
+    a = Eintrag(1, "Leutasch - Seefeld", "a", 1, "leutasch", "Leutasch", None, None, "seefeld")
+    b = Eintrag(2, "Leutasch - Seefeld", "b", 4, "seefeld", "Seefeld", None, None, "seefeld")
+    assert finde_dubletten([a, b]) == {2: 1}

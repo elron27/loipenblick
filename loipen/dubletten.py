@@ -166,7 +166,7 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
             return False
         # P87, P98: "Ortsloipe" oder "Moosloipe" heisst in vielen Orten eine; ohne Koordinate sind zwei in verschiedenen
         # Gebieten nicht dieselbe
-        if a.gebiet != b.gebiet and wa == wb and wa <= ALLERWELTSNAMEN:
+        if a.gebiet != b.gebiet and wa and wa == wb and wa <= ALLERWELTSNAMEN:
             return False
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)

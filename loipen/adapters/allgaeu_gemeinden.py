@@ -8,6 +8,7 @@ Seite desselben Betreibers nennt, stehen in config/stammdaten/allgaeu.yaml.
 import html
 import json
 import re
+from datetime import timedelta
 
 from parsel import Selector
 
@@ -17,6 +18,7 @@ from loipen.adapters.normalisierung import parse_datum
 from loipen.models import Technik
 
 _KM_KLAMMER = re.compile(r"\((?:[^()]*?\s)?((?:ca\.?\s*)?\d+(?:,\d+)?\s*km)\)", re.I)
+_TAG = r"\d{1,2}\.\d{1,2}\.(?:\d{4}|\d{2})"  # die Vereine tippen das Jahr auch zweistellig
 
 
 def _km(text: str) -> float | None:
@@ -44,7 +46,7 @@ def lese_tablepress(sel: Selector, url: str) -> Bericht:
     """skiclub-kaufbeuren.de und sv-stoettwang.de: Tabelle Strecke / diagonal / skating / Kommentar mit einem Bild je Technik.
     Kaufbeuren nennt "Letzte Aktualisierung: 21.02.2026 - 16:00 Uhr", Stoettwang keinen Stand."""
     b = Bericht()
-    m = re.search(r"Letzte Aktualisierung:\s*(\d{1,2}\.\d{1,2}\.\d{4}(?:\s*-\s*\d{1,2}:\d{2})?)", _text(sel))
+    m = re.search(rf"Letzte Aktualisierung:\s*({_TAG}(?:\s*-\s*\d{{1,2}}:\d{{2}})?)", _text(sel))
     b.stand = parse_datum(m.group(1).replace("-", " ")) if m else None
     for tr in sel.xpath("//table[contains(@class,'tablepress')][contains(.,'diagonal')]/tbody/tr"):
         td = tr.xpath("./td")
@@ -71,8 +73,9 @@ def lese_eschenloh(sel: Selector, url: str) -> Bericht:
     Die ersten Zeilen der Tabelle sind die Legende; Loipen haben den Namen fett. Die beiden Techniken einer Runde werden eine Loipe."""
     b = Bericht()
     kasten = sel.xpath("//*[@id='loipenzustand-kopie']")
-    stand = re.search(r"Stand:\s*(\d{1,2}\.\d{1,2}\.\d{4})\s*(\d{1,2})[.:](\d{2})", _text(kasten))
-    b.stand = parse_datum(f"{stand.group(1)} {stand.group(2)}:{stand.group(3)}") if stand else None
+    stand = re.search(rf"Stand:\s*({_TAG})(?:\s+(\d{{1,2}})[.:](\d{{2}}))?", _text(kasten))
+    uhr = f" {stand.group(2)}:{stand.group(3)}" if stand and stand.group(2) else ""
+    b.stand = parse_datum(stand.group(1) + uhr) if stand else None
     runden: dict[str, Zeile] = {}
     for tr in kasten.xpath(".//table//tr[td/strong]"):
         td = tr.xpath("./td")
@@ -92,20 +95,27 @@ def lese_eggenthal(sel: Selector, url: str) -> Bericht:
     """sv-eggenthal.de bindet eine veroeffentlichte Google-Tabelle ein ("Status der Skiloipen im Gemeindegebiet Eggenthal"). Bis zu
     zwei Runden stehen nebeneinander: eine Zeile mit den Namen "(Eg2)", darunter je Runde Status, Laenge, Schwierigkeit, Art."""
     b = Bericht()
-    runden: list[Zeile] = []
+    runden: list[tuple[int, Zeile]] = []  # (Spalte des Namens, Runde)
     for tr in sel.xpath("//table//tr"):
-        zellen = [t for t in (_text(td) for td in tr.xpath("./td")) if t]
+        zellen: list[tuple[int, str]] = []
+        spalte = 0
+        for td in tr.xpath("./td"):
+            if text := _text(td):
+                zellen.append((spalte, text))
+            spalte += int(td.attrib.get("colspan", 1))
         if not zellen:
             continue
-        if zellen[0].startswith("Letzte Aktualisierung") and len(zellen) > 1:
-            b.stand = parse_datum(zellen[1])
-        elif all(re.search(r"\(Eg\s?\d+\)$", z) for z in zellen):
-            runden = [Zeile(z, url="https://sv-eggenthal.de/ski/loipen") for z in zellen]
-            b.zeilen += runden
-        for i, wert in enumerate(zip(zellen[::2], zellen[1::2], strict=False)):
-            if i >= len(runden):
-                break
-            z, (feld, inhalt) = runden[i], wert
+        if zellen[0][1].startswith("Letzte Aktualisierung") and len(zellen) > 1:
+            b.stand = parse_datum(zellen[1][1])
+        elif all(re.search(r"\(Eg\s?\d+\)$", t) for _, t in zellen):
+            runden = [(i, Zeile(t, url="https://sv-eggenthal.de/ski/loipen")) for i, t in zellen]
+            b.zeilen += [z for _, z in runden]
+        for nr, (ab, z) in enumerate(runden):
+            bis = runden[nr + 1][0] if nr + 1 < len(runden) else spalte
+            eigene = [t for i, t in zellen if ab <= i < bis]
+            if len(eigene) != 2:  # Wert fehlt
+                continue
+            feld, inhalt = eigene
             if feld.startswith("Status"):
                 z.zustand = inhalt
             elif feld.startswith("Länge"):
@@ -130,6 +140,9 @@ def lese_nesselwang(sel: Selector, url: str) -> Bericht:
 # --- P96: Oberallgaeu ----------------------------------------------------------------------------------------------------
 
 
+SPUR_GILT = timedelta(days=7)  # wie BELEG_STAND_TAGE in ablauf.py
+
+
 def lese_wildpoldsried(sel: Selector, url: str) -> Bericht:
     """ssv-wildpoldsried.de: Tabelle mit "Klassisch gespurt am" und "Skating praepariert am". Steht dort ein Datum, ist es der Tag
     der letzten Spur und damit der Stand der Loipe. Eine leere Zelle sagt nichts ueber den Zustand."""
@@ -139,10 +152,13 @@ def lese_wildpoldsried(sel: Selector, url: str) -> Bericht:
         if len(td) < 6 or td[0] == "Loipe":
             continue
         name = re.sub(r"^Loipe (?=Kempter Wald)", "", td[0])
-        tage = [parse_datum(t) if re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", t) else None for t in td[4:6]]
+        tage = [parse_datum(t) if re.fullmatch(_TAG, t) else None for t in td[4:6]]
+        letzter = max(filter(None, tage), default=None)
+        # die aeltere Spur darf sich den Stand der juengeren nicht leihen
+        td[4:6] = ["" if tag and letzter - tag > SPUR_GILT else t for t, tag in zip(td[4:6], tage, strict=True)]
         # "-" = diese Technik gibt es hier nicht, leer = keine Angabe, ein anderer Text wird gemeldet
-        kl, sk = (None if t == "-" else "gespurt" if tag else t or "-" for t, tag in zip(td[4:6], tage, strict=True))
-        b.zeilen.append(Zeile(name, klassisch=kl, skating=sk, stand=max(filter(None, tage), default=None),
+        kl, sk = (None if t == "-" else "-" if t == "" else "gespurt" if tag else t for t, tag in zip(td[4:6], tage, strict=True))
+        b.zeilen.append(Zeile(name, klassisch=kl, skating=sk, stand=letzter, stand_ist_spurung=True,
                               laenge_km=_km(td[1] if "km" in td[1] else f"{td[1]} km"), schwierigkeit=_leichter(td[3]),
                               nachtloipe=True if name.startswith("Flutlicht") else None, zusatz=f"Länge {td[1]}; {td[2]}"))
     return b
@@ -169,14 +185,17 @@ def lese_dietmannsried(sel: Selector, url: str) -> Bericht:
         text = texte.get(td[0], "")
         lage = re.search(r"ein:\s*(4\d\.\d+),\s*(1\d\.\d+)", text)
         angaben = re.search(r"Länge:\s*([\d,]+ km),\s*(\w+)", text)
-        gespurt = [bool(td[2]), bool(td[3])]
+        kreuze = [t.strip(" -–").lower() for t in td[2:5]]
+        gespurt = [bool(k) for k in kreuze[:2]]
         z = Zeile(td[1], key=f"loipe-{td[0]}", technik=Technik.BEIDES if re.search(r"Klassisch (?:und|auch) Skating", text) else None,
                   laenge_km=_km(angaben.group(1)) if angaben else None, schwierigkeit=angaben.group(2) if angaben else "",
                   lage=(float(lage.group(1)), float(lage.group(2))) if lage else None, zusatz=td[5] if len(td) > 5 else "")
-        if any(gespurt) and not td[4]:
+        if fremd := next((t for t, k in zip(td[2:5], kreuze, strict=True) if k not in ("", "x")), None):
+            z.zustand = fremd  # kein Kreuz: unbekannt und gemeldet
+        elif any(gespurt) and not kreuze[2]:
             z.klassisch, z.skating = ("gespurt" if g else "-" for g in gespurt)
         else:  # Kreuz bei "gespurt" und "nicht gespurt" zugleich widerspricht sich und bleibt unbekannt
-            z.zustand = "nicht gespurt" if td[4] and not any(gespurt) else "-"
+            z.zustand = "nicht gespurt" if kreuze[2] and not any(gespurt) else "-"
         b.zeilen.append(z)
     return b
 
@@ -200,10 +219,10 @@ def lese_eo_detail(sel: Selector, url: str) -> Bericht:
         st = poi.get("state") if isinstance(poi, dict) else None
         if not isinstance(st, dict) or not st.get("trackType") or not poi.get("title"):
             continue
-        b.stand = _zeitpunkt(st.get("lastDateGroomed"))
         geo = poi.get("geo") or {}
         stufe = SCHWIERIGKEIT.get("difficult" if st.get("difficulty") == "hard" else st.get("difficulty") or "")
         b.zeilen.append(Zeile(re.split(r"\s+-\s+Immenstadt", poi["title"])[0].strip(), key=poi.get("slug"), zustand=st.get("state") or "-",
+                              stand=_zeitpunkt(st.get("lastDateGroomed")), stand_ist_spurung=True,
                               technik=TECHNIK.get(st["trackType"].lower(), Technik.UNBEKANNT), schwierigkeit=stufe.value if stufe else "",
                               laenge_km=round(st["length"] / 1000, 1) if st.get("length") else None,
                               nachtloipe=_flutlicht(poi, st),
@@ -213,6 +232,7 @@ def lese_eo_detail(sel: Selector, url: str) -> Bericht:
 
 # --- P97: Westallgaeu ----------------------------------------------------------------------------------------------------
 
+_UNKLAR = "Angabe nicht eindeutig"  # kein Zustandswort: bleibt unbekannt und wird gemeldet
 _KEINE = re.compile(r"keine loipen (?:gespurt|präpariert|geöffnet)\.?"
                     r"|alle loipen (?:sind )?(?:aktuell |derzeit |noch )*nicht (?:mehr )?(?:gespurt|präpariert|geöffnet|befahrbar)\.?"
                     r"|alle loipen (?:sind )?(?:aktuell |derzeit |noch )*(?:geschlossen|gesperrt)\.?", re.I)
@@ -226,7 +246,35 @@ def _seitenzustand(text: str) -> str | None:
         return "nicht gespurt"
     if _ALLE_OFFEN.fullmatch(text):
         return "gespurt"
-    return "Satz für alle Loipen nicht eindeutig" if re.match(r"(?:alle|keine) loipen\b", text, re.I) else None
+    return _UNKLAR if re.match(r"(?:alle|keine) loipen\b", text, re.I) else None
+
+
+_ZUSTANDSWORT = re.compile(r"gespurt|befahrbar|gesperrt|geschlossen|geöffnet|präpariert", re.I)
+_TECHNIKZEILE = re.compile(r"(?:klassisch|diagonal|skating)\b", re.I)
+
+
+def _eigener_zustand(absaetze: list[str]) -> str | None:
+    """Der Zustand, den die Seite zu genau dieser Loipe nennt: in der Zeile mit Technik und Laenge oder in einem Satz ueber die
+    Loipe. Saetze ueber Kiosk oder Parkplatz zaehlen nicht. Was nicht eindeutig ist, geht roh weiter und bleibt unbekannt."""
+    if _UNKLAR in absaetze:
+        return _UNKLAR
+    for text in absaetze:
+        if not _ZUSTANDSWORT.search(text):
+            continue
+        if not _TECHNIKZEILE.match(text):
+            if re.search(r"loipe|spur", text, re.I) or _ZUSTANDSWORT.fullmatch(re.sub(r"^nicht |[.!]$", "", text, flags=re.I)):
+                return text.rstrip(".! ")
+            continue
+        if len(_ZUSTANDSWORT.findall(text)) > 1:
+            return _UNKLAR  # je Technik verschieden
+        rest = re.sub(r"\d+(?:,\d+)?\s*km|\b(?:klassisch|diagonal|skating|und)\b|[,/]", " ", text, flags=re.I)
+        # nur eine Technik im Zustandsteil genannt: nicht auf die ganze Loipe uebertragen
+        nach_km = re.split(r"\d\s*km", text)[-1]
+        genannt, alle = (_technik(re.sub("diagonal", "klassisch", t, flags=re.I)) for t in (nach_km, text))
+        if genannt not in (Technik.UNBEKANNT, alle):
+            return _UNKLAR
+        return re.sub(r"\s+", " ", rest).strip(" .")
+    return None
 
 
 def lese_westallgaeu(sel: Selector, url: str) -> Bericht:
@@ -243,12 +291,17 @@ def lese_westallgaeu(sel: Selector, url: str) -> Bericht:
         fett = _text(el.xpath(".//strong[1]")) if el.root.tag == "p" else ""
         if not text:
             continue
-        if m := re.match(r"Stand:?\s*(\d{1,2}\.\d{1,2}\.\d{4})", text):
+        if m := re.match(rf"Stand:?\s*({_TAG})", text):
             b.stand = b.stand or parse_datum(m.group(1))
         elif aktuell is None and not texte and (satz := _seitenzustand(text)):
             alle = satz
         elif fett and "wanderweg" in text.lower():
             aktuell = None
+        elif fett == text and _ZUSTANDSWORT.search(text):  # fetter Hinweis, keine Loipe
+            if texte:
+                texte[-1][1].insert(0, _UNKLAR)  # nennt vielleicht eine andere Loipe
+            else:
+                alle = _UNKLAR
         elif fett and re.search(r"(?:loipe|runde)\b", text, re.I) and re.search(r"loipe|runde", fett, re.I) and ("Karte" in text or ":" in text):
             name = re.sub(r"\s*\((?:Karte|zur [^)]*|Verbindungsloipe[^)]*|kleine Erweiterung[^)]*)\)", "", text)
             aktuell = Zeile(name.rstrip(": ").strip())
@@ -260,9 +313,7 @@ def lese_westallgaeu(sel: Selector, url: str) -> Bericht:
         km = re.search(r"\d+(?:,\d+)?\s*km", text)
         z.laenge_km = _km(km.group(0)) if km else None
         z.technik = _technik(text[:km.start()] if km else text)
-        rest = text[km.end():].strip(" ,") if km else ""
-        rest = re.sub(r"^(?:diagonal|klassisch) und skating[ ,]*(?=nicht )", "", rest, flags=re.I)
-        z.zustand = rest if re.search(r"gespurt|befahrbar|gesperrt|geschlossen|geöffnet|präpariert", rest, re.I) else alle or "-"
+        z.zustand = _eigener_zustand(teile) or alle or "-"
         b.zeilen.append(z)
     return b
 
