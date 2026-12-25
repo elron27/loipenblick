@@ -40,7 +40,7 @@ log = logging.getLogger("loipen.upload")
 
 STAND_DATEI = ".loipen-upload.json"
 # B24 AK 1: nur diese Dateiarten gehen auf den Server
-FREIGABE = {".html", ".css", ".js", ".json", ".png", ".svg", ".webmanifest", ".pmtiles", ".txt", ".ico", ".xml"}
+FREIGABE = {".html", ".css", ".js", ".json", ".png", ".webp", ".svg", ".webmanifest", ".pmtiles", ".txt", ".ico", ".xml"}
 FREIGABE_NAMEN = {".htaccess"}
 HASH_DATEI = re.compile(r"^(daten|strecken|statistik)/[^/]+\.[0-9a-f]{12}\.json$")
 ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfolge
@@ -52,6 +52,7 @@ HASH_ORDNER = ("daten", "strecken", "statistik")
 # Seiten der gemerkte Stand; vollstaendig aufgelistet wird nur ohne Stand und einmal am Tag.
 VOLL_LISTE_S = 24 * 3600
 # E-18, B13, E-47: Skripte abgeschalteter Teile verschwinden vom Server, ihre Daten und .htaccess-Sperren bleiben
+BILD = re.compile(r"^bilder/[a-z0-9-]+\.webp$")  # B17 AK 13: faellt weg, wenn sein Gebiet nicht mehr gezeigt wird
 SKRIPT = re.compile(r"^(abo|zaehler|mithilfe)/(?!daten/)[^/]+\.(php|js|css)$")
 LANGSAM_S = 300  # B17 AK 9: ein Upload ueber 5 Minuten gibt eine Warnung
 
@@ -245,7 +246,7 @@ def lade_hoch(site_dir: str | Path, ziel: Ziel, parallel: int = 1, uhr: Callable
     # B17 AK 7: Seiten entfallener Gebiete und Loipen entfernen; die .htaccess leitet ihre Adresse weiter
     bleibt: dict[str, str] = {}
     for rel in sorted(vorher["dateien"]):
-        if (SEITE.match(rel) or SKRIPT.match(rel)) and rel not in lokal and rel in auf_server:
+        if (SEITE.match(rel) or BILD.match(rel) or SKRIPT.match(rel)) and rel not in lokal and rel in auf_server:
             if ziel.loesche(rel) is False:
                 bleibt[rel] = ""  # im gemerkten Stand lassen, damit der naechste Upload es wieder versucht
             else:

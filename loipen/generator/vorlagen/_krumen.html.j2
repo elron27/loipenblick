@@ -1,0 +1,1 @@
+<nav class="krumen fine" aria-label="Brotkrumen">{% for name, pfad in krumen %}{% if not loop.last %}<a href="{{ pfad }}">{{ name }}</a> › {% else %}<span aria-current="page">{{ name }}</span>{% endif %}{% endfor %}</nav>

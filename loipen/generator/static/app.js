@@ -2471,7 +2471,7 @@ function route(still) {
   if (still && tippt && view.contains(tippt) && /^(INPUT|SELECT|TEXTAREA)$/.test(tippt.tagName)) { tippt.addEventListener("blur", function () { setTimeout(function () { route(true); }, 0); }, {once: true}); return; }
   var q = parseQuery(location.hash), p = pfad(location.hash) || "/";
   if (still && /^\/(loipe|gebiet)\//.test(p)) return;
-  var tab = p.indexOf("/karte") === 0 ? "karte" : p === "/statistik" ? "statistik" : p.indexOf("/loipen") === 0 || p === "/meine" || p.indexOf("/loipe/") === 0 || p.indexOf("/gebiet/") === 0 ? "loipen" : "heute";
+  var tab = p.indexOf("/karte") === 0 ? "karte" : p === "/statistik" || p === "/abdeckung" ? "entdecken" : p.indexOf("/loipen") === 0 || p === "/meine" || p.indexOf("/loipe/") === 0 || p.indexOf("/gebiet/") === 0 ? "loipen" : "heute";
   document.querySelectorAll(".tabs a").forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (q.demo && S.idx.testversion && (q.demo === "1") !== S.demo) { location.reload(); return; }
   filterMerken(p, q);

@@ -89,7 +89,7 @@ def test_karte_merkt_sich_den_ausschnitt(oeffne):
     p.locator(".leaflet-control-zoom-in").click()
     p.wait_for_timeout(500)
     vorher = p.evaluate("[__map.getZoom(), __map.getCenter().lat]")
-    p.click(".tabs a[data-tab=statistik]")
+    p.evaluate("location.hash = '#/statistik'")
     p.wait_for_function("!window.__map")
     p.click(".tabs a[data-tab=karte]")
     p.wait_for_selector("#map .mkw")
@@ -150,7 +150,7 @@ def test_startseite_wartet_nicht_auf_ferne_regionen(browser, basis):  # noqa: F8
     p.click(".tabs a[data-tab=loipen]")
     p.wait_for_selector("#view .lpt tbody tr, #view .lp, #view table tbody tr")  # die Liste wartet auch nicht
     assert p.evaluate("LB.S.teil") is True
-    p.click(".tabs a[data-tab=statistik]")
+    p.evaluate("location.hash = '#/statistik'")
     p.wait_for_function("document.getElementById('view').childNodes.length === 0")  # zaehlt ueber alles: wartet
     p.wait_for_timeout(200)
     assert zurueckgehalten

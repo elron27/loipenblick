@@ -372,6 +372,9 @@ def test_php_lehnt_unvollstaendige_eingaben_ab_und_speichert_dann_nichts(tmp_pat
 @pytest.mark.req("D28", ak=3)
 def test_zu_viele_falsche_passwoerter_sperren_die_anmeldung(tmp_path):
     with webspace(tmp_path) as (_, http):
+        rest = 3600 - time.time() % 3600  # gezaehlt wird je volle Stunde (_kern.php): nicht ueber den Stundenwechsel messen
+        if rest < 20:
+            time.sleep(rest + 1)
         codes = [api(http, "anmelden", passwort="falsch")[0] for _ in range(6)]
         assert codes[:5] == [403] * 5 and codes[5] == 429
         assert api(http, "anmelden", passwort=PASSWORT)[0] == 429  # auch das richtige Passwort, bis die Stunde um ist
