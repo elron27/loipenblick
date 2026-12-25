@@ -1,4 +1,4 @@
-"""Betreiberseiten mit einem Zustand fuer das ganze Loipennetz (P92 bis P94, 25.12.2026, nur Test).
+"""Betreiberseiten mit einem Zustand fuer das ganze Loipennetz (P92 bis P94, 25.12.2026).
 
 Fuer viele Loipennetze aus OpenStreetMap (P85) kennt die Seite nur Lage und Strecke. Die Betreiber melden den Zustand, oft nur fuer
 das ganze Netz ("9 / 38 km aperti") oder je Loipe mit Nummern, die OpenStreetMap nicht kennt. Eine Leseregel je Seite (Funktion lese_*)
