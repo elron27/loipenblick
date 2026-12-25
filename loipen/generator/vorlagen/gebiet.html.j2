@@ -1,8 +1,8 @@
 <p class="lead">{{ satz }}</p>
-<p><span class="fine">{% if stand %}Neuester Stand der Quellen: {{ stand }}.{% else %}Die Quellen melden noch keinen Stand.{% endif %} {{ offen }} von {{ loipen|length }} Loipen sind als befahrbar gemeldet.</span></p>
+<p><span class="fine">{% if not gezaehlt %}Keine unserer Quellen meldet hier, ob gespurt ist. Den aktuellen Zustand kennt die Touristeninformation vor Ort. <a href="ohne-status/">Alle Loipen ohne Status</a>{% else %}{% if stand %}Neuester Stand der Quellen: {{ stand }}.{% else %}Die Quellen melden noch keinen Stand.{% endif %} {{ offen }} von {{ gezaehlt }} Loipen sind als befahrbar gemeldet.{% endif %}</span></p>
 <p class="knoepfe"><a class="btn prim" href="./{{ app }}">Live-Ansicht mit Karte, Schnee und Wetter</a></p>
 
-<h2>Loipen und Zustand</h2>
+<h2>{{ "Loipen und Zustand" if gezaehlt else "Loipen" }}</h2>
 <ul class="sliste">
 {% for e in loipen %}
   <li><a href="{{ e.pfad }}"><span class="n">{{ e.l.name }}</span><span class="d">{% if e.km %}{{ e.km }} km{% endif %}{% if e.km and e.technik %} · {% endif %}{% if e.technik %}{{ e.technik }}{% endif %}</span></a><span class="st {{ e.l.status }}">{{ e.wort }}</span></li>

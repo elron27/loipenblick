@@ -32,8 +32,10 @@ HIMMEL = ("Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "
 
 
 def _gebiete(daten: dict) -> list[tuple[dict, dict]]:
-    return [(r["region"], g) for r in daten["regionen"].values() for g in r["gebiete"]
-            if g["loipen"] and not g.get("nur_test")]
+    """Gebiete mit ihren Loipen, ohne die ohne Status (P103): Themenseiten zaehlen und empfehlen nur, was gemeldet wird."""
+    aus = ((r["region"], {**g, "loipen": [l for l in g["loipen"] if not l.get("ohne_status")]})
+           for r in daten["regionen"].values() for g in r["gebiete"] if not g.get("nur_test"))
+    return [(region, g) for region, g in aus if g["loipen"]]
 
 
 def _offen(loipen: list[dict]) -> int:

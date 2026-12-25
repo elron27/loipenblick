@@ -516,6 +516,19 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                         "gespurt_klassisch_km": None, "gespurt_skating_km": None, "hinweis": None, "sperrgrund": None,
                         "hinweis_titel": HINWEIS_BETREIBER, "historie": historie}
 
+    def liefert_zustand(l: Loipe) -> bool:
+        """Hat die Quelle fuer diese Loipe je einen Zustand gemeldet, oder fuehrt sie nur Lage und Laenge (KEIN_ZUSTAND)?"""
+        return any(z.rohtext != KEIN_ZUSTAND for z in zustaende.get(l.id) or [])
+
+    fuehrt: dict[int, list[Loipe]] = {}
+    for versteckt, fuehrend in verdeckt.items():
+        fuehrt.setdefault(fuehrend, []).append(nach_id[versteckt])
+
+    def ohne_status(l: Loipe, d: dict) -> bool:
+        """P103 AK 1: Weder die eigene noch eine zusammengefuehrte Quelle (Dublette, Teilstueck) kann einen Zustand liefern."""
+        return d["ohne_zustand"] and not any(
+            liefert_zustand(x) for x in [l, *fuehrt.get(l.id, []), *zuordnung.teile.get(l.id, [])])
+
     def betreiber_pflegt(l: Loipe) -> bool:
         return (bool((l.quelle.config or {}).get("stand_ist_aenderung"))
                 or frische.get((l.quelle_id, l.gebiet_id), 0) >= plausibel.PFLEGT_AB_LOIPEN)
@@ -537,6 +550,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     gesamt = 0
     unplausibel: list[int] = []
     unplausibel_ids: set[int] = set()  # dazu die einspringende Quelle (AK 13): auch ihr Ereignis wird nicht gemeldet
+    ohne_status_n = 0  # P103: eigene Sammelseite, zaehlt nirgends mit
     ohne_meldung: list[int] = []  # D19 AK 9: geschlossen, weil keine Meldung und Wetter dagegen
     osm_daten = osm.lade(session)
     osm_auszug = osmauszug.lade(config_dir)
@@ -573,6 +587,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     continue
                 d = _loipe(l, zustaende.get(l.id, []), l.quelle, jetzt, stale_days)
                 d["auch_bei"] = auch_bei.get(l.id, [])
+                d["ohne_status"] = ohne_status(l, d)
                 # D19 AK 14: "geschlossen" vom letzten Winter gilt wie "keine Meldung" (danach AK 13 und AK 9)
                 if vom_vorwinter(l, d["status"]):
                     d["status"] = Status.UNBEKANNT.value
@@ -636,7 +651,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # D19 AK 9: keine Meldung der Quelle, das Wetter spricht klar dagegen -> geschlossen mit Grund
                 # Ob die Quelle stockt, veraltet ist oder ein Bericht die Loipe nicht fuehrt, aendert daran nichts: der Beleg ist
                 # die Schneemessung, nicht die Quelle (23.12.2026)
-                elif (d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)):
+                # P103 AK 1: Loipen ohne Status bleiben ohne Status, ein "geschlossen" waere dort nur unsere Vermutung
+                elif (d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)
+                      and not d["ohne_status"]):
                     hoehe = l.hoechster_punkt_m or g.hoehe_m
                     gruende_ohne = plausibel.ohne_meldung(
                         schnee if schnee["messtag"] else None, tmax_heute, jetzt, sonder=d["sonder"],
@@ -728,6 +745,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 angaben.kennzeichne_technik(d)
                 loipenfelder.belege_luecken(d)  # D28: Rest mit Quelle und Datum als "Quelle nennt keine Angabe"
                 loipen.append(d)
+                if d["ohne_status"]:
+                    ohne_status_n += 1
+                    continue
                 kennzahl[d["status"]] += 1
                 veraltet += d["veraltet"]
                 gesamt += 1
@@ -817,7 +837,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         "testversion": not oeffentlich,
         "kennzahlen": {"loipen": gesamt, "gebiete": sum(len(r["gebiete"]) for r in regionen.values()),
                        "veraltet": veraltet, "unplausibel": len(unplausibel),
-                       "ohne_meldung": len(ohne_meldung), "befahrbar": _befahrbar(regionen),
+                       "ohne_meldung": len(ohne_meldung), "ohne_status": ohne_status_n, "befahrbar": _befahrbar(regionen),
                        "sonder_offen": _sonder_offen(regionen), **kennzahl},
     }
     return {"index": index, "regionen": nur_weblinks(regionen), "strecken": strecken, "verdeckt": verdeckt,

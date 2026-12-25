@@ -147,7 +147,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
     gebiete_aus, loipen_aus = ausgeblendet(lade_yaml(CONFIG_DIR / "gebiete.yaml"), oeffentlich=False)
     gezeigt = [l for l in session.scalars(select(Loipe)) if l.quelle.enabled
                and l.gebiet.slug not in gebiete_aus and (l.gebiet.slug, l.name) not in loipen_aus]
-    assert kz["loipen"] + index["dubletten"] == len(gezeigt)
+    assert kz["loipen"] + kz["ohne_status"] + index["dubletten"] == len(gezeigt)  # P103: ohne Status zaehlt getrennt
     assert kz["offen"] + kz["eingeschraenkt"] + kz["geschlossen"] + kz["unbekannt"] == kz["loipen"]
     assert kz["gebiete"] == sum(r["gebiete"] for r in lies(site, "daten.json")["regionen"])
     assert {q["key"] for q in lies(site, "daten.json")["quellen"]} == {
