@@ -33,6 +33,7 @@ gleich:
   # Oberallgaeu: der Wintersportbericht schreibt den Namen anders oder nennt einen anderen Startpunkt
   - {gebiet: bad-hindelang, bad-hindelang: "Vorsässrunde Hinterstein", wintersportbericht-oberallgaeu: "Vorsäßrunde", beleg: "4,7 und 4,5 km, Start in Hinterstein"}
   - {gebiet: oberstaufen, loipenportal: "Hündle-Loipe", wintersportbericht-oberallgaeu: "Hündle-Loipe", beleg: "beide 6,6 km, Startpunkte 2 km auseinander"}
+  - {gebiet: rettenberg, alpsee-gruenten: "Nachtloipe Emmereiser Moos", wintersportbericht-oberallgaeu: "Nachtloipe in Kranzegg", beleg: "beide 2 km, gleicher Start, Licht 17 bis 21 Uhr"}
 
 teile:
   - gebiet: st-anton

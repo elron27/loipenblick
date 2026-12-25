@@ -620,3 +620,19 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .kap .wrap{padding-top:430px;padding-bottom:16px}.kap .glass{padding:20px}.orte{grid-template-columns:minmax(0,1fr)}.orte a.mit{grid-template-columns:minmax(0,1fr) 26% 80px}
 .kach,.kach.gross,.kach.reihe{grid-template-columns:minmax(0,1fr);gap:10px}.kach a{height:190px}.kach.gross a{height:240px}.kach.gross b{font-size:24px}.thema .links a{display:inline-block;padding:10px 0}}
 @media(max-width:520px){.mehrwege{grid-template-columns:minmax(0,1fr)}.mehrwege li+li{border-top:1px solid var(--line)}}
+/* P103: Loipen ohne Status, jedes Netz als Strichzeichnung seines Verlaufs (Entwurf "Spuren von oben", 25.12.2026) */
+.spuren svg,.sband svg{fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4.5 3.6;overflow:visible}
+.spuren svg .mass{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:none}
+.skopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center;min-height:min(74vh,680px);padding-top:22px}
+.spuren h1{font-size:clamp(38px,5.2vw,76px);margin:12px 0 22px}.spuren .lead{font-size:19px;max-width:44ch;margin:0}
+.skopf figure{margin:0}.skopf svg{display:block;width:100%;height:auto;max-height:600px;stroke-width:2.2;stroke-dasharray:6 4.5}.skopf figcaption{color:var(--mute);font-size:15px;text-align:right}
+.skap{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);margin-top:56px;padding-top:18px}.skap h2{margin:0}.skap span{color:var(--mute)}
+.sfeld{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 40px}
+.sfeld a{display:block;color:inherit;text-decoration:none}.sfeld svg{display:block;width:100%;height:auto;margin-bottom:10px}
+.sfeld a:hover path:not(.mass),.sfeld a:focus-visible path:not(.mass){stroke-dasharray:none;stroke-width:2.6}
+.sfeld .n{display:block;font-weight:650;line-height:1.25;overflow-wrap:break-word;hyphens:auto}.sfeld a:hover .n{color:var(--cy)}.sfeld .d{color:var(--mute);font-size:15px}
+.spuren .orte{margin-top:30px}
+.sband{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:36px;align-items:center;margin-top:52px;padding-top:28px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.sband b{display:block;font-size:26px;line-height:1.2;margin-bottom:6px}.sband .d{color:var(--mute)}.sband svg{width:100%;height:auto}.sband:hover b{color:var(--cy)}.sband:hover path{stroke-dasharray:none}
+@media(max-width:1000px){.sfeld{grid-template-columns:repeat(3,minmax(0,1fr))}.sband{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.sband .t{grid-column:1/-1}}
+@media(max-width:760px){.skopf{grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding-top:0}.sfeld{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.skap{margin-top:40px}}

@@ -8,6 +8,10 @@
 <h2>Wo ist heute offen?</h2>
 {{ ls.kacheln(laender) }}
 {% endif %}
+{% if ohne %}
+<a class="sband" href="ohne-status/"><span class="t"><b>Loipen ohne Status</b><span class="d">{{ ohne.anzahl }} Loipen, zu denen uns niemand sagt, ob gespurt ist. So verlaufen sie.</span></span>
+{% for e in ohne.auswahl %}<svg viewBox="0 0 {{ e.bild.breite }} {{ e.bild.hoehe }}" aria-hidden="true"><path d="{{ e.bild.d }}"/></svg>{% endfor %}</a>
+{% endif %}
 <ul class="mehrwege">
 <li><a href="./#/statistik"><b>Statistik</b><span class="d">Der Winter in Zahlen</span></a></li>
 <li><a href="gebiete/"><b>Alle Gebiete</b><span class="d">Jedes Gebiet mit eigener Seite</span></a></li>
