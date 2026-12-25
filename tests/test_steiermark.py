@@ -106,7 +106,7 @@ def test_p30_neue_gebiete_mit_lage_region_und_wetterstation():
     g, r = gebiete()
     neu = [x for x in g.values() if x["region"] in NEUE_REGIONEN or x["slug"] in {
         "schladming", "haus-im-ennstal", "groebminger-land", "grimming-donnersbachtal"}]
-    assert len(neu) == 41  # 24.12.2026: Pyhrn (P82), neun OSM-Netze (P85) und sechs Orte im Lungau (P89) ergaenzt
+    assert len(neu) == 38  # 24.12.2026: Pyhrn (P82), sechs OSM-Netze (P85) und sechs Orte im Lungau (P89) ergaenzt
     mit_schnee = set()
     for datei in GEOSPHERE.glob("klima-v2-1d_*.json"):
         if "metadata" in datei.name:

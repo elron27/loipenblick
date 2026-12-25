@@ -5,6 +5,7 @@ schreibt der Generator zusaetzlich zur App statische HTML-Seiten mit dem Inhalt 
 
 - /gebiete/                  Uebersicht aller Gebiete nach Land und Region
 - /region/<region>/          Regionsseite (nur REGIONSSEITEN): Untergebiete und alle Loipen der Region
+- /entdecken/                Einstieg zu Themen, Statistik, allen Gebieten und Quellen
 - /themen/<thema>/           Themenseite ueber alle Gebiete, z. B. Nachtloipen (generator/themen.py)
 - /<gebiet>/                 Loipen eines Gebiets mit Zustand, Parken, Nachbargebieten und Quellen
 - /<gebiet>/<loipe>/         eine Loipe mit Zustand, Stammdaten, Parken und Quelle
@@ -22,7 +23,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from datetime import datetime
+from datetime import date, datetime
 from xml.sax.saxutils import escape as xml_escape
 from zoneinfo import ZoneInfo
 
@@ -43,7 +44,7 @@ STAND_DATEI = ".seiten-stand.json"  # versteckt: wird nicht hochgeladen (upload.
 # Ordner und Dateien der App: ein Gebiet mit diesem Namen bekommt die Endung "-loipen"
 RESERVIERT = {"daten", "strecken", "statistik", "vendor", "abo", "zaehler", "gebiete", "loipen", "karte",
               "heute", "meine", "abdeckung", "index", "sitemap", "robots", "impressum", "datenschutz",
-              "hinweise", "404", "themen", "region", "icon", "app", "sw", "manifest", "well-known"}
+              "hinweise", "404", "themen", "entdecken", "bilder", "region", "icon", "app", "sw", "manifest", "well-known"}
 
 # B17 AK 5: KI-Crawler, die fuer Training sammeln. Die Quellen haben uns das Anzeigen erlaubt, nicht das
 # Weitergeben an Trainingsdaten. Such-Bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) bleiben erlaubt.
@@ -277,24 +278,35 @@ def eigener_text(eintrag: dict | None, messung: dict | None) -> dict | None:
 
 
 def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
-                schneetage: dict | None = None) -> list[dict]:
+                schneetage: dict | None = None, landschaften: dict | None = None, heute: date | None = None) -> list[dict]:
     """Alle Seiten als Liste von {pfad, vorlage, werte, titel, beschreibung, index}.
-    texte und schneetage: Inhalt von config/gebietstexte.yaml und config/schneetage.yaml.
+    texte, schneetage, landschaften: Inhalt von config/gebietstexte.yaml, schneetage.yaml und landschaften.yaml.
+    heute: Tag in Deutschland, fuer den Flutlichtplan der Nachtloipen.
     pfad ohne fuehrenden Schraegstrich, z. B. "tegernsee/ellmaurunde/"."""
     basis = basis.rstrip("/") if basis else None
     g_pfad, l_pfad = adressen(daten["regionen"])
     alle_gebiete = {g["slug"]: g for r in daten["regionen"].values() for g in r["gebiete"]}
     seiten = []
     texte, schneetage = texte or {}, schneetage or {}
-    themen = baue_themen(daten, schneetage)
+    themen = baue_themen(daten, schneetage, landschaften, heute)
     themen_links = [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()]
+    if themen:
+        seiten.append({
+            "pfad": "entdecken/", "vorlage": "entdecken.html.j2", "index": True,
+            "titel": "Langlaufen entdecken: Schnee, Flutlicht, Hund, Parken | Loipenblick", "h1": "Entdecken",
+            "beschreibung": ("Schneesichere Loipen, Flutlicht am Abend, Langlaufen mit Hund, kostenlose Parkplätze und "
+                             "offene Loipen Land für Land. Jeden Tag neu ausgewertet."),
+            "werte": {"themen": [t for t in themen.values() if not t["land"]],
+                      "laender": [t for t in themen.values() if t["land"]]},
+            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/")]),) if x],
+        })
     for t in themen.values():
         seiten.append({
             "pfad": t["pfad"], "vorlage": "thema.html.j2", "index": True,
             "titel": f"{t['titel']} | Loipenblick", "h1": t["h1"], "beschreibung": t["beschreibung"],
             "werte": {"t": t, "g_pfad": g_pfad, "l_pfad": l_pfad, "wort": WORT, "technik": TECHNIK,
-                      "weitere": [w for w in themen_links if w["pfad"] != t["pfad"]]},
-            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"),
+                      "weitere": [w for w in themen.values() if w["pfad"] != t["pfad"]]},
+            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/"),
                                                    (t["name"], t["pfad"])]),) if x],
         })
 

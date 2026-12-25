@@ -1,0 +1,31 @@
+P98: Tourismusverband Ostallgäu (Loipenverzeichnis). Von Hand gepflegt, kein Abruf durch den Worker; die Angaben stehen in config/sources.yaml.
+Nachgesehen am 25.12.2026 auf:
+https://dein.ostallgaeu.de/touren/adlerhorst-loipe
+https://dein.ostallgaeu.de/touren/bannwaldsee-loipe-b-1
+https://dein.ostallgaeu.de/touren/flutlichtloipe-trauchgau-t-3
+https://dein.ostallgaeu.de/touren/golfplatzloipe
+https://dein.ostallgaeu.de/touren/kleine-diagonal-runde-guenzach
+https://dein.ostallgaeu.de/touren/loipe-ebersbach-nord
+https://dein.ostallgaeu.de/touren/loipe-ebersbach-sued
+https://dein.ostallgaeu.de/touren/loipenanschluss-lb-1-golfplatzloipe
+https://dein.ostallgaeu.de/touren/loipenanschluss-le-1-le-3
+https://dein.ostallgaeu.de/touren/loipenrunde-an-der-rossmoosstrasse-st-3
+https://dein.ostallgaeu.de/touren/loipenrunde-an-der-rossmoosstrasse-st-3-suedliche-erweiterung
+https://dein.ostallgaeu.de/touren/neuschwanstein-runde
+https://dein.ostallgaeu.de/touren/oestlich-von-lengenwang-le-3
+https://dein.ostallgaeu.de/touren/rohrach-runde
+https://dein.ostallgaeu.de/touren/rund-um-lengenwang-le-1
+https://dein.ostallgaeu.de/touren/schwangauer-rundloipe
+https://dein.ostallgaeu.de/touren/trauchgauer-loipe-t-1
+https://dein.ostallgaeu.de/touren/trauchgauer-loipe-t-2
+https://dein.ostallgaeu.de/touren/ueber-luttenried-und-pflaubaumen-le-2
+https://dein.ostallgaeu.de/touren/ueber-sameister-und-schmuttersee-lb-1-diagonalspur
+https://dein.ostallgaeu.de/touren/ueber-sameister-und-schmuttersee-lb-1-skatingspur
+https://dein.ostallgaeu.de/touren/verbindung-tegelberg-talschwangau-schlossbrauhaus
+https://dein.ostallgaeu.de/touren/verbindungsloipe-loipen-buching-loipen-trauchgau-ueber-halblech-variante-1
+https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue-1-grosse-runde
+https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue-1-kleine-runde
+https://dein.ostallgaeu.de/touren/von-guenzach-nach-sellthuern-gue1-mittlere-runde
+https://dein.ostallgaeu.de/touren/von-oberguenzburg-an-der-guenz-nach-norden
+https://dein.ostallgaeu.de/touren/westlich-von-stoetten-bis-zum-torfwerk-st-1
+https://dein.ostallgaeu.de/touren/westlich-von-stoetten-bis-zum-torfwerk-st-1-erweiterung

@@ -1,0 +1,18 @@
+{% import "_landschaft.html.j2" as ls %}
+<div class="wrap entdecken">
+{{ krumen_html }}
+<h1>Entdecken</h1>
+<p class="lead">Jeden Tag neu ausgewertet: Schnee aus zehn Wintern, Flutlicht am Abend, Loipen für den Hund und Parkplätze, die nichts kosten.</p>
+{{ ls.kacheln(themen, "gross") }}
+{% if laender %}
+<h2>Wo ist heute offen?</h2>
+{{ ls.kacheln(laender) }}
+{% endif %}
+<ul class="mehrwege">
+<li><a href="./#/statistik"><b>Statistik</b><span class="d">Der Winter in Zahlen</span></a></li>
+<li><a href="gebiete/"><b>Alle Gebiete</b><span class="d">Jedes Gebiet mit eigener Seite</span></a></li>
+<li><a href="./#/abdeckung"><b>Abdeckung und Quellen</b><span class="d">Woher unsere Angaben kommen</span></a></li>
+<li><a href="./#/meine"><b>Meine Loipen</b><span class="d">Was du dir gemerkt hast</span></a></li>
+</ul>
+{{ ls.nachweis() }}
+</div>

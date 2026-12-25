@@ -267,6 +267,10 @@ regionen:
   name: Ostallgäu
   land: DE
   bundesland: Bayern
+- slug: unterallgaeu
+  name: Unterallgäu
+  land: DE
+  bundesland: Bayern
 - slug: westallgaeu
   name: Westallgäu (Landkreis Lindau)
   land: DE
@@ -8225,19 +8229,6 @@ gebiete:
     name: St. Veit im Pongau
     dienst: geosphere
     hoehe_m: 749
-- slug: osm-weisspriach
-  name: Weißpriach und Mariapfarr
-  hoehe_m: 1100
-  region: lungau
-  lat: 47.1743
-  lon: 13.7098
-  tourist_url: https://www.openstreetmap.org/#map=14/47.1743/13.7098
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '98'
-    name: Tamsweg
-    dienst: geosphere
-    hoehe_m: 1025
 - slug: osm-krimml-wald
   name: Krimml und Wald im Pinzgau
   hoehe_m: 870
@@ -8251,19 +8242,6 @@ gebiete:
     name: Krimml
     dienst: geosphere
     hoehe_m: 1009
-- slug: osm-zell-am-see-kaprun
-  name: Zell am See, Bruck und Kaprun
-  hoehe_m: 750
-  region: pinzgau
-  lat: 47.2849
-  lon: 12.7807
-  tourist_url: https://www.openstreetmap.org/#map=14/47.2849/12.7807
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '113'
-    name: Zell am See
-    dienst: geosphere
-    hoehe_m: 754
 - slug: osm-uttendorf-niedernsill
   name: Uttendorf und Niedernsill
   hoehe_m: 770
@@ -8277,19 +8255,6 @@ gebiete:
     name: Mittersill
     dienst: geosphere
     hoehe_m: 783
-- slug: osm-obertauern
-  name: Obertauern
-  hoehe_m: 1660
-  region: pongau
-  lat: 47.2503
-  lon: 13.542
-  tourist_url: https://www.openstreetmap.org/#map=14/47.2503/13.542
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '68'
-    name: Obertauern
-    dienst: geosphere
-    hoehe_m: 1772
 - slug: osm-embach
   name: Embach
   hoehe_m: 1030
@@ -8303,19 +8268,6 @@ gebiete:
     name: Rauris
     dienst: geosphere
     hoehe_m: 934
-- slug: osm-schoenfeld
-  name: Schönfeld
-  hoehe_m: 1740
-  region: lungau
-  lat: 46.9835
-  lon: 13.7737
-  tourist_url: https://www.openstreetmap.org/#map=14/46.9835/13.7737
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '15715'
-    name: Katschberg
-    dienst: geosphere
-    hoehe_m: 1635
 - slug: osm-hellbrunn
   name: Hellbrunn (Salzburg)
   hoehe_m: 440
@@ -8342,19 +8294,6 @@ gebiete:
     name: Radstadt-Tandalier
     dienst: geosphere
     hoehe_m: 835
-- slug: osm-st-andrae-lungau
-  name: St. Andrä im Lungau
-  hoehe_m: 1050
-  region: lungau
-  lat: 47.1454
-  lon: 13.7814
-  tourist_url: https://www.openstreetmap.org/#map=14/47.1454/13.7814
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '98'
-    name: Tamsweg
-    dienst: geosphere
-    hoehe_m: 1025
 - slug: osm-thalgauberg
   name: Thalgauberg
   hoehe_m: 780
@@ -8407,19 +8346,6 @@ gebiete:
     name: Krimml
     dienst: geosphere
     hoehe_m: 1009
-- slug: osm-schmittenhoehe
-  name: Schmittenhöhe (Zell am See)
-  hoehe_m: 1300
-  region: pinzgau
-  lat: 47.3145
-  lon: 12.7783
-  tourist_url: https://www.openstreetmap.org/#map=14/47.3145/12.7783
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '83'
-    name: Saalbach
-    dienst: geosphere
-    hoehe_m: 975
 - slug: osm-mariazell
   name: Mariazell
   hoehe_m: 830
@@ -8651,14 +8577,6 @@ gebiete:
   lat: 47.3227
   lon: 9.3621
   tourist_url: https://www.openstreetmap.org/#map=14/47.3227/9.3621
-  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
-- slug: osm-gais
-  name: Gais und Appenzell
-  hoehe_m: 940
-  region: ostschweiz
-  lat: 47.3539
-  lon: 9.4662
-  tourist_url: https://www.openstreetmap.org/#map=14/47.3539/9.4662
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: osm-schoenengrund
   name: Schönengrund
@@ -10914,3 +10832,376 @@ gebiete:
   lon: 9.455
   tourist_url: https://langlauf-gais.ch
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+# Allgaeu vollstaendig (P95-P98, 25.12.2026): Lage aus den Loipenstarts oder der Ortsmitte (OpenStreetMap, gerundet).
+- slug: kaufbeuren
+  name: Kaufbeuren
+  hoehe_m: 700
+  region: ostallgaeu
+  lat: 47.8804
+  lon: 10.6222
+  tourist_url: https://skiclub-kaufbeuren.de/langlauf/loipenbericht/
+  wetterstation:
+    id: '15555'
+    name: Kaufbeuren-Oberbeuren
+    hoehe_m: 815
+    automatisch: true
+- slug: stoettwang
+  name: Stöttwang
+  hoehe_m: 718
+  region: ostallgaeu
+  lat: 47.8901
+  lon: 10.7158
+  tourist_url: https://sv-stoettwang.de/loipen/
+  wetterstation:
+    id: '03835'
+    name: Osterzell
+    hoehe_m: 724
+    automatisch: true
+- slug: oberguenzburg
+  name: Obergünzburg und Günzach
+  hoehe_m: 750
+  region: ostallgaeu
+  lat: 47.836
+  lon: 10.420
+  tourist_url: https://www.oberguenzburg.de/
+  wetterstation:
+    id: '03689'
+    name: Untrasried-Maneberg
+    hoehe_m: 820
+    automatisch: true
+- slug: eggenthal
+  name: Eggenthal
+  hoehe_m: 707
+  region: ostallgaeu
+  lat: 47.9147
+  lon: 10.5123
+  tourist_url: https://sv-eggenthal.de/ski/loipen
+  wetterstation:
+    id: '00319'
+    name: Eggenthal-Grub
+    hoehe_m: 753
+    automatisch: true
+- slug: nesselwang
+  name: Nesselwang
+  hoehe_m: 867
+  region: ostallgaeu
+  lat: 47.6219
+  lon: 10.5003
+  tourist_url: https://www.nesselwang.de/alpspitzbahn-allgaeu.html
+  wetterstation:
+    id: '03464'
+    name: Nesselwang
+    hoehe_m: 878
+    automatisch: true
+- slug: halblech
+  name: Halblech
+  hoehe_m: 815
+  region: ostallgaeu
+  lat: 47.63
+  lon: 10.82
+  tourist_url: https://dein.ostallgaeu.de
+  wetterstation:
+    id: '04850'
+    name: Steingaden-Lauterbach
+    hoehe_m: 779
+    automatisch: true
+- slug: schwangau
+  name: Schwangau
+  hoehe_m: 800
+  region: ostallgaeu
+  lat: 47.571
+  lon: 10.754
+  tourist_url: https://dein.ostallgaeu.de/touren/schwangauer-rundloipe
+  wetterstation:
+    id: '03926'
+    name: Pfronten-Rehbichel
+    hoehe_m: 884
+    automatisch: true
+- slug: lechbruck
+  name: Lechbruck am See
+  hoehe_m: 726
+  region: ostallgaeu
+  lat: 47.6988
+  lon: 10.7969
+  tourist_url: https://www.lechbruck.de/loipen.html
+  wetterstation:
+    id: '00443'
+    name: Bernbeuren-Prachtsried
+    hoehe_m: 936
+    automatisch: true
+- slug: lengenwang
+  name: Lengenwang
+  hoehe_m: 800
+  region: ostallgaeu
+  lat: 47.7008
+  lon: 10.6044
+  tourist_url: https://dein.ostallgaeu.de/touren/rund-um-lengenwang-le-1
+  wetterstation:
+    id: '03190'
+    name: Marktoberdorf-Sulzschneid
+    hoehe_m: 790
+    automatisch: true
+- slug: stoetten
+  name: Stötten am Auerberg
+  hoehe_m: 732
+  region: ostallgaeu
+  lat: 47.7384
+  lon: 10.6887
+  tourist_url: https://dein.ostallgaeu.de/touren/westlich-von-stoetten-bis-zum-torfwerk-st-1
+  wetterstation:
+    id: '03190'
+    name: Marktoberdorf-Sulzschneid
+    hoehe_m: 790
+    automatisch: true
+- slug: goerisried
+  name: Görisried
+  hoehe_m: 816
+  region: ostallgaeu
+  lat: 47.7071
+  lon: 10.5088
+  tourist_url: https://www.goerisried.de/aktiv/
+  wetterstation:
+    id: '01682'
+    name: Görisried
+    hoehe_m: 819
+    automatisch: true
+- slug: wald
+  name: Wald (Allgäu)
+  hoehe_m: 801
+  region: ostallgaeu
+  lat: 47.7225
+  lon: 10.5579
+  tourist_url: https://www.wald-allgaeu.de/cms/leben-in-wald/sport-freizeit/loipen.php
+  wetterstation:
+    id: '01682'
+    name: Görisried
+    hoehe_m: 819
+    automatisch: true
+- slug: aitrang
+  name: Aitrang
+  hoehe_m: 748
+  region: ostallgaeu
+  lat: 47.8178
+  lon: 10.5363
+  tourist_url: https://tsvaitrang.de/sportangebot/wintersport/
+  wetterstation:
+    id: '00063'
+    name: Aitrang
+    hoehe_m: 744
+    automatisch: true
+- slug: wildpoldsried
+  name: Wildpoldsried und Betzigau
+  hoehe_m: 735
+  region: oberallgaeu
+  lat: 47.766
+  lon: 10.40
+  tourist_url: https://www.wildpoldsried.de/
+  wetterstation:
+    id: '05169'
+    name: Kraftisried
+    hoehe_m: 831
+    automatisch: true
+- slug: dietmannsried
+  name: Dietmannsried
+  hoehe_m: 690
+  region: oberallgaeu
+  lat: 47.8269
+  lon: 10.2842
+  tourist_url: https://www.dietmannsried.de/sport-freizeit/loipennetz.html
+  wetterstation:
+    id: '00145'
+    name: Altusried-Krugzell
+    hoehe_m: 648
+    automatisch: true
+- slug: oy-mittelberg
+  name: Oy-Mittelberg
+  hoehe_m: 900
+  region: oberallgaeu
+  lat: 47.636
+  lon: 10.386
+  tourist_url: https://www.oy-mittelberg.de
+  wetterstation:
+    id: '03857'
+    name: Oy-Mittelberg-Petersthal
+    hoehe_m: 886
+    automatisch: true
+- slug: buchenberg
+  name: Buchenberg
+  hoehe_m: 900
+  region: oberallgaeu
+  lat: 47.695
+  lon: 10.238
+  tourist_url: https://www.buchenberg.de/tourismus-freizeit/winter/langlauf
+  wetterstation:
+    id: '02559'
+    name: Kempten
+    hoehe_m: 705
+    automatisch: true
+- slug: haldenwang
+  name: Haldenwang
+  hoehe_m: 774
+  region: oberallgaeu
+  lat: 47.7949
+  lon: 10.3534
+  tourist_url: https://www.haldenwang.de/seite/389330/ski-langlauf-loipen.html
+  wetterstation:
+    id: '03689'
+    name: Untrasried-Maneberg
+    hoehe_m: 820
+    automatisch: true
+- slug: altusried
+  name: Altusried
+  hoehe_m: 720
+  region: oberallgaeu
+  lat: 47.80
+  lon: 10.21
+  tourist_url: https://www.altusried.de/freizeit/wintersport
+  wetterstation:
+    id: '00145'
+    name: Altusried-Krugzell
+    hoehe_m: 648
+    automatisch: true
+- slug: weitnau
+  name: Weitnau
+  hoehe_m: 800
+  region: oberallgaeu
+  lat: 47.643
+  lon: 10.128
+  tourist_url: https://www.weitnau.de/markt-weitnau/freizeit/wintersport
+  wetterstation:
+    id: '02405'
+    name: Immenstadt-Reute
+    hoehe_m: 959
+    automatisch: true
+- slug: missen-wilhams
+  name: Missen-Wilhams
+  hoehe_m: 881
+  region: oberallgaeu
+  lat: 47.6017
+  lon: 10.1148
+  tourist_url: https://missen-wilhams.de/winter/langlauf
+  wetterstation:
+    id: '02405'
+    name: Immenstadt-Reute
+    hoehe_m: 959
+    automatisch: true
+- slug: rettenberg
+  name: Rettenberg
+  hoehe_m: 855
+  region: oberallgaeu
+  lat: 47.5846
+  lon: 10.3227
+  tourist_url: https://www.alpsee-gruenten.de/tour/emmereiser-moosloipe-1
+  wetterstation:
+    id: '04165'
+    name: Rettenberg-Kranzegg
+    hoehe_m: 855
+    automatisch: true
+- slug: burgberg
+  name: Burgberg im Allgäu
+  hoehe_m: 740
+  region: oberallgaeu
+  lat: 47.538
+  lon: 10.279
+  tourist_url: https://www.alpsee-gruenten.de/tour/eschloipe-burgberg
+  wetterstation:
+    id: '04760'
+    name: Sonthofen (Flussmeisterstelle)
+    hoehe_m: 730
+    automatisch: true
+- slug: bad-hindelang
+  name: Bad Hindelang
+  hoehe_m: 825
+  region: oberallgaeu
+  lat: 47.505
+  lon: 10.37
+  tourist_url: https://www.badhindelang.de/winter/langlaufen-skating
+  wetterstation:
+    id: '15945'
+    name: Hindelang, Bad-Gailenberg
+    hoehe_m: 980
+    automatisch: true
+- slug: ottobeuren
+  name: Ottobeuren
+  hoehe_m: 652
+  region: unterallgaeu
+  lat: 47.9417
+  lon: 10.30
+  tourist_url: https://www.ottobeuren.de
+  wetterstation:
+    id: '03849'
+    name: Ottobeuren
+    hoehe_m: 667
+    automatisch: true
+- slug: unteregg
+  name: Unteregg
+  hoehe_m: 724
+  region: unterallgaeu
+  lat: 47.9609
+  lon: 10.5053
+  tourist_url: https://www.unteregg.de/
+  wetterstation:
+    id: '00319'
+    name: Eggenthal-Grub
+    hoehe_m: 753
+    automatisch: true
+- slug: lindenberg
+  name: Lindenberg im Allgäu
+  hoehe_m: 763
+  region: westallgaeu
+  lat: 47.6016
+  lon: 9.8823
+  tourist_url: https://www.westallgaeu.de/loipen-in-lindenberg
+  wetterstation:
+    id: '06294'
+    name: Weiler-Simmerberg
+    hoehe_m: 600
+    automatisch: true
+- slug: weiler-simmerberg
+  name: Weiler-Simmerberg
+  hoehe_m: 640
+  region: westallgaeu
+  lat: 47.5832
+  lon: 9.9316
+  tourist_url: https://www.westallgaeu.de/loipen-in-weiler-simmerberg
+  wetterstation:
+    id: '06294'
+    name: Weiler-Simmerberg
+    hoehe_m: 600
+    automatisch: true
+- slug: gruenenbach
+  name: Grünenbach
+  hoehe_m: 720
+  region: westallgaeu
+  lat: 47.6244
+  lon: 10.0253
+  tourist_url: https://www.westallgaeu.de/loipen-in-gruenenbach
+  wetterstation:
+    id: '03714'
+    name: Oberreute
+    hoehe_m: 896
+    automatisch: true
+- slug: stiefenhofen
+  name: Stiefenhofen
+  hoehe_m: 816
+  region: westallgaeu
+  lat: 47.5926
+  lon: 10.0041
+  tourist_url: https://www.westallgaeu.de/loipen-in-stiefenhofen
+  wetterstation:
+    id: '03714'
+    name: Oberreute
+    hoehe_m: 896
+    automatisch: true
+- slug: heimenkirch
+  name: Heimenkirch
+  hoehe_m: 690
+  region: westallgaeu
+  lat: 47.6414
+  lon: 9.9284
+  tourist_url: https://www.heimenkirch.de/de/leben-wohnen-und-freizeit/sport-freizeiteinrichtungen/langlauf
+  wetterstation:
+    id: '03799'
+    name: Opfenbach
+    hoehe_m: 598
+    automatisch: true

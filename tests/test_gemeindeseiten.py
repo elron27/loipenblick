@@ -1,4 +1,4 @@
-"""P86 bis P90: Gemeinde- und Vereinsseiten mit Loipenbericht (nur Testversion).
+"""P86 bis P90: Gemeinde- und Vereinsseiten mit Loipenbericht.
 
 Fixture-Regressionstest (CLAUDE.md Regel 10) mit den Schnappschuessen vom 24.12.2026 unter tests/fixtures/<quelle>/2026-12-24.
 Fuer Zustaende, die am 24.12. nirgends vorkamen, ersetzt der Test ein Wort im Schnappschuss. Mock: keiner.
@@ -65,12 +65,12 @@ def nach_key(e) -> dict:
 @pytest.mark.req("P88", ak=5)
 @pytest.mark.req("P89", ak=4)
 @pytest.mark.req("P90", ak=2)
-def test_p86_bis_p90_alle_quellen_nur_test_mit_belegpflicht_und_eigenem_gebiet():
+def test_p86_bis_p90_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_gebiet():
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert set(GEMEINDESEITEN) == {quelle(k)["adapter"] for k in QUELLEN}
     for key, anzahl in QUELLEN.items():
         q, e = quelle(key), lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert all(d.gebiet_slug in regionen and d.hinweis is None and not d.unbekannte_begriffe for d in e.loipen), key
         assert set(q["schliesst"]) <= {d.gebiet_slug for d in e.loipen}, key
