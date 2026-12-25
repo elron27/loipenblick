@@ -44,7 +44,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Deutschland · Hessen", "Deutschland · Niedersachsen",  # P86
                        "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
-                       "Österreich · Kärnten", "Österreich · Niederösterreich", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
+                       "Österreich · Kärnten", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
                        "Österreich · Vorarlberg",
                        "Italien · Südtirol", "Italien · Trentino", "Italien · Venetien",
                        "Schweiz · Basel-Landschaft", "Schweiz · Bern", "Schweiz · Freiburg", "Schweiz · Graubünden",
@@ -98,11 +98,9 @@ def test_p16_berchtesgaden_unbekannt_mit_hinweis(seite):
     assert seite.locator(".lp").count() >= 5
     # Seit P59 (17.12.2026) meldet der Intermaps-Bericht den Zustand; Loipen nur aus den Stammdaten bleiben unbekannt
     stati = seite.locator(".lp .st").all_inner_texts()
-    assert set(stati) == {"Offen", "Geschlossen", "Unbekannt"}
-    details = seite.locator(".lp").all_inner_texts()
-    assert all("meldet keinen Zustand" in d for s, d in zip(stati, details) if s == "Unbekannt")
+    assert set(stati) == {"Offen", "Geschlossen"}  # P103: ohne Status nur noch beim Gebiet und auf /ohne-status/
     seite.open("#/gebiet/ramsau")
-    assert "meldet keinen Zustand" in text(seite)
+    assert "meldet keinen Zustand" in text(seite) and "Ohne Status" in seite.locator("#gohne").inner_text()
 
 
 @pytest.mark.req("U31", ak=1)
@@ -180,13 +178,13 @@ def basis_750(engine, tmp_path_factory):
     index = json.loads((site / "daten.json").read_text(encoding="utf-8"))
     regionen = {r["slug"]: json.loads((site / r["datei"]).read_text(encoding="utf-8")) for r in index["regionen"]}
     gebiete = [g for r in regionen.values() for g in r["gebiete"]]
-    n = sum(len(g["loipen"]) for g in gebiete)
+    n = sum(not l["ohne_status"] for g in gebiete for l in g["loipen"])  # P103
     neue_id = 100000
     while n < 750:
         for g in gebiete:
             if n >= 750:
                 break
-            vorlage = (g["loipen"] or [None])[0]
+            vorlage = next((l for l in g["loipen"] if not l["ohne_status"]), None)
             if vorlage is None:
                 continue
             kopie = {**vorlage, "id": neue_id, "name": f"{vorlage['name']} {neue_id}", "auch_bei": []}

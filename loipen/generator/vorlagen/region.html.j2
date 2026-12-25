@@ -1,5 +1,5 @@
 <p class="lead">{{ region.name }} ({{ land }}{% if region.bundesland %}, {{ region.bundesland }}{% endif %}) hat {{ anzahl }} Loipen in {{ gebiete|length }} Gebieten.</p>
-<p><span class="fine">{% if stand %}Neuester Stand der Quellen: {{ stand }}.{% else %}Die Quellen melden noch keinen Stand.{% endif %} {{ offen }} von {{ anzahl }} Loipen sind als befahrbar gemeldet.</span></p>
+<p><span class="fine">{% if stand %}Neuester Stand der Quellen: {{ stand }}.{% else %}Die Quellen melden noch keinen Stand.{% endif %} {{ offen }} von {{ gezaehlt }} Loipen sind als befahrbar gemeldet.</span></p>
 <p class="knoepfe"><a class="btn prim" href="./#/loipen?region={{ region.slug }}">Live-Ansicht aller {{ anzahl }} Loipen</a></p>
 
 <h2>Gebiete in {{ region.name }}</h2>
