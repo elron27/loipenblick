@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JETZT = datetime(2026, 11, 12, 12, 0, tzinfo=ZoneInfo("Europe/Berlin"))
 UA = "LoipenBot"
 VERBOTEN = ("salzkammergut.at", "intermaps", "bergfex")
+P17_OEFFENTLICH = {"innsbruck", "lech"}  # Stefan 25.12.2026: Intermaps schon vor der Antwort des Betreibers zeigen
 NEUE_QUELLEN = ("tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden")
 DATUM = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -118,7 +119,7 @@ def test_p17_keine_quelle_mit_robots_sperre_konfiguriert():
         assert q["nutzung"]["robots"] == "erlaubt", q["key"]
         # Ausnahme nur fuer die Testversion (Stefan 19.11.2026, P32): nur_test mit Begruendung, oeffentlich ausgeblendet
         # Mit Zustimmung des Betreibers (liegt_vor mit Beleg, Stefan 19.12.2026) auch oeffentlich
-        if q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") and q["nutzung"].get("p17_ausnahme"):
+        if (q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") or q["key"] in P17_OEFFENTLICH) and q["nutzung"].get("p17_ausnahme"):
             continue
         assert not any(v in q["base_url"].lower() for v in VERBOTEN), q["key"]
     s = sources()
@@ -174,7 +175,7 @@ def test_b19_host_jeder_quelle_steht_in_der_cloud_umgebung():
         assert urlparse(url).hostname in hosts
     # Ausnahme nur fuer die Testversion (Stefan 19.11.2026, P32): Host einer nur_test-Quelle mit p17_ausnahme
     ausnahmen = {urlparse(q["base_url"]).hostname for q in quellen()
-                 if q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") and q["nutzung"].get("p17_ausnahme")}
+                 if (q["nutzung"].get("erlaubnis") in ("nur_test", "liegt_vor") or q["key"] in P17_OEFFENTLICH) and q["nutzung"].get("p17_ausnahme")}
     assert not any(v in h for h in hosts - ausnahmen for v in VERBOTEN)
 
 
