@@ -5,19 +5,21 @@ const $ = i => document.getElementById(i), X = JSON.parse($('ent-daten').textCon
 // G: Name, Region, x, y, Tag seit Start, Etappe, Loipen, Pfad. R: Name, Land, Bundesland. S: von, bis, Titel.
 // Zahlen werden Zahlen und Laender nur bekannte Kuerzel, Texte laufen vor dem Einsetzen durch esc().
 const LN = {DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz und Liechtenstein', IT: 'Italien'};
-const H = Number(X.H), T = Number(X.T), G = X.G.map(g => [g[0], ...g.slice(1, 7).map(Number), g[7]]), S = X.S.map(s => [Number(s[0]), Number(s[1]), s[2]]);
-const R = X.R.map(r => [r[0], ['DE', 'AT', 'CH', 'LI', 'IT'].find(l => l === r[1]) || 'DE', r[2]]);
+const H = Number(X.H), T = Number(X.T);
+const G = X.G.map(g => ({name: g[0], r: Number(g[1]), x: Number(g[2]), y: Number(g[3]), t: Number(g[4]), e: Number(g[5]), n: Number(g[6]), pfad: g[7]}));
+const S = X.S.map(s => ({von: Number(s[0]), bis: Number(s[1]), titel: s[2]}));
+const R = X.R.map(r => ({name: r[0], land: ['DE', 'AT', 'CH', 'LI', 'IT'].find(l => l === r[1]) || 'DE', bl: r[2]}));
 const LK = Object.keys(LN), TAGE = Array.from({length: T + 1}, (_, t) => t), [J, M, D] = X.start.split('-').map(Number);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
-const land = g => { const l = R[g[1]][1]; return l === 'LI' ? 'CH' : l; };
+const land = g => { const l = R[g.r].land; return l === 'LI' ? 'CH' : l; };
 const dat = (t, o) => new Date(J, M - 1, D + t).toLocaleDateString('de-DE', o || {day: 'numeric', month: 'long'});
 const iso = t => new Date(Date.UTC(J, M - 1, D + t)).toISOString().slice(0, 10);
-const spanne = ([a, b]) => a === b ? dat(a) : (dat(a, {month: 'long'}) === dat(b, {month: 'long'}) ? dat(a, {day: 'numeric'}).replace('.', '') + '. bis ' : dat(a) + ' bis ') + dat(b);
+const spanne = ({von: a, bis: b}) => a === b ? dat(a) : (dat(a, {month: 'long'}) === dat(b, {month: 'long'}) ? dat(a, {day: 'numeric'}).replace('.', '') + '. bis ' : dat(a) + ' bis ') + dat(b);
 const gebiete = n => n + (n === 1 ? ' Gebiet' : ' Gebiete'), loipen = n => n + (n === 1 ? ' Loipe' : ' Loipen');
-const neuAm = TAGE.map(t => G.filter(g => g[4] === t).length), summe = [];
+const neuAm = TAGE.map(t => G.filter(g => g.t === t).length), summe = [];
 neuAm.reduce((a, n, t) => summe[t] = a + n, 0);
-const link = g => `<a href="${esc(g[7])}">${esc(g[0])}</a>`;
-const kreise = (gs, r, k = '') => gs.map(g => `<circle class="p${k}" cx="${g[2]}" cy="${g[3]}" r="${r}"/>`).join('');
+const link = g => `<a href="${esc(g.pfad)}">${esc(g.name)}</a>`;
+const kreise = (gs, r, k = '') => gs.map(g => `<circle class="p${k}" cx="${g.x}" cy="${g.y}" r="${r}"/>`).join('');
 
 // Kartengrund als Bild, passend zu hell oder dunkel
 const dunkel = matchMedia('(prefers-color-scheme: dark)'), grundBild = () => `entstehung/karte-${dunkel.matches ? 'dunkel' : 'hell'}.svg`;
@@ -35,8 +37,8 @@ const nah = (svg, sichtbar) => {
   const f = e => {
     const m = svg.getScreenCTM(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     let b = null, d = (20 / m.a) ** 2;
-    for (const g of G) if (sichtbar(g)) { const k = (g[2] - q.x) ** 2 + (g[3] - q.y) ** 2; if (k < d) { d = k; b = g; } }
-    if (b) zeig(e, `<b>${esc(b[0])}</b><br>${esc(R[b[1]][0])}<br>seit ${dat(b[4])}, ${loipen(b[6])}`); else tip.hidden = true;
+    for (const g of G) if (sichtbar(g)) { const k = (g.x - q.x) ** 2 + (g.y - q.y) ** 2; if (k < d) { d = k; b = g; } }
+    if (b) zeig(e, `<b>${esc(b.name)}</b><br>${esc(R[b.r].name)}<br>seit ${dat(b.t)}, ${loipen(b.n)}`); else tip.hidden = true;
   };
   svg.addEventListener('pointermove', f); svg.addEventListener('pointerdown', f);
   svg.addEventListener('pointerleave', () => tip.hidden = true);
@@ -55,13 +57,13 @@ const maxLand = Math.max(...LK.map(l => G.filter(g => land(g) === l).length));
 const film = (t, laeuft) => {
   tag = t; regler.value = t; regler.setAttribute('aria-valuetext', dat(t));
   let letzt = t; while (!neuAm[letzt]) letzt--;
-  punkte.forEach((c, i) => { const n = G[i][4]; c.setAttribute('class', 'p' + (n > t ? ' x' : n === letzt ? ' n' : '') + (laeuft && n === t ? ' pop' : '')); });
-  ebene.append(...punkte.filter((c, i) => G[i][4] === letzt));
+  punkte.forEach((c, i) => { const n = G[i].t; c.setAttribute('class', 'p' + (n > t ? ' x' : n === letzt ? ' n' : '') + (laeuft && n === t ? ' pop' : '')); });
+  ebene.append(...punkte.filter((c, i) => G[i].t === letzt));
   balken.forEach((b, i) => b.className = i === letzt ? 'cur' : i <= t ? 'on' : '');
   $('fz').textContent = summe[t]; $('fd').textContent = dat(t);
-  const rs = [...new Set(G.filter(g => g[4] === letzt).map(g => R[g[1]][0]))], rest = rs.length - 4;
+  const rs = [...new Set(G.filter(g => g.t === letzt).map(g => R[g.r].name))], rest = rs.length - 4;
   $('fn').innerHTML = `<span class="neu">+${neuAm[letzt]}</span> ${letzt === t ? 'an diesem Tag' : 'zuletzt am ' + dat(letzt)}: ${rs.slice(0, 4).map(esc).join(', ')}${rest > 0 ? ` und ${rest} weitere Region${rest === 1 ? '' : 'en'}` : ''}`;
-  $('fl').innerHTML = LK.map(l => { const n = G.filter(g => g[4] <= t && land(g) === l).length; return `<li><span>${LN[l]}</span><b class="num">${n}</b><i style="width:${n / maxLand * 100}%"></i></li>`; }).join('');
+  $('fl').innerHTML = LK.map(l => { const n = G.filter(g => g.t <= t && land(g) === l).length; return `<li><span>${LN[l]}</span><b class="num">${n}</b><i style="width:${n / maxLand * 100}%"></i></li>`; }).join('');
 };
 const halt = () => { clearInterval(uhr); uhr = 0; $('play').textContent = 'Abspielen'; };
 $('play').onclick = () => {
@@ -78,49 +80,49 @@ const zoom = z => {
   document.querySelectorAll('.ent [data-z]').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === z));
 };
 document.querySelectorAll('.ent [data-z]').forEach(b => b.onclick = () => zoom(b.dataset.z));
-nah(fm, g => g[4] <= tag);
+nah(fm, g => g.t <= tag);
 
 // Etappen
 const etappen = () => {
   $('eg').innerHTML = S.map((s, i) => {
-    const neu = G.filter(g => g[5] === i), alt = G.filter(g => g[5] < i);
-    return `<article><div class="ent-karte"><svg viewBox="0 0 1000 ${H}" role="img" aria-label="${esc(s[2])}">${grund()}${kreise(alt, 9)}${kreise(neu, 13, ' n')}</svg></div>
-      <div class="ent-zeile"><span class="mute">${spanne(s)}</span><span class="neu num">+${neu.length}</span></div><h2>${esc(s[2])}<span class="mute num">zusammen ${alt.length + neu.length}</span></h2></article>`;
+    const neu = G.filter(g => g.e === i), alt = G.filter(g => g.e < i);
+    return `<article><div class="ent-karte"><svg viewBox="0 0 1000 ${H}" role="img" aria-label="${esc(s.titel)}">${grund()}${kreise(alt, 9)}${kreise(neu, 13, ' n')}</svg></div>
+      <div class="ent-zeile"><span class="mute">${spanne(s)}</span><span class="neu num">+${neu.length}</span></div><h2>${esc(s.titel)}<span class="mute num">zusammen ${alt.length + neu.length}</span></h2></article>`;
   }).join('');
-  $('eg').querySelectorAll('svg').forEach((v, i) => nah(v, g => g[5] <= i));
+  $('eg').querySelectorAll('svg').forEach((v, i) => nah(v, g => g.e <= i));
 };
 
 // Tagebuch
 const tagebuch = () => {
   $('lg').innerHTML = S.map((s, i) => {
-    const neu = G.filter(g => g[5] === i), alt = G.filter(g => g[5] < i), xs = neu.map(g => g[2]), ys = neu.map(g => g[3]);
+    const neu = G.filter(g => g.e === i), alt = G.filter(g => g.e < i), xs = neu.map(g => g.x), ys = neu.map(g => g.y);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     let w = Math.max(260, x1 - x0 + 90, (y1 - y0 + 90) * 1.4), h = w / 1.4;
     if (w > 1000) { w = 1000; h = H; }
     const x = Math.max(0, Math.min(1000 - w, (x0 + x1 - w) / 2)), y = Math.max(0, Math.min(H - h, (y0 + y1 - h) / 2)), k = w / 300;
-    const je = {}; neu.forEach(g => (je[g[1]] ??= []).push(g));
+    const je = {}; neu.forEach(g => (je[g.r] ??= []).push(g));
     const n = Object.keys(je).length;
-    return `<li><time datetime="${iso(s[1])}">${spanne(s)}<span>zusammen ${alt.length + neu.length}</span></time><span class="spur"></span><div class="t"><h2>${esc(s[2])}</h2>
-      <p><span class="neu">+${gebiete(neu.length)}</span> in ${n} ${n === 1 ? 'Region' : 'Regionen'}</p><details><summary>Alle Gebiete dieser Etappe</summary><dl>${Object.entries(je).map(([r, gs]) => `<div><dt>${esc(R[r][0])}</dt><dd>${gs.map(link).join(', ')}</dd></div>`).join('')}</dl></details></div>
-      <div class="ent-karte"><svg viewBox="${[x, y, w, h].map(v => v.toFixed(1)).join(' ')}" role="img" aria-label="Lage: ${esc(s[2])}">${grund()}${kreise(alt, 2.6 * k)}${kreise(neu, 4 * k, ' n')}</svg></div></li>`;
+    return `<li><time datetime="${iso(s.bis)}">${spanne(s)}<span>zusammen ${alt.length + neu.length}</span></time><span class="spur"></span><div class="t"><h2>${esc(s.titel)}</h2>
+      <p><span class="neu">+${gebiete(neu.length)}</span> in ${n} ${n === 1 ? 'Region' : 'Regionen'}</p><details><summary>Alle Gebiete dieser Etappe</summary><dl>${Object.entries(je).map(([r, gs]) => `<div><dt>${esc(R[r].name)}</dt><dd>${gs.map(link).join(', ')}</dd></div>`).join('')}</dl></details></div>
+      <div class="ent-karte"><svg viewBox="${[x, y, w, h].map(v => v.toFixed(1)).join(' ')}" role="img" aria-label="Lage: ${esc(s.titel)}">${grund()}${kreise(alt, 2.6 * k)}${kreise(neu, 4 * k, ' n')}</svg></div></li>`;
   }).join('');
-  $('lg').querySelectorAll('svg').forEach((v, i) => nah(v, g => g[5] <= i));
+  $('lg').querySelectorAll('svg').forEach((v, i) => nah(v, g => g.e <= i));
 };
 $('ent-q').oninput = e => {
   const q = e.target.value.trim().toLowerCase(), t = $('treffer');
   if (q.length < 2) { t.innerHTML = ''; return; }
-  const im = g => g[0].toLowerCase().includes(q), m = G.filter(g => im(g) || R[g[1]][0].toLowerCase().includes(q)).sort((a, b) => im(b) - im(a));
-  t.innerHTML = m.length ? m.slice(0, 8).map(g => `<div>${link(g)} seit ${dat(g[4])}<br><span class="mute">${esc(R[g[1]][0])}, ${loipen(g[6])}</span></div>`).join('') + (m.length > 8 ? `<p class="mute">und ${m.length - 8} weitere</p>` : '')
+  const im = g => g.name.toLowerCase().includes(q), m = G.filter(g => im(g) || R[g.r].name.toLowerCase().includes(q)).sort((a, b) => im(b) - im(a));
+  t.innerHTML = m.length ? m.slice(0, 8).map(g => `<div>${link(g)} seit ${dat(g.t)}<br><span class="mute">${esc(R[g.r].name)}, ${loipen(g.n)}</span></div>`).join('') + (m.length > 8 ? `<p class="mute">und ${m.length - 8} weitere</p>` : '')
     : '<p>Dieses Gebiet kenne ich noch nicht.</p>';
 };
 
 // Kurve
-const kv = $('kurve'), kum = LK.map(l => { let n = 0; const je = TAGE.map(() => 0); G.forEach(g => { if (land(g) === l) je[g[4]]++; }); return je.map(v => n += v); });
+const kv = $('kurve'), kum = LK.map(l => { let n = 0; const je = TAGE.map(() => 0); G.forEach(g => { if (land(g) === l) je[g.t]++; }); return je.map(v => n += v); });
 let gewaehlt = T, xx = () => 0;
 $('am').setAttribute('viewBox', `0 0 1000 ${H}`); $('am').innerHTML = grund() + '<g></g>';
 const stand = t => {
   gewaehlt = t;
-  $('am').querySelector('g').innerHTML = G.filter(g => g[4] <= t).map(g => `<circle class="p" style="fill:var(--${land(g)})" cx="${g[2]}" cy="${g[3]}" r="8"/>`).join('');
+  $('am').querySelector('g').innerHTML = G.filter(g => g.t <= t).map(g => `<circle class="p" style="fill:var(--${land(g)})" cx="${g.x}" cy="${g.y}" r="8"/>`).join('');
   $('ad').textContent = gebiete(summe[t]) + ' am ' + dat(t);
   $('al').innerHTML = LK.map((l, i) => `<div><i style="background:var(--${l})"></i>${LN[l]}<b class="num">${kum[i][t]}</b></div>`).join('');
   const c = kv.querySelector('#cur'); if (c) { c.setAttribute('x1', xx(t)); c.setAttribute('x2', xx(t)); }
@@ -158,10 +160,10 @@ const zeigTag = e => {
 };
 kv.addEventListener('pointermove', zeigTag); kv.addEventListener('pointerdown', zeigTag);
 kv.addEventListener('pointerleave', () => { tip.hidden = true; stand(T); });
-nah($('am'), g => g[4] <= gewaehlt);
+nah($('am'), g => g.t <= gewaehlt);
 const groesse = new ResizeObserver(kurve);
 const laender = () => {
-  const bl = {}; G.forEach(g => { const [, l, b] = R[g[1]], k = l === 'CH' ? 'Schweiz' : l === 'LI' ? 'Liechtenstein' : b || LN[l]; (bl[k] ??= [0, land(g)])[0]++; });
+  const bl = {}; G.forEach(g => { const {land: l, bl: b} = R[g.r], k = l === 'CH' ? 'Schweiz' : l === 'LI' ? 'Liechtenstein' : b || LN[l]; (bl[k] ??= [0, land(g)])[0]++; });
   const reihe = Object.entries(bl).sort((a, b) => b[1][0] - a[1][0]);
   $('bl').innerHTML = reihe.map(([k, [n, l]]) => `<li><span>${esc(k)}</span><i style="width:${n / reihe[0][1][0] * 100}%;background:var(--${l})"></i><b class="num">${n}</b></li>`).join('');
 };
