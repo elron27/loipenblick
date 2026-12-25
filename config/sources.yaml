@@ -1895,6 +1895,13 @@ quellen:
         - {pfad: /a-jachental-loipe, gebiet: jachenau, name: "Jachental-Loipe (Jachenau)", technik: beides,
            lat: 47.617, lon: 11.417, startpunkt: "Parkplatz Tannern",
            hinweis: "Tageskarte 5 € laut Gemeinde Jachenau (Stand 11.12.2026)."}
+        # P102 (25.12.2026): vier weitere Orte, Startpunkt laut Seite
+        - {pfad: /a-loipe-ellbach, gebiet: bad-toelz-ellbach, name: "Loipe Ellbach", technik: beides,
+           lat: 47.7818, lon: 11.5792, startpunkt: "Ellbacher Schützenhaus"}
+        - {pfad: /a-loipe-gaissach, gebiet: gaissach, name: "Loipe Gaißach", technik: beides, lat: 47.7363, lon: 11.5761}
+        - {pfad: /a-loipen-geretsried, gebiet: geretsried, name: "Loipen Böhmwiese Geretsried", technik: klassisch,
+           lat: 47.8721, lon: 11.4648, startpunkt: "Böhmwiese, gegenüber dem Rathaus"}
+        - {pfad: /a-loipe-bad-heilbrunn, gebiet: bad-heilbrunn, name: "Loipe Bad Heilbrunn", lat: 47.7501, lon: 11.4629}
 
   # Schweiz Zweitweg (P70, 19.12.2026): Engadin St. Moritz, Davos, Klosters und Goms ein zweites Mal ueber Schweiz Tourismus
   # (infosnow.ch). Die Loipennamen sind zu 100 % dieselben wie bei tourinfra (Befund 19.12.: 102/19/10/40 Namen, kein
@@ -3998,3 +4005,227 @@ quellen:
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-rehmadmoos/, gebiet: blaichach}
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sonnenloipe/, gebiet: sonthofen}
       default_gebiet: missen-wilhams
+
+  # Weisse Flecken in Bayern und Baden-Wuerttemberg (P100 bis P102, 25.12.2026, nur Test). Stefan 25.12.2026: nur Loipen, fuer die
+  # wir einen Zustand liefern koennen. Orte ohne lesbaren Zustand stehen als Gebietsliste im Projektplan, nicht hier.
+  # Oberpfaelzer Wald und Steinwald (P100)
+  - key: silberhuette
+    adapter: silberhuette
+    name: SLZ Silberhütte (Loipenstatus)
+    base_url: https://www.slz-silberhuette.org
+    art: ortsseite
+    schliesst: [silberhuette]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /wp-admin/; eigener Stand je Loipe und Technik; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/de/loipenstatus/]
+      default_gebiet: silberhuette
+  - key: letzau
+    adapter: letzau
+    name: Langlauf Letzau (Loipenbericht)
+    base_url: https://langlauf-letzau.de
+    art: ortsseite
+    schliesst: [letzau]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; ein Stand fuer alle vier Loipen; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/]
+      default_gebiet: letzau
+  - key: steinwald
+    adapter: steinwald
+    name: Steinwald-Allianz (Loipen im Überblick)
+    base_url: https://www.steinwald-urlaub.de
+    art: ortsseite
+    schliesst: [steinwald]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; laut Betreiber eine Orientierung und keine Echtzeit-Auskunft; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/steinwald-langlauf]
+      default_gebiet: steinwald
+  # Nordschwarzwald und Schwaebische Alb (P101)
+  - key: kaltenbronn
+    adapter: kaltenbronn
+    name: Infozentrum Kaltenbronn (Loipenbericht)
+    base_url: https://infozentrum-kaltenbronn.de
+    art: ortsseite
+    schliesst: [kaltenbronn, bad-wildbad-sommerberg, dobel, enzkloesterle, besenfeld]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; Bericht auch fuer Bad Wildbad, Dobel, Enzkloesterle und Besenfeld; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/langlauf-winter/]
+      default_gebiet: kaltenbronn
+      gebiet_map:  # die Skifernwanderwege beginnen in Kaltenbronn, nur die oertlichen Rundloipen liegen in den Orten
+        sommerberg: bad-wildbad-sommerberg
+        dobel-wiesenloipe: dobel
+        enzkloesterle-sonnenloipe: enzkloesterle
+        besenfeld-richt-igelsberg-bis-bundesstrasse: besenfeld
+      namen:
+        Grüne Runde: "Hohlohrundloipe: Grüne Runde"
+        Blaue Runde: "Hohlohrundloipe: Blaue Runde"
+        Schwarze Rindenloipe: "Hohlohrundloipe: Schwarze Rindenloipe"
+        Bad Wildbad Sommerberg: Skifernwanderweg Bad Wildbad Sommerberg
+        Dobel: Skifernwanderweg Dobel
+        Besenfeld: Skifernwanderweg Besenfeld
+        Besenfeld-Richt. Igelsberg bis Bundesstrasse: Besenfeld Richtung Igelsberg
+        Enzklösterle Anschl. Rohnbachloipe: Skifernwanderweg Enzklösterle (Rohnbachloipe)
+        Enzklösterle über Kaltenbachhöhe: Skifernwanderweg Enzklösterle (Kaltenbachhöhe)
+        Sommerberg: Rundloipe Sommerberg
+        Dobel Wiesenloipe: Wiesenloipe Dobel
+        Enzklösterle Sonnenloipe: Sonnenloipe Enzklösterle
+  - key: nusplingen
+    adapter: nusplingen
+    name: TSV Nusplingen (Schneebericht)
+    base_url: https://tsv-nusplingen.de
+    art: ortsseite
+    schliesst: [nusplingen]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; Zustand je Streckenteil, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/ski/schneebericht]
+      default_gebiet: nusplingen
+      namen:
+        Steighäuser - Rissental - Skilift - Steighäuser: Kaffeetour (Steighäuser, Rissental, Skilift)
+        Rissental - Parkplatz z. Irndorfer Hart: "Hart Verbunden: Rissental – Parkplatz Irndorfer Hart"
+        Irndorfer Hart: NaTour Irndorfer Hart
+        Schönfeld (Kapelle) - Skilift: "Hart Verbunden: Schönfeld (Kapelle) – Skilift"
+        "Schönfeld (Kapelle) - Parkplatz z. Irndorfer Hart)": "Hart Verbunden: Schönfeld (Kapelle) – Parkplatz Irndorfer Hart"
+        Schönfeld - Schwenningen: Schönfeld – Schwenningen (rot)
+        Schwenningen - Bambini-Skating-Runde: Schwenningen Bambini-Skating-Runde (grün)
+        Schwenningen - kleine Runde: Schwenningen kleine Runde (blau)
+        "Schwenningen - große Runde (Übergang nach Nuspl.)": Schwenningen große Runde (rot)
+        Schnaitkapf: Schnaitkapf (schwarz)
+  - key: tieringen
+    adapter: tieringen
+    name: SV Tieringen (Hörnleloipe)
+    base_url: https://www.sv-tieringen.de
+    art: ortsseite
+    schliesst: [tieringen]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; mit Uhrzeit des Standes, ohne Schnee bleiben die Zustandsfelder leer; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/hoernleloipe.html]
+      default_gebiet: tieringen
+  - key: bitz
+    adapter: bitz
+    name: TV Bitz (Lift und Loipe)
+    base_url: https://www.tv-bitz.de
+    art: ortsseite
+    schliesst: [bitz]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/abteilungen/lift-loipe/]
+      default_gebiet: bitz
+  - key: gerstetten
+    adapter: gerstetten
+    name: SC Gerstetten (Lifte und Loipen)
+    base_url: https://www.sc-gerstetten.de
+    art: ortsseite
+    schliesst: [gerstetten]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; Zustand je Technik fuer alle Loipen, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/]
+      default_gebiet: gerstetten
+      # Loipen laut /index.php/greuth/unsere-loipen (geprueft 25.12.2026). Die Altheimer Loipe gehoert einem anderen Betreiber.
+      loipen:
+        - {name: "7,5 km Loipe Greuth", gebiet: gerstetten, technik: klassisch, laenge_km: 7.5}
+        - {name: "13 km Loipe Greuth", gebiet: gerstetten, technik: klassisch, laenge_km: 13.0}
+        - {name: "17 km Loipe Greuth", gebiet: gerstetten, technik: klassisch, laenge_km: 17.0}
+        - {name: "Loipe Hungerbrunnen", gebiet: gerstetten, technik: klassisch, laenge_km: 5.0}
+        - {name: "Skating-Loipe Greuth", gebiet: gerstetten, technik: skating}
+  - key: landkreis-esslingen
+    adapter: esslingen
+    name: Landkreis Esslingen (Wintersport)
+    base_url: https://www.landkreis-esslingen.de
+    art: ortsseite
+    schliesst: [lenningen-schopfloch]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 30; eigene Seite des Landkreises, unabhaengig von der abgelehnten Quelle zur Alb; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/start/tourismus/wintersport.html]
+      default_gebiet: lenningen-schopfloch
+  # Werdenfelser Land (P102): Grainau und das Loisachtal nennen einen Satz fuer alle Loipen
+  - key: grainau
+    adapter: grainau
+    name: Zugspitzdorf Grainau (Langlaufen)
+    base_url: https://www.grainau.de
+    art: ortsseite
+    schliesst: [grainau]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; ein Satz mit Stand fuer alle Loipen; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/langlaufen/]
+      default_gebiet: grainau
+      # Die Seite nennt nur die Nachtloipe mit Namen; die Tourenliste laedt erst im Browser.
+      loipen:
+        - {name: "Loipen Grainau", gebiet: grainau}
+        - {name: "Nachtloipe Krepbach", gebiet: grainau, nachtloipe: true}
+  - key: farchant
+    adapter: farchant
+    name: Gemeinde Farchant (Loipen im Loisachtal)
+    base_url: https://www.farchant.de
+    art: ortsseite
+    schliesst: [farchant, oberau, eschenlohe]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt die Seite; ein Satz mit Datum fuer das Loipennetz von Farchant, Oberau und Eschenlohe; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/erleben-entdecken/aktivitaeten-winter/schneeschuhe-und-langlaufen]
+      default_gebiet: farchant
+      # Loipen, Laenge und Startpunkt laut zugspitzland.de (geprueft 25.12.2026); "sehr leicht" ist bei uns keine Stufe und bleibt leer.
+      loipen:
+        - {name: "Loisachtal-Loipe Ost Gelb", gebiet: farchant, technik: beides, laenge_km: 31.0, schwierigkeit: mittel, lat: 47.53444, lon: 11.12275,
+           url: https://www.zugspitzland.de/tour/loisachtal-loipe-ost-gelb}
+        - {name: "Farchant West Rot (Ronnetsbachrunde)", gebiet: farchant, technik: beides, laenge_km: 4.1, schwierigkeit: mittel, lat: 47.53056, lon: 11.10365,
+           url: https://www.zugspitzland.de/tour/loipe-farchant-west-rot-ronnetsbachrunde}
+        - {name: "Farchant West Blau (Wettersteinblickrunde)", gebiet: farchant, technik: beides, laenge_km: 2.9, schwierigkeit: mittel, lat: 47.53054, lon: 11.10364,
+           url: https://www.zugspitzland.de/tour/loipe-farchant-west-blau-wettersteinblickrunde}
+        - {name: "Farchant Ost Orange (Kuhfluchtrunde)", gebiet: farchant, technik: skating, laenge_km: 1.4, schwierigkeit: leicht, lat: 47.53439, lon: 11.12304,
+           url: https://www.zugspitzland.de/tour/loipe-farchant-ost-orange-kuhfluchtrunde}
+        - {name: "Farchant Ost Blau (große Farchanter Runde)", gebiet: farchant, technik: beides, laenge_km: 5.7, schwierigkeit: mittel, lat: 47.53435, lon: 11.12303,
+           url: https://www.zugspitzland.de/tour/loipe-farchant-ost-blau-grosse-farchanter-runde}
+        - {name: "Oberau Ost Pink (Deublesmoosrunde)", gebiet: oberau, technik: beides, laenge_km: 4.8, lat: 47.55675, lon: 11.14117,
+           url: https://www.zugspitzland.de/tour/loipe-oberau-ost-pink-deublesmoosrunde}
+        - {name: "Oberau Ost Grün (Golfplatzrunde)", gebiet: oberau, technik: beides, laenge_km: 2.8, lat: 47.55641, lon: 11.14071,
+           url: https://www.zugspitzland.de/tour/loipe-oberau-ost-gruen-golfplatzrunde}
+        - {name: "Oberau – Farchant", gebiet: oberau, technik: beides, laenge_km: 8.3, schwierigkeit: leicht, lat: 47.5566, lon: 11.14086,
+           url: https://www.zugspitzland.de/tour/loipe-oberau-farchant}
+        - {name: "Loisachtalloipe ab Oberau", gebiet: oberau, technik: beides, laenge_km: 20.5, schwierigkeit: leicht, lat: 47.55665, lon: 11.14075,
+           url: https://www.zugspitzland.de/tour/loisachtalloipe-ab-oberau}
+        - {name: "Eschenlohe – Oberau", gebiet: eschenlohe, technik: beides, laenge_km: 6.2, lat: 47.59182, lon: 11.1829,
+           url: https://www.zugspitzland.de/tour/loipe-eschenlohe-oberau}
+        - {name: "Loisachtalloipe von Eschenlohe nach Oberau und Farchant", gebiet: eschenlohe, technik: beides, laenge_km: 10.2, schwierigkeit: leicht, lat: 47.59175, lon: 11.1829,
+           url: https://www.zugspitzland.de/tour/loisachtalloipe-von-eschenlohe-nach-oberau-und-farchant}

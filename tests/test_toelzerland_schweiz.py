@@ -25,8 +25,9 @@ def test_p58_seite_status_laenge_schwierigkeit():
     assert daten == {"titel": "Jachental - Loipe", "status_klasse": "closed", "status_text": "Geschlossen",
                      "schwierigkeit": "leicht", "laenge": 27.3}
     r, fetcher = lauf("toelzerland")
-    assert fetcher.abgerufen == ["https://www.toelzer-land.de/a-jachental-loipe"]  # nur die konfigurierte Seite
-    (d,) = r.loipen
+    # nur die konfigurierten Seiten; die vier weiteren Orte prueft test_sueddeutschland.py (P102)
+    assert fetcher.abgerufen == ["https://www.toelzer-land.de" + s["pfad"] for s in quelle("toelzerland")["config"]["seiten"]]
+    d = r.loipen[0]
     assert (d.status, d.laenge_km, d.gebiet_slug) == (Status.GESCHLOSSEN, 27.3, "jachenau")
     assert d.verlauf is None and d.quelle_aktualisiert_at is None  # Verlauf nicht uebernommen, Seite nennt kein Datum
     assert d.status_rohtext == "Geschlossen"
@@ -82,7 +83,8 @@ def test_p70_vier_ortsseiten_als_eigene_quelle():
     assert len(r.loipen) == 171
     assert not [u for d in r.loipen for u in d.unbekannte_begriffe]  # "fahrbar-gut" ist bekannt (normalisierung.py)
     assert len({(d.gebiet_slug, d.source_key) for d in r.loipen}) == len(r.loipen)
-    assert all(d.gebiet_slug in gebiete() for d in r.loipen)
+    bekannt = gebiete()  # einmal lesen, nicht je Loipe
+    assert all(d.gebiet_slug in bekannt for d in r.loipen)
 
 
 @pytest.mark.req("P70", ak=2)

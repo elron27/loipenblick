@@ -56,7 +56,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "hochschwarzwald": 140,  # P51
            "muensingen": 22,  # P53
            "chiemgau-web": 79,  # P57
-           "toelzerland": 1, "myswitzerland-zweitweg": 171,  # P58, P70
+           "toelzerland": 5, "myswitzerland-zweitweg": 171,  # P58, P70
            "kaunertal": 9,  # P54
            "waldsportpark-ebersberg": 2, "tsv-oberpframmern": 2, "chiemsee-alpenland-zellerreit": 1,  # P55
            "pfaffenwinkel": 22,  # P56
@@ -95,7 +95,10 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "oy-mittelberg": 4, "immenstadt-stadt": 10, "westallgaeu": 23, "wintersportbericht-oberallgaeu": 24,
            "ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
            "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
-           "heimenkirch": 1}
+           "heimenkirch": 1,
+           # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg
+           "silberhuette": 10, "letzau": 4, "steinwald": 8, "kaltenbronn": 15, "nusplingen": 11, "tieringen": 1, "bitz": 1, "gerstetten": 5,
+           "landkreis-esslingen": 4, "grainau": 2, "farchant": 11}
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0
