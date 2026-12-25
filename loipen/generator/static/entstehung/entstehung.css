@@ -50,6 +50,6 @@
 .ent>.fine{margin-top:26px;max-width:90ch}
 @media (max-width:1000px){.ent .film,.ent .an{grid-template-columns:minmax(0,1fr)}.ent .side{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}.ent .side ul{grid-row:1/3;grid-column:2}.ent .etappen{grid-template-columns:repeat(3,minmax(0,1fr))}.ent .log>li{grid-template-columns:112px 30px minmax(0,1fr) 200px}.ent .ent-stand{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.ent-wahl button{padding:4px 2px;font-size:15px}.ent .etappen{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.ent .log>li{grid-template-columns:30px minmax(0,1fr);gap:6px 12px}.ent time{grid-column:2;text-align:left}.ent time span{display:inline;margin-left:6px}.ent .log .spur{grid-column:1;grid-row:1/4}.ent .t,.ent .log .ent-karte{grid-column:2}.ent .side,.ent .ctl,.ent .ent-stand{grid-template-columns:minmax(0,1fr)}.ent .side ul{grid-row:auto;grid-column:1}.ent #play{order:2}.ent .bl{columns:1}}
-@media (max-width:360px){.ent-wahl{gap:0}.ent-wahl button{font-size:14px}.ent .ent-zeile .neu{font-size:19px}.ent .bl li{grid-template-columns:9.5em minmax(0,1fr) 2.4em}}
+@media (max-width:360px){.ent-wahl{gap:0;flex-wrap:wrap}.ent-wahl button{flex:1 1 auto;padding:4px 6px;font-size:14px}.ent .ent-zeile .neu{font-size:19px}.ent .bl li{grid-template-columns:9.5em minmax(0,1fr) 2.4em}}
 @keyframes ent-pop{from{r:16px}}.ent .pop{animation:ent-pop .5s ease-out}
 @media (prefers-reduced-motion:reduce){.ent .pop{animation:none}}

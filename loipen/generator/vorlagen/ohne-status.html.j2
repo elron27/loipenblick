@@ -1,0 +1,26 @@
+{% macro loipenwort(n) %}{{ n }} Loipe{{ "n" if n != 1 }}{% endmacro %}
+<div class="wrap spuren thema">
+<div class="skopf">
+<div>
+{{ krumen_html }}
+<h1>{{ loipenwort(o.anzahl) }} ohne Status</h1>
+<p class="lead">In {{ o.gebiete }} Gebiet{{ "en" if o.gebiete != 1 }} kennen wir Loipen, haben aber keine Quelle, die uns sagt, ob gespurt ist.{% if o.groesstes %} So verlaufen sie.{% endif %}</p>
+</div>
+{% if o.groesstes %}{% set b = o.groesstes.bild %}
+<figure><a href="{{ o.groesstes.pfad }}" aria-label="{{ o.groesstes.name }}"><svg viewBox="0 0 {{ b.breite }} {{ b.hoehe + 20 }}" aria-hidden="true"><path d="{{ b.d }}"/><path class="mass" d="M14 {{ b.hoehe + 14 }}h{{ b.km }}"/></svg></a>
+<figcaption>{{ o.groesstes.name }}{% if o.groesstes.km %}, {{ o.groesstes.km }} km{% endif %}. Der kurze Strich misst einen Kilometer.</figcaption></figure>
+{% endif %}
+</div>
+{% for land in o.laender %}
+<div class="skap"><h2>{{ land.name }}</h2><span>{{ land.anzahl }} Gebiet{{ "e" if land.anzahl != 1 }}, {{ land.km }} km</span></div>
+{% if land.bilder %}<ul class="sfeld">
+{% for e in land.bilder %}<li><a href="{{ e.pfad }}"><svg viewBox="0 0 {{ e.bild.breite }} {{ e.bild.hoehe + 14 }}" aria-hidden="true"><path d="{{ e.bild.d }}"/><path class="mass" d="M10 {{ e.bild.hoehe + 6 }}h{{ e.bild.km }}"/></svg><span class="n">{{ e.name }}</span><span class="d">{{ e.km ~ " km" if e.km else "Länge unbekannt" }}</span></a></li>
+{% endfor %}</ul>{% endif %}
+{% if land.zeilen %}<ul class="orte">
+{% for e in land.zeilen %}<li><a href="{{ e.pfad }}"><span class="t"><span class="n">{{ e.name }}</span><span class="d">{{ e.region }}{% if e.loipen > 1 %} · {{ loipenwort(e.loipen) }}{% endif %}</span></span><span class="wert">{{ e.km ~ " km" if e.km else "–" }}</span></a></li>
+{% endfor %}</ul>{% endif %}
+{% endfor %}
+<h2>Quellen</h2>
+<p class="fine">{% for q in o.quellen %}{% if q.url %}<a href="{{ q.url }}" rel="noopener">{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p class="fine">Sobald eine Quelle den Zustand einer Loipe meldet, steht sie wieder in der normalen Liste.</p>
+</div>

@@ -7,6 +7,7 @@ Am 25.12. war keine Loipe im Allgaeu gespurt; fuer andere Zustaende ersetzt der 
 from copy import deepcopy
 from datetime import UTC, date, datetime
 from functools import lru_cache
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -14,6 +15,7 @@ import pytest
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
 from loipen.adapters.allgaeu_gemeinden import ALLGAEU_SEITEN, _seitenzustand
+from loipen.adapters.gemeindeseiten import Bericht, GemeindeseitenAdapter, Zeile
 from loipen.details import gepflegte_stammdaten
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.gleiche import lade as lade_gleiche
@@ -26,7 +28,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 OFFEN, ENG, ZU, FRAGLICH = Status.OFFEN, Status.EINGESCHRAENKT, Status.GESCHLOSSEN, Status.UNBEKANNT
 BERICHTE = {"kaufbeuren": 16, "stoettwang": 3, "oberguenzburg": 5, "eggenthal": 5, "nesselwang": 3, "wildpoldsried": 5,
             "dietmannsried": 7, "oy-mittelberg": 4, "immenstadt-stadt": 10, "westallgaeu": 23,
-            "wintersportbericht-oberallgaeu": 24}
+            "wintersportbericht-oberallgaeu": 36}
 STAMMDATEN = {"ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
               "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
               "heimenkirch": 1}
@@ -264,7 +266,7 @@ def test_p98_stammdaten_ohne_abruf_und_ohne_zustand():
 @pytest.mark.req("P98", ak=3)
 def test_p98_allgaeu_hat_alle_vier_regionen_und_wetterstationen():
     alle = [d for k in (*BERICHTE, *STAMMDATEN) for d in lauf(k).loipen]
-    assert len(alle) == 176
+    assert len(alle) == 188
     neu = {d.gebiet_slug for d in alle}
     assert {_gebiete()[g]["region"] for g in neu} == {"ostallgaeu", "oberallgaeu", "unterallgaeu", "westallgaeu"}
     assert all(_gebiete()[g]["wetterstation"]["id"] for g in neu)
@@ -287,7 +289,7 @@ def test_p95_bis_p98_keine_loipe_verdeckt_eine_andere():
         ("Dorfloipe Missen", "Dorfloipe Missen"), ("Stixner Loipe", "Stixner-Loipe"), ("Trettenbachloipe", "Trettenbach-Loipe"),
         ("Tuffenmoosrunde", "Tuffenmoosrunde"), ("Thaler-Höhe Loipe", "Thaler-Höhe-Loipe"),
         ("Hochmoorrunde Oberjoch", "Hochmoorrunde Oberjoch"), ("Emmereiser Moos Loipe", "Emmereiser Moosloipe"),
-        ("Moosloipe", "Moosloipe Burgberg")}
+        ("Moosloipe", "Moosloipe Burgberg"), ("Öschloipe", "Eschloipe")}
     # Rang 4 ueberall: sonst stuft P22 AK 3 die uebrigen Loipen im gemeinsamen Gebiet zurueck
     assert {quelle(k)["rang"] for k in (*BERICHTE, *STAMMDATEN)} == {quelle("loipenportal")["rang"]} == {4}
 
@@ -361,7 +363,8 @@ def test_p99_wintersportbericht_meldet_sieben_orte_ohne_schnittstelle():
     je_ort = {}
     for d in e.loipen:
         je_ort[d.gebiet_slug] = je_ort.get(d.gebiet_slug, 0) + 1
-    assert je_ort == {"missen-wilhams": 5, "bad-hindelang": 6, "rettenberg": 1, "burgberg": 1, "oberstaufen": 7, "blaichach": 3, "sonthofen": 1}
+    assert je_ort == {"missen-wilhams": 5, "bad-hindelang": 6, "rettenberg": 5, "burgberg": 4, "oberstaufen": 7,
+                      "blaichach": 3, "sonthofen": 6}
     n = nach_key(e)
     assert {d.status for d in e.loipen} == {ZU}
     # die Beschreibung enthaelt Anfuehrungszeichen, die das JSON beim Lesen zerbrechen koennten
@@ -397,8 +400,27 @@ def test_p99_von_hand_zugeordnete_paare_stehen_so_in_den_quellen():
     key = "wintersportbericht-oberallgaeu"
     regeln = [r for r in lade_gleiche(CONFIG_DIR)["gleich"] if key in r]
     namen = {(d.gebiet_slug, d.name) for d in lauf(key).loipen}
-    assert len(regeln) == 2 and all((r["gebiet"], r[key]) in namen for r in regeln)
-    assert regeln[0]["bad-hindelang"] in {d.name for d in lauf("bad-hindelang").loipen}
+    assert len(regeln) == 3 and all((r["gebiet"], r[key]) in namen for r in regeln)
+    for r in regeln:
+        andere = next(k for k in r if k not in ("gebiet", "beleg", key))
+        assert andere == "loipenportal" or r[andere] in {d.name for d in lauf(andere).loipen}
+
+
+@pytest.mark.req("P99", ak=5)
+def test_p99_ein_eintrag_fuer_zwei_loipen():
+    n = nach_key(lauf("wintersportbericht-oberallgaeu"))
+    for name in ("Große Loipe Hinang", "Kleine Loipe Hinang", "Große Loipe Winkel", "Kleine Loipe Winkel"):
+        d = next(d for d in n.values() if d.name == name)
+        assert (d.gebiet_slug, d.status, d.laenge_km) == ("sonthofen", ZU, None)  # 1,6 und 3,4 km gelten fuer beide zusammen
+        assert d.quelle_aktualisiert_at.date() == date(2026, 3, 23)
+    assert not any("und große" in d.name for d in n.values())
+
+
+@pytest.mark.req("P99", ak=5)
+def test_p99_umbenannter_eintrag_zum_aufteilen_gibt_warnung():
+    lies = GemeindeseitenAdapter(lambda s, url: Bericht([Zeile("Loipen Hinang", "geschlossen")]))
+    config = {"seiten": ["/a"], "default_gebiet": "sonthofen", "aufteilen": {"Kleine und große Loipe Hinang": ["Große Loipe Hinang", "Kleine Loipe Hinang"]}}
+    assert any("Kleine und große Loipe Hinang" in w for w in lies.run("https://x.invalid", config, SimpleNamespace(get=lambda url: "<html></html>")).warnungen)
 
 
 @pytest.mark.req("P99", ak=3)
@@ -406,5 +428,8 @@ def test_p99_kurze_nachtrunde_ist_nicht_die_grosse_loipe():
     def paar(name: str, km: float | None) -> dict:
         return finde_dubletten([Eintrag(1, "Emmereiser Moos Loipe", "a", 4, "rettenberg", "Rettenberg", 47.5903, 10.3243, "oberallgaeu", 9.0),
                                 Eintrag(2, name, "b", 4, "rettenberg", "Rettenberg", 47.5905, 10.3246, "oberallgaeu", km)])
+    # "Nachtloipe" heisst in vielen Orten eine
+    assert not finde_dubletten([Eintrag(1, "Nachtloipe Bad Hindelang", "a", 4, "bad-hindelang", "Bad Hindelang", None, None, "oberallgaeu", 1.0),
+                                Eintrag(2, "Nachtloipe", "b", 4, "burgberg", "Burgberg", 47.538, 10.279, "oberallgaeu", 1.5)])
     assert paar("Nachtloipe Emmereiser Moos", 2.0) == {}
     assert paar("Nachtloipe Emmereiser Moos", 8.0) == paar("Nachtloipe Emmereiser Moos", None) == paar("Emmereiser Moosloipe", 2.0) == {2: 1}

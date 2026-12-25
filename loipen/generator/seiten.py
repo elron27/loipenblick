@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 from markupsafe import Markup
 
 from loipen.details import MERKMALE
-from loipen.generator import ansicht
+from loipen.generator import ansicht, ohnestatus
 from loipen.generator.entstehung import baue_entstehung
 from loipen.generator.themen import DIENST, baue_themen
 
@@ -47,7 +47,8 @@ STAND_DATEI = ".seiten-stand.json"  # versteckt: wird nicht hochgeladen (upload.
 # Ordner und Dateien der App: ein Gebiet mit diesem Namen bekommt die Endung "-loipen"
 RESERVIERT = {"daten", "strecken", "statistik", "vendor", "abo", "zaehler", "gebiete", "loipen", "karte",
               "heute", "meine", "abdeckung", "index", "sitemap", "robots", "impressum", "datenschutz",
-              "hinweise", "404", "themen", "entdecken", "entstehung", "bilder", "region", "icon", "app", "sw", "manifest", "well-known"}
+              "hinweise", "404", "themen", "entdecken", "entstehung", "ohne-status", "bilder", "region",
+              "icon", "app", "sw", "manifest", "well-known"}
 
 # B17 AK 5: KI-Crawler, die fuer Training sammeln. Die Quellen haben uns das Anzeigen erlaubt, nicht das
 # Weitergeben an Trainingsdaten. Such-Bots (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) bleiben erlaubt.
@@ -169,6 +170,15 @@ def merkmale(l: dict) -> list[str]:
     return [MERKMALE.get(m, m) for m in d.get("merkmale") or []]
 
 
+def _wort(l: dict) -> str:
+    return "Ohne Status" if l.get("ohne_status") else WORT.get(l["status"], l["status"])
+
+
+def _mit_status(loipen: list[dict]) -> list[dict]:
+    """P103 AK 2: Loipen ohne Status zaehlen in "x von y offen" nicht mit."""
+    return [l for l in loipen if not l.get("ohne_status")]
+
+
 def _gebiet_satz(g: dict, region: dict) -> str:
     """Kurzer eigener Absatz je Gebiet aus vorhandenen Daten (kein Fuelltext)."""
     loipen = g["loipen"]
@@ -231,7 +241,7 @@ def _regionsseite(r: dict, g_pfad: dict, l_pfad: dict, basis: str | None) -> dic
         return None
     rang = {"offen": 0, "eingeschraenkt": 1, "unbekannt": 2, "geschlossen": 3}
     alle = [(g, l) for g in gebiete for l in g["loipen"]]
-    alle.sort(key=lambda gl: (rang.get(gl[1]["status"], 9), gl[1]["name"]))
+    alle.sort(key=lambda gl: (bool(gl[1].get("ohne_status")), rang.get(gl[1]["status"], 9), gl[1]["name"]))
     offen = sum(1 for _, l in alle if l["status"] in ("offen", "eingeschraenkt"))
     quellen: list[dict] = []
     for _, l in alle:
@@ -249,11 +259,12 @@ def _regionsseite(r: dict, g_pfad: dict, l_pfad: dict, basis: str | None) -> dic
                          "und Quelle. Täglich aktualisiert."),
         "werte": {
             "region": region, "land": LAND.get(region["land"], region["land"]), "offen": offen, "anzahl": len(alle),
+            "gezaehlt": len(_mit_status([l for _, l in alle])),
             "stand": _datum(max(staende)) if staende else None, "quellen": quellen,
             "gebiete": [{"name": g["name"], "pfad": g_pfad[g["slug"]], "loipen": len(g["loipen"]),
                          "offen": sum(1 for l in g["loipen"] if l["status"] in ("offen", "eingeschraenkt")),
                          "km": _zahl(sum(l["laenge_km"] for l in g["loipen"] if l.get("laenge_km")), 0)} for g in gebiete],
-            "loipen": [{"l": l, "gebiet": g["name"], "pfad": l_pfad[l["id"]], "wort": WORT.get(l["status"], l["status"]),
+            "loipen": [{"l": l, "gebiet": g["name"], "pfad": l_pfad[l["id"]], "wort": _wort(l),
                         "technik": TECHNIK.get(l.get("technik")), "km": _zahl(l.get("laenge_km"))} for g, l in alle],
         },
         "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"),
@@ -296,6 +307,17 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
     themen = baue_themen(daten, schneetage, landschaften, heute)
     themen_links = [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()]
     entstehung = baue_entstehung(daten, *(entstehung_quellen or ({}, [])), g_pfad)
+    ohne = ohnestatus.baue(daten, g_pfad)
+    if ohne:
+        seiten.append({
+            "pfad": "ohne-status/", "vorlage": "ohne-status.html.j2", "index": True,
+            "titel": "Loipen ohne Status: Verlauf und Länge | Loipenblick", "h1": "Loipen ohne Status",
+            "beschreibung": (f"{ohne['anzahl']} Loipen in {ohne['gebiete']} Gebieten, zu denen keine Quelle den Zustand "
+                             "meldet: wie sie verlaufen und wie lang sie sind."),
+            "werte": {"o": ohne},
+            "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/"),
+                                                   ("Loipen ohne Status", "ohne-status/")]),) if x],
+        })
     if themen:
         seiten.append({
             "pfad": "entdecken/", "vorlage": "entdecken.html.j2", "index": True,
@@ -303,7 +325,7 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
             "beschreibung": ("Schneesichere Loipen, Flutlicht am Abend, Langlaufen mit Hund, kostenlose Parkplätze und "
                              "offene Loipen Land für Land. Jeden Tag neu ausgewertet."),
             "werte": {"entstehung": bool(entstehung), "themen": [t for t in themen.values() if not t["land"]],
-                      "laender": [t for t in themen.values() if t["land"]]},
+                      "laender": [t for t in themen.values() if t["land"]], "ohne": ohne},
             "jsonld": [x for x in (_krumen(basis, [("Loipenblick", ""), ("Entdecken", "entdecken/")]),) if x],
         })
     if entstehung:  # B17 AK 15
@@ -359,8 +381,10 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                 continue
             gp = g_pfad[g["slug"]]
             loipen = sorted(g["loipen"], key=lambda l: (
-                {"offen": 0, "eingeschraenkt": 1, "unbekannt": 2, "geschlossen": 3}.get(l["status"], 9), l["name"]))
+                bool(l.get("ohne_status")), {"offen": 0, "eingeschraenkt": 1, "unbekannt": 2, "geschlossen": 3}.get(l["status"], 9), l["name"]))
+            gezaehlt = len(_mit_status(loipen))
             offen = sum(1 for l in loipen if l["status"] in ("offen", "eingeschraenkt"))
+            wieviele = f"{len(loipen)} Loipe{'n' if len(loipen) != 1 else ''}"
             quellen = []
             for l in loipen:  # B17 AK 8 / B31: jede Quelle mit Link
                 q = l["quelle"]
@@ -369,15 +393,18 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
             staende = [l["quelle_stand"] for l in loipen if l.get("quelle_stand")]
             seiten.append({
                 "pfad": gp, "vorlage": "gebiet.html.j2", "index": not g.get("nur_test"),
-                "titel": f"Loipenbericht {g['name']} heute: {offen} von {len(loipen)} offen | Loipenblick",
+                "titel": (f"Loipenbericht {g['name']} heute: {offen} von {gezaehlt} offen | Loipenblick" if gezaehlt
+                          else f"Loipen in {g['name']}: Verlauf und Länge | Loipenblick"),
                 "h1": f"Loipen in {g['name']}",
                 "beschreibung": (f"{len(loipen)} Loipen in {g['name']} ({region['name']}): welche offen sind, "
-                                 "Länge, Technik, Parken und Loipengebühr. Täglich aktualisiert, mit Quelle."),
+                                 "Länge, Technik, Parken und Loipengebühr. Täglich aktualisiert, mit Quelle." if gezaehlt
+                                 else f"{wieviele} in {g['name']} ({region['name']}): Verlauf, Länge und Anreise. "
+                                      "Den Zustand meldet dort keine unserer Quellen."),
                 "werte": {
                     "g": g, "region": region, "land": LAND.get(region["land"], region["land"]),
-                    "satz": _gebiet_satz(g, region), "offen": offen, "app": f"#/gebiet/{g['slug']}",
+                    "satz": _gebiet_satz(g, region), "offen": offen, "gezaehlt": gezaehlt, "app": f"#/gebiet/{g['slug']}",
                     "stand": _datum(max(staende)) if staende else None,
-                    "loipen": [{"l": l, "pfad": l_pfad[l["id"]], "wort": WORT.get(l["status"], l["status"]),
+                    "loipen": [{"l": l, "pfad": l_pfad[l["id"]], "wort": _wort(l),
                                 "technik": TECHNIK.get(l.get("technik")), "km": _zahl(l.get("laenge_km"))}
                                for l in loipen],
                     "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
@@ -404,7 +431,7 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                                      + f". Täglich aktualisierter Zustand laut {l['quelle']['name']}, "
                                        "dazu Parken und Strecke."),
                     "werte": {
-                        "l": l, "g": g, "gpfad": gp, "region": region, "wort": WORT.get(l["status"], l["status"]),
+                        "l": l, "g": g, "gpfad": gp, "region": region, "wort": _wort(l),
                         "app": f"#/loipe/{l['id']}",
                         "symbol": ansicht.SYMBOL.get(l["status"], ""), "kacheln": ansicht.kacheln(l), "gebuehr": ansicht.gebuehr_info(g),
                         "status_quelle": WORT.get(l.get("status_laut_quelle"), ""), "hinweis": ansicht.hinweis(l),
@@ -412,7 +439,7 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                         "quelle_stand": ansicht.quelle_stand(l),
                         "navi": lambda lat, lon: f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}",
                         "geschwister": [{"name": x["name"], "pfad": l_pfad[x["id"]],
-                                         "wort": WORT.get(x["status"], x["status"]), "status": x["status"]}
+                                         "wort": _wort(x), "status": x["status"]}
                                         for x in loipen if x["id"] != l["id"]][:12],
                         "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
                                      if n in alle_gebiete and alle_gebiete[n]["loipen"]],

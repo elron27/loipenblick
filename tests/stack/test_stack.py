@@ -92,7 +92,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "finsterwald": 1, "evolene": 1, "grimmialp": 1, "taesch": 1, "lech": 1, "gnadenalm": 3,
            # P95-P99 (25.12.2026): Allgaeu, elf Loipenberichte und 15 Stammdaten-Quellen ohne Bericht
            "kaufbeuren": 16, "stoettwang": 3, "oberguenzburg": 5, "eggenthal": 5, "nesselwang": 3, "wildpoldsried": 5, "dietmannsried": 7,
-           "oy-mittelberg": 4, "immenstadt-stadt": 10, "westallgaeu": 23, "wintersportbericht-oberallgaeu": 24,
+           "oy-mittelberg": 4, "immenstadt-stadt": 10, "westallgaeu": 23, "wintersportbericht-oberallgaeu": 36,
            "ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
            "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
            "heimenkirch": 1,
@@ -187,7 +187,8 @@ def test_start_lauf_holt_alle_quellen_und_erzeugt_die_seite():
         assert quellen[key]["status"] in ("ok", "warnung"), quellen[key]
     # D15: Hauswies-Runde (Bayrischzell/Fischbachau), Bayrischzell und Kitzbuehel auch bei tirol.at: einmal gezaehlt
     assert index["dubletten"] >= 50
-    assert index["kennzahlen"]["loipen"] == sum(QUELLEN.values()) - AUSGEBLENDET - index["dubletten"]
+    kz = index["kennzahlen"]  # P103: Loipen ohne Status zaehlen getrennt
+    assert kz["loipen"] + kz["ohne_status"] == sum(QUELLEN.values()) - AUSGEBLENDET - index["dubletten"]
     for region in index["regionen"]:
         daten = http_json(f"{VORSCHAU}/{region['datei']}")
         assert daten["gebiete"], region["slug"]
@@ -284,7 +285,8 @@ def test_neustart_und_update_behalten_die_daten():
     assert nachher["loipen"] == vorher["loipen"]  # keine doppelten Loipen nach dem Neustart
     assert nachher["zustaende"] >= vorher["zustaende"]
     index = http_json(f"{VORSCHAU}/daten.json")
-    assert index["kennzahlen"]["loipen"] == sum(QUELLEN.values()) - AUSGEBLENDET - index["dubletten"]
+    kz = index["kennzahlen"]  # P103: Loipen ohne Status zaehlen getrennt
+    assert kz["loipen"] + kz["ohne_status"] == sum(QUELLEN.values()) - AUSGEBLENDET - index["dubletten"]
 
 
 def test_bildschirmfotos_der_vorschau():
