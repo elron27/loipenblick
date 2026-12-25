@@ -98,7 +98,8 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "heimenkirch": 1,
            # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg
            "silberhuette": 10, "letzau": 4, "steinwald": 8, "kaltenbronn": 15, "nusplingen": 11, "tieringen": 1, "bitz": 1, "gerstetten": 5,
-           "landkreis-esslingen": 4, "grainau": 2, "farchant": 11}
+           "landkreis-esslingen": 4, "grainau": 2, "farchant": 11,
+           "altenberg-portal": 23}  # Altenberg (25.12.2026): nur_test
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0

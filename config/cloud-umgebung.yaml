@@ -186,3 +186,5 @@ hosts:
   - www.landkreis-esslingen.de
   - www.grainau.de
   - www.farchant.de
+  # Altenberg (25.12.2026): nur zum Nachsehen der Stammdaten, der Worker ruft diese Seite nicht ab
+  - www.wintersport-im-erzgebirge.de
