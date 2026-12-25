@@ -598,7 +598,7 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .orte{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
 .orte a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;height:100%}
 .orte a.mit{display:grid;grid-template-columns:minmax(0,1fr) 28% 108px}
-.orte .t{min-width:0;overflow-wrap:anywhere}.orte .n{display:block;font-weight:650}.orte a:hover .n{color:var(--cy)}
+.orte .t{min-width:0;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12 5 5}.orte .n{display:block;font-weight:650}.orte a:hover .n{color:var(--cy)}
 .orte .d,.kach .d,.mehrwege .d{display:block;color:var(--mute);font-size:14px;line-height:1.35}
 .orte .wert{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.orte .wert .d{font-weight:400}.orte a:not(.mit) .wert{flex:none;max-width:48%}
 .bk{position:relative;height:10px;border-radius:9px;background:var(--bg2)}

@@ -110,14 +110,14 @@ def test_b17_adressen_bleiben_gleich_und_nur_aenderungen_gehen_hoch(live, tmp_pa
     karte1 = (site / "sitemap.xml").read_text(encoding="utf-8")
     ziel = OrdnerZiel(tmp_path / "server")
     lade_hoch(site, ziel)
-    # zweiter Lauf eine Woche spaeter mit denselben Daten: gleiche Adressen, gleiches lastmod, nichts Neues
-    # (gleicher Wochentag, weil die Nachtloipen den Flutlichtplan von heute zeigen)
-    generator.erzeuge(session, site, JETZT + timedelta(days=7), rechtliches=RECHT, oeffentlich=True, basis_url=BASIS)
+    # zweiter Lauf am naechsten Tag mit denselben Daten: gleiche Adressen, gleiches lastmod, nichts Neues. Nur die
+    # Themenseiten und Entdecken duerfen sich aendern: Dort steht, an wie vielen Orten heute Flutlicht brennt.
+    generator.erzeuge(session, site, JETZT + timedelta(days=1), rechtliches=RECHT, oeffentlich=True, basis_url=BASIS)
     karte2 = (site / "sitemap.xml").read_text(encoding="utf-8")
-    weg = lambda k: re.sub(r"<url><loc>https://loipen-blick.de/</loc><lastmod>[^<]+</lastmod></url>", "", k)  # noqa: E731
+    weg = lambda k: re.sub(r"<url><loc>https://loipen-blick.de/(entdecken/|themen/[a-z-]+/)?</loc><lastmod>[^<]+</lastmod></url>", "", k)  # noqa: E731
     assert weg(karte1) == weg(karte2)  # AK 3: lastmod nur bei echter Aenderung
     erg = lade_hoch(site, ziel)
-    assert not [r for r in erg.hochgeladen if r.endswith("/index.html")]  # AK 9
+    assert not [r for r in erg.hochgeladen if r.endswith("/index.html") and not r.startswith(("entdecken/", "themen/"))]  # AK 9
     # AK 7: Seite einer entfallenen Loipe verschwindet auf dem Server, .htaccess leitet auf das Gebiet weiter
     stand = json.loads((site / seiten.STAND_DATEI).read_text(encoding="utf-8"))
     loipe = next(p for p in stand if p.count("/") == 2)

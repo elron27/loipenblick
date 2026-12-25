@@ -120,7 +120,7 @@ def test_statische_seiten_ohne_ueberlappung(browser, basis, breite):  # noqa: F8
     # das Gebiet mit den meisten Loipen, davon die Loipe mit dem laengsten Namen
     gebiet = max(gebiete, key=lambda g: len(list(g.glob("*/index.html"))))
     loipe = max(gebiet.glob("*/index.html"), key=lambda p: len(p.parent.name)).parent
-    pfade = [f"{gebiet.name}/", f"{gebiet.name}/{loipe.name}/", "gebiete/", "hinweise.html", "impressum.html", "datenschutz.html"]
+    pfade = [f"{gebiet.name}/", f"{gebiet.name}/{loipe.name}/", "gebiete/", "entdecken/", "hinweise.html", "impressum.html", "datenschutz.html"]
     pfade += [f"themen/{p.parent.name}/" for p in sorted(ordner.glob("themen/*/index.html"))]
     ctx, page = _oeffne(browser, breite)
     # Die Seiten haben eine feste Basisadresse; CSS und Skripte sollen trotzdem vom Testserver kommen

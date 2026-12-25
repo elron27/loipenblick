@@ -278,21 +278,21 @@ def erzeuge(
     fehlerhafte = 0
     heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date()
     for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage, landschaften, heute):
-        krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
-        if s["vorlage"] == "gebiet.html.j2":
-            krumen.append((s["werte"]["g"]["name"], s["pfad"]))
-        elif s["vorlage"] == "region.html.j2":
-            krumen.append((s["werte"]["region"]["name"], s["pfad"]))
-        elif s["vorlage"] == "thema.html.j2":
-            krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["werte"]["t"]["name"], s["pfad"])]
-        elif s["vorlage"] == "entdecken.html.j2":
-            krumen = [krumen[0], (s["h1"], s["pfad"])]
-        elif s["vorlage"] == "loipe.html.j2":
-            krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
-        else:
-            krumen = krumen[:1] + [("Alle Gebiete", s["pfad"])]
-        krumen_html = Markup(env.get_template("_krumen.html.j2").render(krumen=krumen))
         try:
+            krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
+            if s["vorlage"] == "gebiet.html.j2":
+                krumen.append((s["werte"]["g"]["name"], s["pfad"]))
+            elif s["vorlage"] == "region.html.j2":
+                krumen.append((s["werte"]["region"]["name"], s["pfad"]))
+            elif s["vorlage"] == "thema.html.j2":
+                krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["werte"]["t"]["name"], s["pfad"])]
+            elif s["vorlage"] == "entdecken.html.j2":
+                krumen = [krumen[0], (s["h1"], s["pfad"])]
+            elif s["vorlage"] == "loipe.html.j2":
+                krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
+            else:
+                krumen = krumen[:1] + [("Alle Gebiete", s["pfad"])]
+            krumen_html = Markup(env.get_template("_krumen.html.j2").render(krumen=krumen))
             inhalt = Markup(env.get_template(s["vorlage"]).render(krumen_html=krumen_html, **s["werte"]))
         except Exception:  # B34: eine kaputte Einzelseite darf weder den Lauf noch die Startseite verhindern
             fehlerhafte += 1
