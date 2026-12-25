@@ -12,7 +12,7 @@ acceptance-criteria:
   - "Innsbruck: alle Langlaufloipen des Wintersportberichts mit Ort, Gebiet, Technik, Status und dem Stand der Meldung; was ein Status-Symbol heißt, kommt aus der Legende derselben Seite (offen, geschlossen, in Vorbereitung = geschlossen, offen nicht frisch präpariert = eingeschränkt)."
   - "Hall-Wattens und Silberregion Karwendel: alle Loipen der Langlaufseite mit Status, Länge, Schwierigkeit, Startpunkt und Lage; Testeinträge der Quelle fallen weg, vertauschte Breite und Länge werden korrigiert."
   - Ein unbekanntes Status-Symbol oder Statuswort ergibt Status unbekannt mit Rohtext, eine leere oder umgebaute Seite eine Warnung statt einer leeren Meldung ohne Hinweis.
-  - "Hall-Wattens und Silberregion Karwendel tragen erlaubnis nur_test, Innsbruck ausstehend (öffentlich mit Quellenhinweis, Stefan 25.12.2026); alle drei haben Rang 4 und querpruefung: true; tirol.at bleibt führend, ihre Geschlossen-Meldungen dienen nur der Plausibilitätsprüfung und treffen die gleichnamige Loipe, nicht eine nummerierte Nachbarloipe. Innsbruck trägt die P17-Ausnahme mit Begründung; Stubai und Wipptal sind nicht konfiguriert."
+  - "Alle drei Quellen tragen erlaubnis ausstehend (öffentlich mit Quellenhinweis, Innsbruck seit 25.12.2026, Stefan); alle drei haben Rang 4 und querpruefung: true; tirol.at bleibt führend, ihre Geschlossen-Meldungen dienen nur der Plausibilitätsprüfung und treffen die gleichnamige Loipe, nicht eine nummerierte Nachbarloipe. Innsbruck trägt die P17-Ausnahme mit Begründung; Stubai und Wipptal sind nicht konfiguriert."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:
