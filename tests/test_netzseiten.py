@@ -1,4 +1,4 @@
-"""P92 bis P94: Betreiberseiten mit einem Zustand je Loipennetz (nur Testversion), P82 Böhmerwald.
+"""P92 bis P94: Betreiberseiten mit einem Zustand je Loipennetz (öffentlich mit Quellenhinweis), P82 Böhmerwald.
 
 Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 24.12.2026 unter tests/fixtures/<quelle>/2026-12-24.
 Fuer Zustaende, die am 24.12. nicht vorkamen, ersetzt der Test Woerter im Schnappschuss. Mock: keiner.
@@ -76,12 +76,12 @@ def eine(key: str, *args, **kw):
 @pytest.mark.req("P92", ak=3)
 @pytest.mark.req("P93", ak=3)
 @pytest.mark.req("P94", ak=3)
-def test_p92_bis_p94_nur_test_mit_belegpflicht_und_demselben_namen_wie_das_osm_netz():
+def test_p92_bis_p94_oeffentlich_mit_quellenhinweis_und_belegpflicht_und_demselben_namen_wie_das_osm_netz():
     osm = {l["gebiet"]: l["name"] for l in quelle("osm-lage-alpen")["config"]["loipen"]}
     assert {quelle(k)["adapter"] for k in QUELLEN} == set(NETZSEITEN) <= set(ADAPTERS)
     for key, anzahl in QUELLEN.items():
         q, e = quelle(key), lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen)
         assert q["rang"] < quelle("osm-lage-alpen")["rang"]
         for d in e.loipen:
