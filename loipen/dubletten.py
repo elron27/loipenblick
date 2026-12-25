@@ -68,6 +68,8 @@ def _ohne_loipe(t: str) -> str:
     return t
 
 
+ALLERWELTSNAMEN = {"orts", "dorf", "moos", "verbindungs"}  # Ortsloipe, Dorfloipe, Moosloipe, Verbindungsloipe
+
 NAMEN_MERKEN = 20_000  # reichlich fuer alle Loipennamen, aber nicht unbegrenzt
 
 
@@ -162,8 +164,9 @@ def gleich(a: Eintrag, b: Eintrag) -> bool:
         # P64: ein Zubringer oder eine Verbindung ist nicht die Loipe, zu der sie fuehrt ("Zubringer Alter Hagen", "Alter Hagen")
         if any(any(w.startswith(art) for w in wa) != any(w.startswith(art) for w in wb) for art in ("zubringer", "verbindung")):
             return False
-        # P87: "Ortsloipe" heisst in jedem Ort eine; ohne Koordinate sind zwei in verschiedenen Gebieten nicht dieselbe
-        if a.gebiet != b.gebiet and wa == wb == {"orts"}:
+        # P87, P98: "Ortsloipe" oder "Moosloipe" heisst in vielen Orten eine; ohne Koordinate sind zwei in verschiedenen
+        # Gebieten nicht dieselbe
+        if a.gebiet != b.gebiet and wa == wb and wa <= ALLERWELTSNAMEN:
             return False
         # ein einzelnes gemeinsames Wort reicht nicht ("Waldloipe" ist nicht "Waldloipe Alpenbad")
         # 11.12.2026: "Runde" ist ein Allerweltswort ("Grasse-Runde" = "Grasse", kaunertal.com und tirol.at)

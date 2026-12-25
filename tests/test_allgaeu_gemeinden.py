@@ -1,0 +1,279 @@
+"""P95 bis P98: Allgaeu vollstaendig, Vereins- und Gemeindeseiten mit Loipenbericht und Stammdaten ohne Bericht (nur Testversion).
+
+Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 25.12.2026 unter tests/fixtures/<quelle>/2026-12-25.
+Am 25.12. war keine Loipe im Allgaeu gespurt; fuer andere Zustaende ersetzt der Test ein Wort oder Bild im Schnappschuss.
+"""
+
+from copy import deepcopy
+from datetime import date, datetime
+from functools import lru_cache
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from loipen.ablauf import wende_beleg_pflicht_an
+from loipen.adapters import ADAPTERS
+from loipen.adapters.allgaeu_gemeinden import ALLGAEU_SEITEN, _seitenzustand
+from loipen.details import gepflegte_stammdaten
+from loipen.dubletten import Eintrag, finde_dubletten
+from loipen.konfig import CONFIG_DIR, lade_yaml
+from loipen.models import Schwierigkeit, Status, Technik
+from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
+
+BERLIN = ZoneInfo("Europe/Berlin")
+OFFEN, ENG, ZU, FRAGLICH = Status.OFFEN, Status.EINGESCHRAENKT, Status.GESCHLOSSEN, Status.UNBEKANNT
+BERICHTE = {"kaufbeuren": 16, "stoettwang": 3, "oberguenzburg": 5, "eggenthal": 5, "nesselwang": 3, "wildpoldsried": 5,
+            "dietmannsried": 7, "oy-mittelberg": 4, "immenstadt-stadt": 3, "westallgaeu": 23}
+STAMMDATEN = {"ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
+              "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
+              "heimenkirch": 1}
+
+
+@lru_cache
+def _quellen() -> dict:
+    return {q["key"]: q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
+
+
+@lru_cache
+def _gebiete() -> dict:
+    return {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+
+
+def quelle(key: str) -> dict:
+    return deepcopy(_quellen()[key])
+
+
+def fetcher(key: str, ersetze: dict | None = None) -> FixtureFetcher:
+    return FixtureFetcher(key, quelle(key)["base_url"], ersetze=ersetze, seiten=SEITEN_QUELLEN.get(key))
+
+
+def lauf(key: str, ersetze: dict | None = None):
+    q = quelle(key)
+    return ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], fetcher(key, ersetze))
+
+
+def pfad(key: str, nr: int = 0) -> str:
+    seite = quelle(key)["config"]["seiten"][nr]
+    return (seite if isinstance(seite, str) else seite["pfad"]).strip("/")
+
+
+def geaendert(key: str, alt: str, neu: str, anzahl: int = 1, nr: int = 0):
+    """Lauf mit einem Schnappschuss, in dem `alt` durch `neu` ersetzt ist."""
+    html = fetcher(key).get(quelle(key)["base_url"] + "/" + pfad(key, nr))
+    assert alt in html, (key, alt)
+    return lauf(key, {pfad(key, nr): html.replace(alt, neu, anzahl)})
+
+
+def nach_key(e) -> dict:
+    return {d.source_key: d for d in e.loipen}
+
+
+@pytest.mark.req("P95", ak=4)
+@pytest.mark.req("P96", ak=4)
+@pytest.mark.req("P97", ak=3)
+def test_p95_bis_p97_alle_quellen_nur_test_mit_belegpflicht_und_eigenem_gebiet():
+    assert set(ALLGAEU_SEITEN) == {quelle(k)["adapter"] for k in BERICHTE}
+    for key, anzahl in BERICHTE.items():
+        q, e = quelle(key), lauf(key)
+        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
+        assert all(d.gebiet_slug in _gebiete() and not d.unbekannte_begriffe for d in e.loipen), key
+        assert set(q.get("schliesst", [])) <= {d.gebiet_slug for d in e.loipen}, key
+
+
+@pytest.mark.req("P95", ak=4)
+@pytest.mark.req("P96", ak=4)
+@pytest.mark.req("P97", ak=3)
+@pytest.mark.parametrize("key", BERICHTE)
+def test_p95_bis_p97_umgebaute_seite_gibt_warnung_und_unvollstaendigen_lauf(key):
+    leer = "<html><body><h1>Neue Seite</h1></body></html>"
+    e = lauf(key, {pfad(key, i): leer for i in range(len(quelle(key)["config"]["seiten"]))})
+    assert e.loipen == [] and e.warnungen and not e.vollstaendig
+
+
+@pytest.mark.req("P95", ak=1)
+def test_p95_kaufbeuren_bild_je_technik_stand_und_saubere_namen():
+    e = lauf("kaufbeuren")
+    n = nach_key(e)
+    assert {d.status for d in e.loipen} == {ZU}
+    assert {d.quelle_aktualisiert_at for d in e.loipen} == {datetime(2026, 2, 21, 16, 0, tzinfo=BERLIN)}
+    d = n["aschthal-kf6"]
+    assert (d.name, d.laenge_km, d.nachtloipe, d.technik) == ("Aschthal (Kf6)", 3.0, True, Technik.BEIDES)
+    assert n["uebungsrunde-wenglinger-steige"].laenge_km == 1.0 and n["hirschzell-mooshuette-kf8"].laenge_km == 9.5
+    assert "auerbergloipe" not in n  # nur zum Rennen gespurt
+    # erstes Bild der ersten Loipe ist die klassische Spur: g = gut, o = bedingt moeglich
+    assert geaendert("kaufbeuren", "/r.png", "/g.png", 2).loipen[0].status == OFFEN
+    assert geaendert("kaufbeuren", "/r.png", "/o.png", 2).loipen[0].status == ENG
+    fremd = geaendert("kaufbeuren", "/r.png", "/lila.png", 2).loipen[0]
+    assert fremd.status == FRAGLICH and fremd.unbekannte_begriffe
+    assert "Kein Stand" in geaendert("kaufbeuren", "Letzte Aktualisierung", "Update").warnungen[0]
+
+
+@pytest.mark.req("P95", ak=1)
+def test_p95_stoettwang_kennt_nur_das_bild_gesperrt():
+    e = lauf("stoettwang")
+    assert [(d.name, d.laenge_km, d.status) for d in e.loipen] == [
+        ("Loipe Linden", 2.0, ZU), ("Loipe Hack", 10.0, ZU), ("Loipe Stöttwang", 6.0, ZU)]
+    neu = geaendert("stoettwang", "Loipe-gesperrt.png", "Loipe-frei.png", 2).loipen[0]
+    assert neu.status == FRAGLICH and neu.unbekannte_begriffe
+
+
+@pytest.mark.req("P95", ak=2)
+def test_p95_oberguenzburg_legende_techniken_und_stand():
+    e = lauf("oberguenzburg")
+    n = nach_key(e)
+    assert {d.status for d in e.loipen} == {ZU} and e.loipen[0].quelle_aktualisiert_at == datetime(2026, 1, 19, 18, 0, tzinfo=BERLIN)
+    assert n["uebungsrunde"].technik == Technik.SKATING and n["basisrunde"].technik == Technik.BEIDES and n["flutlichtrunde"].nachtloipe
+    assert geaendert("oberguenzburg", "_Erase.png", "_Apply.png", 99).loipen[0].status == OFFEN
+    assert geaendert("oberguenzburg", "_Erase.png", "_Warning.png", 99).loipen[0].status == ENG  # nicht gespurt, aber befahrbar
+    hand = gepflegte_stammdaten(CONFIG_DIR / "stammdaten")
+    assert [hand["oberguenzburg", d.source_key][0][1]["laenge_km"] for d in e.loipen] == [1.5, 0.6, 2.0, 4.0, 3.0]
+
+
+@pytest.mark.req("P95", ak=3)
+def test_p95_eggenthal_zwei_runden_nebeneinander():
+    n = nach_key(lauf("eggenthal"))
+    assert {k: (d.laenge_km, d.technik, d.schwierigkeit, d.status) for k, d in n.items()} == {
+        "romatsrieder-runde-eg1": (7.0, Technik.BEIDES, Schwierigkeit.LEICHT, ZU),
+        "bloecktacher-haid-runde-eg2": (8.0, Technik.KLASSISCH, Schwierigkeit.MITTEL, ZU),
+        "pfaffenbichl-runde-eg3": (4.0, Technik.KLASSISCH, Schwierigkeit.MITTEL, ZU),
+        "roehrwang-runde-eg4": (9.0, Technik.KLASSISCH, Schwierigkeit.MITTEL, ZU),
+        "holzstetter-runde-eg5": (4.0, Technik.KLASSISCH, Schwierigkeit.LEICHT, ZU)}
+    assert all(d.quelle_aktualisiert_at.date() == date(2025, 1, 5) and d.source_url.startswith("https://sv-eggenthal.de/") for d in n.values())
+    offen = geaendert("eggenthal", "nicht befahrbar", "befahrbar").loipen
+    assert [d.status for d in offen].count(OFFEN) == 1
+
+
+@pytest.mark.req("P95", ak=3)
+def test_p95_nesselwang_status_je_runde():
+    e = lauf("nesselwang")
+    assert [(d.name, d.status) for d in e.loipen] == [("Kappeler-Runde (N1)", ZU), ("Grüntensee-Runde (N2)", ZU), ("Thaler-Runde (N3)", ZU)]
+    assert geaendert("nesselwang", ">geschlossen<", ">geöffnet<").loipen[0].status == OFFEN
+
+
+@pytest.mark.req("P96", ak=1)
+def test_p96_wildpoldsried_datum_der_spur_ist_der_stand():
+    e = lauf("wildpoldsried")
+    n = nach_key(e)
+    d = n["moosloipe"]
+    assert (d.status, d.quelle_aktualisiert_at.date(), d.laenge_km, d.schwierigkeit) == (OFFEN, date(2026, 1, 11), 10.0, Schwierigkeit.LEICHT)
+    leer = n["kempter-wald-zubringerloipe-nord"]  # leere Zellen sagen nichts; "mittel bis schwer" ist keine Stufe
+    assert (leer.status, leer.quelle_aktualisiert_at, leer.schwierigkeit) == (FRAGLICH, None, Schwierigkeit.UNBEKANNT)
+    assert (n["flutlicht-loipe"].technik, n["flutlicht-loipe"].nachtloipe) == (Technik.SKATING, True)
+    # die Spur vom 11.01.2026 belegt am 25.12.2026 nichts mehr
+    for d in e.loipen:
+        wende_beleg_pflicht_an(d, datetime(2026, 12, 25, 12, tzinfo=BERLIN))
+    assert {d.status for d in e.loipen} == {FRAGLICH}
+
+
+@pytest.mark.req("P96", ak=2)
+def test_p96_dietmannsried_kreuz_laenge_und_koordinaten():
+    e = lauf("dietmannsried")
+    d = nach_key(e)["loipe-3"]
+    assert (d.name, d.status, d.laenge_km, d.schwierigkeit, d.technik) == ("Reicholzried – Heusteig", ZU, 4.5, Schwierigkeit.MITTEL, Technik.BEIDES)
+    assert (d.lat, d.lon) == (47.821268, 10.257650) and all(x.lat and x.quelle_aktualisiert_at is None for x in e.loipen)
+
+
+def _dietmannsried(kl: str, sk: str, zu: str):
+    from parsel import Selector
+
+    from loipen.adapters.allgaeu_gemeinden import lese_dietmannsried
+    zeile = "".join(f"<td>{t}</td>" for t in ("1", "Moos", kl, sk, zu, ""))
+    return lese_dietmannsried(Selector(f"<table><tr><th>nicht gespurt</th></tr><tr>{zeile}</tr></table>"), "").zeilen[0]
+
+
+@pytest.mark.req("P96", ak=2)
+def test_p96_dietmannsried_spur_je_technik_und_widerspruch():
+    z = _dietmannsried("X", "", "")
+    assert (z.klassisch, z.skating) == ("gespurt", "-")
+    assert _dietmannsried("X", "", "X").zustand == "-"  # beides angekreuzt bleibt unbekannt
+    assert _dietmannsried("", "", "").zustand == "-" and _dietmannsried("", "", "X").zustand == "nicht gespurt"
+
+
+@pytest.mark.req("P96", ak=3)
+def test_p96_oy_mittelberg_und_immenstadt_lesen_das_html_ohne_schnittstelle():
+    n = nach_key(lauf("oy-mittelberg"))
+    assert {k: d.status for k, d in n.items()} == {"loipe-holz": ZU, "loipe": ZU, "dorfloipe-petersthal": FRAGLICH, "alpenblickloipe-in-moosbach-s2": ZU}
+    assert (n["loipe-holz"].lat, n["loipe-holz"].lon) == (47.63452, 10.38387)
+    f = fetcher("immenstadt-stadt")
+    q = quelle("immenstadt-stadt")
+    e = ADAPTERS["eo_detail"].run(q["base_url"], q["config"], f)
+    assert all(u.startswith("https://www.stadt-immenstadt.de/wintersportbericht/detail/") for u in f.abgerufen)
+    n = nach_key(e)
+    d = n["buehler-loipe"]  # Uhrzeiten im Datenfeld, aber der Text sagt "Kein Flutlichtbetrieb!"
+    assert (d.name, d.status, d.laenge_km, d.schwierigkeit, d.nachtloipe) == ("Bühler Loipe", ZU, 2.0, Schwierigkeit.LEICHT, False)
+    assert n["hinterhaselbachloipe"].schwierigkeit == Schwierigkeit.SCHWER
+
+
+@pytest.mark.req("P96", ak=3)
+def test_p96_offen_mit_datum_der_spur():
+    e = geaendert("immenstadt-stadt", '"state": "closed"', '"state": "open"')
+    assert e.loipen[0].status == OFFEN and e.loipen[0].quelle_aktualisiert_at is None
+    e = geaendert("immenstadt-stadt", '"lastDateGroomed": null', '"lastDateGroomed": "2026-12-24T07:00:00.000Z"')
+    assert e.loipen[0].quelle_aktualisiert_at is None or e.loipen[0].quelle_aktualisiert_at.date() == date(2026, 12, 24)
+
+
+@pytest.mark.req("P97", ak=1)
+@pytest.mark.req("P97", ak=2)
+def test_p97_westallgaeu_vier_orte_mit_eigenem_satz():
+    e = lauf("westallgaeu")
+    n = nach_key(e)
+    je_ort = {g: [d for d in e.loipen if d.gebiet_slug == g] for g in quelle("westallgaeu")["schliesst"]}
+    assert {g: (len(l), {d.status for d in l}) for g, l in je_ort.items()} == {
+        "lindenberg": (9, {ZU}), "weiler-simmerberg": (6, {ZU}), "gruenenbach": (5, {ZU}), "stiefenhofen": (3, {FRAGLICH})}
+    assert je_ort["lindenberg"][0].quelle_aktualisiert_at.date() == date(2026, 2, 1)
+    assert not any("wanderweg" in d.name.lower() for d in e.loipen)
+    d = n["weiler-simmerberg-ellhofer-moos-loipe"]
+    assert (d.name, d.laenge_km, d.technik) == ("Ellhofer-Moos-Loipe", 5.6, Technik.SKATING)
+
+
+@pytest.mark.req("P97", ak=2)
+@pytest.mark.parametrize("satz, erwartet", [
+    ("Keine Loipen gespurt.", "nicht gespurt"), ("Alle Loipen aktuell nicht befahrbar.", "nicht gespurt"), ("Alle Loipen gespurt", "gespurt"),
+    ("Alle Loipen sind aktuell geschlossen.", "nicht gespurt"), ("Die Loipen sind schön.", None)])
+def test_p97_satz_ueber_alle_loipen(satz, erwartet):
+    assert _seitenzustand(satz) == erwartet
+
+
+@pytest.mark.req("P97", ak=2)
+def test_p97_satz_mit_ausnahme_bleibt_unbekannt_und_wird_gemeldet():
+    e = geaendert("westallgaeu", "Alle Loipen aktuell nicht befahrbar.", "Alle Loipen gespurt außer der Waldsee-Loipe.")
+    linden = [d for d in e.loipen if d.gebiet_slug == "lindenberg"]
+    assert {d.status for d in linden} == {FRAGLICH} and linden[0].unbekannte_begriffe
+    offen = geaendert("westallgaeu", "Alle Loipen aktuell nicht befahrbar.", "Alle Loipen gespurt.")
+    assert {d.status for d in offen.loipen if d.gebiet_slug == "lindenberg"} == {OFFEN}
+
+
+@pytest.mark.req("P98", ak=1)
+@pytest.mark.req("P98", ak=2)
+def test_p98_stammdaten_ohne_abruf_und_ohne_zustand():
+    for key, anzahl in STAMMDATEN.items():
+        q = quelle(key)
+        e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], None)  # kein Abruf
+        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert len(e.loipen) == anzahl and {d.status for d in e.loipen} == {FRAGLICH}, (key, len(e.loipen))
+        assert all(d.gebiet_slug in _gebiete() and d.source_url.startswith("http") and "Zustand" in d.hinweis for d in e.loipen), key
+        assert len({d.source_key for d in e.loipen}) == anzahl, key
+
+
+@pytest.mark.req("P98", ak=3)
+def test_p98_allgaeu_hat_alle_vier_regionen_und_wetterstationen():
+    alle = [d for k in (*BERICHTE, *STAMMDATEN) for d in lauf(k).loipen]
+    assert len(alle) == 145
+    neu = {d.gebiet_slug for d in alle}
+    assert {_gebiete()[g]["region"] for g in neu} == {"ostallgaeu", "oberallgaeu", "unterallgaeu", "westallgaeu"}
+    assert all(_gebiete()[g]["wetterstation"]["id"] for g in neu)
+
+
+@pytest.mark.req("P98", ak=4)
+def test_p95_bis_p98_keine_loipe_verdeckt_eine_andere():
+    paare = [(k, d) for k in (*BERICHTE, *STAMMDATEN) for d in lauf(k).loipen]
+    eintraege = [Eintrag(i, d.name, k, quelle(k)["rang"], d.gebiet_slug, _gebiete()[d.gebiet_slug]["name"], d.lat, d.lon,
+                         _gebiete()[d.gebiet_slug]["region"], d.laenge_km, d.technik.value) for i, (k, d) in enumerate(paare)]
+    portal = Eintrag(9999, "Hinterhaselbachloipe", "loipenportal", 4, "immenstadt", "Immenstadt", 47.60289, 10.2, "oberallgaeu", 7.34, "")
+    gleich = finde_dubletten([*eintraege, portal])
+    assert not finde_dubletten([Eintrag(1, "Dorfloipe Missen", "a", 4, "missen-wilhams", "Missen-Wilhams", None, None, "oberallgaeu"),
+                                Eintrag(2, "Dorfloipe Balderschwang", "b", 3, "balderschwang", "Balderschwang", 47.46, 10.09, "oberallgaeu")])
+    assert [(paare[a][1].name if a < 9999 else "Portal", paare[b][1].name) for a, b in gleich.items()] == [("Portal", "Hinterhaselbachloipe")]
+    # Rang 4 ueberall: sonst stuft P22 AK 3 die uebrigen Loipen im gemeinsamen Gebiet zurueck
+    assert {quelle(k)["rang"] for k in (*BERICHTE, *STAMMDATEN)} == {quelle("loipenportal")["rang"]} == {4}

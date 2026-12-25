@@ -89,7 +89,13 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "saalachtal": 14, "lungau": 14, "zell-am-see-kaprun": 9, "gais": 8,
            # P92-P94 (25.12.2026): Zustand je Loipennetz
            "trentino-bollettino": 5, "malosco": 1, "ahrntal": 1, "bedretto": 1, "campra": 1, "vallee-de-joux": 3, "gonten": 1, "le-cret": 1,
-           "finsterwald": 1, "evolene": 1, "grimmialp": 1, "taesch": 1, "lech": 1, "gnadenalm": 3}
+           "finsterwald": 1, "evolene": 1, "grimmialp": 1, "taesch": 1, "lech": 1, "gnadenalm": 3,
+           # P95-P98 (25.12.2026): Allgaeu, zehn Loipenberichte und 15 Stammdaten-Quellen ohne Bericht
+           "kaufbeuren": 16, "stoettwang": 3, "oberguenzburg": 5, "eggenthal": 5, "nesselwang": 3, "wildpoldsried": 5, "dietmannsried": 7,
+           "oy-mittelberg": 4, "immenstadt-stadt": 3, "westallgaeu": 23,
+           "ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
+           "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
+           "heimenkirch": 1}
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0

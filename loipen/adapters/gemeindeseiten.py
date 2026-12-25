@@ -145,6 +145,8 @@ class Zeile:
     kunstschnee: bool | None = None
     nachtloipe: bool | None = None
     verlauf: list[tuple[float, float]] | None = None
+    lage: tuple[float, float] | None = None  # Startpunkt laut Seite
+    stand: datetime | None = None     # eigener Stand der Zeile, sonst gilt der Stand der Seite
     zusatz: str = ""                  # nur fuer den Rohtext
 
 
@@ -241,9 +243,9 @@ class GemeindeseitenAdapter:
         if z.kunstschnee:
             d.stammdaten["merkmale"] = ["kunstschnee"]  # D19 AK 7: beschneite Loipen misst man nicht am Schnee im Tal
         d.nachtloipe, d.verlauf = z.nachtloipe, z.verlauf
-        d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, stand)
+        d.quelle_aktualisiert_at = _stand_der_spur(z.zustand, z.stand or stand)
         d.zustand_gelesen = True  # diese Seite war da, auch wenn eine andere der Quelle ausfiel (B28)
-        lage = (config.get("lagen") or {}).get(key) or (z.verlauf[0] if z.verlauf else None)
+        lage = (config.get("lagen") or {}).get(key) or z.lage or (z.verlauf[0] if z.verlauf else None)
         if lage:
             d.lat, d.lon = lage
         # kein d.hinweis: ablauf.py setzt dort bei Offen ohne Beleg die Begruendung (OFFEN_OHNE_BELEG)

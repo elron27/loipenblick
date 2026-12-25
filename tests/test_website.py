@@ -76,7 +76,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         # Steiermark und Lungau (E-22)
         "ausseerland", "gesaeuse", "murau", "murtal", "hochsteiermark", "oststeiermark", "lipizzanerheimat", "lungau",
         # Allgaeu (E-27)
-        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu"}  # westallgaeu: P71
+        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu", "unterallgaeu"}  # westallgaeu: P71, unterallgaeu: P98
     for r in index["regionen"]:
         region = lies(site, r["datei"])
         assert region["region"]["slug"] == r["slug"] and region["gebiete"]
@@ -185,7 +185,11 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "oberharz", "loipenpark-rhoen", "hoher-meissner", "johanngeorgenstadt", "muldenhammer", "seiffen", "schoeneck", "marienberg",
         "koenigsfeld", "lossburg", "heuberg", "argenbuehl", "traunstein", "saalachtal", "lungau", "zell-am-see-kaprun", "gais",  # P86-P90
         "trentino-bollettino", "malosco", "ahrntal", "bedretto", "campra", "vallee-de-joux", "gonten", "le-cret", "finsterwald", "evolene",
-        "grimmialp", "taesch", "lech", "gnadenalm"}  # P92-P94
+        "grimmialp", "taesch", "lech", "gnadenalm",  # P92-P94
+        "kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried", "oy-mittelberg",
+        "immenstadt-stadt", "westallgaeu",  # P95-P97
+        "ostallgaeu", "lechbruck-gemeinde", "goerisried", "wald-allgaeu", "aitrang", "buchenberg", "haldenwang", "altusried", "weitnau",
+        "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch"}  # P98
 
 
 @pytest.mark.req("U6", ak=1)

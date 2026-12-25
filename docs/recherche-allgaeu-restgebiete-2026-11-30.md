@@ -1,5 +1,7 @@
 # Allgäu: restliche Gebiete der Liste von loipen-allgaeu.de (Stand 30.11.2026)
 
+> **Überholt am 25.12.2026:** Viele der hier „nicht anbindbar“ oder „nicht geprüft“ genannten Orte sind über andere Seiten angebunden (P71, P72, P95 bis P98). Aktueller Stand im Projektplan unter „Allgäu-Rest“.
+
 Anlass: Stefan gab am 30.11. die Ortsliste von loipen-allgaeu.de und fragte, ob sich die dort genannten Quellen überall abrufen lassen. `loipen-allgaeu.de` selbst bleibt **keine Quelle** (robots-gesperrt, Sammeldienst; E-27, siehe [kontaktliste.md](kontaktliste.md) Abschnitt 4 und 5). Die Gebietsseiten dort wurden nicht abgerufen. Stattdessen wurden die Ortsseiten selbst geprüft.
 
 Vorgehen: Die Cloud-Umgebung erreicht die Ortsseiten nicht; die Seiten kamen über den GitHub-Workflow „Schnappschuss“ (beachtet robots.txt, 5 s Abstand), Rohdaten unter `tests/fixtures/recherche-2026-11-30/`. Geprüft wurden die Startseiten von 30 Orten und 16 Langlauf-/Wintersportseiten. Orte, die nicht einzeln geprüft wurden, sind unten ausdrücklich so markiert. Die Beschreibung „kein Status“ gilt für die geprüften Seiten, nicht für jede Unterseite.
