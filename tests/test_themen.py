@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from loipen.generator import seiten
-from loipen.generator.themen import MIN_SCHNEETAGE, baue_themen
+from loipen.generator import seiten, themen
+from loipen.generator.themen import MIN_SCHNEETAGE, THEMEN, baue_themen, leuchtzeit
 from loipen.konfig import CONFIG_DIR, lade_yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -197,3 +197,70 @@ def test_heute_offen_fuer_alle_weiteren_laender():
         "heute-offen-baden-wuerttemberg", "heute-offen-mittelgebirge"}
     assert themen["heute-offen-mittelgebirge"]["absaetze"][0].startswith("3 von 3 Loipen in Thüringen, Sachsen")
     assert themen["heute-offen-vorarlberg"]["gebiete"] == {"vbg-g"}
+
+
+@pytest.mark.req("B17", ak=11)
+@pytest.mark.parametrize("text, erwartet", [
+    ("täglich 18:30 bis 21:00 Uhr", (set(range(7)), 18.5, 21.0)),
+    ("Di, Do und Fr ab 17 Uhr", ({1, 3, 4}, 17.0, None)),
+    ("Di bis Fr 17:30 bis 21 Uhr", ({1, 2, 3, 4}, 17.5, 21.0)),
+    ("Di, Mi und Fr ca. 17:00 bis 19:00 Uhr", ({1, 2, 4}, 17.0, 19.0)),
+    ("täglich ab Dämmerung bis 21 Uhr", (set(range(7)), None, 21.0)),
+    ("bis ca. 21 Uhr", (set(), None, 21.0)),
+    ("nach Absprache", (set(), None, None)),
+])
+def test_leuchtzeit_liest_nur_was_dasteht(text, erwartet):
+    assert leuchtzeit(text) == erwartet
+
+
+@pytest.mark.req("B17", ak=11)
+def test_nachtloipen_zeigen_den_plan_fuer_heute():
+    d = daten(gebiet("a", loipe(1, "x", nacht=True), beleuchtet=[{"name": "Dorf", "zeiten": "Di und Do 17 bis 20 Uhr"},
+                                                                 {"name": "Wald", "zeiten": "täglich bis 21:30 Uhr"}]),
+              gebiet("b", loipe(2, "y", nacht=True), beleuchtet=[{"name": "See", "zeiten": "Mo bis Do 16 bis 19 Uhr"}]))
+    dienstag = baue_themen(d, {}, heute=date(2026, 12, 22))["nachtloipen"]
+    assert "an 2\u00a0Orten" in dienstag["h1"]
+    a, b = dienstag["gruppen"][0]["eintraege"]
+    assert a["rechts"] == "bis 21:30 Uhr" and a["balken"] == {"von": 17, "bis": 92}
+    assert b["rechts"] == "bis 19 Uhr" and b["balken"] == {"von": 0, "bis": 50}
+    samstag = baue_themen(d, {}, heute=date(2026, 12, 26))["nachtloipen"]
+    assert [e["slug"] for e in samstag["gruppen"][0]["eintraege"]] == ["a"]
+    assert samstag["h1"] == "Nachtloipen mit Flutlicht"  # ein einzelner Ort traegt keine Schlagzeile
+
+
+@pytest.mark.req("B17", ak=13)
+def test_kapitel_nennen_nur_was_die_messwerte_hergeben():
+    d = daten(gebiet("kreuth", loipe(1, "x")), gebiet("st-moritz", loipe(2, "y")))
+    bilder = {"kreuth": {"gebiet": "kreuth", "richtung": 60}}
+    def kapitel(kreuth, moritz):  # noqa: E306
+        tage = {"von": "a", "bis": "b", "gebiete": {"kreuth": {**messung(90), "min": kreuth},
+                                                    "st-moritz": {**messung(100), "min": moritz}}}
+        return baue_themen(d, tage, bilder)["schneesichere-loipen"]["kapitel"]
+    assert [k["titel"] for k in kapitel(72, 29)] == ["Kreuth schlägt St. Moritz"]
+    assert kapitel(20, 29) == []
+
+
+@pytest.mark.req("B17", ak=13)
+def test_bild_nur_von_oeffentlichen_gebieten():
+    bilder = {"bayrischzell": {"gebiet": "bz", "richtung": 0}, "kreuth": {"gebiet": "kr", "richtung": 60}}
+    t = baue_themen(daten(gebiet("bz", loipe(1, "x")), gebiet("kr", loipe(2, "y"))), {}, bilder)["heute-offen-bayern"]
+    assert t["bild"]["datei"] == "bilder/bayrischzell" and "Blick nach Norden" in t["bild"]["ort"]
+    assert [k["bild"]["datei"] for k in t["kapitel"]] == ["bilder/kreuth"]
+    zu = baue_themen(daten(gebiet("bz", loipe(1, "x")), gebiet("kr", loipe(2, "y", status="geschlossen"))), {}, bilder)
+    assert zu["heute-offen-bayern"]["kapitel"] == []  # ein Kapitel nur ueber geschlossene Loipen hilft niemandem
+    t = baue_themen(daten(gebiet("bz", loipe(1, "x"), nur_test="nur Test"), gebiet("kr", loipe(2, "y"))), {},
+                    bilder)["heute-offen-bayern"]
+    assert t["bild"]["datei"] == "bilder/kreuth" and t["kapitel"] == []  # das naechste Bild rueckt nach
+    assert baue_themen(daten(gebiet("x", loipe(1, "x"))), {}, bilder)["heute-offen-bayern"]["bild"] is None
+
+
+@pytest.mark.req("B17", ak=13)
+def test_landschaften_passen_zu_themen_dateien_und_gebieten():
+    liste = lade_yaml(CONFIG_DIR / "landschaften.yaml")
+    gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    ordner = Path(themen.__file__).parent / "static" / "bilder"
+    assert {b["gebiet"] for b in liste.values()} <= gebiete
+    assert {n for t in THEMEN.values() for n in t.bilder} <= set(liste)
+    assert all(t.bilder for t in THEMEN.values())
+    soll = {f"{n}{e}.webp" for n in liste for e in ("", "-klein", "-hoch")}
+    assert {p.name for p in ordner.iterdir()} == soll  # nichts fehlt, nichts liegt ungenutzt herum

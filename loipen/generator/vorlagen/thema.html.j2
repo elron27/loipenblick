@@ -1,17 +1,28 @@
+{% import "_landschaft.html.j2" as ls %}
+{% macro balken(b) %}<span class="bk" aria-hidden="true"><i{% if b.punkt is defined %} class="s"{% endif %} style="left:{{ b.von }}%;right:{{ 100 - b.bis }}%"></i>{% if b.punkt is defined %}<i class="pt" style="left:{{ b.punkt }}%"></i>{% endif %}</span>{% endmacro %}
 {% macro zeile(e) %}
 {% if e.l %}
-  <li><a href="{{ l_pfad[e.id] }}"><span class="n">{{ e.l.name }}</span><span class="d">{{ e.gebiet }}{% if e.l.laenge_km %} · {{ ("%.1f"|format(e.l.laenge_km))|replace(".", ",") }} km{% endif %}{% if technik.get(e.l.technik) %} · {{ technik[e.l.technik] }}{% endif %}</span></a><span class="st {{ e.l.status }}">{{ wort.get(e.l.status, e.l.status) }}</span></li>
+  <li><a href="{{ l_pfad[e.id] }}"><span class="t"><span class="n">{{ e.l.name }}</span><span class="d">{{ e.gebiet }}{% if e.l.laenge_km %} · {{ ("%.1f"|format(e.l.laenge_km))|replace(".", ",") }} km{% endif %}{% if technik.get(e.l.technik) %} · {{ technik[e.l.technik] }}{% endif %}</span></span><span class="st {{ e.l.status }}">{{ wort.get(e.l.status, e.l.status) }}</span></a></li>
 {% else %}
-  <li><a href="{{ g_pfad[e.slug] }}"><span class="n">{{ e.name }}</span><span class="d">{{ e.klein }}</span></a><span class="wert">{{ e.rechts }}{% if e.befahrbar %}<span class="d">{{ e.befahrbar }}</span>{% endif %}</span></li>
+  <li><a href="{{ g_pfad[e.slug] }}"{% if e.balken %} class="mit"{% endif %}><span class="t"><span class="n">{{ e.name }}</span><span class="d">{{ e.klein }}</span></span>{% if e.balken %}{{ balken(e.balken) }}{% endif %}<span class="wert">{{ e.rechts }}{% if e.befahrbar %}<span class="d">{{ e.befahrbar }}</span>{% endif %}</span></a></li>
 {% endif %}
 {% endmacro %}
-<p class="lead">{{ t.absaetze[0] }}</p>
-{% for a in t.absaetze[1:] %}<p>{{ a }}</p>
+<section class="sz held{% if t.bild and t.bild.nacht %} nacht{% endif %}">
+{% if t.bild %}{{ ls.landschaft(t.bild, true) }}{% endif %}
+<div class="wrap">
+{{ krumen_html }}
+<h1>{{ t.h1 }}</h1>
+<div class="unten"><p class="glass lead">{{ t.absaetze[0] }}</p>{% if t.bild %}<p class="glass ort-pille">{{ t.bild.ort }}</p>{% endif %}</div>
+</div>
+</section>
+{% for k in t.kapitel %}{{ ls.kapitel(k, g_pfad.get(k.slug)) }}{% endfor %}
+<div class="wrap thema">
+{% for a in t.absaetze[1:] %}<p class="lead">{{ a }}</p>
 {% endfor %}
 {% for gr in t.gruppen if not gr.klappbar %}
 <h2>{{ gr.titel }}</h2>
 {% if gr.text %}<p class="fine">{{ gr.text }}</p>{% endif %}
-<ul class="sliste">
+<ul class="orte">
 {% for e in gr.eintraege %}{{ zeile(e) }}{% endfor %}
 </ul>
 {% endfor %}
@@ -19,16 +30,19 @@
 {% if loop.first %}<h2>{{ t.klapptitel }}</h2>
 {% endif %}
 <details class="mehr"><summary><span class="n">{{ gr.titel }}</span><span class="d">{% if gr.kurz %}{{ gr.kurz }}{% else %}{{ gr.offen }} von {{ gr.eintraege|length }} befahrbar{% endif %}</span></summary>
-<ul class="sliste">
+<ul class="orte">
 {% for e in gr.eintraege %}{{ zeile(e) }}{% endfor %}
 </ul></details>
 {% endfor %}
 
 {% if weitere %}
-<h2>Weitere Themen</h2>
-<p>{% for w in weitere %}<a href="{{ w.pfad }}">{{ w.name }}</a> · {% endfor %}<a href="gebiete/">Alle Gebiete</a></p>
+<h2>Weiter entdecken</h2>
+{{ ls.kacheln(weitere|rejectattr("land")|list, "reihe") }}
+<p class="links">{% for w in weitere if w.land %}<a href="{{ w.pfad }}">{{ w.name }}</a> · {% endfor %}<a href="entdecken/">Alle Themen</a></p>
 {% endif %}
 
 <h2>Quellen</h2>
 {% if t.fussnote %}<p class="fine">{{ t.fussnote }}</p>{% endif %}
 <p class="fine">{% for q in t.quellen %}{% if q.url %}<a href="{{ q.url }}" rel="noopener">{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}. Maßgeblich ist immer die Quelle vor Ort.</p>
+{% if t.bild or t.kapitel %}{{ ls.nachweis() }}{% endif %}
+</div>

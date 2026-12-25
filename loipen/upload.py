@@ -40,7 +40,7 @@ log = logging.getLogger("loipen.upload")
 
 STAND_DATEI = ".loipen-upload.json"
 # B24 AK 1: nur diese Dateiarten gehen auf den Server
-FREIGABE = {".html", ".css", ".js", ".json", ".png", ".svg", ".webmanifest", ".pmtiles", ".txt", ".ico", ".xml"}
+FREIGABE = {".html", ".css", ".js", ".json", ".png", ".webp", ".svg", ".webmanifest", ".pmtiles", ".txt", ".ico", ".xml"}
 FREIGABE_NAMEN = {".htaccess"}
 HASH_DATEI = re.compile(r"^(daten|strecken|statistik)/[^/]+\.[0-9a-f]{12}\.json$")
 ZULETZT = ("daten.json", "sw.js", "index.html")  # Einstieg, in dieser Reihenfolge

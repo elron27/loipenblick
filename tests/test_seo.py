@@ -90,10 +90,17 @@ def test_b17_seite_je_gebiet_und_loipe_mit_inhalt_im_html(live):
     assert 'href="gebiete/"' in (site / "impressum.html").read_text(encoding="utf-8")
     # AK 11: Themenseiten sind im Lauf dabei, von der Uebersicht verlinkt und in der Sitemap
     nacht = html(site, "themen/nachtloipen/")
-    assert "<h1>Nachtloipen mit Flutlicht</h1>" in nacht and "<script src" not in nacht
+    assert re.search(r"<h1>Nachtloipen[^<]*</h1>", nacht) and "<script src" not in nacht
     assert 'href="themen/nachtloipen/"' in ueb
     assert f"{BASIS}/themen/nachtloipen/" in (site / "sitemap.xml").read_text(encoding="utf-8")
+    # AK 14: vier Schalter, "Entdecken" fuehrt zu Themen, Statistik, Gebieten und Quellen
+    entdecken = html(site, "entdecken/")
+    for ziel in ("themen/nachtloipen/", "./#/statistik", "gebiete/", "./#/abdeckung"):
+        assert f'href="{ziel}"' in entdecken
     start = (site / "index.html").read_text(encoding="utf-8")
+    for seite in (start, entdecken, nacht):
+        leiste = re.search(r'<nav class="tabs".*?</nav>', seite, re.S).group(0)
+        assert re.findall(r">(\w+)</a>", leiste) == ["Heute", "Karte", "Loipen", "Entdecken"]
     assert f'<link rel="canonical" href="{BASIS}/">' in start and '"@type":"WebSite"' in start
 
 

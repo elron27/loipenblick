@@ -268,11 +268,26 @@ def erzeuge(
     indexiert: list[str] = []
     fehlerhafte = 0
     konfig = Path(config_dir) if config_dir else CONFIG_DIR
-    texte, schneetage = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
-                         for n in ("gebietstexte.yaml", "schneetage.yaml"))
-    for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage):
+    texte, schneetage, landschaften = (lade_yaml(konfig / n) if (konfig / n).is_file() else {}
+                                       for n in ("gebietstexte.yaml", "schneetage.yaml", "landschaften.yaml"))
+    heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date()
+    for s in seiten_mod.baue_seiten(daten, basis, texte, schneetage, landschaften, heute):
+        krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
+        if s["vorlage"] == "gebiet.html.j2":
+            krumen.append((s["werte"]["g"]["name"], s["pfad"]))
+        elif s["vorlage"] == "region.html.j2":
+            krumen.append((s["werte"]["region"]["name"], s["pfad"]))
+        elif s["vorlage"] == "thema.html.j2":
+            krumen = [krumen[0], ("Entdecken", "entdecken/"), (s["werte"]["t"]["name"], s["pfad"])]
+        elif s["vorlage"] == "entdecken.html.j2":
+            krumen = [krumen[0], (s["h1"], s["pfad"])]
+        elif s["vorlage"] == "loipe.html.j2":
+            krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
+        else:
+            krumen = krumen[:1] + [("Alle Gebiete", s["pfad"])]
+        krumen_html = Markup(env.get_template("_krumen.html.j2").render(krumen=krumen))
         try:
-            inhalt = Markup(env.get_template(s["vorlage"]).render(**s["werte"]))
+            inhalt = Markup(env.get_template(s["vorlage"]).render(krumen_html=krumen_html, **s["werte"]))
         except Exception:  # B34: eine kaputte Einzelseite darf weder den Lauf noch die Startseite verhindern
             fehlerhafte += 1
             if fehlerhafte <= 3:
@@ -283,21 +298,11 @@ def erzeuge(
                 if s["index"]:
                     indexiert.append(s["pfad"])
             continue
-        krumen = [("Loipenblick", "./#/"), ("Alle Gebiete", "gebiete/")]
-        if s["vorlage"] == "gebiet.html.j2":
-            krumen.append((s["werte"]["g"]["name"], s["pfad"]))
-        elif s["vorlage"] == "region.html.j2":
-            krumen.append((s["werte"]["region"]["name"], s["pfad"]))
-        elif s["vorlage"] == "thema.html.j2":
-            krumen.append((s["werte"]["t"]["name"], s["pfad"]))
-        elif s["vorlage"] == "loipe.html.j2":
-            krumen += [(s["werte"]["g"]["name"], s["werte"]["gpfad"]), (s["h1"], s["pfad"])]
-        else:
-            krumen = krumen[:1] + [("Alle Gebiete", s["pfad"])]
         html = env.get_template("seite.html.j2").render(
             titel=s["h1"], kopf_titel=s["titel"], beschreibung=s["beschreibung"], inhalt=inhalt, stand=stand,
-            oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(TESTBAND), krumen=krumen,
+            oeffentlich=oeffentlich, base="/", spenden=spende, testband=Markup(TESTBAND), krumen_html=krumen_html,
             robots=None if s["index"] else "noindex, follow", seitenart="einzelseite",
+            voll=s["vorlage"] in ("thema.html.j2", "entdecken.html.j2"),
             canonical=f"{basis}/{s['pfad']}" if basis and s["index"] else None,
             jsonld=[Markup(j) for j in s["jsonld"]])
         schreibe(s["pfad"] + "index.html", html)
@@ -306,7 +311,7 @@ def erzeuge(
             indexiert.append(s["pfad"])
     if fehlerhafte:
         log.error("%d Einzelseiten nicht erzeugt (Fehler in der Vorlage)", fehlerhafte)
-    neuer_stand = seiten_mod.lastmod(alter_stand, inhalte, jetzt.astimezone(ZoneInfo("Europe/Berlin")).date().isoformat())
+    neuer_stand = seiten_mod.lastmod(alter_stand, inhalte, heute.isoformat())
     for pfad in set(alter_stand) - set(neuer_stand):  # entfallene Seiten auch in der Vorschau entfernen
         alt = site / pfad / "index.html"
         if alt.is_file():
@@ -318,8 +323,7 @@ def erzeuge(
                 pass
     _schreibe(site / seiten_mod.STAND_DATEI, _json(neuer_stand))
     if basis:
-        heute = jetzt.astimezone(ZoneInfo("Europe/Berlin")).date().isoformat()
-        start = [("", heute)]  # Startseite aendert sich mit jedem Stand
+        start = [("", heute.isoformat())]  # Startseite aendert sich mit jedem Stand
         schreibe("sitemap.xml", seiten_mod.sitemap(basis, start + [(p, neuer_stand[p][1]) for p in indexiert]))
         if oeffentlich:
             schluessel = seiten_mod.indexnow_schluessel(basis)

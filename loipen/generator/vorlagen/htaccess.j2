@@ -17,7 +17,7 @@ ErrorDocument 404 /404.html
   # E-47: Daten der Mitmach-Seite nie ausliefern
   RewriteRule ^mithilfe/daten/ - [F]
   # B17 AK 7: entfallene Loipenseite -> Seite ihres Gebiets (dauerhaft), damit Links und Ranking nicht ins Leere gehen
-  RewriteRule ^themen/?$ /gebiete/ [R=301,L]
+  RewriteRule ^themen/?$ /entdecken/ [R=301,L]
   RewriteCond %{DOCUMENT_ROOT}/$1/$2/index.html !-f
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
   RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/?$ /$1/ [R=301,L]
@@ -37,6 +37,9 @@ ErrorDocument 404 /404.html
   </FilesMatch>
   <FilesMatch "^sw\.js$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.webp$">
+    Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.[0-9a-f]{12}\.json$">
     Header set Cache-Control "public, max-age=31536000, immutable"
