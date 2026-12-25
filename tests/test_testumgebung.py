@@ -94,7 +94,7 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
         + 40 + 7 + 7 \
         + 59 + 21 \
         + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 42 + 6 + 26 \
-        + 12 + 39 + 140 + 2 + 49 + 22 + 9 + 5 + 22 + 79 + 27 + 249 + 12 + 37 + 7 + 1 + 171 + 117 + 6 + 57 + 256 + 91 + 3 + 9 + 5  # P72 Oberreute 5; P71 Scheidegg 3, Bregenzerwald-Loipenbericht 9 (24.12.); P85 OSM-Netze Alpen; P29 neun Orte und P80-P84 (40+11+2+7+4+22+158+4+6+2) 24.12.; P64 Wintersport-Arena Sauerland, P65 Hohtann-Belchen 23.12.; P58 Toelzer Land, P70 Schweiz-Zweitweg 19.12.; P63 Damuels-Mellau, P62 Montafon, P61 Oberwiesenthal, P60 Loipenportal Thueringer Wald/Sauerland, P59 Berchtesgaden 17.12.; P57 chiemgau-web 17.12.; P56 Pfaffenwinkel 13.12.; P55 Ebersberger Land (2+2+1) 13.12.; P54 Kaunertal 11.12.; P53 Muensingen 10.12.; Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Hochschwarzwald (Schwäbische Alb: Sphäre abgelehnt, B30)
+        + 12 + 39 + 140 + 2 + 49 + 22 + 9 + 5 + 22 + 79 + 27 + 249 + 12 + 37 + 7 + 1 + 171 + 117 + 6 + 57 + 256 + 91 + 3 + 9 + 5 + 164  # P86-P90 Gemeindeseiten 164 (24.12.); P72 Oberreute 5; P71 Scheidegg 3, Bregenzerwald-Loipenbericht 9 (24.12.); P85 OSM-Netze Alpen; P29 neun Orte und P80-P84 (40+11+2+7+4+22+158+4+6+2) 24.12.; P64 Wintersport-Arena Sauerland, P65 Hohtann-Belchen 23.12.; P58 Toelzer Land, P70 Schweiz-Zweitweg 19.12.; P63 Damuels-Mellau, P62 Montafon, P61 Oberwiesenthal, P60 Loipenportal Thueringer Wald/Sauerland, P59 Berchtesgaden 17.12.; P57 chiemgau-web 17.12.; P56 Pfaffenwinkel 13.12.; P55 Ebersberger Land (2+2+1) 13.12.; P54 Kaunertal 11.12.; P53 Muensingen 10.12.; Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Hochschwarzwald (Schwäbische Alb: Sphäre abgelehnt, B30)
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
 
 
@@ -143,6 +143,32 @@ def test_live_pruefung_0_loipen_nur_wegen_403_ist_warnung():
     # 24.12.2026: der Adapter haengt bei 0 Loipen noch "Nur 0 Loipen gefunden" an, das darf die Sperre nicht verdecken
     assert live_pruefung.ist_sperre(None, 0, w + ["Nur 0 Loipen gefunden, Seitenaufbau geaendert?"])
     assert not live_pruefung.ist_sperre(None, 0, ["Nur 0 Loipen gefunden, Seitenaufbau geaendert?"])
+
+
+def test_live_pruefung_gesperrter_hochschwarzwald_bleibt_warnung_im_echten_abruf(session):
+    """Probelauf 24.12.2026: ablauf.py haengt an die 403-Warnungen noch eigene Folgewarnungen an."""
+    import sys
+    from pathlib import Path
+
+    from sqlalchemy import select
+
+    from loipen.ablauf import rufe_quelle_ab
+    from loipen.fetcher import HttpFehler
+    from loipen.konfig import lade_und_abgleichen
+    from loipen.models import Quelle
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import live_pruefung
+
+    class Gesperrt:
+        def get(self, url):
+            raise HttpFehler(url, 403)
+
+    lade_und_abgleichen(session)
+    q = session.scalars(select(Quelle).where(Quelle.key == "hochschwarzwald")).one()
+    lauf = rufe_quelle_ab(session, q, Gesperrt())
+    assert lauf.gefunden == 0
+    assert live_pruefung.ist_sperre(lauf.fehler, lauf.gefunden, lauf.warnungen), lauf.warnungen
 
 
 def test_live_pruefung_bekannte_stoerung_mit_ablauf():

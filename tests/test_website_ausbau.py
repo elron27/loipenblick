@@ -42,6 +42,7 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     alle_zeigen(seite)
     laender = seite.locator("h2.land").all_inner_texts()
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
+                       "Deutschland · Hessen", "Deutschland · Niedersachsen",  # P86
                        "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
                        "Österreich · Kärnten", "Österreich · Niederösterreich", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
                        "Österreich · Vorarlberg",
@@ -135,7 +136,7 @@ def test_p13_abdeckung_je_region(seite):
     zeilen = seite.locator(".abd li").all_inner_texts()
     # 10 Regionen der Stufe 1, 9 weitere fuer ganz Tirol, 7 in Suedtirol/Venetien, 17 aus E-20 (Schweiz, Gastein, Ramsau),
     # 2 in Kaernten (E-21), 8 in der Steiermark und im Lungau (E-22), 4 im Allgaeu (E-27)
-    assert len(zeilen) == 98  # P71 Westallgaeu; P85: Kaernten, Niederoesterreich, Lech, Trentino; P80-P83: neun Regionen in Salzburg, Oberoesterreich und Vorarlberg (24.12.); P63 Bregenzerwald, P62 Montafon; P60 Thueringer Wald, Sauerland, P61 Erzgebirge (17.12.);  Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
+    assert len(zeilen) == 103  # P86, P87, P89: Harz, Hessische Rhoen, Nordhessen, Vogtland, Saalachtal (24.12.); P71 Westallgaeu; P85: Kaernten, Niederoesterreich, Lech, Trentino; P80-P83: neun Regionen in Salzburg, Oberoesterreich und Vorarlberg (24.12.); P63 Bregenzerwald, P62 Montafon; P60 Thueringer Wald, Sauerland, P61 Erzgebirge (17.12.);  Pfaffenwinkel (13.12.); Isarwinkel (11.12.); Frankenwald (10.12.); P48: Schlierseer Land; P49-P51: Nordschwarzwald, Schwäbische Alb, Hochschwarzwald; P46, P47: Fraenkische Schweiz und acht OSM-Lage-Regionen; P44: Bayerischer Wald, Fichtelgebirge; P45: Alpenwelt Karwendel, Ammergauer Alpen, Zwei-Seen-Land; Bayerisches Inntal (30.11.)
     berchtesgaden = next(z for z in zeilen if z.startswith("Berchtesgadener Land"))
     assert "Alle 5 Gebiete melden, ob die Loipen offen sind. Heute ist in 1 Gebiet etwas offen." in berchtesgaden  # seit P59 mit Zustand (nur Testversion)
     assert "Tirol Werbung (tirol.at)" in text(seite)

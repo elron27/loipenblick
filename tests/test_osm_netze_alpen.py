@@ -13,6 +13,11 @@ from loipen.osm import km
 
 ROOT = CONFIG_DIR.parent
 KEY = "osm-lage-alpen"
+# Netze, an denen inzwischen eine Testquelle den Zustand meldet: Netz -> (Gebiet, Quelle). Wird die Quelle oeffentlich,
+# schlaegt der Test an: Netz aus docs/inventur/alpen.json streichen.
+BIS_FREIGABE = {"osm-gais": ("gais", "gais"), "osm-obertauern": ("obertauern", "lungau"),
+                "osm-schoenfeld": ("schoenfeld-thomatal", "lungau"), "osm-weisspriach": ("mariapfarr", "lungau"),
+                "osm-zell-am-see-kaprun": ("zell-am-see-kaprun", "zell-am-see-kaprun")}
 
 
 def quelle() -> dict:
@@ -62,7 +67,9 @@ def test_p85_oeffentlich_mit_lizenzhinweis_und_kein_netz_an_einer_bekannten_loip
     for slug in eigene:
         linien = strecken[KEY, slug]["linien"]
         nah = [p[2] for p in punkte if abs(p[0] - linien[0][0][0]) < 0.5 and _abstand(p[:2], linien) < 1.0]
-        assert not nah, (slug, nah)
+        assert nah == [BIS_FREIGABE[slug][0]] if slug in BIS_FREIGABE else not nah, (slug, nah)
+    erlaubnis = {x["key"]: x.get("nutzung", {}).get("erlaubnis") for x in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
+    assert {erlaubnis[k] for _, k in BIS_FREIGABE.values()} == {"nur_test"}
 
 
 @pytest.mark.req("P85", ak=1)

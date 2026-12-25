@@ -100,6 +100,9 @@ class Sammler(logging.Handler):
         self.meldungen.append(record.getMessage())
 
 
+FOLGEWARNUNGEN = ("Nur 0 Loipen gefunden", "Nur ein Teil der Seiten lesbar")
+
+
 def ist_sperre(fehler: str | None, gefunden: int | None = None, warnungen: list[str] | None = None) -> bool:
     """HTTP 403 der Quelle gegen den Runner ist nur eine Warnung (09.12.2026), kein Fehler der Pruefung.
 
@@ -108,8 +111,8 @@ def ist_sperre(fehler: str | None, gefunden: int | None = None, warnungen: list[
     """
     if fehler:
         return fehler.rstrip().endswith("HTTP 403")
-    # "Nur 0 Loipen gefunden" ist die Folge der Sperre, kein eigener Fehler (24.12.2026)
-    ursachen = [w for w in warnungen or [] if not w.startswith("Nur 0 Loipen gefunden")]
+    # Folgewarnungen von Adapter und Ablauf sind keine eigene Ursache (24.12.2026)
+    ursachen = [w for w in warnungen or [] if not w.startswith(FOLGEWARNUNGEN)]
     return gefunden == 0 and bool(ursachen) and all("HTTP 403" in w for w in ursachen)
 
 
