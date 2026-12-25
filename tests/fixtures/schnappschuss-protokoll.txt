@@ -2076,3 +2076,23 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 200    62211 tests/fixtures/bayerischer-wald/2026-12-10/details-97621.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97621
 200    60253 tests/fixtures/bayerischer-wald/2026-12-10/details-97722.html https://module.tourinfra.com/bayerischer-wald/details.php?id=97722
 200    63004 tests/fixtures/fichtelgebirge/2026-12-10/details-151000.html https://module.tourinfra.com/fichtelgebirge/details.php?id=151000
+
+# 25.12.2026 P95-P97 Allgaeu, robots.txt je Host geprueft (Abstand mindestens 2 s, westallgaeu.de 5 s)
+200     8252 tests/fixtures/kaufbeuren/2026-12-25/loipenbericht.html https://skiclub-kaufbeuren.de/langlauf/loipenbericht/ (Ausschnitt)
+200     1951 tests/fixtures/stoettwang/2026-12-25/loipen.html https://sv-stoettwang.de/loipen/ (Ausschnitt)
+200     3301 tests/fixtures/oberguenzburg/2026-12-25/index.html http://www.langlauf-oberguenzburg.de/ (Ausschnitt)
+200    10064 tests/fixtures/eggenthal/2026-12-25/sheet.html https://docs.google.com/spreadsheets/d/e/2PACX-1vQsLtuO3BDLOzoG7TK1gRg7cPIiNFfHGlSw3rLzmL84kBVWxKWTMKIqQEsSuxEdQow-u8tema-98XkB/pubhtml/sheet?headers=false&gid=1474673446 (Ausschnitt)
+200     2477 tests/fixtures/nesselwang/2026-12-25/alpspitzbahn-allgaeu.html https://www.nesselwang.de/alpspitzbahn-allgaeu.html (Ausschnitt)
+200     1823 tests/fixtures/wildpoldsried/2026-12-25/loipenstatus.html http://www.ssv-wildpoldsried.de/index.php?plink=loipenstatus-und-plan (Ausschnitt)
+200     6804 tests/fixtures/dietmannsried/2026-12-25/loipennetz.html https://www.dietmannsried.de/sport-freizeit/loipennetz.html (Ausschnitt)
+200     1076 tests/fixtures/oy-mittelberg/2026-12-25/alpenblickloipe-in-moosbach-s2.html https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/alpenblickloipe-in-moosbach-s2/ (Ausschnitt)
+200     1448 tests/fixtures/oy-mittelberg/2026-12-25/dorfloipe-petersthal.html https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/dorfloipe-petersthal/ (Ausschnitt)
+200     1813 tests/fixtures/oy-mittelberg/2026-12-25/loipe-holz.html https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-holz/ (Ausschnitt)
+200     1935 tests/fixtures/oy-mittelberg/2026-12-25/loipe.html https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe/ (Ausschnitt)
+200     1736 tests/fixtures/immenstadt-stadt/2026-12-25/buehler-loipe.html https://www.stadt-immenstadt.de/wintersportbericht/detail/buehler-loipe/ (Ausschnitt)
+200     1717 tests/fixtures/immenstadt-stadt/2026-12-25/hinterhaselbachloipe.html https://www.stadt-immenstadt.de/wintersportbericht/detail/hinterhaselbachloipe/ (Ausschnitt)
+200     2007 tests/fixtures/immenstadt-stadt/2026-12-25/kalvarienbergloipe.html https://www.stadt-immenstadt.de/wintersportbericht/detail/kalvarienbergloipe/ (Ausschnitt)
+200     1423 tests/fixtures/westallgaeu/2026-12-25/loipen-in-gruenenbach.html https://www.westallgaeu.de/loipen-in-gruenenbach (Ausschnitt)
+200     1953 tests/fixtures/westallgaeu/2026-12-25/loipen-in-lindenberg.html https://www.westallgaeu.de/loipen-in-lindenberg (Ausschnitt)
+200     1222 tests/fixtures/westallgaeu/2026-12-25/loipen-in-stiefenhofen.html https://www.westallgaeu.de/loipen-in-stiefenhofen (Ausschnitt)
+200     1481 tests/fixtures/westallgaeu/2026-12-25/loipen-in-weiler-simmerberg.html https://www.westallgaeu.de/loipen-in-weiler-simmerberg (Ausschnitt)
