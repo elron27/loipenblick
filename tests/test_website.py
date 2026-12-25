@@ -76,7 +76,8 @@ def test_b7_daten_liegen_als_json_je_region(site):
         # Steiermark und Lungau (E-22)
         "ausseerland", "gesaeuse", "murau", "murtal", "hochsteiermark", "oststeiermark", "lipizzanerheimat", "lungau",
         # Allgaeu (E-27)
-        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu", "unterallgaeu"}  # westallgaeu: P71, unterallgaeu: P98
+        "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu", "unterallgaeu",  # westallgaeu: P71, unterallgaeu: P98
+        "oberpfaelzer-wald", "werdenfelser-land"}  # P100, P102
     for r in index["regionen"]:
         region = lies(site, r["datei"])
         assert region["region"]["slug"] == r["slug"] and region["gebiete"]
@@ -189,7 +190,9 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried", "oy-mittelberg",
         "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu",  # P95-P97, P99
         "ostallgaeu", "lechbruck-gemeinde", "goerisried", "wald-allgaeu", "aitrang", "buchenberg", "haldenwang", "altusried", "weitnau",
-        "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch"}  # P98
+        "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch",  # P98
+        "silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten", "landkreis-esslingen",
+        "grainau", "farchant"}  # P100-P102
 
 
 @pytest.mark.req("U6", ak=1)

@@ -267,6 +267,14 @@ regionen:
   name: Ostallgäu
   land: DE
   bundesland: Bayern
+- slug: oberpfaelzer-wald
+  name: Oberpfälzer Wald
+  land: DE
+  bundesland: Bayern
+- slug: werdenfelser-land
+  name: Werdenfelser Land (Grainau, Farchant)
+  land: DE
+  bundesland: Bayern
 - slug: unterallgaeu
   name: Unterallgäu
   land: DE
@@ -392,7 +400,7 @@ regionen:
   land: DE
   bundesland: Bayern
 - slug: isarwinkel
-  name: Isarwinkel (Lenggries, Jachenau)
+  name: Isarwinkel und Bad Tölz
   land: DE
   bundesland: Bayern
 
@@ -8860,18 +8868,6 @@ gebiete:
     name: Lauterhofen-Traunfeld
     hoehe_m: 541
     automatisch: true
-- slug: osm-altglashutte
-  name: Altglashütte
-  region: osm-oberpfalz
-  hoehe_m: 860
-  lat: 49.7512
-  lon: 12.3987
-  tourist_url: https://www.openstreetmap.org/#map=14/49.7512/12.3987
-  wetterstation:
-    id: '01392'
-    name: Flossenbürg
-    hoehe_m: 621
-    automatisch: true
 - slug: osm-holzkirchen
   name: Holzkirchen
   region: osm-miesbacher-land
@@ -9063,18 +9059,6 @@ gebiete:
     id: '06280'
     name: Aying (Brauerei)
     hoehe_m: 600
-    automatisch: true
-- slug: osm-letzau
-  name: Letzau
-  region: osm-oberpfalz
-  hoehe_m: 610
-  lat: 49.6666
-  lon: 12.2448
-  tourist_url: https://www.openstreetmap.org/#map=14/49.6666/12.2448
-  wetterstation:
-    id: '05397'
-    name: Weiden
-    hoehe_m: 440
     automatisch: true
 - slug: osm-egenried
   name: Egenried
@@ -11204,4 +11188,232 @@ gebiete:
     id: '03799'
     name: Opfenbach
     hoehe_m: 598
+    automatisch: true
+- slug: silberhuette
+  name: Silberhütte (Bärnau, Flossenbürg)
+  hoehe_m: 830
+  region: oberpfaelzer-wald
+  lat: 49.757
+  lon: 12.411
+  tourist_url: https://www.slz-silberhuette.org/de/loipenstatus/
+  wetterstation:
+    id: '00262'
+    name: Bärnau-Naab
+    hoehe_m: 607
+    automatisch: true
+- slug: letzau
+  name: Letzau bei Weiden
+  hoehe_m: 610
+  region: oberpfaelzer-wald
+  lat: 49.6666
+  lon: 12.2448
+  tourist_url: https://langlauf-letzau.de/
+  wetterstation:
+    id: '05397'
+    name: Weiden
+    hoehe_m: 440
+    automatisch: true
+- slug: kaltenbronn
+  name: Kaltenbronn
+  hoehe_m: 880
+  region: nordschwarzwald
+  lat: 48.708
+  lon: 8.447
+  tourist_url: https://infozentrum-kaltenbronn.de/langlauf-winter/
+  wetterstation:
+    id: '04710'
+    name: Simmersfeld
+    hoehe_m: 718
+    automatisch: true
+- slug: bad-wildbad-sommerberg
+  name: "Bad Wildbad: Sommerberg"
+  hoehe_m: 730
+  region: nordschwarzwald
+  lat: 48.747
+  lon: 8.53
+  tourist_url: https://infozentrum-kaltenbronn.de/langlauf-winter/
+  wetterstation:
+    id: '03713'
+    name: Oberreichenbach
+    hoehe_m: 646
+    automatisch: true
+- slug: dobel
+  name: Dobel
+  hoehe_m: 700
+  region: nordschwarzwald
+  lat: 48.799
+  lon: 8.497
+  tourist_url: https://infozentrum-kaltenbronn.de/langlauf-winter/
+  wetterstation:
+    id: '03713'
+    name: Oberreichenbach
+    hoehe_m: 646
+    automatisch: true
+- slug: enzkloesterle
+  name: Enzklösterle
+  hoehe_m: 600
+  region: nordschwarzwald
+  lat: 48.667
+  lon: 8.471
+  tourist_url: https://infozentrum-kaltenbronn.de/langlauf-winter/
+  wetterstation:
+    id: '04710'
+    name: Simmersfeld
+    hoehe_m: 718
+    automatisch: true
+- slug: besenfeld
+  name: Seewald-Besenfeld
+  hoehe_m: 780
+  region: nordschwarzwald
+  lat: 48.593
+  lon: 8.43
+  tourist_url: https://infozentrum-kaltenbronn.de/langlauf-winter/
+  wetterstation:
+    id: '04710'
+    name: Simmersfeld
+    hoehe_m: 718
+    automatisch: true
+- slug: nusplingen
+  name: Nusplingen und Schwenningen (Heuberg)
+  hoehe_m: 880
+  region: schwaebische-alb
+  lat: 48.12
+  lon: 8.94
+  tourist_url: https://tsv-nusplingen.de/ski/schneebericht
+  wetterstation:
+    id: '03268'
+    name: Meßstetten-Appental
+    hoehe_m: 900
+    automatisch: true
+- slug: tieringen
+  name: Tieringen (Meßstetten)
+  hoehe_m: 920
+  region: schwaebische-alb
+  lat: 48.202
+  lon: 8.872
+  tourist_url: https://www.sv-tieringen.de/hoernleloipe.html
+  wetterstation:
+    id: '03268'
+    name: Meßstetten-Appental
+    hoehe_m: 900
+    automatisch: true
+- slug: bitz
+  name: Bitz
+  hoehe_m: 890
+  region: schwaebische-alb
+  lat: 48.244
+  lon: 9.09
+  tourist_url: https://www.tv-bitz.de/abteilungen/lift-loipe/
+  wetterstation:
+    id: '07138'
+    name: Burladingen-Hausen
+    hoehe_m: 686
+    automatisch: true
+- slug: gerstetten
+  name: Gerstetten
+  hoehe_m: 620
+  region: schwaebische-alb
+  lat: 48.622
+  lon: 10.022
+  tourist_url: https://www.sc-gerstetten.de/
+  wetterstation:
+    id: '01627'
+    name: Gerstetten-Dettingen
+    hoehe_m: 561
+    automatisch: true
+- slug: bad-toelz-ellbach
+  name: "Bad Tölz: Ellbach"
+  hoehe_m: 700
+  region: isarwinkel
+  lat: 47.7817
+  lon: 11.579
+  tourist_url: https://www.toelzer-land.de/a-loipe-ellbach
+  wetterstation:
+    id: '14351'
+    name: Geretsried (Feuerwehrschule)
+    hoehe_m: 610
+    automatisch: true
+- slug: gaissach
+  name: Gaißach
+  hoehe_m: 670
+  region: isarwinkel
+  lat: 47.7363
+  lon: 11.5761
+  tourist_url: https://www.toelzer-land.de/a-loipe-gaissach
+  wetterstation:
+    id: '02943'
+    name: Lenggries
+    hoehe_m: 697
+    automatisch: true
+- slug: geretsried
+  name: Geretsried
+  hoehe_m: 600
+  region: isarwinkel
+  lat: 47.8721
+  lon: 11.4648
+  tourist_url: https://www.toelzer-land.de/a-loipen-geretsried
+  wetterstation:
+    id: '14351'
+    name: Geretsried (Feuerwehrschule)
+    hoehe_m: 610
+    automatisch: true
+- slug: bad-heilbrunn
+  name: Bad Heilbrunn
+  hoehe_m: 670
+  region: isarwinkel
+  lat: 47.7501
+  lon: 11.4629
+  tourist_url: https://www.toelzer-land.de/a-loipe-bad-heilbrunn
+  wetterstation:
+    id: '19912'
+    name: Bichl
+    hoehe_m: 630
+    automatisch: true
+- slug: grainau
+  name: Grainau
+  hoehe_m: 750
+  region: werdenfelser-land
+  lat: 47.475
+  lon: 11.022
+  tourist_url: https://www.grainau.de/langlaufen/
+  wetterstation:
+    id: '01550'
+    name: Garmisch-Partenkirchen
+    hoehe_m: 719
+    automatisch: true
+- slug: farchant
+  name: Farchant
+  hoehe_m: 670
+  region: werdenfelser-land
+  lat: 47.5344
+  lon: 11.1127
+  tourist_url: https://www.zugspitzland.de/erleben/winter/langlaufen
+  wetterstation:
+    id: '01550'
+    name: Garmisch-Partenkirchen
+    hoehe_m: 719
+    automatisch: true
+- slug: oberau
+  name: Oberau
+  hoehe_m: 660
+  region: werdenfelser-land
+  lat: 47.5566
+  lon: 11.1409
+  tourist_url: https://www.zugspitzland.de/erleben/winter/langlaufen
+  wetterstation:
+    id: '03677'
+    name: Oberammergau
+    hoehe_m: 832
+    automatisch: true
+- slug: eschenlohe
+  name: Eschenlohe
+  hoehe_m: 640
+  region: werdenfelser-land
+  lat: 47.5918
+  lon: 11.1829
+  tourist_url: https://www.zugspitzland.de/erleben/winter/langlaufen
+  wetterstation:
+    id: '03424'
+    name: Murnau
+    hoehe_m: 625
     automatisch: true

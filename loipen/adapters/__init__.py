@@ -35,6 +35,7 @@ from loipen.adapters.schweiz import MySwitzerlandAdapter
 from loipen.adapters.seefeld import SeefeldAdapter
 from loipen.adapters.stammdaten import StammdatenAdapter
 from loipen.adapters.steiermark import SteiermarkLoipenberichtAdapter
+from loipen.adapters.sueddeutschland import SUEDDEUTSCHLAND_SEITEN
 from loipen.adapters.suedtirol import DolomitiNordicSkiAdapter, OpenDataHubAdapter
 from loipen.adapters.tirolat import TirolAtAdapter
 from loipen.adapters.tourinfra import TourinfraAdapter
@@ -112,5 +113,7 @@ ADAPTERS: dict[str, Adapter] = {
     **GEMEINDESEITEN,
     # P95-P97 (25.12.2026): Vereins- und Gemeindeseiten im Allgaeu
     **ALLGAEU_SEITEN,
+    # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg, nur Test
+    **SUEDDEUTSCHLAND_SEITEN,
     **NETZSEITEN,
 }
