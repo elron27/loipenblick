@@ -16,6 +16,7 @@ Offene von allen Kilometern: ab 90 % offen, darunter eingeschraenkt, 0 km geschl
 tests/fixtures/<quelle>/2026-12-24.
 """
 
+import json
 import re
 import time
 from collections.abc import Callable
@@ -283,48 +284,56 @@ def lese_finsterwald(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
 _MONATE_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 
-def _schliesstage(satz: str) -> set[tuple[int, int]]:
-    """(Tag, Monat) je Schliesstag: "25 dicembre", "25 e 26 dicembre", "dal 24 al 26 dicembre", "dal 30 dicembre al 2 gennaio"."""
-    tage, offen, bis = set(), [], False
-    for wort in re.findall(r"\d{1,2}|[a-zà]+", satz.lower()):
-        if wort.isdigit() and 1 <= int(wort) <= 31:
-            offen.append((int(wort), bis))
-            bis = False
-        elif wort == "al":
-            bis = True
-        elif wort in _MONATE_IT and offen:
-            monat = _MONATE_IT.index(wort) + 1
-            for n, (tag, ende) in enumerate(offen):
-                if ende and n:
-                    tage.update((t, monat) for t in range(offen[n - 1][0], tag + 1))
-                elif ende and tage:  # Zeitraum ueber den Monatswechsel
-                    von_tag, von_monat = max(tage, key=lambda t: (t[1] == monat, t))
-                    tage.update((t, von_monat) for t in range(von_tag, 32))
-                    tage.update((t, monat) for t in range(1, tag + 1))
-                else:
-                    tage.add((tag, monat))
-            offen = []
-    return tage
+_TAG_IT = r"(\d{1,2})(?:\s+(" + "|".join(_MONATE_IT) + r"))?"
+_WOCHENTAG_IT = r"(?:(?:lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\s+)?"
+
+
+def _schliesst_heute(satz: str, jetzt: datetime) -> bool | None:
+    """Gilt der Schliesssatz heute? Versteht nur "25 dicembre", "25 e 26 dicembre", "dal 24 al 26 dicembre" (auch ueber den Monatswechsel).
+    Alles andere ("fino al", "dal 20 dicembre" ohne Ende, kein Tag) ist None: nicht raten."""
+    satz = satz.lower()
+    if re.search(r"\bfino\b|\bda (?:oggi|domani)\b", satz):
+        return None
+
+    def tag(zahl: str, monat: str) -> tuple[int, int]:
+        return _MONATE_IT.index(monat) + 1, int(zahl)
+    heute = (jetzt.month, jetzt.day)
+    if m := re.search(rf"\bdal\s+{_WOCHENTAG_IT}{_TAG_IT}\s+al\s+{_WOCHENTAG_IT}{_TAG_IT}", satz):
+        if not m.group(4):
+            return None
+        von, bis = tag(m.group(1), m.group(2) or m.group(4)), tag(m.group(3), m.group(4))
+        return von <= heute <= bis if von <= bis else heute >= von or heute <= bis
+    if re.search(r"\bdal\b|\bal\b", satz):
+        return None
+    tage, monat = [], None
+    for zahl, name in reversed(re.findall(rf"\b{_TAG_IT}\b", satz)):  # "25 e 26 dicembre": der Monat steht hinter dem letzten Tag
+        monat = name or monat
+        if monat is None:
+            return None
+        tage.append(tag(zahl, monat))
+    return heute in tage if tage else None
 
 
 def lese_campra(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     """campra.ch, Startseite: Ueberschrift "Aperti 18 km di piste di sci di fondo", kein Stand. "Venerdì 25 dicembre le piste sono chiuse"
-    gilt nur an den genannten Tagen. Eine Schliessung ohne lesbaren Tag neben "Aperti" ist ein Widerspruch: unbekannt."""
+    gilt nur an den genannten Tagen. Eine Schliessung, die nicht sicher zu deuten ist, ist neben "Aperti" ein Widerspruch: unbekannt."""
     text = _text(sel.css("body"))
     offen = re.search(r"\bApert[ie] (\d+(?:[.,]\d+)?) km di piste", text)
-    zu_ohne_tag = None
-    for m in re.finditer(r"[^.!?]*\bpiste (?:sono |rimangono |restano |saranno )?chiuse\b[^.!?]*", text, re.I):
-        tage = _schliesstage(m.group(0))
-        if (jetzt.day, jetzt.month) in tage:
-            return {"Campra": Befund(ZU, m.group(0).strip(), jetzt.replace(hour=0, minute=0, second=0, microsecond=0))}
-        if not tage:
-            zu_ohne_tag = m.group(0).strip()
+    unklar = None
+    for m in re.finditer(r"[^.!?]*\b(?:piste\b[^.!?]*\bchiuse|chiuse\b[^.!?]*\bpiste)\b[^.!?]*", text, re.I):
+        satz = m.group(0).strip()
+        heute = _schliesst_heute(satz, jetzt)
+        if heute:
+            return {"Campra": Befund(ZU, satz, jetzt.replace(hour=0, minute=0, second=0, microsecond=0))}
+        if heute is None:
+            unklar = satz
     if offen:
         km = parse_zahl(offen.group(1).replace(".", ","))
-        if zu_ohne_tag:
-            return {"Campra": Befund(UNBEKANNT, f"{offen.group(0)}; {zu_ohne_tag}")}
+        if unklar:
+            return {"Campra": Befund(UNBEKANNT, f"{offen.group(0)}; {unklar}")}
         return {"Campra": Befund(aus_km(km, None), offen.group(0), None, km)}
-    return {"Campra": Befund(ZU, zu_ohne_tag)} if zu_ohne_tag else {}
+    # ohne "Aperti ... km" gilt eine Schliessung ohne jedes Datum, sonst bleibt der Zustand unbekannt
+    return {"Campra": Befund(UNBEKANNT if re.search(r"\d", unklar) else ZU, unklar)} if unklar else {}
 
 
 def lese_evolene(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
@@ -361,10 +370,19 @@ def lese_infosnow_grimmialp(sel: Selector, jetzt: datetime) -> dict[str, Befund]
 
 
 def lese_taesch(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
-    """zermatt.swiss, Langlaufloipe Matterhorn (Taesch-Randa): unter der Ueberschrift "Geschlossen" oder "Geöffnet", kein Stand.
-    Die Seite wurde am 24.12.2026 umgebaut (Zustand nicht mehr im Absatz); die fette Zeile unter der Ueberschrift passt auf beide Fassungen."""
-    wort = _text(sel.xpath("//h1[contains(.,'Langlaufloipe')]/following::div[contains(@class,'font-bold')][1]"))
-    return {"Täsch-Randa": Befund(deute_zustand(wort)[0], wort)} if wort and len(wort) < 40 else {}
+    """zermatt.swiss, Langlaufloipe Taesch (Taesch-Randa), kein Stand. Der sichtbare Text zeigt den Zustand nicht bei jedem Abruf, die
+    Seitendaten (JSON "__NUXT_DATA__", eine Liste, deren Eintraege sich ueber ihre Nummer verweisen) immer."""
+    roh = sel.xpath("//script[@id='__NUXT_DATA__']/text()").get()
+    try:
+        daten = json.loads(roh or "[]")
+    except ValueError:
+        return {}
+    for e in daten:
+        if isinstance(e, dict) and {"Name", "Opening_Status_Filter__c"} <= e.keys():
+            name, wort = (daten[i] if isinstance(i := e[k], int) and 0 <= i < len(daten) else None for k in ("Name", "Opening_Status_Filter__c"))
+            if name == "Langlaufloipe Täsch" and isinstance(wort, str):
+                return {"Täsch-Randa": Befund(deute_zustand(wort)[0], wort)}
+    return {}
 
 
 GNADENALM_KM = 20  # Vollbetrieb laut Seite (24.12.2026); fehlt eine der drei Loipen (3,5, 5,5 und 7,2 km), sind es unter 90 %

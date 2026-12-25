@@ -143,6 +143,7 @@ def test_p92_campra_schliesst_nur_am_genannten_tag():
     ("Il 25 e 26 dicembre le piste sono chiuse", (25, 26), (24, 27)),
     ("Il 25 dicembre e il 27 dicembre le piste sono chiuse", (25, 27), (26, 28)),
     ("Dal 24 al 26 dicembre le piste sono chiuse", (24, 25, 26), (23, 27)),
+    ("Le piste sono chiuse dal 24 dicembre al 26 dicembre", (24, 26), (10, 23, 27)),
     ("Dal 30 dicembre al 2 gennaio le piste sono chiuse", (30, 31), (29,)),
     ("Le piste rimangono chiuse il 28 dicembre", (28,), (27,))])
 def test_p92_campra_mehrere_schliesstage(satz, zu, auf):
@@ -152,8 +153,12 @@ def test_p92_campra_mehrere_schliesstage(satz, zu, auf):
 
 
 @pytest.mark.req("P92", ak=2)
-def test_p92_campra_schliessung_ohne_lesbaren_tag_ist_widerspruch():
-    assert eine("campra", "Venerdì 25 dicembre le piste sono chiuse", "Domani le piste sono chiuse").status == FRAGLICH
+@pytest.mark.parametrize("satz", [
+    "Domani le piste sono chiuse", "Le piste sono chiuse fino al 26 dicembre", "Le piste sono chiuse dal 20 dicembre",
+    "Piste chiuse per mancanza di neve dal 20 dicembre", "Le piste di fondo sono chiuse", "Le piste sono momentaneamente chiuse",
+    "Oggi sono chiuse tutte le piste"])
+def test_p92_campra_schliessung_ohne_sicheren_tag_ist_widerspruch(satz):
+    assert eine("campra", "Venerdì 25 dicembre le piste sono chiuse", satz).status == FRAGLICH
 
 
 @pytest.mark.req("P93", ak=2)
@@ -178,13 +183,10 @@ def test_p93_einzelne_loipen_ergeben_offen_eingeschraenkt_oder_geschlossen():
 
 
 @pytest.mark.req("P93", ak=1)
-def test_p93_taesch_alter_und_neuer_seitenaufbau():
-    """Die Seite wurde am 24.12.2026 zwischen Schnappschuss und Live-Lauf umgebaut."""
-    pfad = quelle("taesch")["config"]["seiten"][0].strip("/")
-    alt = (FIXTURES / "taesch" / "2026-12-24" / "langlaufloipe-alter-aufbau.html").read_text(encoding="utf-8")
-    q = quelle("taesch")
-    e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher("taesch", q["base_url"], ersetze={pfad: alt}))
-    assert [d.status for d in e.loipen] == [ZU] and eine("taesch").status == ZU
+def test_p93_taesch_liest_die_seitendaten_auch_ohne_sichtbaren_zustand():
+    """Am 24. und 25.12.2026 zeigte der sichtbare Text den Zustand mal, mal nur einen Platzhalter."""
+    assert "animate-pulse" in seite("taesch", "langlaufloipe") and eine("taesch").status == ZU
+    assert lauf("taesch", "__NUXT_DATA__\">[", "__NUXT_DATA__\">[[").loipen == []
 
 
 @pytest.mark.req("P93", ak=2)
