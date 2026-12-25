@@ -6328,6 +6328,32 @@ gebiete:
     name: Sankt Blasien-Menzenschwand
     hoehe_m: 882
     automatisch: true
+- slug: waldkirch-kandel
+  name: Waldkirch-Kandel
+  hoehe_m: 1000
+  region: hochschwarzwald
+  # Kandelgipfel ungefaehr (25.12.2026, aus Kartenwissen gerundet, nicht gegen OSM geprueft); Wetterstation nur Naeherung (Breitnau)
+  lat: 48.063
+  lon: 8.011
+  tourist_url: https://www.loipenportal.de/schwarzwald
+  wetterstation:
+    id: '00684'
+    name: Breitnau
+    hoehe_m: 1000
+    automatisch: true
+- slug: zeller-bergland-froehnd
+  name: Zeller Bergland (Fröhnd)
+  hoehe_m: 800
+  region: hochschwarzwald
+  # Ortsmitte Froehnd ungefaehr (25.12.2026, aus Kartenwissen gerundet, nicht gegen OSM geprueft); Wetterstation nur Naeherung (St. Blasien-Menzenschwand)
+  lat: 47.76
+  lon: 7.85
+  tourist_url: https://www.loipenportal.de/schwarzwald
+  wetterstation:
+    id: '03253'
+    name: Sankt Blasien-Menzenschwand
+    hoehe_m: 882
+    automatisch: true
 - slug: hohtann-belchen
   name: Hohtann-Belchen (Aitern, Wieden)
   hoehe_m: 1100
