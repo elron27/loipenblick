@@ -11,10 +11,12 @@ from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 import pytest
+from parsel import Selector
 
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
 from loipen.adapters import sueddeutschland as sued
+from loipen.adapters.gemeindeseiten import deute_zustand
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
@@ -185,11 +187,42 @@ def test_p101_esslingen_gespurt_und_zustand():
 
 @pytest.mark.req("P101", ak=3)
 @pytest.mark.parametrize(("zustand", "gespurt", "status"), [
-    ("", "ja", OFFEN), ("gut", "ja", OFFEN), ("gesperrt", "ja", ZU), ("", "", FRAGLICH), ("", "nein", ZU), ("", "Samstag früh", FRAGLICH)])
+    ("", "ja", OFFEN), ("gut", "ja", OFFEN), ("gesperrt", "ja", ZU), ("", "", FRAGLICH), ("", "nein", ZU), ("", "Samstag früh", FRAGLICH),
+    ("kein Schnee", "ja", FRAGLICH), ("nicht empfehlenswert", "ja", FRAGLICH)])
 def test_p101_esslingen_verneinender_zustand_geht_vor(zustand, gespurt, status):
     html = (f"<h3>Asch-Loipe (klassisch)</h3><table><tr><td>Zustand:</td><td>{zustand}</td></tr><tr><td>Gespurt:</td><td>{gespurt}</td></tr>"
             "<tr><td>Stand:</td><td>24.12.2026</td></tr></table>")
     assert lauf("landkreis-esslingen", {"start/tourismus/wintersport.html": html}).loipen[0].status == status
+
+
+@pytest.mark.req("P101", ak=3)
+def test_p101_esslingen_sperre_im_hinweis_ist_nicht_offen():
+    html = ("<h3>Asch-Loipe (klassisch)</h3><table><tr><td>Zustand:</td><td></td></tr><tr><td>Gespurt:</td><td>ja</td></tr>"
+            "<tr><td>Hinweise:</td><td>Loipe wegen Baumbruch gesperrt</td></tr><tr><td>Stand:</td><td>24.12.2026</td></tr></table>")
+    assert lauf("landkreis-esslingen", {"start/tourismus/wintersport.html": html}).loipen[0].status == FRAGLICH
+
+
+@pytest.mark.req("P101", ak=2)
+@pytest.mark.parametrize(("angabe", "status"), [
+    ("gespurt", OFFEN), ("nicht gespurt", ZU), ("geöffnet ab Freitag", FRAGLICH), ("offen ab morgen", FRAGLICH),
+    ("gespurt, aber nicht empfohlen", FRAGLICH), ("präpariert wird erst bei mehr Schnee", FRAGLICH), ("", FRAGLICH)])
+def test_p101_bitz_liest_die_ganze_angabe(angabe, status):
+    text = f"<p>aktueller Stand: (24.12.2026, 08:18 Uhr)</p><p>LOIPEN klassisch:</p><p>geschlossen</p><p>LOIPE Skating</p><p>{angabe}</p><p>Besuchen Sie uns</p>"
+    assert sued.lese_bitz(Selector(text), "").zeilen and deute_zustand(sued.lese_bitz(Selector(text), "").zeilen[0].skating)[0] == status
+
+
+@pytest.mark.req("P101", ak=1)
+@pytest.mark.parametrize(("spur", "status", "tag"), [("01.12.", OFFEN, date(2026, 12, 1)), ("30.12.", OFFEN, date(2025, 12, 30)), ("neulich", FRAGLICH, None)])
+def test_p101_kaltenbronn_spurtag_ohne_jahr(am_25_dezember, spur, status, tag):
+    d = geaendert("kaltenbronn", ('<td class="column-3"></td><td class="column-4">geschlossen</td>',
+                                  f'<td class="column-3">{spur}</td><td class="column-4">gespurt</td>')).loipen[0]
+    assert (d.status, d.quelle_aktualisiert_at and d.quelle_aktualisiert_at.date()) == (status, tag)
+
+
+@pytest.mark.req("P101", ak=2)
+def test_p101_tieringen_datum_im_satz_ist_kein_stand():
+    text = '<div id="hoernleloipe">Update: Sonntag, 20.12., 19:54 h, kein Schnee bis 4.1.27 Zustand klassische-Loipe: gespurt Wetter: kalt</div>'
+    assert sued.lese_tieringen(Selector(text), "").stand is None
 
 
 @pytest.mark.req("P101", ak=4)

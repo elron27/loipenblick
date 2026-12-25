@@ -32,6 +32,15 @@ def _zeitpunkt(text: str) -> datetime | None:
     return parse_datum(" ".join(t for t in m.groups() if t)) if m else None
 
 
+def _spurtag(text: str) -> datetime | None:
+    """Tag der Spur; '01.12.' ohne Jahr ist der letzte 1. Dezember, der schon vorbei ist."""
+    if tag := _zeitpunkt(text):
+        return tag
+    m = re.search(r"(?<!\d)(\d{1,2}\.\d{1,2}\.)", text)
+    jahre = (_heute().year, _heute().year - 1)
+    return next((d for j in jahre if (d := parse_datum(f"{m.group(1)}{j}")) and d <= _heute()), None) if m else None
+
+
 def _km_im_namen(text: str) -> tuple[str, float | None]:
     """'Waldrunde 5,9 km' -> ('Waldrunde', 5.9)."""
     m = re.match(r"(.+?)\s+(\d+(?:,\d+)?\s*km)$", text)
@@ -103,7 +112,7 @@ def lese_steinwald(sel: Selector, url: str) -> Bericht:
 def lese_kaltenbronn(sel: Selector, url: str) -> Bericht:
     """infozentrum-kaltenbronn.de, Loipenbericht: Tabelle Loipen / km / Zuletzt präpariert / Zustand / Klassik / Skating /
     Einstufung mit Zwischenueberschriften. "(1)" bei Skating ist eine Fussnote und zaehlt nicht. Der Stand der Seite war am
-    25.12.2026 leer; steht in "Zuletzt präpariert" ein Datum, ist es der Tag der Spur."""
+    25.12.2026 leer; steht in "Zuletzt präpariert" ein Datum, ist es der Tag der Spur. Ein unlesbarer Eintrag dort belegt kein "gespurt"."""
     kopf = re.search(rf"Aktualisiert:\s*({_TAG}(?:\D{{1,3}}{_UHR})?)", _text(sel.xpath("//body")))
     b = Bericht(stand=_zeitpunkt(kopf.group(1)) if kopf else None)
     for tr in sel.xpath("//table[contains(@class,'tablepress')][contains(.,'Zustand')]/tbody/tr"):
@@ -111,8 +120,9 @@ def lese_kaltenbronn(sel: Selector, url: str) -> Bericht:
         if len(td) < 7 or not td[1]:
             continue  # Zwischenueberschrift
         kl, sk = td[4].upper() == "X", td[5].upper() == "X"
-        spur = _zeitpunkt(td[2])
-        b.zeilen.append(Zeile(td[0], zustand=td[3], laenge_km=_laenge(f"{td[1]} km"), schwierigkeit=td[6], stand=spur, stand_ist_spurung=spur is not None,
+        spur = _spurtag(td[2])
+        unklar = td[2] not in ("", "-", "–") and spur is None and deute_zustand(td[3])[0] != Status.GESCHLOSSEN
+        b.zeilen.append(Zeile(td[0], zustand=_UNKLAR if unklar else td[3], laenge_km=_laenge(f"{td[1]} km"), schwierigkeit=td[6], stand=spur, stand_ist_spurung=spur is not None,
                               technik=Technik.BEIDES if kl and sk else Technik.KLASSISCH if kl else Technik.SKATING if sk else Technik.UNBEKANNT,
                               zusatz=f"zuletzt präpariert {td[2]}" if td[2] else ""))
     return b
@@ -148,29 +158,31 @@ def lese_tieringen(sel: Selector, url: str) -> Bericht:
     ende = r"Zustand (?:klassische|Skating)-Loipe|Wetter\s*:|WP\b|Webcam"
     schnee = re.search(r"Schneehöhe:\s*(\d+(?:\s*-\s*\d+)?\s*cm)", text)
     kl, sk = (_nach_wort(text, f"Zustand {t}-Loipe", ende) or "-" for t in ("klassische", "Skating"))
-    stand = re.search(r"Update:(.{0,60})", text)
+    update = re.search(rf"Update:\s*(?:[A-Za-z]+,?\s*)?({_TAG}(?:\D{{1,3}}{_UHR})?)", text)
+    stand = _zeitpunkt(update.group(1)) if update else None
     return Bericht([Zeile("Hörnleloipe", klassisch=kl, skating=sk, zusatz=f"Schneehöhe {schnee.group(1)}" if schnee else "")],
-                   stand=_zeitpunkt(stand.group(1)) if stand else None)
+                   stand=stand if stand and stand <= _heute() else None)
 
 
 def lese_bitz(sel: Selector, url: str) -> Bericht:
     """tv-bitz.de, Lift und Loipe: Kasten "aktueller Stand: (20.12.2026, 08:18 Uhr/SK)", darunter "LOIPEN klassisch:" und
-    "LOIPE Skating" mit dem Zustand in der naechsten Zeile."""
+    "LOIPE Skating" mit dem Zustand in der naechsten Zeile, danach der Hinweis auf Facebook. Gelesen wird immer die ganze Angabe
+    ("geöffnet ab Freitag" ist nicht offen); fehlt das Ende, bleibt Skating unbekannt."""
     text = _text(sel.xpath("//body"))
     m = re.search(rf"aktueller Stand:\s*\(({_TAG}\D{{1,3}}{_UHR})[^)]*\)(.*)$", text, re.I)
     if not m:
         return Bericht()
     kl = re.search(r"LOIPEN? klassisch\s*:?\s*(.{0,60}?)\s*LOIPEN? Skating", m.group(2), re.I)
-    sk = re.search(r"LOIPEN? Skating\s*:?\s*((?:nicht |teilweise |eingeschränkt )?(?:geschlossen|geöffnet|gespurt|gesperrt|präpariert|befahrbar|offen))\b",
-                   m.group(2), re.I)
+    sk = re.search(r"LOIPEN? Skating\s*:?\s*(.{0,80}?)\s*(?:Besuchen Sie|$)", m.group(2), re.I)
     if not kl:
         return Bericht()
-    return Bericht([Zeile("Bitzer Loipe", klassisch=kl.group(1) or "-", skating=sk.group(1) if sk else "-")], stand=_zeitpunkt(m.group(1)))
+    return Bericht([Zeile("Bitzer Loipe", klassisch=kl.group(1) or "-", skating=(sk.group(1) or "-") if sk else "-")], stand=_zeitpunkt(m.group(1)))
 
 
 def lese_esslingen(sel: Selector, url: str) -> Bericht:
     """landkreis-esslingen.de, Wintersport: je Loipe eine Ueberschrift und eine Tabelle Zustand / Gespurt / Schneehöhe / Stand /
-    Hinweise. "Gespurt: nein" gilt; ein verneinender Zustand geht vor "Gespurt: ja"."""
+    Hinweise. "Gespurt: nein" gilt. "Gespurt: ja" gilt nur, wenn der Zustand leer, gut oder offen ist und kein Hinweis eine Sperre nennt; sonst
+    zaehlt der Zustand, auch wenn er unbekannt ist."""
     b = Bericht()
     for h3 in sel.xpath("//h3[contains(.,'Loipe')]"):
         feld = {}
@@ -182,9 +194,15 @@ def lese_esslingen(sel: Selector, url: str) -> Bericht:
             continue
         gespurt = {"ja": "gespurt", "nein": "nicht gespurt"}.get(feld["Gespurt"].lower(), feld["Gespurt"])
         zustand = feld.get("Zustand", "")
-        geschlossen = bool(zustand) and deute_zustand(zustand)[0] == Status.GESCHLOSSEN
+        if deute_zustand(gespurt)[0] == Status.OFFEN:
+            gut = zustand.lower() in ("", "-", "gut", "sehr gut") or deute_zustand(zustand)[0] == Status.OFFEN
+            wert = gespurt if gut else zustand
+            if deute_zustand(wert)[0] != Status.GESCHLOSSEN and re.search(r"gesperrt|sperrung|geschlossen|\bnicht\b", feld.get("Hinweise", ""), re.I):
+                wert = _UNKLAR
+        else:
+            wert = zustand if zustand and deute_zustand(zustand)[0] == Status.GESCHLOSSEN else gespurt or zustand or "-"
         name = re.sub(r"\s*\([^)]*\)$", "", _text(h3))
-        b.zeilen.append(Zeile(name, zustand=zustand if geschlossen else gespurt or zustand or "-", technik=_technik(_text(h3)), stand=_zeitpunkt(feld.get("Stand", "")),
+        b.zeilen.append(Zeile(name, zustand=wert, technik=_technik(_text(h3)), stand=_zeitpunkt(feld.get("Stand", "")),
                               zusatz="; ".join(f"{k} {feld[k]}" for k in ("Zustand", "Schneehöhe", "Hinweise") if feld.get(k))))
     return b
 
