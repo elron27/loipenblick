@@ -619,6 +619,14 @@ gebiete:
     min: 43
     max: 117
     winter: 10
+  letzau:
+    station: Weiden
+    hoehe_m: 440
+    dienst: dwd
+    tage: 1
+    min: 0
+    max: 5
+    winter: 9
   leysin:
     station: Leysin
     hoehe_m: 1300
@@ -1043,14 +1051,6 @@ gebiete:
     min: 0
     max: 12
     winter: 10
-  osm-letzau:
-    station: Weiden
-    hoehe_m: 440
-    dienst: dwd
-    tage: 1
-    min: 0
-    max: 5
-    winter: 9
   osm-lunz-am-see:
     station: Lunz am See
     hoehe_m: 612

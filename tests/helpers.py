@@ -35,7 +35,10 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                                   "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24"),
                  # P95-P97 (25.12.2026): Loipenberichte im Allgaeu (Ausschnitte der Seiten)
                  **dict.fromkeys(("kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried",
-                                  "oy-mittelberg", "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu"), "2026-12-25")}
+                                  "oy-mittelberg", "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu"), "2026-12-25"),
+                 # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg (Ausschnitte ohne Kontaktdaten)
+                 **dict.fromkeys(("silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten",
+                                  "landkreis-esslingen", "grainau", "farchant"), "2026-12-25")}
 
 
 class FixtureFetcher:
@@ -131,6 +134,7 @@ LUNGAU_LISTE = "de/winter/abseits-der-piste/langlaufen/loipenuebersicht"
 ZELL_TOUREN = ["1-schlossloipe~11073", "2-brunnwiesenloipe~11074", "3-nachtloipe~11070", "4-golfplatzloipe~10377", "5-schuettdorf-loipe~10380",
                "6-tauern-spa-loipe~11086", "hoehenloipe-plettsaukopf~10371", "loipe-bruck~10379", "loipen-piesendorf-und-niedernsill~10375"]
 SEITEN_QUELLEN = {
+    "toelzerland": {n: f"2026-12-25/{n}.html" for n in ("a-loipe-ellbach", "a-loipe-gaissach", "a-loipen-geretsried", "a-loipe-bad-heilbrunn")},  # P102
     "eggenthal": {EGGENTHAL_TABELLE: "2026-12-25/sheet.html"},  # P95
     "wildpoldsried": {"index.php?plink=loipenstatus-und-plan": "2026-12-25/loipenstatus.html"},  # P96
     "innsbruck": {"innsbruck_new/lebensraum_innsbruck.aspx?lang=de": "2026-11-19/lebensraum_innsbruck.html"},  # P32
