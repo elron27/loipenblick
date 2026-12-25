@@ -69,7 +69,7 @@ Preise laut Anbieterseite am 13.11.2026, inklusive 19 % MwSt.
 
 ### Ablauf (B8, B21)
 
-Nach jedem erfolgreichen Lauf (Saison 7, 12, 17 Uhr) lädt der Worker die neue Seite hoch. Nur das NAS baut die Verbindung auf, das Heimnetz bleibt zu (N-09).
+Nach jedem erfolgreichen Lauf (Saison 7, 10, 13, 17 Uhr) lädt der Worker die neue Seite hoch. Nur das NAS baut die Verbindung auf, das Heimnetz bleibt zu (N-09).
 
 1. **Erzeugen.** Der Generator schreibt Daten-Dateien mit Inhalts-Hash im Namen, z. B. `daten/region-tirol.3f2a9c.json`. `index.json` verweist auf die aktuellen Namen. Gleiche Daten ergeben den gleichen Namen, unveränderte Regionen werden nicht neu hochgeladen.
 2. **Phase 1: neue Dateien.** Alle Dateien hochladen, die es auf dem Server noch nicht gibt. Vorhandene Dateien werden nie überschrieben.

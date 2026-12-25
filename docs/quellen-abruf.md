@@ -19,7 +19,7 @@ Stand 19.11.2026, aus `config/sources.yaml`, `loipen/fetcher.py`, `loipen/zeitpl
 
 | Punkt | Umsetzung | Wo |
 |---|---|---|
-| Abrufzeiten | Saison 1.11.–30.4.: 7, 12 und 17 Uhr (3 Läufe am Tag). Außerhalb: 1 Lauf um 8 Uhr. Ausnahmen siehe Tabelle unten. | `zeitplan` in `config/sources.yaml`, `loipen/zeitplan.py` |
+| Abrufzeiten | Saison 1.11.–30.4.: 7, 10, 13 und 17 Uhr (4 Läufe am Tag). Außerhalb: 1 Lauf um 8 Uhr. Ausnahmen siehe Tabelle unten. | `zeitplan` in `config/sources.yaml`, `loipen/zeitplan.py` |
 | Abstand zwischen Anfragen | Mindestens `LOIPEN_REQUEST_DELAY_S` = **5 s** je Domain, nacheinander, nie parallel. Verlangt die robots.txt einen größeren `Crawl-delay` (z. B. St. Anton 10 s), gilt der. | `HoeflicherFetcher._warte`, `abstand_fuer` |
 | robots.txt | Wird je Domain gelesen und vor jeder URL geprüft. Verbot = URL wird nicht angefragt. robots.txt mit 401/403 gilt als Verbot, fehlt sie (404), gilt alles als erlaubt. | `HoeflicherFetcher._robots_fuer` |
 | Folgen der robots.txt | Gesperrt und darum **nicht** abgerufen: GPX von tirol.mapservices.eu und von Berchtesgaden, Kartendaten von Dolomiti NordicSki, salzkammergut.at, bergfex, zillertal.at. | `nutzung`, `strecke_hinweis` in `sources.yaml` |

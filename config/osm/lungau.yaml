@@ -36,7 +36,7 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       herkunft: osm
     verleih: []
-  osm-schoenfeld:
+  schoenfeld-thomatal:
     parkplaetze:
     - id: node/7767823606
       name: null
@@ -52,7 +52,7 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/610069591
       herkunft: osm
-  osm-st-andrae-lungau:
+  st-andrae-goeriach:
     parkplaetze:
     - id: way/224401077
       name: null
@@ -61,7 +61,7 @@ gebiete:
       gebuehr_text: kostenlos laut OpenStreetMap
       url: https://www.openstreetmap.org/way/224401077
       herkunft: osm
-  osm-weisspriach:
+  mariapfarr:
     parkplaetze:
     - id: way/230900470
       name: null

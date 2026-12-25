@@ -84,17 +84,18 @@ def test_worker_ablauf_gegen_die_attrappe(session, server):
     assert wetter.messungen > 0 and wetter.vorhersagen > 0
     # + tirol, kitzbueheler-alpen, langlaufdorf, berchtesgaden, tannheimer, seefeld, kufsteinerland, kaiserwinkl,
     #   (achensee ist abgelehnt, B30) dolomiti-nordicski, opendatahub, engadin, davos-klosters, goms, gastein, ramsau, seefeld-tourinfra, myswitzerland
+    #   + 12 hinter "7 + 6 + 10": P99 Burgberg, Rettenberg, Sonthofen (25.12.)
     assert session.scalar(select(func.count()).select_from(Loipe)) == 253 + 75 + 26 + 9 + 7 + 4 + 701 + 71 + 5 + 6 + 21 + 49 + 21 + 23 + 118 + 190 \
         + 27 + 15 + 2 + 8 + 1 \
         + 75 \
         + 242 \
         + 108 + 36 + 39 + 15 + 42 + 42 + 340 + 15 + 6 + 89 \
-        + 7 + 6 + 10 \
+        + 7 + 6 + 10 + 12 \
         + 6 + 14 + 11 + 11 + 10 + 20 \
         + 40 + 7 + 7 \
         + 59 + 21 \
         + 14 + 3 + 10 + 19 + 3 + 12 + 26 + 6 + 2  + 7 + 42 + 6 + 26 \
-        + 12 + 39 + 140 + 2 + 49 + 22 + 9 + 5 + 22 + 79 + 27 + 249 + 12 + 37 + 7 + 1 + 171 + 117 + 6 + 57 + 268 + 90 + 3 + 9 + 5 + 164 + 22 + 188  # P95-P99 Allgäu 188 (25.12.); P92-P94 Netzseiten 22, P82 Böhmerwald 12, ein OSM-Netz weniger (25.12.); P86-P90 Gemeindeseiten 164 (24.12.); P72 Oberreute 5; P71 Scheidegg 3, Bregenzerwald-Loipenbericht 9 (24.12.); P85 OSM-Netze Alpen; P29 neun Orte und P80-P84 (40+11+2+7+4+22+158+4+6+2) 24.12.; P64 Wintersport-Arena Sauerland, P65 Hohtann-Belchen 23.12.; P58 Toelzer Land, P70 Schweiz-Zweitweg 19.12.; P63 Damuels-Mellau, P62 Montafon, P61 Oberwiesenthal, P60 Loipenportal Thueringer Wald/Sauerland, P59 Berchtesgaden 17.12.; P57 chiemgau-web 17.12.; P56 Pfaffenwinkel 13.12.; P55 Ebersberger Land (2+2+1) 13.12.; P54 Kaunertal 11.12.; P53 Muensingen 10.12.; Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Hochschwarzwald (Schwäbische Alb: Sphäre abgelehnt, B30)
+        + 12 + 39 + 140 + 2 + 49 + 22 + 9 + 5 + 22 + 79 + 27 + 249 + 12 + 37 + 7 + 1 + 171 + 117 + 6 + 57 + 268 + 83 + 3 + 9 + 5 + 164 + 22 + 176  # P95-P99 Allgäu 176 (25.12.); sieben OSM-Netze weniger (25.12.); P92-P94 Netzseiten 22, P82 Böhmerwald 12, ein OSM-Netz weniger (25.12.); P86-P90 Gemeindeseiten 164 (24.12.); P72 Oberreute 5; P71 Scheidegg 3, Bregenzerwald-Loipenbericht 9 (24.12.); P85 OSM-Netze Alpen; P29 neun Orte und P80-P84 (40+11+2+7+4+22+158+4+6+2) 24.12.; P64 Wintersport-Arena Sauerland, P65 Hohtann-Belchen 23.12.; P58 Toelzer Land, P70 Schweiz-Zweitweg 19.12.; P63 Damuels-Mellau, P62 Montafon, P61 Oberwiesenthal, P60 Loipenportal Thueringer Wald/Sauerland, P59 Berchtesgaden 17.12.; P57 chiemgau-web 17.12.; P56 Pfaffenwinkel 13.12.; P55 Ebersberger Land (2+2+1) 13.12.; P54 Kaunertal 11.12.; P53 Muensingen 10.12.; Frankenwald 10.12.; Passauer Land 09.12.; P46 Fraenkische Schweiz, P47 OSM-Lage; Handloipen Oberaudorf/Kiefersfelden; P31: Oetztal bis Paznaun; P32: Innsbruck, Hall-Wattens, Silberregion Karwendel; P33: Osttirol, Zugspitz Arena; P38: Allgaeu; P49-P51: Nordschwarzwald (Verein, Portal), Hochschwarzwald (Schwäbische Alb: Sphäre abgelehnt, B30)
     assert session.scalar(select(func.count()).select_from(Wetter)) == wetter.messungen + wetter.vorhersagen
 
 
