@@ -18,6 +18,29 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/361841643
       herkunft: osm
+  boehmerwald-schoeneben:
+    parkplaetze:
+    - id: way/27537369
+      name: null
+      lat: 48.672536
+      lon: 13.979392
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/27537369
+      herkunft: osm
+    - id: way/411066014
+      name: null
+      lat: 48.694026
+      lon: 13.94173
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/411066014
+      herkunft: osm
+    - id: way/76128427
+      name: null
+      lat: 48.702951
+      lon: 13.972038
+      gebuehr_text: kostenlos laut OpenStreetMap
+      url: https://www.openstreetmap.org/way/76128427
+      herkunft: osm
   hirschbach:
     parkplaetze:
     - id: way/807838750
@@ -192,29 +215,6 @@ gebiete:
       lon: 14.201622
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/314701416
-      herkunft: osm
-  osm-boehmerwald-schoeneben:
-    parkplaetze:
-    - id: way/27537369
-      name: null
-      lat: 48.672536
-      lon: 13.979392
-      gebuehr_text: kostenlos laut OpenStreetMap
-      url: https://www.openstreetmap.org/way/27537369
-      herkunft: osm
-    - id: way/411066014
-      name: null
-      lat: 48.694026
-      lon: 13.94173
-      gebuehr_text: kostenlos laut OpenStreetMap
-      url: https://www.openstreetmap.org/way/411066014
-      herkunft: osm
-    - id: way/76128427
-      name: null
-      lat: 48.702951
-      lon: 13.972038
-      gebuehr_text: kostenlos laut OpenStreetMap
-      url: https://www.openstreetmap.org/way/76128427
       herkunft: osm
   osm-gutau:
     parkplaetze:
