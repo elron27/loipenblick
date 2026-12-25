@@ -1339,11 +1339,11 @@ quellen:
       # Samnaun (Schweiz) meldet snow.myswitzerland.com
       auslassen: [Samnaun]
 
-  # ---------- E-24, P32: Ortsseiten Innsbruck, Hall-Wattens, Silberregion Karwendel (Querpruefung, nur Test) ----------
+  # ---------- E-24, P32: Ortsseiten Innsbruck, Hall-Wattens, Silberregion Karwendel (Querpruefung) ----------
   # Stubai (stubai.at) liefert dem Abruf auf robots.txt ein 403 (Cloudflare) und faellt damit aus; das Wipptal hat
   # keine eigene Statusseite (die Karte maps.wipptal.at zeigt die tirol.at-Daten). Innsbruck bettet einen Intermaps-
   # Wintersportbericht ein (sdds4.intermaps.com). Intermaps ist nach E-15/P17 ausgeschlossen; Stefan hat am 19.11.2026
-  # eine Ausnahme nur fuer die Testversion freigegeben (nur_test, oeffentlich ausgeblendet, Livegang-Punkt 15a).
+  # eine Ausnahme fuer die Testversion freigegeben und am 25.12.2026 auch fuer die oeffentliche Seite.
   # Befund: docs/kontaktliste.md, Abschnitt 3.
   - key: innsbruck
     adapter: intermaps
@@ -1353,8 +1353,8 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Der Wintersportbericht von Innsbruck nennt nur Ort und Status, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
-              p17_ausnahme: "Stefan 19.11.2026: Intermaps nur fuer die Testversion, oeffentlich erst mit Zustimmung von Innsbruck Tourismus",
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
+              p17_ausnahme: "Stefan 25.12.2026: Intermaps oeffentlich mit Quellenhinweis zeigen, bevor der Betreiber geantwortet hat",
               hinweis: "Eingebettet auf innsbruck.info/skifahren/service/schneebericht.html; robots.txt fehlt (404) = keine Sperre. Impressum innsbruck.info: Elemente urheberrechtlich geschuetzt"}
     config:
       pfad: /innsbruck_new/lebensraum_innsbruck.aspx?lang=de
@@ -3191,7 +3191,8 @@ quellen:
       seiten: [/]
       default_gebiet: gais
 
-  # P92 bis P94 (25.12.2026): Betreiberseiten mit einem Zustand je Loipennetz (adapters/netzseiten.py), nur Test. Name und Gebiet wie
+  # P92 bis P94 (25.12.2026): Betreiberseiten mit einem Zustand je Loipennetz (adapters/netzseiten.py), oeffentlich mit
+  # Quellenhinweis (ausstehend, Stefan 25.12.2026). Name und Gebiet wie
   # das Netz aus OpenStreetMap (osm-lage-alpen); Rang 3, damit der Betreiber fuehrt und die Strecke von OpenStreetMap kommt.
   - key: trentino-bollettino
     adapter: netz_trentino
@@ -3199,7 +3200,7 @@ quellen:
     base_url: https://www.visittrentino.info
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; Fiemme: nur das Langlaufzentrum Lago di Tesero meldet, ohne Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3218,7 +3219,7 @@ quellen:
     base_url: https://www.visittrentino.info/it/trentino
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3233,7 +3234,7 @@ quellen:
     base_url: https://www.ahrntal.com
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt ohne Sperre; die übrigen drei Loipen der Seite führt schon der Open Data Hub; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3248,7 +3249,7 @@ quellen:
     base_url: https://scbedretto.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur die Verwaltung, Crawl-delay 10; Überschrift 'PISTA APERTA' mit Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3263,7 +3264,7 @@ quellen:
     base_url: https://www.campra.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt ohne Sperre, Crawl-delay 10; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3278,7 +3279,7 @@ quellen:
     base_url: https://www.myvalleedejoux.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 10; je Sektor offene von allen Kilometern, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3296,7 +3297,7 @@ quellen:
     base_url: https://loipe-gonten.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; zehn Loipen, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3311,7 +3312,7 @@ quellen:
     base_url: https://www.scgrattavache.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "keine robots.txt (404); mit Datum; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3326,7 +3327,7 @@ quellen:
     base_url: https://www.langlauf-finsterwald.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "keine robots.txt (404); drei Loipen, mit Datum des Wetterberichts; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3341,7 +3342,7 @@ quellen:
     base_url: https://www.evolene-region.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur /UserFiles/ und Werbeadressen; zehn Loipen, mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3356,7 +3357,7 @@ quellen:
     base_url: https://www.infosnow.ch
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt ohne Sperre; von diemtigtal.ch eingebunden; kein Stand; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3371,7 +3372,7 @@ quellen:
     base_url: https://zermatt.swiss
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt die Seite; kein Stand: 'geöffnet' erscheint als unbekannt; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
@@ -3386,8 +3387,8 @@ quellen:
     base_url: https://sdds4.intermaps.com/lechzuers_new
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test, p17_ausnahme: "Stefan 19.11.2026: Intermaps nur fuer die Testversion, oeffentlich erst mit Zustimmung des Betreibers",
-              hinweis: "keine robots.txt (404); mit Uhrzeit; öffentlich erst mit Zustimmung von Lech Zürs Tourismus; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend, p17_ausnahme: "Stefan 25.12.2026: Intermaps oeffentlich mit Quellenhinweis zeigen, bevor der Betreiber geantwortet hat",
+              hinweis: "keine robots.txt (404); mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
       default_gebiet: osm-lech-zug
@@ -3401,7 +3402,7 @@ quellen:
     base_url: https://www.gnadenalm.com
     art: portal
     rang: 2   # vor der Salzburger Sportwelt (Rang 3)
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
