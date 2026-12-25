@@ -253,7 +253,7 @@ def test_d15_echte_dublette_steht_einmal_in_den_daten(session, site):
         "Fischbachau Tourismus", "Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach)", "Tirol Werbung (tirol.at)"]
     index = lies(site, "daten.json")
     # tirol.at fuehrt Bayrischzell und die Kitzbueheler Gebiete mit: gut 50 Dubletten, jede einmal gezeigt
-    assert index["dubletten"] >= 50 and index["kennzahlen"]["loipen"] == len(namen)
+    assert index["dubletten"] >= 50 and index["kennzahlen"]["loipen"] + index["kennzahlen"]["ohne_status"] == len(namen)
     assert sum(q["anzahl"] for q in index["quellen"]) - ausgeblendete(session) - index["dubletten"] == len(namen)
 
 
@@ -294,7 +294,7 @@ def test_p15_loipen_von_tirol_at_und_kitzbuehel_erscheinen_einmal(session, tmp_p
     # tirol.at fuehrt (Rang 3 vor 4) und traegt den Kitzbueheler Eintrag als "auch bei"
     assert doppelt and all(l["quelle"]["name"].startswith("Tirol") for l in doppelt)
     assert all(a["quelle"] == "Kitzbüheler Alpen Loipenstatus" for l in doppelt for a in l["auch_bei"])
-    assert index["kennzahlen"]["loipen"] == (sum(q["anzahl"] for q in index["quellen"]) - ausgeblendete(session)
+    assert index["kennzahlen"]["loipen"] + index["kennzahlen"]["ohne_status"] == (sum(q["anzahl"] for q in index["quellen"]) - ausgeblendete(session)
                                              - index["dubletten"])
 
 

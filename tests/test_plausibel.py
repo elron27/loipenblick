@@ -327,7 +327,7 @@ def test_d19_unplausibel_heisst_fraglich_nicht_geschlossen(session):
     k = daten["index"]["kennzahlen"]
     assert k["unplausibel"] == 1 and k["geschlossen"] == 0 and k["offen"] == 0
     js = (STATIC / "app.js").read_text(encoding="utf-8")
-    assert '(l && l.unplausibel && s === "unbekannt" ? "Fraglich" : WORT[s])' in js
+    assert 'l && l.unplausibel && s === "unbekannt" ? "Fraglich" : WORT[s])' in js
 
 
 @pytest.mark.req("D19", ak=9)
