@@ -197,15 +197,19 @@ def _sicher_verschieden(a: Eintrag, b: Eintrag) -> bool:
     return a.quelle == b.quelle or bool(schluessel(a.name, a.gebiet_name) and schluessel(b.name, b.gebiet_name))
 
 
-def finde_dubletten(eintraege: list[Eintrag]) -> dict[int, int]:
-    """id des verdeckten Eintrags -> id des fuehrenden. Fuehrend ist der kleinste Rang, dann die kleinste id."""
+def finde_dubletten(eintraege: list[Eintrag], fest: dict[int, set[int]] | None = None) -> dict[int, int]:
+    """id des verdeckten Eintrags -> id des fuehrenden. Fuehrend ist der kleinste Rang, dann die kleinste id.
+    fest: von Hand zugeordnete Eintraege (P91, id -> ids derselben Loipe), gehen dem Namensvergleich vor."""
+    fest = fest or {}
     reihenfolge = sorted(eintraege, key=lambda e: (e.rang, e.id))
     fuehrend: dict[int, int] = {}
     behalten: list[Eintrag] = []
     for e in reihenfolge:
         # P32: von mehreren passenden Eintraegen gewinnt der aehnlichste ("Rinn - Panoramaloipe 2" gehoert zu
         # "Panoramaloipe 2", nicht zur zuerst gefundenen "Panoramaloipe 3" in 200 m Abstand)
-        kandidaten = [b for b in behalten if not _sicher_verschieden(b, e) and gleich(b, e)]
+        von_hand = {fuehrend.get(i, i) for i in fest.get(e.id, ())}
+        kandidaten = ([b for b in behalten if b.id in von_hand]
+                      or [b for b in behalten if not _sicher_verschieden(b, e) and gleich(b, e)])
         treffer = max(kandidaten, key=lambda b: _naehe(b, e), default=None)
         if treffer:
             fuehrend[e.id] = treffer.id
