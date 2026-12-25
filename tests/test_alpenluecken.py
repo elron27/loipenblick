@@ -147,7 +147,7 @@ def test_p81_kein_verweis_auf_outdooractive():
 def test_p82_loipenbericht_und_schild():
     r = ooe()
     d = je_name(r)
-    assert r.warnungen == [] and r.vollstaendig and len(r.loipen) == 158
+    assert r.warnungen == [] and r.vollstaendig and len(r.loipen) == 170
     x = d["Hinterstoder Talloipe - H1"]
     assert (x.status, x.quelle_aktualisiert_at.date(), x.schneehoehe_cm, x.gebiet_slug) == (O, date(2026, 12, 22), 20, "hinterstoder")
     assert d["Gosau Dorfloipe"].status == O and d["Gosau Sonnenloipe"].status == G  # Bericht "ja", ohne Schild
@@ -214,7 +214,7 @@ def test_p82_stammdaten_aus_der_tourenseite():
 @pytest.mark.req("P82", ak=5)
 def test_p82_ausfall_eines_gebiets():
     r = ooe(ersetze={"oesterreich-poi/detail/430009608/langlaufloipen-hinterstoder.html": "<html><body>Wartung</body></html>"})
-    assert not r.vollstaendig and "Loipenbericht fehlt" in r.warnungen[0] and len(r.loipen) == 154
+    assert not r.vollstaendig and "Loipenbericht fehlt" in r.warnungen[0] and len(r.loipen) == 166
     # B28: die Loipen der anderen Gebiete wurden gelesen, ihr "unbekannt" gilt trotz Teillauf
     assert all(d.zustand_gelesen for d in r.loipen)
 

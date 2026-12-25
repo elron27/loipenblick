@@ -16,7 +16,7 @@ from loipen.details import MERKMALE
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.generator.relief import relief_m
 from loipen.konfig import ausgeblendet, lade_yaml, nur_test_gebiete
-from loipen import (ableitung, angaben, lage_loipe_it, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, toiletten,
+from loipen import (ableitung, angaben, gleiche, lage_loipe_it, langlaufpass, loipenfelder, osm, osmauszug, osmstrecke, plausibel, toiletten,
                     waechter, webcam)
 from loipen.models import BesucherAngabe, Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
 from loipen.sonderloipen import sonderloipe
@@ -382,11 +382,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     def hauptseite(l: Loipe) -> bool:
         """Hauptseite der Region (sources.yaml hauptseite): ihre Angabe gilt immer, sie uebersteuert jede andere Quelle."""
         return l.gebiet.slug in ((l.quelle.config or {}).get("hauptseite") or [])
+    zuordnung = gleiche.Zuordnung(gleiche.lade(config_dir), aktive)  # P91: von Hand zugeordnete Loipen
     verdeckt = finde_dubletten([
         Eintrag(l.id, l.name, l.quelle.key, 0 if hauptseite(l) else int((l.quelle.config or {}).get("rang", 10)),
                 l.gebiet.slug, l.gebiet.name, *_eigene_lage(l), l.gebiet.region.slug if l.gebiet.region else "",
                 l.laenge_km, str(getattr(l.technik, "value", l.technik) or ""), _stand_zeit(zustaende.get(l.id)))
-        for l in aktive])
+        for l in aktive], zuordnung.paare)
     auch_bei: dict[int, list[dict]] = {}
     widerspruch: dict[int, list[str]] = {}  # D19 AK 3: oertliche Berichte, die die Loipe geschlossen melden
     ohne_schnee: dict[int, list[str]] = {}  # E-24: Ortsseiten, die an der Loipe 0 cm Schnee melden
@@ -491,6 +492,30 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         if b is None or rang(l) < int((b.config or {}).get("rang", 10)):
             bericht[l.gebiet_id] = l.quelle
 
+    def seit_diesem_winter_offen(l: Loipe) -> bool:
+        """P22 AK 3: der Betreiber hat die Loipe in diesem Winter selbst auf offen gestellt (Open Data Hub: Stand = Umstellung)."""
+        zl = zustaende.get(l.id)
+        stand = zl[-1].quelle_aktualisiert_at if zl else None
+        return (bool((l.quelle.config or {}).get("stand_ist_aenderung")) and stand is not None
+                and stand >= plausibel.winterbeginn(jetzt.astimezone(BERLIN)))
+
+    def aus_teilen(l: Loipe) -> tuple[Loipe, dict] | None:
+        """P91 AK 3: Zustand der ganzen Loipe aus den Teilstuecken; Stand und Abruf vom aeltesten Teil."""
+        teile = [(t, _loipe(t, zustaende.get(t.id, []), t.quelle, jetzt, stale_days)) for t in zuordnung.teile.get(l.id, [])]
+        # D19 AK 14: "geschlossen" vom letzten Winter ist auch fuer ein Teilstueck keine Meldung
+        status = gleiche.zustand_aus_teilen([Status.UNBEKANNT.value if vom_vorwinter(t, d["status"]) else d["status"] for t, d in teile])
+        if status == Status.UNBEKANNT.value:
+            return None
+        befahrbar = [(t, d) for t, d in teile if d["status"] in plausibel.BEFAHRBAR]
+        melder, basis = min(befahrbar or teile, key=lambda x: (x[1]["quelle_stand"] or "", x[1]["abgerufen"] or ""))
+        historie = [{"tag": tage[0]["tag"], "status": None if None in (je_teil := [t["status"] for t in tage])
+                     else gleiche.zustand_aus_teilen(je_teil)} for tage in zip(*(d["historie"] for _, d in teile), strict=True)]
+        laengen = [d["gespurt_km"] or t.laenge_km for t, d in befahrbar]
+        return melder, {**{feld: basis[feld] for feld in ZUSTAND_FELDER}, "status": status, "status_klassisch": None, "status_skating": None,
+                        "gespurt_km": round(sum(laengen), 1) if laengen and all(laengen) else None,
+                        "gespurt_klassisch_km": None, "gespurt_skating_km": None, "hinweis": None, "sperrgrund": None,
+                        "hinweis_titel": HINWEIS_BETREIBER, "historie": historie}
+
     def betreiber_pflegt(l: Loipe) -> bool:
         return (bool((l.quelle.config or {}).get("stand_ist_aenderung"))
                 or frische.get((l.quelle_id, l.gebiet_id), 0) >= plausibel.PFLEGT_AB_LOIPEN)
@@ -569,6 +594,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                     e = _loipe(melder, zustaende[melder.id], melder.quelle, jetzt, stale_days)
                     d.update({feld: e[feld] for feld in ZUSTAND_FELDER})
                     d["zustand_von"] = melder.quelle.name
+                elif d["status"] == Status.UNBEKANNT.value and (teile := aus_teilen(l)):
+                    melder, felder = teile
+                    d.update(felder)
+                    d["zustand_von"] = melder.quelle.name
+                    d["auch_bei"] = [*d["auch_bei"], {"quelle": melder.quelle.name, "name": f"{len(zuordnung.teile[l.id])} Teilstücke",
+                                                      "url": melder.source_url, "status": d["status"]}]
                 # D28: Herkunft von Angaben, die nicht aus der Loipenquelle stammen (Hand, OSM, berechnet)
                 # (Eintraege mit "intern" bleiben in der Datenbank: kein Hinweis und keine Adresse in den Seitendaten)
                 d["kern_von"] = {k: v for k, v in (l.herkunft or {}).items() if k in KERN_FELDER and not v.get("intern")} or None
@@ -580,12 +611,12 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # Berichte desselben Verbands (Seefeld: tourinfra Rang 1, Loipenbericht Rang 2) gelten beide.
                 # Eine Ortsseite (querpruefung) wird nie zurueckgestuft, nur weil das Landesportal die Loipe nicht fuehrt:
                 # der Betreiber vor Ort geht vor (Regelkonzept 19.12.2026; Paznaun, Nauders, Pitztal, Oetztal am 23.12.2026)
-                if (b is not None and b.id != l.quelle_id and rang(l) >= UEBERREGIONAL_AB_RANG
+                if (b is not None and b.id not in (l.quelle_id, melder.quelle_id) and rang(l) >= UEBERREGIONAL_AB_RANG
                         and not (melder.quelle.config or {}).get("querpruefung")
                         and not (melder.quelle.config or {}).get("eigener_bericht")  # Verbund der Betreiber selbst (P64)
                         and rang(l) > int((b.config or {}).get("rang", 10))):
                     d["nicht_im_bericht"] = b.name
-                    if d["status"] in (Status.OFFEN.value, Status.EINGESCHRAENKT.value):
+                    if d["status"] in (Status.OFFEN.value, Status.EINGESCHRAENKT.value) and not seit_diesem_winter_offen(melder):
                         d["status_laut_quelle"] = d["status"]
                         d["status"] = Status.UNBEKANNT.value
                 # D19, E-23: offensichtliche Fehlmeldungen erscheinen geschlossen, mit Grund

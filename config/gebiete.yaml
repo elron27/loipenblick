@@ -7370,6 +7370,19 @@ gebiete:
     name: Rohrbach
     dienst: geosphere
     hoehe_m: 613
+- slug: boehmerwald-schoeneben
+  name: Böhmerwald (Schöneben und Grünwald)
+  hoehe_m: 1000
+  region: muehlviertel
+  lat: 48.6903
+  lon: 13.9633
+  tourist_url: https://www.oberoesterreich.at/oesterreich-poi/detail/430009936/boehmerwald-nordisches-zentrum-schoeneben.html
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen; Anfahrt über die A8/A1 bis Linz und die A7 (Mühlkreisautobahn) mit Vignette.'
+  wetterstation:
+    id: '77'
+    name: Rohrbach
+    dienst: geosphere
+    hoehe_m: 613
 - slug: schwarzenberg-boehmerwald
   name: Schwarzenberg am Böhmerwald
   hoehe_m: 737
@@ -7795,19 +7808,6 @@ gebiete:
     name: Lunz am See
     dienst: geosphere
     hoehe_m: 612
-- slug: osm-boehmerwald-schoeneben
-  name: Böhmerwald (Grünwald und Aigen-Schlägl)
-  hoehe_m: 1000
-  region: muehlviertel
-  lat: 48.6782
-  lon: 13.985
-  tourist_url: https://www.openstreetmap.org/#map=14/48.6782/13.985
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '77'
-    name: Rohrbach
-    dienst: geosphere
-    hoehe_m: 613
 - slug: osm-gutau
   name: Gutau
   hoehe_m: 640
