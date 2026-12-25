@@ -229,6 +229,7 @@ SEITEN_QUELLEN = {
     "oberwiesenthal": {"langlauf": "2026-12-17/langlauf.html"},  # P61
     "wintersport-arena-sauerland": {"nordisch/loipengebiete-und-schneehoehen": "2026-12-23/loipengebiete.html"},  # P64
     "hohtann-belchen": {"": "2026-12-23/startseite.html"},  # P65
+    "notschrei": {"": "2026-12-25/startseite.html"},  # P104
     **{k: {f"{MCO_LISTE}{n}": "2026-12-24/touren.json"} for k, n in (
         ("salzburger-sportwelt", 19), ("hochkoenig", 7), ("grossarltal", 10), ("mittersill", 14))},  # P80
     # P29 (24.12.2026): neun Orte, die in der ersten Runde fehlten

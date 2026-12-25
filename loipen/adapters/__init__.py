@@ -14,6 +14,7 @@ from loipen.adapters.base import Adapter
 from loipen.adapters.eopoi import EoPoiAdapter
 from loipen.adapters.handloipen import HandloipenAdapter
 from loipen.adapters.hohtann import HohtannAdapter
+from loipen.adapters.notschrei import NotschreiAdapter
 from loipen.adapters.inntal import InntalAdapter
 from loipen.adapters.hochschwarzwald import HochschwarzwaldListeAdapter
 from loipen.adapters.intermaps import IntermapsAdapter
@@ -79,7 +80,7 @@ ADAPTERS: dict[str, Adapter] = {
     # P61 (17.12.2026): Statusliste einer Ortsseite mit feratel-Shortcode (Oberwiesenthal), nur Test
     "feratel_liste": FeratelListeAdapter(),
     # P64/P65 (23.12.2026): Wintersport-Arena Sauerland und LLG Hohtann-Belchen, nur Test
-    "wintersport_arena": WintersportArenaAdapter(), "hohtann": HohtannAdapter(),
+    "wintersport_arena": WintersportArenaAdapter(), "hohtann": HohtannAdapter(), "notschrei": NotschreiAdapter(),
     # P62 (17.12.2026): Oeffnungsstatus von montafon.at, nur Test
     "montafon": MontafonAdapter(),
     # P63 (17.12.2026): Intermaps-Schneebericht Damuels-Mellau, nur Test (P17-Ausnahme)

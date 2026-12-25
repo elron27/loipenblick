@@ -174,7 +174,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "berchtesgaden-schneebericht",  # P59
         "loipenportal-mittelgebirge",  # P60
         "oberwiesenthal",  # P61
-        "wintersport-arena-sauerland", "hohtann-belchen",  # P64, P65
+        "wintersport-arena-sauerland", "hohtann-belchen", "notschrei",  # P64, P65, P104
         "osm-lage-alpen",  # P85
         "salzburger-sportwelt", "hochkoenig", "grossarltal", "mittersill", "wildkogel", "lammertal", "raurisertal",  # P80, P81, P84
         "oberoesterreich", "alpenregion-klostertal", "alpenregion-brandnertal",  # P82, P83
