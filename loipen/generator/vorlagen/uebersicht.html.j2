@@ -3,6 +3,7 @@
 {% if themen %}
 <h2>Nach Thema</h2>
 <p>{% for t in themen %}<a href="{{ t.pfad }}">{{ t.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p><a href="entdecken/">Alles zum Entdecken</a></p>
 {% endif %}
 {% for land, regionen in laender.items() %}
 <h2>{{ land }}</h2>

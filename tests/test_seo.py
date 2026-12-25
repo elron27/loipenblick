@@ -90,10 +90,17 @@ def test_b17_seite_je_gebiet_und_loipe_mit_inhalt_im_html(live):
     assert 'href="gebiete/"' in (site / "impressum.html").read_text(encoding="utf-8")
     # AK 11: Themenseiten sind im Lauf dabei, von der Uebersicht verlinkt und in der Sitemap
     nacht = html(site, "themen/nachtloipen/")
-    assert "<h1>Nachtloipen mit Flutlicht</h1>" in nacht and "<script src" not in nacht
+    assert re.search(r"<h1>Nachtloipen[^<]*</h1>", nacht) and "<script src" not in nacht
     assert 'href="themen/nachtloipen/"' in ueb
     assert f"{BASIS}/themen/nachtloipen/" in (site / "sitemap.xml").read_text(encoding="utf-8")
+    # AK 14: vier Schalter, "Entdecken" fuehrt zu Themen, Statistik, Gebieten und Quellen
+    entdecken = html(site, "entdecken/")
+    for ziel in ("themen/nachtloipen/", "./#/statistik", "gebiete/", "./#/abdeckung"):
+        assert f'href="{ziel}"' in entdecken
     start = (site / "index.html").read_text(encoding="utf-8")
+    for seite in (start, entdecken, nacht):
+        leiste = re.search(r'<nav class="tabs".*?</nav>', seite, re.S).group(0)
+        assert re.findall(r">(\w+)</a>", leiste) == ["Heute", "Karte", "Loipen", "Entdecken"]
     assert f'<link rel="canonical" href="{BASIS}/">' in start and '"@type":"WebSite"' in start
 
 
@@ -103,13 +110,14 @@ def test_b17_adressen_bleiben_gleich_und_nur_aenderungen_gehen_hoch(live, tmp_pa
     karte1 = (site / "sitemap.xml").read_text(encoding="utf-8")
     ziel = OrdnerZiel(tmp_path / "server")
     lade_hoch(site, ziel)
-    # zweiter Lauf am naechsten Tag mit denselben Daten: gleiche Adressen, gleiches lastmod, nichts Neues
+    # zweiter Lauf am naechsten Tag mit denselben Daten: gleiche Adressen, gleiches lastmod, nichts Neues. Nur die
+    # Themenseiten und Entdecken duerfen sich aendern: Dort steht, an wie vielen Orten heute Flutlicht brennt.
     generator.erzeuge(session, site, JETZT + timedelta(days=1), rechtliches=RECHT, oeffentlich=True, basis_url=BASIS)
     karte2 = (site / "sitemap.xml").read_text(encoding="utf-8")
-    weg = lambda k: re.sub(r"<url><loc>https://loipen-blick.de/</loc><lastmod>[^<]+</lastmod></url>", "", k)  # noqa: E731
+    weg = lambda k: re.sub(r"<url><loc>https://loipen-blick.de/(entdecken/|themen/[a-z-]+/)?</loc><lastmod>[^<]+</lastmod></url>", "", k)  # noqa: E731
     assert weg(karte1) == weg(karte2)  # AK 3: lastmod nur bei echter Aenderung
     erg = lade_hoch(site, ziel)
-    assert not [r for r in erg.hochgeladen if r.endswith("/index.html")]  # AK 9
+    assert not [r for r in erg.hochgeladen if r.endswith("/index.html") and not r.startswith(("entdecken/", "themen/"))]  # AK 9
     # AK 7: Seite einer entfallenen Loipe verschwindet auf dem Server, .htaccess leitet auf das Gebiet weiter
     stand = json.loads((site / seiten.STAND_DATEI).read_text(encoding="utf-8"))
     loipe = next(p for p in stand if p.count("/") == 2)
