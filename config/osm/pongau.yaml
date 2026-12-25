@@ -135,7 +135,7 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/1120978619
       herkunft: osm
-  osm-obertauern:
+  obertauern:
     parkplaetze:
     - id: way/1243212353
       name: null

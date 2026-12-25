@@ -377,6 +377,11 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     # B30 AK 5: Gebiete und Loipen unter nur_test fehlen nur auf der oeffentlichen Seite
     gebiete_yaml = lade_yaml(config_dir / "gebiete.yaml") if (config_dir / "gebiete.yaml").exists() else {}
     gebiete_aus, loipen_aus = ausgeblendet(gebiete_yaml, oeffentlich=oeffentlich)
+    # B29 AK 4: aus gebiete.yaml gestrichene Gebiete bleiben in der Datenbank, ohne aktive Loipe zeigt sie niemand mehr
+    if gebiete_yaml:
+        bekannt = {g["slug"] for g in gebiete_yaml.get("gebiete", [])}
+        belegt = set(session.scalars(select(Loipe.gebiet_id).where(Loipe.active)))
+        gebiete_aus = set(gebiete_aus) | {g.slug for g in session.scalars(select(Gebiet)) if g.slug not in bekannt and g.id not in belegt}
     test_gebiete, test_loipen = ({}, {}) if oeffentlich else nur_test_gebiete(gebiete_yaml)
 
     def gezeigt(l: Loipe) -> bool:
