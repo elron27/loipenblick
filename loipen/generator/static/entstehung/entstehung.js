@@ -3,7 +3,10 @@
 'use strict';
 const $ = i => document.getElementById(i), X = JSON.parse($('ent-daten').textContent);
 // G: Name, Region, x, y, Tag seit Start, Etappe, Loipen, Pfad. R: Name, Land, Bundesland. S: von, bis, Titel.
-const {G, R, S, H, T} = X, LN = {DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz und Liechtenstein', IT: 'Italien'};
+// Zahlen werden Zahlen und Laender nur bekannte Kuerzel, Texte laufen vor dem Einsetzen durch esc().
+const LN = {DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz und Liechtenstein', IT: 'Italien'};
+const H = Number(X.H), T = Number(X.T), G = X.G.map(g => [g[0], ...g.slice(1, 7).map(Number), g[7]]), S = X.S.map(s => [Number(s[0]), Number(s[1]), s[2]]);
+const R = X.R.map(r => [r[0], ['DE', 'AT', 'CH', 'LI', 'IT'].find(l => l === r[1]) || 'DE', r[2]]);
 const LK = Object.keys(LN), TAGE = Array.from({length: T + 1}, (_, t) => t), [J, M, D] = X.start.split('-').map(Number);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const land = g => { const l = R[g[1]][1]; return l === 'LI' ? 'CH' : l; };
@@ -166,7 +169,7 @@ const laender = () => {
 // Umschalten; die Ansicht steht in der Adresse (#etappen)
 const START = {film: () => { zoom('alles'); film(T); }, etappen, tagebuch, kurve: () => { groesse.observe(kv); laender(); }}, gebaut = {};
 const wechsel = () => {
-  const h = location.hash.slice(1), v = START[h] ? h : 'film';
+  const h = location.hash.slice(1), v = Object.keys(START).find(k => k === h) || 'film';
   if (v !== 'film') halt();
   document.querySelectorAll('.ent .ent-ansicht').forEach(s => s.hidden = s.id !== 'v-' + v);
   document.querySelectorAll('.ent [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
