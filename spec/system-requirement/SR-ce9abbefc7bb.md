@@ -12,7 +12,7 @@ acceptance-criteria:
   - "Das System liest Wildpoldsried (5 Loipen). Das Datum je Technik ist der Tag der letzten Spur und der Stand der Loipe; eine leere Zelle ergibt unbekannt."
   - "Das System liest Dietmannsried (7 Loipen) mit Länge, Schwierigkeit und Lage. Das täglich gesetzte Datum der Seite zählt nicht als Stand; widersprüchliche Kreuze ergeben unbekannt."
   - "Das System liest Oy-Mittelberg (4 Loipen) und Immenstadt (3 Loipen) aus dem HTML der Detailseiten und ruft die Schnittstelle des Anbieters nicht auf."
-  - "Die Quellen haben erlaubnis nur_test und offen_beleg pflicht. Wird eine Seite umgebaut, gibt der Lauf eine Warnung und gilt als unvollständig."
+  - "Die Quellen haben erlaubnis ausstehend (öffentlich mit Quellenhinweis, Stefan 25.12.2026) und offen_beleg pflicht. Wird eine Seite umgebaut, gibt der Lauf eine Warnung und gilt als unvollständig."
 packages:
   - { id: aecf250b-eb6d-41e6-9041-3ce5eb9763a3, version: n2:22b0303ec030d854, title: Datenerfassung }
 derives-from:

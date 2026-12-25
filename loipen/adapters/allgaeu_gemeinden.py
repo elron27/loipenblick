@@ -1,4 +1,4 @@
-"""Vereins- und Gemeindeseiten im Allgaeu mit Loipenbericht (P95 bis P97, 25.12.2026, nur Test).
+"""Vereins- und Gemeindeseiten im Allgaeu mit Loipenbericht (P95 bis P97, 25.12.2026).
 
 Leseregeln wie in gemeindeseiten.py, eine Funktion lese_* je Seitenaufbau. Schnappschuesse vom 25.12.2026 liegen unter
 tests/fixtures/<quelle>/2026-12-25, der Befund je Seite steht an der Leseregel. Laenge und Schwierigkeit, die nur eine andere

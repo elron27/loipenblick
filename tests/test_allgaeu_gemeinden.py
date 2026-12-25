@@ -1,4 +1,4 @@
-"""P95 bis P98: Allgaeu vollstaendig, Vereins- und Gemeindeseiten mit Loipenbericht und Stammdaten ohne Bericht (nur Testversion).
+"""P95 bis P98: Allgaeu vollstaendig, Vereins- und Gemeindeseiten mit Loipenbericht und Stammdaten ohne Bericht (öffentlich mit Quellenhinweis).
 
 Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 25.12.2026 unter tests/fixtures/<quelle>/2026-12-25.
 Am 25.12. war keine Loipe im Allgaeu gespurt; fuer andere Zustaende ersetzt der Test ein Wort oder Bild im Schnappschuss.
@@ -71,11 +71,11 @@ def nach_key(e) -> dict:
 @pytest.mark.req("P95", ak=4)
 @pytest.mark.req("P96", ak=4)
 @pytest.mark.req("P97", ak=3)
-def test_p95_bis_p97_alle_quellen_nur_test_mit_belegpflicht_und_eigenem_gebiet():
+def test_p95_bis_p97_alle_quellen_oeffentlich_mit_quellenhinweis_und_belegpflicht_und_eigenem_gebiet():
     assert set(ALLGAEU_SEITEN) == {quelle(k)["adapter"] for k in BERICHTE}
     for key, anzahl in BERICHTE.items():
         q, e = quelle(key), lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert all(d.gebiet_slug in _gebiete() and not d.unbekannte_begriffe for d in e.loipen), key
         assert set(q.get("schliesst", [])) <= {d.gebiet_slug for d in e.loipen}, key
@@ -250,7 +250,7 @@ def test_p98_stammdaten_ohne_abruf_und_ohne_zustand():
     for key, anzahl in STAMMDATEN.items():
         q = quelle(key)
         e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], None)  # kein Abruf
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
         assert len(e.loipen) == anzahl and {d.status for d in e.loipen} == {FRAGLICH}, (key, len(e.loipen))
         assert all(d.gebiet_slug in _gebiete() and d.source_url.startswith("http") and "Zustand" in d.hinweis for d in e.loipen), key
         assert len({d.source_key for d in e.loipen}) == anzahl, key
