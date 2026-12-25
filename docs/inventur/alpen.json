@@ -458,30 +458,6 @@
    "wege": 91
   },
   {
-   "slug": "osm-weisspriach",
-   "ort": "Weißpriach und Mariapfarr",
-   "region": "lungau",
-   "land": "AT",
-   "lat": 47.1743,
-   "lon": 13.7098,
-   "hoehe_m": 1100,
-   "laenge_km": 27.7,
-   "technik": null,
-   "schwierigkeit": "leicht",
-   "nachtloipe": null,
-   "rundkurs": null,
-   "start": [
-    47.1723,
-    13.71363
-   ],
-   "station": {
-    "id": "98",
-    "name": "Tamsweg",
-    "hoehe_m": 1025
-   },
-   "wege": 17
-  },
-  {
    "slug": "osm-krimml-wald",
    "ort": "Krimml und Wald im Pinzgau",
    "region": "pinzgau",
@@ -504,30 +480,6 @@
     "hoehe_m": 1009
    },
    "wege": 17
-  },
-  {
-   "slug": "osm-zell-am-see-kaprun",
-   "ort": "Zell am See, Bruck und Kaprun",
-   "region": "pinzgau",
-   "land": "AT",
-   "lat": 47.2849,
-   "lon": 12.7807,
-   "hoehe_m": 750,
-   "laenge_km": 17.9,
-   "technik": "beides",
-   "schwierigkeit": "leicht",
-   "nachtloipe": true,
-   "rundkurs": null,
-   "start": [
-    47.29244,
-    12.81492
-   ],
-   "station": {
-    "id": "113",
-    "name": "Zell am See",
-    "hoehe_m": 754
-   },
-   "wege": 45
   },
   {
    "slug": "osm-uttendorf-niedernsill",
@@ -554,30 +506,6 @@
    "wege": 5
   },
   {
-   "slug": "osm-obertauern",
-   "ort": "Obertauern",
-   "region": "pongau",
-   "land": "AT",
-   "lat": 47.2503,
-   "lon": 13.542,
-   "hoehe_m": 1660,
-   "laenge_km": 10.8,
-   "technik": "beides",
-   "schwierigkeit": "mittel",
-   "nachtloipe": null,
-   "rundkurs": true,
-   "start": [
-    47.25244,
-    13.56164
-   ],
-   "station": {
-    "id": "68",
-    "name": "Obertauern",
-    "hoehe_m": 1772
-   },
-   "wege": 16
-  },
-  {
    "slug": "osm-embach",
    "ort": "Embach",
    "region": "pinzgau",
@@ -600,30 +528,6 @@
     "hoehe_m": 934
    },
    "wege": 19
-  },
-  {
-   "slug": "osm-schoenfeld",
-   "ort": "Schönfeld",
-   "region": "lungau",
-   "land": "AT",
-   "lat": 46.9835,
-   "lon": 13.7737,
-   "hoehe_m": 1740,
-   "laenge_km": 10.1,
-   "technik": "beides",
-   "schwierigkeit": null,
-   "nachtloipe": null,
-   "rundkurs": null,
-   "start": [
-    46.98242,
-    13.7756
-   ],
-   "station": {
-    "id": "15715",
-    "name": "Katschberg",
-    "hoehe_m": 1635
-   },
-   "wege": 10
   },
   {
    "slug": "osm-hellbrunn",
@@ -672,30 +576,6 @@
     "hoehe_m": 835
    },
    "wege": 2
-  },
-  {
-   "slug": "osm-st-andrae-lungau",
-   "ort": "St. Andrä im Lungau",
-   "region": "lungau",
-   "land": "AT",
-   "lat": 47.1454,
-   "lon": 13.7814,
-   "hoehe_m": 1050,
-   "laenge_km": 7.9,
-   "technik": "beides",
-   "schwierigkeit": "leicht",
-   "nachtloipe": null,
-   "rundkurs": true,
-   "start": [
-    47.14573,
-    13.78596
-   ],
-   "station": {
-    "id": "98",
-    "name": "Tamsweg",
-    "hoehe_m": 1025
-   },
-   "wege": 5
   },
   {
    "slug": "osm-thalgauberg",
@@ -792,30 +672,6 @@
     "hoehe_m": 1009
    },
    "wege": 2
-  },
-  {
-   "slug": "osm-schmittenhoehe",
-   "ort": "Schmittenhöhe (Zell am See)",
-   "region": "pinzgau",
-   "land": "AT",
-   "lat": 47.3145,
-   "lon": 12.7783,
-   "hoehe_m": 1300,
-   "laenge_km": 3.1,
-   "technik": "beides",
-   "schwierigkeit": "leicht",
-   "nachtloipe": true,
-   "rundkurs": null,
-   "start": [
-    47.31435,
-    12.77954
-   ],
-   "station": {
-    "id": "83",
-    "name": "Saalbach",
-    "hoehe_m": 975
-   },
-   "wege": 13
   },
   {
    "slug": "osm-mariazell",
@@ -1312,25 +1168,6 @@
     9.35073
    ],
    "wege": 38
-  },
-  {
-   "slug": "osm-gais",
-   "ort": "Gais und Appenzell",
-   "region": "ostschweiz",
-   "land": "CH",
-   "lat": 47.3539,
-   "lon": 9.4662,
-   "hoehe_m": 940,
-   "laenge_km": 20.2,
-   "technik": "beides",
-   "schwierigkeit": "leicht",
-   "nachtloipe": null,
-   "rundkurs": true,
-   "start": [
-    47.35623,
-    9.47152
-   ],
-   "wege": 28
   },
   {
    "slug": "osm-schoenengrund",
