@@ -230,9 +230,9 @@ def lese_lech(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
 
 
 def lese_bedretto(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
-    """scbedretto.ch: Ueberschrift "PISTA APERTA" oder "PISTA CHIUSA", "Ultimo aggiornamento: 22.12.2026"."""
+    """scbedretto.ch: Ueberschrift "PISTA APERTA" oder "PISTA (MOMENTANEAMENTE) CHIUSA", "Ultimo aggiornamento: 22.12.2026"."""
     text = _text(sel.css("body"))
-    m = re.search(r"\bPISTA (APERTA|CHIUSA)\b", text)
+    m = re.search(r"\bPISTA (?:(?:MOMENTANEAMENTE|TEMPORANEAMENTE) )?(APERTA|CHIUSA)\b", text)
     if not m:
         return {}
     return {"Bedretto": Befund(_TRENTINO[m.group(1).lower()], m.group(0),

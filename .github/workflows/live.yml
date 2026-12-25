@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       quelle:
-        description: "Nur diese Quelle (leer = alle)"
+        description: "Nur diese Quellen, mit Komma getrennt, ohne Wetter (leer = alle mit Wetter)"
         required: false
         default: ""
   schedule:
@@ -47,7 +47,12 @@ jobs:
       - name: Echte Quellen und Wetter abrufen
         env:
           QUELLE: ${{ inputs.quelle }}
-        run: python scripts/live_pruefung.py --ausgabe .live --ohne-osm ${QUELLE:+--quelle "$QUELLE"}
+        run: |
+          # Gezielter Probelauf: nur die genannten Quellen und ohne Wetter (dauert Minuten statt ueber eine Stunde)
+          auswahl=()
+          for q in ${QUELLE//,/ }; do auswahl+=(--quelle "$q"); done
+          if [ ${#auswahl[@]} -gt 0 ]; then auswahl+=(--ohne-wetter); fi
+          python scripts/live_pruefung.py --ausgabe .live --ohne-osm "${auswahl[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

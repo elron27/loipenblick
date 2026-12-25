@@ -119,6 +119,16 @@ def test_p92_offen_ohne_stand_und_kilometer_bleibt_unbekannt():
 
 
 @pytest.mark.req("P92", ak=2)
+def test_p92_bedretto_momentaneamente_chiusa_ist_geschlossen():
+    """Live-Pruefung 25.12.2026: "PISTA MOMENTANEAMENTE CHIUSA" ergab keinen Befund und damit 0 Loipen."""
+    q = quelle("bedretto")
+    fetcher = FixtureFetcher("bedretto", q["base_url"], seiten={"": "2026-12-25/startseite.html"})
+    r = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], fetcher)
+    [d] = r.loipen
+    assert (d.status, d.quelle_aktualisiert_at) == (ZU, tag(25))
+
+
+@pytest.mark.req("P92", ak=2)
 def test_p92_widerspruch_auf_der_seite_bleibt_unbekannt():
     zu = {d.gebiet_slug: d for d in lauf("trentino-bollettino", "Aperta", "Chiusa").loipen}
     assert {d.status for d in zu.values()} == {ZU} and {d.gespurt_gesamt_km for d in zu.values()} == {None}
