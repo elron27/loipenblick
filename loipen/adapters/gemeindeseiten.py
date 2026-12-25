@@ -182,6 +182,8 @@ class GemeindeseitenAdapter:
         offen = [(base + p, None, False) if isinstance(p, str) else (base + p["pfad"], p["gebiet"], False) for p in config["seiten"]]
         gelesen: set[str] = set()
         keys: set[str] = set()
+        aufteilen = config.get("aufteilen") or {}
+        nicht_gefunden = set(aufteilen)
         while offen:
             url, gebiet, folge = offen.pop(0)
             if url in gelesen or (folge and len(gelesen) >= SEITEN_MAX):
@@ -203,7 +205,8 @@ class GemeindeseitenAdapter:
                 continue
             if self.stand_pflicht and bericht.stand is None:
                 ergebnis.warnungen.append(f"Kein Stand auf {url} gefunden")
-            for z in _aufgeteilt(bericht.zeilen, config.get("aufteilen") or {}):
+            nicht_gefunden -= {z.name for z in bericht.zeilen}
+            for z in _aufgeteilt(bericht.zeilen, aufteilen):
                 d = self._loipe(z, bericht.stand, url, gebiet, config)
                 if d.source_key in (config.get("auslassen") or []):
                     continue
@@ -214,6 +217,8 @@ class GemeindeseitenAdapter:
                 if d.status_rohtext is None:
                     ergebnis.warnungen.append(f"Kein Zustand bei {z.name} auf {url}")
                 ergebnis.loipen.append(d)
+        if ergebnis.vollstaendig:  # sonst fehlt nur die Seite
+            ergebnis.warnungen += [f"Eintrag zum Aufteilen nicht gefunden, umbenannt? {n}" for n in sorted(nicht_gefunden)]
         return ergebnis
 
     @staticmethod

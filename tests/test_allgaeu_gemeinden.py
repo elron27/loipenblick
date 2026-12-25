@@ -7,6 +7,7 @@ Am 25.12. war keine Loipe im Allgaeu gespurt; fuer andere Zustaende ersetzt der 
 from copy import deepcopy
 from datetime import UTC, date, datetime
 from functools import lru_cache
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -14,6 +15,7 @@ import pytest
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
 from loipen.adapters.allgaeu_gemeinden import ALLGAEU_SEITEN, _seitenzustand
+from loipen.adapters.gemeindeseiten import Bericht, GemeindeseitenAdapter, Zeile
 from loipen.details import gepflegte_stammdaten
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.gleiche import lade as lade_gleiche
@@ -412,6 +414,13 @@ def test_p99_ein_eintrag_fuer_zwei_loipen():
         assert (d.gebiet_slug, d.status, d.laenge_km) == ("sonthofen", ZU, None)  # 1,6 und 3,4 km gelten fuer beide zusammen
         assert d.quelle_aktualisiert_at.date() == date(2026, 3, 23)
     assert not any("und große" in d.name for d in n.values())
+
+
+@pytest.mark.req("P99", ak=5)
+def test_p99_umbenannter_eintrag_zum_aufteilen_gibt_warnung():
+    lies = GemeindeseitenAdapter(lambda s, url: Bericht([Zeile("Loipen Hinang", "geschlossen")]))
+    config = {"seiten": ["/a"], "default_gebiet": "sonthofen", "aufteilen": {"Kleine und große Loipe Hinang": ["Große Loipe Hinang", "Kleine Loipe Hinang"]}}
+    assert any("Kleine und große Loipe Hinang" in w for w in lies.run("https://x.invalid", config, SimpleNamespace(get=lambda url: "<html></html>")).warnungen)
 
 
 @pytest.mark.req("P99", ak=3)
