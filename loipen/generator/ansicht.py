@@ -181,7 +181,7 @@ def anreise(l: dict, g: dict) -> dict:
         teile = [f"Gebühr: {gebuehr}"]
         m = x.get("entfernung_m")
         if m is not None:
-            teile.append(("am Loipenstart" if m < 50 else f"{round(m)} m" if m < 1000 else f"{zahl(m / 1000)} km") + " vom Loipenstart")
+            teile.append("am Loipenstart" if m < 50 else (f"{round(m)} m" if m < 1000 else f"{zahl(m / 1000)} km") + " vom Loipenstart")
         if x.get("geschaetzt"):
             teile.append("Lage ungefähr (Loipenstart)")
         if x.get("im_gebiet"):

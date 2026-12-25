@@ -94,8 +94,8 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .gc a{color:inherit;text-decoration:none}
 .gc .gk{display:block}.gc .gk:hover h3{color:var(--cy)}
 .gc h3{margin:0;font-size:18px}.gc p{margin:4px 0 10px;color:var(--mute);font-size:14px}
-.gc .r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;min-height:44px;padding:4px 0;border-top:1px solid var(--line)}
-.gc .r>span:first-child{min-width:0;overflow-wrap:anywhere}.gc .r .st{flex:none}
+.gc .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:15px;min-height:44px;padding:4px 0;border-top:1px solid var(--line)}
+.gc .r .st{flex:none}
 .gc .r:hover span:first-child{color:var(--cy)}
 .gc.zu{padding:0}.gc.zu .gk{padding:12px 16px}.gc.zu h3{font-size:16px}.gc.zu p{margin:2px 0 0}
 .gc .mehr{display:block;padding-top:6px;color:var(--cy)}
@@ -118,8 +118,8 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .s-t.wahl{font-size:15px}.s-t.leise{font-size:12px;font-weight:500;fill:var(--mute)}
 .s-tipp{fill:transparent;rx:10px}.s-mitte{fill:#fff;stroke:var(--ink);stroke-width:1.6px}
 /* U58: Schild aus Zustand und Alter der Meldung */
-.schild{display:inline-flex;align-items:stretch;border:1.5px solid var(--ok);border-radius:10px;overflow:hidden;font-size:14px;line-height:1.2;white-space:nowrap;color:var(--ok);vertical-align:middle;max-width:100%}
-.schild .st{border-radius:0;background:none;padding:5px 9px}.schild i{font-style:normal;font-weight:600;padding:5px 10px;background:var(--ok-bg);display:flex;align-items:center}
+.schild{display:inline-flex;align-items:stretch;border:1.5px solid var(--ok);border-radius:10px;overflow:hidden;font-size:14px;line-height:1.2;white-space:nowrap;color:var(--ok);vertical-align:middle;max-width:100%;flex-wrap:wrap}
+.schild .st{border-radius:0;background:none;padding:5px 9px}.schild i{font-style:normal;font-weight:600;padding:5px 10px;background:var(--ok-bg);display:flex;align-items:center;flex:1 0 auto}
 .schild.eingeschraenkt{border-color:var(--mid);color:var(--mid)}.schild.eingeschraenkt i{background:var(--mid-bg)}.schild.geschlossen{border-color:var(--bad);color:var(--bad)}.schild.geschlossen i{background:var(--bad-bg)}.schild.unbekannt{border-color:var(--unk);color:var(--unk)}.schild.unbekannt i{background:var(--unk-bg)}
 .schild.m-ohne i,.schild.m-keine i{background:none;border-left:1.5px dashed currentColor;font-weight:500}.schild.m-alt i{background:var(--mid-bg);color:var(--mid)}
 .mt.m-alt{color:var(--mid);font-weight:700}.lp .z{grid-column:1/-1}small.nurschmal{display:none}
@@ -128,7 +128,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .wohin button{appearance:none;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px;padding:14px 18px;display:grid;gap:1px;align-content:start}.wohin button+button{border-left:1px solid var(--line)}
 .wohin em{font-style:normal;font-size:14px;font-weight:600}.wohin b{font-size:20px;line-height:1.25;overflow-wrap:anywhere}.wohin small{font-size:14px;color:var(--mute)}
 .wohin button[aria-pressed=true]{background:var(--cy);color:var(--cy-ink)}.wohin button[aria-pressed=true] small{color:inherit}.wohin button:focus-visible{outline:3px solid var(--ink);outline-offset:-4px}.wohin button[aria-pressed=false]:hover{background:var(--glass)}
-.wohin .nw{white-space:nowrap}
+
 .vgl{margin:0 0 30px}.vgl table{width:100%;border-collapse:collapse;table-layout:fixed}.vgl thead td,.vgl tbody th{width:190px}.vgl th,.vgl td{text-align:left;vertical-align:top;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:400}.vgl tbody th{color:var(--mute);font-size:15px;padding-left:4px}
 .vgl thead a{color:inherit;display:inline-block;padding:8px 0;margin:-8px 0;font-weight:700;font-size:19px;line-height:1.2;text-decoration:none;overflow-wrap:anywhere}.vgl thead a:hover{text-decoration:underline}.vgl tbody td{font-weight:600;font-variant-numeric:tabular-nums}.vgl td.best{background:var(--ok-bg);color:var(--ok);font-weight:800}
 @media(max-width:700px){.vgl table,.vgl thead,.vgl tbody{display:block}.vgl thead td{display:none}.vgl tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-bottom:1px solid var(--line)}.vgl th,.vgl td{border:0;padding:3px 6px 8px;min-width:0}.vgl tbody th{grid-column:1/-1;width:auto;padding:6px 6px 0;font-size:13px}.vgl thead a{font-size:15px;hyphens:auto}.vgl td .mt{font-size:14px}}
@@ -138,7 +138,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .ortp .lage{margin:0;color:var(--mute)}.ortl+.lage{margin-top:12px}.ortzu .link{text-align:left}.ortp .facts{margin-top:16px}.ortzu{margin:0;padding:14px 0;border-top:1px solid var(--line)}
 .fakten4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.fakten4>div{padding:0 14px;border-left:1px solid var(--line)}.fakten4>div:first-child{padding-left:0;border:0}
 .fakten4 b{display:flex;align-items:center;gap:6px;min-height:32px;font-size:23px;line-height:1.2;white-space:nowrap}.fakten4 small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px;overflow-wrap:break-word;hyphens:auto}.fakten4 svg{width:28px;height:28px}
-.ortl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ortl b{font-size:17px}.ortl a:hover b{text-decoration:underline}.ortl small{color:var(--mute);font-size:14px;grid-column:1/-1}
+.ortl a{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ortl b{font-size:17px}.ortl a:hover b{text-decoration:underline}.ortl small{color:var(--mute);font-size:14px;flex:0 0 100%}
 .s-ridge{fill:url(#rg)}.s-wehe{fill:var(--ridge2);opacity:.45}.s-t{fill:var(--ink);font-weight:700;font-size:13px;paint-order:stroke;stroke:var(--h-hof);stroke-width:3px;stroke-linejoin:round}.s-l{stroke:var(--ink);opacity:.5}
 /* Liste und Filter */
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
@@ -149,7 +149,7 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .erweitert{margin:-4px 0 14px}.erweitert summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:15px;font-weight:600}
 .erweitert .filter{margin:8px 0 6px}.erweitert .fl{display:inline-flex;align-items:center;gap:8px;font-size:15px}.erweitert input[type=number]{width:160px}
 .filter select{max-width:min(100%,260px);min-width:0;text-overflow:ellipsis}
-.reg,.lp .n,h2.sec{overflow-wrap:anywhere}
+.reg,h2.sec{overflow-wrap:anywhere}.lp .n,.bz .nm{hyphens:auto;hyphenate-limit-chars:16 5 5}
 .lg{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:980px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1400px){.lg{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -186,19 +186,20 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .gnav button{display:flex;width:100%;justify-content:space-between;gap:8px;min-height:44px;align-items:center;text-align:left;padding:0 12px;border:0;background:none;color:var(--ink);font:inherit;border-radius:12px;cursor:pointer}
 .gnav button:hover,.gnav button[aria-current]{background:var(--bg2)}.gnav .z{font-weight:700;color:var(--mute)}
 .gkopf{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 4px 10px}.gkopf h2{margin:0;font-size:24px}.gkopf a{color:var(--ink)}
-.bzl{overflow:hidden}
+.bzl{overflow:hidden;container:bzl/inline-size}
 .bz{display:grid;grid-template-columns:6px minmax(0,1fr) auto auto 44px;gap:4px 14px;align-items:center;padding:10px 6px 10px 14px;border-bottom:1px solid var(--line)}
 .bz:last-child{border-bottom:0}
-.bz-t{display:flex;flex-direction:column;min-width:0}.bz .nm{font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.bz-t{display:flex;flex-direction:column;min-width:0}.bz .nm{font-weight:700;font-size:16px;color:var(--ink);overflow-wrap:break-word}
 .bar{align-self:stretch;border-radius:3px;background:var(--unk)}.bar.offen{background:var(--ok)}.bar.eingeschraenkt{background:var(--mid)}.bar.geschlossen{background:var(--bad)}
 .ent{white-space:nowrap}
-@media(max-width:600px){.bz{grid-template-columns:6px minmax(0,1fr) 44px}.bz .bar{grid-row:1/span 2}.bz .ent{display:none}.bz .schild{grid-column:2;grid-row:2;justify-self:start}.bz .stern{grid-column:3;grid-row:1/span 2}}
+@container bzl (max-width:660px){.bz{grid-template-columns:6px minmax(0,1fr) 44px}.bz .bar{grid-row:1/span 2}.bz .ent{display:none}.bz .schild{grid-column:2;grid-row:2;justify-self:start}.bz .stern{grid-column:3;grid-row:1/span 2}}
+@container bzl (min-width:420px) and (max-width:660px){.bz .ent{display:inline;grid-column:2;grid-row:2;justify-self:end}}
 .hspalten{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
 @media(min-width:1100px){.hspalten{grid-template-columns:1fr 1fr;align-items:start}}
 .hsp h2{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
 .kz{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:baseline}.kz:last-child{border-bottom:0}.kz a{font-weight:600;color:var(--ink)}
 .leer-sp{padding:10px 14px;margin:0}
-.lp{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere;gap:4px 12px;padding:14px 16px;align-items:center;color:inherit;text-decoration:none}
+.lp{display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word;gap:4px 12px;padding:14px 16px;align-items:center;color:inherit;text-decoration:none}
 /* U32: bei hunderten Zeilen kosten Unschärfe und Einblend-Animation je Zeile die Startzeit, daher flach */
 .lg .lp{backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
 .lp:hover{border-color:var(--cy)}.lp .n{font-weight:700}.lp .d,.lp .q{color:var(--mute);font-size:14px;grid-column:1/-1}
@@ -217,7 +218,7 @@ main:empty{min-height:100vh}main:empty::before{content:"Loipen werden geladen �
 .mapw .sel .zu{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:14px;color:var(--ink);cursor:pointer}
 .mapw .sel .zu:hover{background:var(--line)}
 .mapw .sel .zu:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
-.mapw .sel{padding-right:48px}
+.mapw .sel{padding-right:48px}.mapw .sel>div:has(>.schild){margin-right:-32px!important}  /* neben dem Zustand braucht der Schliessen-Knopf keinen Platz */
 .ohne-standort{margin:8px 4px 0}
 .minimap{height:340px;max-width:760px;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin:6px 0;z-index:0}
 .leaflet-container{font:inherit;background:var(--bg2)}
@@ -357,7 +358,7 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .meine{margin-top:14px;padding:14px 18px}
 .meine .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .meine h2{margin:0 0 6px;font-size:18px}
-.meine .r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;min-height:44px;padding:4px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.meine .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:15px;min-height:44px;padding:4px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .meine .r:hover span:first-child{color:var(--cy)}
 .mz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .formular .inhalt{padding:0 20px 20px;display:grid;gap:12px;max-width:720px}
@@ -383,9 +384,9 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .text .lead{font-size:17px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .sliste{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.sliste li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);max-width:none}
+.sliste li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);max-width:none}
 .sliste a{display:flex;flex-direction:column;min-width:0;color:inherit;text-decoration:none}.sliste a:hover .n{text-decoration:underline}
-.sliste .n{font-weight:700;overflow-wrap:anywhere}.sliste .d{color:var(--mute);font-size:14px}
+.sliste .n{font-weight:700}.sliste .d{color:var(--mute);font-size:14px}
 .sliste .wert{flex:none;max-width:45%;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.sliste .wert .d{display:block;font-weight:400}
 .sliste li{break-inside:avoid}
 .text details.mehr{border-bottom:1px solid var(--line);break-inside:auto}.text details.mehr summary{cursor:pointer;min-height:44px;padding:10px 2px}
@@ -508,11 +509,12 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .gltab td.c-opt:last-of-type,.gltab td.c-opt:nth-last-child(2){white-space:normal;min-width:120px}
 
 /* Loipendaten-Kacheln (21.12.): acht Kacheln, 2x4 (Handy 4x2); Gebuehr als Kachel ja/nein, Langtext aufklappbar in eigener Zeile */
-.kv.k8{grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,1fr)}}
+.kv.k8{grid-template-columns:repeat(2,minmax(0,1fr))}.kv b,.kv small,.kv .fine,.felder small,.zeile .t b,.wohin b{overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12 5 5}h1{overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:16 5 5}.titel h1{min-width:0}@media(max-width:400px){.kv.k8 b{font-size:16px}.kv.k8>div{padding:12px 10px}}@media(min-width:700px){.kv.k8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){.text .kv.k8{grid-template-columns:repeat(2,minmax(0,1fr))}}  /* Textseiten sind dort zweispaltig: vier Kacheln nebeneinander liefen in die Nachbarspalte */
 .kv.k8 .gpane{grid-column:1/-1;padding:12px 16px}.gpane p{margin:0 0 6px}.gpane[hidden]{display:none}
 .dt{color:var(--cy);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 /* "Details" klebt nicht am Wert (Stefan 23.12.): am Handy in eigener Zeile, am Rechner rechts unten in der Kachel */
-#gebuehr{position:relative}#gebuehr .gtog{display:flex}@media(min-width:1000px){#gebuehr .gtog{position:absolute;right:14px;bottom:2px}}
+#gebuehr{position:relative}#gebuehr .gtog{display:flex}@media(min-width:1000px){#gebuehr .gtog{position:absolute;right:14px;bottom:2px}#gebuehr:has(.gtog)>.fine:nth-last-child(2){padding-right:5em}}
 /* Gebietsseite: Rahmendaten gleichmaessig (5 Kacheln in einer Reihe, sonst 2 Spalten mit breiter Gebuehr-Kachel) */
 .kv#rahmen:has(#gebuehr){grid-template-columns:repeat(2,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:1/-1}.kv#rahmen .gpane{grid-column:1/-1;padding:12px 16px}
 @media(min-width:1000px){.kv#rahmen:has(#gebuehr){grid-template-columns:repeat(5,1fr)}.kv#rahmen:has(#gebuehr)>#gebuehr{grid-column:auto}}
@@ -553,3 +555,20 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .wissenbox form{display:grid;gap:12px;justify-items:start}.wissenbox p{margin:0}.wissenbox .antwort:empty{display:none}
 .wissenbox .betrag{display:none;align-items:center;gap:8px;min-height:44px}.wissenbox .betrag.immer,.wissenbox .lm-seg:has(input[value=kostet]:checked) .betrag{display:inline-flex}
 .wissenbox .betrag input{position:static;opacity:1;width:5.5em;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 52%,transparent);border-radius:12px;background:var(--glass);color:var(--ink);font:inherit;cursor:text}
+
+.felder>div{grid-template-columns:minmax(0,1fr)}.felder small{hyphenate-limit-chars:8 4 4}
+/* U60: Nichts liegt uebereinander. Name und Zustand teilen sich eine Zeile nur, wenn das laengste Wort des Namens daneben
+   passt (flex-basis min-content); sonst rutscht der Zustand darunter. Am Handy steht das Schild der Startseite immer darunter,
+   wie in der Liste. Geprueft von tests/test_ueberlappung_ui.py. */
+.ortl .n,.gc .r>span:first-child,.meine .r>span:first-child,.sliste li>a{flex:1 1 min-content;min-width:0;overflow-wrap:break-word}
+@media(max-width:600px){.ortl .n{flex-basis:100%}}
+.btn{text-align:center}.btn:not(:has(svg)){padding-top:6px;padding-bottom:6px;line-height:1.3}
+.text li,ul.plain li{overflow-wrap:break-word}ul.plain li>*{min-width:0;max-width:100%}ul.plain li>.btn{overflow-wrap:anywhere}
+@media(max-width:340px){.felder{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:16px 0}.felder>div:nth-child(odd){border-left:0}.hist{gap:2px}.hist small{font-size:11px;letter-spacing:-.02em}}
+@media(max-width:400px){.hist small{-webkit-text-size-adjust:100%;text-size-adjust:100%}}  /* sieben Spalten: mit grosser Schrift liefe das Datum aus dem Feld */
+/* Angaben mit Punkt: jeder Teil bringt seinen Punkt links mit, der erste je Zeile wird abgeschnitten */
+.pkt{display:block;overflow:hidden}.pkt>span{display:block;margin-left:-.56em}.pkt .nw{display:inline-block;position:relative;padding-left:.56em;white-space:normal}.pkt .nw::before{content:"·";position:absolute;left:0}
+/* Schrift im Talprofil waechst nicht mit der Handy-Einstellung "grosse Schrift": die Ortsnamen haben feste Plaetze, alles steht darunter noch einmal als Text */
+.sky svg{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#ausruestung+ul.plain{margin-top:8px}
+@media(max-width:340px){.schild,.schild .st{font-size:13px}.schild .st,.schild i{padding-left:7px;padding-right:7px}}
