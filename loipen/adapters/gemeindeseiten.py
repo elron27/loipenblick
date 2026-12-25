@@ -1,4 +1,4 @@
-"""Gemeinde- und Vereinsseiten mit Loipenbericht (P86 bis P90, 24.12.2026, nur Test).
+"""Gemeinde- und Vereinsseiten mit Loipenbericht (P86 bis P90, 24.12.2026).
 
 Jede Seite nennt den Zustand je Loipe im HTML, jede anders aufgebaut. Eine Leseregel je Seite (Funktion lese_*) liefert Zeilen
 (Name, Zustand, Laenge ...), der gemeinsame GemeindeseitenAdapter macht daraus LoipenDaten. Schnappschuesse vom 24.12.2026 liegen

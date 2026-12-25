@@ -8219,19 +8219,6 @@ gebiete:
     name: St. Veit im Pongau
     dienst: geosphere
     hoehe_m: 749
-- slug: osm-weisspriach
-  name: Weißpriach und Mariapfarr
-  hoehe_m: 1100
-  region: lungau
-  lat: 47.1743
-  lon: 13.7098
-  tourist_url: https://www.openstreetmap.org/#map=14/47.1743/13.7098
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '98'
-    name: Tamsweg
-    dienst: geosphere
-    hoehe_m: 1025
 - slug: osm-krimml-wald
   name: Krimml und Wald im Pinzgau
   hoehe_m: 870
@@ -8245,19 +8232,6 @@ gebiete:
     name: Krimml
     dienst: geosphere
     hoehe_m: 1009
-- slug: osm-zell-am-see-kaprun
-  name: Zell am See, Bruck und Kaprun
-  hoehe_m: 750
-  region: pinzgau
-  lat: 47.2849
-  lon: 12.7807
-  tourist_url: https://www.openstreetmap.org/#map=14/47.2849/12.7807
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '113'
-    name: Zell am See
-    dienst: geosphere
-    hoehe_m: 754
 - slug: osm-uttendorf-niedernsill
   name: Uttendorf und Niedernsill
   hoehe_m: 770
@@ -8271,19 +8245,6 @@ gebiete:
     name: Mittersill
     dienst: geosphere
     hoehe_m: 783
-- slug: osm-obertauern
-  name: Obertauern
-  hoehe_m: 1660
-  region: pongau
-  lat: 47.2503
-  lon: 13.542
-  tourist_url: https://www.openstreetmap.org/#map=14/47.2503/13.542
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '68'
-    name: Obertauern
-    dienst: geosphere
-    hoehe_m: 1772
 - slug: osm-embach
   name: Embach
   hoehe_m: 1030
@@ -8297,19 +8258,6 @@ gebiete:
     name: Rauris
     dienst: geosphere
     hoehe_m: 934
-- slug: osm-schoenfeld
-  name: Schönfeld
-  hoehe_m: 1740
-  region: lungau
-  lat: 46.9835
-  lon: 13.7737
-  tourist_url: https://www.openstreetmap.org/#map=14/46.9835/13.7737
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '15715'
-    name: Katschberg
-    dienst: geosphere
-    hoehe_m: 1635
 - slug: osm-hellbrunn
   name: Hellbrunn (Salzburg)
   hoehe_m: 440
@@ -8336,19 +8284,6 @@ gebiete:
     name: Radstadt-Tandalier
     dienst: geosphere
     hoehe_m: 835
-- slug: osm-st-andrae-lungau
-  name: St. Andrä im Lungau
-  hoehe_m: 1050
-  region: lungau
-  lat: 47.1454
-  lon: 13.7814
-  tourist_url: https://www.openstreetmap.org/#map=14/47.1454/13.7814
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '98'
-    name: Tamsweg
-    dienst: geosphere
-    hoehe_m: 1025
 - slug: osm-thalgauberg
   name: Thalgauberg
   hoehe_m: 780
@@ -8401,19 +8336,6 @@ gebiete:
     name: Krimml
     dienst: geosphere
     hoehe_m: 1009
-- slug: osm-schmittenhoehe
-  name: Schmittenhöhe (Zell am See)
-  hoehe_m: 1300
-  region: pinzgau
-  lat: 47.3145
-  lon: 12.7783
-  tourist_url: https://www.openstreetmap.org/#map=14/47.3145/12.7783
-  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
-  wetterstation:
-    id: '83'
-    name: Saalbach
-    dienst: geosphere
-    hoehe_m: 975
 - slug: osm-mariazell
   name: Mariazell
   hoehe_m: 830
@@ -8645,14 +8567,6 @@ gebiete:
   lat: 47.3227
   lon: 9.3621
   tourist_url: https://www.openstreetmap.org/#map=14/47.3227/9.3621
-  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
-- slug: osm-gais
-  name: Gais und Appenzell
-  hoehe_m: 940
-  region: ostschweiz
-  lat: 47.3539
-  lon: 9.4662
-  tourist_url: https://www.openstreetmap.org/#map=14/47.3539/9.4662
   grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
 - slug: osm-schoenengrund
   name: Schönengrund
