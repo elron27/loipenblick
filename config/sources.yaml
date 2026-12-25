@@ -2776,6 +2776,7 @@ quellen:
       pfad: /
       default_gebiet: hochschwarzwald
       ueberspringen: [Nordic-Arena]
+      offen_beleg: pflicht   # offen nur mit belegtem Stand; das Offen-Symbol der Seite ist nicht bekannt (P104)
       aufteilen:
         Haldenspur: [Haldenspur kurz, Haldenspur mittel, Haldenspur lang]
 
