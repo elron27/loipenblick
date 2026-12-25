@@ -821,7 +821,7 @@ function seiteHeute(q) {
 function filterLeiste(q, basis, ohneSort, ohneMax) {
   var qq = Object.assign({}, q); qq.leicht = schwQ(q) === "leicht" ? "1" : "";
   function tog(k, v, text, kl) { var an = qq[k] === v; return '<button type="button" class="tog' + (kl || "") + '" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
-  var regs = gruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+  var regs = wahlGruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
   var fr = '<label class="vh" for="f-r">Umkreis</label><select id="f-r"><option value="">Umkreis: alle</option>' + [5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 150].map(function (r) { return '<option value="' + r + '"' + (q.r == r ? " selected" : "") + ">bis " + r + " km</option>"; }).join("") + "</select>";
   var nurOffen = tog("offen", "1", "Nur offene"), handy = modus() === "schmal", n = aktiveFilter(q) - (q.offen ? 1 : 0) - (q.r ? 1 : 0);
   /* 8: am Handy eine Zeile, der Rest klappt auf; der Zustand bleibt beim Neuzeichnen erhalten */
@@ -850,6 +850,10 @@ function gruppen() {
   var g = [], akt = null;
   S.idx.regionen.forEach(function (r) { var n = gruppeName(r); if (!akt || akt.name !== n) { akt = {name: n, regionen: []}; g.push(akt); } akt.regionen.push(r); });
   return g;
+}
+/* P103: Regionen nur mit Loipen ohne Status stehen nicht zur Auswahl, die Liste waere dort leer */
+function wahlGruppen() {
+  return gruppen().map(function (gr) { return {name: gr.name, regionen: gr.regionen.filter(function (r) { return !r.nur_ohne_status; })}; }).filter(function (gr) { return gr.regionen.length; });
 }
 function filterBinden(q, basis) {
   var fm = document.getElementById("f-mehr");
@@ -921,11 +925,11 @@ function seiteListe(q) {
   if (v === "gebiete") view.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { var n = Object.assign({}, q); n.g = b.dataset.g; go(n, "/loipen"); }); });
 }
 function regsOptionen(q) {
-  return gruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+  return wahlGruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
 }
 function weitereFilter(q) {
   function tog(k, v, text) { var an = q[k] === v; return '<button type="button" class="tog" data-k="' + k + '" data-v="' + (an ? "" : v) + '" aria-pressed="' + an + '">' + text + "</button>"; }
-  var regs = gruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+  var regs = wahlGruppen().map(function (gr) { return '<optgroup label="' + esc(gr.name) + '">' + gr.regionen.map(function (r) { return '<option value="' + esc(r.slug) + '"' + (q.region === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>"; }).join("") + "</optgroup>"; }).join("");
   return '<div class="filter wf" role="group" aria-label="Weitere Filter">' + tog("rund", "1", "Rundkurs") +
     '<label class="vh" for="f-reg">Region</label><select id="f-reg"><option value="">Alle Regionen</option>' + regs + "</select>" +
     '<button type="button" class="btn" id="teilen">Teilen</button>' + (aktiveFilter(q) ? '<a class="fine" href="#/loipen?v=tabelle">Filter zurücksetzen</a>' : "") + "</div>" + erweitertFilter(q);

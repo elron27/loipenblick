@@ -45,6 +45,7 @@ def test_ohne_status_nur_wenn_keine_quelle_einen_zustand_liefert(session):
     # kein Schnee: "geschlossen" ist bei der Dorfloipe D19 AK 9, bei der Waldrunde waere es nur eine Vermutung
     assert l["Dorfloipe"]["status"] == "geschlossen" and l["Dorfloipe"]["ohne_meldung"]
     assert l["Waldrunde"]["status"] == "unbekannt" and not l["Waldrunde"].get("ohne_meldung")
+    assert [r["nur_ohne_status"] for r in daten["index"]["regionen"]] == [False]
     k = daten["index"]["kennzahlen"]
     assert (k["loipen"], k["ohne_status"], k["unbekannt"]) == (2, 1, 0)
 

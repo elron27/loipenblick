@@ -291,6 +291,11 @@ def _standard_ort(name: str | None, orte: list[dict], regionen: dict[str, dict])
     return None
 
 
+def _nur_ohne_status(gebiete: list[dict]) -> bool:
+    loipen = [l for g in gebiete for l in g["loipen"]]
+    return bool(loipen) and all(l["ohne_status"] for l in loipen)
+
+
 def _befahrbar(regionen: dict[str, dict]) -> int:
     """Befahrbare Loipen wie auf der Startseite: offen oder eingeschraenkt, ohne Sonderloipen (app.js befahrbar)."""
     return sum(1 for r in regionen.values() for g in r["gebiete"] for l in g["loipen"]
@@ -811,7 +816,9 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
              "mitte": _mitte(r["gebiete"]),
              "datei": f"daten/{s}.json", "strecken": f"strecken/{s}.json",
              # U32/P21: die Karte laedt die Strecken aller Regionen, die welche haben
-             "strecken_anzahl": len(strecken[s])}
+             "strecken_anzahl": len(strecken[s]),
+             # P103: Region nur mit Loipen ohne Status, fehlt in der Regionsauswahl der Liste
+             "nur_ohne_status": _nur_ohne_status(r["gebiete"])}
             for s, r in regionen.items()
         ],
         "orte": orte,
