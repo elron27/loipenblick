@@ -39,7 +39,7 @@ def test_b7_seite_braucht_keinen_server(site):
     html = (site / "index.html").read_text(encoding="utf-8")
     assert not re.search(r"<(script|link)[^>]+(src|href)=\"https?://", html)  # nichts von fremden Servern
     dateien = {p.suffix for p in site.rglob("*") if p.is_file() and p.name != ".htaccess"}  # .htaccess: B24
-    assert dateien <= {".html", ".js", ".css", ".json", ".png", ".webp", ".webmanifest", ".txt"}  # nur statische Dateien
+    assert dateien <= {".html", ".js", ".css", ".json", ".png", ".webp", ".svg", ".webmanifest", ".txt"}  # nur statische Dateien
     js = (site / "app.js").read_text(encoding="utf-8")
     assert "fetch(url)" in js and not re.search(r"fetch\(\s*[\"']https?://", js)  # Daten nur relativ
 
