@@ -5,7 +5,7 @@ import pytest
 from tests.test_website_ui import basis, browser  # noqa: F401
 
 pytestmark = pytest.mark.req("B24")
-WEGE = ["#/", "#/karte", "#/loipen", "#/statistik", "#/meine", "#/abdeckung", "hinweise.html", "datenschutz.html", "gebiete/"]
+WEGE = ["#/", "#/karte", "#/loipen", "#/statistik", "#/meine", "#/abdeckung", "hinweise.html", "datenschutz.html", "gebiete/", "entdecken/"]
 
 
 @pytest.fixture
@@ -23,6 +23,10 @@ def test_b24_kein_verstoss_auf_den_seiten_der_app(seite, basis):  # noqa: F811
         seite.goto(f"{basis}/{weg}")
         seite.wait_for_selector("#view > *")
         seite.wait_for_load_state("networkidle")
+    thema = seite.locator('#view a[href*="themen/"]').first.get_attribute("href")  # Themenseite mit Bild und Balken
+    seite.goto(f"{basis}/{thema.lstrip('./')}")
+    seite.wait_for_selector("#view h1")
+    seite.wait_for_load_state("networkidle")
     seite.goto(f"{basis}/#/loipen")
     seite.locator('#view a[href*="loipe/"], #view a[href^="./"]').first.wait_for()
     links = seite.eval_on_selector_all("#view a[href]", "l => l.map(a => a.href)")
