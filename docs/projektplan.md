@@ -540,3 +540,4 @@ Neueste oben. Erledigtes aus früheren Monaten steht im [Archiv](projektplan-arc
 - [x] 07.12. Baden-Württemberg angebunden (PR #85, `nur_test`, P49–P51): Nordschwarzwald 51 Loipen mit Status, Schwäbische Alb 42, Hochschwarzwald 140 ohne Status. Offene Restpunkte stehen in der Aufgabe „Baden-Württemberg anbinden“ und in den BW-Mails.
 
 - [x] 11.12. Mail an Stadt Münsingen und Mail an den Schwäbische-Alb-Tourismusverband (info@schwaebischealb.de) von Stefan versendet; Antwort abwarten, kein Nachfassen – dieser PR
+- [x] 24.12.: Neue Loipen (PR 320–328) gegen die Betreiberseiten geprüft, keine falschen Zustände, [Bericht](pruefberichte/neue-loipen-2026-12-24.md). Nach dem Image-Update um 22:51 Uhr auf der Testseite nachgesehen: gleich viele offene Loipen wie direkt gelesen. Thread „Prüfe neue Loipen gegen Betreiberseiten (Anna)“.
