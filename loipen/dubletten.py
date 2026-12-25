@@ -68,7 +68,7 @@ def _ohne_loipe(t: str) -> str:
     return t
 
 
-ALLERWELTSNAMEN = {"orts", "dorf", "moos", "verbindungs"}  # Ortsloipe, Dorfloipe, Moosloipe, Verbindungsloipe
+ALLERWELTSNAMEN = {"orts", "dorf", "moos", "nacht", "verbindungs"}  # Ortsloipe, Dorfloipe, Moosloipe, Nachtloipe, Verbindungsloipe
 
 NAMEN_MERKEN = 20_000  # reichlich fuer alle Loipennamen, aber nicht unbegrenzt
 

@@ -16,7 +16,7 @@ Schneehoehen eines Berichts mit Stand kommen nur in den Rohtext: als Zahl wuerde
 import json
 import re
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
@@ -161,6 +161,11 @@ class Bericht:
 Leser = Callable[[Selector, str], Bericht]
 
 
+def _aufgeteilt(zeilen: list[Zeile], aufteilen: dict[str, list[str]]) -> list[Zeile]:
+    """Ein Eintrag fuer mehrere Loipen ("Kleine und große Loipe Hinang"): der Zustand gilt fuer jede, die Laenge nur fuer alle zusammen."""
+    return [t for z in zeilen for t in ([replace(z, name=n, key=None, laenge_km=None) for n in aufteilen[z.name]] if z.name in aufteilen else [z])]
+
+
 class GemeindeseitenAdapter:
     """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung.
     vorab: aendert den Quelltext, bevor er zerlegt wird."""
@@ -198,7 +203,7 @@ class GemeindeseitenAdapter:
                 continue
             if self.stand_pflicht and bericht.stand is None:
                 ergebnis.warnungen.append(f"Kein Stand auf {url} gefunden")
-            for z in bericht.zeilen:
+            for z in _aufgeteilt(bericht.zeilen, config.get("aufteilen") or {}):
                 d = self._loipe(z, bericht.stand, url, gebiet, config)
                 if d.source_key in (config.get("auslassen") or []):
                     continue

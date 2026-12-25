@@ -3885,7 +3885,7 @@ quellen:
     rang: 4
     strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Tourenseiten nennen Laenge und Schwierigkeit, der Zustand steht dort nur in einem Browser-Widget (zwei Loipen ueber wintersportbericht-oberallgaeu); nicht angefragt"}
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Tourenseiten nennen Laenge und Schwierigkeit, der Zustand steht dort nur in einem Browser-Widget (vier Loipen ueber wintersportbericht-oberallgaeu); nicht angefragt"}
     config:
       offen_beleg: pflicht
       default_gebiet: rettenberg
@@ -3997,4 +3997,17 @@ quellen:
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-gunzesried-saege/, gebiet: blaichach}
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-rehmadmoos/, gebiet: blaichach}
         - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/sonnenloipe/, gebiet: sonthofen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/oeschloipe/, gebiet: burgberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/nachtloipe-fBbN/, gebiet: burgberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/hochloipe/, gebiet: burgberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/nachtloipe-in-kranzegg/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/rottacher-loipe/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/untermaiselsteiner-loipe/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/zubringer-zur-emmereiser-moos-loipe/, gebiet: rettenberg}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/runde-hinang/, gebiet: sonthofen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/runde-winkel/, gebiet: sonthofen}
+        - {pfad: /natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/runde-altstaedten/, gebiet: sonthofen}
+      aufteilen:  # ein Eintrag des Berichts fuer zwei Loipen, Namen wie im Loipenportal
+        "Kleine und große Loipe Hinang": ["Große Loipe Hinang", "Kleine Loipe Hinang"]
+        "Kleine und große Loipe Winkel": ["Große Loipe Winkel", "Kleine Loipe Winkel"]
       default_gebiet: missen-wilhams
