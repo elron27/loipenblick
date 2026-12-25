@@ -177,7 +177,7 @@ def test_b13_falsche_passwoerter_werden_begrenzt(tmp_path):
         for _ in range(5):
             http.post("/zaehler/auswertung.php", data={"passwort": "raten"})
         r = http.post("/zaehler/auswertung.php", data={"passwort": PASSWORT})
-        assert "Zu viele falsche Versuche" in r.text and 'id="summen"' not in r.text
+        assert "Zu viele Versuche" in r.text and 'id="summen"' not in r.text
         assert PASSWORT not in (o / "daten" / "login.php").read_text()
 
 
@@ -358,6 +358,9 @@ def test_b13_fremde_fehlversuche_sperren_den_betreiber_nicht_aus(tmp_path):
     assert php(o, "echo z_login_erlaubt('203.0.113.7', false, 1000) ? 'ja' : 'nein';") == "ja"
     php(o, "z_login_erlaubt('203.0.113.7', true, 1000);")  # unter Beschuss nur ein Versuch je Anschluss
     assert php(o, "echo z_login_erlaubt('203.0.113.7', false, 1000) ? 'ja' : 'nein';") == "nein"
+    # Jeder Versuch zaehlt beim Fragen, abgewiesene nicht: Ein einzelner Anschluss bringt die gemeinsame Grenze nicht zum Ueberlaufen
+    assert php(o, "for ($i = 0; $i < 40; $i++) echo (int) z_login_erlaubt('203.0.113.9', true, 9000);") == "1" * 5 + "0" * 35
+    assert php(o, "echo z_lies(z_datenordner() . '/login.php')['alle'];") == "5"
 
 
 @ohne_php

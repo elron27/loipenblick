@@ -6,6 +6,7 @@ Strecken). Genau dieser Ordner wird im Heimnetz vom Container "vorschau" ausgeli
 spaeter unveraendert auf einen Webspace hochgeladen (B12).
 """
 
+import base64
 import re
 import hashlib
 import json
@@ -84,6 +85,16 @@ def app_version() -> str:
     return h.hexdigest()[:HASH_LAENGE]
 
 
+def csp(kacheln: dict) -> str:
+    """B24: Regeln fuer den Browser, was die Seite laden darf. Sie stehen im Kopf jeder HTML-Datei, weil mancher Webspace
+    HTML ohne die Kopfzeilen der .htaccess ausliefert. Das kleine Skript in index.html ist ueber seinen Hash erlaubt."""
+    skripte = [teil.split(b"</script>")[0] for teil in (STATIC / "index.html").read_bytes().split(b"<script>")[1:]]
+    hashes = "".join(f" 'sha256-{base64.b64encode(hashlib.sha256(s).digest()).decode()}'" for s in skripte)
+    bilder = f" https://{_host(kacheln['url'])}" if kacheln.get("fremd", True) else ""
+    return (f"default-src 'self'; img-src 'self' data:{bilder}; style-src 'self' 'unsafe-inline'; script-src 'self'{hashes}; "
+            "connect-src 'self' https://photon.komoot.io; base-uri 'self'; form-action 'self'")
+
+
 def rechtliches_fehlt(r: dict) -> list[str]:
     """B6 AK 3: Was im Impressum noch fehlt. Leer heisst: vollstaendig."""
     return [feld for feld, wert in (("Name", r.get("name")), ("Anschrift", r.get("anschrift")),
@@ -142,6 +153,8 @@ def erzeuge(
     basis = basis_url.rstrip("/") if basis_url else None
     r = dict(rechtliches or {})
     kacheln = kacheln or {"url": OSM_KACHELN, "attribution": OSM_ATTRIBUTION, "fremd": True}
+
+    regeln = csp(kacheln)
 
     geschrieben: list[Path] = []
 
@@ -213,6 +226,8 @@ def erzeuge(
             inhalt = quelle.read_bytes()
             if rel in ("index.html", "sw.js"):
                 inhalt = inhalt.replace(b"__STAND__", stand.encode())  # neue App-Version -> Cache erneuern
+                if rel == "index.html":
+                    inhalt = inhalt.replace(b"__CSP__", regeln.encode(), 1)
                 if rel == "index.html" and not mit_entstehung:  # B17 AK 15: kein Link auf eine Seite, die es nicht gibt
                     inhalt = inhalt.replace(ENTSTEHUNG_LINK.encode(), b"")
                 if rel == "index.html" and not oeffentlich:
@@ -234,6 +249,7 @@ def erzeuge(
     # B6, B16, B25, B24: Textseiten, Server-Konfiguration, robots.txt
     env = Environment(loader=FileSystemLoader(VORLAGEN), autoescape=select_autoescape(["j2"]),
                       trim_blocks=True, lstrip_blocks=True)
+    env.globals["csp"] = Markup(regeln)
     env.globals["entstehung_link"] = Markup(ENTSTEHUNG_LINK) if mit_entstehung else ""
     env.globals["stand"] = stand  # auch in Makros: eine neue App-Version holt neue Bilder
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
@@ -253,8 +269,7 @@ def erzeuge(
         schreibe(f"{name}.html", env.get_template("seite.html.j2").render(
             titel=titel, inhalt=inhalt, stand=stand, oeffentlich=oeffentlich, base=base, spenden=spende,
             testband=Markup(TESTBAND)))
-    bild_hosts = [f"https://{_host(kacheln['url'])}"] if kacheln.get("fremd", True) else []
-    schreibe(".htaccess", env.get_template("htaccess.j2").render(oeffentlich=oeffentlich, bild_hosts=bild_hosts))
+    schreibe(".htaccess", env.get_template("htaccess.j2").render(oeffentlich=oeffentlich))
     if abo_dateien:
         for rel, inhalt in abo_dateien.items():
             schreibe(rel, inhalt)

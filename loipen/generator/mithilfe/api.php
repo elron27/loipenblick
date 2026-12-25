@@ -39,10 +39,9 @@ switch ($in['aktion'] ?? '') {
     case 'anmelden':
         $ip = m_adresse();
         if (!m_login_erlaubt($ip)) {
-            m_antwort(429, ['fehler' => 'Zu viele falsche Versuche. Bitte in einer Stunde noch einmal.']);
+            m_antwort(429, ['fehler' => 'Zu viele Versuche. Bitte in einer Stunde noch einmal.']);
         }
         if (!m_passwort_ok((string) ($in['passwort'] ?? ''))) {
-            m_login_erlaubt($ip, true);
             sleep(1);
             m_antwort(403, ['fehler' => 'Das Passwort stimmt nicht.']);
         }

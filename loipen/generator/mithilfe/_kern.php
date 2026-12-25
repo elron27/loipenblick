@@ -14,8 +14,8 @@ declare(strict_types=1);
 
 const M_SPERRE = "<?php exit; ?>\n";
 const M_TOKEN_S = 30 * 86400;
-const M_LOGIN_VERSUCHE = 5;        // falsche Passwoerter je Anschluss und Stunde
-const M_LOGIN_VERSUCHE_ALLE = 30;  // ab so vielen falschen Passwoertern je Stunde nur noch ein Versuch je Anschluss
+const M_LOGIN_VERSUCHE = 5;        // Anmeldungen je Anschluss und Stunde
+const M_LOGIN_VERSUCHE_ALLE = 30;  // ab so vielen Anmeldungen je Stunde nur noch ein Versuch je Anschluss
 const M_MAX_EINTRAEGE = 20000;
 const M_FELDER = ['schwierigkeit', 'technik', 'rundkurs', 'nachtloipe', 'laenge_km'];
 const M_ZUSATZ = ['gpx_url', 'gpx_datei', 'notiz'];   // nur von der Loipenseite der Testversion (Entwicklermodus)
@@ -138,10 +138,10 @@ function m_token_ok(string $token, ?int $zeit = null): bool
     return hash_equals(hash_hmac('sha256', 'mithilfe:' . $m[1], $key), $m[2]);
 }
 
-/** Zaehlt falsche Passwoerter je Stunde; mit $zaehlen = true wird ein Fehlversuch verbucht. */
-function m_login_erlaubt(string $ip, bool $zaehlen = false): bool
+/** Begrenzt Anmeldungen je Stunde und traegt den Versuch gleich ein, vor der Pruefung des Passworts. true = erlaubt. */
+function m_login_erlaubt(string $ip): bool
 {
-    return m_gesperrt(function () use ($ip, $zaehlen) {
+    return m_gesperrt(function () use ($ip) {
         $datei = m_datenordner() . '/login.php';
         $d = m_lies($datei) ?? [];
         $stunde = (string) intdiv(time(), 3600);
@@ -149,14 +149,15 @@ function m_login_erlaubt(string $ip, bool $zaehlen = false): bool
             $d = ['stunde' => $stunde, 'ip' => [], 'alle' => 0];
         }
         $k = substr(hash_hmac('sha256', $ip, (string) (m_einstellungen()['passwort_pbkdf2'] ?? '')), 0, 16);
-        if ($zaehlen) {
-            $d['ip'][$k] = ($d['ip'][$k] ?? 0) + 1;
-            $d['alle'] = ($d['alle'] ?? 0) + 1;
-            m_schreibe($datei, $d);
-        }
         // Ist die gemeinsame Grenze erreicht, hat jeder Anschluss nur noch einen Versuch. Ganz gesperrt wird nicht,
         // sonst koennte ein Fremder den Betreiber mit falschen Passwoertern aussperren
-        return ($d['ip'][$k] ?? 0) < (($d['alle'] ?? 0) < M_LOGIN_VERSUCHE_ALLE ? M_LOGIN_VERSUCHE : 1);
+        if (($d['ip'][$k] ?? 0) >= ($d['alle'] < M_LOGIN_VERSUCHE_ALLE ? M_LOGIN_VERSUCHE : 1)) {
+            return false;
+        }
+        $d['ip'][$k] = ($d['ip'][$k] ?? 0) + 1;
+        $d['alle']++;
+        m_schreibe($datei, $d);
+        return true;
     });
 }
 

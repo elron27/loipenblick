@@ -71,6 +71,24 @@ def _kacheln_sperren():
 _kacheln_sperren()
 
 
+def _csp_in_browser_tests_aus():
+    """page.wait_for_function braucht eval, das verbietet die Content-Security-Policy der Seite (B24). Browser-Tests laufen
+    darum ohne sie, ausser mit bypass_csp=False (test_csp_ui.py prueft die Seite mit der echten Regel)."""
+    try:
+        from playwright.sync_api import Browser
+    except ImportError:
+        return
+    for name in ("new_context", "new_page"):
+        def neu(self, *args, _alt=getattr(Browser, name), **kwargs):
+            kwargs.setdefault("bypass_csp", True)
+            return _alt(self, *args, **kwargs)
+
+        setattr(Browser, name, neu)
+
+
+_csp_in_browser_tests_aus()
+
+
 @pytest.fixture(autouse=True)
 def _reqseq_properties(request, record_property):
     for mark in request.node.iter_markers("req"):

@@ -169,6 +169,10 @@ def test_b24_htaccess_mit_https_sicherheits_und_cache_headern(site):
                  "Options -Indexes", "img-src 'self' data: https://tile.openstreetmap.org"):
         assert teil in h, teil
     assert (site / "404.html").exists()
+    # Mancher Webspace liefert HTML ohne die Kopfzeilen der .htaccess aus: Die Regel steht darum auch in jeder Seite
+    regel = h.split('Content-Security-Policy "')[1].split("; frame-ancestors")[0]
+    for name in ("index.html", "hinweise.html", "404.html"):
+        assert f'<meta http-equiv="Content-Security-Policy" content="{regel}">' in (site / name).read_text(encoding="utf-8"), name
 
 
 def test_vor_der_freigabe_nicht_fuer_suchmaschinen(session, tmp_path):

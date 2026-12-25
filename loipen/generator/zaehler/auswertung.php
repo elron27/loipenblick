@@ -21,12 +21,11 @@ if (($e['passwort_pbkdf2'] ?? '') === '') {
     if (z_sitzung_ok((string) ($_POST['sitzung'] ?? ''))) {
         $sitzung = (string) $_POST['sitzung'];
     } elseif (isset($_POST['passwort'])) {
-        if (!z_login_erlaubt($ip)) {
-            $fehler = 'Zu viele falsche Versuche. Bitte in einer Stunde noch einmal.';
+        if (!z_login_erlaubt($ip, true)) {
+            $fehler = 'Zu viele Versuche. Bitte in einer Stunde noch einmal.';
         } elseif (z_passwort_ok((string) $_POST['passwort'])) {
             $sitzung = z_sitzung();
         } else {
-            z_login_erlaubt($ip, true);
             $fehler = 'Das Passwort stimmt nicht.';
         }
     } else {
