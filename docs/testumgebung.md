@@ -64,6 +64,6 @@ Kontaktangabe im User-Agent: in GitHub unter *Settings, Secrets and variables, A
 - **Echte `.env`**: Passwort, ntfy-Thema und Pfade auf dem NAS; der Teststack nutzt eigene Werte.
 - **Push aufs Handy**: der Teststack prüft, dass ntfy die Nachricht annimmt; ob sie in der App ankommt, zeigt nur ein echtes Abo.
 - **Synology-Eigenheiten**: Container-Manager-Version, Volume-Rechte unter `/volume1`, Neustart nach DSM-Update, Uhrzeit/Zeitzone des NAS.
-- **Dauerbetrieb über Tage**: Zeitplan um 7, 12, 17 Uhr und Dump um 3:30 über echte Uhrzeit; der Teststack stößt Läufe von Hand an.
+- **Dauerbetrieb über Tage**: Zeitplan um 7, 10, 13, 17 Uhr und Dump um 3:30 über echte Uhrzeit; der Teststack stößt Läufe von Hand an.
 - **Erreichbarkeit im Heimnetz** (`http://<NAS-IP>:8080`).
 - **Echte Quellen vom NAS aus**: ob eine Quelle die IP des NAS anders behandelt als die eines GitHub-Runners.
