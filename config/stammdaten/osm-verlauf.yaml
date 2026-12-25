@@ -643,12 +643,6 @@ quellen:
         nachtloipe: laut OpenStreetMap, Wege auf der Strecke
       url: https://www.openstreetmap.org/way/952570084
       geprueft_am: '2026-12-24'
-    osm-st-andrae-lungau:
-      nachtloipe: false
-      hinweise:
-        nachtloipe: laut OpenStreetMap, Wege auf der Strecke
-      url: https://www.openstreetmap.org/way/1237227395
-      geprueft_am: '2026-12-24'
     osm-st-johann-am-walde:
       nachtloipe: false
       hinweise:
