@@ -14,6 +14,7 @@ from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Zustand
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
 from tests.test_plausibel import BERLIN, JETZT, Welt, loipen_nach_name
+from tests.test_unbekannte_zustaende import zeige_dezember
 
 SPORT, SPORT_ORT = "Sport Loipe Lüsens", "Sport Loipe (klassisch & skating)"
 VERWALL = next(t for t in lade(CONFIG_DIR)["teile"] if t["ganz"]["name"] == "Loipe Verwall")
@@ -99,6 +100,17 @@ def test_p91_ganze_loipe_bekommt_den_zustand_der_teilstuecke(session, letztes, e
     else:
         assert l["zustand_von"] == "Quelle st-anton" and l["nicht_im_bericht"] is None and l["historie"][-1]["status"] == erwartet
         assert l["auch_bei"] == [{"quelle": "Quelle st-anton", "name": "3 Teilstücke", "url": l["auch_bei"][0]["url"], "status": erwartet}]
+
+
+@pytest.mark.req("P91", ak=3)
+@pytest.mark.req("D19", ak=14)
+def test_p91_geschlossen_vom_letzten_winter_zaehlt_auch_fuer_teilstuecke_nicht(session):
+    w = Welt(session)
+    g = w.gebiet("st-anton", schnee_cm=40.0)
+    w.loipe(g, "Loipe Verwall", "tirol", 3, status="unbekannt")
+    for i, name in enumerate(VERWALL["teile"]):
+        w.loipe(g, name, "st-anton", 2, status="geschlossen", stand=datetime(2026, 4, 5, 8, tzinfo=BERLIN), lat=47.2 + i / 10)
+    assert zeige_dezember(session, "Loipe Verwall")["status"] == "unbekannt"
 
 
 @pytest.mark.req("P91", ak=3)

@@ -502,7 +502,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     def aus_teilen(l: Loipe) -> tuple[Loipe, dict] | None:
         """P91 AK 3: Zustand der ganzen Loipe aus den Teilstuecken; Stand und Abruf vom aeltesten Teil."""
         teile = [(t, _loipe(t, zustaende.get(t.id, []), t.quelle, jetzt, stale_days)) for t in zuordnung.teile.get(l.id, [])]
-        status = gleiche.zustand_aus_teilen([t["status"] for _, t in teile])
+        # D19 AK 14: "geschlossen" vom letzten Winter ist auch fuer ein Teilstueck keine Meldung
+        status = gleiche.zustand_aus_teilen([Status.UNBEKANNT.value if vom_vorwinter(t, d["status"]) else d["status"] for t, d in teile])
         if status == Status.UNBEKANNT.value:
             return None
         befahrbar = [(t, d) for t, d in teile if d["status"] in plausibel.BEFAHRBAR]

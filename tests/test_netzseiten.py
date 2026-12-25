@@ -4,15 +4,17 @@ Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 24.
 Fuer Zustaende, die am 24.12. nicht vorkamen, ersetzt der Test Woerter im Schnappschuss. Mock: keiner.
 """
 
+import re
 from copy import deepcopy
 from datetime import datetime
 from functools import lru_cache
 
 import pytest
+from parsel import Selector
 
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
-from loipen.adapters.netzseiten import NETZSEITEN, NetzseitenAdapter
+from loipen.adapters.netzseiten import NETZSEITEN, NetzseitenAdapter, lese_finsterwald, lese_infosnow_grimmialp
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Status
@@ -23,6 +25,10 @@ OFFEN, ENG, ZU, FRAGLICH = Status.OFFEN, Status.EINGESCHRAENKT, Status.GESCHLOSS
 JETZT = datetime(2026, 12, 24, 20, tzinfo=BERLIN)
 QUELLEN = {"trentino-bollettino": 5, "malosco": 1, "ahrntal": 1, "bedretto": 1, "campra": 1, "vallee-de-joux": 3, "gonten": 1, "le-cret": 1,
            "finsterwald": 1, "evolene": 1, "grimmialp": 1, "taesch": 1, "lech": 1, "gnadenalm": 3}
+
+
+def seite(key: str, datei: str) -> str:
+    return (FIXTURES / key / "2026-12-24" / f"{datei}.html").read_text(encoding="utf-8")
 
 
 def tag(t: int, stunde: int = 0, minute: int = 0) -> datetime:
@@ -120,7 +126,7 @@ def test_p92_widerspruch_auf_der_seite_bleibt_unbekannt():
     assert {d.status for d in fremd} == {FRAGLICH}
     assert eine("le-cret", "Pistes fermées", "Pistes ouvertes").status == FRAGLICH  # offen mit 0 km
     offen = eine("le-cret", "Pistes fermées<br><br>\n<b>Piste en classique: </b>\n0 km", "Pistes ouvertes<br><br>\n<b>Piste en classique: </b>\n5 km")
-    assert (offen.status, offen.gespurt_gesamt_km) == (OFFEN, 5.0)
+    assert (offen.status, offen.gespurt_gesamt_km) == (ENG, 5.0)  # von 18 km
     assert eine("finsterwald", "<p>geschlossen</p>", "<p>offen</p>", anzahl=1).status == FRAGLICH
 
 
@@ -129,6 +135,25 @@ def test_p92_campra_schliesst_nur_am_genannten_tag():
     assert eine("campra", jetzt=tag(25, 9)).status == ZU
     assert eine("campra", jetzt=tag(26, 9)).status == OFFEN
     assert eine("campra", "Aperti 18 km di piste di sci di fondo", "Piste chiuse", jetzt=tag(26, 9)).status == ZU
+    assert eine("campra", "Aperti 18 km", "Aperti 3 km").status == ENG
+
+
+@pytest.mark.req("P92", ak=4)
+@pytest.mark.parametrize("satz, zu, auf", [
+    ("Il 25 e 26 dicembre le piste sono chiuse", (25, 26), (24, 27)),
+    ("Il 25 dicembre e il 27 dicembre le piste sono chiuse", (25, 27), (26, 28)),
+    ("Dal 24 al 26 dicembre le piste sono chiuse", (24, 25, 26), (23, 27)),
+    ("Dal 30 dicembre al 2 gennaio le piste sono chiuse", (30, 31), (29,)),
+    ("Le piste rimangono chiuse il 28 dicembre", (28,), (27,))])
+def test_p92_campra_mehrere_schliesstage(satz, zu, auf):
+    alt = "Venerdì 25 dicembre le piste sono chiuse"
+    assert [eine("campra", alt, satz, jetzt=tag(t, 9)).status for t in zu] == [ZU] * len(zu)
+    assert [eine("campra", alt, satz, jetzt=tag(t, 9)).status for t in auf] == [OFFEN] * len(auf)
+
+
+@pytest.mark.req("P92", ak=2)
+def test_p92_campra_schliessung_ohne_lesbaren_tag_ist_widerspruch():
+    assert eine("campra", "Venerdì 25 dicembre le piste sono chiuse", "Domani le piste sono chiuse").status == FRAGLICH
 
 
 @pytest.mark.req("P93", ak=2)
@@ -136,9 +161,18 @@ def test_p93_einzelne_loipen_ergeben_offen_eingeschraenkt_oder_geschlossen():
     assert eine("gonten", "geschlossen", "geöffnet").status == OFFEN
     assert eine("gonten", ">geschlossen<", ">geöffnet<", anzahl=1).status == ENG
     assert eine("gonten", ">geschlossen<", ">bald<", anzahl=1).status == FRAGLICH
+    assert eine("gonten").status_rohtext and len(NETZSEITEN["netz_gonten"].leser(Selector(seite("gonten", "startseite")), JETZT)["Gonten"].roh.split("; ")) == 10
     assert eine("evolene", "Fermé", "Ouvert").status == OFFEN and eine("evolene", "Ouvert", "Fermé").status == ZU
     d = eine("grimmialp", "ausser Betrieb", "in Betrieb")
     assert (d.status, d.gespurt_gesamt_km) == (OFFEN, 21.5)  # Klassisch und Skating auf derselben Strecke einmal gezaehlt
+    html = seite("grimmialp", "bericht")
+    nur_skating = re.sub(r'alt="ausser Betrieb"((?:(?!ausser Betrieb" title).)*?loipe Skating)', r'alt="in Betrieb"\1', html, flags=re.S)
+    d = lese_infosnow_grimmialp(Selector(nur_skating), JETZT)["Diemtigtal"]
+    assert (d.status, d.offen_km) == (ENG, 21.5)
+    d = eine("vallee-de-joux", "(0/32 km open)", "(32/32 km open)")  # Grandes Roches gehoert zu Le Brassus
+    assert (d.status, d.gespurt_gesamt_km) == (ENG, 49.0)
+    d = eine("vallee-de-joux", "(0/6 km open)", "(6/6 km open)")  # Alpinski in Le Brassus und L’Orient zaehlt nicht
+    assert (d.status, d.gespurt_gesamt_km) == (ENG, 17.0)
     d = eine("vallee-de-joux", "(0/24 km open)", "(24/24 km open)")
     assert (d.status, d.gespurt_gesamt_km) == (ENG, 41.0)
 
@@ -151,6 +185,22 @@ def test_p93_taesch_alter_und_neuer_seitenaufbau():
     q = quelle("taesch")
     e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher("taesch", q["base_url"], ersetze={pfad: alt}))
     assert [d.status for d in e.loipen] == [ZU] and eine("taesch").status == ZU
+
+
+@pytest.mark.req("P93", ak=2)
+def test_p93_finsterwald_nur_klassisch_gespurt():
+    html = seite("finsterwald", "startseite")
+    for km in ("9", "2.5", "6.7"):
+        assert f"0/{km}km" in html
+        html = html.replace(f"0/{km}km", f"{km}/{km}km", 1)
+    html = re.sub(r"(klassisch.*?)geschlossen", r"\1offen", html, flags=re.S)
+    d = lese_finsterwald(Selector(html), JETZT)["Finsterwald"]
+    assert (d.status, d.offen_km, d.alle_km) == (ENG, 18.2, 18.2)
+
+
+@pytest.mark.req("P94", ak=2)
+def test_p94_gnadenalm_betreiber_fuehrt_vor_der_sportwelt():
+    assert quelle("gnadenalm")["rang"] < quelle("salzburger-sportwelt")["rang"]
 
 
 @pytest.mark.req("P94", ak=1)
@@ -166,6 +216,8 @@ def test_p94_gnadenalm_einzelne_loipe_nur_wenn_alle_offen_oder_alle_zu():
     assert [(d.name, d.status, d.gespurt_gesamt_km) for d in alle] == [
         ("Gnadenalm Loipe blau (27)", OFFEN, 3.5), ("Gnadenalm Loipe rot (28)", OFFEN, 5.5), ("Gnadenalm Loipe schwarz (29)", OFFEN, 7.2)]
     assert not any(wende_beleg_pflicht_an(d, JETZT) for d in alle)
+    ohne_blau = lauf("gnadenalm", "20 km", "16,5 km").loipen
+    assert {d.status for d in ohne_blau} == {FRAGLICH}
     teil = lauf("gnadenalm", "20 km", "8 km").loipen  # welche der drei offen ist, sagt die Seite nicht
     assert {(d.status, d.gespurt_gesamt_km) for d in teil} == {(FRAGLICH, None)}
     assert {d.status for d in lauf("gnadenalm", "geöffnet", "geschlossen", anzahl=1).loipen} == {ZU}

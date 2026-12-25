@@ -3277,7 +3277,7 @@ quellen:
       default_gebiet: osm-campra
       seiten: ["/"]
       netze:
-        - {teile: ["Campra"], gebiet: osm-campra, name: "Loipennetz Campra"}
+        - {teile: ["Campra"], gebiet: osm-campra, name: "Loipennetz Campra", gesamt_km: 18}  # alle Pisten offen am 24.12.2026: 18 km
 
   - key: vallee-de-joux
     adapter: netz_vallee_de_joux
@@ -3292,7 +3292,8 @@ quellen:
       default_gebiet: osm-le-brassus
       seiten: ["/en/snow-report-and-trail-conditions/"]
       netze:
-        - {teile: ["Combe des Amburnex – Le Marchairuz", "Fond de la Vallée"], gebiet: osm-le-brassus, name: "Loipennetz Le Brassus (Vallée de Joux)"}
+        # "Le Brassus", "L’Orient" und "L’Abbaye" stehen auf der Seite unter Alpinski und zaehlen hier nicht
+        - {teile: ["Combe des Amburnex – Le Marchairuz", "Fond de la Vallée", "Les Grandes Roches"], gebiet: osm-le-brassus, name: "Loipennetz Le Brassus (Vallée de Joux)"}
         - {teile: ["Les Charbonnières/Le Lieu"], gebiet: osm-le-lieu-le-pont, name: "Loipennetz Le Lieu und Le Pont (Vallée de Joux)"}
         - {teile: ["Col du Mollendruz"], gebiet: osm-vaulion, name: "Loipennetz Vaulion und La Praz"}
 
@@ -3324,7 +3325,7 @@ quellen:
       default_gebiet: osm-le-cret
       seiten: ["/centre-nordique/etat-des-pistes"]
       netze:
-        - {teile: ["C. nordique Le Crêt"], gebiet: osm-le-cret, name: "Loipennetz Le Crêt"}
+        - {teile: ["C. nordique Le Crêt"], gebiet: osm-le-cret, name: "Loipennetz Le Crêt", gesamt_km: 18}  # Laenge laut Vorstellung des Centre nordique
 
   - key: finsterwald
     adapter: netz_finsterwald
@@ -3406,7 +3407,7 @@ quellen:
     name: Gnadenalm Obertauern (Loipenbericht)
     base_url: https://www.gnadenalm.com
     art: portal
-    rang: 3
+    rang: 2   # vor der Salzburger Sportwelt (Rang 3)
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
               hinweis: "robots.txt erlaubt alles; kein Stand; offen nur mit den genannten Kilometern; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:

@@ -9,6 +9,7 @@ Angaben in sources.yaml (config):
   seiten: Pfade der Berichte
   netze:  Liste {teile: [Namen auf der Seite], gebiet, name, anteil?}. Mehrere Teile ergeben ein Netz (Kilometer zusammengezaehlt).
           anteil: true, wenn der Betreiber nur einen Teil des Netzes betreut: offen gilt dann als eingeschraenkt.
+          gesamt_km: Laenge des ganzen Netzes, wenn die Seite nur die offenen Kilometer nennt.
           laenge_km: Laenge einer einzelnen Loipe des Netzes. Sie ist nur offen oder geschlossen, wenn das fuer das ganze Netz gilt.
 
 Offene von allen Kilometern: ab 90 % offen, darunter eingeschraenkt, 0 km geschlossen. Schnappschuesse vom 24.12.2026 liegen unter
@@ -108,6 +109,9 @@ class NetzseitenAdapter:
                 ergebnis.vollstaendig = False
                 continue
             teile = [befunde[t] for t in netz["teile"]]
+            for b, _ in teile:
+                if b.status == OFFEN and b.offen_km and not b.alle_km and netz.get("gesamt_km"):
+                    b.status, b.alle_km = aus_km(b.offen_km, netz["gesamt_km"]), netz["gesamt_km"]
             ergebnis.loipen.append(self._loipe(netz, zusammen([b for b, _ in teile]), teile[0][1]))
         return ergebnis
 
@@ -192,7 +196,7 @@ def lese_gonten(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     loipen = []
     for tr in sel.xpath("//table[contains(.,'Beschreibung') and contains(.,'Strecke')]//tbody/tr"):
         td = [_text(t) for t in tr.xpath("./td")]
-        if len(td) >= 4 and "km" in td[1]:
+        if len(td) >= 4 and re.match(r"\d", td[0]):  # auch Loipe 9 ohne Kilometer
             loipen.append((f"{td[0]} {td[1]}", deute_zustand(td[3])[0], None))  # die Runden teilen sich Strecken, km nicht summierbar
     return {"Gonten": aus_loipen(loipen, stand)} if loipen else {}
 
@@ -259,7 +263,7 @@ def lese_finsterwald(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     m = re.search(r"Datum / Zeit:\s*\w+,\s*(\d{1,2})\.\s*(\w{3})\w*\.?\s*(\d{4})", _text(sel.css("body")))
     monat = _MONAT.get(m.group(2).lower()) if m else None
     stand = datetime(int(m.group(3)), monat, int(m.group(1)), tzinfo=BERLIN) if monat else None
-    loipen, name = [], ""
+    loipen, name, je_loipe = [], "", {}
     for tr in sel.css("#Loipenbericht table tr"):
         td = [_text(t) for t in tr.xpath("./td")]
         if len(td) == 1 and "loipe" in td[0].lower() and len(td[0]) < 40:
@@ -267,29 +271,60 @@ def lese_finsterwald(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
         elif len(td) == 3 and td[0].lower() in ("klassisch", "skating") and (km := re.match(r"([\d.,]+)\s*/\s*([\d.,]+)\s*km", td[1])):
             offen, alle = (parse_zahl(z.replace(".", ",")) for z in km.groups())
             loipen.append((f"{name} {td[0]}", offen, alle, deute_zustand(td[2])[0]))
+            je_loipe[name] = tuple(max(z) for z in zip(je_loipe.get(name, (0, 0)), (offen, alle), strict=True))
     if not loipen or any(s == UNBEKANNT or (s == ZU) != (offen == 0) for _, offen, _, s in loipen):
         return {"Finsterwald": Befund(UNBEKANNT, "; ".join(f"{n} {o}/{a}" for n, o, a, _ in loipen), stand)} if loipen else {}
-    offen, alle = sum(x[1] for x in loipen), sum(x[2] for x in loipen)
-    # Klassisch und Skating liegen auf derselben Strecke: halbe Summe
-    return {"Finsterwald": Befund(aus_km(offen, alle), "; ".join(f"{n} {o}/{a}" for n, o, a, _ in loipen), stand, offen / 2, alle / 2)}
+    status = aus_km(sum(x[1] for x in loipen), sum(x[2] for x in loipen))  # nur eine Technik gespurt: eingeschraenkt
+    # Klassisch und Skating liegen auf derselben Strecke: je Loipe zaehlt die laengere der beiden Spuren
+    offen, alle = (round(sum(x[i] for x in je_loipe.values()), 1) for i in (0, 1))
+    return {"Finsterwald": Befund(status, "; ".join(f"{n} {o}/{a}" for n, o, a, _ in loipen), stand, offen, alle)}
 
 
 _MONATE_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 
+def _schliesstage(satz: str) -> set[tuple[int, int]]:
+    """(Tag, Monat) je Schliesstag: "25 dicembre", "25 e 26 dicembre", "dal 24 al 26 dicembre", "dal 30 dicembre al 2 gennaio"."""
+    tage, offen, bis = set(), [], False
+    for wort in re.findall(r"\d{1,2}|[a-zà]+", satz.lower()):
+        if wort.isdigit() and 1 <= int(wort) <= 31:
+            offen.append((int(wort), bis))
+            bis = False
+        elif wort == "al":
+            bis = True
+        elif wort in _MONATE_IT and offen:
+            monat = _MONATE_IT.index(wort) + 1
+            for n, (tag, ende) in enumerate(offen):
+                if ende and n:
+                    tage.update((t, monat) for t in range(offen[n - 1][0], tag + 1))
+                elif ende and tage:  # Zeitraum ueber den Monatswechsel
+                    von_tag, von_monat = max(tage, key=lambda t: (t[1] == monat, t))
+                    tage.update((t, von_monat) for t in range(von_tag, 32))
+                    tage.update((t, monat) for t in range(1, tag + 1))
+                else:
+                    tage.add((tag, monat))
+            offen = []
+    return tage
+
+
 def lese_campra(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     """campra.ch, Startseite: Ueberschrift "Aperti 18 km di piste di sci di fondo", kein Stand. "Venerdì 25 dicembre le piste sono chiuse"
-    gilt nur an diesem Tag."""
+    gilt nur an den genannten Tagen. Eine Schliessung ohne lesbaren Tag neben "Aperti" ist ein Widerspruch: unbekannt."""
     text = _text(sel.css("body"))
     offen = re.search(r"\bApert[ie] (\d+(?:[.,]\d+)?) km di piste", text)
-    for m in re.finditer(r"(\d{1,2}) (" + "|".join(_MONATE_IT) + r") le piste sono chiuse", text, re.I):
-        if (int(m.group(1)), _MONATE_IT.index(m.group(2).lower()) + 1) == (jetzt.day, jetzt.month):
-            return {"Campra": Befund(ZU, m.group(0), jetzt.replace(hour=0, minute=0, second=0, microsecond=0))}
+    zu_ohne_tag = None
+    for m in re.finditer(r"[^.!?]*\bpiste (?:sono |rimangono |restano |saranno )?chiuse\b[^.!?]*", text, re.I):
+        tage = _schliesstage(m.group(0))
+        if (jetzt.day, jetzt.month) in tage:
+            return {"Campra": Befund(ZU, m.group(0).strip(), jetzt.replace(hour=0, minute=0, second=0, microsecond=0))}
+        if not tage:
+            zu_ohne_tag = m.group(0).strip()
     if offen:
         km = parse_zahl(offen.group(1).replace(".", ","))
+        if zu_ohne_tag:
+            return {"Campra": Befund(UNBEKANNT, f"{offen.group(0)}; {zu_ohne_tag}")}
         return {"Campra": Befund(aus_km(km, None), offen.group(0), None, km)}
-    m = re.search(r"\bPiste chiuse\b|\bpiste sono chiuse\b(?! il)", re.sub(r"\d{1,2} \w+ le piste sono chiuse", " ", text), re.I)
-    return {"Campra": Befund(ZU, m.group(0))} if m else {}
+    return {"Campra": Befund(ZU, zu_ohne_tag)} if zu_ohne_tag else {}
 
 
 def lese_evolene(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
@@ -312,13 +347,16 @@ _INFOSNOW = {"in betrieb": OFFEN, "offen": OFFEN, "ausser betrieb": ZU, "geschlo
 def lese_infosnow_grimmialp(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     """infosnow.ch, Bericht der Bergbahnen Diemtigtal (HTML in einem Skript): Block "Langlauf (geschlossen)", je Loipe ein Bild mit alt
     "ausser Betrieb". Kein Stand: offen braucht die Kilometer der offenen Loipen."""
-    loipen = []
+    je_strecke: dict[str, list[Status]] = {}
     for r in sel.xpath("//div[contains(@class,'isH1')][starts-with(normalize-space(),'Langlauf')]/following-sibling::div[1]"
                        "//div[contains(concat(' ',@class,' '),' isRec ')]"):
         name = _text(r.css(".isTxt")[:1])
         bild = (r.xpath(".//img[contains(@src,'/state')]/@alt").get() or "").lower()
-        if "km" in name and "Skating" not in name:  # Klassisch und Skating auf derselben Strecke zaehlen einmal
-            loipen.append((name, _INFOSNOW.get(bild, UNBEKANNT), _km(name)))
+        if "km" in name:
+            strecke = re.sub(r"\s*\b(klassisch|skating)\b", "", name, flags=re.I)
+            je_strecke.setdefault(strecke, []).append(_INFOSNOW.get(bild, UNBEKANNT))
+    # Klassisch und Skating auf derselben Strecke zaehlen einmal; nur eine Technik offen: eingeschraenkt
+    loipen = [(n, UNBEKANNT if UNBEKANNT in z else z[0] if len(set(z)) == 1 else ENG, _km(n)) for n, z in je_strecke.items()]
     return {"Diemtigtal": aus_loipen(loipen, None)} if loipen else {}
 
 
@@ -329,7 +367,7 @@ def lese_taesch(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     return {"Täsch-Randa": Befund(deute_zustand(wort)[0], wort)} if wort and len(wort) < 40 else {}
 
 
-GNADENALM_KM = 16.2  # die drei Loipen der Gnadenalm zusammen (blau 3,5, rot 5,5, schwarz 7,2)
+GNADENALM_KM = 20  # Vollbetrieb laut Seite (24.12.2026); fehlt eine der drei Loipen (3,5, 5,5 und 7,2 km), sind es unter 90 %
 
 
 def lese_gnadenalm(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
