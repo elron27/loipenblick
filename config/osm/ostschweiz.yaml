@@ -405,7 +405,7 @@ gebiete:
       gebuehr_text: null
       url: https://www.openstreetmap.org/way/779982288
       herkunft: osm
-  osm-gais:
+  gais:
     parkplaetze:
     - id: node/11057136189
       name: null

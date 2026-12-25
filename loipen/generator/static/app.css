@@ -346,6 +346,8 @@ details.werte{margin:6px 0 4px;font-size:14px}details.werte summary{cursor:point
 .s-kz b{font-variant-numeric:tabular-nums}
 .tab td,.tab th{font-variant-numeric:tabular-nums}
 @media (max-width:979px){.tabs a{padding:0 6px;font-size:14px}}
+/* vier Schalter auch bei grosser Schrift (130 %) auf schmalen Handys */
+@media (max-width:420px){.tabs{gap:0}.tabs a{flex:1 1 auto;padding:0 3px}}
 .dg.befahrbar .pt{fill:var(--ok)}.dg.schnee .pt{fill:var(--cy)}
 .s-kz .glass{box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #s-quellen td{white-space:nowrap}
@@ -572,3 +574,49 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .sky svg{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #ausruestung+ul.plain{margin-top:8px}
 @media(max-width:340px){.schild,.schild .st{font-size:13px}.schild .st,.schild i{padding-left:7px;padding-right:7px}}
+/* B17 AK 13: Themenseiten und "Entdecken". Berechnete Landschaften ueber die volle Breite, Text auf Glas davor.
+   Die Farben im Bild richten sich nach dem Bild (Tag oder Nacht), nicht nach hell/dunkel des Geraets. */
+.voll{padding-top:0}
+.voll h1,.voll h2,.voll .zahl,.kach b{font-family:Georgia,"Iowan Old Style",Palatino,serif;font-weight:700;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+.voll h2{font-size:clamp(24px,2.6vw,34px);margin:52px 0 6px}
+.sz,.kach a{--ink:#0b2231;--mute:#3f5668;--line:#0b223126;--glass:#ffffffe6;--cy:#0a6fa5;color:var(--ink);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#a9d2ec,#eaf3f9)}
+.sz.nacht,.kach a.nacht{--ink:#eef6fb;--mute:#a9bfce;--line:#ffffff24;--glass:#0a1e2de0;--cy:#7fd6ff;background:#0c2b40}
+.sz{display:flex;min-height:min(92vh,900px)}
+.sz .wrap{display:flex}
+.sz img,.kach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+@media (prefers-color-scheme:dark){.sz:not(.nacht) img,.kach a:not(.nacht) img{filter:brightness(.86)}}
+.held .wrap{flex-direction:column;padding-bottom:28px}
+.held .krumen{margin-top:16px}.held .krumen,.held .krumen a{color:var(--ink)}
+.held h1{font-size:clamp(34px,4.6vw,68px);margin:10px 0 24px;max-width:29ch}
+.held .unten{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.held .lead{margin:0;padding:20px 24px;max-width:480px;font-size:18px;font-weight:500}
+.ort-pille{margin:0;padding:9px 16px;border-radius:99px;font-size:14px;font-weight:600}
+.kap{border-top:6px solid var(--bg)}
+.kap .wrap{align-items:flex-end;padding-top:40px;padding-bottom:44px}.kap:nth-of-type(odd) .wrap{justify-content:flex-end}
+.kap .glass{padding:28px 32px;max-width:470px}
+.kap h2{margin:0;font-size:clamp(26px,3vw,40px)}.kap p{margin:12px 0 0}.kap .zahl{margin:0 0 8px;font-size:clamp(46px,5vw,72px);line-height:1}
+.weiter{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.thema,.entdecken{padding-bottom:40px}.thema>.lead{font-size:18px;max-width:70ch;margin:44px 0 0}.thema>.fine,.entdecken>.fine{max-width:90ch}
+.orte{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.orte a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;height:100%}
+.orte a.mit{display:grid;grid-template-columns:minmax(0,1fr) 28% 108px}
+.orte .t{min-width:0;overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:12 5 5}.orte .n{display:block;font-weight:650}.orte a:hover .n{color:var(--cy)}
+.orte .d,.kach .d,.mehrwege .d{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.orte .wert{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.orte .wert .d{font-weight:400}.orte a:not(.mit) .wert{flex:none;max-width:48%}
+.bk{position:relative;height:10px;border-radius:9px;background:var(--bg2)}
+.bk i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--cy)}.bk i.s{opacity:.35}.bk i.pt{width:10px;margin-left:-5px}
+.thema details.mehr{border-bottom:1px solid var(--line)}.thema details.mehr summary{cursor:pointer;min-height:48px;padding:12px 2px}.thema details.mehr .orte{margin:0 0 16px}
+.kach{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kach a{display:flex;align-items:flex-end;height:240px;border-radius:24px;text-decoration:none}
+.kach img{transition:transform .8s}.kach a:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.kach img{transition:none}.kach a:hover img{transform:none}}
+.kach .glass{margin:12px;padding:12px 18px;border-radius:18px}.kach b{display:block;font-size:21px}
+.kach.reihe{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.kach.gross{grid-template-columns:1.35fr 1fr}.kach.gross a{height:380px}.kach.gross b{font-size:30px}
+.mehrwege{list-style:none;margin:52px 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line)}
+.mehrwege a{display:block;padding:18px 0;color:inherit;text-decoration:none}.mehrwege b{display:block;font-size:19px}.mehrwege a:hover b{color:var(--cy)}
+@media(max-width:900px){.kach{grid-template-columns:repeat(2,minmax(0,1fr))}.mehrwege{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.sz{min-height:0}.sz picture img{height:560px}.sz.kap picture img{object-position:50% 80%}
+.held h1{min-height:350px}.held .wrap{padding-bottom:16px}.held .krumen{margin-top:12px}.held .unten{flex-direction:column-reverse;align-items:flex-start;gap:10px}.held .lead{font-size:16px;padding:16px 18px}.ort-pille{border-radius:16px;font-size:13px;line-height:1.4}
+.kap .wrap{padding-top:430px;padding-bottom:16px}.kap .glass{padding:20px}.orte{grid-template-columns:minmax(0,1fr)}.orte a.mit{grid-template-columns:minmax(0,1fr) 26% 80px}
+.kach,.kach.gross,.kach.reihe{grid-template-columns:minmax(0,1fr);gap:10px}.kach a{height:190px}.kach.gross a{height:240px}.kach.gross b{font-size:24px}.thema .links a{display:inline-block;padding:10px 0}}
+@media(max-width:520px){.mehrwege{grid-template-columns:minmax(0,1fr)}.mehrwege li+li{border-top:1px solid var(--line)}}

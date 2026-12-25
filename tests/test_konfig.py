@@ -39,7 +39,7 @@ def test_p2_neuer_eintrag_ohne_codeaenderung(session, tmp_path):
     neu = session.scalar(select(Quelle).where(Quelle.key == "schliersee"))
     assert neu.adapter == "ats"
     assert neu.base_url == "https://www.schliersee.example"
-    assert neu.config["zeitplan"]["saison_uhrzeiten"] == [7, 12, 17]
+    assert neu.config["zeitplan"]["saison_uhrzeiten"] == [7, 10, 13, 17]
 
 
 @pytest.mark.req("P2")

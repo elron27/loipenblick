@@ -88,8 +88,11 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.includes("/abo/")) return; // Formulare (PHP) nie aus dem Cache
   if (url.pathname.endsWith(".json")) { e.respondWith(daten(e.request)); return; }
   if (e.request.mode === "navigate") {
-    // Seiten: zuerst Netz, offline die gespeicherte Seite oder die App
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request, {ignoreSearch: true}).then((r) => r || caches.match("./"))));
+    // Seiten: zuerst Netz, offline die gespeicherte Seite oder die App. Die App laeuft nur unter ihrer eigenen Adresse,
+    // darum von Unterseiten wie /entdecken/ dorthin umleiten.
+    const start = self.registration.scope;
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request, {ignoreSearch: true}).then((r) =>
+      r || (url.pathname === new URL(start).pathname ? caches.match("./") : Response.redirect(start)))));
     return;
   }
   e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request)));
