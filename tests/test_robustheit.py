@@ -343,14 +343,28 @@ def _aktiv(db, q):
 @pytest.mark.req("B29", ak=3)
 def test_b29_verschwundene_loipe_wird_nach_48_stunden_ausgeblendet(db, testquelle):
     q, lauf = testquelle
+    q.config = {**(q.config or {}), "zeitplan": {"saison_uhrzeiten": [7, 12, 17]}}  # selten abgerufen: 48 h
     alle = ["a", "b", "c", "d"]
     lauf(alle, T0)
-    lauf(alle[:3], T0 + timedelta(hours=12))
+    lauf(alle[:3], T0 + timedelta(hours=30))
     assert _aktiv(db, q) == set(alle)  # ein einzelner fehlender Lauf blendet nichts aus
     r = lauf(alle[:3], T0 + timedelta(hours=VERSCHWUNDEN_STUNDEN + 1))
     assert _aktiv(db, q) == {"a", "b", "c"} and r.ausgeblendet == ["d"]
     lauf(alle, T0 + timedelta(hours=VERSCHWUNDEN_STUNDEN + 5))
     assert _aktiv(db, q) == set(alle)  # meldet die Quelle sie wieder, ist sie sofort zurueck
+
+
+@pytest.mark.req("B29", ak=3)
+def test_b29_oft_abgerufene_quelle_blendet_umbenannte_loipe_nach_18_stunden_aus(db, testquelle):
+    """Kaiserwinkl 25.12.2026: Der Verband benannte zwei Loipen um, die alten blieben 2 Tage als "offen" stehen."""
+    q, lauf = testquelle
+    q.config = {**(q.config or {}), "zeitplan": {"saison_uhrzeiten": [7, 9, 11, 13, 15, 17]}}
+    alle = ["a", "b", "c", "d"]
+    lauf(alle, T0)
+    lauf(alle[:3], T0 + timedelta(hours=10))
+    assert _aktiv(db, q) == set(alle)
+    r = lauf(alle[:3], T0 + timedelta(hours=19))
+    assert _aktiv(db, q) == {"a", "b", "c"} and r.ausgeblendet == ["d"]
 
 
 @pytest.mark.req("B29", ak=3)

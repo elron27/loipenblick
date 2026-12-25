@@ -185,7 +185,7 @@ def test_b19_host_jeder_quelle_steht_in_der_cloud_umgebung():
 def test_p19_quelle_mit_eigenem_zeitplan_wird_danach_abgerufen(session):
     abgleichen(session, sources(), gebiete_yaml())
     plan = {q.key: q.config["zeitplan"] for q in session.scalars(select(Quelle))}
-    mittag = datetime(2026, 12, 15, 12, 0)
+    mittag = datetime(2026, 12, 15, 10, 0)  # Standard 10 Uhr, Berchtesgaden nur 7 und 13 Uhr
     frueh = datetime(2026, 12, 15, 7, 0)
     assert ist_faellig(mittag, plan["tirol"]) and not ist_faellig(mittag, plan["berchtesgaden"])
     assert ist_faellig(frueh, plan["berchtesgaden"])
