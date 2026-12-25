@@ -25,6 +25,7 @@ log = logging.getLogger("loipen.ablauf")
 # B29: Eine Loipe, die ihre Quelle in vollstaendigen Laeufen so lange nicht mehr meldet, wird ausgeblendet
 # (active = False). Meldet die Quelle sie wieder, ist sie sofort wieder da.
 VERSCHWUNDEN_STUNDEN = 48
+HANDLISTE = "handloipen"  # Loipenliste in sources.yaml: dort gestrichene Loipen verschwinden sofort, nicht erst nach 48 Stunden
 # Laenger ist keine Loipe (laengste echte: Rennsteig, 141 km). Groessere Werte sind Lesefehler, z. B. Meter als km.
 MAX_LAENGE_KM = 200
 STAMMDATEN_DIR = Path(__file__).resolve().parent.parent / "config" / "stammdaten"  # D21, wie loipen/konfig.py
@@ -223,7 +224,7 @@ def _blende_verschwundene_aus(session: Session, quelle: Quelle, gesehen: set[str
 
     Nur nach einem vollstaendigen Lauf ohne Fehler. Liefert die Quelle weniger als die Haelfte der bisher
     gezeigten Loipen, ist eher die Seite kaputt als das Angebot geschrumpft (B26): dann wird nichts
-    ausgeblendet."""
+    ausgeblendet. Eine Handliste kann nicht ausfallen, dort gilt die Wartezeit nicht."""
     aktive = session.scalars(select(Loipe).where(Loipe.quelle_id == quelle.id, Loipe.active)).all()
     if len(gesehen) * 2 < len(aktive):
         return
@@ -233,7 +234,7 @@ def _blende_verschwundene_aus(session: Session, quelle: Quelle, gesehen: set[str
             continue
         z = letzter_zustand(session, loipe)
         zuletzt = (z.zuletzt_bestaetigt_at if z else None) or loipe.created_at
-        if zuletzt is not None and _aware(zuletzt) > grenze:
+        if zuletzt is not None and _aware(zuletzt) > grenze and quelle.adapter != HANDLISTE:
             continue
         loipe.active = False
         lauf.ausgeblendet.append(loipe.name)

@@ -19,6 +19,7 @@ from loipen.adapters.ats import AtsAdapter, lese_statusseite
 from loipen.adapters.base import AdapterErgebnis, LoipenDaten
 from loipen.adapters.tirolat import TOTE_DETAILS_TAGE, TirolAtAdapter
 from loipen.fetcher import HoeflicherFetcher, HttpFehler
+from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR, lade_und_abgleichen, lade_yaml
 from loipen.models import Gebiet, Loipe, Quelle, Status
 from loipen.wetter import aktualisiere_wetter
@@ -351,6 +352,29 @@ def test_b29_verschwundene_loipe_wird_nach_48_stunden_ausgeblendet(db, testquell
     assert _aktiv(db, q) == {"a", "b", "c"} and r.ausgeblendet == ["d"]
     lauf(alle, T0 + timedelta(hours=VERSCHWUNDEN_STUNDEN + 5))
     assert _aktiv(db, q) == set(alle)  # meldet die Quelle sie wieder, ist sie sofort zurueck
+
+
+@pytest.mark.req("B29", ak=4)
+def test_b29_gestrichene_handloipe_und_ihr_gebiet_verschwinden_sofort(db, testquelle, tmp_path):
+    q, lauf = testquelle
+    lauf(["a", "b", "c"], T0)
+    alt = Gebiet(slug="osm-gestrichen", name="Gestrichen", region=db.scalars(select(Gebiet)).first().region, tourist_url="https://example.org")
+    db.add(alt)
+    weg = db.scalars(select(Loipe).where(Loipe.quelle_id == q.id, Loipe.name == "c")).one()
+    weg.gebiet = alt
+    db.flush()
+
+    def slugs():
+        return {g["slug"] for r in baue(db, T0 + timedelta(hours=2), CONFIG_DIR)["regionen"].values() for g in r["gebiete"]}
+
+    assert "osm-gestrichen" in slugs()
+    lauf(["a", "b"], T0 + timedelta(hours=1))
+    assert weg.active  # andere Quellen warten 48 Stunden
+    adapter = q.adapter
+    q.adapter = "handloipen"
+    lauf(["a", "b"], T0 + timedelta(hours=2))
+    q.adapter = adapter
+    assert not weg.active and "osm-gestrichen" not in slugs()
 
 
 @pytest.mark.req("B29", ak=3)
