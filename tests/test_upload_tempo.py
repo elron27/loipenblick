@@ -208,6 +208,21 @@ def test_upload_listet_nur_einmal_am_tag_alles_auf(tmp_path):
     assert not (tmp_path / "ziel" / "g3" / ".tmp-index.html").exists()  # Reste raeumt die volle Liste weg
 
 
+@pytest.mark.req("B17")
+def test_bild_eines_verborgenen_gebiets_verschwindet_vom_server(tmp_path):
+    """B17 AK 13: Im Landschaftsbild stehen die Loipen des Gebiets, darum geht es mit dem Gebiet."""
+    _seite(tmp_path / "site")
+    bild = tmp_path / "site" / "bilder" / "kreuth-klein.webp"
+    bild.parent.mkdir()
+    bild.write_bytes(b"RIFF")
+    ziel = OrdnerZiel(tmp_path / "ziel")
+    lade_hoch(tmp_path / "site", ziel)
+    assert (tmp_path / "ziel" / "bilder" / "kreuth-klein.webp").exists()
+    bild.unlink()
+    assert lade_hoch(tmp_path / "site", ziel).geloescht == ["bilder/kreuth-klein.webp"]
+    assert not (tmp_path / "ziel" / "bilder" / "kreuth-klein.webp").exists()
+
+
 @pytest.mark.req("B21")
 def test_nach_abbruch_wird_eine_zurueckgenommene_aenderung_wieder_geschrieben(tmp_path):
     _seite(tmp_path / "site", n=3)
