@@ -2,7 +2,7 @@
 /*
  * Neue Langlaeufer-Meldung (M1, M2, M5). Nur POST aus dem Formular der Loipen- oder Gebietsseite.
  *
- * Pflicht: ziel, wann, spur, schnee und das Haekchen "Ich halte die Regeln ein" (regeln=1). Freiwillig: technik
+ * Pflicht: ziel, wann, spur, schnee (Spur und Schnee je eine oder mehrere Auswahlen: spur[]=frisch&spur[]=keine) und das Haekchen "Ich halte die Regeln ein" (regeln=1). Freiwillig: technik
  * und text (bis 200 Zeichen). Keine Namen, keine Adressen.
  * Bots (verstecktes Feld "webseite" oder schneller als 3 s) bekommen "Danke", gespeichert wird nichts.
  * Die Meldung ist samt Text sofort sichtbar; nur bei Vorab-Freigabe wartet der Text (M9 AK 2).
@@ -32,10 +32,10 @@ if (!isset(abo_ziele()[$ziel], $gebiete[$ziel])) {
     abo_antwort(400, 'Loipe unbekannt', 'Diese Loipe oder dieses Gebiet kennen wir nicht.');
 }
 $wann = (string)($_POST['wann'] ?? '');
-$spur = (string)($_POST['spur'] ?? '');
-$schnee = (string)($_POST['schnee'] ?? '');
-if (!isset(MELDUNG_WANN[$wann], MELDUNG_SPUR[$spur], MELDUNG_SCHNEE[$schnee])) {
-    abo_antwort(400, 'Bitte alles auswählen', 'Bitte wähle aus, wann du da warst, wie die Spur und wie der Schnee war.');
+$spur = meldung_mehrfach($_POST['spur'] ?? '', MELDUNG_SPUR);   // M1 AK 7: ein oder mehrere Werte
+$schnee = meldung_mehrfach($_POST['schnee'] ?? '', MELDUNG_SCHNEE);
+if (!isset(MELDUNG_WANN[$wann]) || $spur === null || $schnee === null) {
+    abo_antwort(400, 'Bitte alles auswählen', 'Bitte wähle aus, wann du da warst, wie die Spur und wie der Schnee war (mehrere sind möglich).');
 }
 $technik = (string)($_POST['technik'] ?? '');
 if ($technik !== '' && !isset(MELDUNG_TECHNIK[$technik])) {

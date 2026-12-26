@@ -19,6 +19,7 @@ const MELDUNG_SCHNEE = [
     'griffig' => 'griffig', 'pulvrig' => 'pulvrig', 'eisig' => 'eisig',
     'sulzig' => 'sulzig', 'abgefahren' => 'abgefahren', 'steine' => 'Steine/Erde',
 ];
+const MELDUNG_MEHRFACH_MAX = 6;  // Spur und Schnee: mehrere Werte moeglich (M1 AK 7), gespeichert kommagetrennt in fester Reihenfolge
 const MELDUNG_TECHNIK = ['klassisch' => 'klassisch', 'skating' => 'Skating', 'beides' => 'klassisch und Skating'];
 const MELDUNG_GRUENDE = [
     'falsch' => 'Stimmt nicht / Falschmeldung', 'person' => 'Nennt eine Person oder persönliche Daten',
@@ -39,6 +40,33 @@ const MELDUNG_SPERRWOERTER = [
     'casino', 'viagra', 'cialis', 'crypto', 'krypto', 'bitcoin', 'porn', 'kredit', 'gewinnspiel',
     'whatsapp', 'telegram', 'instagram', 'onlyfans',
 ];
+
+/**
+ * Mehrfachauswahl (M1 AK 7): nimmt ein Feld "spur[]" oder einen kommagetrennten Text und gibt die erlaubten Werte in
+ * der Reihenfolge von $erlaubt als "a,b" zurueck. Null, wenn nichts oder etwas Unbekanntes gewaehlt ist.
+ * Eine einzelne Auswahl aus aelteren Meldungen ("frisch") bleibt gueltig.
+ */
+function meldung_mehrfach(mixed $roh, array $erlaubt): ?string
+{
+    $werte = is_array($roh) ? $roh : explode(',', (string)$roh);
+    $werte = array_values(array_unique(array_map(fn($w) => is_string($w) ? trim($w) : '', $werte)));
+    if ($werte === [] || count($werte) > count($erlaubt)) {
+        return null;
+    }
+    foreach ($werte as $w) {
+        if (!isset($erlaubt[$w])) {
+            return null;
+        }
+    }
+    return implode(',', array_filter(array_keys($erlaubt), fn($k) => in_array($k, $werte, true)));
+}
+
+/** Klartext zu einem gespeicherten Wert ("frisch,aelter" -> "frisch gespurt, gespurt, älter"). */
+function meldung_woerter(string $wert, array $namen, string $trenner = ', '): string
+{
+    $teile = array_map(fn($k) => $namen[$k] ?? '?', array_filter(explode(',', $wert), fn($k) => $k !== ''));
+    return $teile === [] ? '?' : implode($trenner, $teile);
+}
 
 function meldungen_aktiv(): bool
 {
@@ -211,7 +239,7 @@ function meldungen_uebersicht(): string
 function meldung_beschreibung(array $m): string
 {
     $name = abo_ziele()[$m['ziel']] ?? $m['ziel'];
-    return $name . ': ' . (MELDUNG_SPUR[$m['spur']] ?? '?') . ', ' . (MELDUNG_SCHNEE[$m['schnee']] ?? '?')
+    return $name . ': ' . meldung_woerter((string)$m['spur'], MELDUNG_SPUR, ' + ') . ', ' . meldung_woerter((string)$m['schnee'], MELDUNG_SCHNEE, ' + ')
         . (($m['technik'] ?? '') !== '' ? ', ' . (MELDUNG_TECHNIK[$m['technik']] ?? '') : '') . ' (' . (MELDUNG_WANN[$m['wann']] ?? '?') . ')' . (($m['text'] ?? '') !== '' ? "\n„" . $m['text'] . '“' : '');
 }
 

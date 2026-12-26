@@ -2119,6 +2119,13 @@ function formulareBinden() {
     var f = ev.target.open && ev.target.querySelector && ev.target.querySelector("form[data-formular=langlauf]");
     if (f) f.dataset.start = String(Date.now());
   }, true);
+  /* M1 AK 7: bei Mehrfachauswahl ist "required" nur so lange gesetzt, bis eine Auswahl getroffen ist */
+  view.addEventListener("change", function (ev) {
+    var g = ev.target.closest && ev.target.closest("fieldset[data-mehrfach]");
+    if (!g) return;
+    var boxen = g.querySelectorAll("input[type=checkbox]"), keine = !g.querySelector("input:checked");
+    boxen.forEach(function (b) { b.required = keine; });
+  });
   view.addEventListener("input", function (ev) {
     var t = ev.target, z = t.form && t.tagName === "TEXTAREA" && t.form.querySelector(".zaehl");
     if (z) z.textContent = (t.maxLength - t.value.length) + " Zeichen übrig";
@@ -2203,6 +2210,9 @@ var LM = {
   ziel: null, liste: [], stunden: 168, vorab: false, status: ""
 };
 function lmWort(art, wert) { var t = LM[art].filter(function (x) { return x[0] === wert; })[0]; return t ? t[1] : ""; }
+/* M1 AK 7: Spur und Schnee koennen mehrere Werte haben, gespeichert kommagetrennt ("frisch,keine") */
+function lmWerte(wert) { return String(wert || "").split(",").filter(Boolean); }
+function lmWorte(art, wert, trenner) { return lmWerte(wert).map(function (w) { return lmWort(art, w); }).filter(Boolean).join(trenner || " + "); }
 function lmIcon(w, gr) { return '<svg viewBox="0 0 24 24" width="' + gr + '" height="' + gr + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (LM.icon[w] || "") + "</svg>"; }
 function lmTag(iso) {
   var d = Math.floor((jetztMs() - new Date(iso).getTime()) / 86400000);
@@ -2234,13 +2244,14 @@ function lmListeHtml() {
     return '<li data-id="' + esc(m.id) + '"' + (neu ? ' class="lm-frisch"' : "") + '><div class="lm-uhr">' + esc(lmUhr(m.zeit)) + "<small>" + esc(neu ? alter(m.zeit) : lmTag(m.zeit)) + "</small></div><div>" +
       (neu ? '<p class="lm-neu">Frisch, letzte 24 Stunden</p>' : "") +
       (wo ? '<p class="lm-wo">' + esc(wo) + "</p>" : "") +
-      '<div class="lm-tags"><span class="lm-tag s">' + esc(lmWort("spur", m.spur)) + '</span><span class="lm-tag">' + lmIcon(m.schnee, 16) + esc(lmWort("schnee", m.schnee)) + "</span>" +
+      '<div class="lm-tags">' + lmWerte(m.spur).map(function (w) { return '<span class="lm-tag s">' + esc(lmWort("spur", w)) + "</span>"; }).join("") +
+      lmWerte(m.schnee).map(function (w) { return '<span class="lm-tag">' + lmIcon(w, 16) + esc(lmWort("schnee", w)) + "</span>"; }).join("") +
       (m.technik ? '<span class="lm-tag">' + esc(lmWort("technik", m.technik)) + "</span>" : "") +
       (m.wann !== "jetzt" ? '<span class="lm-tag w">war ' + esc(lmWort("wann", m.wann)) + " dort</span>" : "") + "</div>" +
       (m.text ? '<p class="lm-tx">' + esc(m.text) + "</p>" : m.text_offen ? '<p class="fine">Ein Text dazu wird noch geprüft.</p>' : "") + lmBeanstanden(m) + "</div></li>";
   }).join("");
   return '<details class="glass formular lm" id="lm-liste"><summary><span><span class="lm-titel">Von Langläufern gemeldet, nicht geprüft</span>' +
-    '<span class="lm-kurz">' + n + (n === 1 ? " Meldung" : " Meldungen") + " · zuletzt " + esc(lmUhr(l[0].zeit) + " Uhr: " + lmWort("spur", l[0].spur) + ", " + lmWort("schnee", l[0].schnee)) + "</span></span></summary>" +
+    '<span class="lm-kurz">' + n + (n === 1 ? " Meldung" : " Meldungen") + " · zuletzt " + esc(lmUhr(l[0].zeit) + " Uhr: " + lmWorte("spur", l[0].spur) + ", " + lmWorte("schnee", l[0].schnee)) + "</span></span></summary>" +
     '<div class="inhalt"><p class="fine">Eigene Beobachtungen von Besuchern, ' + lmDauer() + ' sichtbar, frische Meldungen (letzte 24 Stunden) sind hervorgehoben. Der Status oben kommt weiter nur von der Quelle.</p><ol class="lm-zeit">' + items + "</ol></div></details>";
 }
 function lmDauer() { return LM.stunden % 24 === 0 ? (LM.stunden / 24 === 1 ? "1 Tag" : LM.stunden / 24 + " Tage") : LM.stunden + " Stunden"; }
@@ -2252,14 +2263,16 @@ function lmBeanstanden(m) {
     '<button class="btn" type="submit">Beanstandung senden</button><p class="antwort" role="status" aria-live="polite"></p></form></details>';
 }
 function lmFormular(ziel) {
-  var seg = function (name, titel, werte, frei) {
-    return '<fieldset class="lm-seg"><legend>' + titel + "</legend>" + werte.map(function (w) { return '<label><input type="radio" name="' + name + '" value="' + w[0] + '"' + (frei ? "" : " required") + "><span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>";
+  var seg = function (name, titel, werte, frei, mehrfach) {
+    /* Mehrfachauswahl: Haekchen statt Punkt, mindestens eines Pflicht (M1 AK 7) */
+    return '<fieldset class="lm-seg' + (mehrfach ? " lm-multi" : "") + '"' + (mehrfach ? ' data-mehrfach="1"' : "") + "><legend>" + titel + (mehrfach ? ' <small class="fine">(mehrere möglich)</small>' : "") + "</legend>" +
+      werte.map(function (w) { return '<label><input type="' + (mehrfach ? "checkbox" : "radio") + '" name="' + name + (mehrfach ? "[]" : "") + '" value="' + w[0] + '"' + (frei ? "" : " required") + "><span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>";
   };
   return '<details class="glass formular" id="lm-melden"><summary>Ich war heute da: Zustand melden</summary>' +
     (LM.status && LM.status !== "offen" && LM.status !== "eingeschraenkt" ? '<p class="fine">Die Quelle meldet diese Loipe als „' + esc(WORT[LM.status] || LM.status).toLowerCase() + '“. Warst du dort und es sieht anders aus, melde es trotzdem. Der Status oben ändert sich dadurch nicht, deine Meldung steht aber sichtbar dabei.</p>' : "") +
     '<form method="post" action="abo/meldung.php" data-formular="langlauf" data-start="' + Date.now() + '"><input type="hidden" name="ziel" value="' + esc(ziel) + '"><input type="hidden" name="dauer" value="0">' +
-    seg("wann", "Wann warst du da?", LM.wann) + seg("spur", "Spur", LM.spur) + seg("technik", "Technik (freiwillig)", LM.technik, true) +
-    '<fieldset class="lm-kach"><legend>Schnee</legend>' + LM.schnee.map(function (w) { return '<label><input type="radio" name="schnee" value="' + w[0] + '" required>' + lmIcon(w[0], 22) + "<span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>" +
+    seg("wann", "Wann warst du da?", LM.wann) + seg("spur", "Spur", LM.spur, false, true) + seg("technik", "Technik (freiwillig)", LM.technik, true) +
+    '<fieldset class="lm-kach lm-multi" data-mehrfach="1"><legend>Schnee <small class="fine">(mehrere möglich)</small></legend>' + LM.schnee.map(function (w) { return '<label><input type="checkbox" name="schnee[]" value="' + w[0] + '" required>' + lmIcon(w[0], 22) + "<span>" + esc(w[1]) + "</span></label>"; }).join("") + "</fieldset>" +
     '<label class="feld">Was noch? (freiwillig)<textarea name="text" maxlength="200" rows="2" placeholder="z. B. oben Neuschnee, Abfahrt nach der Brücke eisig"></textarea><span class="fine zaehl">200 Zeichen übrig</span></label>' + HONIG +
     '<div class="lm-regeln"><label class="wahl einw"><input type="checkbox" name="regeln" value="1" required> <span>Ich halte die Regeln ein.</span></label>' +
     '<p class="fine">Nur was du selbst gesehen hast. Keine Namen oder Kennzeichen, keine Werbung und keine Links, nichts Beleidigendes. <a href="hinweise.html#regeln-meldungen">Alle Regeln</a></p></div>' +

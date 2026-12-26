@@ -345,8 +345,9 @@ class LanglaufMeldung(Base):
     gebiet: Mapped[str] = mapped_column(String(80), index=True)
     zeit: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     wann: Mapped[str] = mapped_column(String(12))  # jetzt, heute, gestern
-    spur: Mapped[str] = mapped_column(String(12))  # frisch, aelter, keine
-    schnee: Mapped[str] = mapped_column(String(12))  # griffig, pulvrig, eisig, sulzig, abgefahren, steine
+    # Mehrfachauswahl (M1 AK 7): kommagetrennt in fester Reihenfolge, z. B. "frisch,keine"; auch eine Auswahl ist gueltig
+    spur: Mapped[str] = mapped_column(String(40))  # frisch, aelter, keine
+    schnee: Mapped[str] = mapped_column(String(64))  # griffig, pulvrig, eisig, sulzig, abgefahren, steine
     mit_text: Mapped[bool] = mapped_column(Boolean, default=False)
     entfernt: Mapped[bool] = mapped_column(Boolean, default=False)
 

@@ -193,6 +193,25 @@ def test_m8_feste_felder_werden_uebernommen_ohne_text(session):
         "id", "ziel", "gebiet", "zeit", "wann", "spur", "schnee", "mit_text", "entfernt"}
 
 
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.req("M8", ak=1)
+def test_m1_mehrfachauswahl_wird_uebernommen_und_als_push_lesbar(session):
+    e = langlauf(spur="frisch,keine", schnee="griffig,eisig", loeschlink="https://x/l", name="Ringsee")
+    erg = mailabo.uebernimm(session, [e])
+    assert erg.langlauf == 1
+    m = session.get(LanglaufMeldung, e["id"])
+    assert (m.spur, m.schnee) == ("frisch,keine", "griffig,eisig")
+    titel, text = mailabo.langlauf_als_push(e)
+    assert "Ringsee: frisch gespurt + nicht gespurt, griffig + eisig (gerade eben)" in text
+
+
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.parametrize("kaputt", [{"spur": ""}, {"spur": "frisch,frisch"}, {"schnee": "griffig,toll"}, {"spur": "frisch,"},
+                                    {"schnee": ["griffig"]}])
+def test_m1_mehrfachauswahl_ungueltig_wird_ignoriert(session, kaputt):
+    assert mailabo.uebernimm(session, [langlauf(**kaputt)]).langlauf == 0
+
+
 @pytest.mark.req("M8", ak=1)
 @pytest.mark.parametrize("kaputt", [{"id": "kurz"}, {"id": "Z" * 16}, {"ziel": "x:1"}, {"gebiet": ""},
                                     {"spur": "super"}, {"wann": "morgen"}, {"schnee": None}])
