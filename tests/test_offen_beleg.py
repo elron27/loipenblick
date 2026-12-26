@@ -27,3 +27,11 @@ def test_altbestand_enthaelt_nur_vorhandene_quellen_ohne_erklaerung():
     q = {x["key"]: x for x in _quellen()}
     assert not [k for k in ALTBESTAND if k not in q], "Altbestand nennt Quellen, die es nicht mehr gibt"
     assert not [k for k in ALTBESTAND if (q[k].get("config") or {}).get("offen_beleg") in ERLAUBT], "bereits erklaert: aus der Liste streichen"
+
+
+@pytest.mark.req("P53", ak=5)
+@pytest.mark.parametrize("key", ["salzburger-sportwelt", "hochkoenig", "saalachtal", "lungau", "zell-am-see-kaprun"])
+def test_gepflegte_listen_mit_offen_und_zu_gemischt_gelten_als_belegt(key):
+    """26.12.2026: Betreiber melden offen UND zu je Loipe (z. B. Obertauern Weltcuploipe "Geöffnet"); AGENT.md 9.2."""
+    q = next(x for x in _quellen() if x["key"] == key)
+    assert q["config"]["offen_beleg"] == "quelle_belegt"

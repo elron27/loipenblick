@@ -639,6 +639,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 if (b is not None and b.id not in (l.quelle_id, melder.quelle_id) and rang(l) >= UEBERREGIONAL_AB_RANG
                         and not (melder.quelle.config or {}).get("querpruefung")
                         and not (melder.quelle.config or {}).get("eigener_bericht")  # Verbund der Betreiber selbst (P64)
+                        and not d["sonder"]  # Sonderloipen (Snowfarming) fuehrt der Ortsbericht nie (SnowFactory Seefeld, 26.12.2026)
                         and rang(l) > int((b.config or {}).get("rang", 10))):
                     d["nicht_im_bericht"] = b.name
                     if d["status"] in (Status.OFFEN.value, Status.EINGESCHRAENKT.value) and not seit_diesem_winter_offen(melder):

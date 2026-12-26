@@ -271,3 +271,27 @@ def test_landschaften_passen_zu_themen_dateien_und_gebieten():
     assert all(t.bilder for t in THEMEN.values())
     soll = {f"{n}{e}.webp" for n in liste for e in ("", "-klein", "-hoch")}
     assert {p.name for p in ordner.iterdir()} == soll  # nichts fehlt, nichts liegt ungenutzt herum
+
+
+@pytest.mark.req("B17", ak=11)
+def test_gebietszustand_nennt_offen_geschlossen_und_ohne_meldung_getrennt():
+    """26.12.2026: "0 von 5 offen" stand bei fuenf Loipen ohne Meldung (Obertauern, Filzmoos) und wirkte wie "alles zu"."""
+    from loipen.generator.themen import _stand
+
+    def n(*s):
+        return [loipe(i, f"L{i}", status=x) for i, x in enumerate(s)]
+
+    assert _stand(n("unbekannt", "unbekannt", "unbekannt")) == "alle 3 ohne Meldung"
+    assert _stand(n("unbekannt")) == "ohne Meldung"
+    assert _stand(n("geschlossen", "geschlossen")) == "alle geschlossen"
+    assert _stand(n("geschlossen")) == "geschlossen"
+    assert _stand(n("offen", "geschlossen", "unbekannt")) == "1 von 3 offen, 1 ohne Meldung"
+    assert _stand(n("eingeschraenkt", "geschlossen")) == "1 von 2 offen"
+    assert _stand(n("geschlossen", "unbekannt")) == "1 von 2 geschlossen, 1 ohne Meldung"
+
+
+@pytest.mark.req("B17", ak=11)
+def test_schneesicher_zeigt_gebiet_ohne_meldung_nicht_als_null_offen():
+    d = daten(gebiet("ohnemeldung", loipe(1, "A", status="unbekannt"), loipe(2, "B", status="unbekannt")))
+    t = baue_themen(d, {"von": "2016/17", "bis": "2025/26", "gebiete": {"ohnemeldung": messung(100)}})["schneesichere-loipen"]
+    assert t["gruppen"][0]["eintraege"][0]["befahrbar"] == "alle 2 ohne Meldung"

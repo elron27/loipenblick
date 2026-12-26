@@ -42,6 +42,21 @@ def _offen(loipen: list[dict]) -> int:
     return sum(1 for l in loipen if l["status"] in BEFAHRBAR)
 
 
+def _stand(loipen: list[dict]) -> str:
+    """Zustand eines Gebiets in einem Satz. "0 von 5 offen" waere bei fuenf Loipen ohne Meldung falsch gelesen worden
+    (26.12.2026): ohne Meldung, geschlossen und offen werden getrennt genannt."""
+    n, o = len(loipen), _offen(loipen)
+    zu = sum(1 for l in loipen if l["status"] == "geschlossen")
+    ohne = n - o - zu
+    if o:
+        return f"{o} von {n} offen" + (f", {ohne} ohne Meldung" if ohne else "")
+    if zu == n:
+        return "alle geschlossen" if n > 1 else "geschlossen"
+    if zu == 0:
+        return "ohne Meldung" if n == 1 else f"alle {n} ohne Meldung"
+    return f"{zu} von {n} geschlossen, {ohne} ohne Meldung"
+
+
 def _land(region: dict) -> str:
     return region.get("bundesland") or LAND.get(region["land"], region["land"])
 
@@ -189,7 +204,7 @@ def schneesicher(daten: dict, schneetage: dict, heute: date | None = None) -> di
             "slug": g["slug"], "name": g["name"], "tage": s["tage"],
             "klein": (f"Station {s['station']}, {_m(s['hoehe_m'])} · schwächster Winter {s['min']} Tage"),
             "balken": {"von": _anteil(s["min"]), "bis": _anteil(s["max"]), "punkt": _anteil(s["tage"])},
-            "rechts": f"{s['tage']} Tage", "befahrbar": f"{_offen(g['loipen'])} von {len(g['loipen'])} offen"})
+            "rechts": f"{s['tage']} Tage", "befahrbar": _stand(g["loipen"])})
     if not je_land:
         return None
     gruppen = [{"titel": LAND.get(land, land), "eintraege": sorted(je_land[land], key=lambda e: (-e["tage"], e["name"]))}
@@ -203,7 +218,7 @@ def schneesicher(daten: dict, schneetage: dict, heute: date | None = None) -> di
         kapitel.append({"bild": "obergoms", "zahl": f"{s['tage']} Tage", "titel": "Obergoms", "slug": "obergoms",
                         "text": f"Von {WINTERTAGE} Wintertagen liegen hier im Schnitt an {s['tage']} mindestens 15 cm. Selbst "
                                 f"im schwächsten Winter waren es {s['min']}.",
-                        "fein": f"{_offen(g['loipen'])} von {len(g['loipen'])} Loipen gerade als befahrbar gemeldet."})
+                        "fein": f"Heute gemeldet: {_stand(g['loipen'])}."})
     if {"kreuth", "st-moritz"} <= slugs and messung["kreuth"]["min"] > messung["st-moritz"]["min"]:
         s, hoch, g = messung["kreuth"], messung["st-moritz"], _gebiet(daten, "kreuth")
         kapitel.append({"bild": "kreuth", "zahl": f"{s['min']} Tage", "titel": "Kreuth schlägt St. Moritz", "slug": "kreuth",
@@ -212,7 +227,7 @@ def schneesicher(daten: dict, schneetage: dict, heute: date | None = None) -> di
                                 f"{hoch['min']}."
                                 + (f" Im Schnitt liegt St. Moritz mit {hoch['tage']} zu {s['tage']} Tagen vorn."
                                    if hoch["tage"] > s["tage"] else ""),
-                        "fein": f"{_offen(g['loipen'])} von {len(g['loipen'])} Loipen gerade als befahrbar gemeldet."})
+                        "fein": f"Heute gemeldet: {_stand(g['loipen'])}."})
     return {
         "titel": "Schneesichere Loipen: Schneetage aus zehn Wintern",
         "h1": "Schneesichere Loipen: Hier ist auf den Winter Verlass",

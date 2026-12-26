@@ -60,6 +60,9 @@ def nach_key(e) -> dict:
     return {d.source_key: d for d in e.loipen}
 
 
+AUSNAHME_BELEG = {"saalachtal", "lungau", "zell-am-see-kaprun"}
+
+
 @pytest.mark.req("P86", ak=4)
 @pytest.mark.req("P87", ak=4)
 @pytest.mark.req("P88", ak=5)
@@ -70,7 +73,9 @@ def test_p86_bis_p90_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_gebie
     assert set(GEMEINDESEITEN) == {quelle(k)["adapter"] for k in QUELLEN}
     for key, anzahl in QUELLEN.items():
         q, e = quelle(key), lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
+        # saalachtal, lungau, zell-am-see-kaprun: gepflegte Listen mit offen und zu gemischt (26.12.2026, AGENT.md 9.2)
+        erwartet = {"quelle_belegt"} if key in AUSNAHME_BELEG else {"pflicht"}
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] in erwartet, key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert all(d.gebiet_slug in regionen and d.hinweis is None and not d.unbekannte_begriffe for d in e.loipen), key
         assert set(q["schliesst"]) <= {d.gebiet_slug for d in e.loipen}, key
