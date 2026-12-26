@@ -1,14 +1,12 @@
-# Betrieb 25.12.2026: Gelb
+# Betrieb 26.12.2026: Gelb
 
-Seite erzeugt 2026-12-25T15:11+01:00 (0.3 h alt), Image `27becff`. 3382 Loipen: 690 offen, 86 eingeschränkt, 2427 geschlossen, 179 unbekannt, 15 veraltet, 31 unplausibel.
+Seite erzeugt 2026-12-26T14:16+01:00 (0.6 h alt), Image `5eedc95`. 3601 Loipen: 712 offen, 74 eingeschränkt, 2700 geschlossen, 115 unbekannt, 15 veraltet, 21 unplausibel.
 
-Lauf 844 s, Upload vorher ok (18 s).
-Quellen: 79, davon 72 ok, 7 mit Warnung, 0 mit Fehler.
+Lauf 1170 s, Upload vorher ok (46 s).
+Quellen: 149, davon 139 ok, 10 mit Warnung, 0 mit Fehler.
 
 **Gelb:**
-- muensingen: neue Warnung (Warnung)
-- tirol: neue Warnung (Warnung)
-- Plausibilitätsregel D19 zeigt 31 von 807 Offen-Meldungen als fraglich (Grenze 30 bzw. 8%): auf Fehlalarme prüfen
+- raurisertal: neue Warnung (Warnung)
 
 **Bekannt:**
-- Graue Loipen: 179 von 3382 (5%), davon 31 fraglich; 601 ohne Meldung wegen Wetter geschlossen
+- Graue Loipen: 115 von 3601 (3%), davon 21 fraglich; 607 ohne Meldung wegen Wetter geschlossen
