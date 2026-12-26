@@ -337,6 +337,7 @@ def test_m11_am_rechner_mit_tasten_knoepfen_und_liste(browser, ws):
     ctx, page = neue_seite(browser, 1280, 900)
     anmelden(page, ws)
     foto(page, "desktop-uebersicht")
+    assert "NaN" not in page.inner_text("body")  # Zeitangaben der Meldungen (zwei Funktionen hiessen zeit)
     page.keyboard.press("ArrowLeft")
     karte_ist(page, "Oben Neuschnee")
     page.keyboard.press("ArrowRight")
