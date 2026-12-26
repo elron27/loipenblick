@@ -2477,7 +2477,7 @@ quellen:
       pfad: /de/aktivitaeten/winter/langlauf-touren.html
       liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=19"
       default_gebiet: flachau
-      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
+      offen_beleg: quelle_belegt   # Liste mit offen und zu gemischt (26.12.2026: 17 offen, 29 zu), Betreiber pflegt; AGENT.md 9.2
       # Dieselbe Strecke steht mehrfach in der Liste (gleicher Start, gleiche Laenge); ein Eintrag ist nur ein Entwurf ohne Zustand
       auslassen: [tauern-loipe-1, tauernloipe-altenmarkt-1, hoehenloipe-rossbrand-kleine-runde, hoehenloipe-rossbrand-leicht,
                   verbindung-karhuette-67, loipe-filzmoos-mit-variante-skating-leicht-61, loipe-oberhalb-peilsteingut]
@@ -2520,7 +2520,7 @@ quellen:
       pfad: /de/winter/abseits-der-piste/skitouren-und-langlaufen-in-den-bergen.html
       liste: "/Micado.Tourism.Web/Micado.Tourism.Web.IO.Api.TourApi/List.api?pagesize=100&page=1&lang=de&categories=7"
       default_gebiet: maria-alm
-      offen_beleg: pflicht   # kein Stand je Loipe; Pflege der Liste erst beobachten (AGENT.md 9.2)
+      offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: 5 offen, 6 zu); AGENT.md 9.2
       gebiet_je_loipe:
         hochmaisloipe: hinterthal
         talschluss-loipe-hinterthal: hinterthal
@@ -3120,7 +3120,7 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt erlaubt alles; die Liste nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
-      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: Lofer 4 offen, 10 zu); AGENT.md 9.2
       seiten: ["/de/aktivitaeten/abseits-der-piste/langlaufen?page=1"]
       default_gebiet: lofer
       gebiet_map: {heutal-loipe-u1: heutal-unken, loipe-wildalm: heutal-unken, moarlack-runde: heutal-unken, winklmoos-loipe-u2: heutal-unken,
@@ -3152,7 +3152,7 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt sperrt nur die Verwaltung; die Übersicht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
-      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: 3 offen, 4 teilweise, 7 zu), Detailseite nennt geoeffnete km; AGENT.md 9.2
       seiten: [/de/winter/abseits-der-piste/langlaufen/loipenuebersicht]   # nicht /loipenbericht: der zeigt bergfex-Daten
       default_gebiet: mariapfarr
       gebiet_map: {beschneit-panoramaloipe-mauterndorf: mauterndorf, hammer-twenger-lantschfeldloipe: mauterndorf, beschneit-taurachloipe-st-andrae-neu-2026: st-andrae-goeriach,
@@ -3191,7 +3191,7 @@ quellen:
     nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
               hinweis: "robots.txt ohne Sperre; die Seiten nennen keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
-      offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
+      offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: 2 offen, 9 zu); AGENT.md 9.2
       seiten:   # Adressen aus der Sitemap (Touren), die Uebersicht entsteht erst im Browser
         - /de/tour/1-schlossloipe~11073
         - /de/tour/2-brunnwiesenloipe~11074

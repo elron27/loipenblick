@@ -293,3 +293,15 @@ def test_d28_geschlossene_loipe_hat_keine_gespurten_kilometer(session):
     w = Welt(session)
     w.loipe(w.gebiet("gebiet"), "Lengauer Feld", "ort", 1, status="geschlossen", km=3.1)
     assert zeige(session, "Lengauer Feld")["gespurt_km"] == 0
+
+
+@pytest.mark.req("D19", ak=9)
+def test_d19_sonderloipe_wird_nicht_zurueckgestuft_weil_der_ortsbericht_sie_nie_fuehrt(session):
+    """SnowFactory Loipe Seefeld 26.12.2026: tirol.at meldet OPEN (Snowfarming), der Seefeld-Bericht fuehrt sie nie."""
+    w = Welt(session)
+    g = w.gebiet("gebiet", schnee_cm=30.0)
+    w.loipe(g, "Schwedenspur", "bericht", 2, status="geschlossen")
+    w.loipe(g, "Snowfarming Loipe", "tirol", 3, status="offen", lat=47.2)
+    w.loipe(g, "Holzhofrunde", "tirol", 3, status="offen", lat=47.3)
+    assert zeige(session, "Snowfarming Loipe")["status"] == "offen"
+    assert zeige(session, "Holzhofrunde")["status"] == "unbekannt"  # gewoehnliche Loipe bleibt zurueckgestuft

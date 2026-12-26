@@ -44,6 +44,7 @@ from pathlib import Path
 
 from loipen.details import merkmale_aus
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
+from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.fetcher import HttpFehler
 from loipen.adapters.normalisierung import normiere_schwierigkeit, normiere_zustand, parse_zahl, slugify
 from loipen.models import Status, Technik
@@ -342,6 +343,7 @@ class TirolAtAdapter:
                 d.status, d.status_rohtext = Status.GESCHLOSSEN, "tirol.at: geschlossen"
             else:
                 d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: kein Zustand angegeben"
+                d.rohtext = None if filter_defekt else KEIN_ZUSTAND  # P103: Seite erklaert "Quelle meldet keinen Zustand"
             if filter_defekt:
                 d.status, d.status_rohtext = Status.UNBEKANNT, "tirol.at: Filter nach Zustand wirkt nicht"
             self._liste(d, aus_liste.get(m["ident"]))

@@ -300,6 +300,8 @@ def test_p14_teilweise_geoeffnet_und_ohne_zustand_sind_nicht_geschlossen():
     assert zahl[Status.OFFEN] > 170 and zahl[Status.GESCHLOSSEN] > 340 and 40 < zahl[Status.UNBEKANNT] < 80
     assert {l.status_rohtext for l in erg.loipen} == {
         "tirol.at: geöffnet", "tirol.at: teilweise geöffnet", "tirol.at: geschlossen", "tirol.at: kein Zustand angegeben"}
+    # 26.12.2026: wer in keiner Liste steht, bekommt die Erklaerung "Quelle meldet keinen Zustand" (Feld ohne_zustand)
+    assert {l.rohtext for l in erg.loipen if l.status == Status.UNBEKANNT} == {"Quelle meldet keinen Zustand"}
 
 
 @pytest.mark.req("B28")
