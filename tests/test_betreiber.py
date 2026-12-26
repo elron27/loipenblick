@@ -155,6 +155,19 @@ def test_m12_zeitraum_heute_gestern_7_tage(ws, monkeypatch):
     assert len(post(ws, aktion="besucher", token=t, alle="1").json()["listen"]["loipen"]) == 2
 
 
+@pytest.mark.req("M12", ak=[8])
+def test_m12_gesamt_seit_zaehlbeginn_mit_verlauf(ws, monkeypatch):
+    monkeypatch.setenv("TZ", "Europe/Berlin")
+    time.tzset()
+    t = token(ws)
+    heute = zaehler_dazu(ws)
+    d = post(ws, aktion="besucher", token=t, zeitraum="gesamt").json()
+    assert d["zeitraum"] == "gesamt" and d["besucher"] == 40 + 7 + 40 and d["aufrufe"] == 3600
+    assert d["seit"] == "2026-01-05" and d["herkunft_ab"] == "2026-01-05" and d["dauer_ab"] != ""
+    assert d["verlauf"] == [["2026-01", 47, 2400, 2], [heute[:7], 40, 1200, 1]] and len(d["tage"]) == 3
+    assert d["listen"]["herkunft"][0][0] == "Google"
+
+
 # ---------- M13: Push ----------
 
 @pytest.mark.req("M13", ak=[1, 2, 3])
@@ -390,7 +403,7 @@ def test_m13_gesperrte_mitteilungen_werden_erklaert(browser, ws):
     ctx.close()
 
 
-@pytest.mark.req("M12", ak=[2, 3, 7])
+@pytest.mark.req("M12", ak=[2, 3, 7, 8])
 def test_m12_besucher_im_browser(browser, ws):
     app_dazu(ws)
     zaehler_dazu(ws)
@@ -410,6 +423,9 @@ def test_m12_besucher_im_browser(browser, ws):
         page.click("#zr-gestern")
         page.wait_for_selector("#zr-gestern[aria-pressed=true]")
         assert "Noch nichts gezählt" in page.inner_text(".listen") and "gestern" in page.inner_text(".listen")
+        page.click("#zr-gesamt")
+        page.wait_for_selector("#verlauf")
+        assert "87" in page.inner_text("#summen") and "Gezählt seit 05.01.2026" in page.inner_text("#seit")
         page.click("#zr-monat")
         page.select_option("#monat", "2026-01")
         page.locator("#tage tbody tr >> nth=1").wait_for()

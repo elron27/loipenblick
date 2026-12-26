@@ -262,7 +262,23 @@ function besucher_monat(string $monat, string $zeitraum = 'monat', bool $alle = 
     if (!in_array($monat, $monate, true)) {
         $monat = $monate[0] ?? substr(z_heute(), 0, 7);
     }
-    if (in_array($zeitraum, ['heute', 'gestern', '7tage'], true)) {  // M12 AK 6: Zeitraum statt Monat, ueber die Monatsgrenze hinweg
+    $gesamt = null;
+    if ($zeitraum === 'gesamt') {  // M12 AK 8: alles seit Zaehlbeginn; aufbewahrt wird jeder Tag (Monatsdateien werden nie geloescht)
+        $tage = [];
+        $gesamt = ['verlauf' => [], 'seit' => '', 'herkunft_ab' => '', 'dauer_ab' => ''];
+        foreach (array_reverse($monate) as $m) {
+            $summe = [0, 0, 0];
+            foreach (z_monat($m) as $tag => $t) {
+                $tage[$tag] = $t;
+                $summe = [$summe[0] + ($t['besucher'] ?? 0), $summe[1] + ($t['aufrufe'] ?? 0), $summe[2] + 1];
+                $gesamt['seit'] = $gesamt['seit'] ?: $tag;
+                if (!empty($t['einstiege'])) { $gesamt['herkunft_ab'] = $gesamt['herkunft_ab'] ?: $tag; }
+                if (!empty($t['dauer'])) { $gesamt['dauer_ab'] = $gesamt['dauer_ab'] ?: $tag; }
+            }
+            $gesamt['verlauf'][] = [$m, ...$summe];
+        }
+        ksort($tage);
+    } elseif (in_array($zeitraum, ['heute', 'gestern', '7tage'], true)) {  // M12 AK 6: Zeitraum statt Monat, ueber die Monatsgrenze hinweg
         $von = z_heute(strtotime(['heute' => 'today', 'gestern' => 'yesterday', '7tage' => '-6 days'][$zeitraum] . ' 12:00 Europe/Berlin'));
         $bis = $zeitraum === 'gestern' ? $von : z_heute();
         $tage = [];
@@ -287,7 +303,7 @@ function besucher_monat(string $monat, string $zeitraum = 'monat', bool $alle = 
         }
     }
     $heute = z_monat(substr(z_heute(), 0, 7))[z_heute()] ?? [];
-    return [
+    return ($gesamt ?? []) + [
         'zeitraum' => $zeitraum, 'monat' => $monat, 'monate' => $monate ?: [$monat], 'heute' => [$heute['besucher'] ?? 0, $heute['aufrufe'] ?? 0],
         'besucher' => $s['besucher'], 'aufrufe' => $s['aufrufe'], 'dauer' => z_schnitt($s['dauer']['alle']), 'listen' => $listen,
         'tage' => array_map(fn($tag, $t) => [$tag, $t['besucher'] ?? 0, $t['aufrufe'] ?? 0], array_keys($tage), $tage),
