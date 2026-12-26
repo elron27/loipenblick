@@ -28,6 +28,7 @@ from loipen.adapters.kaunertal import KaunertalAdapter
 from loipen.adapters.kitzalps import KitzAlpsAdapter
 from loipen.adapters.langlaufdorf import LanglaufdorfAdapter
 from loipen.adapters.nordschwarzwald import FreudenstadtLoipenAdapter, LoipenportalNordschwarzwaldAdapter
+from loipen.adapters.notschrei import NotschreiAdapter
 from loipen.adapters.loipenportal import LoipenportalAdapter
 from loipen.adapters.oberland import AlpenweltKarwendelAdapter, LenggriesAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
@@ -80,6 +81,8 @@ ADAPTERS: dict[str, Adapter] = {
     "feratel_liste": FeratelListeAdapter(),
     # P64/P65 (23.12.2026): Wintersport-Arena Sauerland und LLG Hohtann-Belchen, nur Test
     "wintersport_arena": WintersportArenaAdapter(), "hohtann": HohtannAdapter(),
+    # P104 (25.12.2026): Nordic-Center Notschrei, nur Test
+    "notschrei": NotschreiAdapter(),
     # P62 (17.12.2026): Oeffnungsstatus von montafon.at, nur Test
     "montafon": MontafonAdapter(),
     # P63 (17.12.2026): Intermaps-Schneebericht Damuels-Mellau, nur Test (P17-Ausnahme)

@@ -2760,6 +2760,26 @@ quellen:
       default_gebiet: hohtann-belchen
       offen_beleg: pflicht   # offen nur mit Spurdatum der letzten 7 Tage
 
+  # Nordic-Center Notschrei (P104, 25.12.2026, Hinweis von Stefan): Loipenbericht mit Stand und Status-Symbol je Spur.
+  # Gesichert ist nur das Symbol "Nein" (nicht praepariert); jedes andere Symbol bleibt unbekannt. Gleiche Namen wie im Loipenportal
+  # werden zusammengefuehrt (D15), Haldenspur gilt fuer kurz, mittel und lang.
+  - key: notschrei
+    adapter: notschrei
+    name: Nordic-Center Notschrei (Loipenbericht)
+    base_url: https://www.notschrei-loipe.de
+    art: portal
+    rang: 2
+    strecke_hinweis: "Der Loipenbericht des Nordic-Centers Notschrei nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: nur_test,
+              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum nicht auf Zustimmung geprueft; Anfrage steht aus (Entwurf im Mail-Ausgang)"}
+    config:
+      pfad: /
+      default_gebiet: hochschwarzwald
+      ueberspringen: [Nordic-Arena]
+      offen_beleg: pflicht   # offen nur mit belegtem Stand; das Offen-Symbol der Seite ist nicht bekannt (P104)
+      aufteilen:
+        Haldenspur: [Haldenspur kurz, Haldenspur mittel, Haldenspur lang]
+
   # Kurort Oberwiesenthal (P61, 17.12.2026, Quellen-Durchgang Jonny): oberwiesenthal.de/langlauf zeigt unter
   # "Status der Loipen" 12 Loipen und Skiwanderwege mit geoeffnet/geschlossen (feratel-Shortcode, serverseitig).
   # Kein Stand und keine gespurten km, die Liste wird aber gepflegt (offen_beleg quelle_belegt, 23.12.2026).
