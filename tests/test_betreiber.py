@@ -390,7 +390,7 @@ def test_m13_gesperrte_mitteilungen_werden_erklaert(browser, ws):
     ctx.close()
 
 
-@pytest.mark.req("M12", ak=[2, 3])
+@pytest.mark.req("M12", ak=[2, 3, 7])
 def test_m12_besucher_im_browser(browser, ws):
     app_dazu(ws)
     zaehler_dazu(ws)
