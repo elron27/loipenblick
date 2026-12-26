@@ -152,6 +152,7 @@ def test_m12_zeitraum_heute_gestern_7_tage(ws, monkeypatch):
     w = post(ws, aktion="besucher", token=t, zeitraum="7tage").json()
     assert w["zeitraum"] == "7tage" and w["besucher"] == 40
     assert post(ws, aktion="besucher", token=t, zeitraum="x").json()["zeitraum"] == "monat"
+    assert len(post(ws, aktion="besucher", token=t, alle="1").json()["listen"]["loipen"]) == 2
 
 
 # ---------- M13: Push ----------
@@ -413,6 +414,10 @@ def test_m12_besucher_im_browser(browser, ws):
         page.select_option("#monat", "2026-01")
         page.locator("#tage tbody tr >> nth=1").wait_for()
         assert "47" in page.inner_text("#summen") and "05.01." in page.inner_text("#tage")
+        with page.expect_download() as dl:
+            page.click("#export")
+        csv = open(dl.value.path(), encoding="utf-8-sig").read()
+        assert "Herkunft;Google;40" in csv and "Loipe;Ringseeloipe (Tegernsee);960;105" in csv and dl.value.suggested_filename.startswith("besucher-")
         page.click("#mitzaehlen")
         assert page.evaluate("localStorage.getItem('loipen_nicht_zaehlen')") is None
         page.keyboard.press("ArrowLeft")  # Tasten zum Loeschen gelten nur bei den Meldungen

@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!besucher_da()) {
             meldung_json(404, ['ok' => false, 'text' => 'Der Besucherzähler ist auf dieser Seite nicht eingeschaltet.']);
         }
-        meldung_json(200, ['ok' => true] + besucher_monat((string)($_POST['monat'] ?? ''), (string)($_POST['zeitraum'] ?? 'monat')));
+        meldung_json(200, ['ok' => true] + besucher_monat((string)($_POST['monat'] ?? ''), (string)($_POST['zeitraum'] ?? 'monat'), ($_POST['alle'] ?? '') === '1'));
     }
     if (str_starts_with($aktion, 'push')) {
         pruefen_push($aktion);

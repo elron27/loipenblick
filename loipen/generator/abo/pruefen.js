@@ -310,7 +310,27 @@
         rangliste("Woher sie kommen (" + namen[zr] + ")", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
         rangliste("Gebiete", z.listen.gebiete, "Aufrufe"), rangliste("Loipen", z.listen.loipen, "Aufrufe"), rangliste("Seiten", z.listen.seiten, "Aufrufe")]),
       el("p", {class: "fine"}, "Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal. Bots zählen nicht. Die Zeit läuft nur, solange die Seite zu sehen ist, höchstens zwei Minuten ohne Eingabe und 15 Minuten je Ansicht. Manche Browser melden sie beim Schließen nicht."),
+      el("button", {type: "button", class: "btn", id: "export", onclick: function (e) { exportiere(e.currentTarget); }}, "Zahlen als CSV herunterladen"),
       schalter("mitzaehlen", "Meine Besuche auf diesem Gerät mitzählen", !aus, function () { setze(NICHT_ZAEHLEN, aus ? "" : "1"); zeichne(); })];
+  }
+  function csvZelle(x) { x = String(x == null ? "" : x); return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+  /* Export (M12 AK 7): alle Zeilen des gewaehlten Zeitraums als CSV, nur Summen, nichts Persoenliches. */
+  function exportiere(knopf) {
+    var z = S.zahlen, zeitraum = z.zeitraum || "monat";
+    knopf.disabled = true;
+    sende({aktion: "besucher", monat: z.monat, zeitraum: zeitraum, alle: "1"}).then(function (d) {
+      knopf.disabled = false;
+      if (!d.ok) { knopf.textContent = "Export fehlgeschlagen, nochmal versuchen"; return; }
+      var zeilen = [["Bereich", "Name", "Zahl", "Zeit im Schnitt (s)"], ["Zeitraum", zeitraum === "monat" ? d.monat : zeitraum, "", ""],
+        ["Summe", "Besucher", d.besucher, ""], ["Summe", "Aufrufe", d.aufrufe, d.dauer]];
+      d.tage.forEach(function (t) { zeilen.push(["Tag", t[0], t[1], ""], ["Tag Aufrufe", t[0], t[2], ""]); });
+      [["herkunft", "Herkunft"], ["geraete", "Gerät"], ["gebiete", "Gebiet"], ["loipen", "Loipe"], ["seiten", "Seite"]].forEach(function (f) {
+        d.listen[f[0]].forEach(function (w) { zeilen.push([f[1], w[0], w[1], w.length > 2 && w[2] !== null ? w[2] : ""]); });
+      });
+      var a = el("a", {href: URL.createObjectURL(new Blob(["\ufeff" + zeilen.map(function (r) { return r.map(csvZelle).join(";"); }).join("\r\n")], {type: "text/csv;charset=utf-8"})),
+        download: "besucher-" + (zeitraum === "monat" ? d.monat : zeitraum + "-" + new Date().toISOString().slice(0, 10)) + ".csv"});
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
   }
   function ladeZahlen() {
     var monat = S.monat, zeitraum = S.zeitraum || "heute";

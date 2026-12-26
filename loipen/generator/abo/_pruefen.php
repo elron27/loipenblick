@@ -256,7 +256,7 @@ function besucher_da(): bool
 }
 
 /** Zahlen eines Monats, dieselben wie auf zaehler/auswertung.php. Ohne Monat der neueste. */
-function besucher_monat(string $monat, string $zeitraum = 'monat'): array
+function besucher_monat(string $monat, string $zeitraum = 'monat', bool $alle = false): array
 {
     $monate = z_monate();
     if (!in_array($monat, $monate, true)) {
@@ -282,7 +282,7 @@ function besucher_monat(string $monat, string $zeitraum = 'monat'): array
     $listen = [];
     foreach (['herkunft' => 15, 'geraete' => 10, 'gebiete' => 10, 'loipen' => 10, 'seiten' => 20] as $feld => $max) {
         $listen[$feld] = [];
-        foreach (array_slice($s[$feld], 0, $max, true) as $k => $n) {
+        foreach (array_slice($s[$feld], 0, $alle ? null : $max, true) as $k => $n) {
             $listen[$feld][] = [z_name($feld, (string)$k), $n, ...(isset($s['dauer'][$feld]) ? [z_schnitt($s['dauer'][$feld][$k] ?? null)] : [])];
         }
     }
