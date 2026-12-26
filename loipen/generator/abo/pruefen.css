@@ -105,3 +105,6 @@ kbd{font:inherit;font-weight:700;padding:0 6px;border:1px solid var(--line);bord
 .schalter[aria-checked=true] span{padding:0 28px 0 0}
 .schalter:disabled{opacity:.5}
 @media (prefers-reduced-motion:reduce){.karte.zurueckfedern,.karte.fliegt,.schalter::after{transition:none}}
+.zeitraeume{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+.zeitraeume .btn{min-height:44px}
+.zeitraeume .btn.an{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}

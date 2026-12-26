@@ -291,29 +291,34 @@
     if (!z.ok) return [kopf, el("p", {class: "fehlertext", role: "alert"}, z.text), el("button", {type: "button", class: "btn", onclick: function () { S.zahlen = null; zeichne(); }}, "Neu laden")];
     var wahl = el("select", {id: "monat"}, z.monate.map(function (m) { return el("option", {value: m, selected: m === z.monat}, monatsname(m)); }));
     wahl.addEventListener("change", function () { S.monat = wahl.value; ladeZahlen(); });
+    var zr = z.zeitraum || "monat", namen = {heute: "heute", gestern: "gestern", "7tage": "in den letzten 7 Tagen", monat: "im Monat"};
+    var zeitraeume = el("div", {class: "zeitraeume", role: "group", "aria-label": "Zeitraum"}, [["heute", "Heute"], ["gestern", "Gestern"], ["7tage", "7 Tage"], ["monat", "Monat"]].map(function (a) {
+      return el("button", {type: "button", class: "btn" + (a[0] === zr ? " an" : ""), "aria-pressed": String(a[0] === zr), id: "zr-" + a[0], onclick: function () { S.zeitraum = a[0]; ladeZahlen(); }}, a[1]);
+    }));
     var max = Math.max.apply(null, z.tage.map(function (t) { return t[1]; }).concat(1)), aus = hole(NICHT_ZAEHLEN) === "1";
     return [kopf,
       el("div", {class: "stats zwei", id: "heute"}, [kachel(z.heute[0], "Besucher heute"), kachel(z.heute[1], "Aufrufe heute")]),
-      el("div", {class: "monatwahl"}, [el("label", {for: "monat"}, "Monat"), wahl]),
+      zeitraeume,
+      zr === "monat" && el("div", {class: "monatwahl"}, [el("label", {for: "monat"}, "Monat"), wahl]),
       el("div", {class: "stats vier", id: "summen"}, [kachel(z.besucher, "Besucher"), kachel(z.aufrufe, "Aufrufe"),
-        kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, "Besucher pro Tag"),
+        kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, z.tage.length > 1 ? "Besucher pro Tag" : "Besucher am Tag"),
         kachel(zeit(z.dauer), "Zeit je Seite im Schnitt")]),
       el("div", {class: "listen"}, [
         el("section", {}, [el("h2", {}, "Tage"), z.tage.length ? tabelle(["Tag", "Besucher", "Aufrufe", ""], z.tage.slice().reverse().map(function (t) {
           return [t[0].slice(8) + "." + t[0].slice(5, 7) + ".", n(t[1]), n(t[2]), balken(t[1], max)];
-        }), "tage") : el("p", {class: "fine"}, "In diesem Monat wurde noch nichts gezählt.")]),
-        rangliste("Woher sie kommen", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
+        }), "tage") : el("p", {class: "fine"}, "Es wurde noch nichts gezählt (" + namen[zr] + ").")]),
+        rangliste("Woher sie kommen (" + namen[zr] + ")", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
         rangliste("Gebiete", z.listen.gebiete, "Aufrufe"), rangliste("Loipen", z.listen.loipen, "Aufrufe"), rangliste("Seiten", z.listen.seiten, "Aufrufe")]),
       el("p", {class: "fine"}, "Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal. Bots zählen nicht. Die Zeit läuft nur, solange die Seite zu sehen ist, höchstens zwei Minuten ohne Eingabe und 15 Minuten je Ansicht. Manche Browser melden sie beim Schließen nicht."),
       schalter("mitzaehlen", "Meine Besuche auf diesem Gerät mitzählen", !aus, function () { setze(NICHT_ZAEHLEN, aus ? "" : "1"); zeichne(); })];
   }
   function ladeZahlen() {
-    var monat = S.monat;
-    sende({aktion: "besucher", monat: monat}).then(function (d) {
+    var monat = S.monat, zeitraum = S.zeitraum || "heute";
+    sende({aktion: "besucher", monat: monat, zeitraum: zeitraum}).then(function (d) {
       if (d.status === 401) { merke(""); anmeldung("Bitte melde dich neu an."); return; }
-      if (monat !== S.monat || raus.hidden) return;
+      if (monat !== S.monat || zeitraum !== (S.zeitraum || "heute") || raus.hidden) return;
       S.zahlen = d;
-      if (ansicht() === "besucher") { zeichne(); if (monat) document.getElementById("monat").focus({preventScroll: true}); }
+      if (ansicht() === "besucher") { zeichne(); if (monat && document.getElementById("monat")) document.getElementById("monat").focus({preventScroll: true}); }
     });
   }
 
