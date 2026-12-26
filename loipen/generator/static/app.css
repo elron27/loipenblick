@@ -646,6 +646,6 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .gk .leg i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
 .gk .leg i.strich{background:repeating-linear-gradient(90deg,#9db0bf 0 3px,transparent 3px 7px)!important}
 .gk .leg .p{color:var(--cy)}
-.sliste .z{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;margin-right:9px;flex:none;vertical-align:middle}
+.sliste .z{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;margin-right:9px;flex:none;vertical-align:middle}
 .sliste .n:has(.z){display:flex;align-items:center}
 @media(min-width:1400px){.gk{max-width:1100px}}

@@ -116,7 +116,7 @@ def baue(g: dict, strecken: dict, kacheln: dict | None, nummern: dict[int, int],
                 break
     for n, (x, y), c in gesetzt:
         svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="#0b2231"/><circle cx="{x:.0f}" cy="{y:.0f}" r="12" fill="{c}"/>'
-                   f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" font-size="15" font-weight="800" fill="#06111a">{n}</text>')
+                   f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" font-size="{15 if n < 10 else 13 if n < 100 else 10}" font-weight="800" fill="#06111a">{n}</text>')
     hat_parken = bool(parkpunkte)
     for x, y in parkpunkte:
         svg.append(f'<rect x="{x - 13:.0f}" y="{y - 13:.0f}" width="26" height="26" rx="7" fill="#0a6fa5" stroke="#fff" stroke-width="2.5"/>'
