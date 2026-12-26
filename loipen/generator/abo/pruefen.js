@@ -272,7 +272,7 @@
 
   /* ---------- Besucher (M12) ---------- */
   function n(x) { return x.toLocaleString("de-DE"); }
-  function zeit(s) { return s === null || s === undefined ? "–" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " min"; }
+  function dauer(s) { return s === null || s === undefined ? "–" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " min"; }
   function kachel(w, text) { return el("div", {class: "stat glass"}, [el("b", {}, typeof w === "string" ? w : n(w)), el("span", {}, text)]); }
   function monatsname(m) { return new Date(m + "-15T12:00:00").toLocaleDateString("de-DE", {month: "long", year: "numeric"}); }
   function tabelle(kopf, zeilen, id) {
@@ -281,7 +281,7 @@
       el("tbody", {}, zeilen.map(function (z) { return el("tr", {}, z.map(function (x) { return el("td", {}, x); })); }))]));
   }
   function rangliste(titel, werte, spalte) {
-    return el("section", {}, [el("h2", {}, titel), werte.length ? tabelle(["Name", spalte].concat(werte[0].length > 2 ? "Zeit im Schnitt" : []), werte.map(function (w) { return [w[0], n(w[1])].concat(w.length > 2 ? zeit(w[2]) : []); }))
+    return el("section", {}, [el("h2", {}, titel), werte.length ? tabelle(["Name", spalte].concat(werte[0].length > 2 ? "Zeit im Schnitt" : []), werte.map(function (w) { return [w[0], n(w[1])].concat(w.length > 2 ? dauer(w[2]) : []); }))
       : el("p", {class: "fine"}, "Noch nichts gezählt.")]);
   }
   function balken(w, max) { var b = el("span", {class: "zbar"}); b.style.width = Math.round(100 * w / max) + "%"; return b; }
@@ -302,7 +302,7 @@
       zr === "monat" && el("div", {class: "monatwahl"}, [el("label", {for: "monat"}, "Monat"), wahl]),
       el("div", {class: "stats vier", id: "summen"}, [kachel(z.besucher, "Besucher"), kachel(z.aufrufe, "Aufrufe"),
         kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, z.tage.length > 1 ? "Besucher pro Tag" : "Besucher am Tag"),
-        kachel(zeit(z.dauer), "Zeit je Seite im Schnitt")]),
+        kachel(dauer(z.dauer), "Zeit je Seite im Schnitt")]),
       el("div", {class: "listen"}, [
         el("section", {}, [el("h2", {}, "Tage"), z.tage.length ? tabelle(["Tag", "Besucher", "Aufrufe", ""], z.tage.slice().reverse().map(function (t) {
           return [t[0].slice(8) + "." + t[0].slice(5, 7) + ".", n(t[1]), n(t[2]), balken(t[1], max)];
