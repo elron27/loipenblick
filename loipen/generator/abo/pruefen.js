@@ -318,7 +318,7 @@
       if (d.status === 401) { merke(""); anmeldung("Bitte melde dich neu an."); return; }
       if (monat !== S.monat || zeitraum !== (S.zeitraum || "heute") || raus.hidden) return;
       S.zahlen = d;
-      if (ansicht() === "besucher") { zeichne(); if (monat && document.getElementById("monat")) document.getElementById("monat").focus({preventScroll: true}); }
+      if (ansicht() === "besucher") { zeichne(); var f = (S.zeitraum || monat) && document.getElementById(zeitraum === "monat" ? "monat" : "zr-" + zeitraum); if (f) f.focus({preventScroll: true}); }
     });
   }
 

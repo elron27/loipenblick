@@ -262,8 +262,7 @@ function besucher_monat(string $monat, string $zeitraum = 'monat'): array
     if (!in_array($monat, $monate, true)) {
         $monat = $monate[0] ?? substr(z_heute(), 0, 7);
     }
-    $tage = z_monat($monat);
-    if (in_array($zeitraum, ['heute', 'gestern', '7tage'], true)) {  // M12 AK 3: Zeitraum statt Monat, ueber die Monatsgrenze hinweg
+    if (in_array($zeitraum, ['heute', 'gestern', '7tage'], true)) {  // M12 AK 6: Zeitraum statt Monat, ueber die Monatsgrenze hinweg
         $von = z_heute(strtotime(['heute' => 'today', 'gestern' => 'yesterday', '7tage' => '-6 days'][$zeitraum] . ' 12:00 Europe/Berlin'));
         $bis = $zeitraum === 'gestern' ? $von : z_heute();
         $tage = [];
@@ -277,6 +276,7 @@ function besucher_monat(string $monat, string $zeitraum = 'monat'): array
         ksort($tage);
     } else {
         $zeitraum = 'monat';
+        $tage = z_monat($monat);
     }
     $s = z_auswerten($tage);
     $listen = [];

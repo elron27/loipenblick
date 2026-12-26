@@ -7,7 +7,7 @@
  *   POST aktion=anmelden&passwort=..                  -> {"ok", "token"}
  *   POST aktion=liste&token=..                        -> {"ok", "offen", "gesamt", "meldungen"}
  *   POST aktion=behalten|loeschen|zurueck&sorte&id&token -> {"ok", "meldung"}; behalten auch mit gesehen=<Beanstandungen>
- *   POST aktion=kurz|besucher&monat&zeitraum                   -> Zahlen fuer die App und den Besucherzaehler
+ *   POST aktion=kurz|besucher&monat&zeitraum=heute|gestern|7tage|monat (sonst monat) -> Zahlen fuer die App und den Besucherzaehler
  *   POST aktion=push|push_an|push_aus|push_test|push_ntfy -> Push an dieses Geraet (url, p, a) bzw. ueber ntfy (an=0|1)
  *
  * Das Token steht im POST-Rumpf, nicht in einem Cookie: Eine fremde Seite kann so nichts ausloesen.
