@@ -636,3 +636,16 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .sband b{display:block;font-size:26px;line-height:1.2;margin-bottom:6px}.sband .d{color:var(--mute)}.sband svg{width:100%;height:auto}.sband:hover b{color:var(--cy)}.sband:hover path{stroke-dasharray:none}
 @media(max-width:1000px){.sfeld{grid-template-columns:repeat(3,minmax(0,1fr))}.sband{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.sband .t{grid-column:1/-1}}
 @media(max-width:760px){.skopf{grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding-top:0}.sfeld{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.skap{margin-top:40px}}
+/* Gebietskarte (B17 AK 16): Kacheln als Bilder, Strecken als SVG darueber, ohne JavaScript */
+.gk{margin:16px 0 8px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--glass)}
+.gk-bild{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#dcebf5,#f4f9fc);overflow:hidden}
+.gk-bild img{position:absolute;display:block;max-width:none;filter:saturate(.55) contrast(.95)}
+.gk-bild::after{content:"";position:absolute;inset:0;background:#eaf3f9;opacity:.22;pointer-events:none}
+.gk-bild svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.gk figcaption{padding:10px 16px 12px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.gk .leg i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.gk .leg i.strich{background:repeating-linear-gradient(90deg,#9db0bf 0 3px,transparent 3px 7px)!important}
+.gk .leg .p{color:var(--cy)}
+.sliste .z{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;margin-right:9px;flex:none;vertical-align:middle}
+.sliste .n:has(.z){display:flex;align-items:center}
+@media(min-width:1400px){.gk{max-width:1100px}}

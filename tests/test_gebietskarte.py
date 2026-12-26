@@ -1,0 +1,75 @@
+"""Karte der Loipen auf der Gebietsseite (B17 AK 16)."""
+
+import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from loipen import generator
+from loipen.generator import gebietskarte
+from tests.helpers import lade_alle_fixtures
+
+JETZT = datetime(2026, 12, 10, 8, 0, tzinfo=ZoneInfo("Europe/Berlin"))
+KACHELN = {"url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "attribution": "© OpenStreetMap-Mitwirkende", "fremd": True}
+G = {"name": "Testtal", "parkplaetze": [{"name": "P1", "lat": 47.001, "lon": 12.001}],
+     "loipen": [{"id": 1, "status": "offen"}, {"id": 2, "status": "unbekannt"}, {"id": 3, "status": "geschlossen"}]}
+STRECKEN = {"1": [[47.0, 12.0], [47.01, 12.02]],
+            "2": [[[47.0, 12.0], [47.0, 12.03]], [[47.005, 12.0], [47.005, 12.01]]]}
+
+
+@pytest.mark.req("B17", ak=[16])
+def test_karte_strecken_nummern_parkplatz_und_kacheln():
+    k = gebietskarte.baue(G, STRECKEN, KACHELN, {1: 1, 2: 2, 3: 3}, "#/gebiet/testtal")
+    assert k["svg"].count("<path") == 7  # 3 Linien je Rand + Strich, dazu der Massstab
+    assert k["svg"].count(">1</text>") == 1 and k["svg"].count(">2</text>") == 1  # eine Nummer je Loipe
+    assert ">3</text>" not in k["svg"]  # Loipe 3 hat keinen Verlauf
+    assert k["parken"] and ">P</text>" in k["svg"]
+    assert [x[0] for x in k["legende"]] == ["offen", "unbekannt"]
+    assert "stroke-dasharray" in k["svg"]  # unbekannt gestrichelt
+    bilder = re.findall(r'src="(https://tile\.openstreetmap\.org/(\d+)/(\d+)/(\d+)\.png)"', k["bilder"])
+    assert 1 <= len(bilder) <= gebietskarte.MAX_KACHELN
+    assert 'loading="lazy"' in k["bilder"]
+    assert k["attribution"] == "© OpenStreetMap-Mitwirkende"
+
+
+@pytest.mark.req("B17", ak=[16])
+def test_karte_ohne_fremdserver_und_ohne_verlauf():
+    k = gebietskarte.baue(G, STRECKEN, {**KACHELN, "fremd": False}, {1: 1, 2: 2}, "#/gebiet/testtal")
+    assert k["bilder"] == "" and not k["mit_kacheln"] and k["attribution"] is None and k["svg"]
+    assert gebietskarte.baue(G, {}, KACHELN, {}, "#") is None
+    assert gebietskarte.baue({"name": "x", "loipen": [{"id": 1, "status": "offen"}]}, {"1": [[47, 12]]}, KACHELN, {}, "#") is None
+
+
+@pytest.mark.req("B17", ak=[16])
+def test_karte_kleine_runde_bleibt_ueber_zwei_kilometer_breit():
+    kurz = {"1": [[47.0, 12.0], [47.0005, 12.0005]]}
+    k = gebietskarte.baue(G, kurz, KACHELN, {1: 1}, "#")
+    assert k["bilder"].count("<img") <= gebietskarte.MAX_KACHELN
+    assert "2 km" in k["svg"] or "1 km" in k["svg"] or "0,5 km" in k["svg"]
+
+
+@pytest.fixture
+def seite(session, tmp_path):
+    lade_alle_fixtures(session, JETZT)
+    def bau(kacheln=None):
+        ziel = tmp_path / ("a" if kacheln is None else "b")
+        generator.erzeuge(session, ziel, JETZT, oeffentlich=True, basis_url="https://loipen-blick.de", kacheln=kacheln)
+        return (ziel / "bayrischzell" / "index.html").read_text(encoding="utf-8")
+    return bau
+
+
+@pytest.mark.req("B17", ak=[16])
+def test_gebietsseite_hat_karte_ohne_javascript_und_nummern_in_der_liste(seite):
+    h = seite()
+    assert '<figure class="gk">' in h and "<script src" not in h
+    assert "https://tile.openstreetmap.org/" in h
+    assert re.search(r'<span class="n"><span class="z">1</span>', h)
+    assert "img-src 'self' data: https://tile.openstreetmap.org" in h  # CSP erlaubt die Kacheln
+    assert "Größer in der Live-Ansicht" in h
+
+
+@pytest.mark.req("B17", ak=[16])
+def test_gebietsseite_ohne_fremdkacheln_laedt_nichts_von_fremden_servern(seite):
+    h = seite({"url": KACHELN["url"], "attribution": "x", "fremd": False})
+    assert '<figure class="gk">' in h and "tile.openstreetmap.org" not in h
