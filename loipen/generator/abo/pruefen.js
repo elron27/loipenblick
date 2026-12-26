@@ -224,7 +224,7 @@
     var a = ansicht();
     raus.hidden = bereiche.hidden = false;
     [].forEach.call(bereiche.children, function (l) { if (l.hash === "#" + a) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); });
-    if (a === "besucher") view.replaceChildren.apply(view, besucherTeil());
+    if (a === "besucher") view.replaceChildren.apply(view, besucherTeil().filter(Boolean));
     else if (a === "push") view.replaceChildren.apply(view, pushTeil());
     else zeichneMeldungen();
   }
@@ -311,7 +311,7 @@
       }), "verlauf")]),
       el("div", {class: "listen"}, [
         el("section", {}, [el("h2", {}, "Tage"), z.tage.length ? tabelle(["Tag", "Besucher", "Aufrufe", ""], z.tage.slice().reverse().map(function (t) {
-          return [t[0].slice(8) + "." + t[0].slice(5, 7) + ".", n(t[1]), n(t[2]), balken(t[1], max)];
+          return [t[0].slice(8) + "." + t[0].slice(5, 7) + "." + (zr === "gesamt" ? t[0].slice(0, 4) : ""), n(t[1]), n(t[2]), balken(t[1], max)];
         }), "tage") : el("p", {class: "fine"}, "Es wurde noch nichts gezählt (" + namen[zr] + ").")]),
         rangliste("Woher sie kommen (" + namen[zr] + ")", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
         rangliste("Gebiete", z.listen.gebiete, "Aufrufe"), rangliste("Loipen", z.listen.loipen, "Aufrufe"), rangliste("Seiten", z.listen.seiten, "Aufrufe")]),
