@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 from markupsafe import Markup
 
 from loipen.details import MERKMALE
-from loipen.generator import ansicht, ohnestatus
+from loipen.generator import ansicht, gebietskarte, ohnestatus
 from loipen.generator.entstehung import baue_entstehung
 from loipen.generator.themen import DIENST, baue_themen
 
@@ -404,9 +404,9 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                     "g": g, "region": region, "land": LAND.get(region["land"], region["land"]),
                     "satz": _gebiet_satz(g, region), "offen": offen, "gezaehlt": gezaehlt, "app": f"#/gebiet/{g['slug']}",
                     "stand": _datum(max(staende)) if staende else None,
-                    "loipen": [{"l": l, "pfad": l_pfad[l["id"]], "wort": _wort(l),
+                    "loipen": [{"l": l, "pfad": l_pfad[l["id"]], "wort": _wort(l), "nr": i,
                                 "technik": TECHNIK.get(l.get("technik")), "km": _zahl(l.get("laenge_km"))}
-                               for l in loipen],
+                               for i, l in enumerate(loipen, 1)],
                     "nachbarn": [{"name": alle_gebiete[n]["name"], "pfad": g_pfad[n]} for n in g.get("nachbarn") or []
                                  if n in alle_gebiete and alle_gebiete[n]["loipen"]],
                     "quellen": quellen,
@@ -414,6 +414,10 @@ def baue_seiten(daten: dict, basis: str | None, texte: dict | None = None,
                     "themen": [{"name": t["name"], "pfad": t["pfad"]} for t in themen.values()
                                if g["slug"] in t["gebiete"]],
                     "gebuehr": {**(g.get("loipengebuehr") or {}), "paesse": ansicht.gebuehr_info(g)["paesse"]},
+                    # B17 AK 16: Karte mit den Strecken des Gebiets; die Nummer steht auch vor dem Namen in der Liste
+                    "karte": gebietskarte.baue(g, (daten.get("strecken") or {}).get(region["slug"]) or {},
+                                               (daten.get("index") or {}).get("kacheln"),
+                                               {l["id"]: i for i, l in enumerate(loipen, 1)}, f"#/gebiet/{g['slug']}"),
                 },
                 "jsonld": [x for x in (
                     _krumen(basis, [("Loipenblick", ""), ("Alle Gebiete", "gebiete/"), (g["name"], gp)]),

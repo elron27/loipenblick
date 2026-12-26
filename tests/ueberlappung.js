@@ -65,7 +65,7 @@
   const kaesten = [];
   for (const e of document.body.querySelectorAll("*")) {
     if (e.closest("svg") && e.tagName !== "svg" || e.closest(AUSNAHME) || !(gemalt(e) || /^(INPUT|SELECT|TEXTAREA|BUTTON|svg|IMG)$/.test(e.tagName)) || !sichtbar(e)) continue;
-    if (e.matches(".himmel, .sky svg, .mapw, .minimap, .mapw #map, .sz > picture > img, .kach a > img, .bk > i")) continue;  // Zeichnungen, die absichtlich hinter Text liegen
+    if (e.matches(".himmel, .sky svg, .mapw, .minimap, .mapw #map, .sz > picture > img, .kach a > img, .bk > i, .gk-bild > img")) continue;  // Zeichnungen, die absichtlich hinter Text liegen
     const {f} = beschnitten(kasten(e.getBoundingClientRect()), e);
     if (f.r - f.l > 3 && f.b - f.t > 3) kaesten.push({e, f, eb: ebene(e)});
   }
