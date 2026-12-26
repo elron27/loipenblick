@@ -639,7 +639,7 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 /* Gebietskarte (B17 AK 16): Kacheln als Bilder, Strecken als SVG darueber, ohne JavaScript */
 .gk{margin:16px 0 8px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--glass)}
 .gk-bild{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#dcebf5,#f4f9fc);overflow:hidden}
-.gk-bild img{position:absolute;display:block;max-width:none;filter:saturate(.55) contrast(.95)}
+.gk-bild img{position:absolute;pointer-events:none;display:block;max-width:none;filter:saturate(.55) contrast(.95)}
 .gk-bild::after{content:"";position:absolute;inset:0;background:#eaf3f9;opacity:.22;pointer-events:none}
 .gk-bild svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .gk figcaption{padding:10px 16px 12px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}

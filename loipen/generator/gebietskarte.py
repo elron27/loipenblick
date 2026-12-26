@@ -13,6 +13,7 @@ FARBE = {"offen": "#1f9d5f", "eingeschraenkt": "#e0a21c", "geschlossen": "#7f98a
 NAME = {"offen": "offen", "eingeschraenkt": "eingeschränkt", "geschlossen": "zu", "unbekannt": "unbekannt"}
 RAND = 1.14  # Luft um die Strecken
 MIN_KACHELN = 1.2  # kleinste Breite in Kacheln der Stufe 14 (ca. 2 km)
+ABSTAND = 32  # kleinster Abstand zweier Nummern und Parkplatz-Zeichen in SVG-Pixeln
 MAX_KACHELN = 20  # so viele Kacheln laden wir hoechstens je Karte
 
 
@@ -96,17 +97,30 @@ def baue(g: dict, strecken: dict, kacheln: dict | None, nummern: dict[int, int],
                        f'<path d="{d}" fill="none" stroke="{FARBE[st]}" stroke-width="5" stroke-linecap="round" '
                        f'stroke-linejoin="round"{strich}/>')
             if ln is langste and nummern.get(l["id"]):
-                marken.append((nummern[l["id"]], p[len(p) // 2], FARBE[st]))
-    for n, (x, y), c in marken:
+                marken.append((nummern[l["id"]], p, FARBE[st]))
+    # Parkplaetze und Massstab belegen ihren Platz, Nummern weichen aus (U60: nichts liegt uebereinander)
+    belegt = []
+    for _, la, lo in parken:  # Parkplaetze dicht beieinander zeigen nur ein P
+        x, y = _zeichen(x0, y0, bw, bh, la, lo)
+        if 0 < x < W and 0 < y < H and all(math.hypot(x - bx, y - by) >= ABSTAND for bx, by in belegt):
+            belegt.append((x, y))
+    parkpunkte = list(belegt)
+    belegt += [(60, H - 40), (130, H - 40)]
+    gesetzt = []
+    for n, p, c in marken:
+        for bruch in (.5, .35, .65, .2, .8, .1, .9):
+            x, y = p[min(len(p) - 1, int(len(p) * bruch))]
+            if all(math.hypot(x - bx, y - by) >= ABSTAND for bx, by in belegt + [(a, b) for _, (a, b), _ in gesetzt]) \
+                    and 20 < x < W - 20 and 20 < y < H - 20:
+                gesetzt.append((n, (x, y), c))
+                break
+    for n, (x, y), c in gesetzt:
         svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="#0b2231"/><circle cx="{x:.0f}" cy="{y:.0f}" r="12" fill="{c}"/>'
                    f'<text x="{x:.0f}" y="{y + 5:.0f}" text-anchor="middle" font-size="15" font-weight="800" fill="#06111a">{n}</text>')
-    hat_parken = False
-    for name, lat, lon in parken:
-        x, y = _zeichen(x0, y0, bw, bh, lat, lon)
-        if 0 < x < W and 0 < y < H:
-            hat_parken = True
-            svg.append(f'<rect x="{x - 13:.0f}" y="{y - 13:.0f}" width="26" height="26" rx="7" fill="#0a6fa5" stroke="#fff" stroke-width="2.5"/>'
-                       f'<text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">P</text>')
+    hat_parken = bool(parkpunkte)
+    for x, y in parkpunkte:
+        svg.append(f'<rect x="{x - 13:.0f}" y="{y - 13:.0f}" width="26" height="26" rx="7" fill="#0a6fa5" stroke="#fff" stroke-width="2.5"/>'
+                   f'<text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">P</text>')
     laenge, text = _massstab(bw, lat_mitte)
     svg.append(f'<g transform="translate(36,{H - 40})"><path d="M0,0 V10 H{laenge:.0f} V0" fill="none" stroke="#0b2231" stroke-width="3"/>'
                f'<text x="0" y="-8" font-size="18" font-weight="700" fill="#0b2231" stroke="#fff" stroke-width="4" paint-order="stroke">{text}</text></g>')

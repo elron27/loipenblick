@@ -49,6 +49,19 @@ def test_karte_kleine_runde_bleibt_ueber_zwei_kilometer_breit():
     assert "2 km" in k["svg"] or "1 km" in k["svg"] or "0,5 km" in k["svg"]
 
 
+@pytest.mark.req("B17", ak=[16])
+def test_karte_nummern_und_parkplaetze_liegen_nicht_uebereinander():
+    viele = {"name": "Viel", "parkplaetze": [{"name": f"P{i}", "lat": 47.0 + i * 1e-5, "lon": 12.0} for i in range(5)],
+             "loipen": [{"id": i, "status": "offen"} for i in range(1, 41)]}
+    st = {str(i): [[47.0 + i * 1e-4, 12.0], [47.0 + i * 1e-4, 12.02]] for i in range(1, 41)}  # 40 dicht liegende Loipen
+    k = gebietskarte.baue(viele, st, KACHELN, {i: i for i in range(1, 41)}, "#")
+    punkte = [(float(a), float(b)) for a, b in re.findall(r'<circle cx="(\d+)" cy="(\d+)" r="14"', k["svg"])]
+    punkte += [(float(a) + 13, float(b) + 13) for a, b in re.findall(r'<rect x="(-?\d+)" y="(-?\d+)" width="26"', k["svg"])]
+    assert punkte and k["svg"].count(">P</text>") == 1
+    for i, (x, y) in enumerate(punkte):
+        assert all(((x - a) ** 2 + (y - b) ** 2) ** .5 >= gebietskarte.ABSTAND - 1 for a, b in punkte[i + 1:])
+
+
 @pytest.fixture
 def seite(session, tmp_path):
     lade_alle_fixtures(session, JETZT)
