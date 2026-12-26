@@ -69,7 +69,10 @@ class Webspace:
         return self.clients[von]
 
     def melden(self, von="127.0.0.1", **daten):
-        return self.client(von).post("/abo/meldung.php", data={**GUT, **daten}, headers=JSON)
+        data = {**GUT, **daten}
+        for k in [k for k, v in data.items() if isinstance(v, list)]:  # Mehrfachauswahl wie im Formular: spur[]=a&spur[]=b
+            data[k + "[]"] = data.pop(k)
+        return self.client(von).post("/abo/meldung.php", data=data, headers=JSON)
 
     def liste(self, ziel="l:1", von="127.0.0.1"):
         return self.client(von).get("/abo/meldungen.php", params={"ziel": ziel})
@@ -165,6 +168,36 @@ def test_m2_gueltige_meldung_wird_gespeichert_und_sofort_geliefert(ws):
     assert len(m["id"]) == 16 and "a" not in m and "127.0.0.1" not in json.dumps(m)
     liste = ws.liste().json()["meldungen"]
     assert [x["id"] for x in liste] == [m["id"]]
+
+
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.req("M2", ak=1)
+def test_m1_mehrfachauswahl_wird_in_fester_reihenfolge_gespeichert(ws):
+    r = ws.melden(spur=["keine", "frisch"], schnee=["eisig", "griffig", "eisig"])  # doppelt zaehlt einmal
+    assert r.status_code == 200, r.text
+    assert (r.json()["meldung"]["spur"], r.json()["meldung"]["schnee"]) == ("frisch,keine", "griffig,eisig")
+    assert (ws.daten()[0]["spur"], ws.daten()[0]["schnee"]) == ("frisch,keine", "griffig,eisig")
+    eintrag = ws.export()[0]
+    assert (eintrag["spur"], eintrag["schnee"]) == ("frisch,keine", "griffig,eisig")
+    assert ws.liste().json()["meldungen"][0]["schnee"] == "griffig,eisig"
+    # Push: Klartext mit " + " dazwischen, "gespurt, älter" enthaelt selbst ein Komma
+    assert "frisch gespurt + nicht gespurt, griffig + eisig" in ws.ntfy[-1]["text"]
+
+
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.parametrize("feld,wert", [("spur", []), ("schnee", []), ("spur", ["frisch", "super"]),
+                                       ("schnee", ["griffig", "toll"]), ("spur", ["frisch", ""])])
+def test_m1_mehrfachauswahl_leer_oder_mit_unbekanntem_abgelehnt(ws, feld, wert):
+    r = ws.melden(**{feld: wert}) if wert else ws.client().post(
+        "/abo/meldung.php", data={**{k: v for k, v in GUT.items() if k != feld}}, headers=JSON)
+    assert r.status_code == 400
+    assert not (ws.wurzel / "abo" / "daten" / "langlauf_meldungen.php").exists()
+
+
+@pytest.mark.req("M1", ak=7)
+def test_m1_aeltere_einzelwerte_bleiben_gueltig(ws):
+    r = ws.melden(spur="aelter", schnee="steine")  # ein Wert als Text wie vor der Mehrfachauswahl
+    assert r.status_code == 200 and r.json()["meldung"]["spur"] == "aelter"
 
 
 @pytest.mark.req("M2", ak=1)

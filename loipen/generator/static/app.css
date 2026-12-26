@@ -426,6 +426,9 @@ details.mehr summary .n{font-weight:700}details.mehr summary .d{float:right;colo
 .lm-seg input,.lm-kach input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .lm-seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:var(--glass);font-weight:600;font-size:15px}
 .lm-seg input:checked+span{background:var(--cy);color:var(--cy-ink);border-color:var(--cy)}
+.lm-multi legend small{font-weight:500}
+.lm-seg.lm-multi input:checked+span::before{content:"\2713";margin-right:6px;font-weight:800}
+.lm-kach.lm-multi label:has(input:checked) span::before{content:"\2713\00a0";font-weight:800}
 .lm-seg input:focus-visible+span,.lm-kach label:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:2px}
 .lm-kach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lm-kach legend{grid-column:1/-1}

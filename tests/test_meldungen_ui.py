@@ -112,7 +112,7 @@ def test_m3_ohne_meldung_nur_der_knopf(browser, webspace):
     ctx.close()
 
 
-@pytest.mark.req("M1", ak=[1, 2, 3, 4])
+@pytest.mark.req("M1", ak=[1, 2, 3, 4, 7])
 @pytest.mark.req("M3", ak=[1, 3])
 @pytest.mark.req("M4", ak=1)
 def test_m1_melden_am_handy_und_sofort_sichtbar(browser, webspace):
@@ -124,8 +124,8 @@ def test_m1_melden_am_handy_und_sofort_sichtbar(browser, webspace):
     form = page.locator("#lm-melden form")
     # M1 AK 1: drei Pflichtauswahlen mit festen Knoepfen
     assert form.locator("input[name=wann]").count() == 3
-    assert form.locator("input[name=spur]").count() == 3
-    assert form.locator("input[name=schnee]").count() == 6
+    assert form.locator("input[name='spur[]']").count() == 3
+    assert form.locator("input[name='schnee[]']").count() == 6
     # M1 AK 3: weder Name noch Mail noch Foto, Verweis auf Regeln und Datenschutz
     assert form.locator("input[type=email], input[type=file], input[name=name]").count() == 0
     assert form.locator("a[href='hinweise.html#regeln-meldungen']").count() == 1  # beim Haekchen
@@ -138,6 +138,11 @@ def test_m1_melden_am_handy_und_sofort_sichtbar(browser, webspace):
     page.click("#lm-melden .lm-seg label:has(input[value=jetzt])")
     page.click("#lm-melden .lm-seg label:has(input[value=frisch])")
     page.click("#lm-melden .lm-kach label:has(input[value=griffig])")
+    # M1 AK 7: Mehrfachauswahl, hier zwei Schneearten und zwei Spuren
+    page.click("#lm-melden .lm-kach label:has(input[value=eisig])")
+    page.click("#lm-melden .lm-seg label:has(input[value=keine])")
+    assert form.locator("input[name='spur[]']:checked").count() == 2
+    assert form.locator("input[name='schnee[]']:checked").count() == 2
     # M1 AK 6: ohne Haekchen geht das Formular nicht hinaus
     assert "Ich halte die Regeln ein." in form.locator(".lm-regeln").inner_text()
     page.click("#lm-melden button[type=submit]")
@@ -160,6 +165,10 @@ def test_m1_melden_am_handy_und_sofort_sichtbar(browser, webspace):
     assert tx.inner_text() == "Klassisch top <b>fett</b>"
     assert tx.locator("b").count() == 0
     assert "vor 0 Min." in page.inner_text("#lm-liste .lm-uhr")
+    # M1 AK 7: jede Auswahl steht als eigenes Schild in der Meldung, auch in der Zeile der eingeklappten Liste
+    tags = page.locator("#lm-liste li .lm-tag").all_inner_texts()
+    assert [t.strip() for t in tags[:4]] == ["frisch gespurt", "nicht gespurt", "griffig", "eisig"]
+    assert "frisch gespurt + nicht gespurt, griffig + eisig" in page.inner_text("#lm-liste .lm-kurz")
     # M4 AK 1: der Status bleibt der der Quelle
     assert page.inner_text(".st") == status_vorher
     page.locator("#lm-liste").scroll_into_view_if_needed()
@@ -296,4 +305,25 @@ def test_m12_weg_aus_der_app_zum_betreiber_bereich(browser, webspace):
     page.click("a.logo")
     page.locator("#betreiber a").wait_for()
     assert page.locator("#betreiber-zeile").is_hidden()
+    ctx.close()
+
+
+@pytest.mark.req("M1", ak=7)
+def test_m1_mehrfachauswahl_pflicht_mindestens_eine(browser, webspace):
+    meldungen_setzen(webspace["site"], [])
+    ctx, page = neue_seite(browser, 390, 844, handy=True)
+    oeffnen(page, f"{webspace['url']}/#/loipe/{webspace['loipe']}")
+    page.click("#lm-melden summary")
+    form = page.locator("#lm-melden form")
+    page.click("#lm-melden .lm-seg label:has(input[value=jetzt])")
+    page.check("#lm-melden input[name=regeln]")
+    assert form.evaluate("f => f.checkValidity()") is False  # weder Spur noch Schnee gewaehlt
+    page.click("#lm-melden .lm-seg label:has(input[value=frisch])")
+    assert form.evaluate("f => f.checkValidity()") is False  # Schnee fehlt noch
+    page.click("#lm-melden .lm-kach label:has(input[value=pulvrig])")
+    assert form.evaluate("f => f.checkValidity()") is True
+    page.click("#lm-melden .lm-kach label:has(input[value=pulvrig])")  # wieder abwaehlen: wieder Pflicht
+    assert form.evaluate("f => f.checkValidity()") is False
+    assert page.locator("#lm-melden legend small").all_inner_texts() == ["(mehrere möglich)", "(mehrere möglich)"]
+    assert page.fehler == []
     ctx.close()

@@ -93,6 +93,14 @@ def test_m11_passwort_raten_wird_gebremst(ws):
 
 # ---------- Liste ----------
 
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.req("M11", ak=2)
+def test_m11_uebersicht_zeigt_mehrfachauswahl_ausgeschrieben(ws):
+    ws.melden(spur=["frisch", "keine"], schnee=["griffig", "eisig"])
+    m = next(x for x in liste(ws, token(ws))["meldungen"] if x["sorte"] == "langlauf")
+    assert (m["spur"], m["schnee"]) == ("frisch gespurt + nicht gespurt", "griffig + eisig")
+
+
 @pytest.mark.req("M11", ak=2)
 def test_m11_liste_zeigt_beide_arten_ohne_anschluss_und_adresse(ws):
     ws.melden(text="", von="127.0.0.2", technik="skating")

@@ -152,8 +152,8 @@ function pruefen_eintrag(string $sorte, array $m): array
         return $e + ['was' => angabe_text($m), 'ort' => $m['ort_name'], 'mal' => $m['mal']];
     }
     return $e + [
-        'wann' => MELDUNG_WANN[$m['wann']] ?? '', 'spur' => MELDUNG_SPUR[$m['spur']] ?? '',
-        'schnee' => MELDUNG_SCHNEE[$m['schnee']] ?? '', 'technik' => MELDUNG_TECHNIK[$m['technik'] ?? ''] ?? '',
+        'wann' => MELDUNG_WANN[$m['wann']] ?? '', 'spur' => meldung_woerter((string)$m['spur'], MELDUNG_SPUR, ' + '),
+        'schnee' => meldung_woerter((string)$m['schnee'], MELDUNG_SCHNEE, ' + '), 'technik' => MELDUNG_TECHNIK[$m['technik'] ?? ''] ?? '',
         'sichtbar' => meldung_sichtbar($m), 'text_wartet' => ($m['text'] ?? '') !== '' && !meldung_text_frei($m) && empty($m['zu']),
         'gruende' => array_values(array_map(fn($g) => MELDUNG_GRUENDE[$g] ?? 'Sonstiges', $m['gruende'] ?? [])),
     ];

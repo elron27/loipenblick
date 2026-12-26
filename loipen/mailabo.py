@@ -207,17 +207,29 @@ def _angabe_gueltig(e: dict) -> bool:
     return _ziel_gueltig(e) and angaben.gueltig(e.get("feld"), e.get("wert"), e.get("ort"))
 
 
+def langlauf_werte(wert: object, erlaubt: dict[str, str]) -> list[str] | None:
+    """Spur und Schnee sind eine Mehrfachauswahl (M1 AK 7), kommagetrennt: "frisch,keine". Eine Auswahl aus
+    aelteren Meldungen gilt weiter. None bei Leerem, Doppeltem oder Unbekanntem."""
+    if not isinstance(wert, str):
+        return None
+    teile = wert.split(",")
+    if not teile or len(set(teile)) != len(teile) or any(t not in erlaubt for t in teile):
+        return None
+    return teile
+
+
 def _langlauf_gueltig(e: dict) -> bool:
     return (
         _ziel_gueltig(e)
-        and all(e.get(k) in werte for k, werte in LANGLAUF_WERTE.items())
+        and e.get("wann") in LANGLAUF_WERTE["wann"]
+        and all(langlauf_werte(e.get(k), LANGLAUF_WERTE[k]) for k in ("spur", "schnee"))
     )
 
 
 def langlauf_als_push(m: dict) -> tuple[str, str]:
     """M5 AK 4: Meldung, deren Sofort-Push vom Webspace scheiterte, mit dem Loeschlink (ohne Text)."""
     name = str(m.get("name") or m.get("ziel") or "?")[:200]
-    w = {k: LANGLAUF_WERTE[k].get(str(m.get(k)), "?") for k in LANGLAUF_WERTE}
+    w = {k: " + ".join(LANGLAUF_WERTE[k].get(t, "?") for t in str(m.get(k)).split(",")) for k in LANGLAUF_WERTE}
     zeilen = [f"{name}: {w['spur']}, {w['schnee']} ({w['wann']})"]
     if m.get("mit_text"):
         zeilen.append("Mit Text, siehe Seite.")
