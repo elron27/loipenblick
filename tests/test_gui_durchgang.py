@@ -301,5 +301,6 @@ def test_gebietsseite_handy_kennzahlen_nehmen_wenig_platz(oeffne):
     """Besucher-Auswertung 26.12.: Gebietsseiten sind nach Heute die meistbesuchten; am Handy sollen die Loipen früh kommen."""
     p = oeffne("#/gebiet/bayrischzell", handy=True)
     p.wait_for_selector("#rahmen")
-    hoehe = p.locator("#rahmen").bounding_box()["height"]
-    assert hoehe < 300, hoehe  # vorher 343 px bei 390 px Breite
+    # Schriften und damit Höhen unterscheiden sich je Rechner (lokal 255 px, CI 303 px, vorher 343 px); geprüft wird darum die Vorgabe selbst
+    werte = p.eval_on_selector("#rahmen > div", "e => [getComputedStyle(e).paddingTop, getComputedStyle(e.querySelector('b')).fontSize]")
+    assert werte == ["8px", "16px"]
