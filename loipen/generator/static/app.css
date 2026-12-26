@@ -649,3 +649,6 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 .sliste .z{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;margin-right:9px;flex:none;vertical-align:middle}
 .sliste .n:has(.z){display:flex;align-items:center}
 @media(min-width:1400px){.gk{max-width:1100px}}
+/* Besucher-Auswertung 26.12.: Gebietsseiten sind nach Heute die meistbesuchten, fast alle am Handy. Die Kennzahlen nehmen dort
+   weniger Platz, damit die Loipen früher auf dem Bildschirm stehen. */
+@media(max-width:700px){.kv#rahmen{gap:8px;margin:10px 0}.kv#rahmen>div{padding:8px 12px}.kv#rahmen small{font-size:11px}.kv#rahmen b{font-size:16px;line-height:1.25}.kv#rahmen .fine{margin-top:0}}

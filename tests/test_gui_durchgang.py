@@ -294,3 +294,12 @@ def test_gebuehr_details_kleben_nicht_am_wert(oeffne):
         waagrecht, senkrecht = p.evaluate("""() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#gebuehr b'));
           const w = r.getBoundingClientRect(), d = document.querySelector('#gebuehr .gtog').getBoundingClientRect(); return [d.left - w.right, d.top - w.bottom]; }""")
         assert waagrecht >= 8 or senkrecht >= -1, breite  # daneben mit Abstand oder in eigener Zeile
+
+
+@pytest.mark.req("U6")
+def test_gebietsseite_handy_kennzahlen_nehmen_wenig_platz(oeffne):
+    """Besucher-Auswertung 26.12.: Gebietsseiten sind nach Heute die meistbesuchten; am Handy sollen die Loipen früh kommen."""
+    p = oeffne("#/gebiet/bayrischzell", handy=True)
+    p.wait_for_selector("#rahmen")
+    hoehe = p.locator("#rahmen").bounding_box()["height"]
+    assert hoehe < 300, hoehe  # vorher 343 px bei 390 px Breite
