@@ -2306,6 +2306,8 @@ var installAngebot = null;
 function alsApp() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
 function istIos() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
 var TEILEN = '<svg class="teilen" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+/* Besucher-Auswertung 26.12.: Die meisten kommen vom Handy und zum ersten Mal; der Hinweis steht darum unter der Heute-Ansicht
+   und nicht davor, sonst fuellt er den ersten Bildschirm. Ueber den Knopf in der Fusszeile (ausKnopf) steht er oben. */
 function installHinweis(ausKnopf) {
   if (alsApp()) return "";
   if (!ausKnopf && (speicher("app_hinweis_aus") || 0) > Date.now()) return "";
@@ -2326,7 +2328,7 @@ function installBinden() {
   var zeigeKnopf = function () { if (fk) fk.hidden = alsApp() || !(installAngebot || istIos()); };
   window.addEventListener("beforeinstallprompt", function (ev) {
     ev.preventDefault(); installAngebot = ev; zeigeKnopf();
-    if (!document.getElementById("app-hinweis") && (pfad(location.hash) || "/") === "/") { var h = installHinweis(false); if (h) view.insertAdjacentHTML("afterbegin", h); }
+    if (!document.getElementById("app-hinweis") && (pfad(location.hash) || "/") === "/") { var h = installHinweis(false); if (h) view.insertAdjacentHTML("beforeend", h); }
   });
   window.addEventListener("appinstalled", function () { installAngebot = null; zeigeKnopf(); var h = document.getElementById("app-hinweis"); if (h) h.remove(); });
   if (fk) fk.addEventListener("click", function () {
@@ -2510,7 +2512,7 @@ function route(still) {
     else if (p.indexOf("/loipe/") === 0) seiteLoipe(entschluesseln(p.slice(7)));
     else seiteHeute(q);
   } catch (e) { ansichtFehler(e); }
-  if (p === "/" && (installAngebot || istIos()) && !alsApp() && !document.getElementById("app-hinweis")) { var ih = installHinweis(false); if (ih) view.insertAdjacentHTML("afterbegin", ih); }
+  if (p === "/" && (installAngebot || istIos()) && !alsApp() && !document.getElementById("app-hinweis")) { var ih = installHinweis(false); if (ih) view.insertAdjacentHTML("beforeend", ih); }
   /* Wechsel zu einer anderen Ansicht (auch zur Loipenansicht) beginnt oben, damit man die Daten sieht;
      nur ein erneutes Zeichnen derselben Loipe oder Karte behaelt die Position. */
   var neueLoipe = p.indexOf("/loipe/") === 0 && p !== letzterPfad;

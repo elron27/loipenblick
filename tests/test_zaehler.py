@@ -372,3 +372,18 @@ def test_b13_misslungenes_schreiben_laesst_den_alten_stand(tmp_path):
     aus = php(o, "try { z_schreibe(z_datenordner() . '/fehlt/heute.php', ['x' => 1]); echo 'ja'; } "
                  "catch (RuntimeException $e) { echo 'nein'; }")
     assert aus == "nein" and (o / "daten" / "heute.php").read_bytes() == vorher
+
+
+@ohne_php
+@pytest.mark.req("B13", ak=9)
+def test_b13_rangliste_fasst_gleiche_namen_und_unbekannte_loipen_zusammen(tmp_path):
+    ordner = zaehler_ordner(tmp_path)
+    ziele = {"gebiete": {"holzkirchen": "Holzkirchen", "osm-holzkirchen": "Holzkirchen", "kreuth": "Kreuth"},
+             "loipen": {"1": ["Ringseeloipe", "kreuth"]}}
+    (ordner / "ziele.php").write_text(php_json(ziele))
+    code = ("echo json_encode(["
+            "z_gruppiert('gebiete', ['holzkirchen' => 10, 'osm-holzkirchen' => 4, 'kreuth' => 12], ['holzkirchen' => [100, 5], 'osm-holzkirchen' => [20, 2]]), "
+            "z_gruppiert('loipen', ['1' => 3, '1598' => 5, '77' => 2])]);")
+    gebiete, loipen = json.loads(php(ordner, code))
+    assert list(gebiete) == ["Holzkirchen", "Kreuth"] and gebiete["Holzkirchen"] == {"n": 14, "d": [120, 7]}
+    assert loipen == {"Loipe nicht mehr im Bestand": {"n": 7}, "Ringseeloipe (Kreuth)": {"n": 3}}

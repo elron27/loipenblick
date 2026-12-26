@@ -282,8 +282,9 @@ function besucher_monat(string $monat, string $zeitraum = 'monat', bool $alle = 
     $listen = [];
     foreach (['herkunft' => 15, 'geraete' => 10, 'gebiete' => 10, 'loipen' => 10, 'seiten' => 20] as $feld => $max) {
         $listen[$feld] = [];
-        foreach (array_slice($s[$feld], 0, $alle ? null : $max, true) as $k => $n) {
-            $listen[$feld][] = [z_name($feld, (string)$k), $n, ...(isset($s['dauer'][$feld]) ? [z_schnitt($s['dauer'][$feld][$k] ?? null)] : [])];
+        $g = z_gruppiert($feld, $s[$feld], $s['dauer'][$feld] ?? null);
+        foreach (array_slice($g, 0, $alle ? null : $max, true) as $name => $w) {
+            $listen[$feld][] = [(string)$name, $w['n'], ...(isset($s['dauer'][$feld]) ? [z_schnitt($w['d'] ?? null)] : [])];
         }
     }
     $heute = z_monat(substr(z_heute(), 0, 7))[z_heute()] ?? [];
