@@ -7,7 +7,7 @@
  *   POST aktion=anmelden&passwort=..                  -> {"ok", "token"}
  *   POST aktion=liste&token=..                        -> {"ok", "offen", "gesamt", "meldungen"}
  *   POST aktion=behalten|loeschen|zurueck&sorte&id&token -> {"ok", "meldung"}; behalten auch mit gesehen=<Beanstandungen>
- *   POST aktion=kurz|besucher&monat                   -> Zahlen fuer die App und den Besucherzaehler
+ *   POST aktion=kurz|besucher&monat&zeitraum=heute|gestern|7tage|monat (sonst monat) -> Zahlen fuer die App und den Besucherzaehler
  *   POST aktion=push|push_an|push_aus|push_test|push_ntfy -> Push an dieses Geraet (url, p, a) bzw. ueber ntfy (an=0|1)
  *
  * Das Token steht im POST-Rumpf, nicht in einem Cookie: Eine fremde Seite kann so nichts ausloesen.
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!besucher_da()) {
             meldung_json(404, ['ok' => false, 'text' => 'Der Besucherzähler ist auf dieser Seite nicht eingeschaltet.']);
         }
-        meldung_json(200, ['ok' => true] + besucher_monat((string)($_POST['monat'] ?? '')));
+        meldung_json(200, ['ok' => true] + besucher_monat((string)($_POST['monat'] ?? ''), (string)($_POST['zeitraum'] ?? 'monat'), ($_POST['alle'] ?? '') === '1'));
     }
     if (str_starts_with($aktion, 'push')) {
         pruefen_push($aktion);

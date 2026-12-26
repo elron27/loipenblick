@@ -138,6 +138,23 @@ def test_m12_besucherzahlen_mit_derselben_anmeldung(ws, monkeypatch):
     assert post(ws, aktion="besucher", token=t, monat="../x").json()["monat"] == heute[:7]
 
 
+@pytest.mark.req("M12", ak=[6])
+def test_m12_zeitraum_heute_gestern_7_tage(ws, monkeypatch):
+    monkeypatch.setenv("TZ", "Europe/Berlin")
+    time.tzset()
+    t = token(ws)
+    heute = zaehler_dazu(ws)
+    ws.melden()
+    d = post(ws, aktion="besucher", token=t, zeitraum="heute").json()
+    assert d["zeitraum"] == "heute" and d["tage"] == [[heute, 40, 1200]] and d["listen"]["herkunft"][0] == ["Google", 20]
+    g = post(ws, aktion="besucher", token=t, zeitraum="gestern").json()
+    assert g["zeitraum"] == "gestern" and g["tage"] == [] and g["listen"]["herkunft"] == [] and g["heute"] == [40, 1200]
+    w = post(ws, aktion="besucher", token=t, zeitraum="7tage").json()
+    assert w["zeitraum"] == "7tage" and w["besucher"] == 40
+    assert post(ws, aktion="besucher", token=t, zeitraum="x").json()["zeitraum"] == "monat"
+    assert len(post(ws, aktion="besucher", token=t, alle="1").json()["listen"]["loipen"]) == 2
+
+
 # ---------- M13: Push ----------
 
 @pytest.mark.req("M13", ak=[1, 2, 3])
@@ -373,7 +390,7 @@ def test_m13_gesperrte_mitteilungen_werden_erklaert(browser, ws):
     ctx.close()
 
 
-@pytest.mark.req("M12", ak=[2, 3])
+@pytest.mark.req("M12", ak=[2, 3, 7])
 def test_m12_besucher_im_browser(browser, ws):
     app_dazu(ws)
     zaehler_dazu(ws)
@@ -389,9 +406,18 @@ def test_m12_besucher_im_browser(browser, ws):
         assert "1:00 min" in page.inner_text("#summen")
         zeile = page.locator(".listen tr", has_text="Ringseeloipe")
         assert zeile.locator("td").all_inner_texts()[1:] == ["480", "1:45 min"]
+        assert page.get_attribute("#zr-heute", "aria-pressed") == "true" and page.locator("#monat").count() == 0  # Standard: heute
+        page.click("#zr-gestern")
+        page.wait_for_selector("#zr-gestern[aria-pressed=true]")
+        assert "Noch nichts gezählt" in page.inner_text(".listen") and "gestern" in page.inner_text(".listen")
+        page.click("#zr-monat")
         page.select_option("#monat", "2026-01")
         page.locator("#tage tbody tr >> nth=1").wait_for()
         assert "47" in page.inner_text("#summen") and "05.01." in page.inner_text("#tage")
+        with page.expect_download() as dl:
+            page.click("#export")
+        csv = open(dl.value.path(), encoding="utf-8-sig").read()
+        assert "Herkunft;Google;40" in csv and "Loipe;Ringseeloipe (Tegernsee);960;105" in csv and dl.value.suggested_filename.startswith("besucher-")
         page.click("#mitzaehlen")
         assert page.evaluate("localStorage.getItem('loipen_nicht_zaehlen')") is None
         page.keyboard.press("ArrowLeft")  # Tasten zum Loeschen gelten nur bei den Meldungen
