@@ -19,6 +19,8 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Mehrfachauswahl auf den ersten Wert kuerzen, sonst passt sie nicht in die alte Spaltenlaenge
+    op.execute("UPDATE langlauf_meldungen SET spur = split_part(spur, ',', 1), schnee = split_part(schnee, ',', 1)")
     with op.batch_alter_table("langlauf_meldungen") as b:
         b.alter_column("spur", existing_type=sa.String(40), type_=sa.String(12), existing_nullable=False)
         b.alter_column("schnee", existing_type=sa.String(64), type_=sa.String(12), existing_nullable=False)

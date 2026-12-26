@@ -19,7 +19,6 @@ const MELDUNG_SCHNEE = [
     'griffig' => 'griffig', 'pulvrig' => 'pulvrig', 'eisig' => 'eisig',
     'sulzig' => 'sulzig', 'abgefahren' => 'abgefahren', 'steine' => 'Steine/Erde',
 ];
-const MELDUNG_MEHRFACH_MAX = 6;  // Spur und Schnee: mehrere Werte moeglich (M1 AK 7), gespeichert kommagetrennt in fester Reihenfolge
 const MELDUNG_TECHNIK = ['klassisch' => 'klassisch', 'skating' => 'Skating', 'beides' => 'klassisch und Skating'];
 const MELDUNG_GRUENDE = [
     'falsch' => 'Stimmt nicht / Falschmeldung', 'person' => 'Nennt eine Person oder persönliche Daten',
