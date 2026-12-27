@@ -107,9 +107,9 @@ def test_p92_bis_p94_umgebaute_seite_gibt_warnung_und_keine_loipe(key):
 
 
 @pytest.mark.req("P92", ak=3)
-def test_p92_offen_ohne_stand_und_kilometer_bleibt_unbekannt():
+def test_p92_offen_ohne_stand_und_kilometer_bleibt_offen_mit_hinweis():
     ohne = eine("malosco", "Accessibili 5,5 km", "Accessibili")
-    assert ohne.status == OFFEN and wende_beleg_pflicht_an(ohne, JETZT) and ohne.status == FRAGLICH
+    assert ohne.status == OFFEN and wende_beleg_pflicht_an(ohne, JETZT) and ohne.status == OFFEN and ohne.hinweis
     mit = eine("malosco")
     assert not wende_beleg_pflicht_an(mit, JETZT) and mit.status == ENG
     bedretto = eine("bedretto")

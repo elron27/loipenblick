@@ -109,13 +109,13 @@ def hat_beleg(d: LoipenDaten, jetzt: datetime) -> bool:
 
 
 def wende_beleg_pflicht_an(d: LoipenDaten, jetzt: datetime) -> bool:
-    """Schutz gegen "gruen ohne Beleg" (Muensingen, 11.12.2026): Quellen mit config.offen_beleg == "pflicht" zeigen
-    "offen" nur mit Beleg, sonst "unbekannt". Der Wortlaut der Quelle bleibt in status_rohtext/hinweis."""
+    """Meldet der Betreiber "offen" ohne Zeitangabe (Quellen mit config.offen_beleg == "pflicht"), bleibt es "offen",
+    dazu steht der Hinweis, dass keine Zeit angegeben ist (Stefan 27.12.2026, Obertauern Weltcuploipe; vorher
+    "unbekannt", Muensingen 11.12.2026). Den Schutz gegen "gruen ohne Beleg" uebernimmt die Schnee- und
+    Wetterpruefung D19 (plausibel.gruende). Gibt True zurueck, wenn der Hinweis gesetzt wurde."""
     if d.status not in BEFAHRBAR or hat_beleg(d, jetzt):
         return False
     d.hinweis = d.hinweis or plausibel.OFFEN_OHNE_BELEG
-    d.status = Status.UNBEKANNT
-    d.status_klassisch = d.status_skating = None
     return True
 
 

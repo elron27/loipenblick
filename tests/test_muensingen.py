@@ -79,13 +79,13 @@ def test_p53_stand_der_quelle_wird_gelesen_und_nicht_als_aktuell_gewertet():
 
 
 @pytest.mark.req("P53", ak=4)
-def test_p53_offen_ohne_beleg_wird_unbekannt_mit_beleg_bleibt_offen():
+def test_p53_offen_ohne_beleg_bleibt_offen_mit_hinweis():
     assert quelle("muensingen")["config"]["offen_beleg"] == "pflicht"
     jetzt = datetime(2026, 12, 11, 9, tzinfo=timezone.utc)
     alt = LoipenDaten("a", "A", "u", "g", status=Status.OFFEN, quelle_aktualisiert_at=datetime(2025, 1, 7, tzinfo=timezone.utc))
-    assert wende_beleg_pflicht_an(alt, jetzt) and alt.status == Status.UNBEKANNT and "belegt es aber nicht" in alt.hinweis
+    assert wende_beleg_pflicht_an(alt, jetzt) and alt.status == Status.OFFEN and "keine Zeitangabe" in alt.hinweis
     ohne = LoipenDaten("b", "B", "u", "g", status=Status.OFFEN)
-    assert wende_beleg_pflicht_an(ohne, jetzt) and ohne.status == Status.UNBEKANNT
+    assert wende_beleg_pflicht_an(ohne, jetzt) and ohne.status == Status.OFFEN and ohne.hinweis
     frisch = LoipenDaten("c", "C", "u", "g", status=Status.OFFEN, quelle_aktualisiert_at=datetime(2026, 12, 10, tzinfo=timezone.utc))
     assert not wende_beleg_pflicht_an(frisch, jetzt) and frisch.status == Status.OFFEN
     schnee = LoipenDaten("d", "D", "u", "g", status=Status.OFFEN, schneehoehe_cm=12)

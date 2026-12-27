@@ -170,7 +170,7 @@ def test_p96_wildpoldsried_datum_der_spur_ist_der_stand():
     # die Spur vom 11.01.2026 belegt am 25.12.2026 nichts mehr
     for d in e.loipen:
         wende_beleg_pflicht_an(d, datetime(2026, 12, 25, 12, tzinfo=BERLIN))
-    assert {d.status for d in e.loipen} == {FRAGLICH}
+    assert {d.status for d in e.loipen} == {OFFEN, FRAGLICH} and all(d.hinweis for d in e.loipen if d.status == OFFEN)
 
 
 @pytest.mark.req("P96", ak=2)
@@ -392,7 +392,7 @@ def test_p99_stand_ist_die_letzte_aenderung_oder_die_neuere_spur():
     offen = geaendert(key, '"state": "closed"', '"state": "open"').loipen[0]
     assert offen.status == OFFEN
     wende_beleg_pflicht_an(offen, jetzt)
-    assert offen.status == FRAGLICH
+    assert offen.status == OFFEN and offen.hinweis
 
 
 @pytest.mark.req("P99", ak=3)

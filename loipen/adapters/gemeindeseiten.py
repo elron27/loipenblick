@@ -210,6 +210,9 @@ class GemeindeseitenAdapter:
                 d = self._loipe(z, bericht.stand, url, gebiet, config)
                 if d.source_key in (config.get("auslassen") or []):
                     continue
+                if config.get("kml_pfad") and z.key and z.verlauf is None and d.source_key not in keys:
+                    z = replace(z, verlauf=self._lies_kml(base + config["kml_pfad"].format(key=z.key), fetcher, ergebnis, z.name))
+                    d = self._loipe(z, bericht.stand, url, gebiet, config)
                 if d.source_key in keys:
                     ergebnis.warnungen.append(f"{z.name} steht doppelt auf {url}, zweiter Eintrag nicht gelesen")
                     continue
@@ -220,6 +223,26 @@ class GemeindeseitenAdapter:
         if ergebnis.vollstaendig:  # sonst fehlt nur die Seite
             ergebnis.warnungen += [f"Eintrag zum Aufteilen nicht gefunden, umbenannt? {n}" for n in sorted(nicht_gefunden)]
         return ergebnis
+
+    @staticmethod
+    def _lies_kml(url: str, fetcher: Fetcher, ergebnis: AdapterErgebnis, name: str) -> list[tuple[float, float]] | None:
+        """Streckenverlauf aus der KML-Datei, die die Seite je Loipe anbietet (lungau.at, 27.12.2026).
+        Eine fehlende Datei kostet nur den Verlauf dieser Loipe, nicht den Lauf."""
+        try:
+            kml = fetcher.get(url)
+        except HttpFehler as e:
+            ergebnis.warnungen.append(f"{name}: kein Streckenverlauf ({e})")
+            return None
+        punkte = []
+        for block in re.findall(r"<coordinates>(.*?)</coordinates>", kml, flags=re.S):
+            for zeile in block.split():
+                teile = zeile.split(",")
+                if len(teile) >= 2:
+                    try:
+                        punkte.append((float(teile[1]), float(teile[0])))  # KML: Laenge, Breite, Hoehe
+                    except ValueError:
+                        continue
+        return punkte if len(punkte) >= 2 else None
 
     @staticmethod
     def _loipe(z: Zeile, stand: datetime | None, url: str, gebiet: str | None, config: dict) -> LoipenDaten:

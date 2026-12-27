@@ -61,13 +61,13 @@ def test_p54_fehlende_detailseite_und_leere_liste_sind_unvollstaendig():
 
 
 @pytest.mark.req("P54", ak=3)
-def test_p54_offen_ohne_eigenen_stand_wird_unbekannt():
+def test_p54_offen_ohne_eigenen_stand_bleibt_offen_mit_hinweis():
     q = quelle("kaunertal")
     assert q["config"]["offen_beleg"] == "pflicht" and q["nutzung"]["erlaubnis"] == "nur_test"
     kaser = nach_name()["Loipe Kaser-Runde"]
     assert kaser.status == Status.OFFEN and kaser.quelle_aktualisiert_at is None
     assert wende_beleg_pflicht_an(kaser, JETZT)
-    assert kaser.status == Status.UNBEKANNT and "belegt es aber nicht" in kaser.hinweis
+    assert kaser.status == Status.OFFEN and "keine Zeitangabe" in kaser.hinweis  # Stefan 27.12.2026
     assert parse_detail((DIR / "details" / "18032.html").read_text(encoding="utf-8"))["status_wort"] == "Geöffnet"
 
 

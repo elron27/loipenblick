@@ -123,8 +123,8 @@ def gruende(z: Zustand | None, status: str, sonder: dict | None, schnee: dict | 
     return ergebnis
 
 
-# Hinweis, den der Abruf speichert, wenn eine Quelle offen meldet, es aber nicht belegt (config.offen_beleg pflicht)
-OFFEN_OHNE_BELEG = "Die Quelle meldet offen, belegt es aber nicht (kein aktueller Stand, keine Schneehöhe)"
+# Hinweis, den der Abruf speichert, wenn eine Quelle offen ohne Zeitangabe meldet (config.offen_beleg pflicht); Status bleibt offen
+OFFEN_OHNE_BELEG = "Der Betreiber meldet offen, nennt aber keine Zeitangabe (kein aktueller Stand, keine Schneehöhe)"
 SPUREN_AB_CM = 5  # AK 9: bis zu dieser Schneehoehe gilt eine Loipe ohne Meldung als geschlossen (Stefan 23.12.2026)
 WARM_AB_GRAD = 10  # AK 9: ab dieser Tageshoechsttemperatur gilt eine Loipe ohne Meldung als geschlossen (einstellbar)
 WARM_SCHNEE_BIS_CM = 30  # AK 9: liegen an der Station mehr, uebersteht die Loipe einen warmen Tag
