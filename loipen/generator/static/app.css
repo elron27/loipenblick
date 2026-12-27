@@ -175,6 +175,11 @@ h2.sec{font-size:22px;letter-spacing:-.02em;margin:30px 0 12px}
 .rueck{display:inline-flex;align-items:center;min-height:44px}
 .fzeile{flex-wrap:nowrap;margin-bottom:8px}.fzeile .tog{white-space:nowrap;flex:none;padding:0 12px}.filter.fzeile select{flex:1 1 0;min-width:0;max-width:none}#f-panel select{max-width:100%}
 #f-panel{margin-bottom:12px}#f-panel .filter{margin:0 0 8px}
+/* Filter am Handy im Raster (Stefan 27.12.2026): drei Schalter je Reihe, Felder zu zweit */
+#f-panel .filter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#f-panel .filter>*{grid-column:span 2;width:100%;max-width:none;padding-left:8px;padding-right:8px;justify-content:center}
+#f-panel .filter>.vh{width:1px;padding:0}#f-panel .filter>select,#f-panel .filter>input,#f-panel .filter>#teilen{grid-column:span 3;padding-left:12px;padding-right:12px}#f-panel .filter>#f-sort{grid-column:span 4}#f-panel .filter>#f-sort~#teilen{grid-column:span 2}#f-panel .filter>.rueck{grid-column:1/-1}
+#f-panel .erweitert .filter>*{grid-column:1/-1}#f-panel .erweitert .fl{justify-content:flex-start;padding:0}#f-panel .erweitert .fl input{flex:1 1 0;min-width:0;width:auto}#f-panel .erweitert[open] .filter{margin-top:8px}
+@media(max-width:379px){#f-panel>.filter>.tog{grid-column:span 3}#f-panel .filter>#f-sort,#f-panel .filter>#f-sort~#teilen{grid-column:1/-1}}
 .ltab thead th:focus-visible{outline:3px solid var(--cy);outline-offset:-3px}
 .ltab .r{text-align:right}.ltab th.nm{font-weight:700;white-space:normal;min-width:170px}.ltab th.nm a{color:var(--ink)}
 .ltab tbody tr:hover{background:var(--glass)}
