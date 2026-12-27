@@ -23,12 +23,13 @@ STATIC = Path(__file__).resolve().parent.parent / "loipen" / "generator" / "stat
 ohne_php = pytest.mark.skipif(shutil.which("php") is None, reason="PHP nicht installiert")
 
 ORT = "location.origin !== 'null' && localStorage.setItem('ort', JSON.stringify({name: 'Rottach-Egern', lat: 47.69, lon: 11.77, art: 'ort'}))"
+FILTER = "() => { const b = document.getElementById('f-mehr'); if (b && b.offsetWidth && b.getAttribute('aria-expanded') !== 'true') b.click(); document.querySelectorAll('.erweitert').forEach(d => { d.open = true; }); }"
 AUF = "() => document.querySelectorAll('details').forEach(d => { d.open = true; })"
 NAMEN = ["Suttenrunde", "Nr. 8 Panorama Hemmersuppenalm klassisch", "Fernskiwanderweg Hinterzarten/Schluchsee - Teilstück ab Äulemer Kreuz",
          "Falkenandresenhöhe", "A1", "Langlauflehrparcours Schwarzenbachtalsperre (4,2 km Skating u. klassisch)"]
 ZUSTAND = ["eingeschraenkt", "offen", "offen", "geschlossen", "unbekannt"]
 # (Adresse, was vor dem Messen passiert); {loipe} und {gebiet} setzt der Test ein
-ANSICHTEN = [("#/", None), ("#/", "() => document.getElementById('ort').click()"), ("#/loipen", None), ("#/loipen", AUF),
+ANSICHTEN = [("#/", None), ("#/", "() => document.getElementById('ort').click()"), ("#/loipen", None), ("#/loipen", AUF), ("#/loipen?r=50", FILTER), ("#/karte", FILTER),
              ("#/loipen?v=tabelle", None), ("#/loipen?v=gebiete", None), ("#/loipen?v=heute", None), ("#/karte", None),
              ("#/statistik", None), ("#/abdeckung", None), ("#/meine", None), ("#/gebiet/{gebiet}", AUF), ("#/loipe/{loipe}", AUF)]
 
