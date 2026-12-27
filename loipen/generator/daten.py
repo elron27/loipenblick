@@ -663,22 +663,25 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # Ob die Quelle stockt, veraltet ist oder ein Bericht die Loipe nicht fuehrt, aendert daran nichts: der Beleg ist
                 # die Schneemessung, nicht die Quelle (23.12.2026)
                 # P103 AK 1: Loipen ohne Status bleiben ohne Status, ein "geschlossen" waere dort nur unsere Vermutung
-                elif (d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)
-                      and not d["ohne_status"]):
+                elif ((d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)
+                       and not d["ohne_status"])
+                      # 27.12.2026: "offen" ohne Zeitangabe bleibt offen; spricht das Wetter klar dagegen, gilt wie bisher "fraglich"
+                      or (d["status"] in plausibel.BEFAHRBAR and plausibel.ist_offen_ohne_beleg(d["hinweis"])
+                          and not hauptseite(l))):
                     hoehe = l.hoechster_punkt_m or g.hoehe_m
                     gruende_ohne = plausibel.ohne_meldung(
                         schnee if schnee["messtag"] else None, tmax_heute, jetzt, sonder=d["sonder"],
                         name=l.name + (" kunstschnee" if "kunstschnee" in (l.merkmale or []) else ""),
                         station_hoehe_m=schnee.get("station_hoehe_m") or stationshoehe.get(g.slug), loipe_hoehe_m=hoehe,
                         nachbar=plausibel.nachbar_schnee(hoehe, (l.lat, l.lon) if l.lat is not None else pos, messungen, jetzt))
-                    if gruende_ohne and d["hinweis"] == plausibel.OFFEN_OHNE_BELEG and d["ohne_datum"]:
+                    if gruende_ohne and plausibel.ist_offen_ohne_beleg(d["hinweis"]) and (d["ohne_datum"] or d["status"] in plausibel.BEFAHRBAR):
                         # AK 8: die Quelle meldet heute offen, nur ohne Beleg. Das ist ein Widerspruch zum Schnee, keine fehlende
                         # Meldung (Oberwiesenthal, 23.12.2026): fraglich statt geschlossen
                         d["status"], d["hinweis"] = Status.OFFEN.value, None
                         plausibel.anwenden(d, gruende_ohne)
                         unplausibel.append(l.id)
                         unplausibel_ids.update((l.id, melder.id))
-                    elif gruende_ohne:
+                    elif gruende_ohne and d["status"] == Status.UNBEKANNT.value:
                         d["status"] = Status.GESCHLOSSEN.value
                         for feld in ("status_klassisch", "status_skating"):
                             if d.get(feld) in (None, Status.UNBEKANNT.value):

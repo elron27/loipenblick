@@ -20,6 +20,7 @@ import httpx
 
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Loipe, Status, Zustand
+from loipen.plausibel import OFFEN_OHNE_BELEG_ALT
 
 log = logging.getLogger("loipen.ereignisse")
 
@@ -54,6 +55,9 @@ def erkenne(alt: Zustand | None, neu: Zustand, stand_ist_spurung: bool = False) 
         return None
     war, ist = alt.status in BEFAHRBAR, neu.status in BEFAHRBAR
     if not war and ist:
+        # Umstellung 27.12.2026: "offen ohne Zeitangabe" war bis dahin unbekannt; der Wechsel allein ist keine Oeffnung
+        if alt.hinweis == OFFEN_OHNE_BELEG_ALT and alt.status == Status.UNBEKANNT.value:
+            return None
         return "oeffnet"
     if war and neu.status == Status.GESCHLOSSEN.value:
         return "schliesst"

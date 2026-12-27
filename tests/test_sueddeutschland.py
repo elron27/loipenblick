@@ -153,7 +153,7 @@ def test_p101_nusplingen_streckenteile_ohne_stand():
     offen = geaendert("nusplingen", (">nicht gespurt<", ">gespurt<")).loipen[0]
     assert offen.status == OFFEN
     wende_beleg_pflicht_an(offen, datetime(2026, 12, 25, 12, tzinfo=BERLIN))
-    assert offen.status == FRAGLICH  # ohne Stand kein Beleg
+    assert offen.status == OFFEN and offen.hinweis  # ohne Stand kein Beleg: offen mit Hinweis (27.12.2026)
 
 
 @pytest.mark.req("P101", ak=2)

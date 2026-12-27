@@ -3148,10 +3148,10 @@ quellen:
     art: ortsseite
     schliesst: [mauterndorf, mariapfarr, st-andrae-goeriach, schoenfeld-thomatal, zederhaus, murtal-lungau, obertauern]
     rang: 2
-    strecke_hinweis: "Die Loipenübersicht nennt nur den Einstieg, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt sperrt nur die Verwaltung; die Übersicht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-27, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung (KML unter /gs/kml/ erlaubt, GPX auf tirol.mapservices.eu gesperrt); die Übersicht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
     config:
+      kml_pfad: /gs/kml/de/{key}.kml   # Streckenverlauf je Loipe (27.12.2026)
       offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: 3 offen, 4 teilweise, 7 zu), Detailseite nennt geoeffnete km; AGENT.md 9.2
       seiten: [/de/winter/abseits-der-piste/langlaufen/loipenuebersicht]   # nicht /loipenbericht: der zeigt bergfex-Daten
       default_gebiet: mariapfarr

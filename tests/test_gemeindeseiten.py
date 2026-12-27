@@ -13,7 +13,7 @@ import pytest
 
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
-from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, deute_zustand
+from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, _abstand_m, deute_zustand
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
@@ -161,7 +161,7 @@ def test_p87_johanngeorgenstadt_gespurt_mit_stand():
     assert n["wettkampfloipe-am-nachwuchszentrum-sven-hannawald"].stammdaten == {"merkmale": ["kunstschnee"]}
     alt = nach_key(geaendert("johanngeorgenstadt", "gespurt am 19.12.", "gespurt am 05.12.", anzahl=-1))["kammloipe-johann-stadt-weitersglashuette"]
     assert alt.quelle_aktualisiert_at == datetime(2026, 12, 5, tzinfo=BERLIN)  # der Tag der Spur, nicht der Bericht vom 23.12.
-    assert wende_beleg_pflicht_an(alt, datetime(2026, 12, 24, tzinfo=BERLIN)) and alt.status == FRAGLICH
+    assert wende_beleg_pflicht_an(alt, datetime(2026, 12, 24, tzinfo=BERLIN)) and alt.status == OFFEN and alt.hinweis
     jetzt = datetime(2026, 12, 24, 12, tzinfo=BERLIN)
     assert not wende_beleg_pflicht_an(kamm, jetzt) and kamm.status == OFFEN  # Stand vom Vortag belegt "gespurt"
 
@@ -177,7 +177,7 @@ def test_p87_muldenhammer_freitext_und_schneehoehe_nur_im_rohtext():
     satz = "Der Loipenbetrieb ist leider aufgrund des warmen Regenwetters nicht mehr möglich."
     e = geaendert("muldenhammer", satz, "Die Loipen sind frisch gespurt.", anzahl=-1)
     assert len(e.loipen) == 5 and nach_key(e)["ortsteil-schneckenstein"].status == OFFEN
-    assert wende_beleg_pflicht_an(offen, datetime(2026, 12, 30, tzinfo=BERLIN)) and offen.status == FRAGLICH  # Bericht 12 Tage alt
+    assert wende_beleg_pflicht_an(offen, datetime(2026, 12, 30, tzinfo=BERLIN)) and offen.status == OFFEN  # Bericht 12 Tage alt, Hinweis statt "unbekannt"
 
 
 @pytest.mark.req("P87", ak=3)
@@ -250,7 +250,7 @@ def test_p89_saalachtal_liest_alle_seiten_und_offen_braucht_beleg():
     d = n["loipe-wildalm"]
     assert (d.status, d.laenge_km, d.schwierigkeit, d.gebiet_slug, d.lat) == (OFFEN, 13.2, Schwierigkeit.MITTEL, "heutal-unken", 47.6607)
     assert d.source_url == "https://www.lofer.com/de/tour/loipe-wildalm~207" and all(x.lat for x in e.loipen)
-    assert wende_beleg_pflicht_an(d, datetime(2026, 12, 24, tzinfo=BERLIN)) and d.status == FRAGLICH and d.hinweis
+    assert wende_beleg_pflicht_an(d, datetime(2026, 12, 24, tzinfo=BERLIN)) and d.status == OFFEN and d.hinweis
 
 
 @pytest.mark.req("P89", ak=2)
@@ -262,6 +262,23 @@ def test_p89_lungau_folgeseite_und_ohne_gnadenalm():
     assert (d.name, d.status, d.kunstschnee, d.technik, d.laenge_km) == ("Taurachloipe", ENG, True, Technik.BEIDES, 6.0)
     assert (n["loipe-zederhaus"].gebiet_slug, n["hoehenloipe-preber-122286256"].gebiet_slug) == ("zederhaus", "prebersee")
     assert n["murtalloipe-121805498"].laenge_km == 38.0
+
+
+@pytest.mark.req("P89", ak=2)
+def test_p89_lungau_streckenverlauf_aus_kml():
+    """27.12.2026: Weltcuploipe Obertauern hatte nur den Startpunkt; die Seite bietet je Loipe eine KML (echter Schnappschuss)."""
+    e = lauf("lungau")
+    n = nach_key(e)
+    d = n["obertauern-weltcuploipe"]
+    assert len(d.verlauf) > 100 and d.verlauf[0] == (47.25017, 13.54158) and (d.lat, d.lon) == d.verlauf[0]
+    assert all(x.verlauf for x in e.loipen) and not any("Streckenverlauf" in w for w in e.warnungen)
+    # Review 27.12.2026: der Startpunkt (Point) am Dateiende ist kein Streckenpunkt, Teilstuecke mit Luecke werden nicht verbunden
+    hammer = n["hammer-twenger-lantschfeldloipe"].verlauf
+    assert sum(_abstand_m(a, b) for a, b in zip(hammer, hammer[1:], strict=False)) / 1000 < 11  # nicht 19 km mit Schlussgerade
+    murtal = n["murtalloipe-121805498"].verlauf
+    assert max(_abstand_m(a, b) for a, b in zip(murtal, murtal[1:], strict=False)) < 500  # keine Spruenge ueber Luecken
+    fehlt = lauf("lungau", {"gs/kml/de/obertauern-weltcuploipe.kml": "<kml/>"})
+    assert nach_key(fehlt)["obertauern-weltcuploipe"].verlauf is None  # ohne Linie bleibt es beim Startpunkt der Liste
 
 
 @pytest.mark.req("P89", ak=3)
@@ -301,3 +318,18 @@ def test_p87_bis_p89_neue_quellen_verdecken_keine_fremden_loipen():
     assert set(gleich) == {9999} and paare[gleich[9999]][1].name == "Höhenloipe Prebersee"
     rang = {q["key"]: q.get("rang") for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
     assert rang["koenigsfeld"] == rang["loipenportal"] == 4  # sonst stuft P22 AK 3 die uebrigen Loipen im Ferienland zurueck
+
+
+@pytest.mark.req("P89", ak=2)
+def test_p89_lungau_kml_netzfehler_kostet_nur_den_verlauf():
+    import httpx
+
+    class Zeitueberschreitung(FixtureFetcher):
+        def get(self, url):
+            if url.endswith(".kml"):
+                raise httpx.ReadTimeout("zu langsam")
+            return super().get(url)
+
+    q = quelle("lungau")
+    e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], Zeitueberschreitung("lungau", q["base_url"], seiten=SEITEN_QUELLEN.get("lungau")))
+    assert len(e.loipen) == 14 and all(d.verlauf is None for d in e.loipen) and len(e.warnungen) == 14

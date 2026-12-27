@@ -64,7 +64,7 @@ def test_martell_ohne_stand_zaehlt_offen_nicht_ohne_beleg():
     e, _ = lauf()
     jetzt = datetime(2026, 12, 27, 9, tzinfo=BERLIN)
     biathlon = next(d for d in e.loipen if d.name == BIATHLON[1])
-    assert wende_beleg_pflicht_an(biathlon, jetzt) and biathlon.status == Status.UNBEKANNT
+    assert wende_beleg_pflicht_an(biathlon, jetzt) and biathlon.status == Status.OFFEN and biathlon.hinweis  # 27.12.2026: offen mit Hinweis
     assert "geöffnet" in biathlon.status_rohtext  # der Wortlaut der Seite bleibt
 
 
