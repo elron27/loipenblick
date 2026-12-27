@@ -105,7 +105,7 @@ function tageHer(iso) {
 /* "heute 7:12 Uhr"; Mitternacht heisst, dass die Quelle nur den Tag nennt */
 function wannText(iso) {
   var n = tageHer(iso), d = new Date(iso), ohneZeit = iso.length <= 10 || iso.slice(11, 16) === "00:00";
-  return (n === 0 ? "heute" : n === 1 ? "gestern" : "vor " + n + " Tagen") + (n > 1 || ohneZeit ? "" : " " + d.getHours() + (d.getMinutes() ? ":" + ("0" + d.getMinutes()).slice(-2) : "") + " Uhr");
+  return (n === 0 ? "heute" : n === 1 ? "gestern" : n > 730 ? "vor über " + Math.floor(n / 365.25) + " Jahren" : n > 365 ? "vor über 1 Jahr" : "vor " + n + " Tagen") + (n > 1 || ohneZeit ? "" : " " + d.getHours() + (d.getMinutes() ? ":" + ("0" + d.getMinutes()).slice(-2) : "") + " Uhr");
 }
 function herkunft(l) { return String(l.zustand_von || l.quelle.name).replace(/\s*\(.*$/, "").replace(/^Tourismusverband /, "TVB "); }
 function meldung(l) {
@@ -366,7 +366,7 @@ function loipeKarte(l, mitGebiet) {
   if (l.entf != null) teile.unshift(zahl(l.entf, 0) + " km entfernt");
   var frisch = l.veraltet ? '<span class="badge">veraltet</span> ' : "";
   /* U30, U58, P16: das Schild nennt das Alter der Meldung, die letzte Zeile die Quelle */
-  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" ' + lk(l) + '><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? ' <span class="fine">· ' + esc(l.gebiet.name) + "</span>" : "") + '</span><span class="z">' + schild(l) +
+  return '<a class="lp glass' + (l.sonder ? " sonderlp" : "") + '" ' + lk(l) + '><span class="n">' + esc(l.name) + sonderBadge(l) + plausiBadge(l) + (mitGebiet ? '\u2002<span class="fine">' + esc(l.gebiet.name) + "</span>" : "") + '</span><span class="z">' + schild(l) +
     '</span><span class="d">' + esc(teile.filter(Boolean).join(" · ")) + '</span><span class="q">' + frisch + esc(beleg(l)) + (l.quelle_fehler ? " · letzter Abruf fehlgeschlagen" : "") + "</span></a>";
 }
 // DWD-Quellenhinweis (DWDG § 7): neben dem Messwert steht "Deutscher Wetterdienst", nicht nur die Abkuerzung.
@@ -1010,7 +1010,7 @@ function tabelleHtml(liste, q, schlank) {
     return "<tr><td>" + chip(l.status, l) + (schlank && !l.ohne_meldung ? '<small class="mt nurschmal m-' + meldung(l).art + '">' + esc(meldung(l).kurz) + "</small>" : "") + '</td><th scope="row" class="nm"><a ' + lk(l) + ">" + esc(l.name) + "</a>" + sonderBadge(l) + plausiBadge(l) + "</th>" +
       (schlank ? "" : '<td class="geb">' + esc(l.gebiet.name) + '</td><td class="r">' + (l.entf != null ? zahl(l.entf, 0) + " km" : "–") + "</td>") +
       '<td class="r">' + (l.laenge_km != null ? zahl(l.laenge_km) + " km" : "–") + "</td><td" + co + ">" +
-      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td class=\"tec" + (schlank ? " c-opt" : "") + "\">" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? esc(l.technik) : "–") + "</td><td" + co + ">" + spur + "</td><td" + co + '><span class="mt m-' + meldung(l).art + '" title="' + esc(meldungSatz(l)) + '">' + esc(schlank ? meldungSatz(l) : meldung(l).kurz) + "</span>" + "</td><td>" + merkStern(l) + "</td></tr>";
+      (l.schwierigkeit !== "unbekannt" ? esc(l.schwierigkeit) : "–") + "</td><td class=\"tec" + (schlank ? " c-opt" : "") + "\">" + (l.technik === "beides" ? "klassisch + Skating" : l.technik !== "unbekannt" ? {klassisch: "klassisch", skating: "Skating"}[l.technik] || esc(l.technik) : "–") + "</td><td" + co + ">" + spur + "</td><td" + co + '><span class="mt m-' + meldung(l).art + '" title="' + esc(meldungSatz(l)) + '">' + esc(schlank ? meldungSatz(l) : meldung(l).kurz) + "</span>" + "</td><td>" + merkStern(l) + "</td></tr>";
   }).join("") + "</tbody></table></div>";
 }
 /* kleiner Stern fuer Tabellen und Zeilen: nutzt dieselbe Merkliste wie "Meine Loipen" */
@@ -1430,7 +1430,7 @@ function standZeile(l) {
   var t = l.ohne_zustand ? q + " meldet keinen Zustand" : l.quelle_stand ? "Stand " + esc(tagUhr(l.quelle_stand)) + ", " + q + (meldung(l).art === "alt" ? ', <b class="mt m-alt">' + esc(meldung(l).text) + "</b>" : "") :
     (l.abgerufen ? "Geprüft " + esc(tagUhr(l.abgerufen)) : "Noch nicht geprüft") + ", " + q + " nennt keinen Zeitpunkt";
   var ab = (l.auch_bei || []).filter(function (a) { return a.status && a.status !== l.status && a.status !== "unbekannt"; }).map(function (a) { return esc(a.quelle) + " meldet dagegen " + esc(WORT[a.status].toLowerCase()); });
-  if (l.nicht_im_bericht) ab.push("im Bericht von " + esc(l.nicht_im_bericht) + " fehlt diese Loipe");
+  if (l.nicht_im_bericht) ab.push("Im Bericht von " + esc(l.nicht_im_bericht) + " fehlt diese Loipe");
   return '<p class="standz" id="stand-zeile">' + [t].concat(ab).join(". ") + ".</p>";
 }
 /* Leiste unter Karte und Kalender: links die Saison (statistik.js), rechts Schnee und Wetter kurz; die ganze Vorhersage
@@ -1950,7 +1950,7 @@ function meineKurz() {
   var m = meineLoipen();
   if (!m.length) return "";
   return '<section class="meine glass" id="meine-kurz"><div class="kopf"><h2>Meine Loipen</h2><a class="fine" href="#/meine">Alle ' + m.length + " ansehen und benachrichtigen</a></div>" +
-    m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></span>" + chip(l.status, l) + "</a>"; }).join("") + "</section>";
+    m.slice(0, 6).map(function (l) { return '<a class="r" ' + lk(l) + '><span>' + esc(l.name) + '\u2002<span class="fine">' + esc(l.gebiet.name) + "</span></span>" + chip(l.status, l) + "</a>"; }).join("") + "</section>";
 }
 function seiteMeine(q) {
   q = q || {};
@@ -2022,7 +2022,7 @@ function merkImport(text) {
   view.innerHTML = "<h1>Meine Loipen</h1>" + '<section class="glass import" id="meine-import"><h2>Loipen aus einem Link übernehmen</h2>' +
     "<p>Der Link enthält " + (bekannt.length === 1 ? "eine Loipe" : bekannt.length + " Loipen") + ", " + (neu.length === bekannt.length ? (neu.length === 1 ? "sie ist" : "alle sind") : neu.length === 1 ? "eine davon ist" : neu.length + " davon sind") + " noch nicht auf deiner Liste." +
     (weg ? " " + (weg === 1 ? "Eine weitere gibt" : weg + " weitere gibt") + " es nicht mehr." : "") + "</p>" +
-    '<ul class="importliste">' + neu.map(function (id) { var l = da[id]; return "<li>" + esc(l.name) + ' <span class="fine">· ' + esc(l.gebiet.name) + "</span></li>"; }).join("") + "</ul>" +
+    '<ul class="importliste">' + neu.map(function (id) { var l = da[id]; return "<li>" + esc(l.name) + '\u2002<span class="fine">' + esc(l.gebiet.name) + "</span></li>"; }).join("") + "</ul>" +
     '<p class="knoepfe"><button type="button" class="btn prim" id="import-ja">Zu meiner Liste hinzufügen</button><a class="btn" href="#/meine" id="import-nein">Nicht übernehmen</a></p>' +
     (meine.length ? '<p class="fine">Deine ' + (meine.length === 1 ? "gemerkte Loipe bleibt" : meine.length + " gemerkten Loipen bleiben") + " erhalten.</p>" : "") + "</section>";
   document.getElementById("import-nein").onclick = function (ev) { ev.preventDefault(); location.replace("#/meine"); };
@@ -2386,7 +2386,7 @@ function standZeigen() {
   spendenZeigen();
   /* 16: Zahlen fuer Neugierige stehen in der Fusszeile statt als Kacheln auf der Startseite (U51 AK 6: nur Quellen "ok") */
   var ok = S.idx.quellen.filter(function (x) { return x.status === "ok"; }).length, z = document.getElementById("zahlen");
-  if (z) z.innerHTML = '<a href="#/loipen">' + S.idx.kennzahlen.loipen + ' Loipen im Blick</a> · <a href="#/abdeckung">' + ok + " von " + S.idx.quellen.length + " Quellen in Ordnung</a>";
+  if (z) z.innerHTML = '<a href="#/loipen">' + S.idx.kennzahlen.loipen + ' Loipen im Blick</a> <a href="#/abdeckung">' + ok + " von " + S.idx.quellen.length + " Quellen in Ordnung</a>";
   document.getElementById("stand").textContent = "Stand der Daten: " + datum(S.idx.erzeugt) + " · Wetter: Deutscher Wetterdienst, Bright Sky, GeoSphere Austria" + (S.idx.image ? " · Version " + S.idx.image : "");
 }
 /* U46: Spendenlink nur, wenn das NAS eine Adresse liefert. Per DOM gebaut, nie als HTML-Text; nur https. */

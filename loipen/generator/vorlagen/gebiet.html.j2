@@ -3,7 +3,7 @@
 <p class="knoepfe"><a class="btn prim" href="./{{ app }}">Live-Ansicht mit Karte, Schnee und Wetter</a></p>
 
 {% if karte %}
-<figure class="gk">
+<figure class="gkarte">
   <div class="gk-bild" role="img" aria-label="Karte der Loipen in {{ karte.name }}">
 {% if karte.bilder %}{{ karte.bilder|safe }}{% endif %}
     <svg viewBox="0 0 {{ karte.w }} {{ karte.h }}" aria-hidden="true" focusable="false">{{ karte.svg|safe }}</svg>
@@ -20,7 +20,7 @@
 
 {% if g.parkplaetze or gebuehr.text or gebuehr.eur or gebuehr.paesse %}
 <h2>Parken und Loipengebühr</h2>
-{% if gebuehr.eur or gebuehr.text %}<p>Loipengebühr: {% if gebuehr.kurz %}{{ gebuehr.kurz }}.{% elif gebuehr.eur %}{{ "%.2f"|format(gebuehr.eur)|replace(".", ",") }} €{% endif %}{% if gebuehr.text %} {{ gebuehr.text }}{% endif %}{% if gebuehr.url %} (<a href="{{ gebuehr.url }}" rel="noopener">Quelle</a>){% endif %}</p>{% endif %}
+{% if gebuehr.eur or gebuehr.text %}<p>Loipengebühr: {% if gebuehr.kurz %}{{ gebuehr.kurz }}.{% elif gebuehr.eur and "€" not in (gebuehr.text or "") %}{{ "%.2f"|format(gebuehr.eur)|replace(".", ",") }} €{% endif %}{% if gebuehr.text %} {{ gebuehr.text }}{% endif %}{% if gebuehr.url %} (<a href="{{ gebuehr.url }}" rel="noopener">Quelle</a>){% endif %}</p>{% endif %}
 {% if gebuehr.paesse %}<p>Langlaufpass:</p><ul>
 {% for x in gebuehr.paesse %}  <li>{{ x.name }}: {{ x.gilt }}{% if x.preis %} · {{ x.preis }}{% endif %} (<a href="{{ x.url }}" rel="noopener">Quelle</a>, geprüft am {{ x.geprueft }})</li>
 {% endfor %}</ul>{% endif %}
