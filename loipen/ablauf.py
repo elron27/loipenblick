@@ -115,7 +115,8 @@ def wende_beleg_pflicht_an(d: LoipenDaten, jetzt: datetime) -> bool:
     Wetterpruefung D19 (plausibel.gruende). Gibt True zurueck, wenn der Hinweis gesetzt wurde."""
     if d.status not in BEFAHRBAR or hat_beleg(d, jetzt):
         return False
-    d.hinweis = d.hinweis or plausibel.OFFEN_OHNE_BELEG
+    if not plausibel.ist_offen_ohne_beleg(d.hinweis):
+        d.hinweis = f"{d.hinweis}. {plausibel.OFFEN_OHNE_BELEG}" if d.hinweis else plausibel.OFFEN_OHNE_BELEG
     return True
 
 

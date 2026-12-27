@@ -14,18 +14,20 @@ Schneehoehen eines Berichts mit Stand kommen nur in den Rohtext: als Zahl wuerde
 """
 
 import json
+import math
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
+import httpx
 from parsel import Selector
 
 from loipen.adapters.base import AdapterErgebnis, Fetcher, LoipenDaten
 from loipen.adapters.normalisierung import (BERLIN, nennt_beleuchtung, normiere_schwierigkeit, normiere_zustand, parse_datum,
                                             parse_laenge_km, parse_zahl, slugify)
-from loipen.fetcher import HttpFehler
+from loipen.fetcher import HttpFehler, RobotsVerbot
 from loipen.models import Status, Technik
 
 SEITEN_MAX = 10
@@ -166,6 +168,39 @@ def _aufgeteilt(zeilen: list[Zeile], aufteilen: dict[str, list[str]]) -> list[Ze
     return [t for z in zeilen for t in ([replace(z, name=n, key=None, laenge_km=None) for n in aufteilen[z.name]] if z.name in aufteilen else [z])]
 
 
+KML_LUECKE_M = 200  # Teilstuecke, die weiter auseinander enden, gehoeren nicht zu einer durchgehenden Linie
+
+
+def _abstand_m(a: tuple[float, float], b: tuple[float, float]) -> float:
+    return math.hypot((a[0] - b[0]) * 111_200, (a[1] - b[1]) * 111_200 * math.cos(math.radians(a[0])))
+
+
+def kml_verlauf(kml: str) -> list[tuple[float, float]] | None:
+    """Linien (LineString) einer KML als (Breite, Laenge). Nur Linien: der Startpunkt (Point) liegt am Ende der Datei und
+    wuerde sonst als letzter Streckenpunkt angehaengt. Teilstuecke werden nur verbunden, wenn sie aneinander anschliessen
+    (hoechstens KML_LUECKE_M Luecke); sonst gilt die laengste zusammenhaengende Linie, ohne erfundene Geraden."""
+    ketten: list[list[tuple[float, float]]] = []
+    for block in re.findall(r"<LineString>.*?<coordinates>(.*?)</coordinates>", kml, flags=re.S):
+        linie = []
+        for zeile in block.split():
+            teile = zeile.split(",")
+            if len(teile) >= 2:
+                try:
+                    linie.append((float(teile[1]), float(teile[0])))  # KML: Laenge, Breite, Hoehe
+                except ValueError:
+                    continue
+        if len(linie) < 2:
+            continue
+        if ketten and _abstand_m(ketten[-1][-1], linie[0]) <= KML_LUECKE_M:
+            ketten[-1] += linie
+        else:
+            ketten.append(linie)
+    if not ketten:
+        return None
+    laenge = lambda k: sum(_abstand_m(a, b) for a, b in zip(k, k[1:], strict=False))  # noqa: E731
+    return max(ketten, key=laenge)
+
+
 class GemeindeseitenAdapter:
     """stand_pflicht: die Seite nennt sonst immer einen Stand; fehlt er, gibt es eine Warnung.
     vorab: aendert den Quelltext, bevor er zerlegt wird."""
@@ -227,22 +262,13 @@ class GemeindeseitenAdapter:
     @staticmethod
     def _lies_kml(url: str, fetcher: Fetcher, ergebnis: AdapterErgebnis, name: str) -> list[tuple[float, float]] | None:
         """Streckenverlauf aus der KML-Datei, die die Seite je Loipe anbietet (lungau.at, 27.12.2026).
-        Eine fehlende Datei kostet nur den Verlauf dieser Loipe, nicht den Lauf."""
+        Eine fehlende oder gesperrte Datei kostet nur den Verlauf dieser Loipe, nicht den Lauf."""
         try:
             kml = fetcher.get(url)
-        except HttpFehler as e:
-            ergebnis.warnungen.append(f"{name}: kein Streckenverlauf ({e})")
+        except (HttpFehler, RobotsVerbot, httpx.HTTPError) as e:
+            ergebnis.warnungen.append(f"{name}: kein Streckenverlauf ({type(e).__name__}: {e})")
             return None
-        punkte = []
-        for block in re.findall(r"<coordinates>(.*?)</coordinates>", kml, flags=re.S):
-            for zeile in block.split():
-                teile = zeile.split(",")
-                if len(teile) >= 2:
-                    try:
-                        punkte.append((float(teile[1]), float(teile[0])))  # KML: Laenge, Breite, Hoehe
-                    except ValueError:
-                        continue
-        return punkte if len(punkte) >= 2 else None
+        return kml_verlauf(kml)
 
     @staticmethod
     def _loipe(z: Zeile, stand: datetime | None, url: str, gebiet: str | None, config: dict) -> LoipenDaten:

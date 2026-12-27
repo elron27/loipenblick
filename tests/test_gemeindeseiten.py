@@ -13,7 +13,7 @@ import pytest
 
 from loipen.ablauf import wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
-from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, deute_zustand
+from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, _abstand_m, deute_zustand
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
@@ -272,6 +272,11 @@ def test_p89_lungau_streckenverlauf_aus_kml():
     d = n["obertauern-weltcuploipe"]
     assert len(d.verlauf) > 100 and d.verlauf[0] == (47.25017, 13.54158) and (d.lat, d.lon) == d.verlauf[0]
     assert all(x.verlauf for x in e.loipen) and not any("Streckenverlauf" in w for w in e.warnungen)
+    # Review 27.12.2026: der Startpunkt (Point) am Dateiende ist kein Streckenpunkt, Teilstuecke mit Luecke werden nicht verbunden
+    hammer = n["hammer-twenger-lantschfeldloipe"].verlauf
+    assert sum(_abstand_m(a, b) for a, b in zip(hammer, hammer[1:], strict=False)) / 1000 < 11  # nicht 19 km mit Schlussgerade
+    murtal = n["murtalloipe-121805498"].verlauf
+    assert max(_abstand_m(a, b) for a, b in zip(murtal, murtal[1:], strict=False)) < 500  # keine Spruenge ueber Luecken
     fehlt = lauf("lungau", {"gs/kml/de/obertauern-weltcuploipe.kml": "<kml/>"})
     assert nach_key(fehlt)["obertauern-weltcuploipe"].verlauf is None  # ohne Linie bleibt es beim Startpunkt der Liste
 
@@ -313,3 +318,18 @@ def test_p87_bis_p89_neue_quellen_verdecken_keine_fremden_loipen():
     assert set(gleich) == {9999} and paare[gleich[9999]][1].name == "Höhenloipe Prebersee"
     rang = {q["key"]: q.get("rang") for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
     assert rang["koenigsfeld"] == rang["loipenportal"] == 4  # sonst stuft P22 AK 3 die uebrigen Loipen im Ferienland zurueck
+
+
+@pytest.mark.req("P89", ak=2)
+def test_p89_lungau_kml_netzfehler_kostet_nur_den_verlauf():
+    import httpx
+
+    class Zeitueberschreitung(FixtureFetcher):
+        def get(self, url):
+            if url.endswith(".kml"):
+                raise httpx.ReadTimeout("zu langsam")
+            return super().get(url)
+
+    q = quelle("lungau")
+    e = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], Zeitueberschreitung("lungau", q["base_url"], seiten=SEITEN_QUELLEN.get("lungau")))
+    assert len(e.loipen) == 14 and all(d.verlauf is None for d in e.loipen) and len(e.warnungen) == 14

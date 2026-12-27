@@ -16,6 +16,7 @@ from loipen.ereignisse import Ereignis
 from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR
 from loipen.models import Gebiet, Loipe, Quelle, Region, Status, Wetter, WetterArt, Zustand
+from loipen import plausibel
 from loipen.plausibel import gruende
 from loipen.worker.__main__ import ohne_unplausible
 
@@ -367,3 +368,15 @@ def test_d19_statische_loipenseite_wie_app(feld, status, erwartet):
     for text in erwartet:
         assert text in html
     assert "bis die Quelle es belegt" not in html
+
+
+@pytest.mark.req("D19", ak=8)
+def test_offen_ohne_zeitangabe_hinweis_auch_neben_quellenhinweis_und_kein_oeffnet_beim_umstellen():
+    from loipen.ereignisse import erkenne
+    from loipen.models import Zustand
+    assert plausibel.ist_offen_ohne_beleg(f"Parken am Ort. {plausibel.OFFEN_OHNE_BELEG}")
+    assert plausibel.ist_offen_ohne_beleg(plausibel.OFFEN_OHNE_BELEG_ALT) and not plausibel.ist_offen_ohne_beleg("Parken am Ort")
+    # Umstellung 27.12.2026: unbekannt mit altem Beleg-Hinweis wird offen, ohne dass sich vor Ort etwas aenderte: kein Push
+    alt = Zustand(status="unbekannt", hinweis=plausibel.OFFEN_OHNE_BELEG_ALT)
+    assert erkenne(alt, Zustand(status="offen", hinweis=plausibel.OFFEN_OHNE_BELEG)) is None
+    assert erkenne(Zustand(status="unbekannt"), Zustand(status="offen")) == "oeffnet"
