@@ -15,6 +15,7 @@ acceptance-criteria:
   - Das Formular fragt weder Name noch Mailadresse noch Foto ab und verweist auf die Regeln für Meldungen und die Datenschutzerklärung.
   - Am Handy (390 px breit) passt das Formular ohne seitliches Scrollen, alle Knöpfe sind mindestens 44 px hoch.
   - Vor dem Absenden ist das Häkchen „Ich halte die Regeln ein“ Pflicht; daneben stehen die Regeln in Kurzform mit Link zu allen Regeln (E-49).
+  - "Spur und Schnee sind eine Mehrfachauswahl (Kundenrückmeldung 26.12.2026): Es ist mindestens eine Auswahl Pflicht, mehrere sind möglich (z. B. frisch gespurt und nicht gespurt, griffig und eisig). Jede Auswahl erscheint als eigenes Schild in der Meldung, in der Kurzzeile, im Push und in der Übersicht des Betreibers (mit „ + “ verbunden). Gespeichert wird kommagetrennt in fester Reihenfolge; Meldungen mit einer Auswahl aus der Zeit davor bleiben gültig. Eine Meldung ändert den Status weiter nie (M4)."
 packages:
   - { id: 7b29aa02-4a82-499c-9654-8d13c0c2d64c, version: n2:22b0303ec030d854, title: Oberfläche }
 derives-from:

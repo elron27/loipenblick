@@ -30,6 +30,8 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  **dict.fromkeys(("oberharz", "loipenpark-rhoen", "hoher-meissner", "johanngeorgenstadt", "muldenhammer", "seiffen", "schoeneck",
                                   "marienberg", "koenigsfeld", "lossburg", "heuberg", "argenbuehl", "traunstein", "saalachtal", "lungau",
                                   "zell-am-see-kaprun", "gais"), "2026-12-24"),
+                 # Martell (27.12.2026): Biathlonzentrum, Loipenseite (gekuerzt)
+                 "biathlon-martell": "2026-12-27",
                  # P92-P94 (25.12.2026): Zustand je Loipennetz (Ausschnitte der Seiten vom 24.12.)
                  **dict.fromkeys(("trentino-bollettino", "malosco", "ahrntal", "bedretto", "campra", "vallee-de-joux", "gonten", "le-cret",
                                   "finsterwald", "evolene", "grimmialp", "taesch", "lech", "gnadenalm"), "2026-12-24"),
@@ -242,6 +244,7 @@ SEITEN_QUELLEN = {
     "loipenpark-rhoen": {"": "2026-12-24/startseite.html"},
     "heuberg": {"": "2026-12-24/startseite.html"},
     "gais": {"": "2026-12-24/startseite.html"},
+    "biathlon-martell": {"de/winter/loipen": "2026-12-27/loipen.html"},
     # P92-P94 (25.12.2026)
     **{k: {"": "2026-12-24/startseite.html"} for k in ("bedretto", "campra", "gonten")},
     "malosco": {"aree-sciistiche/sci-nordico/centro-fondo-regole-di-malosco_md_2171": "2026-12-24/malosco.html"},

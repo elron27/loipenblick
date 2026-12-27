@@ -224,7 +224,7 @@
     var a = ansicht();
     raus.hidden = bereiche.hidden = false;
     [].forEach.call(bereiche.children, function (l) { if (l.hash === "#" + a) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current"); });
-    if (a === "besucher") view.replaceChildren.apply(view, besucherTeil());
+    if (a === "besucher") view.replaceChildren.apply(view, besucherTeil().filter(Boolean));
     else if (a === "push") view.replaceChildren.apply(view, pushTeil());
     else zeichneMeldungen();
   }
@@ -291,8 +291,9 @@
     if (!z.ok) return [kopf, el("p", {class: "fehlertext", role: "alert"}, z.text), el("button", {type: "button", class: "btn", onclick: function () { S.zahlen = null; zeichne(); }}, "Neu laden")];
     var wahl = el("select", {id: "monat"}, z.monate.map(function (m) { return el("option", {value: m, selected: m === z.monat}, monatsname(m)); }));
     wahl.addEventListener("change", function () { S.monat = wahl.value; ladeZahlen(); });
-    var zr = z.zeitraum || "monat", namen = {heute: "heute", gestern: "gestern", "7tage": "in den letzten 7 Tagen", monat: "im Monat"};
-    var zeitraeume = el("div", {class: "zeitraeume", role: "group", "aria-label": "Zeitraum"}, [["heute", "Heute"], ["gestern", "Gestern"], ["7tage", "7 Tage"], ["monat", "Monat"]].map(function (a) {
+    var zr = z.zeitraum || "monat", namen = {heute: "heute", gestern: "gestern", "7tage": "in den letzten 7 Tagen", monat: "im Monat", gesamt: "insgesamt"};
+    function datum(t) { return t.slice(8) + "." + t.slice(5, 7) + "." + t.slice(0, 4); }
+    var zeitraeume = el("div", {class: "zeitraeume", role: "group", "aria-label": "Zeitraum"}, [["heute", "Heute"], ["gestern", "Gestern"], ["7tage", "7 Tage"], ["monat", "Monat"], ["gesamt", "Gesamt"]].map(function (a) {
       return el("button", {type: "button", class: "btn" + (a[0] === zr ? " an" : ""), "aria-pressed": String(a[0] === zr), id: "zr-" + a[0], onclick: function () { S.zeitraum = a[0]; ladeZahlen(); }}, a[1]);
     }));
     var max = Math.max.apply(null, z.tage.map(function (t) { return t[1]; }).concat(1)), aus = hole(NICHT_ZAEHLEN) === "1";
@@ -303,9 +304,14 @@
       el("div", {class: "stats vier", id: "summen"}, [kachel(z.besucher, "Besucher"), kachel(z.aufrufe, "Aufrufe"),
         kachel(z.tage.length ? Math.round(z.besucher / z.tage.length) : 0, z.tage.length > 1 ? "Besucher pro Tag" : "Besucher am Tag"),
         kachel(dauer(z.dauer), "Zeit je Seite im Schnitt")]),
+      zr === "gesamt" && z.seit && el("p", {class: "fine", id: "seit"}, "Gezählt seit " + datum(z.seit) + (z.herkunft_ab && z.herkunft_ab !== z.seit ? ", Herkunft und Geräte ab " + datum(z.herkunft_ab) : "") +
+        (z.dauer_ab ? ", Zeit je Seite ab " + datum(z.dauer_ab) : ", Zeit je Seite noch nicht gemessen") + ". Davor gibt es keine Zahlen."),
+      zr === "gesamt" && z.verlauf.length > 0 && el("section", {}, [el("h2", {}, "Verlauf je Monat"), tabelle(["Monat", "Besucher", "Aufrufe", "Tage", ""], z.verlauf.slice().reverse().map(function (v) {
+        return [monatsname(v[0]), n(v[1]), n(v[2]), n(v[3]), balken(v[1], Math.max.apply(null, z.verlauf.map(function (x) { return x[1]; }).concat(1)))];
+      }), "verlauf")]),
       el("div", {class: "listen"}, [
         el("section", {}, [el("h2", {}, "Tage"), z.tage.length ? tabelle(["Tag", "Besucher", "Aufrufe", ""], z.tage.slice().reverse().map(function (t) {
-          return [t[0].slice(8) + "." + t[0].slice(5, 7) + ".", n(t[1]), n(t[2]), balken(t[1], max)];
+          return [t[0].slice(8) + "." + t[0].slice(5, 7) + "." + (zr === "gesamt" ? t[0].slice(0, 4) : ""), n(t[1]), n(t[2]), balken(t[1], max)];
         }), "tage") : el("p", {class: "fine"}, "Es wurde noch nichts gezählt (" + namen[zr] + ").")]),
         rangliste("Woher sie kommen (" + namen[zr] + ")", z.listen.herkunft, "Einstiege"), rangliste("Geräte", z.listen.geraete, "Einstiege"),
         rangliste("Gebiete", z.listen.gebiete, "Aufrufe"), rangliste("Loipen", z.listen.loipen, "Aufrufe"), rangliste("Seiten", z.listen.seiten, "Aufrufe")]),
@@ -323,6 +329,7 @@
       if (!d.ok) { knopf.textContent = "Export fehlgeschlagen, nochmal versuchen"; return; }
       var zeilen = [["Bereich", "Name", "Zahl", "Zeit im Schnitt (s)"], ["Zeitraum", zeitraum === "monat" ? d.monat : zeitraum, "", ""],
         ["Summe", "Besucher", d.besucher, ""], ["Summe", "Aufrufe", d.aufrufe, d.dauer]];
+      (d.verlauf || []).forEach(function (v) { zeilen.push(["Monat", v[0], v[1], ""], ["Monat Aufrufe", v[0], v[2], ""]); });
       d.tage.forEach(function (t) { zeilen.push(["Tag", t[0], t[1], ""], ["Tag Aufrufe", t[0], t[2], ""]); });
       [["herkunft", "Herkunft"], ["geraete", "Gerät"], ["gebiete", "Gebiet"], ["loipen", "Loipe"], ["seiten", "Seite"]].forEach(function (f) {
         d.listen[f[0]].forEach(function (w) { zeilen.push([f[1], w[0], w[1], w.length > 2 && w[2] !== null ? w[2] : ""]); });

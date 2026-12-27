@@ -103,13 +103,13 @@ def test_m10_regeln_und_datenschutz_mit_meldungen(session, tmp_path):
     generator.erzeuge(session, tmp_path, JETZT, rechtliches=RECHT, abo_dateien=d)
     assert json.loads((tmp_path / "daten.json").read_text())["meldungen"] is True
     ds = (tmp_path / "datenschutz.html").read_text(encoding="utf-8")
-    for teil in ('id="langlaeufer-meldungen"', "samt Text sofort für alle Besucher sichtbar", "nach 48 Stunden",
+    for teil in ('id="langlaeufer-meldungen"', "samt Text sofort für alle Besucher sichtbar", "nach 2 Tagen",
                  "ntfy", "Art. 6 Abs. 1 lit. f DSGVO", "höchstens 24 Stunden", "hinweise.html#regeln-meldungen"):
         assert teil in ds, teil
     hw = (tmp_path / "hinweise.html").read_text(encoding="utf-8")
     assert "passwortgeschützten Übersicht" not in ds  # ohne Passwort keine Uebersicht, also auch kein Satz dazu
     for teil in ('id="regeln-meldungen"', "Sie erscheinen sofort", "Ich halte die Regeln ein", "ändert ihn nie", "Keine Personen", "Keine Werbung, keine Links",
-                 "beanstanden", "nach 48 Stunden"):
+                 "beanstanden", "nach 2 Tagen"):
         assert teil in hw, teil
 
 
@@ -191,6 +191,25 @@ def test_m8_feste_felder_werden_uebernommen_ohne_text(session):
     assert not hasattr(m, "text")
     assert set(LanglaufMeldung.__table__.columns.keys()) == {
         "id", "ziel", "gebiet", "zeit", "wann", "spur", "schnee", "mit_text", "entfernt"}
+
+
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.req("M8", ak=1)
+def test_m1_mehrfachauswahl_wird_uebernommen_und_als_push_lesbar(session):
+    e = langlauf(spur="frisch,keine", schnee="griffig,eisig", loeschlink="https://x/l", name="Ringsee")
+    erg = mailabo.uebernimm(session, [e])
+    assert erg.langlauf == 1
+    m = session.get(LanglaufMeldung, e["id"])
+    assert (m.spur, m.schnee) == ("frisch,keine", "griffig,eisig")
+    titel, text = mailabo.langlauf_als_push(e)
+    assert "Ringsee: frisch gespurt + nicht gespurt, griffig + eisig (gerade eben)" in text
+
+
+@pytest.mark.req("M1", ak=7)
+@pytest.mark.parametrize("kaputt", [{"spur": ""}, {"spur": "frisch,frisch"}, {"schnee": "griffig,toll"}, {"spur": "frisch,"},
+                                    {"schnee": ["griffig"]}])
+def test_m1_mehrfachauswahl_ungueltig_wird_ignoriert(session, kaputt):
+    assert mailabo.uebernimm(session, [langlauf(**kaputt)]).langlauf == 0
 
 
 @pytest.mark.req("M8", ak=1)
