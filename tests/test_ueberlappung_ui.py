@@ -23,12 +23,13 @@ STATIC = Path(__file__).resolve().parent.parent / "loipen" / "generator" / "stat
 ohne_php = pytest.mark.skipif(shutil.which("php") is None, reason="PHP nicht installiert")
 
 ORT = "location.origin !== 'null' && localStorage.setItem('ort', JSON.stringify({name: 'Rottach-Egern', lat: 47.69, lon: 11.77, art: 'ort'}))"
+FILTER = "() => { const b = document.getElementById('f-mehr'); if (b && b.offsetWidth && b.getAttribute('aria-expanded') !== 'true') b.click(); document.querySelectorAll('.erweitert').forEach(d => { d.open = true; }); }"
 AUF = "() => document.querySelectorAll('details').forEach(d => { d.open = true; })"
 NAMEN = ["Suttenrunde", "Nr. 8 Panorama Hemmersuppenalm klassisch", "Fernskiwanderweg Hinterzarten/Schluchsee - Teilstück ab Äulemer Kreuz",
          "Falkenandresenhöhe", "A1", "Langlauflehrparcours Schwarzenbachtalsperre (4,2 km Skating u. klassisch)"]
 ZUSTAND = ["eingeschraenkt", "offen", "offen", "geschlossen", "unbekannt"]
 # (Adresse, was vor dem Messen passiert); {loipe} und {gebiet} setzt der Test ein
-ANSICHTEN = [("#/", None), ("#/", "() => document.getElementById('ort').click()"), ("#/loipen", None), ("#/loipen", AUF),
+ANSICHTEN = [("#/", None), ("#/", "() => document.getElementById('ort').click()"), ("#/loipen", None), ("#/loipen", AUF), ("#/loipen?r=50", FILTER), ("#/karte", FILTER),
              ("#/loipen?v=tabelle", None), ("#/loipen?v=gebiete", None), ("#/loipen?v=heute", None), ("#/karte", None),
              ("#/statistik", None), ("#/abdeckung", None), ("#/meine", None), ("#/gebiet/{gebiet}", AUF), ("#/loipe/{loipe}", AUF)]
 
@@ -137,6 +138,18 @@ def test_statische_seiten_ohne_ueberlappung(browser, basis, breite):  # noqa: F8
     assert alle == []
 
 
+@pytest.mark.req("U60", ak=1)
+@pytest.mark.parametrize("breite", [390, 1440])
+def test_kopf_der_gebietskarten_hat_keinen_eigenen_rahmen(browser, seite, breite):  # noqa: F811
+    """27.12.2026: Die Karte der Gebietsseiten hiess wie der Kartenkopf der Startseite (.gk) und vererbte ihm Rahmen und Abstand."""
+    ctx, page = _oeffne(browser, breite)
+    page.goto(f"{seite}/#/")
+    _fertig(page)
+    stile = page.eval_on_selector_all(".gc .gk", "els => els.map(e => { const s = getComputedStyle(e); return [s.borderTopWidth, s.marginTop, s.backgroundColor].join(' '); })")
+    ctx.close()
+    assert stile and set(stile) == {"0px 0px rgba(0, 0, 0, 0)"}
+
+
 @ohne_php
 @pytest.mark.req("U60", ak=3)
 def test_betreiberbereich_ohne_ueberlappung(browser, tmp_path):  # noqa: F811
@@ -189,7 +202,8 @@ def test_die_suche_findet_den_fehler_von_stefans_handy(browser, seite):  # noqa:
       <div id="c" style="width:60px;border:1px solid red;white-space:nowrap">Herausragender Satz</div>
       <div id="d" style="width:50px;overflow-wrap:anywhere">Zerrissenes</div>
       <button style="margin-left:0">Knopf</button><button style="margin-left:-30px">Anderer</button>
+      <div id="f" style="margin:40px 20px;border:1px solid red;border-radius:20px">Klebt am Rahmen</div>
       <div id="e" style="position:absolute;left:380px;white-space:nowrap">Zu weit rechts</div>""")
     arten = {f.split(":")[0] for f in funde(page)}
     ctx.close()
-    assert {"Text ueber Text", "abgeschnitten", "ragt heraus", "mitten im Wort umbrochen", "Kasten ueber Kasten", "ausserhalb des Bildschirms"} <= arten
+    assert {"Text ueber Text", "abgeschnitten", "ragt heraus", "mitten im Wort umbrochen", "Kasten ueber Kasten", "ausserhalb des Bildschirms", "klebt am Rand"} <= arten

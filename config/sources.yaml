@@ -3218,6 +3218,35 @@ quellen:
       seiten: [/]
       default_gebiet: gais
 
+  # Martell (27.12.2026, Noah): Biathlonzentrum Grogg nennt den Zustand der Loipen im Martelltal ("- geoeffnet -" je Loipe, ohne Stand).
+  # Rang 3 wie der Open Data Hub: Der Hub fuehrt weiter (sonst stuft P22 AK 3 die Hub-Loipen ausserhalb dieser Seite, z. B. die
+  # Hoehenloipe Sulden, zurueck); die Seite springt ein und zeigt Abweichungen. Die Namen unter aufteilen sind die des Hubs, damit
+  # beide Eintraege als dieselbe Loipe zusammenfallen.
+  - key: biathlon-martell
+    adapter: martell
+    name: Biathlonzentrum Martell (Loipen)
+    base_url: https://www.biathlon-martell.com
+    art: ortsseite
+    schliesst: [martell]
+    rang: 3
+    strecke_hinweis: "Die Seite verweist nur auf eine Übersichtskarte als PDF, nennt aber keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-27, nutzungsbedingungen_geprueft: 2026-12-27, erlaubnis: nur_test,
+              hinweis: "robots.txt erlaubt alles; Impressum: Inhalte dürfen ohne Genehmigung nicht kopiert werden, keine Freigabe zur Datenübernahme; nur Testseite bis zur Erlaubnis (Entwurf im Mail-Ausgang)"}
+    config:
+      offen_beleg: pflicht   # die Seite nennt keinen Stand; offen zaehlt erst mit Beleg (AGENT.md 9)
+      seiten: [/de/winter/loipen]
+      default_gebiet: martell
+      aufteilen:
+        "Loipe Biathlonzentrum Grogg, Martell":
+          - "Martell - Loipe Biathlonzentrum 1,5 Kilometer"
+          - "Martell - Loipe Biathlonzentrum 2 Kilometer"
+          - "Martell - Loipe Biathlonzentrum 3 Kilometer"
+          - "Martell - Loipe Biathlonzentrum 4 Kilometer"
+        "Wald-Wander-Loipe St. Maria in der Schmelz, Martell":
+          - "Martell - Loipe St. Maria in der Schmelz 1 Kilometer"
+          - "Martell - Loipe St. Maria in der Schmelz 2 Kilometer"
+          - "Martell - Loipe St. Maria in der Schmelz 3 Kilometer"
+
   # P92 bis P94 (25.12.2026): Betreiberseiten mit einem Zustand je Loipennetz (adapters/netzseiten.py), oeffentlich mit
   # Quellenhinweis (ausstehend, Stefan 25.12.2026). Name und Gebiet wie
   # das Netz aus OpenStreetMap (osm-lage-alpen); Rang 3, damit der Betreiber fuehrt und die Strecke von OpenStreetMap kommt.

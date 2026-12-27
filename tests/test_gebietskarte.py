@@ -75,7 +75,7 @@ def seite(session, tmp_path):
 @pytest.mark.req("B17", ak=[16])
 def test_gebietsseite_hat_karte_ohne_javascript_und_nummern_in_der_liste(seite):
     h = seite()
-    assert '<figure class="gk">' in h and "<script src" not in h
+    assert '<figure class="gkarte">' in h and "<script src" not in h
     srcs = re.findall(r'<img src="([^"]+)"', h)
     assert srcs and all(re.match(r"https://tile\.openstreetmap\.org/\d+/\d+/\d+\.png$", x) for x in srcs)
     assert re.search(r'<span class="n"><span class="z">1</span>', h)
@@ -86,4 +86,4 @@ def test_gebietsseite_hat_karte_ohne_javascript_und_nummern_in_der_liste(seite):
 @pytest.mark.req("B17", ak=[16])
 def test_gebietsseite_ohne_fremdkacheln_laedt_nichts_von_fremden_servern(seite):
     h = seite({"url": KACHELN["url"], "attribution": "x", "fremd": False})
-    assert '<figure class="gk">' in h and not re.search(r"<img src=\"https?://", h)
+    assert '<figure class="gkarte">' in h and not re.search(r"<img src=\"https?://", h)

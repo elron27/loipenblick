@@ -192,7 +192,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "ostallgaeu", "lechbruck-gemeinde", "goerisried", "wald-allgaeu", "aitrang", "buchenberg", "haldenwang", "altusried", "weitnau",
         "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch",  # P98
         "silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten", "landkreis-esslingen",
-        "grainau", "farchant", "altenberg-portal"}  # P100-P102, Altenberg
+        "grainau", "farchant", "altenberg-portal",  # P100-P102, Altenberg
+        "biathlon-martell"}  # Martell
 
 
 @pytest.mark.req("U6", ak=1)

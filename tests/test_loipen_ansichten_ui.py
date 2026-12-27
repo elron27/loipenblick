@@ -1,9 +1,11 @@
 """Loipen-Ansichten (U55, 19.12.): Reiter Liste, Tabelle, Gebiete, Heute fahrbar mit gemeinsamer Filterleiste,
 Mehrfachsortierung und Merken-Stern in der Tabelle."""
 
+import json
+
 import pytest
 
-from tests.test_website_ui import basis, browser  # noqa: F401  (Fixtures)
+from tests.test_website_ui import _server, basis, browser  # noqa: F401  (Fixtures)
 
 BASIS = "/index.html#/loipen?demo=1"
 
@@ -190,4 +192,54 @@ def test_loipen_im_gebiet_bleiben_am_handy_kacheln(browser, basis):
     p.goto(basis + "/index.html#/gebiet/kreuth")
     p.wait_for_selector("#gloipen .lg .lp")
     assert p.locator("#gloipen table").count() == 0 and p.locator("#gl-filter").count() == 0
+    ctx.close()
+
+
+@pytest.mark.req("U12", ak=[2])
+@pytest.mark.parametrize("breite, zuerst, eintrag", [(390, 8, "#gloipen .lp"), (1280, 15, "#gloipen tbody tr")])
+def test_loipen_stehen_vor_schnee_und_grosse_gebiete_gekuerzt(browser, basis, breite, zuerst, eintrag):
+    """Stefan 27.12.2026: Loipen direkt nach den Kennzahlen; 30 Loipen schieben Schnee und Anreise nicht weg."""
+    neu = {}
+    for datei in (basis.ordner / "daten").glob("*.json"):
+        d = json.loads(datei.read_text(encoding="utf-8"))
+        for g in d["gebiete"]:
+            if g["slug"] == "kreuth":
+                l = g["loipen"][0]
+                g["loipen"] = [{**l, "id": 900000 + i, "name": f"Loipe {i:02d}", "status": "offen" if i == 29 else "geschlossen"} for i in range(30)]
+                neu[f"daten/{datei.name}"] = json.dumps(d).encode()
+    assert neu
+    server = _server(basis.ordner, neu)
+    adresse = f"http://127.0.0.1:{server.server_address[1]}"
+    ctx = browser.new_context(viewport={"width": breite, "height": 800}, locale="de-DE", service_workers="block")
+    p = ctx.new_page()
+    p.goto(adresse + "/index.html#/gebiet/kreuth")
+    p.wait_for_selector(eintrag)
+    p.wait_for_function("LB.S.teil === false")
+    titel = p.locator("#view h2.sec").all_inner_texts()
+    assert titel[0] == "Loipen" and titel.index("Schnee") == 1
+    assert p.locator(eintrag).count() == zuerst
+    assert "Loipe 29" in p.locator(eintrag).first.inner_text()  # die einzige offene steht oben
+    p.get_by_role("button", name="Alle 30 Loipen zeigen").click()
+    assert p.locator(eintrag).count() == 30 and p.locator("#gl-alle").count() == 0
+    assert "Loipe" in p.evaluate("document.activeElement.textContent")  # Tastatur: weiter bei der ersten neuen Loipe
+    p.goto(adresse + "/index.html#/loipen")
+    p.wait_for_selector("h1:has-text('Loipen')")
+    p.go_back()
+    p.wait_for_selector(eintrag)
+    assert p.locator(eintrag).count() == 30
+    ctx.close()
+    server.shutdown()
+
+
+@pytest.mark.req("U55", ak=[1])
+def test_filter_am_handy_im_raster(browser, basis):
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}, is_mobile=True, has_touch=True, locale="de-DE")
+    p = ctx.new_page()
+    p.goto(basis + "/index.html#/loipen")
+    p.click("#f-mehr")
+    reihen = p.evaluate("""() => { const r = {}; document.querySelectorAll('#f-panel > .filter > :not(.vh)').forEach(e => {
+      const b = e.getBoundingClientRect(); (r[Math.round(b.top)] = r[Math.round(b.top)] || []).push([Math.round(b.left), Math.round(b.right)]); });
+      return Object.keys(r).sort((a, b) => a - b).map(k => r[k]); }""")
+    assert [len(r) for r in reihen] == [3, 3, 2, 2]
+    assert len({r[0][0] for r in reihen}) == 1 and len({r[-1][1] for r in reihen}) == 1  # gemeinsame linke und rechte Kante
     ctx.close()

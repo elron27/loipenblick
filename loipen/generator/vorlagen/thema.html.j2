@@ -38,7 +38,7 @@
 {% if weitere %}
 <h2>Weiter entdecken</h2>
 {{ ls.kacheln(weitere|rejectattr("land")|list, "reihe") }}
-<p class="links">{% for w in weitere if w.land %}<a href="{{ w.pfad }}">{{ w.name }}</a> · {% endfor %}<a href="entdecken/">Alle Themen</a></p>
+<p class="links">{% for w in weitere if w.land %}<a href="{{ w.pfad }}">{{ w.name }}</a> {% endfor %}<a href="entdecken/">Alle Themen</a></p>
 {% endif %}
 
 <h2>Quellen</h2>

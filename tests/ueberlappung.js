@@ -49,6 +49,12 @@
       const voll = {l: r.left, t: r.top + rand, r: r.right, b: r.bottom - rand}, {f, hart} = beschnitten(voll, e);
       if (hart && !svg && cs(hart).textOverflow !== "ellipsis") funde.add(`abgeschnitten: "${kurz(n.data)}" in ${ort(hart)}`);
       if (!svg && !rollbar(e) && (voll.r > document.documentElement.clientWidth + LUFT || voll.l < -LUFT)) funde.add(`ausserhalb des Bildschirms: "${kurz(n.data)}" in ${ort(e)}`);
+      /* Text klebt links oder rechts am runden Rahmen seines Kastens (27.12.2026: Kopf der Gebietskarte bekam fremde Regeln) */
+      const k = svg ? null : [...vorfahren(e)].find(rahmen);
+      if (k && parseFloat(cs(k).borderTopLeftRadius) >= 8 && !rollbar(e)) {
+        const q = k.getBoundingClientRect();
+        if (f.l - q.left < 4 || q.right - f.r < 4) funde.add(`klebt am Rand: "${kurz(n.data)}" in ${ort(k)}`);
+      }
       if (f.r - f.l > 1 && f.b - f.t > 1) texte.push({n, e, f, eb, svg, voll});
     }
     /* mitten im Wort umbrochen, ohne Trennstrich */
