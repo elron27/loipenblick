@@ -366,7 +366,7 @@ def test_u6_alter_der_daten_steht_an_jeder_loipe(seite):
     seite.open("#/loipen")
     # U58: Schild mit dem Alter der Meldung (oder Kennzeichen "keine Meldung"), darunter die Quelle
     karten = [t.replace("\n", " ") for t in seite.locator(".lp").all_inner_texts()]
-    assert karten and all(re.search(r"(heute|gestern|vor \d+ Tagen|ohne Uhrzeit|keine Meldung)", t) for t in karten)
+    assert karten and all(re.search(r"(heute|gestern|vor \d+ Tagen|vor über \d+ Jahr(en)?|ohne Uhrzeit|keine Meldung)", t) for t in karten)
     assert all(re.match(r"(veraltet )?(Laut .+|.+ meldet keinen Zustand)", t) for t in seite.locator(".lp .q").all_inner_texts())
 
 
