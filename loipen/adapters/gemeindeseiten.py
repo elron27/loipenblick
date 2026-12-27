@@ -561,17 +561,17 @@ def lese_martell(sel: Selector, url: str) -> Bericht:
     Loipenlaenge, Hoehenunterschied, Technik und Schwierigkeit. Kein Stand. Ein Schneemangel-Hinweis ("nicht befahrbar") macht aus
     "geoeffnet" ein "teilweise geoeffnet". Laengen und Schwierigkeit stehen als Spanne ("1,5-4 km", "leicht bis schwer"): bleiben leer."""
     b = Bericht()
-    zeiten = re.search(r"\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2} Uhr", _text(sel.xpath("//h4[contains(.,'Uhr')][1]")))
+    zeiten = re.search(r"\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2} Uhr", _text(sel.xpath("//div[contains(@class,'text-block')]/h4[contains(.,'Uhr')][1]")))
     for p in sel.xpath("//div[contains(@class,'text-block')]/p[strong]"):
         fett = [_text(s) for s in p.xpath("./strong")]
         zustand = next((m.group(1) for t in fett[1:] if (m := re.match(r"^-\s*(.+?)\s*-$", t))), "")
         if not fett or not zustand:
             continue
         text = _text(p)
-        if re.search(r"nicht befahrbar", text, re.I):
+        if re.search(r"nicht befahrbar", text, re.I) and deute_zustand(zustand)[0] == Status.OFFEN:  # "geschlossen" bleibt geschlossen
             zustand = f"teilweise {zustand}"
         feld = {m.group(1): m.group(2).strip() for m in re.finditer(r"(Start|Loipenlänge|Höhenunterschied|Technik|Schwierigkeit):\s*(.*?)(?=\s(?:Start|Loipenlänge|Höhenunterschied|Technik|Schwierigkeit):|$)", text)}
-        name = re.sub(r"^Verbingunsstück", "Verbindungsstück", fett[0]).replace(" - ", " – ")
+        name = re.sub(r"^Verbin\w*st[üu]ck", "Verbindungsstück", fett[0]).replace(" - ", " – ")
         zusatz = "; ".join(t for t in (f"Start {feld['Start']}" if "Start" in feld else "", f"Länge {feld['Loipenlänge']}" if "Loipenlänge" in feld else "",
                                        f"Höhenunterschied {feld['Höhenunterschied']}" if "Höhenunterschied" in feld else "",
                                        f"Schwierigkeit {feld['Schwierigkeit']}" if "Schwierigkeit" in feld else "", f"Öffnungszeit {zeiten.group(0)}" if zeiten else "",

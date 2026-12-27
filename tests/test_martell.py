@@ -4,17 +4,23 @@ Fixture-Regressionstest (CLAUDE.md Regel 10) mit dem Schnappschuss der Loipensei
 tests/fixtures/biathlon-martell/2026-12-27 (gekuerzt). Mock: keiner; der Hub kommt aus dem Schnappschuss vom 13.11.2026.
 """
 
+import json
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
+from sqlalchemy import select
 
-from loipen.ablauf import wende_beleg_pflicht_an
+from loipen import generator
+from loipen.ablauf import rufe_quelle_ab, wende_beleg_pflicht_an
 from loipen.adapters import ADAPTERS
+from loipen.adapters.gemeindeseiten import _laenge
 from loipen.dubletten import Eintrag, finde_dubletten
-from loipen.models import Status, Technik
+from loipen.konfig import abgleichen
+from loipen.models import Quelle, Status, Technik
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
-from tests.test_suedtirol import gebiete, odh, quelle
+from tests.test_suedtirol import ODH_PFAD, gebiete, gebiete_yaml, odh, quelle, sources
 
 BERLIN = ZoneInfo("Europe/Berlin")
 SEITE = "de/winter/loipen"
@@ -104,3 +110,52 @@ def test_martell_nur_test_und_gleicher_rang_wie_hub():
     assert q["config"]["offen_beleg"] == "pflicht" and q["schliesst"] == ["martell"]
     # Rang wie der Hub: sonst stuft P22 AK 3 Hub-Loipen ausserhalb der Biathlonseite (Hoehenloipe Sulden) zurueck
     assert q["rang"] == quelle("opendatahub")["rang"]
+
+
+@pytest.mark.req("P105", ak=1)
+def test_martell_laengenspannen_bleiben_leer():
+    assert (_laenge("1,5-4 km"), _laenge("1-3 km"), _laenge("2 km")) == (None, None, 2.0)
+
+
+@pytest.mark.req("P105", ak=2)
+def test_martell_geschlossene_loipe_mit_hinweis_bleibt_geschlossen():
+    zu = seite().replace("- geöffnet -", "- geschlossen -")
+    e, _ = lauf(zu)
+    assert next(d for d in e.loipen if d.name == VERBINDUNG).status == Status.GESCHLOSSEN
+
+
+@pytest.mark.req("P105", ak=2)
+def test_martell_oeffnungszeit_nur_aus_dem_loipenblock_und_tippfehler_im_namen():
+    mit = seite().replace('<h3 class="meldung">', '<h4>Kurs 18:00-19:30 Uhr</h4><h3 class="meldung">')
+    e, _ = lauf(mit)
+    assert all("Öffnungszeit 08:00-17:00 Uhr" in d.rohtext for d in e.loipen)
+    e, _ = lauf(seite().replace("Verbingunsstück", "Verbindungstück"))
+    assert VERBINDUNG in {d.name for d in e.loipen}
+
+
+@pytest.fixture
+def martell_site(session, tmp_path) -> Path:
+    s = sources()
+    s["quellen"] = [q for q in s["quellen"] if q["key"] in ("opendatahub", "biathlon-martell")]
+    abgleichen(session, s, gebiete_yaml())
+    seiten = {"opendatahub": {ODH_PFAD: "2026-12-23/loipen.json"}, "biathlon-martell": SEITEN_QUELLEN["biathlon-martell"]}
+    jetzt = datetime(2026, 12, 27, 9, tzinfo=BERLIN)
+    for q in session.scalars(select(Quelle)):
+        rufe_quelle_ab(session, q, FixtureFetcher(q.key, q.base_url, seiten=seiten[q.key]), jetzt)
+    generator.erzeuge(session, tmp_path, jetzt)
+    return tmp_path
+
+
+@pytest.mark.req("P105", ak=3)
+def test_martell_gesamtlauf_hub_fuehrt_und_hub_loipen_bleiben_ungestuft(martell_site):
+    index = json.loads((martell_site / "daten.json").read_text(encoding="utf-8"))
+    region = next(r for r in index["regionen"] if r["slug"] == "vinschgau-meran")
+    gebiet = next(g for g in json.loads((martell_site / region["datei"]).read_text(encoding="utf-8"))["gebiete"] if g["slug"] == "martell")
+    nach = {l["name"]: l for l in gebiet["loipen"]}
+    for name in (*BIATHLON, *SCHMELZ):
+        # der Hub fuehrt (gleicher Rang, aelterer Eintrag); die Biathlonseite steht daneben
+        assert nach[name]["quelle"]["name"].startswith("Open Data Hub"), name
+        assert [a["quelle"] for a in nach[name]["auch_bei"]] == ["Biathlonzentrum Martell (Loipen)"], name
+    assert not any(l["nicht_im_bericht"] for l in gebiet["loipen"])  # auch die Hoehenloipe Sulden bleibt, wie sie ist
+    assert "Höhenloipe Sulden" in " ".join(nach)
+    assert VERBINDUNG in nach
