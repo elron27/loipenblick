@@ -43,8 +43,17 @@ HASH_LAENGE = 12
 log = logging.getLogger(__name__)
 HINWEIS = "Alle Angaben ohne Gewähr. Quelle und Stand stehen bei jedem Wert."
 
+
+def _dauer(stunden: int | None) -> str:
+    """Speicherdauer der Meldungen als "14 Tagen" statt "336 Stunden" (steht hinter "nach")."""
+    h = stunden or 168
+    if h % 24:
+        return f"{h} Stunden"
+    return "einem Tag" if h == 24 else f"{h // 24} Tagen"
+
+
 # B30 AK 5: Kopfzeile der Testversion (LOIPEN_OEFFENTLICH=false)
-ENTSTEHUNG_LINK = '<a href="entstehung/">Wie ich entstanden bin</a> · '
+ENTSTEHUNG_LINK = '<a href="entstehung/">Wie ich entstanden bin</a> '
 TESTBAND = ('<p class="testband" id="testband" role="note"><b>Testversion, nur Test, nicht öffentlich.</b> Hier stehen auch Gebiete, die die öffentliche Seite nicht zeigt.</p>')
 
 
@@ -251,6 +260,7 @@ def erzeuge(
                       trim_blocks=True, lstrip_blocks=True)
     env.globals["csp"] = Markup(regeln)
     env.globals["entstehung_link"] = Markup(ENTSTEHUNG_LINK) if mit_entstehung else ""
+    env.globals["dauer"] = _dauer
     env.globals["stand"] = stand  # auch in Makros: eine neue App-Version holt neue Bilder
     anschrift = [z.strip() for z in (r.get("anschrift") or "").split("|") if z.strip()]
     quellen = [{"name": q.name, "url": q.base_url, "host": _host(q.base_url)}
