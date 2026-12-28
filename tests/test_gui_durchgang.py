@@ -294,3 +294,13 @@ def test_gebuehr_details_kleben_nicht_am_wert(oeffne):
         waagrecht, senkrecht = p.evaluate("""() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#gebuehr b'));
           const w = r.getBoundingClientRect(), d = document.querySelector('#gebuehr .gtog').getBoundingClientRect(); return [d.left - w.right, d.top - w.bottom]; }""")
         assert waagrecht >= 8 or senkrecht >= -1, breite  # daneben mit Abstand oder in eigener Zeile
+
+
+@pytest.mark.req("U6")
+def test_gebietsseite_handy_kennzahlen_nehmen_wenig_platz(oeffne):
+    """Besucher-Auswertung 26.12.: Gebietsseiten sind nach Heute die meistbesuchten; am Handy sollen die Loipen früh kommen."""
+    p = oeffne("#/gebiet/bayrischzell", handy=True)
+    p.wait_for_selector("#rahmen")
+    # Schriften und damit Höhen unterscheiden sich je Rechner (lokal 255 px, CI 303 px, vorher 343 px); geprüft wird darum die Vorgabe selbst
+    werte = p.eval_on_selector("#rahmen > div", "e => [getComputedStyle(e).paddingTop, getComputedStyle(e.querySelector('b')).fontSize]")
+    assert werte == ["8px", "16px"]

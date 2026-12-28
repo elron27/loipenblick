@@ -115,17 +115,19 @@ function z_rangliste(array $werte, callable $name, int $max = 10, string $spalte
 <p class="fine">Gezählt wird ohne Cookies. Wer an zwei Tagen kommt, zählt zweimal, darum ist „Besucher“ die Summe der Tagesbesucher. Bots, automatische Browser und Browser, in denen du angemeldet warst, zählen nicht. Die Zeit läuft nur, solange die Seite zu sehen ist, höchstens zwei Minuten ohne Eingabe und 15 Minuten je Ansicht. Manche Browser melden sie beim Schließen nicht.</p>
 
 <h2>Woher die Besucher kommen</h2>
-<p class="fine">Gezählt wird beim ersten Aufruf, nur der Name der Seite, von der jemand kam. „direkt“ heißt: Adresse eingetippt, Lesezeichen, App vom Startbildschirm oder eine Seite, die die Herkunft nicht verrät.</p>
+<p class="fine">Hier zählen Einstiege, also jedes Öffnen oder Neuladen der Seite (insgesamt <?= $zahl($s['einstiege']) ?>), nicht Besucher; darum ist die Summe größer als die der Besucher. Gezählt wird beim ersten Aufruf, nur der Name der Seite, von der jemand kam. „direkt“ heißt: Adresse eingetippt, Lesezeichen, App vom Startbildschirm oder eine Seite, die die Herkunft nicht verrät.</p>
 <?= z_rangliste($s['herkunft'], fn($k) => $k, 15, 'Einstiege') ?>
 
 <h2>Geräte</h2>
 <?= z_rangliste($s['geraete'], fn($k) => z_name('geraete', $k), 10, 'Einstiege') ?>
 
 <h2>Meistgesehene Gebiete</h2>
-<?= z_rangliste($s['gebiete'], fn($k) => z_name('gebiete', $k), dauer: $s['dauer']['gebiete']) ?>
+<?php $g = z_gruppiert('gebiete', $s['gebiete'], $s['dauer']['gebiete']); ?>
+<?= z_rangliste(array_map(fn($w) => $w['n'], $g), fn($k) => $k, dauer: array_map(fn($w) => $w['d'] ?? null, $g)) ?>
 
 <h2>Meistgesehene Loipen</h2>
-<?= z_rangliste($s['loipen'], fn($k) => z_name('loipen', $k), dauer: $s['dauer']['loipen']) ?>
+<?php $g = z_gruppiert('loipen', $s['loipen'], $s['dauer']['loipen']); ?>
+<?= z_rangliste(array_map(fn($w) => $w['n'], $g), fn($k) => $k, dauer: array_map(fn($w) => $w['d'] ?? null, $g)) ?>
 
 <h2>Seiten</h2>
 <?= z_rangliste($s['seiten'], fn($k) => z_name('seiten', $k), 20, dauer: $s['dauer']['seiten']) ?>

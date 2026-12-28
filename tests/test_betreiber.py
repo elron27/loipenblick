@@ -131,7 +131,7 @@ def test_m12_besucherzahlen_mit_derselben_anmeldung(ws, monkeypatch):
     assert post(ws, aktion="kurz", token=t).json() == {"ok": True, "offen": 1, "besucher": 40}
     d = post(ws, aktion="besucher", token=t).json()
     assert d["monat"] == heute[:7] and d["heute"] == [40, 1200] and d["tage"] == [[heute, 40, 1200]]
-    assert d["listen"]["loipen"] == [["Ringseeloipe (Tegernsee)", 480, 105], ["Loipe 77", 20, None]]
+    assert d["listen"]["loipen"] == [["Ringseeloipe (Tegernsee)", 480, 105], ["Loipe nicht mehr im Bestand", 20, None]]
     assert d["listen"]["seiten"] == [["Heute", 700, 30], ["Loipenseiten", 500, 105]] and d["dauer"] == 60 and d["listen"]["geraete"][0] == ["Handy", 25]
     alt = post(ws, aktion="besucher", token=t, monat="2026-01").json()
     assert alt["besucher"] == 47 and alt["heute"] == [40, 1200] and len(alt["tage"]) == 2

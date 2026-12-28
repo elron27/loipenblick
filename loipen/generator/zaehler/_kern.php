@@ -369,13 +369,33 @@ function z_name(string $feld, string $k): string
     $loipe = $z['loipen'][$k] ?? null;
     return match ($feld) {
         'gebiete' => (string) ($z['gebiete'][$k] ?? $k),
-        'loipen' => $loipe ? $loipe[0] . ' (' . ($z['gebiete'][$loipe[1]] ?? $loipe[1]) . ')' : 'Loipe ' . $k,
+        'loipen' => $loipe ? $loipe[0] . ' (' . ($z['gebiete'][$loipe[1]] ?? $loipe[1]) . ')' : 'Loipe nicht mehr im Bestand',
         'geraete' => ['handy' => 'Handy', 'tablet' => 'Tablet', 'pc' => 'PC oder Laptop', 'app' => 'Als App installiert'][$k] ?? $k,
         'seiten' => ['heute' => 'Heute', 'karte' => 'Karte', 'loipen' => 'Loipenliste', 'gebiet' => 'Gebietsseiten',
             'loipe' => 'Loipenseiten', 'statistik' => 'Statistik', 'abdeckung' => 'Abdeckung', 'meine' => 'Meine Loipen',
             'sonst' => 'Sonstige'][$k] ?? $k,
         default => $k,
     };
+}
+
+/**
+ * Ranglisten nach Anzeigename zusammenfassen: Zwei Gebiete mit gleichem Namen (z. B. Holzkirchen aus zwei Quellen) und
+ * Loipen, die es nicht mehr gibt, stehen sonst mehrfach in der Liste. Ergebnis: Name => ['n' => Aufrufe, 'd' => [Sekunden, Ansichten]],
+ * absteigend nach Aufrufen.
+ */
+function z_gruppiert(string $feld, array $werte, ?array $dauer = null): array
+{
+    $aus = [];
+    foreach ($werte as $k => $n) {
+        $name = z_name($feld, (string) $k);
+        $aus[$name]['n'] = ($aus[$name]['n'] ?? 0) + $n;
+        if ($dauer !== null && isset($dauer[$k])) {
+            $d = $aus[$name]['d'] ?? [0, 0];
+            $aus[$name]['d'] = [$d[0] + $dauer[$k][0], $d[1] + $dauer[$k][1]];
+        }
+    }
+    uasort($aus, fn($a, $b) => $b['n'] <=> $a['n']);
+    return $aus;
 }
 
 /* ---------- Anmeldung fuer die Auswertung ---------- */

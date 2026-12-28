@@ -200,6 +200,7 @@ def test_u37_iphone_zeigt_anleitung_und_merkt_nicht_jetzt(kontext, basis):
     hinweis.wait_for()
     assert "Teilen" in hinweis.inner_text() and "Zum Home-Bildschirm" in hinweis.inner_text()
     assert page.locator("#app-knopf").is_visible()
+    assert page.evaluate("document.getElementById('app-hinweis') !== document.getElementById('view').firstElementChild")  # nicht vor dem Inhalt
     page.click("#app-spaeter")
     assert hinweis.count() == 0
     page.reload()
