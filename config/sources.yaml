@@ -1466,9 +1466,9 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "Der Wintersportbericht der Zugspitz Arena nennt keinen Streckenverlauf; der Startpunkt kommt von tirol.at."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-19, nutzungsbedingungen_geprueft: 2026-11-19, erlaubnis: ausstehend,
               hinweis: "robots.txt fehlt (404) = keine Sperre; Intermaps ist Bezahldienst (P17), Ausnahme nur Testversion",
-              p17_ausnahme: "Stefan 19.11.2026: nur Testversion, vor Livegang Erlaubnis einholen"}
+              p17_ausnahme: "Stefan 29.12.2026: Intermaps oeffentlich mit Quellenhinweis zeigen wie Innsbruck (zuvor nur Testversion, 19.11.2026)"}
     config:
       pfad: /zugspitzarena/snowreport_zugspitzarena.aspx?lang=de
       default_gebiet: zugspitz-arena
@@ -1612,9 +1612,9 @@ quellen:
     schliesst: [hoernerdoerfer, balderschwang]
     rang: 2
     strecke_hinweis: "Der Schneebericht der Hörnerdörfer nennt nur Ort, Status und Länge, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: nur_test,
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-11-20, nutzungsbedingungen_geprueft: 2026-11-20, erlaubnis: ausstehend,
               hinweis: "robots.txt fehlt (404) = keine Sperre; Impressum hoernerdoerfer.de: Nutzung der Daten zu anderen Zwecken nur mit schriftlicher Zustimmung",
-              p17_ausnahme: "Stefan 19.11.2026: Intermaps nur fuer die Testversion, vor dem Livegang Erlaubnis einholen"}
+              p17_ausnahme: "Stefan 29.12.2026: Intermaps oeffentlich mit Quellenhinweis zeigen wie Innsbruck (zuvor nur Testversion, 19.11.2026)"}
     config:
       pfad: /hoernerdoerfer_srm/hoernerdoerfer.aspx
       default_gebiet: hoernerdoerfer

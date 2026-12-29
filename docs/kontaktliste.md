@@ -8,7 +8,7 @@ Stand 27.11.2026. Wird bei jeder neuen Quelle ergänzt. Gepflegt im Repo, Kopie 
 Anbindung funktioniert, mit einer Vorführung der Testseite. Vor dem Livegang wird jede Quelle auf `nur_test` geprüft
 (Pflichtpunkt in [livegang-checkliste-stefan.md](livegang-checkliste-stefan.md)).
 
-**Stand 29.12.2026 (Stefan):** Alle Erlaubnis-Mails sind versendet; alle Quellen außer den beiden Intermaps-Quellen (Zugspitz Arena, Hörnerdörfer) stehen auf `ausstehend` und werden mit Quellenhinweis gezeigt. Bei Widerspruch zurück auf `nur_test` oder `abgelehnt`.
+**Stand 29.12.2026 (Stefan):** Alle Erlaubnis-Mails sind versendet; alle Quellen stehen auf `ausstehend` (auch die Intermaps-Quellen Zugspitz Arena und Hörnerdörfer, Stefan 29.12.) und werden mit Quellenhinweis gezeigt. Bei Widerspruch zurück auf `nur_test` oder `abgelehnt`.
 
 **Livegang-Regel (Stefan, 10.12.2026):** Voller Livegang noch am 10.12. Quellen ohne Rückmeldung stehen auf `ausstehend` und werden mit Quellenhinweis gezeigt; nur ausdrücklich Widersprechende (`abgelehnt`) und die Intermaps-Quellen (Innsbruck, Zugspitz Arena, Hörnerdörfer, Bezahldienst) bleiben `nur_test` (Innsbruck seit 25.12.2026 `ausstehend`, Stefan). Chiemgau steht auf `liegt_vor` (nur nicht kommerziell, Stefan trägt die Verantwortung). Die Spalte „Stand“ unten nennt teils noch `nur_test`; maßgeblich ist `config/sources.yaml`. Kein Nachfassen, bei Beschwerde erst Gespräch.
 
