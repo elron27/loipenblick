@@ -89,7 +89,7 @@ def test_p71_gespurte_kilometer_sind_offen_und_fehlender_ort_gibt_warnung():
 def test_p71_quellen_sind_nur_test_gebiete_stehen_in_der_region():
     for key, gebiete in (("scheidegg", {"scheidegg"}), ("bregenzerwald-loipenbericht", WALD)):
         q = quelle(key)
-        assert q["nutzung"]["erlaubnis"] == "nur_test" and set(q["schliesst"]) == gebiete
+        assert q["nutzung"]["erlaubnis"] == "ausstehend" and set(q["schliesst"]) == gebiete
     assert quelle("bregenzerwald-loipenbericht")["config"]["offen_beleg"] == "pflicht"
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert {regionen[o] for o in WALD} == {"bregenzerwald"}
@@ -141,6 +141,6 @@ def test_p72_oberreute_liest_fuenf_loipen_mit_laenge_technik_status_und_stand():
 @pytest.mark.req("P72", ak=2)
 def test_p72_quelle_nur_test_und_gebiet_in_der_region():
     q = quelle("oberreute")
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht" and q["schliesst"] == ["oberreute"]
+    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht" and q["schliesst"] == ["oberreute"]
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert regionen["oberreute"] == "westallgaeu"

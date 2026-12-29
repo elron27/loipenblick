@@ -27,6 +27,6 @@ def test_altenberg_23_strecken_ohne_abruf_und_ohne_zustand():
 @pytest.mark.req("P98", ak=2)
 def test_altenberg_nur_testversion_und_gebiet_vorhanden():
     q = _quelle()
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht" and q["rang"] == 4
+    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht" and q["rang"] == 4
     gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert gebiete["altenberg"]["region"] == "erzgebirge"

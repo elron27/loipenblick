@@ -106,7 +106,7 @@ def test_martell_hub_und_biathlonseite_sind_dieselben_loipen():
 @pytest.mark.req("P105", ak=3)
 def test_martell_nur_test_und_gleicher_rang_wie_hub():
     q = quelle("biathlon-martell")
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["nutzung"]["robots"] == "erlaubt"
+    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["nutzung"]["robots"] == "erlaubt"
     assert q["config"]["offen_beleg"] == "pflicht" and q["schliesst"] == ["martell"]
     # Rang wie der Hub: sonst stuft P22 AK 3 Hub-Loipen ausserhalb der Biathlonseite (Hoehenloipe Sulden) zurueck
     assert q["rang"] == quelle("opendatahub")["rang"]

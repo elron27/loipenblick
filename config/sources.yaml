@@ -1198,8 +1198,8 @@ quellen:
     rang: 4
     querpruefung: true
     strecke_hinweis: "kaunertal.com bietet einen GPX-Download je Loipe, der Verlauf wird nicht übernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-kaunertal.md"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-kaunertal.md Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       offen_beleg: pflicht   # Status ohne Zeitstempel; offen nur mit Stand der letzten 7 Tage oder Schneehoehe
       pfad: /de/Ihr-Kaunertal/im-Winter/Langlaufen
@@ -1216,8 +1216,8 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Die Seite verweist auf eine Google-Karte; der Verlauf wird nicht übernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt (Yoast) ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt (Yoast) ohne Sperre; Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       offen_beleg: pflicht   # Zustand von Hand mit Stand; offen nur mit Stand der letzten 7 Tage
       pfad: /index.php/sportangebot/skilanglauf/
@@ -1234,8 +1234,8 @@ quellen:
     base_url: https://www.tsv-oberpframmern.de
     art: portal
     rang: 2
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. tsv-oberpframmern.de/skilanglauf nennt Loipen und Parken, aber keinen Zustand (Wix-Seite); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. tsv-oberpframmern.de/skilanglauf nennt Loipen und Parken, aber keinen Zustand (Wix-Seite); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-ebersberger-land.md Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       default_gebiet: osm-niederpframmern   # dasselbe Netz wie die OSM-Lage (Relationen Loipe Tal, Loipe Esterndorf), eine Nadel statt zwei
       offen_beleg: pflicht
@@ -1257,8 +1257,8 @@ quellen:
     base_url: https://www.chiemsee-alpenland.de
     art: portal
     rang: 4
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Das Tourenportal nennt die Zellerreiter Loipen des WSV (15,28 km) ohne Zustand: 'Den aktuellen Zustand können Sie beim WSV erfragen'. robots.txt sperrt nur /neos/ und Warenkorb; Erlaubnis noch nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Das Tourenportal nennt die Zellerreiter Loipen des WSV (15,28 km) ohne Zustand: 'Den aktuellen Zustand können Sie beim WSV erfragen'. robots.txt sperrt nur /neos/ und Warenkorb; Erlaubnis noch nicht angefragt Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       default_gebiet: zellerreit
       offen_beleg: pflicht
@@ -1279,8 +1279,8 @@ quellen:
     art: portal
     rang: 4
     strecke_hinweis: "Die Detailseiten bieten GPX-Tracks; der Verlauf wird nicht übernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "pfaffen-winkel.de hat keine robots.txt (HTTP 404); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-pfaffenwinkel.md"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-13, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "pfaffen-winkel.de hat keine robots.txt (HTTP 404); Erlaubnis noch nicht angefragt, Mailentwurf in livegang/vorbereitung/erlaubnis-mails-pfaffenwinkel.md Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       offen_beleg: pflicht   # Gespurt-Satz hat einen Stand je Satz, nicht je Gemeinde; offen nur mit Stand der letzten 7 Tage
       pfad: /winter/langlaufen
@@ -1864,8 +1864,8 @@ quellen:
     base_url: https://www.jachenau.de
     art: portal
     rang: 9
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Backlog (Stefan 12.12.): bleibt nur_test, jachenau.de/loipenbericht ist Freitext ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. jachenau.de/loipenbericht ist ein Freitext (Saison 2026/27 noch nicht eroeffnet, Stand 26.11.2026) ohne Daten je Loipe; Backlog (Stefan 12.12.): bleibt nur_test, jachenau.de/loipenbericht ist Freitext ohne Daten je Loipe; Erlaubnis-Mail als Entwurf im Postfach Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       default_gebiet: jachenau
       offen_beleg: pflicht
@@ -1915,8 +1915,8 @@ quellen:
     art: portal
     rang: 5
     strecke_hinweis: "Schweiz Tourismus nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nur ?noidx=; gleicher Datenbestand wie tourinfra (green-solutions.info), Erlaubnis noch nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur ?noidx=; gleicher Datenbestand wie tourinfra (green-solutions.info), Erlaubnis noch nicht angefragt Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     zeitplan:
       saison_uhrzeiten: [7, 13]
       nebensaison_uhrzeiten: [8]
@@ -2329,8 +2329,8 @@ quellen:
     art: portal
     rang: 5
     strecke_hinweis: "Die Loipenliste der Wintersport-Arena Sauerland nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: nur_test,
-              hinweis: "robots.txt ist leer (nichts verboten); Impressum ohne Nutzungsbedingungen für Daten. Anfrage steht aus."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: ausstehend,
+              hinweis: "robots.txt ist leer (nichts verboten); Impressum ohne Nutzungsbedingungen für Daten. Anfrage steht aus. Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /nordisch/loipengebiete-und-schneehoehen
       default_gebiet: sl-winterberg
@@ -2753,8 +2753,8 @@ quellen:
     schliesst: [hohtann-belchen]
     rang: 2
     strecke_hinweis: "Der Loipenbericht von hohtann-belchen.de nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum: Verwertung nur mit Zustimmung. Anfrage steht aus."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-23, nutzungsbedingungen_geprueft: 2026-12-23, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum: Verwertung nur mit Zustimmung. Anfrage steht aus. Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /
       default_gebiet: hohtann-belchen
@@ -2770,8 +2770,8 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Der Loipenbericht des Nordic-Centers Notschrei nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum nicht auf Zustimmung geprueft; Anfrage steht aus (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum nicht auf Zustimmung geprueft; Anfrage steht aus (Entwurf im Mail-Ausgang) Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /
       default_gebiet: hochschwarzwald
@@ -2861,8 +2861,8 @@ quellen:
     schliesst: [scheidegg]
     rang: 2
     strecke_hinweis: "Der Schneebericht Scheidegg nennt keinen Streckenverlauf (Outdooractive-Links je Loipe, nicht abgerufen)."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
-              hinweis: "scheidegg.de hat keine robots.txt (404) = keine Sperre; Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang), Stand je Abruf steht auf der Seite"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
+              hinweis: "scheidegg.de hat keine robots.txt (404) = keine Sperre; Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang), Stand je Abruf steht auf der Seite Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /schneebericht/
       offen_beleg: pflicht   # Stand steht auf der Seite; offen zaehlt mit Stand der letzten 7 Tage
@@ -2876,8 +2876,8 @@ quellen:
     schliesst: [hittisau, sulzberg-vorarlberg, au-schoppernau, boedele, bezau, hochhaederich, sibratsgfaell, bizau]
     rang: 3
     strecke_hinweis: "Der Loipenbericht des Bregenzerwalds nennt je Ort nur gespurte Kilometer und Zustand, keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: nur_test,
-              hinweis: "robots.txt erlaubt alles (Disallow leer); Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang). Die Einzelloipen liefert ein bergfex-Skript, bergfex ist Sammeldienst und wird nicht abgerufen"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt alles (Disallow leer); Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang). Die Einzelloipen liefert ein bergfex-Skript, bergfex ist Sammeldienst und wird nicht abgerufen Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /berichte/loipenbericht/
       offen_beleg: pflicht   # der Bericht nennt keinen Stand: offen zaehlt erst mit Beleg
@@ -2903,8 +2903,8 @@ quellen:
     schliesst: [oberreute]
     rang: 2
     strecke_hinweis: "Der Loipenbericht Oberreute nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: nur_test,
-              hinweis: "robots.txt sperrt nur Bilddateien; Impressum nicht auf Freigabe zur Datenuebernahme geprueft; nicht angefragt (Entwurf im Mail-Ausgang); Stand je Bericht steht auf der Seite"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur Bilddateien; Impressum nicht auf Freigabe zur Datenuebernahme geprueft; nicht angefragt (Entwurf im Mail-Ausgang); Stand je Bericht steht auf der Seite Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       pfad: /langlauf
       offen_beleg: pflicht   # Stand von Hand gepflegt: offen zaehlt mit Stand der letzten 7 Tage
@@ -3230,8 +3230,8 @@ quellen:
     schliesst: [martell]
     rang: 3
     strecke_hinweis: "Die Seite verweist nur auf eine Übersichtskarte als PDF, nennt aber keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-27, nutzungsbedingungen_geprueft: 2026-12-27, erlaubnis: nur_test,
-              hinweis: "robots.txt erlaubt alles; Impressum: Inhalte dürfen ohne Genehmigung nicht kopiert werden, keine Freigabe zur Datenübernahme; nur Testseite bis zur Erlaubnis (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-27, nutzungsbedingungen_geprueft: 2026-12-27, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt alles; Impressum: Inhalte dürfen ohne Genehmigung nicht kopiert werden, keine Freigabe zur Datenübernahme; nur Testseite bis zur Erlaubnis (Entwurf im Mail-Ausgang) Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       offen_beleg: pflicht   # die Seite nennt keinen Stand; offen zaehlt erst mit Beleg (AGENT.md 9)
       seiten: [/de/winter/loipen]
@@ -4295,8 +4295,8 @@ quellen:
     art: portal
     rang: 4
     strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: nur_test,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Privates, gemeinnuetziges Portal ohne Zustand; Impressum verlangt Erlaubnis nur fuer Bilder; nicht angefragt. Zustandsquelle altenberg.de ist durch Anubis gesperrt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: ausstehend,
+              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Privates, gemeinnuetziges Portal ohne Zustand; Impressum verlangt Erlaubnis nur fuer Bilder; nicht angefragt. Zustandsquelle altenberg.de ist durch Anubis gesperrt Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
     config:
       offen_beleg: pflicht
       default_gebiet: altenberg

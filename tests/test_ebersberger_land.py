@@ -58,7 +58,7 @@ def test_p55_fehlende_oder_leere_seite_ist_unvollstaendig():
 @pytest.mark.req("P55", ak=3)
 def test_p55_alter_stand_zeigt_nie_offen():
     q = quelle("waldsportpark-ebersberg")
-    assert q["config"]["offen_beleg"] == "pflicht" and q["nutzung"]["erlaubnis"] == "nur_test"
+    assert q["config"]["offen_beleg"] == "pflicht" and q["nutzung"]["erlaubnis"] == "ausstehend"
 
 
 @pytest.mark.req("P55", ak=4)
@@ -67,7 +67,7 @@ def test_p55_handloipen_oberpframmern_und_zellerreit():
         q = quelle(key)
         r = HandloipenAdapter().run(q["base_url"], q["config"], None)
         assert len(r.loipen) == anzahl and {d.gebiet_slug for d in r.loipen} == {gebiet}
-        assert {d.status for d in r.loipen} == {Status.UNBEKANNT} and q["nutzung"]["erlaubnis"] == "nur_test"
+        assert {d.status for d in r.loipen} == {Status.UNBEKANNT} and q["nutzung"]["erlaubnis"] == "ausstehend"
     q = quelle("tsv-oberpframmern")
     tal, esterndorf = HandloipenAdapter().run(q["base_url"], q["config"], None).loipen
     assert (tal.laenge_km, esterndorf.laenge_km, tal.technik) == (3.0, 6.0, Technik.BEIDES)

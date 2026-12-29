@@ -103,7 +103,7 @@ def test_p64_leere_seite_ist_warnung_und_quelle_nur_test():
     unbekanntes = html(ARENA, "loipengebiete.html").replace("Altastenberg", "Neuland", 1)
     assert lauf(ARENA, {ARENA_PFAD: unbekanntes}).warnungen == ["Loipengebiet ohne Zuordnung: Neuland"]
     q = quelle(ARENA)
-    assert q["nutzung"]["erlaubnis"] == "nur_test" and q["config"]["offen_beleg"] == "pflicht"
+    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht"
     assert "P64" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
 
 
@@ -145,7 +145,7 @@ def test_p65_spurdatum_entscheidet(gespurt, bericht, erwartet):
 def test_p65_leere_seite_und_nur_test():
     e = lauf(HOHTANN, {"": "<html></html>"})
     assert e.loipen == [] and not e.vollstaendig and len(e.warnungen) == 1
-    assert quelle(HOHTANN)["nutzung"]["erlaubnis"] == "nur_test"
+    assert quelle(HOHTANN)["nutzung"]["erlaubnis"] == "ausstehend"
     assert "P65" in (CONFIG_DIR.parent / "docs" / "kontaktliste.md").read_text(encoding="utf-8")
 
 
