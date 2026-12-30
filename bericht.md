@@ -1,6 +1,6 @@
-# Datenqualität 2026-12-29
+# Datenqualität 2026-12-30
 
-Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.739** (Vortag 4.756).
+Seite erzeugt 2026-12-30T16:19+01:00, 3.791 Loipen. **Fehlende echte Werte: 4.758** (Vortag 4.739).
 
 „Quelle nennt keine Angabe“ zählt hier als fehlend. Nicht verlangt: Schwierigkeit und Rundkurs bei Netz-Zeilen, Gespurt/Klassisch/Skating bei Loipen ohne bekannten Status.
 
@@ -8,16 +8,16 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 
 | Feld | Echt | Keine Angabe | Offen | Anteil echt | Schwelle | Bis zur Schwelle |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Parkplatz | 3.246 | 19 | 525 | 86 % | 95 % | 355 |
-| Parkplatz: Gebühr oder kostenlos | 2.880 | 385 | 525 | 76 % | 75 % | erreicht |
-| Länge | 3.634 | 156 | 0 | 96 % | 90 % | erreicht |
-| Gespurt | 3.403 | 0 | 45 | 99 % | – | – |
-| Klassisch | 3.408 | 0 | 40 | 99 % | – | – |
-| Skating | 3.408 | 0 | 40 | 99 % | – | – |
-| Schwierigkeit | 3.042 | 575 | 0 | 84 % | 75 % | erreicht |
-| Technik | 3.507 | 283 | 0 | 93 % | 90 % | erreicht |
-| Rundkurs | 2.917 | 700 | 0 | 81 % | 70 % | erreicht |
-| Flutlicht | 2.344 | 1.446 | 0 | 62 % | 75 % | 499 |
+| Parkplatz | 3.247 | 19 | 525 | 86 % | 95 % | 355 |
+| Parkplatz: Gebühr oder kostenlos | 2.882 | 384 | 525 | 76 % | 75 % | erreicht |
+| Länge | 3.635 | 156 | 0 | 96 % | 90 % | erreicht |
+| Gespurt | 3.400 | 0 | 41 | 99 % | – | – |
+| Klassisch | 3.397 | 0 | 44 | 99 % | – | – |
+| Skating | 3.397 | 0 | 44 | 99 % | – | – |
+| Schwierigkeit | 3.033 | 586 | 0 | 84 % | 75 % | erreicht |
+| Technik | 3.501 | 290 | 0 | 92 % | 90 % | erreicht |
+| Rundkurs | 2.915 | 704 | 0 | 81 % | 70 % | erreicht |
+| Flutlicht | 2.351 | 1.440 | 0 | 62 % | 75 % | 493 |
 
 ## Je Region (Anteil echt)
 
@@ -32,11 +32,11 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Hochschwarzwald | 191 | 199 | 95 % | 92 % | 100 % | 89 % | 98 % | 98 % | 24 % |
 | Westallgäu (Landkreis Lindau) | 32 | 164 | 0 % | 0 % | 72 % | 0 % | 94 % | 22 % | 0 % |
 | Sauerland (Winterberg, Willingen, Schmallenberg) | 127 | 140 | 98 % | 90 % | 100 % | 91 % | 91 % | 99 % | 20 % |
-| Pongau | 53 | 136 | 89 % | 70 % | 100 % | 98 % | 49 % | 88 % | 6 % |
+| Pongau | 53 | 138 | 89 % | 70 % | 100 % | 98 % | 49 % | 88 % | 6 % |
 | Harz | 27 | 125 | 0 % | 0 % | 96 % | 96 % | 4 % | 33 % | 7 % |
 | Nordschwarzwald | 60 | 119 | 67 % | 50 % | 98 % | 93 % | 100 % | 73 % | 20 % |
 | Thüringer Wald | 133 | 111 | 100 % | 91 % | 100 % | 98 % | 100 % | 99 % | 28 % |
-| Graubünden | 98 | 109 | 97 % | 94 % | 99 % | 59 % | 100 % | 68 % | 66 % |
+| Graubünden | 87 | 101 | 97 % | 93 % | 99 % | 54 % | 100 % | 65 % | 70 % |
 | Salzkammergut (Oberösterreich) | 41 | 88 | 95 % | 63 % | 90 % | 95 % | 95 % | 42 % | 0 % |
 | Wallis | 62 | 85 | 87 % | 76 % | 100 % | 11 % | 100 % | 71 % | 85 % |
 | Württembergisches Allgäu | 47 | 82 | 81 % | 68 % | 74 % | 72 % | 100 % | 68 % | 62 % |
@@ -44,26 +44,27 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Salzburger Saalachtal | 14 | 78 | 0 % | 0 % | 100 % | 100 % | 0 % | 7 % | 0 % |
 | Oberpfälzer Wald | 14 | 71 | 0 % | 0 % | 100 % | 0 % | 71 % | 14 % | 14 % |
 | Ostschweiz | 46 | 70 | 96 % | 96 % | 87 % | 22 % | 89 % | 61 % | 72 % |
-| Chiemgau | 83 | 67 | 95 % | 94 % | 95 % | 95 % | 95 % | 95 % | 69 % |
 | Rhön und Vogelsberg (Hessen) | 12 | 64 | 0 % | 0 % | 75 % | 0 % | 92 % | 0 % | 0 % |
-| Pinzgau | 39 | 59 | 97 % | 90 % | 100 % | 94 % | 64 % | 91 % | 15 % |
+| Chiemgau | 83 | 58 | 95 % | 94 % | 95 % | 95 % | 95 % | 95 % | 69 % |
 | Rhön (Bayern) | 14 | 58 | 14 % | 14 % | 93 % | 0 % | 100 % | 0 % | 21 % |
+| Pinzgau | 38 | 57 | 97 % | 92 % | 100 % | 94 % | 63 % | 91 % | 16 % |
 | Zentralschweiz | 54 | 57 | 100 % | 93 % | 98 % | 58 % | 100 % | 64 % | 69 % |
 | Werdenfelser Land (Grainau, Farchant) | 13 | 54 | 0 % | 0 % | 85 % | 62 % | 85 % | 46 % | 8 % |
+| Cortina und Comelico | 14 | 52 | 86 % | 86 % | 100 % | 100 % | 0 % | 21 % | 64 % |
 | Drei Zinnen, Gsies und Antholz | 94 | 51 | 100 % | 83 % | 95 % | 100 % | 94 % | 97 % | 93 % |
 | Tennengau | 19 | 50 | 42 % | 42 % | 100 % | 100 % | 100 % | 19 % | 21 % |
 | Vogtland | 7 | 47 | 0 % | 0 % | 0 % | 0 % | 0 % | 14 % | 14 % |
 | Pfaffenwinkel | 22 | 46 | 100 % | 55 % | 100 % | 100 % | 55 % | 73 % | 9 % |
-| Cortina und Comelico | 14 | 45 | 86 % | 86 % | 100 % | 100 % | 0 % | 21 % | 64 % |
+| Voralpenland und Schwaben | 18 | 46 | 56 % | 56 % | 100 % | 20 % | 56 % | 0 % | 28 % |
 | Pyhrn-Priel | 24 | 42 | 92 % | 46 % | 100 % | 96 % | 100 % | 92 % | 0 % |
 | Fichtelgebirge | 75 | 40 | 100 % | 84 % | 100 % | 89 % | 89 % | 95 % | 89 % |
 | Außerfern | 111 | 39 | 100 % | 94 % | 95 % | 96 % | 95 % | 96 % | 92 % |
-| Voralpenland und Schwaben | 16 | 38 | 50 % | 50 % | 100 % | 33 % | 62 % | 0 % | 31 % |
 | Gröden, Seiser Alm und Alta Badia | 45 | 38 | 100 % | 80 % | 89 % | 98 % | 87 % | 96 % | 84 % |
 | Unterallgäu | 7 | 37 | 0 % | 0 % | 86 % | 29 % | 57 % | 0 % | 0 % |
 | Ötztal, Pitztal und Imst | 48 | 31 | 100 % | 92 % | 98 % | 94 % | 94 % | 83 % | 79 % |
 | Miesbacher Land | 21 | 30 | 71 % | 52 % | 100 % | 100 % | 100 % | 68 % | 62 % |
 | Tiroler Oberland, Paznaun und Arlberg | 74 | 28 | 100 % | 92 % | 100 % | 100 % | 100 % | 88 % | 82 % |
+| Waadt | 22 | 27 | 100 % | 86 % | 100 % | 23 % | 77 % | 69 % | 77 % |
 | Frankenwald | 49 | 26 | 86 % | 63 % | 100 % | 100 % | 100 % | 98 % | 100 % |
 | Innsbruck und Umgebung | 57 | 26 | 100 % | 91 % | 96 % | 96 % | 98 % | 84 % | 89 % |
 | Region Freiburg | 13 | 26 | 100 % | 85 % | 100 % | 8 % | 100 % | 17 % | 77 % |
@@ -74,7 +75,7 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Ennstal und Kalkalpen | 6 | 22 | 0 % | 0 % | 83 % | 50 % | 100 % | 0 % | 0 % |
 | Salzburger Lungau | 14 | 22 | 71 % | 71 % | 100 % | 100 % | 100 % | 100 % | 7 % |
 | Bayerischer Wald | 254 | 21 | 100 % | 92 % | 100 % | 100 % | 100 % | 100 % | 100 % |
-| Bern und Berner Oberland | 38 | 21 | 100 % | 97 % | 100 % | 79 % | 100 % | 64 % | 89 % |
+| Bern und Berner Oberland | 37 | 21 | 100 % | 97 % | 100 % | 79 % | 100 % | 64 % | 89 % |
 | Kaiserwinkl | 25 | 20 | 100 % | 92 % | 100 % | 92 % | 92 % | 76 % | 68 % |
 | Achensee und Karwendel | 30 | 18 | 100 % | 90 % | 97 % | 100 % | 100 % | 83 % | 73 % |
 | Berchtesgadener Land | 33 | 17 | 100 % | 100 % | 100 % | 100 % | 82 % | 67 % | 100 % |
@@ -82,21 +83,21 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Klostertal und Brandnertal | 8 | 17 | 62 % | 25 % | 100 % | 100 % | 100 % | 100 % | 0 % |
 | Frankenwald und Obermain | 7 | 15 | 86 % | 14 % | 100 % | – | 71 % | – | 14 % |
 | Nassfeld und Gailtal | 5 | 15 | 100 % | 20 % | 20 % | – | 100 % | – | 0 % |
-| Pustertal, Ahrntal und Kronplatz | 13 | 15 | 100 % | 92 % | 85 % | 100 % | 85 % | 92 % | 77 % |
 | Bayerisches Inntal | 8 | 14 | 100 % | 100 % | 100 % | 62 % | 100 % | 38 % | 25 % |
 | Tegernseer Tal | 37 | 14 | 100 % | 100 % | 100 % | 100 % | 100 % | 68 % | 95 % |
 | Niederösterreich: Ötscher bis Semmering | 8 | 14 | 88 % | 38 % | 100 % | – | 88 % | – | 12 % |
 | Fuschlsee-Region | 6 | 14 | 83 % | 67 % | 100 % | 80 % | 67 % | 40 % | 17 % |
+| Pustertal, Ahrntal und Kronplatz | 13 | 14 | 100 % | 92 % | 85 % | 100 % | 85 % | 92 % | 77 % |
 | Innviertel und Sauwald | 5 | 13 | 40 % | 20 % | 80 % | – | 80 % | – | 20 % |
 | Region Murau | 14 | 13 | 86 % | 57 % | 100 % | 100 % | 79 % | 100 % | 100 % |
 | Oberpfalz | 4 | 12 | 50 % | 25 % | 100 % | – | 25 % | – | 0 % |
 | Vinschgau und Meraner Land | 30 | 12 | 100 % | 97 % | 90 % | 97 % | 97 % | 100 % | 97 % |
 | Frankenalb und Mittelfranken | 6 | 11 | 83 % | 50 % | 100 % | – | 33 % | – | 50 % |
 | Kitzbüheler Alpen | 80 | 11 | 100 % | 91 % | 99 % | 100 % | 100 % | 97 % | 99 % |
-| Waadt | 10 | 10 | 100 % | 70 % | 100 % | 0 % | 100 % | 0 % | 50 % |
 | Goms | 39 | 10 | 100 % | 74 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Gesäuse und Liezen | 7 | 9 | 86 % | 29 % | 100 % | 100 % | 86 % | 100 % | 71 % |
 | Hochsteiermark | 9 | 9 | 100 % | 56 % | 100 % | 100 % | 89 % | 100 % | 56 % |
+| Ausseerland-Salzkammergut | 29 | 7 | 100 % | 97 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Montafon | 37 | 7 | 100 % | 89 % | 100 % | 100 % | 97 % | 100 % | 100 % |
 | Eisacktal, Wipptal und Sarntal | 15 | 7 | 100 % | 60 % | 93 % | 100 % | 100 % | 100 % | 100 % |
 | Trentino | 7 | 7 | 100 % | 71 % | 100 % | – | 100 % | – | 29 % |
@@ -113,7 +114,6 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Kufsteinerland | 23 | 3 | 100 % | 100 % | 100 % | 96 % | 100 % | 96 % | 96 % |
 | Zwei-Seen-Land (Kochelsee, Walchensee) | 2 | 2 | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 0 % |
 | Weissensee | 1 | 2 | 100 % | 100 % | 100 % | – | 100 % | – | 0 % |
-| Ausseerland-Salzkammergut | 29 | 2 | 100 % | 97 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Alpenwelt Karwendel | 15 | 1 | 100 % | 100 % | 100 % | 100 % | 100 % | 93 % | 100 % |
 | Leitzachtal | 18 | 1 | 100 % | 100 % | 100 % | 100 % | 100 % | 94 % | 100 % |
 | Priental | 4 | 1 | 100 % | 100 % | 100 % | 100 % | 100 % | 75 % | 100 % |
@@ -134,22 +134,22 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 
 | Quelle | Loipen | Fehlend | Parkplatz | Gebühr | Länge | Schwierigkeit | Technik | Rundkurs | Flutlicht |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Schweiz Tourismus (Schneebericht, Daten infosnow.ch) | 346 | 533 | 82 % | 78 % | 99 % | 38 % | 100 % | 59 % | 82 % |
+| Schweiz Tourismus (Schneebericht, Daten infosnow.ch) | 346 | 542 | 82 % | 78 % | 99 % | 36 % | 99 % | 59 % | 84 % |
 | Oberösterreich Tourismus (Loipenberichte) | 170 | 367 | 87 % | 44 % | 95 % | 95 % | 96 % | 60 % | 4 % |
 | Loipenportal Thüringer Wald und Sauerland (Stiftung Sicherheit im Skisport, DSV) | 249 | 219 | 100 % | 91 % | 100 % | 96 % | 100 % | 100 % | 25 % |
 | Loipenportal (Stiftung Sicherheit im Skisport, DSV) | 216 | 212 | 98 % | 94 % | 100 % | 86 % | 100 % | 99 % | 24 % |
+| Dolomiti NordicSki (Loipenstatus) | 126 | 131 | 98 % | 81 % | 100 % | 100 % | 78 % | 87 % | 83 % |
 | Oberharz (Wintersportbericht) | 27 | 125 | 0 % | 0 % | 96 % | 96 % | 4 % | 33 % | 7 % |
-| Dolomiti NordicSki (Loipenstatus) | 126 | 125 | 98 % | 81 % | 100 % | 100 % | 78 % | 87 % | 83 % |
 | Tourismusverband Ostallgäu (Loipenverzeichnis) | 29 | 121 | 0 % | 0 % | 97 % | 31 % | 97 % | 55 % | 3 % |
 | Loipenpark Rhön | 23 | 119 | 0 % | 0 % | 83 % | 0 % | 96 % | 0 % | 4 % |
 | Tirol Werbung (tirol.at) | 508 | 117 | 100 % | 92 % | 98 % | 98 % | 98 % | 96 % | 95 % |
 | Westallgäu Tourismus (Loipen) | 23 | 115 | 0 % | 0 % | 78 % | 0 % | 96 % | 26 % | 0 % |
+| Salzburger Sportwelt (Langlauf-Touren) | 37 | 91 | 100 % | 73 % | 100 % | 97 % | 43 % | 100 % | 0 % |
 | Wintersport im Erzgebirge (Loipen Altenberg) | 23 | 90 | 0 % | 0 % | 96 % | 100 % | 100 % | 13 % | 0 % |
-| Salzburger Sportwelt (Langlauf-Touren) | 37 | 89 | 100 % | 73 % | 100 % | 97 % | 43 % | 100 % | 0 % |
 | Loipennetze aus OpenStreetMap (Bayern, Lage ohne Status) | 40 | 78 | 65 % | 45 % | 100 % | – | 62 % | – | 32 % |
 | Salzburger Saalachtal Tourismus (Langlaufen) | 14 | 78 | 0 % | 0 % | 100 % | 100 % | 0 % | 7 % | 0 % |
-| Loipennetze aus OpenStreetMap (Alpenraum, Lage ohne Status) | 65 | 77 | 97 % | 77 % | 100 % | – | 88 % | – | 20 % |
 | Skiclub Kaufbeuren (Loipenbericht) | 16 | 75 | 0 % | 0 % | 94 % | 0 % | 100 % | 31 % | 6 % |
+| Loipennetze aus OpenStreetMap (Alpenraum, Lage ohne Status) | 64 | 75 | 97 % | 77 % | 100 % | – | 89 % | – | 20 % |
 | Tourismusverband Annaberg-Lungötz (Loipen im Lammertal) | 22 | 73 | 23 % | 23 % | 100 % | 100 % | 100 % | 14 % | 9 % |
 | Heuberger Loipen e.V. | 15 | 67 | 0 % | 0 % | 100 % | 0 % | 100 % | 33 % | 20 % |
 | TSV Nusplingen (Schneebericht) | 11 | 63 | 0 % | 0 % | 0 % | 0 % | 100 % | 27 % | 0 % |
@@ -159,11 +159,11 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Gemeinde Argenbühl (Langlaufen) | 9 | 51 | 0 % | 0 % | 0 % | 0 % | 100 % | 33 % | 0 % |
 | SLZ Silberhütte (Loipenstatus) | 10 | 50 | 0 % | 0 % | 100 % | 0 % | 100 % | 0 % | 10 % |
 | Tourismusverband Pfaffenwinkel (Langlaufen) | 22 | 46 | 100 % | 55 % | 100 % | 100 % | 55 % | 73 % | 9 % |
-| Chiemgau Tourismus (chiemsee-chiemgau.info, Loipen) | 79 | 43 | 100 % | 99 % | 100 % | 100 % | 95 % | 100 % | 72 % |
 | Stadt Marienberg (Wintersportbericht) | 6 | 42 | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
 | Gemeinde Farchant (Loipen im Loisachtal) | 11 | 41 | 0 % | 0 % | 100 % | 73 % | 100 % | 55 % | 0 % |
 | Open Data Hub Südtirol (LTS) | 99 | 39 | 100 % | 86 % | 84 % | 99 % | 100 % | 100 % | 100 % |
 | Regionalentwicklung Oberland (REO-Cloud, Landkreis Miesbach) | 36 | 35 | 86 % | 75 % | 100 % | 100 % | 100 % | 64 % | 78 % |
+| Chiemgau Tourismus (chiemsee-chiemgau.info, Loipen) | 79 | 34 | 100 % | 99 % | 100 % | 100 % | 95 % | 100 % | 72 % |
 | Loipenportal Nordschwarzwald (Stiftung Sicherheit im Skisport) | 28 | 33 | 100 % | 68 % | 100 % | 96 % | 100 % | 100 % | 18 % |
 | Gemeinde Muldenhammer (Winterbericht) | 5 | 33 | 0 % | 0 % | 0 % | 0 % | 0 % | 20 % | 20 % |
 | Wintersportbericht Oberallgäu (Oy-Mittelberg Tourismus) | 9 | 32 | 0 % | 0 % | 89 % | 100 % | 100 % | 44 % | 11 % |
@@ -175,6 +175,7 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Steinwald-Allianz (Loipen im Überblick) | 8 | 28 | 100 % | 100 % | 100 % | 0 % | 0 % | 50 % | 0 % |
 | Markt Dietmannsried (Loipennetz) | 7 | 28 | 0 % | 0 % | 100 % | 100 % | 100 % | 0 % | 0 % |
 | Kurort Seiffen (Skigebiet Seiffen und Neuhausen) | 4 | 28 | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
+| Steiermark Tourismus (Tourenportal Langlauf) | 74 | 28 | 97 % | 82 % | 100 % | 100 % | 93 % | 100 % | 100 % |
 | Damüls Faschina Tourismus (Schneebericht Damüls-Mellau, Intermaps) | 7 | 28 | 0 % | 0 % | 100 % | 57 % | 100 % | 43 % | 0 % |
 | SC Gerstetten (Lifte und Loipen) | 5 | 26 | 0 % | 0 % | 80 % | 0 % | 100 % | 0 % | 0 % |
 | Frankenwald (tourinfra Loipenmanager) | 49 | 26 | 86 % | 63 % | 100 % | 100 % | 100 % | 98 % | 100 % |
@@ -184,7 +185,6 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Markt Altusried (Wintersport) | 4 | 24 | 0 % | 0 % | 100 % | 0 % | 0 % | 0 % | 0 % |
 | Gemeinde Oberreute (Aktueller Loipenbericht) | 5 | 24 | 0 % | 0 % | 100 % | 0 % | 100 % | 20 % | 0 % |
 | Gemeinde Missen-Wilhams (Langlauf) | 6 | 23 | 0 % | 0 % | 100 % | 83 % | 100 % | 33 % | 0 % |
-| Steiermark Tourismus (Tourenportal Langlauf) | 74 | 23 | 97 % | 82 % | 100 % | 100 % | 93 % | 100 % | 100 % |
 | Loßburg Information (Schneebericht) | 5 | 22 | 0 % | 0 % | 80 % | 80 % | 100 % | 0 % | 0 % |
 | Naturpark Frau-Holle-Land (Schneebericht Hoher Meißner) | 4 | 22 | 0 % | 0 % | 100 % | 0 % | 25 % | 25 % | 0 % |
 | Bayerischer Wald (tourinfra Loipenmanager) | 252 | 21 | 100 % | 92 % | 100 % | 100 % | 100 % | 100 % | 100 % |
@@ -222,7 +222,6 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Isny Marketing (Schneehöhen- und Loipenbericht) | 12 | 11 | 100 % | 92 % | 100 % | 100 % | 100 % | 92 % | 25 % |
 | Bad Hindelang Tourismus (Langlaufen) | 3 | 11 | 0 % | 0 % | 100 % | 67 % | 67 % | 67 % | 33 % |
 | Füssen Tourismus und Marketing (Aktuelle Loipen-Info) | 3 | 11 | 100 % | 100 % | 33 % | 33 % | 33 % | 33 % | 0 % |
-| Zell am See-Kaprun Tourismus (Loipen) | 9 | 11 | 100 % | 67 % | 100 % | 100 % | 100 % | 100 % | 11 % |
 | Olympiaregion Seefeld (Loipenbericht) | 6 | 11 | 100 % | 100 % | 17 % | 100 % | 100 % | 0 % | 100 % |
 | Tourismus Oberstdorf (Wintersportbericht) | 14 | 10 | 100 % | 100 % | 100 % | 79 % | 79 % | 86 % | 100 % |
 | Markt Weitnau (Wintersport) | 2 | 10 | 0 % | 0 % | 100 % | 0 % | 50 % | 50 % | 0 % |
@@ -232,8 +231,10 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Goms Tourismus (tourinfra Loipenmanager) | 39 | 10 | 100 % | 74 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Gemeinde Haldenwang (Langlaufloipen) | 3 | 9 | 0 % | 0 % | 100 % | 100 % | 100 % | 100 % | 0 % |
 | Wildkogel-Arena (Langlaufen in Bramberg und Neukirchen) | 4 | 9 | 100 % | 100 % | 100 % | 100 % | 0 % | 75 % | 0 % |
+| Zell am See-Kaprun Tourismus (Loipen) | 8 | 9 | 100 % | 75 % | 100 % | 100 % | 100 % | 100 % | 12 % |
 | Gemeinde Königsfeld im Schwarzwald (Loipen) | 6 | 8 | 100 % | 100 % | 100 % | 100 % | 100 % | 67 % | 0 % |
 | Loipenförderverein Freudenstadt (Loipenbericht) | 12 | 8 | 100 % | 92 % | 100 % | 83 % | 100 % | 100 % | 58 % |
+| Förderverein Waldsportpark Ebersberg (Skilanglauf) | 2 | 8 | 100 % | 100 % | 100 % | 0 % | 0 % | 0 % | 0 % |
 | Mittersill Plus (Langlauf-Touren) | 7 | 8 | 100 % | 100 % | 100 % | 100 % | 57 % | 100 % | 29 % |
 | Stadt Immenstadt (Wintersportbericht) | 10 | 7 | 100 % | 90 % | 100 % | 100 % | 100 % | 80 % | 60 % |
 | Gemeinde Unteregg (Loipe des TTSC) | 1 | 7 | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % | 0 % |
@@ -269,6 +270,7 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Visit Trentino (Centro Fondo Regole di Malosco) | 1 | 2 | 100 % | 0 % | 100 % | – | 100 % | – | 0 % |
 | Ski-Club Grattavache (Centre nordique Le Crêt) | 1 | 2 | 100 % | 0 % | 100 % | – | 100 % | – | 0 % |
 | Sci Club Bedretto | 1 | 2 | 100 % | 0 % | 100 % | – | 100 % | – | 0 % |
+| Campra (Centro nordico) | 1 | 2 | 100 % | 100 % | 100 % | – | 0 % | – | 0 % |
 | Evolène Région (Live) | 1 | 2 | 100 % | 0 % | 100 % | – | 100 % | – | 0 % |
 | Langlauf Finsterwald | 1 | 2 | 100 % | 0 % | 100 % | – | 100 % | – | 0 % |
 | Alpenwelt Karwendel (Loipenbericht) | 15 | 1 | 100 % | 100 % | 100 % | 100 % | 100 % | 93 % | 100 % |
@@ -291,7 +293,7 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Destination Davos Klosters (tourinfra Loipenmanager) | 36 | 0 | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % | 100 % |
 | Loipe Gonten | 1 | 0 | 100 % | 100 % | 100 % | – | 100 % | – | 100 % |
 
-## Gebiets-Arbeitsliste (Top 20 von 558, ganze Liste in arbeitsliste.csv)
+## Gebiets-Arbeitsliste (Top 20 von 559, ganze Liste in arbeitsliste.csv)
 
 | Gebiet | Region | Loipen | Fehlend | kumuliert |
 | --- | --- | ---: | ---: | ---: |
@@ -300,18 +302,18 @@ Seite erzeugt 2026-12-29T17:09+01:00, 3.790 Loipen. **Fehlende echte Werte: 4.73
 | Kaufbeuren | ostallgaeu | 16 | 75 | 5.1 % |
 | Heuberg (Gosheim, Böttingen, Wehingen) | schwaebische-alb | 15 | 67 | 6.5 % |
 | Nusplingen und Schwenningen (Heuberg) | schwaebische-alb | 11 | 63 | 7.8 % |
-| Ferienland Schwarzwald (Schonach, Schönwald, Triberg, Furtwangen) | hochschwarzwald | 47 | 58 | 9.1 % |
-| Johanngeorgenstadt | erzgebirge | 9 | 57 | 10.3 % |
-| Rotes Moor und Hochrhön | hessische-rhoen | 11 | 57 | 11.5 % |
-| Vallée de La Brévine | jura-drei-seen-land | 14 | 52 | 12.6 % |
-| Argenbühl | wuerttembergisches-allgaeu | 9 | 51 | 13.7 % |
-| Silberhütte (Bärnau, Flossenbürg) | oberpfaelzer-wald | 10 | 50 | 14.7 % |
-| Obergünzburg und Günzach | ostallgaeu | 12 | 47 | 15.7 % |
-| Altenau (Oberharz) | harz | 10 | 46 | 16.7 % |
-| Lindenberg im Allgäu | westallgaeu | 9 | 45 | 17.6 % |
-| Marienberg (Gelobtland, Satzung, Rübenau) | erzgebirge | 6 | 42 | 18.5 % |
-| Kaltenbronn | nordschwarzwald | 11 | 41 | 19.4 % |
-| Vallée de La Sagne | jura-drei-seen-land | 10 | 39 | 20.2 % |
-| Lofer und St. Martin | saalachtal | 7 | 35 | 20.9 % |
-| Arosa Lenzerheide | graubuenden | 25 | 33 | 21.6 % |
-| Mont-Soleil - Mont-Crosin | jura-drei-seen-land | 9 | 33 | 22.3 % |
+| Ferienland Schwarzwald (Schonach, Schönwald, Triberg, Furtwangen) | hochschwarzwald | 47 | 58 | 9.0 % |
+| Johanngeorgenstadt | erzgebirge | 9 | 57 | 10.2 % |
+| Rotes Moor und Hochrhön | hessische-rhoen | 11 | 57 | 11.4 % |
+| Vallée de La Brévine | jura-drei-seen-land | 14 | 52 | 12.5 % |
+| Argenbühl | wuerttembergisches-allgaeu | 9 | 51 | 13.6 % |
+| Silberhütte (Bärnau, Flossenbürg) | oberpfaelzer-wald | 10 | 50 | 14.6 % |
+| Obergünzburg und Günzach | ostallgaeu | 12 | 47 | 15.6 % |
+| Altenau (Oberharz) | harz | 10 | 46 | 16.6 % |
+| Lindenberg im Allgäu | westallgaeu | 9 | 45 | 17.5 % |
+| Marienberg (Gelobtland, Satzung, Rübenau) | erzgebirge | 6 | 42 | 18.4 % |
+| Kaltenbronn | nordschwarzwald | 11 | 41 | 19.3 % |
+| Vallée de La Sagne | jura-drei-seen-land | 10 | 39 | 20.1 % |
+| Val Comelico (Padola) | cortina-comelico | 12 | 38 | 20.9 % |
+| Lofer und St. Martin | saalachtal | 7 | 35 | 21.6 % |
+| Arosa Lenzerheide | graubuenden | 25 | 33 | 22.3 % |
