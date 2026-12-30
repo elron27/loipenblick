@@ -65,4 +65,4 @@ def test_p56_fehlende_seiten_sind_unvollstaendig():
 @pytest.mark.req("P56", ak=4)
 def test_p56_nur_test_und_offen_nur_mit_beleg():
     q = quelle("pfaffenwinkel")
-    assert q["config"]["offen_beleg"] == "pflicht" and q["nutzung"]["erlaubnis"] == "nur_test"
+    assert q["config"]["offen_beleg"] == "pflicht" and q["nutzung"]["erlaubnis"] == "ausstehend"

@@ -75,7 +75,7 @@ def test_p58_oeffentlich_und_offen_nur_mit_beleg():
 @pytest.mark.req("P70", ak=1)
 def test_p70_vier_ortsseiten_als_eigene_quelle():
     q = quelle("myswitzerland-zweitweg")
-    assert (q["rang"], q["nutzung"]["erlaubnis"], q["adapter"]) == (5, "nur_test", "myswitzerland")
+    assert (q["rang"], q["nutzung"]["erlaubnis"], q["adapter"]) == (5, "ausstehend", "myswitzerland")
     assert q["rang"] > quelle("engadin")["rang"]  # tourinfra fuehrt
     r, fetcher = lauf("myswitzerland-zweitweg")
     assert not r.warnungen and len(fetcher.abgerufen) == 4

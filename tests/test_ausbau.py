@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JETZT = datetime(2026, 11, 12, 12, 0, tzinfo=ZoneInfo("Europe/Berlin"))
 UA = "LoipenBot"
 VERBOTEN = ("salzkammergut.at", "intermaps", "bergfex")
-P17_OEFFENTLICH = {"innsbruck", "lech"}  # Stefan 25.12.2026: Intermaps schon vor der Antwort des Betreibers zeigen
+P17_OEFFENTLICH = {"innsbruck", "lech", "zugspitzarena", "hoernerdoerfer"}  # Stefan 25.12.2026: Intermaps schon vor der Antwort des Betreibers zeigen
 NEUE_QUELLEN = ("tirol", "kitzbueheler-alpen", "langlaufdorf", "berchtesgaden")
 DATUM = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

@@ -9027,7 +9027,7 @@ gebiete:
     hoehe_m: 425
     automatisch: true
 - slug: osm-peiting
-  name: Peiting
+  name: Peiting (OSM-Netz)
   region: osm-voralpenland
   hoehe_m: 730
   lat: 47.77
