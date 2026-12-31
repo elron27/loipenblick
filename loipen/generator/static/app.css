@@ -665,3 +665,13 @@ details.agruppe>ul.plain{padding:0 10px 10px}
 /* Besucher-Auswertung 26.12.: Gebietsseiten sind nach Heute die meistbesuchten, fast alle am Handy. Die Kennzahlen nehmen dort
    weniger Platz, damit die Loipen früher auf dem Bildschirm stehen. */
 @media(max-width:700px){.kv#rahmen{gap:8px;margin:10px 0}.kv#rahmen>div{padding:8px 12px}.kv#rahmen small{font-size:11px}.kv#rahmen b{font-size:16px;line-height:1.25}.kv#rahmen .fine{margin-top:0}}
+/* U61: Schalter "Punkte" in der Legende, kleiner Punkt ohne Strecke, Hinweis */
+.legende .pkmk{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:var(--cy);color:var(--cy-ink)}
+.legende .pkmk i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.legende .lgb.pu[aria-pressed="false"] .pkmk{background:transparent;border:2px solid var(--mute)}
+.legende .lgb.pu[aria-pressed="false"] .pkmk i{display:none}
+@media(max-width:600px){.legende .pkmk{width:18px;height:18px}}
+.mk.klein{width:14px;height:14px;border-width:2px;box-shadow:0 0 0 2px #ffffffcc}
+.mapw .punkte-hinweis{position:absolute;z-index:999;top:64px;left:58px;margin:0;max-width:min(380px,calc(100% - 70px));padding:9px 14px;background:var(--solid);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:13px;line-height:1.35}
+.mapw .punkte-hinweis[hidden]{display:none}
+@media(max-width:979px){.mapw .punkte-hinweis{top:58px}.legende li:has(.lgb.pu){order:-1}}

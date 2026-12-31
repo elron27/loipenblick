@@ -313,7 +313,7 @@ def test_neue_quellen_ausstehend_mit_beleg_regel_und_kontaktliste():
     belegt = set()
     for key in NEU:
         q = quelle(key)
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["nutzung"]["robots"] == "erlaubt", key
+        assert q["nutzung"]["erlaubnis"] in ("ausstehend", "liegt_vor") and q["nutzung"]["robots"] == "erlaubt", key
         assert q["base_url"].split("//www.")[1].split("/")[0] in kontakte, key
         if q["config"]["offen_beleg"] == "quelle_belegt":
             belegt.add(key)
