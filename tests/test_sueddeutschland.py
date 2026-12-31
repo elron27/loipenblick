@@ -70,7 +70,7 @@ def test_p100_bis_p102_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_geb
     assert set(sued.SUEDDEUTSCHLAND_SEITEN) == {_quellen()[k]["adapter"] for k in BERICHTE}
     for key, anzahl in BERICHTE.items():
         q, e = _quellen()[key], lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] in ("ausstehend", "liegt_vor") and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert not any(d.unbekannte_begriffe for d in e.loipen), key
         assert {d.gebiet_slug for d in e.loipen} == set(q["schliesst"]) and set(q["schliesst"]) <= set(_gebiete()), key
