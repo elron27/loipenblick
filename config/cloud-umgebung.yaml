@@ -76,6 +76,7 @@ hosts:
   - www.muensingen.com
   # P57 (17.12.2026): Chiemgau Tourismus, Loipenliste
   - www.chiemsee-chiemgau.info
+  - www.reitimwinkl.de
   # P61 (17.12.2026): Kurort Oberwiesenthal, Statusliste (nur Test)
   - www.oberwiesenthal.de
   # P64/P65 (23.12.2026): Zustand je Loipe im Sauerland und am Belchen (nur Test)
