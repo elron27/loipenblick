@@ -1,6 +1,7 @@
 """Registry der Adapter. Neue Adapter werden hier eingetragen (P1)."""
 
 from loipen.adapters.allgaeu_gemeinden import ALLGAEU_SEITEN
+from loipen.adapters.allgaeu_vereine import ALLGAEU_VEREINE
 from loipen.adapters.gemeindeseiten import GEMEINDESEITEN, MARTELL
 from loipen.adapters.netzseiten import NETZSEITEN
 from loipen.adapters.allgaeu_stadt import KemptenAdapter, LeutkirchAdapter
@@ -118,6 +119,8 @@ ADAPTERS: dict[str, Adapter] = {
     **MARTELL,
     # P95-P97 (25.12.2026): Vereins- und Gemeindeseiten im Allgaeu
     **ALLGAEU_SEITEN,
+    # P109 (31.12.2026): Vereins- und Liftseiten im Allgaeu
+    **ALLGAEU_VEREINE,
     # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg, nur Test
     **SUEDDEUTSCHLAND_SEITEN,
     **NETZSEITEN,

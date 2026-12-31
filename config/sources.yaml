@@ -3995,20 +3995,78 @@ quellen:
         - {key: mondloipe, name: "Mondloipe", laenge_km: 3.0, technik: skating, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
         - {key: sonnenloipe, name: "Sonnenloipe", laenge_km: 11.0, technik: unbekannt, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
         - {key: panoramaloipe, name: "Panoramaloipe Böhen", laenge_km: 6.0, technik: unbekannt, hinweis: "Angaben aus der Winterkarte Ottobeuren vom Dezember 2020. Zustand nennt der Betreiber nicht.", url: "https://www.ottobeuren.de/fileadmin/user_upload/Tourismus/pdf/Winterkarte_Ottobeuren_TPF_2020_12_10.pdf"}
+  # P109 (31.12.2026): Vereins- und Liftseiten im Allgaeu mit Zustand
   - key: unteregg
-    adapter: handloipen
-    name: Gemeinde Unteregg (Loipe des TTSC)
-    base_url: https://www.unteregg.de
-    art: portal
+    adapter: warmisried
+    name: Loipe Warmisried (TTSC)
+    base_url: https://loipe-warmisried.de
+    art: ortsseite
+    schliesst: [unteregg]
     rang: 4
-    strecke_hinweis: "Die Seite des Betreibers wird nicht abgerufen, der Verlauf nicht übernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Von Hand gepflegt, nichts wird abgerufen. Die Gemeinde nennt die Loipe des TTSC ohne Laenge und Zustand; nicht angefragt"}
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt den Abruf; Bericht mit Datum, Stand zuletzt 17.01.2024; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      seiten: [/status-karte/]
       default_gebiet: unteregg
-      loipen:
-        - {key: loipe-warmisried, name: "Loipe Unteregg und Warmisried (TTSC)", technik: unbekannt, hinweis: "Der TTSC richtet die Loipe laut Gemeinde Unteregg ein. Länge und Zustand nennt die Seite nicht.", url: "https://www.unteregg.de/"}
+      namen: {"Standard Loipe": "Loipe Warmisried", "Windrad Runde": "Windradrunde Warmisried"}
+  - key: thalhofen
+    adapter: thalhofen
+    name: FC Thalhofen, Abteilung Ski (Loipen)
+    base_url: https://www.fc-thalhofen.de
+    art: ortsseite
+    schliesst: [marktoberdorf]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "keine robots.txt (404); Zustand als Farbe je Technik mit Datum; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/index.php/ski/nordisch]
+      default_gebiet: marktoberdorf
+  - key: bidingen
+    adapter: bidingen
+    name: SV Bidingen (Loipe am Skilift)
+    base_url: https://www.sv-bidingen.de
+    art: ortsseite
+    schliesst: [bidingen]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt den Abruf; ein Satz mit Datum; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/abteilungen/skilift]
+      default_gebiet: bidingen
+  - key: berger-hoehe
+    adapter: berger-hoehe
+    name: Skilift Berger Höhe, Wangen (Loipen)
+    base_url: https://www.skilift-berger-hoehe.de
+    art: ortsseite
+    schliesst: [wangen-im-allgaeu]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt den Abruf; freie Saetze mit Datum, gelten fuer alle vier Runden; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/]
+      default_gebiet: wangen-im-allgaeu
+  - key: vogt
+    adapter: vogt
+    name: Sportclub Vogt, Abteilung Langlauf
+    base_url: https://www.sc-vogt.de
+    art: ortsseite
+    schliesst: [vogt]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt den Abruf; freie Saetze mit Datum fuer alle Loipen um Vogt und Waldburg; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      seiten: [/langlauf/articles/Flutlichtloipe_Vogt.html]
+      default_gebiet: vogt
   - key: heimenkirch
     adapter: handloipen
     name: Markt Heimenkirch (Langlauf)

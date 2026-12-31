@@ -30,7 +30,7 @@ BERICHTE = {"kaufbeuren": 16, "stoettwang": 3, "oberguenzburg": 5, "eggenthal": 
             "dietmannsried": 7, "oy-mittelberg": 4, "immenstadt-stadt": 10, "westallgaeu": 23,
             "wintersportbericht-oberallgaeu": 36}
 STAMMDATEN = {"ostallgaeu": 29, "lechbruck-gemeinde": 1, "goerisried": 2, "wald-allgaeu": 1, "aitrang": 3, "buchenberg": 4, "haldenwang": 3,
-              "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6, "unteregg": 1,
+              "altusried": 4, "weitnau": 2, "missen-wilhams": 6, "alpsee-gruenten": 5, "bad-hindelang": 3, "ottobeuren": 6,
               "heimenkirch": 1}
 
 
@@ -266,7 +266,7 @@ def test_p98_stammdaten_ohne_abruf_und_ohne_zustand():
 @pytest.mark.req("P98", ak=3)
 def test_p98_allgaeu_hat_alle_vier_regionen_und_wetterstationen():
     alle = [d for k in (*BERICHTE, *STAMMDATEN) for d in lauf(k).loipen]
-    assert len(alle) == 188
+    assert len(alle) == 187  # Unteregg gehoert seit P109 zu test_allgaeu_vereine.py
     neu = {d.gebiet_slug for d in alle}
     assert {_gebiete()[g]["region"] for g in neu} == {"ostallgaeu", "oberallgaeu", "unterallgaeu", "westallgaeu"}
     assert all(_gebiete()[g]["wetterstation"]["id"] for g in neu)
