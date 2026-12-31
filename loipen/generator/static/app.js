@@ -29,10 +29,12 @@ function legende(tal, filter) {
     var sanft = tal && s === "geschlossen", wort = s === "unbekannt" ? "Keine Angabe" : WORT[s];
     var mk = '<span class="mk' + (sanft ? " sanft" : "") + '" data-s="' + s + '" style="background:' + (tal ? talFarbe(s) : FARBE[s]) + '">' + (tal ? "" : zeichenSvg(s, 14)) + "</span>";
     if (filter) return '<li><button type="button" class="lgb" data-s="' + s + '" aria-pressed="' + (filter[s] !== false) + '" title="' + esc(wort) + ' ein- oder ausblenden">' + mk + '<span class="lbl">' + wort + "</span></button></li>";
-    return "<li>" + mk + wort + "</li>"; }).join("") + (filter && filter.webcam != null ? WEBCAM_SCHALTER.replace("%P", String(filter.webcam)) : "") + "</ul>";
+    return "<li>" + mk + wort + "</li>"; }).join("") + (filter && filter.punkte != null ? PUNKTE_SCHALTER.replace("%P", String(filter.punkte)) : "") + (filter && filter.webcam != null ? WEBCAM_SCHALTER.replace("%P", String(filter.webcam)) : "") + "</ul>";
 }
 /* Webcam-Ebene auf der Karte: Schalter im Stil der Legende, nur Kamerasymbol */
 var KAM_SVG = '<svg viewBox="0 0 24 24" width="%s" height="%s" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/></svg>';
+/* U61: Schalter "Punkte": aus = Loipen mit Strecke ohne Punkt, nur die Strecke; Loipen ohne Strecke behalten einen kleinen Punkt */
+var PUNKTE_SCHALTER = '<li><button type="button" class="lgb pu" id="pk-schalter" aria-pressed="%P" title="Punkte der Loipen mit Strecke ein- oder ausblenden"><span class="pkmk"><i></i></span><span class="lbl">Punkte</span></button></li>';
 var WEBCAM_SCHALTER = '<li><button type="button" class="lgb wc" id="wc-schalter" aria-pressed="%P" title="Webcams ein- oder ausblenden"><span class="wcmk">' + KAM_SVG.replace(/%s/g, "14") + '</span><span class="lbl">Webcams</span></button></li>';
 var RANG = {offen: 0, eingeschraenkt: 1, unbekannt: 2, geschlossen: 3};
 /* Nadel/Buendel: unbekannt zaehlt nie gegen geschlossen. Offen > eingeschraenkt > geschlossen > nur unbekannt (Stefan 21.12.) */
@@ -1184,6 +1186,11 @@ function punktIcon(status, titel) {
   return L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [22, 22],
     html: '<span class="mk" data-s="' + status + '" style="background:' + FARBE[status] + '">' + zeichenSvg(status, 16) + '</span><span class="vh">' + esc(titel) + "</span>"});
 }
+/* U61: kleiner Punkt fuer Loipen ohne Strecke, wenn die Punkte ausgeblendet sind (Tippflaeche bleibt 44 px) */
+function punktIconKlein(status, titel) {
+  return L.divIcon({className: "mkw", iconSize: [44, 44], iconAnchor: [22, 22],
+    html: '<span class="mk klein" data-s="' + status + '" style="background:' + FARBE[status] + '"></span><span class="vh">' + esc(titel) + "</span>"});
+}
 /* 25: Buendel als Ring mit den Anteilen der Zustaende; die Mitte ist neutral, damit eine offene von 40 Loipen nicht alles gruen faerbt */
 function buendelIcon(stati) {
   var n = stati.length, z = {}, ab = 0, teile = [];
@@ -1533,12 +1540,12 @@ function karteEinpassen() {
 }
 window.addEventListener("resize", karteEinpassen);
 /* Issue #98: Zustandsfilter der Karte; bleibt beim Wechsel der Ansicht erhalten, ein Neuladen setzt ihn zurueck */
-var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") === true};
+var KARTE_FILTER = {offen: true, eingeschraenkt: true, geschlossen: true, unbekannt: true, webcam: speicher("karte_webcam") === true, punkte: speicher("karte_punkte") !== false};
 function seiteKarte(q) {
   q = Object.assign({}, q); delete q.max;  // Die Karte hat keine Höchstlänge; der Umkreis deckt das ab
   (function () {
     var alle = filtere(q), liste = alle.filter(function (l) { return l.lat != null; }), ohne = alle.length - liste.length;
-    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + '<h1 class="vh">Karte der Loipen</h1>' + filterLeiste(q, "/karte", true, true) + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende(false, KARTE_FILTER) + '<div class="sel glass" id="sel" hidden></div></div>' +
+    view.innerHTML = (S.demo ? '<p class="demo">Vorschau mit Beispielwerten, keine echten Daten.</p>' : "") + '<h1 class="vh">Karte der Loipen</h1>' + filterLeiste(q, "/karte", true, true) + '<div class="mapw" id="mapw"><div id="map" role="region" aria-label="Karte der Loipen"></div>' + legende(false, KARTE_FILTER) + '<div class="sel glass" id="sel" hidden></div><p class="punkte-hinweis" id="punkte-hinweis" hidden></p></div>' +
       /* Issue #97 AK 4: der Weg zu den Loipen ohne Standort bleibt, auch wenn der Hinweis zu ist */
       (ohne ? '<p class="fine ohne-standort" id="ohne-standort"><a href="#/loipen' + esc(queryStr(q)) + '">' + ohne + " Loipen ohne Standort nur in der Liste</a></p>" : "");
     filterBinden(q, "/karte");
@@ -1546,7 +1553,25 @@ function seiteKarte(q) {
     var m = grundkarte(document.getElementById("map"));
     var ids = {}; liste.forEach(function (l) { ids[l.id] = l; });
     var sel = document.getElementById("sel"), gewaehlt = null, fokusZiel = null;
-    var marker = [], linien = [];
+    var marker = [], linien = [], gpxIds = {};
+    /* U61: Punkte aus -> nur Loipen ohne Strecke behalten ihren (kleinen) Punkt */
+    function markerSichtbar(x) { return KARTE_FILTER[x.l.status] !== false && (KARTE_FILTER.punkte !== false || !gpxIds[String(x.l.id)]); }
+    function punktIcons() {
+      marker.forEach(function (x) {
+        var klein = KARTE_FILTER.punkte === false && !gpxIds[String(x.l.id)], ic = klein ? x.icKlein : x.icNormal;
+        if (x.mk.options.icon !== ic) x.mk.setIcon(ic);
+      });
+    }
+    function hinweisNeu() {
+      var h = document.getElementById("punkte-hinweis"); if (!h) return;
+      var n = 0, offen = 0;
+      if (KARTE_FILTER.punkte === false && !alleAus() && m._loaded) {
+        var b = m.getBounds();
+        marker.forEach(function (x) { if (markerSichtbar(x) && !gpxIds[String(x.l.id)] && b.contains([x.l.lat, x.l.lon])) { n++; if (x.l.status === "offen" || x.l.status === "eingeschraenkt") offen++; } });
+      }
+      h.hidden = !n;
+      if (n) h.textContent = (n === 1 ? "1 Loipe ohne Strecke bleibt" : n + " Loipen ohne Strecke bleiben") + " als kleiner Punkt" + (offen ? " (" + offen + " offen)" : "");
+    }
     function zuKnopf(wert, label) { return '<button type="button" class="zu" data-zu="' + wert + '" aria-label="' + label + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'; }
     function alleAus() { return ["offen", "eingeschraenkt", "geschlossen", "unbekannt"].every(function (s) { return KARTE_FILTER[s] === false; }); }
     /* Ein Feld unten: leere Karte, Loipenauswahl oder Hinweis (Issues #97, #98, #99) */
@@ -1584,18 +1609,21 @@ function seiteKarte(q) {
     m.on("click", function () { schliesseAuswahl(); });  /* freie Karte; Marker und Bedienelemente erreichen das nicht */
     /* Issue #98: Marker und Strecken nach den aktiven Zustaenden der Legende */
     function filterAnwenden() {
+      punktIcons();
       cluster.clearLayers();
-      cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
+      cluster.addLayers(marker.filter(function (x) { return markerSichtbar(x); }).map(function (x) { return x.mk; }));
       linien.forEach(function (x) {
         var an = KARTE_FILTER[x.l.status] !== false;
         if (an && !m.hasLayer(x.pl)) x.pl.addTo(m); else if (!an && m.hasLayer(x.pl)) m.removeLayer(x.pl);
       });
-      document.querySelectorAll(".mapw .legende .lgb:not(.wc)").forEach(function (b) { b.setAttribute("aria-pressed", String(KARTE_FILTER[b.dataset.s] !== false)); });
+      document.querySelectorAll(".mapw .legende .lgb:not(.wc):not(.pu)").forEach(function (b) { b.setAttribute("aria-pressed", String(KARTE_FILTER[b.dataset.s] !== false)); });
       if (gewaehlt && KARTE_FILTER[gewaehlt.status] === false) gewaehlt = null;
       zeigeSel();
+      hinweisNeu();
     }
     document.querySelector(".mapw .legende").addEventListener("click", function (e) {
       var b = e.target.closest(".lgb"); if (!b) return;
+      if (b.classList.contains("pu")) { KARTE_FILTER.punkte = KARTE_FILTER.punkte === false; speicher("karte_punkte", KARTE_FILTER.punkte); b.setAttribute("aria-pressed", String(KARTE_FILTER.punkte)); filterAnwenden(); return; }
       if (b.classList.contains("wc")) { KARTE_FILTER.webcam = KARTE_FILTER.webcam !== true; speicher("karte_webcam", KARTE_FILTER.webcam); webcamEbene(); return; }
       KARTE_FILTER[b.dataset.s] = KARTE_FILTER[b.dataset.s] === false;
       filterAnwenden();
@@ -1610,9 +1638,10 @@ function seiteKarte(q) {
       Object.keys(st).forEach(function (id) {
         var l = ids[id]; if (!l || st[id].length < 2) return;
         var pl = L.polyline(st[id], {color: LINIE[l.status], weight: l.status === "geschlossen" || l.status === "unbekannt" ? 4 : 6, opacity: l.status === "geschlossen" ? .85 : 1}).on("click", function (e) { L.DomEvent.stopPropagation(e); waehle(l, null); });
-        linien.push({pl: pl, l: l});
+        linien.push({pl: pl, l: l}); gpxIds[String(id)] = 1;
         if (KARTE_FILTER[l.status] !== false) pl.addTo(m);
       });
+      if (KARTE_FILTER.punkte === false) filterAnwenden();
     }
     function streckenFuer(slugs) { ladeStrecken(slugs).then(function () { slugs.forEach(zeichne); }).catch(function () {}); }
     var gebietWahl = q.gebiet && alleGebiete().filter(function (g) { return g.slug === q.gebiet; })[0];
@@ -1636,10 +1665,11 @@ function seiteKarte(q) {
       var mk = L.marker([l.lat, l.lon], {icon: punktIcon(l.status, l.name + ", " + WORT[l.status]), status: l.status, title: l.name});
       mk.on("click", function () { waehle(l, mk.getElement()); });
       mk.on("keypress", function (e) { if (e.originalEvent && e.originalEvent.key === "Enter") waehle(l, mk.getElement()); });
-      marker.push({mk: mk, l: l});
+      marker.push({mk: mk, l: l, icNormal: mk.options.icon, icKlein: punktIconKlein(l.status, l.name + ", " + WORT[l.status])});
     });
-    cluster.addLayers(marker.filter(function (x) { return KARTE_FILTER[x.l.status] !== false; }).map(function (x) { return x.mk; }));
+    cluster.addLayers(marker.filter(function (x) { return markerSichtbar(x); }).map(function (x) { return x.mk; }));
     m.addLayer(cluster);
+    m.on("moveend", hinweisNeu); punktIcons(); hinweisNeu();
     /* Webcam-Ebene: ein Kamerasymbol je Gebiet (die Kameras haben keine eigenen Koordinaten, es gilt die Gebietsmitte); nur Links, keine Bilder */
     var wcGruppe = L.markerClusterGroup({showCoverageOnHover: false, animate: false, maxClusterRadius: 50, spiderfyOnMaxZoom: true, clusterPane: "webcam",
       iconCreateFunction: function (c) {
