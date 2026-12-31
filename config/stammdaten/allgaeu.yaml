@@ -1,5 +1,5 @@
 # P95 bis P97 (25.12.2026): Laenge, Schwierigkeit und Lage der Loipen mit Bericht, die nur eine andere Seite desselben
-# Betreibers nennt. Von Hand nachgesehen, nur Fakten.
+# Betreibers nennt. Von Hand nachgesehen, nur Fakten. P109 (31.12.2026): Bidingen und Wangen.
 herkunft: hand
 quellen:
   oberguenzburg:
@@ -11,3 +11,10 @@ quellen:
   oy-mittelberg:
     loipe-holz: {geprueft_am: '2026-12-25', url: 'https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe-holz/', laenge_km: 3.5, rundkurs: true}
     loipe: {geprueft_am: '2026-12-25', url: 'https://www.oy-mittelberg.de/natur-vitalitaet/winter/schneehoehen-wintersportbericht/detail/loipe/', laenge_km: 20.0}
+  bidingen:
+    loipe: {geprueft_am: '2026-12-31', url: 'https://www.sv-bidingen.de/abteilungen/skilift', laenge_km: 4.0}
+  berger-hoehe:
+    grosse-runde: {geprueft_am: '2026-12-31', url: 'https://www.skilift-berger-hoehe.de/?show=Loipe', rundkurs: true, laenge_km: 8.0, schwierigkeit: mittel}
+    nieratzer-runde: {geprueft_am: '2026-12-31', url: 'https://www.skilift-berger-hoehe.de/?show=Loipe', rundkurs: true, laenge_km: 3.8, schwierigkeit: schwer}
+    rund-um-berg: {geprueft_am: '2026-12-31', url: 'https://www.skilift-berger-hoehe.de/?show=Loipe', rundkurs: true, laenge_km: 3.0, schwierigkeit: leicht}
+    flutlichtloipe-niederwangen: {geprueft_am: '2026-12-31', url: 'https://www.skilift-berger-hoehe.de/?show=Loipe', rundkurs: true, laenge_km: 1.7, schwierigkeit: leicht}
