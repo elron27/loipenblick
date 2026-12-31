@@ -159,6 +159,12 @@ hosts:
   - www.oy-mittelberg.de
   - www.stadt-immenstadt.de
   - www.westallgaeu.de
+  # P109 (31.12.2026): Allgaeu, zweiter Durchgang
+  - loipe-warmisried.de
+  - www.fc-thalhofen.de
+  - www.sv-bidingen.de
+  - www.skilift-berger-hoehe.de
+  - www.sc-vogt.de
   # P98 (25.12.2026): Allgaeu, nur zum Nachsehen der Stammdaten, der Worker ruft diese Seiten nicht ab
   - dein.ostallgaeu.de
   - www.lechbruck.de
@@ -173,7 +179,6 @@ hosts:
   - www.alpsee-gruenten.de
   - www.badhindelang.de
   - www.ottobeuren.de
-  - www.unteregg.de
   - www.heimenkirch.de
   # P100 bis P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg
   - www.slz-silberhuette.org

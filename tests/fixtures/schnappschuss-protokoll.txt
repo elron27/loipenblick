@@ -2153,3 +2153,9 @@ ROBOTS-VERBOT https://data.bayerncloud.digital/
 200     1373 tests/fixtures/toelzerland/2026-12-25/a-loipe-gaissach.html https://www.toelzer-land.de/a-loipe-gaissach (Ausschnitt)
 200     1544 tests/fixtures/toelzerland/2026-12-25/a-loipen-geretsried.html https://www.toelzer-land.de/a-loipen-geretsried (Ausschnitt)
 200     1536 tests/fixtures/toelzerland/2026-12-25/a-loipe-bad-heilbrunn.html https://www.toelzer-land.de/a-loipe-bad-heilbrunn (Ausschnitt)
+# 31.12.2026 P109 Allgaeu, zweiter Durchgang, robots.txt je Host geprueft
+200     2070 tests/fixtures/thalhofen/2026-12-31/nordisch.html https://www.fc-thalhofen.de/index.php/ski/nordisch (Ausschnitt)
+200     1010 tests/fixtures/bidingen/2026-12-31/skilift.html https://www.sv-bidingen.de/abteilungen/skilift (Ausschnitt)
+200     2266 tests/fixtures/unteregg/2026-12-31/status-karte.html https://loipe-warmisried.de/status-karte/ (Ausschnitt)
+200      519 tests/fixtures/berger-hoehe/2026-12-31/index.html https://www.skilift-berger-hoehe.de/ (Ausschnitt)
+200     2381 tests/fixtures/vogt/2026-12-31/Flutlichtloipe_Vogt.html https://www.sc-vogt.de/langlauf/articles/Flutlichtloipe_Vogt.html (Ausschnitt)

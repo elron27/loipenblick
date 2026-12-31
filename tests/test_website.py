@@ -190,7 +190,8 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "kaufbeuren", "stoettwang", "oberguenzburg", "eggenthal", "nesselwang", "wildpoldsried", "dietmannsried", "oy-mittelberg",
         "immenstadt-stadt", "westallgaeu", "wintersportbericht-oberallgaeu",  # P95-P97, P99
         "ostallgaeu", "lechbruck-gemeinde", "goerisried", "wald-allgaeu", "aitrang", "buchenberg", "haldenwang", "altusried", "weitnau",
-        "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch",  # P98
+        "missen-wilhams", "alpsee-gruenten", "bad-hindelang", "ottobeuren", "unteregg", "heimenkirch",  # P98 (unteregg seit P109 mit Zustand)
+        "thalhofen", "bidingen", "berger-hoehe", "vogt",  # P109
         "silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten", "landkreis-esslingen",
         "grainau", "farchant", "altenberg-portal",  # P100-P102, Altenberg
         "biathlon-martell"}  # Martell
