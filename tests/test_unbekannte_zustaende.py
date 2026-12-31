@@ -15,6 +15,7 @@ from loipen.dubletten import Eintrag, gleich
 from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR
 from loipen.models import Gebiet, Status, Zustand
+from loipen.statistik import tagesstatus
 from tests.helpers import FIXTURES
 from tests.test_adapter_tourinfra import lauf as tourinfra_lauf
 from tests.test_plausibel import HEUTE, JETZT, Welt, loipen_nach_name
@@ -312,6 +313,27 @@ def test_d19_geschlossen_ohne_datum_springt_bei_schnee_nicht_ein(session):
     w.loipe(g, "Loipennetz Molln", "ort", 1, status="unbekannt")
     l = zeige(session, "Loipennetz Molln")
     assert l["status"] == "unbekannt" and l["zustand_von"] is None and l["auch_bei"][0]["status"] == "unbekannt"
+
+
+@pytest.mark.req("D19", ak=15)
+def test_d19_warmer_tag_macht_die_loipe_bei_schnee_nicht_wieder_geschlossen(session):
+    w = Welt(session)
+    w.loipe(w.gebiet("molln", schnee_cm=15.0, tmax=11.0), "Loipennetz Molln", "ooe", 3, status="geschlossen")
+    w.quellen["ooe"].config = {**w.quellen["ooe"].config, "geschlossen_ohne_stand": True}
+    l = zeige(session, "Loipennetz Molln")
+    assert l["status"] == "unbekannt" and not l.get("ohne_meldung")
+
+
+@pytest.mark.req("D19", ak=15)
+def test_d19_geschlossen_ohne_datum_belegt_keinen_tag(session):
+    """Verlauf und Statistik zaehlen es wie unbekannt; mit Datum oder bei anderen Quellen zaehlt es."""
+    _ohne_datum(session, 0.0)
+    assert zeige(session, "Loipennetz Molln")["historie"][-1]["status"] == "unbekannt"
+    z = session.query(Zustand).one()
+    flag = {"geschlossen_ohne_stand": True}
+    assert list(tagesstatus([z], flag).values()) == ["unbekannt"] and list(tagesstatus([z]).values()) == ["geschlossen"]
+    z.quelle_aktualisiert_at = JETZT
+    assert plausibel.tageswert(z, flag) == "geschlossen"
 
 
 @pytest.mark.req("D19", ak=15)

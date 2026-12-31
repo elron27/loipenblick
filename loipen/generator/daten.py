@@ -47,14 +47,14 @@ def _abruf_iso(dt: datetime | None) -> str | None:
                          microsecond=0).isoformat(timespec="minutes")
 
 
-def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
+def _historie(zustaende: list[Zustand], heute: date, config: dict | None = None) -> list[dict]:
     """Status am Ende jedes der letzten HISTORIE_TAGE Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
     verlauf = []
     for i in range(HISTORIE_TAGE - 1, -1, -1):
         tag = heute - timedelta(days=i)
         ende = datetime(tag.year, tag.month, tag.day, 23, 59, 59, tzinfo=BERLIN)
         gueltig = [z for z in zustaende if z.abgerufen_at <= ende]
-        verlauf.append({"tag": tag.isoformat(), "status": gueltig[-1].status if gueltig else None})
+        verlauf.append({"tag": tag.isoformat(), "status": plausibel.tageswert(gueltig[-1], config) if gueltig else None})
     return verlauf
 
 
@@ -93,7 +93,7 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
         "veraltet": bool(z is None or fehler or (alter_h is not None and alter_h > VERALTET_STUNDEN)),
         "quelle_fehler": fehler,
         "quelle": {"name": quelle.name, "url": loipe.source_url},
-        "historie": _historie(zustaende, jetzt.astimezone(BERLIN).date()),
+        "historie": _historie(zustaende, jetzt.astimezone(BERLIN).date(), quelle.config),
         "strecke_hinweis": None if loipe.verlauf else (quelle.config or {}).get("strecke_hinweis"),
         "sonder": sonderloipe(loipe.name),  # Snowfarming, Opening, Gletscher, nur fuer Gruppen
         # U43 AK 4: ein Loipennetz, fuer das die Quelle nur "x von y Loipen offen" meldet (P28)
@@ -684,7 +684,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # die Schneemessung, nicht die Quelle (23.12.2026)
                 # P103 AK 1: Loipen ohne Status bleiben ohne Status, ein "geschlossen" waere dort nur unsere Vermutung
                 elif ((d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)
-                       and not d["ohne_status"])
+                       and not d["ohne_status"]
+                       and not schnee_dagegen)  # AK 15: bei genug Schnee bleibt es unbekannt, auch an einem warmen Tag
                       # 27.12.2026: "offen" ohne Zeitangabe bleibt offen; spricht das Wetter klar dagegen, gilt wie bisher "fraglich"
                       or (d["status"] in plausibel.BEFAHRBAR and plausibel.ist_offen_ohne_beleg(d["hinweis"])
                           and not hauptseite(l))):

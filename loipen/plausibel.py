@@ -81,6 +81,14 @@ def geschlossen_trotz_schnee(status: str, stand: datetime | None, schnee: dict |
     return f"Station {station} misst am {messtag:%d.%m.} {round(s['schneehoehe_cm'])} cm Schnee"
 
 
+def tageswert(z: Zustand, config: dict | None) -> str:
+    """AK 15: Status eines gespeicherten Zustands fuer Verlauf, Statistik und Push. Ein "geschlossen" ohne Datum
+    (geschlossen_ohne_stand) belegt keinen bestimmten Tag und zaehlt dort wie "unbekannt"."""
+    if (config or {}).get("geschlossen_ohne_stand") and z.status == Status.GESCHLOSSEN.value and z.quelle_aktualisiert_at is None:
+        return Status.UNBEKANNT.value
+    return z.status
+
+
 def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None, bis_cm: float = 0) -> str | None:
     """bis_cm: so viel Schnee darf hoechstens liegen. Ohne Angabe zaehlt nur 0 cm ohne Neuschnee."""
     messtag = schnee.get("messtag")

@@ -228,6 +228,8 @@ def _speichere_loipe(session: Session, quelle: Quelle, d: LoipenDaten, gebiet: G
         alt,
     )
     bestand[d.source_key], letzte[loipe.id] = loipe, zustand
+    if d.status == Status.GESCHLOSSEN and plausibel.tageswert(zustand, quelle.config) == Status.UNBEKANNT.value:
+        return neu, None  # D19 AK 15: "geschlossen" ohne Datum meldet niemandem eine Schliessung
     return neu, ereignis_fuer(loipe, alt, zustand, d.stand_ist_spurung) if neu else None
 
 
