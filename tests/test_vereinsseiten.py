@@ -1,4 +1,4 @@
-"""P106 bis P108: Vereins- und Gemeindeseiten ausserhalb des Allgaeus mit Loipenbericht.
+"""P107, P108, P110: Vereins- und Gemeindeseiten ausserhalb des Allgaeus mit Loipenbericht.
 
 Fixture-Regressionstest (CLAUDE.md Regel 10) mit Ausschnitten der Seiten vom 31.12.2026 unter tests/fixtures/<quelle>/2026-12-31. An diesem
 Tag waren nur Urnerboden, Thalkirch (Safiental) und Gruenbach (Stand 17.12.) offen; fuer andere Zustaende ersetzt der Test ein Wort im
@@ -60,7 +60,7 @@ def zustaende(e) -> set:
     return {d.status for d in e.loipen}
 
 
-@pytest.mark.req("P106", ak=4)
+@pytest.mark.req("P110", ak=4)
 @pytest.mark.req("P107", ak=3)
 @pytest.mark.req("P108", ak=4)
 def test_p106_bis_p108_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_gebiet():
@@ -77,7 +77,7 @@ def test_p106_bis_p108_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_geb
         assert key in KEIN_STAND or any(d.quelle_aktualisiert_at for d in e.loipen), key
 
 
-@pytest.mark.req("P106", ak=4)
+@pytest.mark.req("P110", ak=4)
 @pytest.mark.req("P107", ak=3)
 @pytest.mark.req("P108", ak=4)
 @pytest.mark.parametrize("key", sorted(BERICHTE))
@@ -89,7 +89,7 @@ def test_p106_bis_p108_umgebaute_seite_gibt_warnung_statt_leerem_erfolg(key):
     assert e.loipen == [] and not e.vollstaendig and "Seitenaufbau" in e.warnungen[0]
 
 
-@pytest.mark.req("P106", ak=2)
+@pytest.mark.req("P110", ak=2)
 @pytest.mark.req("P108", ak=1)
 def test_netze_heissen_wie_in_den_stammdaten_damit_sie_zusammenfallen():
     """D15: gleicher Name im selben Gebiet. Sonst stuende das graue Netz weiter neben dem Zustand des Betreibers."""
@@ -100,7 +100,7 @@ def test_netze_heissen_wie_in_den_stammdaten_damit_sie_zusammenfallen():
     assert {(d.gebiet_slug, d.name) for d in lauf("osterzgebirge").loipen} <= stamm
 
 
-@pytest.mark.req("P106", ak=4)
+@pytest.mark.req("P110", ak=4)
 @pytest.mark.req("P107", ak=3)
 @pytest.mark.parametrize("key, alt, neu", [
     ("schauenberg", "Waldloipe (7 km)", "Waldloipe (ca. 7 km)"), ("gibswil", "Panoramaloipe (0 km)", "Panoramaloipe (12 km offen)"),
@@ -115,10 +115,10 @@ def test_ist_offen_im_sinn_von_unentschieden_ist_kein_offen(satz):
     assert deute_zustand(satz)[0] == FRAGLICH
 
 
-# --- P106: Schweiz -----------------------------------------------------------------------------------------------------------
+# --- P110: Schweiz -----------------------------------------------------------------------------------------------------------
 
 
-@pytest.mark.req("P106", ak=1)
+@pytest.mark.req("P110", ak=1)
 def test_gibswil_fuenf_loipen_kilometer_sind_die_offenen():
     d = je_name(lauf("gibswil", ('title="Geschlossen"></i> Panoramaloipe (0 km)', 'title="Offen"></i> Panoramaloipe (12.5 km)')))
     assert d["Panoramaloipe"].status == OFFEN and d["Bachtelloipe"].status == ZU
@@ -126,7 +126,7 @@ def test_gibswil_fuenf_loipen_kilometer_sind_die_offenen():
     assert d["Panoramaloipe"].quelle_aktualisiert_at == datetime(2026, 12, 30, 8, 30, tzinfo=BERLIN)
 
 
-@pytest.mark.req("P106", ak=1)
+@pytest.mark.req("P110", ak=1)
 def test_heiden_klassisch_und_skating_je_runde():
     e = lauf("heiden", ("skating 3.35 km<br><span><strong>geschlossen", "skating 3.35 km<br><span><strong>offen"), anzahl=1)
     d = je_name(e)
@@ -139,7 +139,7 @@ def test_heiden_klassisch_und_skating_je_runde():
     assert bissau.quelle_aktualisiert_at == datetime(2026, 12, 31, 7, 0, tzinfo=BERLIN)
 
 
-@pytest.mark.req("P106", ak=2)
+@pytest.mark.req("P110", ak=2)
 def test_urnerboden_ist_nur_offen_wenn_alle_abschnitte_gut_sind():
     assert zustaende(lauf("urnerboden")) == {ENG}
     assert zustaende(lauf("urnerboden", ("fahrbar schlecht", "Gut"))) == {OFFEN}
@@ -148,7 +148,7 @@ def test_urnerboden_ist_nur_offen_wenn_alle_abschnitte_gut_sind():
     assert zustaende(lauf("urnerboden", ("fahrbar schlecht", "offen"))) == {OFFEN}
 
 
-@pytest.mark.req("P106", ak=3)
+@pytest.mark.req("P110", ak=3)
 def test_saetze_und_woerter_ohne_eigene_zahl():
     assert zustaende(lauf("alpthal", ("ist geschlossen", "ist wieder geöffnet"))) == {OFFEN}
     assert zustaende(lauf("alpthal", ("ist geschlossen", "ist offen"))) == zustaende(lauf("alpthal", ("ist geschlossen", "ist wieder offen"))) == {OFFEN}
@@ -162,12 +162,12 @@ def test_saetze_und_woerter_ohne_eigene_zahl():
     assert set(d) == {"Loipe Justistal", "Loipe Schwanden"}  # Skilifte und Winterwanderweg zaehlen nicht
 
 
-@pytest.mark.req("P106", ak=3)
+@pytest.mark.req("P110", ak=3)
 def test_wiliberg_das_datum_daneben_ist_kein_stand():
     assert lauf("wiliberg").loipen[0].quelle_aktualisiert_at is None
 
 
-@pytest.mark.req("P106", ak=3)
+@pytest.mark.req("P110", ak=3)
 def test_saentisloipe_letzte_praeparation_zaehlt_nur_bei_offener_loipe():
     zu = lauf("saentisloipe").loipen[0]
     assert zu.status == ZU and zu.quelle_aktualisiert_at is None and "26.11.2026" in zu.rohtext
@@ -176,7 +176,7 @@ def test_saentisloipe_letzte_praeparation_zaehlt_nur_bei_offener_loipe():
     assert auf.stand_ist_spurung and auf.quelle_aktualisiert_at == datetime(2026, 11, 26, 20, 0, tzinfo=BERLIN)
 
 
-@pytest.mark.req("P106", ak=1)
+@pytest.mark.req("P110", ak=1)
 def test_schauenberg_stand_ohne_jahr_und_rickenbach_je_stufe():
     d = je_name(lauf("schauenberg"))
     assert d["Waldloipe Schauenberg"].quelle_aktualisiert_at == datetime(2026, 11, 19, tzinfo=BERLIN) and d["Nachtloipe Schauenberg"].nachtloipe
@@ -190,7 +190,7 @@ def test_schauenberg_stand_ohne_jahr_und_rickenbach_je_stufe():
     assert r["Loipe Rickenbach schwer"].laenge_km == 8.7 and r["Loipe Rickenbach leicht"].schwierigkeit == Schwierigkeit.LEICHT
 
 
-@pytest.mark.req("P106", ak=1)
+@pytest.mark.req("P110", ak=1)
 def test_speicher_und_schwedentritt_je_technik():
     e = lauf("speicher", ("GESCHLOSSEN", "GEÖFFNET"), anzahl=1).loipen[0]
     assert (e.status_skating, e.status_klassisch, e.laenge_km) == (OFFEN, ZU, 3.0)
@@ -204,7 +204,7 @@ def test_speicher_und_schwedentritt_je_technik():
     assert d["Schwedentritt, Runde Gross 5 km"].quelle_aktualisiert_at == datetime(2026, 12, 31, tzinfo=BERLIN)
 
 
-@pytest.mark.req("P106", ak=1)
+@pytest.mark.req("P110", ak=1)
 def test_schwedentritt_jede_runde_bleibt_neben_schweiz_tourismus_stehen():
     """D15: Laengen zaehlen beim Namensvergleich nicht; ohne eigenes Wort verschwaenden die Runden hinter der einen Loipe des Portals."""
     eintraege = [Eintrag(1, "Schwedentritt Einsiedeln", "myswitzerland", 3, "einsiedeln", "Einsiedeln", None, None)]

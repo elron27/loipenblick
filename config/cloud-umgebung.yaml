@@ -190,7 +190,7 @@ hosts:
   - www.wintersport-im-erzgebirge.de
   # Martell (27.12.2026): Loipenseite des Biathlonzentrums, nur_test
   - www.biathlon-martell.com
-  # P106-P108 (31.12.2026): Loipenberichte ausserhalb des Allgaeus
+  # P107, P108, P110 (31.12.2026): Loipenberichte ausserhalb des Allgaeus
   - www.panoramaloipe.ch
   - www.loipen-heiden-bodensee.ch
   - www.urnerboden.ch

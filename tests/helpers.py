@@ -41,7 +41,7 @@ STAND_QUELLEN = {"kufsteinerland": "2026-12-17", "regionalentwicklung-oberland":
                  # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg (Ausschnitte ohne Kontaktdaten)
                  **dict.fromkeys(("silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten",
                                   "landkreis-esslingen", "grainau", "farchant"), "2026-12-25"),
-                 # P106-P108 (31.12.2026): Vereine und Gemeinden ausserhalb des Allgaeus (Ausschnitte ohne Kontaktdaten)
+                 # P107, P108, P110 (31.12.2026): Vereine und Gemeinden ausserhalb des Allgaeus (Ausschnitte ohne Kontaktdaten)
                  **dict.fromkeys(("gibswil", "heiden", "urnerboden", "vaettis", "menzingen", "alpthal", "sigriswil-ski", "rossberg", "safiental",
                                   "saentisloipe", "speicher", "schauenberg", "rickenbach-lu", "roemerswil", "wiliberg", "wasen",
                                   "vorderpraettigau", "schwedentritt", "gutenbrunn", "falkert", "zoebern", "baierbrunn",

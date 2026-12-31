@@ -4342,9 +4342,9 @@ quellen:
         - {key: sm-osterzgebirgsloipe, name: "Osterzgebirgsloipe / Skimagistrale, Bereich Altenberg", gebiet: altenberg, laenge_km: 10, technik: klassisch, schwierigkeit: mittel, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.wintersport-im-erzgebirge.de/langlauf/osterzgebirge/altenberg/sm-osterzgebirgsloipe/"}
         - {key: stadtloipe-altenberg, name: "Stadtloipe Altenberg", gebiet: altenberg, laenge_km: 1, technik: klassisch, schwierigkeit: leicht, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.wintersport-im-erzgebirge.de/langlauf/osterzgebirge/altenberg/stadtloipe-altenberg/"}
 
-  # Luecken ausserhalb des Allgaeus (P106 bis P108, 31.12.2026, adapters/vereinsseiten.py): Vereine und Gemeinden, die ihren Zustand selbst
+  # Luecken ausserhalb des Allgaeus (P107, P108, P110, 31.12.2026, adapters/vereinsseiten.py): Vereine und Gemeinden, die ihren Zustand selbst
   # melden; oeffentlich mit Quellenhinweis (ausstehend, Stefan 29.12.2026: bei Widerspruch wieder raus).
-  # P106: Schweiz
+  # P110: Schweiz
   - key: gibswil
     adapter: gibswil
     name: Panoramaloipe Gibswil

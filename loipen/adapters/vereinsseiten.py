@@ -1,4 +1,4 @@
-"""Vereins- und Gemeindeseiten ausserhalb des Allgaeus mit Loipenbericht (P106 Schweiz, P107 Oesterreich, P108 Bayern und Sachsen, 31.12.2026).
+"""Vereins- und Gemeindeseiten ausserhalb des Allgaeus mit Loipenbericht (P110 Schweiz, P107 Oesterreich, P108 Bayern und Sachsen, 31.12.2026).
 
 Leseregeln wie in gemeindeseiten.py, eine Funktion lese_* je Seitenaufbau. Schnappschuesse vom 31.12.2026 liegen unter
 tests/fixtures/<quelle>/2026-12-31 (gekuerzt, ohne Kontaktdaten), der Befund je Seite steht an der Leseregel. An diesem Tag lag fast
@@ -42,7 +42,7 @@ def _wort(text: str) -> str:
     return text if bekannt and status != Status.UNBEKANNT else _UNKLAR
 
 
-# --- P106: Schweiz ---------------------------------------------------------------------------------------------------------
+# --- P110: Schweiz ---------------------------------------------------------------------------------------------------------
 
 
 def lese_gibswil(sel: Selector, url: str) -> Bericht:
@@ -410,7 +410,7 @@ def lese_gruenbach(sel: Selector, url: str) -> Bericht:
 
 
 VEREINSSEITEN = {
-    # P106: Schweiz
+    # P110: Schweiz
     "gibswil": GemeindeseitenAdapter(lese_gibswil, stand_pflicht=True), "heiden": GemeindeseitenAdapter(lese_heiden, stand_pflicht=True),
     "urnerboden": GemeindeseitenAdapter(lese_urnerboden, stand_pflicht=True), "vaettis": GemeindeseitenAdapter(lese_vaettis, stand_pflicht=True),
     "menzingen": NetzAdapter(lese_menzingen), "alpthal": GemeindeseitenAdapter(lese_alpthal, stand_pflicht=True),

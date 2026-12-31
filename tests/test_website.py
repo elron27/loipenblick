@@ -78,7 +78,7 @@ def test_b7_daten_liegen_als_json_je_region(site):
         # Allgaeu (E-27)
         "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu", "unterallgaeu",  # westallgaeu: P71, unterallgaeu: P98
         "oberpfaelzer-wald", "werdenfelser-land",  # P100, P102
-        "aargau", "waldviertel"}  # P106, P107
+        "aargau", "waldviertel"}  # P110, P107
     for r in index["regionen"]:
         region = lies(site, r["datei"])
         assert region["region"]["slug"] == r["slug"] and region["gebiete"]
@@ -197,7 +197,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "biathlon-martell",  # Martell
         "gibswil", "heiden", "urnerboden", "vaettis", "menzingen", "alpthal", "sigriswil-ski", "rossberg", "safiental", "saentisloipe",
         "speicher", "schauenberg", "rickenbach-lu", "roemerswil", "wiliberg", "wasen", "vorderpraettigau", "schwedentritt", "gutenbrunn",
-        "falkert", "zoebern", "baierbrunn", "hohenfurch-skiclub", "peiting-markt", "osterzgebirge", "gruenbach-vogtland"}  # P106-P108
+        "falkert", "zoebern", "baierbrunn", "hohenfurch-skiclub", "peiting-markt", "osterzgebirge", "gruenbach-vogtland"}  # P107, P108, P110
 
 
 @pytest.mark.req("U6", ak=1)

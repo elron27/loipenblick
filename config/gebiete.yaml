@@ -11411,7 +11411,7 @@ gebiete:
     name: Bichl
     hoehe_m: 630
     automatisch: true
-# P106 bis P108 (31.12.2026): Betreiberseiten ausserhalb des Allgaeus; Ortsmitte bzw. Loipenstart (swisstopo, OpenStreetMap), Hoehe swisstopo/EU-DEM gerundet
+# P107, P108, P110 (31.12.2026): Betreiberseiten ausserhalb des Allgaeus; Ortsmitte bzw. Loipenstart (swisstopo, OpenStreetMap), Hoehe swisstopo/EU-DEM gerundet
 - slug: alpthal
   name: Alpthal
   hoehe_m: 1000
