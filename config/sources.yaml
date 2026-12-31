@@ -4422,3 +4422,460 @@ quellen:
         - {key: loipe-zwischen-biathlonzentrum-und-kahleberg, name: "Loipe zwischen Biathlonzentrum und Kahleberg", gebiet: altenberg, laenge_km: 3, technik: klassisch, schwierigkeit: mittel, hinweis: "Zustand nennt der Betreiber nicht. Skating bedingt möglich.", url: "https://www.wintersport-im-erzgebirge.de/langlauf/osterzgebirge/altenberg/loipe-zwischen-biathlonzentrum-und-kahleberg/"}
         - {key: sm-osterzgebirgsloipe, name: "Osterzgebirgsloipe / Skimagistrale, Bereich Altenberg", gebiet: altenberg, laenge_km: 10, technik: klassisch, schwierigkeit: mittel, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.wintersport-im-erzgebirge.de/langlauf/osterzgebirge/altenberg/sm-osterzgebirgsloipe/"}
         - {key: stadtloipe-altenberg, name: "Stadtloipe Altenberg", gebiet: altenberg, laenge_km: 1, technik: klassisch, schwierigkeit: leicht, hinweis: "Zustand nennt der Betreiber nicht.", url: "https://www.wintersport-im-erzgebirge.de/langlauf/osterzgebirge/altenberg/stadtloipe-altenberg/"}
+
+  # Luecken ausserhalb des Allgaeus (P107, P108, P110, 31.12.2026, adapters/vereinsseiten.py): Vereine und Gemeinden, die ihren Zustand selbst
+  # melden; oeffentlich mit Quellenhinweis (ausstehend, Stefan 29.12.2026: bei Widerspruch wieder raus).
+  # P110: Schweiz
+  - key: gibswil
+    adapter: gibswil
+    name: Panoramaloipe Gibswil
+    base_url: https://www.panoramaloipe.ch
+    art: ortsseite
+    schliesst: [gibswil]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur /admin; Zustand je Loipe mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 5
+      eigener_bericht: true
+      seiten: [/home]
+      default_gebiet: gibswil
+  - key: heiden
+    adapter: heiden
+    name: Loipen Heiden-Bodensee
+    base_url: https://www.loipen-heiden-bodensee.ch
+    art: ortsseite
+    schliesst: [osm-heiden]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Spur mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 4
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: osm-heiden
+      namen: {"Bissau": "Loipennetz Heiden", "Bissau Nachtloipe": "Nachtloipe Bissau", "Langenegg – Bensol kleine Runde": "Panoramaloipe Langenegg – Bensol (kleine Runde)", "Langenegg – Bensol Panoramaloipe": "Panoramaloipe Langenegg – Bensol"}  # Bissau wie das Netz aus OpenStreetMap (D15)
+  - key: urnerboden
+    adapter: urnerboden
+    name: Urnerboden (Gulispur)
+    base_url: https://www.urnerboden.ch
+    art: ortsseite
+    schliesst: [osm-urnerboden]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Abschnitt mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: osm-urnerboden
+      namen: {"Gulispur": "Loipennetz Urnerboden"}  # wie das Netz aus OpenStreetMap (D15)
+  - key: vaettis
+    adapter: vaettis
+    name: Skiclub Vättis
+    base_url: https://sc-vaettis.ch
+    art: ortsseite
+    schliesst: [osm-vaettis]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 10; Zustand mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 2
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: osm-vaettis
+      namen: {"Kunkels": "Loipennetz Vättis", "Nachtloipe": "Nachtloipe Vättis"}  # Kunkels wie das Netz aus OpenStreetMap (D15)
+  - key: menzingen
+    adapter: menzingen
+    name: Skiklub Menzingen
+    base_url: https://www.skiklubmenzingen.ch
+    art: ortsseite
+    schliesst: [osm-menzingen]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung; ein Wort fuer das Netz, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/loipenbericht/]
+      default_gebiet: osm-menzingen
+      loipen:
+        - {name: "Loipennetz Menzingen", gebiet: osm-menzingen, technik: beides}
+  - key: alpthal
+    adapter: alpthal
+    name: Langlauf Alpthal
+    base_url: https://www.langlauf-alpthal.ch
+    art: ortsseite
+    schliesst: [alpthal]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Satz mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: alpthal
+  - key: sigriswil-ski
+    adapter: sigriswil
+    name: Skilifte Schwanden-Sigriswil (Langlauf)
+    base_url: https://www.ski-schwanden-sigriswil.ch
+    art: ortsseite
+    schliesst: [sigriswil]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung; kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 2
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: sigriswil
+  - key: rossberg
+    adapter: loipe_titel
+    name: Rossberg Oberwil im Simmental
+    base_url: https://www.rossbergoberwil.ch
+    art: ortsseite
+    schliesst: [osm-rossberg]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt fehlt (404); ein Satz fuer die Rundloipe, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/angebot/langlauf]
+      default_gebiet: osm-rossberg
+      loipen:
+        - {name: "Loipennetz Rossberg (Oberwil im Simmental)", gebiet: osm-rossberg, technik: beides, nachtloipe: true}
+  - key: safiental
+    adapter: safiental
+    name: Safiental Tourismus
+    base_url: https://www.safiental.ch
+    art: ortsseite
+    schliesst: [osm-thalkirch]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt fehlt (404); ein Wort fuer die Loipe, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/DE/aktivitaeten/winter/langlauf.html]
+      default_gebiet: osm-thalkirch
+      loipen:
+        - {name: "Loipennetz Thalkirch (Safiental)", gebiet: osm-thalkirch, technik: beides, laenge_km: 7.0}
+  - key: saentisloipe
+    adapter: saentisloipe
+    name: Säntisloipe Ennetbühl
+    base_url: https://saentisloipe.ch
+    art: ortsseite
+    schliesst: [ennetbuehl]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Technik, Tag der letzten Spur; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: ennetbuehl
+  - key: speicher
+    adapter: speicher
+    name: Loipe Speicher
+    base_url: https://www.loipe-speicher.ch
+    art: ortsseite
+    schliesst: [speicher]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; Zustand je Technik mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: speicher
+  - key: schauenberg
+    adapter: schauenberg
+    name: Loipen Schauenberg
+    base_url: https://www.loipen-schauenberg.ch
+    art: ortsseite
+    schliesst: [schauenberg]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt alles; Zustand je Loipe, Stand ohne Jahr; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 3
+      eigener_bericht: true
+      seiten: [/loipenbericht.html]
+      default_gebiet: schauenberg
+      namen: {"Skating inkl. Ebni": "Skatingloipe mit Ebni", "Waldloipe": "Waldloipe Schauenberg", "Nachtloipe": "Nachtloipe Schauenberg"}
+  - key: rickenbach-lu
+    adapter: rickenbach
+    name: Langlauf-Team Rickenbach
+    base_url: https://www.langlauf-team.ch
+    art: ortsseite
+    schliesst: [rickenbach-lu]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; Zustand je Stufe und Technik mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 3
+      eigener_bericht: true
+      seiten: [/loipe]
+      default_gebiet: rickenbach-lu
+  - key: roemerswil
+    adapter: roemerswil
+    name: IG Skisport Römerswil (Panoramaloipe)
+    base_url: https://www.igsr.ch
+    art: ortsseite
+    schliesst: [roemerswil]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; ein Wort, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: roemerswil
+  - key: wiliberg
+    adapter: wiliberg
+    name: Langlaufverein Kalthof-Wiliberg
+    base_url: https://www.loipe-kalthof-wiliberg.ch
+    art: ortsseite
+    schliesst: [wiliberg]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Startseite; ein Wort, das Datum daneben ist immer der heutige Tag; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: wiliberg
+  - key: wasen
+    adapter: loipe_titel
+    name: Skiriege Wasen
+    base_url: https://www.skiriege-wasen.ch
+    art: ortsseite
+    schliesst: [wasen]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; ein Satz, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: wasen
+      loipen:
+        - {name: "Langlaufloipe Kurzenei", gebiet: wasen}
+  - key: vorderpraettigau
+    adapter: vorderpraettigau
+    name: IG Loipe Vorderprättigau
+    base_url: https://www.loipe-vp.ch
+    art: ortsseite
+    schliesst: [vorderpraettigau]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Wort mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/loipenticker/]
+      default_gebiet: vorderpraettigau
+  - key: schwedentritt
+    adapter: schwedentritt
+    name: Loipe Schwedentritt Einsiedeln
+    base_url: https://www.schwedentritt.ch
+    art: ortsseite
+    schliesst: [einsiedeln]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt fehlt (404); Zustand je Runde und Technik mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 5
+      eigener_bericht: true
+      seiten: [/langlauf-einsiedeln-loipenzustand-news]
+      default_gebiet: einsiedeln
+      # Ein eigenes Wort je Runde: Laengen zaehlen beim Namensvergleich (D15) nicht, sonst fielen alle mit "Schwedentritt Einsiedeln" zusammen
+      namen: {"Schwedentritt 4 km": "Schwedentritt, kleine Runde 4 km", "Schwedentritt 12 km": "Schwedentritt, mittlere Runde 12 km",
+              "Schwedentritt 15 km": "Schwedentritt, lange Runde 15 km", "Schwedentritt 21,1 km": "Schwedentritt, Halbmarathon-Runde 21,1 km",
+              "Schwedentritt Gross 5 km": "Schwedentritt, Runde Gross 5 km"}
+  # P107: Oesterreich
+  - key: gutenbrunn
+    adapter: gutenbrunn
+    name: Gutenbrunn (Schneebericht)
+    base_url: https://www.gutenbrunn.com
+    art: ortsseite
+    schliesst: [gutenbrunn]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt fehlt (404); Zustand je Loipe mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 10
+      eigener_bericht: true
+      seiten: [/]
+      default_gebiet: gutenbrunn
+  - key: falkert
+    adapter: falkert
+    name: Heidi-Alm Falkert (Langlauf)
+    base_url: https://www.heidialm.at
+    art: ortsseite
+    schliesst: [falkert]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; Stand nur bei der Falkertsee-Loipe; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 2
+      eigener_bericht: true
+      seiten: [/de/winter/wintererlebnisse/langlauf]
+      default_gebiet: falkert
+  - key: zoebern
+    adapter: zoebern
+    name: Marktgemeinde Zöbern (Langlaufloipen)
+    base_url: https://www.zoebern.at
+    art: ortsseite
+    schliesst: [zoebern]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 20; nennt nur, wenn die Loipen nicht in Betrieb sind; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      erwartet: 4
+      eigener_bericht: true
+      seiten: [/Langlaufloipen_Zoebern]
+      default_gebiet: zoebern
+  # P108: Bayern und Sachsen
+  - key: baierbrunn
+    adapter: baierbrunn
+    name: Altschützen Baierbrunn (Loipe)
+    base_url: https://www.altschuetzen-baierbrunn.de
+    art: ortsseite
+    schliesst: [osm-baierbrunn]
+    rang: 3
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; ein Zustand mit Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/loipe]
+      default_gebiet: osm-baierbrunn
+      loipen:
+        - {name: "Loipennetz Baierbrunn", gebiet: osm-baierbrunn, technik: klassisch}
+  - key: hohenfurch-skiclub
+    adapter: hohenfurch
+    name: Skiclub Hohenfurch (Skilift und Loipe)
+    base_url: https://www.sc-hohenfurch.de
+    art: ortsseite
+    schliesst: [hohenfurch]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt ohne Sperre; ein Satz im Seitentitel, kein Stand; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/skilift_und_loipe.html]
+      default_gebiet: hohenfurch
+      loipen:  # Namen wie beim Tourismusverband Pfaffenwinkel (D15)
+        - {name: "Große Langlaufschleife Hohenfurch", gebiet: hohenfurch}
+        - {name: "Langlaufloipe Nordschleife Hohenfurch", gebiet: hohenfurch}
+  - key: peiting-markt
+    adapter: peiting
+    name: Markt Peiting (Langlauf)
+    base_url: https://www.peiting.de
+    art: ortsseite
+    schliesst: [peiting, osm-peiting]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; ein Satz mit Datum fuer alle Loipen; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/tourismus/freizeit-und-sport/sport/langlauf/]
+      default_gebiet: peiting
+      loipen:  # Namen wie beim Tourismusverband Pfaffenwinkel und in OpenStreetMap (D15)
+        - {name: "Langlaufloipe Bergwiesen Peiting", gebiet: peiting}
+        - {name: "Langlaufloipe Frankenau Peiting", gebiet: peiting}
+        - {name: "Langlaufloipe Haslach Peiting", gebiet: peiting}
+        - {name: "Langlaufloipe Ramsauer Wiesen Peiting", gebiet: peiting}
+        - {name: "Loipennetz Peiting", gebiet: osm-peiting}
+  - key: osterzgebirge
+    adapter: osterzgebirge
+    name: Osterzgebirge (Schneebericht)
+    base_url: https://osterzgebirge.net
+    art: ortsseite
+    schliesst: [altenberg]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite; Meldung je Ort mit Zeitpunkt, nicht je Loipe; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/schneebericht.php]
+      default_gebiet: altenberg
+      # Namen wie beim Erzgebirge-Portal (D15); der Biathlonpark (nur Sportler, Kunstschnee) fehlt mit Absicht.
+      loipen:
+        - {name: "Loipe Kahleberg", gebiet: altenberg}
+        - {name: "Runde Osterzgebirge", gebiet: altenberg}
+        - {name: "Loipe Pöbelknochen", gebiet: altenberg}
+        - {name: "Loipe Wüster Teich", gebiet: altenberg}
+        - {name: "Loipe Scharspitze", gebiet: altenberg}
+        - {name: "Loipenanschluss Altenberg Ortsmitte", gebiet: altenberg}
+        - {name: "Loipenanschluss Altenberg Europark – Kahleberg (Versöhnungsloipe)", gebiet: altenberg}
+        - {name: "Loipenanschluss Altenberg Europark Nettomarkt – Loipe Scharspitze und Geising", gebiet: altenberg}
+        - {name: "Loipenverbindung Evasteig", gebiet: altenberg}
+        - {name: "Loipenverbindung Gabelweg", gebiet: altenberg}
+        - {name: "Skiwanderweg Spitzberg (Bärenfels)", gebiet: altenberg}
+        - {name: "Skiwanderweg Fürstenau – Traugotthöhe", gebiet: altenberg}
+        - {name: "Skiwanderweg Tellkoppe (Oberbärenburg)", gebiet: altenberg}
+        - {name: "Skiwanderweg Oberbärenburg – Altenberg", gebiet: altenberg}
+        - {name: "Skiwanderweg Zinnwald", gebiet: altenberg}
+        - {name: "Skiwanderweg Hirschsprung – Altenberg", gebiet: altenberg}
+        - {name: "Skiwanderweg Waldidylle", gebiet: altenberg}
+        - {name: "Skiwanderweg Fürstenauer Heide", gebiet: altenberg}
+        - {name: "Skiwanderweg Hemmschuh", gebiet: altenberg}
+        - {name: "Loipe zwischen Biathlonzentrum und Kahleberg", gebiet: altenberg}
+        - {name: "Osterzgebirgsloipe / Skimagistrale, Bereich Altenberg", gebiet: altenberg}
+        - {name: "Stadtloipe Altenberg", gebiet: altenberg}
+  - key: gruenbach-vogtland
+    adapter: gruenbach
+    name: Gemeinde Grünbach (Loipenbericht Grünbach-Muldenberg)
+    base_url: https://www.gruenbach.de
+    art: ortsseite
+    schliesst: [gruenbach-vogtland]
+    rang: 4
+    strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
+              hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Bericht mit Datum fuer das Netz; nicht angefragt"}
+    config:
+      offen_beleg: pflicht
+      eigener_bericht: true
+      seiten: [/freizeit_aktiv/loipengebiet/loipenbericht_gruenbach-muldenberg/index.php]
+      default_gebiet: gruenbach-vogtland

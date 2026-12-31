@@ -239,6 +239,14 @@ regionen:
   name: Murtal
   land: AT
   bundesland: Steiermark
+- slug: aargau
+  name: Aargau
+  land: CH
+  bundesland: Aargau
+- slug: waldviertel
+  name: Waldviertel
+  land: AT
+  bundesland: Niederösterreich
 - slug: hochsteiermark
   name: Hochsteiermark
   land: AT
@@ -11450,6 +11458,129 @@ gebiete:
     name: Bichl
     hoehe_m: 630
     automatisch: true
+# P107, P108, P110 (31.12.2026): Betreiberseiten ausserhalb des Allgaeus; Ortsmitte bzw. Loipenstart (swisstopo, OpenStreetMap), Hoehe swisstopo/EU-DEM gerundet
+- slug: alpthal
+  name: Alpthal
+  hoehe_m: 1000
+  region: zentralschweiz
+  lat: 47.0699
+  lon: 8.7149
+  tourist_url: https://www.langlauf-alpthal.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: ennetbuehl
+  name: Ennetbühl (Säntisloipe)
+  hoehe_m: 920
+  region: ostschweiz
+  lat: 47.2441
+  lon: 9.2377
+  tourist_url: https://saentisloipe.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: speicher
+  name: Speicher
+  hoehe_m: 930
+  region: ostschweiz
+  lat: 47.412
+  lon: 9.4431
+  tourist_url: https://www.loipe-speicher.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: schauenberg
+  name: Schauenberg (Elgg)
+  hoehe_m: 750
+  region: zuercher-oberland
+  lat: 47.4723
+  lon: 8.854
+  tourist_url: https://www.loipen-schauenberg.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: rickenbach-lu
+  name: Rickenbach (Luzern)
+  hoehe_m: 690
+  region: zentralschweiz
+  lat: 47.2208
+  lon: 8.152
+  tourist_url: https://www.langlauf-team.ch/loipe
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: roemerswil
+  name: Herlisberg und Römerswil
+  hoehe_m: 720
+  region: zentralschweiz
+  lat: 47.199
+  lon: 8.2315
+  tourist_url: https://www.igsr.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: wiliberg
+  name: Kalthof und Wiliberg
+  hoehe_m: 660
+  region: aargau
+  lat: 47.2684
+  lon: 8.0227
+  tourist_url: https://www.loipe-kalthof-wiliberg.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: wasen
+  name: Wasen im Emmental
+  hoehe_m: 900
+  region: berner-oberland
+  lat: 47.0137
+  lon: 7.8407
+  tourist_url: https://www.skiriege-wasen.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: vorderpraettigau
+  name: Vorderprättigau (Schiers, Grüsch)
+  hoehe_m: 630
+  region: graubuenden
+  lat: 46.975
+  lon: 9.667
+  tourist_url: https://www.loipe-vp.ch/
+  grenzinfo: 'Schweiz: Autobahnvignette Pflicht (40 CHF, auch als E-Vignette), Anfahrt meist über Österreich mit Vignette; Ausweis mitnehmen, an der Grenze gelten Zollregeln.'
+- slug: gutenbrunn
+  name: Gutenbrunn
+  hoehe_m: 870
+  region: waldviertel
+  lat: 48.3655
+  lon: 15.1192
+  tourist_url: https://www.gutenbrunn.com/
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '3520'
+    name: Bärnkopf
+    dienst: geosphere
+    hoehe_m: 969
+- slug: falkert
+  name: Falkert
+  hoehe_m: 1870
+  region: kaernten-mitte
+  lat: 46.8619
+  lon: 13.8285
+  tourist_url: https://www.heidialm.at/de/winter/wintererlebnisse/langlauf
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '18402'
+    name: Flattnitz
+    dienst: geosphere
+    hoehe_m: 1437
+- slug: zoebern
+  name: Zöbern
+  hoehe_m: 590
+  region: niederoesterreich-alpen
+  lat: 47.5113
+  lon: 16.133
+  tourist_url: https://www.zoebern.at/Langlaufloipen_Zoebern
+  grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '88'
+    name: Semmering
+    dienst: geosphere
+    hoehe_m: 988
+- slug: gruenbach-vogtland
+  name: Grünbach-Muldenberg (Vogtland)
+  hoehe_m: 690
+  region: vogtland
+  lat: 50.4544
+  lon: 12.3671
+  tourist_url: https://www.gruenbach.de/freizeit_aktiv/loipengebiet/loipenbericht_gruenbach-muldenberg/index.php
+  wetterstation:
+    id: '03415'
+    name: Muldenberg/Zwickauer Mulde
+    hoehe_m: 710
 - slug: grainau
   name: Grainau
   hoehe_m: 750

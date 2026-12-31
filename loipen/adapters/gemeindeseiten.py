@@ -49,10 +49,11 @@ _GESPURT_AM = re.compile(r"^(?:frisch )?gespurt am (\d{1,2})\.\s?(\d{1,2})\.(?:\
 _GESPURT_ZUSATZ = re.compile(r"^[\s,;.]*(?:(?:mit kunstschnee|beschneit|teilweise|eingeschränkt|stellenweise)[\s,;.]*)*(?:beleuchtet\b.*)?$", re.I)
 # Zwischen "ist" und dem Zustand nur bekannte Beiwoerter: "ist kaum befahrbar" und "ist morgen geoeffnet" sind nicht offen
 _IST_OFFEN = re.compile(r"\b(?:ist|sind)(?: (?:frisch|wieder|gut|sehr|bestens|derzeit|aktuell|teilweise|eingeschränkt|bedingt|stellenweise)){0,3}"
-                        r" (?:befahrbar|gespurt|präpariert|geöffnet|möglich)\b", re.I)
+                        r" (?:befahrbar|gespurt|präpariert|geöffnet|offen|möglich)\b", re.I)
 # Ankuendigung, Bedingung oder Einwand: "moeglich ab Freitag", "gespurt, aber nicht empfohlen"; "ab Parkplatz" ist nur ein Ort
 _BEDINGUNG = re.compile(r"\b(?:wenn|sobald|sofern|falls|bis|sowie|solange|voraussichtlich|aber|jedoch|kein\w*)\b"
-                        r"|\bab (?:\d|morgen|übermorgen|nächste\w*|kommende\w*|dem|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)", re.I)
+                        r"|\bab (?:\d|morgen|übermorgen|nächste\w*|kommende\w*|dem|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)"
+                        r"|\b(?:ob|wann|nein)\b|\?", re.I)  # "Ob gespurt wird, ist offen" heisst: unentschieden
 _OHNE_AUSSAGE = {"", "-", "–"}
 
 
@@ -255,6 +256,10 @@ class GemeindeseitenAdapter:
                 if d.status_rohtext is None:
                     ergebnis.warnungen.append(f"Kein Zustand bei {z.name} auf {url}")
                 ergebnis.loipen.append(d)
+        # Faellt eine Loipe weg, weil die Seite ihre Zeile anders schreibt, soll sie nicht still verschwinden (B29)
+        if ergebnis.vollstaendig and len(ergebnis.loipen) < int(config.get("erwartet") or 0):
+            ergebnis.warnungen.append(f"Nur {len(ergebnis.loipen)} von {config['erwartet']} Loipen auf {base} gelesen, Seitenaufbau geändert?")
+            ergebnis.vollstaendig = False
         if ergebnis.vollstaendig:  # sonst fehlt nur die Seite
             ergebnis.warnungen += [f"Eintrag zum Aufteilen nicht gefunden, umbenannt? {n}" for n in sorted(nicht_gefunden)]
         return ergebnis

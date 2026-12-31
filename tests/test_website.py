@@ -77,7 +77,8 @@ def test_b7_daten_liegen_als_json_je_region(site):
         "ausseerland", "gesaeuse", "murau", "murtal", "hochsteiermark", "oststeiermark", "lipizzanerheimat", "lungau",
         # Allgaeu (E-27)
         "oberallgaeu", "ostallgaeu", "wuerttembergisches-allgaeu", "kleinwalsertal", "westallgaeu", "unterallgaeu",  # westallgaeu: P71, unterallgaeu: P98
-        "oberpfaelzer-wald", "werdenfelser-land"}  # P100, P102
+        "oberpfaelzer-wald", "werdenfelser-land",  # P100, P102
+        "aargau", "waldviertel"}  # P110, P107
     for r in index["regionen"]:
         region = lies(site, r["datei"])
         assert region["region"]["slug"] == r["slug"] and region["gebiete"]
@@ -194,7 +195,10 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "thalhofen", "bidingen", "berger-hoehe", "vogt",  # P109
         "silberhuette", "letzau", "steinwald", "kaltenbronn", "nusplingen", "tieringen", "bitz", "gerstetten", "landkreis-esslingen",
         "grainau", "farchant", "altenberg-portal",  # P100-P102, Altenberg
-        "biathlon-martell"}  # Martell
+        "biathlon-martell",  # Martell
+        "gibswil", "heiden", "urnerboden", "vaettis", "menzingen", "alpthal", "sigriswil-ski", "rossberg", "safiental", "saentisloipe",
+        "speicher", "schauenberg", "rickenbach-lu", "roemerswil", "wiliberg", "wasen", "vorderpraettigau", "schwedentritt", "gutenbrunn",
+        "falkert", "zoebern", "baierbrunn", "hohenfurch-skiclub", "peiting-markt", "osterzgebirge", "gruenbach-vogtland"}  # P107, P108, P110
 
 
 @pytest.mark.req("U6", ak=1)
