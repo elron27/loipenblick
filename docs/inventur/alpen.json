@@ -843,6 +843,7 @@
   },
   {
    "slug": "osm-lech-zug",
+   "loipengebuehr": {"eur": 0.0, "text": "nein, die Loipen in Lech und Zug sind kostenfrei (laut Lech Zürs Tourismus, 30.12.2026)", "geprueft_am": "2026-12-30"},
    "ort": "Lech und Zug",
    "region": "lech-arlberg",
    "land": "AT",
