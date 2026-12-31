@@ -54,6 +54,7 @@ from loipen.adapters.oberoesterreich import OberoesterreichAdapter
 from loipen.adapters.pfaffenwinkel import PfaffenwinkelAdapter
 from loipen.adapters.salzburgerland_orte import LammertalAdapter, RaurisAdapter
 from loipen.adapters.toelzerland import ToelzerlandAdapter
+from loipen.adapters.vereinsseiten import VEREINSSEITEN
 from loipen.adapters.waldsportpark import WaldsportparkAdapter
 from loipen.adapters.wilderkaiser import WilderKaiserAdapter
 from loipen.adapters.wintersport_arena import WintersportArenaAdapter
@@ -121,4 +122,6 @@ ADAPTERS: dict[str, Adapter] = {
     # P100-P102 (25.12.2026): weisse Flecken in Bayern und Baden-Wuerttemberg, nur Test
     **SUEDDEUTSCHLAND_SEITEN,
     **NETZSEITEN,
+    # P106-P108 (31.12.2026): Vereins- und Gemeindeseiten ausserhalb des Allgaeus
+    **VEREINSSEITEN,
 }

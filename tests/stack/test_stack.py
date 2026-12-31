@@ -100,7 +100,12 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "silberhuette": 10, "letzau": 4, "steinwald": 8, "kaltenbronn": 15, "nusplingen": 11, "tieringen": 1, "bitz": 1, "gerstetten": 5,
            "landkreis-esslingen": 4, "grainau": 2, "farchant": 11,
            "altenberg-portal": 23,  # Altenberg (25.12.2026): nur_test
-           "biathlon-martell": 8}  # Martell (27.12.2026): nur_test
+           "biathlon-martell": 8,  # Martell (27.12.2026): nur_test
+           # P106-P108 (31.12.2026): Vereine und Gemeinden ausserhalb des Allgaeus
+           "gibswil": 5, "heiden": 4, "urnerboden": 1, "vaettis": 2, "menzingen": 1, "alpthal": 1, "sigriswil-ski": 2, "rossberg": 1,
+           "safiental": 1, "saentisloipe": 1, "speicher": 1, "schauenberg": 3, "rickenbach-lu": 3, "roemerswil": 1, "wiliberg": 1,
+           "wasen": 1, "vorderpraettigau": 1, "schwedentritt": 5, "gutenbrunn": 10, "falkert": 2, "zoebern": 4, "baierbrunn": 1,
+           "hohenfurch-skiclub": 2, "peiting-markt": 5, "osterzgebirge": 22, "gruenbach-vogtland": 1}
 # B30: ausgeblendete Loipen (config/gebiete.yaml). Bis 23.11.2026 waren es 24 tirol.at-Loipen von Achensee Tourismus;
 # seit E-37 zeigt die Seite sie ueber tirol.at wieder, der Block ausgeblendet ist leer.
 AUSGEBLENDET = 0
