@@ -22,3 +22,12 @@ bleibt in Stefans Postfach.
 | `oberwiesenthal` (Stadt Kurort Oberwiesenthal) | [oberwiesenthal-2026-12-19.md](oberwiesenthal-2026-12-19.md) | Quellenangabe und Link; Wortlaut folgt |
 | `montafon` (Montafon Tourismus) | [montafon-2026-12-19.md](montafon-2026-12-19.md) | Quellenangabe und Link; Wortlaut folgt |
 | `damuels-mellau` (Damüls Faschina Tourismus, Intermaps-Bericht) | [damuels-2026-12-19.md](damuels-2026-12-19.md) | Quellenangabe und Link; Intermaps mit p17_ausnahme; Wortlaut folgt |
+| `farchant` (Gemeinde Farchant) | [farchant-2026-12-30.md](farchant-2026-12-30.md) | keine |
+| `grainau` (Gemeinde Grainau) | [grainau-2026-12-30.md](grainau-2026-12-30.md) | Quelle nennen |
+| `zell-am-see-kaprun` (Zell am See-Kaprun Tourismus) | [zell-am-see-kaprun-2026-12-30.md](zell-am-see-kaprun-2026-12-30.md) | Quelle nennen; kein Stand geplant, deshalb keiner angezeigt |
+| `ahrntal` (Tourismusverein Ahrntal) | [ahrntal-2026-12-30.md](ahrntal-2026-12-30.md) | Quellenangabe |
+| `alpenregion-klostertal`, `alpenregion-brandnertal` (Alpenregion Bludenz) | [alpenregion-bludenz-2026-12-30.md](alpenregion-bludenz-2026-12-30.md) | nur korrekte Livedaten, Abruf mehrmals täglich |
+| `hoher-meissner` (Naturpark Frau-Holle-Land) | [frau-holle-land-2026-12-30.md](frau-holle-land-2026-12-30.md) | Parkplatz und Bushaltestelle am Einstieg zusätzlich zeigen |
+| `toelzerland` (Tölzer Land Tourismus) | [toelzer-land-2026-12-30.md](toelzer-land-2026-12-30.md) | Aktualität nicht garantiert |
+| `lossburg` (Loßburg Information) | [lossburg-2026-12-31.md](lossburg-2026-12-31.md) | keine |
+| `lech` (Lech Zürs Tourismus) | [lech-zuers-2026-12-30.md](lech-zuers-2026-12-30.md) | nur Lech und Zug, Quelle mit Link, Stand zeigen, Veraltetes kennzeichnen, keine Texte/Bilder/Karten/Logos, nicht kommerziell |
