@@ -14,7 +14,7 @@ from loipen.adapters.schweiz import MySwitzerlandAdapter
 from loipen.dubletten import Eintrag, gleich
 from loipen.generator.daten import baue
 from loipen.konfig import CONFIG_DIR
-from loipen.models import Status, Zustand
+from loipen.models import Gebiet, Status, Zustand
 from tests.helpers import FIXTURES
 from tests.test_adapter_tourinfra import lauf as tourinfra_lauf
 from tests.test_plausibel import HEUTE, JETZT, Welt, loipen_nach_name
@@ -270,6 +270,58 @@ def test_d19_vorwinter_widerspricht_einer_offenen_meldung_nicht(session):
     w.loipe(g, "Schwedenspur", "ort", 4, status="geschlossen", stand=MAERZ)
     w.quellen["ort"].config = {**w.quellen["ort"].config, "querpruefung": True}
     assert zeige_dezember(session, "Schwedenspur")["status"] == "offen"
+
+
+# ---------- D19 AK 15: "geschlossen" ohne Datum (Oberoesterreich) ----------
+
+def _ohne_datum(session, schnee_cm, *, stand=None, flag=True, **kw):
+    w = Welt(session)
+    w.loipe(w.gebiet("molln", schnee_cm=schnee_cm, tmax=2.0, station="Molln", **kw), "Loipennetz Molln", "ooe", 3,
+            status="geschlossen", stand=stand)
+    w.quellen["ooe"].config = {**w.quellen["ooe"].config, "geschlossen_ohne_stand": flag}
+    return w
+
+
+@pytest.mark.req("D19", ak=15)
+@pytest.mark.parametrize("schnee_cm, erwartet", [(0.0, "geschlossen"), (9.0, "geschlossen"), (10.0, "unbekannt"), (None, "geschlossen")])
+def test_d19_geschlossen_ohne_datum_gilt_nur_ohne_schnee(session, schnee_cm, erwartet):
+    _ohne_datum(session, schnee_cm)
+    l = zeige(session, "Loipennetz Molln")
+    assert (l["status"], l["quelle_stand"], l["ohne_datum"]) == (erwartet, None, True)
+    if erwartet == "unbekannt":
+        assert l["hinweis_titel"] == "Geschlossen gemeldet ohne Datum"
+        assert l["hinweis"] == "Station Molln misst am 19.11. 10 cm Schnee, die Meldung kann veraltet sein"
+
+
+@pytest.mark.req("D19", ak=15)
+@pytest.mark.parametrize("kw", [
+    {"flag": False},                                       # andere Quellen: ein "geschlossen" ohne Datum gilt weiter
+    {"stand": JETZT - timedelta(days=1)},                  # mit Datum gilt die Meldung auch bei Schnee
+    {"messtag": JETZT.date() - timedelta(days=9)},         # alte Messung sagt nichts
+])
+def test_d19_geschlossen_bleibt_trotz_schnee(session, kw):
+    _ohne_datum(session, 40.0, **kw)
+    assert zeige(session, "Loipennetz Molln")["status"] == "geschlossen"
+
+
+@pytest.mark.req("D19", ak=15)
+def test_d19_geschlossen_ohne_datum_springt_bei_schnee_nicht_ein(session):
+    """Fuehrt eine andere Quelle ohne Zustand, darf das undatierte "geschlossen" sie bei Schnee nicht ersetzen (AK 13)."""
+    w = _ohne_datum(session, 40.0)
+    g = session.query(Gebiet).filter_by(slug="molln").one()
+    w.loipe(g, "Loipennetz Molln", "ort", 1, status="unbekannt")
+    l = zeige(session, "Loipennetz Molln")
+    assert l["status"] == "unbekannt" and l["zustand_von"] is None and l["auch_bei"][0]["status"] == "unbekannt"
+
+
+@pytest.mark.req("D19", ak=15)
+def test_d19_nachbarstation_zaehlt_ohne_eigene_messung():
+    jetzt = datetime(2026, 12, 31, 12, tzinfo=BERLIN)
+    s = {"messtag": jetzt.date(), "schneehoehe_cm": 25.0, "station_name": "Nachbar"}
+    assert "Nachbar" in plausibel.geschlossen_trotz_schnee("geschlossen", None, None, s, jetzt)
+    eigene = {**s, "schneehoehe_cm": 2.0, "station_name": "Eigen"}
+    assert plausibel.geschlossen_trotz_schnee("geschlossen", None, eigene, s, jetzt) is None
+    assert plausibel.geschlossen_trotz_schnee("offen", None, s, None, jetzt) is None
 
 
 @pytest.mark.req("D19", ak=8)

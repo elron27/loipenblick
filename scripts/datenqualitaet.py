@@ -3,7 +3,8 @@
     python scripts/datenqualitaet.py --seite site --ausgabe out [--datum 2026-12-10]
 
 Schreibt in --ausgabe: bericht.md (Stand je Feld/Region/Quelle, Abstand zu den Schwellwerten), arbeitsliste.csv
-(Gebiete nach fehlenden echten Werten) und verlauf.csv (eine Zeile pro Tag, vorhandene Datei wird fortgeschrieben).
+(Gebiete nach fehlenden echten Werten), verlauf.csv (eine Zeile pro Tag) und schneetest.csv (Loipen ohne Meldung trotz
+Schnee, loipen/schneetest.py). verlauf.csv und schneetest.csv werden fortgeschrieben.
 Laeuft taeglich nach der Live-Pruefung (.github/workflows/datenqualitaet.yml) und legt die Dateien auf den Branch
 `datenqualitaet`. Ohne --ausgabe nur die Kurzfassung auf stdout.
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from loipen import datenqualitaet as dq  # noqa: E402
+from loipen import schneetest  # noqa: E402
 
 
 def main() -> int:
@@ -37,7 +39,13 @@ def main() -> int:
         pfad = a.ausgabe / "verlauf.csv"
         alt = pfad.read_text(encoding="utf-8") if pfad.exists() else ""
         vorher = [r for r in csv.DictReader(io.StringIO(alt)) if r.get("datum", "") < datum] if alt else []
-        (a.ausgabe / "bericht.md").write_text(dq.bericht(m, datum, vorher[-1] if vorher else None), encoding="utf-8")
+        ohne, mit_schnee = schneetest.messe(a.seite, datum)
+        print(f"  Schneetest: {len(ohne)} von {mit_schnee} Loipen bei Schnee ohne Meldung")
+        (a.ausgabe / "bericht.md").write_text(dq.bericht(m, datum, vorher[-1] if vorher else None)
+                                              + schneetest.bericht(ohne, mit_schnee), encoding="utf-8")
+        liste = a.ausgabe / "schneetest.csv"
+        liste.write_text(schneetest.fortschreiben(liste.read_text(encoding="utf-8") if liste.exists() else "", ohne, datum),
+                         encoding="utf-8")
         (a.ausgabe / "arbeitsliste.csv").write_text(dq.arbeitsliste_csv(m), encoding="utf-8")
         pfad.write_text(dq.verlauf_fortschreiben(alt, dq.verlauf_zeile(m, datum)), encoding="utf-8")
     return 0

@@ -63,6 +63,24 @@ def geschlossen_vom_vorwinter(status: str, stand: datetime | None, jetzt: dateti
             and stand < winterbeginn(jetzt.astimezone(BERLIN)) and geaendert_im_winter < AENDERT_AB_LOIPEN)
 
 
+SCHNEE_GEGEN_ZU_CM = 10  # AK 15: ab dieser Schneehoehe gilt ein "geschlossen" ohne Datum nicht mehr
+
+
+def geschlossen_trotz_schnee(status: str, stand: datetime | None, schnee: dict | None, nachbar: dict | None,
+                             jetzt: datetime) -> str | None:
+    """AK 15 (Stefan 31.12.2026): Meldet eine Quelle "geschlossen" ohne Datum (oberoesterreich.at: "Loipen in Betrieb: nein"),
+    ist nicht erkennbar, ob das von heute oder vom letzten Winter ist. Ohne Schnee stimmt es sicher; misst die eigene Station
+    (sonst die eines Nachbargebiets) mindestens SCHNEE_GEGEN_ZU_CM, sagt es nichts mehr. Gibt den Grund zurueck, sonst None."""
+    if status != Status.GESCHLOSSEN.value or stand is not None:
+        return None
+    s = schnee if _aussage(schnee, jetzt) else nachbar if _aussage(nachbar, jetzt) else None
+    if s is None or s["schneehoehe_cm"] < SCHNEE_GEGEN_ZU_CM:
+        return None
+    messtag = s["messtag"] if isinstance(s["messtag"], date) else date.fromisoformat(s["messtag"])
+    station = s.get("station_name") or s.get("station_id") or "des Gebiets"
+    return f"Station {station} misst am {messtag:%d.%m.} {round(s['schneehoehe_cm'])} cm Schnee"
+
+
 def _schnee_grund(schnee: dict, heute: date, tmax_heute: float | None, bis_cm: float = 0) -> str | None:
     """bis_cm: so viel Schnee darf hoechstens liegen. Ohne Angabe zaehlt nur 0 cm ohne Neuschnee."""
     messtag = schnee.get("messtag")

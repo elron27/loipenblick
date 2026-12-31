@@ -2635,6 +2635,7 @@ quellen:
     config:
       default_gebiet: hinterstoder
       offen_beleg: pflicht   # offen nur mit "Bericht vom" (hoechstens 7 Tage alt)
+      geschlossen_ohne_stand: true   # D19 AK 15: "nein" ohne Datum gilt als geschlossen, ab 10 cm Schnee nicht mehr
       auslassen: ["430001552"]   # Gosauschmied Winterwanderweg steht in der Loipenliste von Gosau
       orte:
         - {pfad: "430009608/langlaufloipen-hinterstoder", gebiet: hinterstoder, name: "Loipennetz Hinterstoder"}
