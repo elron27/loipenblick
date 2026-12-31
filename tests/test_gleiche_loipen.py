@@ -9,7 +9,7 @@ import pytest
 
 from loipen.adapters import ADAPTERS
 from loipen.generator.daten import baue
-from loipen.gleiche import KEINE_QUELLE, lade, zustand_aus_teilen
+from loipen.gleiche import lade, seiten, zustand_aus_teilen
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Zustand
 from tests.helpers import SEITEN_QUELLEN, FixtureFetcher
@@ -46,6 +46,22 @@ def test_p91_zuordnung_gilt_nur_im_genannten_gebiet(session):
     assert set(zeige(session)) == {SPORT, SPORT_ORT}
 
 
+@pytest.mark.req("P91", ak=1)
+def test_p91_hochschwarzwald_liste_ohne_zustand_verschwindet_hinter_dem_portal(session):
+    """Die Loipenliste fuehrt Loipen aus dem Ferienland und dem Suedschwarzwald im Gebiet hochschwarzwald."""
+    w = Welt(session)
+    hs, sued = w.gebiet("hochschwarzwald", schnee_cm=40.0), w.gebiet("suedschwarzwald", schnee_cm=40.0)
+    for i, name in enumerate(("Rundspur Schluchsee", "Grafenhausen Signau Loipe", "Mösleloipe I", "Mösleloipe II", "Seesträßle")):
+        w.loipe(hs, name, "hochschwarzwald", 9, status="unbekannt", lat=47.8 + i / 10)
+    w.loipe(hs, "Rundspur", "loipenportal", 4, status="offen", stand=JETZT, lat=47.8)
+    w.loipe(sued, "Signau Loipe", "loipenportal", 4, status="offen", stand=JETZT, lat=47.9)
+    w.loipe(sued, "Mösleloipe", "loipenportal", 4, status="offen", stand=JETZT, lat=48.0).technik = "klassisch"
+    session.flush()
+    loipen = zeige(session)
+    assert set(loipen) == {"Rundspur", "Signau Loipe", "Mösleloipe", "Seesträßle"}
+    assert {a["name"] for a in loipen["Mösleloipe"]["auch_bei"]} == {"Mösleloipe I", "Mösleloipe II"}
+
+
 @pytest.mark.req("P91", ak=2)
 def test_p91_umbenannte_loipe_wird_gemeldet(session, caplog):
     w = Welt(session)
@@ -62,15 +78,15 @@ def test_p91_datei_passt_zu_quellen_gebieten_und_schnappschuessen():
     quellen = {q["key"]: q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
     gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     namen: dict[str, set[str]] = {}
-    for key in ("st-anton", "innsbruck"):
+    for key in ("st-anton", "innsbruck", "hochschwarzwald"):
         q = quellen[key]
         lauf = ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher(key, q["base_url"], seiten=SEITEN_QUELLEN[key]))
         namen[key] = {d.name for d in lauf.loipen}
     neu = {"Trainingsloipe (klassisch & skating)"}  # erst seit Dezember in der Liste
     for r in regeln["gleich"]:
-        paar = {k: v for k, v in r.items() if k not in KEINE_QUELLE}
-        assert len(paar) == 2 and set(paar) <= set(quellen) and r["gebiet"] in gebiete and r["beleg"], r
-        assert all(n in namen[k] | neu for k, n in paar.items() if k in namen), r
+        paar = seiten(r)
+        assert len(paar) == 2 and {q for q, _, _ in paar} <= set(quellen) and {g for _, g, _ in paar} <= gebiete and r["beleg"], r
+        assert all(n in namen[k] | neu for k, _, n in paar if k in namen), r
     for r in regeln["teile"]:
         assert r["ganz"]["quelle"] in quellen and set(r["teile"]) <= namen[r["teile_quelle"]] and len(r["teile"]) > 1
 

@@ -47,14 +47,14 @@ def _abruf_iso(dt: datetime | None) -> str | None:
                          microsecond=0).isoformat(timespec="minutes")
 
 
-def _historie(zustaende: list[Zustand], heute: date) -> list[dict]:
+def _historie(zustaende: list[Zustand], heute: date, config: dict | None = None) -> list[dict]:
     """Status am Ende jedes der letzten HISTORIE_TAGE Tage; Tage vor dem ersten Abruf haben keinen Eintrag."""
     verlauf = []
     for i in range(HISTORIE_TAGE - 1, -1, -1):
         tag = heute - timedelta(days=i)
         ende = datetime(tag.year, tag.month, tag.day, 23, 59, 59, tzinfo=BERLIN)
         gueltig = [z for z in zustaende if z.abgerufen_at <= ende]
-        verlauf.append({"tag": tag.isoformat(), "status": gueltig[-1].status if gueltig else None})
+        verlauf.append({"tag": tag.isoformat(), "status": plausibel.tageswert(gueltig[-1], config) if gueltig else None})
     return verlauf
 
 
@@ -93,7 +93,7 @@ def _loipe(loipe: Loipe, zustaende: list[Zustand], quelle: Quelle, jetzt: dateti
         "veraltet": bool(z is None or fehler or (alter_h is not None and alter_h > VERALTET_STUNDEN)),
         "quelle_fehler": fehler,
         "quelle": {"name": quelle.name, "url": loipe.source_url},
-        "historie": _historie(zustaende, jetzt.astimezone(BERLIN).date()),
+        "historie": _historie(zustaende, jetzt.astimezone(BERLIN).date(), quelle.config),
         "strecke_hinweis": None if loipe.verlauf else (quelle.config or {}).get("strecke_hinweis"),
         "sonder": sonderloipe(loipe.name),  # Snowfarming, Opening, Gletscher, nur fuer Gruppen
         # U43 AK 4: ein Loipennetz, fuer das die Quelle nur "x von y Loipen offen" meldet (P28)
@@ -431,6 +431,29 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         return bool(zl) and not hauptseite(l) and plausibel.geschlossen_vom_vorwinter(
             status, zl[-1].quelle_aktualisiert_at, jetzt, geaendert.get((l.quelle_id, l.gebiet_id), 0))
 
+    # D19 AK 12: alle Schneemessungen mit bekannter Stationshoehe, Ersatz fuer Gebiete ohne eigene Aussage
+    schnee_je_gebiet: dict[int, dict] = {}
+    messungen: list[dict] = []
+    for g in session.scalars(select(Gebiet).order_by(Gebiet.id)):
+        s = schnee_je_gebiet[g.id] = schnee_uebersicht(session, g)
+        pos, hoehe = gebiet_position(g), s.get("station_hoehe_m") or stationshoehe.get(g.slug)
+        if pos is not None and hoehe is not None and s["messtag"] and s["schneehoehe_cm"] is not None:
+            messungen.append({"lat": pos[0], "lon": pos[1], "station_hoehe_m": hoehe, "schnee": s})
+
+    def trotz_schnee(l: Loipe, status: str | None) -> str | None:
+        """D19 AK 15: "geschlossen" ohne Datum, obwohl genug Schnee liegt (nur Quellen mit geschlossen_ohne_stand). Grund oder None."""
+        zl = zustaende.get(l.id)
+        if not zl or hauptseite(l) or not (l.quelle.config or {}).get("geschlossen_ohne_stand"):
+            return None
+        lage_l = (l.lat, l.lon) if l.lat is not None else gebiet_position(l.gebiet)
+        return plausibel.geschlossen_trotz_schnee(
+            status, zl[-1].quelle_aktualisiert_at, schnee_je_gebiet[l.gebiet_id],
+            plausibel.nachbar_schnee(l.hoechster_punkt_m or l.gebiet.hoehe_m, lage_l, messungen, jetzt), jetzt)
+
+    def keine_meldung(l: Loipe, status: str | None) -> bool:
+        """AK 14 und AK 15: ein "geschlossen", das nichts ueber heute sagt."""
+        return vom_vorwinter(l, status) or trotz_schnee(l, status) is not None
+
     for versteckt, fuehrend in sorted(verdeckt.items()):
         v = nach_id[versteckt]
         if v.quelle_id == nach_id[fuehrend].quelle_id:
@@ -439,8 +462,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         zv = zustaende.get(versteckt) or []
         eintrag = {"quelle": v.quelle.name, "name": v.name, "url": v.source_url,
                    "status": zv[-1].status if zv else None}
-        if vom_vorwinter(v, eintrag["status"]):
-            eintrag["status"] = Status.UNBEKANNT.value  # AK 14: keine Meldung, also auch keine Abweichung
+        if keine_meldung(v, eintrag["status"]):
+            eintrag["status"] = Status.UNBEKANNT.value  # AK 14, AK 15: keine Meldung, also auch keine Abweichung
         # D18: fuehrt eine Quelle ohne Koordinaten (Seefeld), kommt die Lage von der verdeckten Loipe
         if v.lat is not None and fuehrend not in lage:
             lage[fuehrend] = (v.lat, v.lon)
@@ -471,7 +494,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         gilt = aktuell or (abgerufen and zv[-1].status == Status.GESCHLOSSEN.value
                            and stand_v >= plausibel.winterbeginn(jetzt.astimezone(BERLIN)))
         # D19 AK 13: der Zustand der verdeckten Quelle mit dem kleinsten Rang springt ein
-        if gilt and zv[-1].status != Status.UNBEKANNT.value and (
+        if gilt and eintrag["status"] != Status.UNBEKANNT.value and (
                 fuehrend not in ersatz
                 or int(vcfg.get("rang", 10)) < int((ersatz[fuehrend].quelle.config or {}).get("rang", 10))):
             ersatz[fuehrend] = v
@@ -513,7 +536,7 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
         """P91 AK 3: Zustand der ganzen Loipe aus den Teilstuecken; Stand und Abruf vom aeltesten Teil."""
         teile = [(t, _loipe(t, zustaende.get(t.id, []), t.quelle, jetzt, stale_days)) for t in zuordnung.teile.get(l.id, [])]
         # D19 AK 14: "geschlossen" vom letzten Winter ist auch fuer ein Teilstueck keine Meldung
-        status = gleiche.zustand_aus_teilen([Status.UNBEKANNT.value if vom_vorwinter(t, d["status"]) else d["status"] for t, d in teile])
+        status = gleiche.zustand_aus_teilen([Status.UNBEKANNT.value if keine_meldung(t, d["status"]) else d["status"] for t, d in teile])
         if status == Status.UNBEKANNT.value:
             return None
         befahrbar = [(t, d) for t, d in teile if d["status"] in plausibel.BEFAHRBAR]
@@ -542,15 +565,6 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
     def betreiber_pflegt(l: Loipe) -> bool:
         return (bool((l.quelle.config or {}).get("stand_ist_aenderung"))
                 or frische.get((l.quelle_id, l.gebiet_id), 0) >= plausibel.PFLEGT_AB_LOIPEN)
-
-    # D19 AK 12: alle Schneemessungen mit bekannter Stationshoehe, Ersatz fuer Gebiete ohne eigene Aussage
-    schnee_je_gebiet: dict[int, dict] = {}
-    messungen: list[dict] = []
-    for g in session.scalars(select(Gebiet).order_by(Gebiet.id)):
-        s = schnee_je_gebiet[g.id] = schnee_uebersicht(session, g)
-        pos, hoehe = gebiet_position(g), s.get("station_hoehe_m") or stationshoehe.get(g.slug)
-        if pos is not None and hoehe is not None and s["messtag"] and s["schneehoehe_cm"] is not None:
-            messungen.append({"lat": pos[0], "lon": pos[1], "station_hoehe_m": hoehe, "schnee": s})
 
     regionen: dict[str, dict] = {}
     strecken: dict[str, dict] = {}
@@ -599,11 +613,17 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 d["auch_bei"] = auch_bei.get(l.id, [])
                 d["ohne_status"] = ohne_status(l, d)
                 # D19 AK 14: "geschlossen" vom letzten Winter gilt wie "keine Meldung" (danach AK 13 und AK 9)
-                if vom_vorwinter(l, d["status"]):
+                # AK 15: ebenso ein "geschlossen" ohne Datum, wenn inzwischen Schnee liegt
+                schnee_dagegen, vorwinter = trotz_schnee(l, d["status"]), vom_vorwinter(l, d["status"])
+                if schnee_dagegen or vorwinter:
                     d["status"] = Status.UNBEKANNT.value
                     for feld in ("status_klassisch", "status_skating"):
                         if d.get(feld) == Status.GESCHLOSSEN.value:
                             d[feld] = None
+                if schnee_dagegen:
+                    d["hinweis_titel"] = "Geschlossen gemeldet ohne Datum"
+                    d["hinweis"] = ". ".join(x for x in (d["hinweis"], schnee_dagegen + ", die Meldung kann veraltet sein") if x)
+                elif vorwinter:
                     seit = f"{zustaende[l.id][-1].quelle_aktualisiert_at.astimezone(BERLIN):%d.%m.%Y}"
                     if d["hinweis"] or d["sperrgrund"]:
                         d["hinweis_titel"] = HINWEIS_OHNE_ZUSTAND
@@ -664,7 +684,8 @@ def baue(session: Session, jetzt: datetime, config_dir: Path, stale_days: int = 
                 # die Schneemessung, nicht die Quelle (23.12.2026)
                 # P103 AK 1: Loipen ohne Status bleiben ohne Status, ein "geschlossen" waere dort nur unsere Vermutung
                 elif ((d["status"] == Status.UNBEKANNT.value and not d.get("status_laut_quelle") and not hauptseite(l)
-                       and not d["ohne_status"])
+                       and not d["ohne_status"]
+                       and not schnee_dagegen)  # AK 15: bei genug Schnee bleibt es unbekannt, auch an einem warmen Tag
                       # 27.12.2026: "offen" ohne Zeitangabe bleibt offen; spricht das Wetter klar dagegen, gilt wie bisher "fraglich"
                       or (d["status"] in plausibel.BEFAHRBAR and plausibel.ist_offen_ohne_beleg(d["hinweis"])
                           and not hauptseite(l))):

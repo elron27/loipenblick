@@ -1,8 +1,8 @@
 name: Datenqualitaet
 
 # Plan Datenluecken (10.12.2026), Stufe 1: misst nach jeder Live-Pruefung auf der erzeugten Seite (Artefakt live-seite),
-# wie viele Pflichtfelder einen echten Wert haben (scripts/datenqualitaet.py), und legt bericht.md, arbeitsliste.csv und
-# verlauf.csv auf den Branch `datenqualitaet` (im Browser: github.com/elron27/loipenblick/tree/datenqualitaet).
+# wie viele Pflichtfelder einen echten Wert haben (scripts/datenqualitaet.py), und legt bericht.md, arbeitsliste.csv,
+# verlauf.csv und schneetest.csv (Loipen ohne Meldung trotz Schnee) auf den Branch `datenqualitaet` (im Browser: github.com/elron27/loipenblick/tree/datenqualitaet).
 # Ruft keine Quelle ab. Der einzige geplante Lauf ist der der Live-Pruefung; von Hand mit der Lauf-ID einer Live-Pruefung.
 on:
   workflow_run:
@@ -77,7 +77,7 @@ jobs:
           cd .dq
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bericht.md arbeitsliste.csv verlauf.csv
+          git add bericht.md arbeitsliste.csv verlauf.csv schneetest.csv
           if git diff --cached --quiet; then echo "Keine Aenderung."; exit 0; fi
           git commit -q -m "Datenqualitaet $(head -1 bericht.md | sed 's/^# Datenqualität //')"
           for i in 1 2 3 4; do git push origin HEAD:datenqualitaet && exit 0; sleep $((i * 5)); done

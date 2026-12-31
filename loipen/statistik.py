@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 
 from loipen.adapters.stammdaten import KEIN_ZUSTAND
 from loipen.models import Gebiet, Loipe, Quelle, Status, Wetter, WetterArt, Zustand
+from loipen.plausibel import tageswert
 
 BERLIN = ZoneInfo("Europe/Berlin")
 BEFAHRBAR = (Status.OFFEN.value, Status.EINGESCHRAENKT.value)
@@ -64,7 +65,7 @@ def _besser(a: str | None, b: str) -> str:
     return b if a is None or _RANG.get(b, 9) < _RANG.get(a, 9) else a
 
 
-def tagesstatus(zustaende: list[Zustand]) -> dict[date, str]:
+def tagesstatus(zustaende: list[Zustand], config: dict | None = None) -> dict[date, str]:
     """Pro Kalendertag (Berliner Zeit) der beste beobachtete Status. Zustaende ohne Loipenzustand
     (nur Stammdaten, P16) zaehlen nicht."""
     tage: dict[date, str] = {}
@@ -73,7 +74,7 @@ def tagesstatus(zustaende: list[Zustand]) -> dict[date, str]:
             continue
         tag, ende = _lokal(z.abgerufen_at), _lokal(z.zuletzt_bestaetigt_at or z.abgerufen_at)
         while tag <= ende:
-            tage[tag] = _besser(tage.get(tag), z.status)
+            tage[tag] = _besser(tage.get(tag), tageswert(z, config))
             tag += timedelta(days=1)
     return tage
 
@@ -277,7 +278,8 @@ def baue_statistik(session: Session, daten: dict, jetzt: datetime) -> dict:
     for z in session.scalars(select(Zustand).where(Zustand.loipe_id.in_(list(st.loipen)))
                              .order_by(Zustand.abgerufen_at, Zustand.id)):
         zustaende[z.loipe_id].append(z)
-    status = {lid: tagesstatus(zs) for lid, zs in zustaende.items()}
+    config = dict(session.execute(select(Loipe.id, Quelle.config).join(Quelle, Loipe.quelle_id == Quelle.id)).tuples().all())
+    status = {lid: tagesstatus(zs, config.get(lid)) for lid, zs in zustaende.items()}
     heute = jetzt.astimezone(BERLIN).date()
     return auswerten(status, schnee_aus(session), st, heute,
                      erzeugt=jetzt.astimezone(BERLIN).isoformat(timespec="minutes"))

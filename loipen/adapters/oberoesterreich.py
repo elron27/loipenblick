@@ -4,8 +4,9 @@ Befund der Schnappschuesse vom 24.12.2026 (tests/fixtures/oberoesterreich/2026-1
 - Je Loipengebiet eine Seite /oesterreich-poi/detail/<id>/<name>.html mit dem Abschnitt "Loipenbericht" (Zeilen aus zwei Spalten:
   "Bericht vom:", "Loipen in Betrieb:" ja/nein, "Gespurte Loipen Klassisch:"/"Skating:" in km, "Schneehoehe:") und dem Abschnitt
   "Loipen" mit den Loipen des Gebiets. Laeuft eine Loipe, traegt sie das Schild "in Betrieb"; sonst fehlt das Schild.
-- Viele Gebiete haben "Loipen in Betrieb: nein" ohne "Bericht vom". Ob das jemand gemeldet hat, ist nicht erkennbar: diese
-  Loipen bleiben unbekannt. Mit Bericht aus diesem Winter gilt: "nein" = alle geschlossen; "ja" mit Schildern = Loipen ohne
+- Viele Gebiete haben "Loipen in Betrieb: nein" ohne "Bericht vom". Sie gelten seit 31.12.2026 (Stefan) als geschlossen ohne
+  Datum; liegen an der Schneestation mindestens 10 cm, zeigt die Seite sie wieder als unbekannt (config geschlossen_ohne_stand,
+  D19 AK 15), denn dann kann die Meldung vom letzten Winter sein. Mit Bericht aus diesem Winter gilt: "nein" = alle geschlossen; "ja" mit Schildern = Loipen ohne
   Schild geschlossen; "ja" ohne jedes Schild = nur bei einer einzigen Loipe offen, sonst unbekannt (welche laeuft, fehlt).
 - Offen zaehlt nur mit einem Bericht der letzten 7 Tage (BELEG_STAND_TAGE), auch bei Schild; Schneehoehe und gespurte km eines
   aelteren Berichts werden nicht uebernommen, sonst gaelten sie in ablauf.hat_beleg als Beleg von heute.
@@ -74,6 +75,8 @@ def zustand(schild: str, zeilen: dict, mit_schild: bool, anzahl: int, jetzt: dat
     offen = Status.OFFEN if ist_frisch(stand, jetzt) else Status.UNBEKANNT
     if schild == IN_BETRIEB:  # Liebenau 24.12.2026: Schild an einer Loipe, der Bericht sagt "nein"
         return Status.UNBEKANNT if betrieb == "nein" else offen
+    if stand is None and betrieb == "nein":
+        return Status.GESCHLOSSEN  # ohne Datum; bei Schnee macht der Generator daraus wieder unbekannt (D19 AK 15)
     if stand is None or stand < winterbeginn(jetzt):
         return Status.UNBEKANNT
     if betrieb == "nein":

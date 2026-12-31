@@ -156,9 +156,10 @@ def test_p82_loipenbericht_und_schild():
 
 
 @pytest.mark.req("P82", ak=2)
-def test_p82_ohne_bericht_vom_bleibt_unbekannt():
+def test_p82_ohne_bericht_vom():
     d = je_name(ooe())
-    assert d["Almtalloipe Mühldorf"].status == U          # "Loipen in Betrieb: nein" ohne Datum
+    x = d["Almtalloipe Mühldorf"]                         # "Loipen in Betrieb: nein" ohne Datum: geschlossen ohne Stand
+    assert (x.status, x.quelle_aktualisiert_at) == (G, None)
     assert d["Loipennetz Weyer"].status == U              # "ja" ohne Datum
     assert d["Sepp Hones Loipe"].status == U              # Schild "in Betrieb", Bericht vom 02.12. sagt "nein"
 
@@ -177,6 +178,7 @@ def test_p82_zustandsregeln():
     assert z("", "ja", neu, True) == G
     assert z("", "ja", neu) == U and z("", "ja", neu, anzahl=1) == O
     assert z("", "nein", neu) == G and z("", "nein", alt) == U
+    assert z("", "nein", "") == G and z("in Betrieb", "nein", "", True) == U and z("", "", "") == U
     assert z("", "", neu) == U
     assert tag("Bericht vom: 31.02.2026") is None
 

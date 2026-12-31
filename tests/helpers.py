@@ -158,6 +158,7 @@ SEITEN_QUELLEN = {
     "fraenkische-schweiz": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-12-02/loipenmanager.json"},  # P46
     "passauer-land": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-12-09/loipenmanager.json"},  # 09.12.
     "frankenwald-tourismus": {"inc/ajax.php?ajaxtype=getLoipenmanager": "2026-12-10/loipenmanager.json"},  # 10.12.
+    "reitimwinkl": {"schneebericht": "2026-12-31/schneebericht.html"},  # P106
     "seefeld": {"de/loipenbericht.html": "2026-11-13/loipenbericht.html"},
     "achensee": {"de/live/schneebericht": "2026-11-13/schneebericht.html"},
     "st-anton": {"de/service/aktueller-loipenzustand": "2026-11-13/aktueller-loipenzustand.html"},

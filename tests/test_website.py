@@ -153,7 +153,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
     assert kz["offen"] + kz["eingeschraenkt"] + kz["geschlossen"] + kz["unbekannt"] == kz["loipen"]
     assert kz["gebiete"] == sum(r["gebiete"] for r in lies(site, "daten.json")["regionen"])
     assert {q["key"] for q in lies(site, "daten.json")["quellen"]} == {
-        "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau-web",  # P57
+        "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau-web", "reitimwinkl",  # P57, P106
         "toelzerland", "myswitzerland-zweitweg",  # P58, P70
         "bayerischer-wald", "fichtelgebirge",  # P44
         "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land", "lenggries", "jachenau",  # P45
