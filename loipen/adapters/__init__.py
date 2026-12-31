@@ -34,6 +34,7 @@ from loipen.adapters.loipenportal import LoipenportalAdapter
 from loipen.adapters.oberland import AlpenweltKarwendelAdapter, LenggriesAdapter, ZweiSeenLandAdapter
 from loipen.adapters.osttirol import OsttirolAdapter
 from loipen.adapters.schweiz import MySwitzerlandAdapter
+from loipen.adapters.reitimwinkl import ReitImWinklAdapter
 from loipen.adapters.seefeld import SeefeldAdapter
 from loipen.adapters.stammdaten import StammdatenAdapter
 from loipen.adapters.steiermark import SteiermarkLoipenberichtAdapter
@@ -63,7 +64,7 @@ ADAPTERS: dict[str, Adapter] = {
     "ats": AtsAdapter(), "aschau": AschauAdapter(), "chiemgau_web": ChiemgauWebAdapter(),
     "tourinfra": TourinfraAdapter(), "tirolat": TirolAtAdapter(),
     "langlaufdorf": LanglaufdorfAdapter(), "stammdaten": StammdatenAdapter(), "handloipen": HandloipenAdapter(), "inntal": InntalAdapter(),
-    "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(),
+    "kitzalps": KitzAlpsAdapter(), "seefeld": SeefeldAdapter(), "reitimwinkl": ReitImWinklAdapter(),
     "achensee": AchenseeAdapter(), "skidata": SkidataAdapter(), "kufstein_tours": KufsteinToursAdapter(), "kaiserwinkl": KaiserwinklAdapter(),
     "stanton": StAntonAdapter(), "nlw": NlwBerichtAdapter(),
     "dolomiti": DolomitiNordicSkiAdapter(), "opendatahub": OpenDataHubAdapter(),

@@ -283,6 +283,28 @@ quellen:
         Siegsdorf: siegsdorf
         Chieming: chieming
 
+  # Reit im Winkl, Schneebericht der Tourist-Info (31.12.2026, P106): dieselben Zustaende wie chiemgau-web, aber mit
+  # "Letzte Aktualisierung" der Seite und in einem Abruf. Fuehrt bei Dubletten (Rang 1); die Lage kommt von der gleichnamigen
+  # Loipe aus chiemgau-web. Nutzerhinweis 31.12.2026: die Angaben fuer Reit im Winkl seien nicht aktuell. Betreiber ist die
+  # Tourist-Info Reit im Winkl (nicht die Chiemgau GmbH), Erlaubnis noch nicht angefragt (Mailentwurf im Doc "Mail-Ausgang").
+  - key: reitimwinkl
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
+    adapter: reitimwinkl
+    name: Tourist-Info Reit im Winkl (Schneebericht)
+    base_url: https://www.reitimwinkl.de
+    art: portal
+    rang: 1
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: 2026-12-31, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Quellenangabe (Name und Link)",
+              hinweis: "Stefan 31.12.2026: Reit im Winkl ist durch die Zustimmung der Chiemgau GmbH vom 08.12.2026 gedeckt, keine eigene Anfrage an die Tourist-Info; robots.txt sperrt nur /typo3/, /typo3conf/ und /*?id=*"}
+    config:
+      offen_beleg: pflicht   # Stand der ganzen Seite (Letzte Aktualisierung), nicht je Loipe
+      pfad: /schneebericht
+      gruppe: Loipen
+      mindestens: 10
+      default_gebiet: reit-im-winkl
+
   # Tannheimer Tal (D18): derselbe tourinfra-Loipenmanager wie Chiemgau. Genauer als tirol.at: Status je
   # Technik, Praepariertdatum, gespurte km und Streckenverlauf; tirol.at fuehrt hier alte Doppeleintraege,
   # die noch als geoeffnet gelten. Rang 2 vor tirol.at (3), damit bei Dubletten diese Quelle zaehlt.
