@@ -11151,6 +11151,53 @@ gebiete:
     name: Ottobeuren
     hoehe_m: 667
     automatisch: true
+- slug: marktoberdorf
+  name: Marktoberdorf
+  hoehe_m: 726
+  region: ostallgaeu
+  lat: 47.7727
+  lon: 10.5969
+  tourist_url: https://www.fc-thalhofen.de/index.php/ski/nordisch
+  wetterstation:
+    id: '03190'
+    name: Marktoberdorf-Sulzschneid
+    hoehe_m: 790
+    automatisch: true
+- slug: bidingen
+  name: Bidingen
+  hoehe_m: 769
+  region: ostallgaeu
+  lat: 47.8299
+  lon: 10.7257
+  tourist_url: https://www.sv-bidingen.de/abteilungen/skilift
+  wetterstation:
+    id: '03835'
+    name: Osterzell
+    hoehe_m: 724
+    automatisch: true
+- slug: wangen-im-allgaeu
+  name: Wangen im Allgäu
+  hoehe_m: 606
+  region: wuerttembergisches-allgaeu
+  lat: 47.6862
+  lon: 9.8163
+  tourist_url: https://www.skilift-berger-hoehe.de/?show=Loipe
+  wetterstation:
+    id: '07382'
+    name: Wangen/Allgäu-Schwaderberg
+    hoehe_m: 666
+- slug: vogt
+  name: Vogt und Waldburg
+  hoehe_m: 688
+  region: wuerttembergisches-allgaeu
+  lat: 47.7748
+  lon: 9.7518
+  tourist_url: https://www.sc-vogt.de/langlauf.html
+  wetterstation:
+    id: '05993'
+    name: Vogt
+    hoehe_m: 653
+    automatisch: true
 - slug: unteregg
   name: Unteregg
   hoehe_m: 724
