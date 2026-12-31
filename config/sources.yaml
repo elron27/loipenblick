@@ -4340,6 +4340,7 @@ quellen:
               hinweis: "robots.txt sperrt nur /admin; Zustand je Loipe mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/home]
       default_gebiet: gibswil
   - key: heiden
@@ -4354,6 +4355,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Spur mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: osm-heiden
       namen: {"Bissau": "Loipennetz Heiden", "Bissau Nachtloipe": "Nachtloipe Bissau", "Langenegg – Bensol kleine Runde": "Panoramaloipe Langenegg – Bensol (kleine Runde)", "Langenegg – Bensol Panoramaloipe": "Panoramaloipe Langenegg – Bensol"}  # Bissau wie das Netz aus OpenStreetMap (D15)
@@ -4369,6 +4371,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Abschnitt mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: osm-urnerboden
       namen: {"Gulispur": "Loipennetz Urnerboden"}  # wie das Netz aus OpenStreetMap (D15)
@@ -4384,6 +4387,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 10; Zustand mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: osm-vaettis
       namen: {"Kunkels": "Loipennetz Vättis", "Nachtloipe": "Nachtloipe Vättis"}  # Kunkels wie das Netz aus OpenStreetMap (D15)
@@ -4399,6 +4403,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; ein Wort fuer das Netz, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/loipenbericht/]
       default_gebiet: osm-menzingen
       loipen:
@@ -4415,6 +4420,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Satz mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: alpthal
   - key: sigriswil-ski
@@ -4429,6 +4435,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: sigriswil
   - key: rossberg
@@ -4443,6 +4450,7 @@ quellen:
               hinweis: "robots.txt fehlt (404); ein Satz fuer die Rundloipe, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/angebot/langlauf]
       default_gebiet: osm-rossberg
       loipen:
@@ -4459,6 +4467,7 @@ quellen:
               hinweis: "robots.txt fehlt (404); ein Wort fuer die Loipe, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/DE/aktivitaeten/winter/langlauf.html]
       default_gebiet: osm-thalkirch
       loipen:
@@ -4475,6 +4484,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Technik, Tag der letzten Spur; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: ennetbuehl
   - key: speicher
@@ -4489,6 +4499,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Zustand je Technik mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: speicher
   - key: schauenberg
@@ -4503,6 +4514,7 @@ quellen:
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe, Stand ohne Jahr; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/loipenbericht.html]
       default_gebiet: schauenberg
       namen: {"Skating inkl. Ebni": "Skatingloipe mit Ebni", "Waldloipe": "Waldloipe Schauenberg", "Nachtloipe": "Nachtloipe Schauenberg"}
@@ -4518,6 +4530,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Zustand je Stufe und Technik mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/loipe]
       default_gebiet: rickenbach-lu
   - key: roemerswil
@@ -4532,6 +4545,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; ein Wort, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: roemerswil
   - key: wiliberg
@@ -4546,6 +4560,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Startseite; ein Wort, das Datum daneben ist immer der heutige Tag; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: wiliberg
   - key: wasen
@@ -4560,6 +4575,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; ein Satz, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: wasen
       loipen:
@@ -4576,6 +4592,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Wort mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/loipenticker/]
       default_gebiet: vorderpraettigau
   - key: schwedentritt
@@ -4590,9 +4607,13 @@ quellen:
               hinweis: "robots.txt fehlt (404); Zustand je Runde und Technik mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/langlauf-einsiedeln-loipenzustand-news]
       default_gebiet: einsiedeln
-      namen: {"Schwedentritt 21.1 km": "Schwedentritt 21,1 km", "Schwedentritt Gross 5 km": "Schwedentritt, Runde Gross 5 km"}
+      # Ein eigenes Wort je Runde: Laengen zaehlen beim Namensvergleich (D15) nicht, sonst fielen alle mit "Schwedentritt Einsiedeln" zusammen
+      namen: {"Schwedentritt 4 km": "Schwedentritt, kleine Runde 4 km", "Schwedentritt 12 km": "Schwedentritt, mittlere Runde 12 km",
+              "Schwedentritt 15 km": "Schwedentritt, lange Runde 15 km", "Schwedentritt 21,1 km": "Schwedentritt, Halbmarathon-Runde 21,1 km",
+              "Schwedentritt Gross 5 km": "Schwedentritt, Runde Gross 5 km"}
   # P107: Oesterreich
   - key: gutenbrunn
     adapter: gutenbrunn
@@ -4606,6 +4627,7 @@ quellen:
               hinweis: "robots.txt fehlt (404); Zustand je Loipe mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/]
       default_gebiet: gutenbrunn
   - key: falkert
@@ -4620,6 +4642,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Stand nur bei der Falkertsee-Loipe; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/de/winter/wintererlebnisse/langlauf]
       default_gebiet: falkert
   - key: zoebern
@@ -4634,6 +4657,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 20; nennt nur, wenn die Loipen nicht in Betrieb sind; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/Langlaufloipen_Zoebern]
       default_gebiet: zoebern
   # P108: Bayern und Sachsen
@@ -4649,6 +4673,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; ein Zustand mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/loipe]
       default_gebiet: osm-baierbrunn
       loipen:
@@ -4665,6 +4690,7 @@ quellen:
               hinweis: "robots.txt ohne Sperre; ein Satz im Seitentitel, kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/skilift_und_loipe.html]
       default_gebiet: hohenfurch
       loipen:  # Namen wie beim Tourismusverband Pfaffenwinkel (D15)
@@ -4682,6 +4708,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; ein Satz mit Datum fuer alle Loipen; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/tourismus/freizeit-und-sport/sport/langlauf/]
       default_gebiet: peiting
       loipen:  # Namen wie beim Tourismusverband Pfaffenwinkel und in OpenStreetMap (D15)
@@ -4702,6 +4729,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Meldung je Ort mit Zeitpunkt, nicht je Loipe; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/schneebericht.php]
       default_gebiet: altenberg
       # Namen wie beim Erzgebirge-Portal (D15); der Biathlonpark (nur Sportler, Kunstschnee) fehlt mit Absicht.
@@ -4740,5 +4768,6 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 5; ein Bericht mit Datum fuer das Netz; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      eigener_bericht: true
       seiten: [/freizeit_aktiv/loipengebiet/loipenbericht_gruenbach-muldenberg/index.php]
       default_gebiet: gruenbach-vogtland

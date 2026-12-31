@@ -44,10 +44,10 @@ def test_d16_liste_und_regionswechsler_nach_land_und_region(seite):
     assert laender == ["Deutschland · Baden-Württemberg", "Deutschland · Bayern",
                        "Deutschland · Hessen", "Deutschland · Niedersachsen",  # P86
                        "Deutschland · Nordrhein-Westfalen", "Deutschland · Sachsen", "Deutschland · Thüringen",  # P60, P61
-                       "Österreich · Kärnten", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
+                       "Österreich · Kärnten", "Österreich · Niederösterreich", "Österreich · Oberösterreich", "Österreich · Salzburg", "Österreich · Steiermark", "Österreich · Tirol",
                        "Österreich · Vorarlberg",
                        "Italien · Südtirol", "Italien · Trentino", "Italien · Venetien",
-                       "Schweiz · Basel-Landschaft", "Schweiz · Bern", "Schweiz · Freiburg", "Schweiz · Graubünden",
+                       "Schweiz · Aargau", "Schweiz · Basel-Landschaft", "Schweiz · Bern", "Schweiz · Freiburg", "Schweiz · Graubünden",
                        "Schweiz · Jura", "Schweiz · Ostschweiz", "Schweiz · Tessin", "Schweiz · Waadt", "Schweiz · Wallis",
                        "Schweiz · Zentralschweiz", "Schweiz · Zürich",
                        "Liechtenstein"]  # Land = Bundesland steht nur einmal da

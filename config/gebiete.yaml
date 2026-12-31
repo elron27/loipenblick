@@ -11484,6 +11484,11 @@ gebiete:
   lon: 15.1192
   tourist_url: https://www.gutenbrunn.com/
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '3520'
+    name: Bärnkopf
+    dienst: geosphere
+    hoehe_m: 969
 - slug: falkert
   name: Falkert
   hoehe_m: 1870
@@ -11492,6 +11497,11 @@ gebiete:
   lon: 13.8285
   tourist_url: https://www.heidialm.at/de/winter/wintererlebnisse/langlauf
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '18402'
+    name: Flattnitz
+    dienst: geosphere
+    hoehe_m: 1437
 - slug: zoebern
   name: Zöbern
   hoehe_m: 590
@@ -11500,6 +11510,11 @@ gebiete:
   lon: 16.133
   tourist_url: https://www.zoebern.at/Langlaufloipen_Zoebern
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  wetterstation:
+    id: '88'
+    name: Semmering
+    dienst: geosphere
+    hoehe_m: 988
 - slug: gruenbach-vogtland
   name: Grünbach-Muldenberg (Vogtland)
   hoehe_m: 690

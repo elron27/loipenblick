@@ -49,7 +49,7 @@ _GESPURT_AM = re.compile(r"^(?:frisch )?gespurt am (\d{1,2})\.\s?(\d{1,2})\.(?:\
 _GESPURT_ZUSATZ = re.compile(r"^[\s,;.]*(?:(?:mit kunstschnee|beschneit|teilweise|eingeschränkt|stellenweise)[\s,;.]*)*(?:beleuchtet\b.*)?$", re.I)
 # Zwischen "ist" und dem Zustand nur bekannte Beiwoerter: "ist kaum befahrbar" und "ist morgen geoeffnet" sind nicht offen
 _IST_OFFEN = re.compile(r"\b(?:ist|sind)(?: (?:frisch|wieder|gut|sehr|bestens|derzeit|aktuell|teilweise|eingeschränkt|bedingt|stellenweise)){0,3}"
-                        r" (?:befahrbar|gespurt|präpariert|geöffnet|möglich)\b", re.I)
+                        r" (?:befahrbar|gespurt|präpariert|geöffnet|offen|möglich)\b", re.I)
 # Ankuendigung, Bedingung oder Einwand: "moeglich ab Freitag", "gespurt, aber nicht empfohlen"; "ab Parkplatz" ist nur ein Ort
 _BEDINGUNG = re.compile(r"\b(?:wenn|sobald|sofern|falls|bis|sowie|solange|voraussichtlich|aber|jedoch|kein\w*)\b"
                         r"|\bab (?:\d|morgen|übermorgen|nächste\w*|kommende\w*|dem|(?:mon|diens|donners|frei|sams|sonn)tag|mittwoch)", re.I)

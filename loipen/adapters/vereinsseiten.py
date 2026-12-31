@@ -36,6 +36,12 @@ def _einer(zeile: Zeile | None, stand: datetime | None = None) -> Bericht:
     return Bericht([zeile] if zeile else [], stand=stand)
 
 
+def _wort(text: str) -> str:
+    """Ein einzelnes Zustandswort ausserhalb der eigenen Liste der Seite ("offen"): das Wort, falls bekannt, sonst unklar."""
+    status, bekannt = deute_zustand(text)
+    return text if bekannt and status != Status.UNBEKANNT else _UNKLAR
+
+
 # --- P106: Schweiz ---------------------------------------------------------------------------------------------------------
 
 
@@ -60,7 +66,7 @@ def lese_heiden(sel: Selector, url: str) -> Bericht:
     runden: dict[str, Zeile] = {}
     netz = ""
     for i, z in enumerate(zeilen):
-        m = re.match(r"(?:–\s*)?(.*?)\s*(\d+(?:\.\d+)?) km(?:,\s*(klassisch|skating))?$", z, re.I)
+        m = re.match(r"(?:–\s*)?(.*?)\s*(\d+(?:[.,]\d+)?) km(?:,\s*(klassisch|skating))?$", z, re.I)
         if not m:
             if re.search(r"Bissau|Langenegg", z):
                 netz = "Bissau" if "Bissau" in z else "Langenegg – Bensol"
@@ -89,8 +95,9 @@ def lese_urnerboden(sel: Selector, url: str) -> Bericht:
     for t in teile:
         wort = re.sub(r"^\d+(?:[.,]\d+)?\s*km\s+\S+\s+", "", t, flags=re.I).lower()
         stufen.add({"gut": "gespurt", "sehr gut": "gespurt", "fahrbar gut": "gespurt", "fahrbar": "eingeschränkt", "fahrbar schlecht": "eingeschränkt",
-                    "schlecht": "eingeschränkt", "geschlossen": "geschlossen"}.get(wort, _UNKLAR))
-    zustand = _UNKLAR if _UNKLAR in stufen else stufen.pop() if len(stufen) == 1 else "eingeschränkt"
+                    "schlecht": "eingeschränkt"}.get(wort) or _wort(wort))
+    arten = {deute_zustand(s)[0] for s in stufen}
+    zustand = _UNKLAR if _UNKLAR in stufen else sorted(stufen)[0] if len(arten) == 1 else "eingeschränkt"
     stand = _zeitpunkt(_text(sel.xpath("//p[starts-with(normalize-space(.),'Nachgeführt am')]")[:1]))
     return _einer(Zeile("Gulispur", zustand=zustand, zusatz="; ".join(teile)), stand)
 
@@ -241,9 +248,10 @@ def lese_schwedentritt(sel: Selector, url: str) -> Bericht:
     zeile = None
     for tr in sel.xpath("//div[h2[normalize-space(.)='Loipenzustand']]//tr"):
         td = [_text(t) for t in tr.xpath("./td")]
-        if len(td) == 3 and (m := re.match(r"(Gross )?(\d+(?:\.\d+)?) km$", td[0])):
-            zeile = Zeile(f"Schwedentritt {td[0]}", laenge_km=float(m.group(2)))
-            b.zeilen.append(zeile)
+        if len(td) == 3:
+            m = re.match(r"(Gross )?(\d+(?:[.,]\d+)?) km$", td[0])
+            zeile = Zeile(f"Schwedentritt {td[0].replace('.', ',')}", laenge_km=_laenge(f"{m.group(2).replace('.', ',')} km")) if m else None
+            b.zeilen += [zeile] if zeile else []
         if zeile and len(td) >= 2 and td[-2] in ("Klassisch", "Skating"):
             setattr(zeile, td[-2].lower(), td[-1])
     return b
@@ -273,9 +281,13 @@ def lese_gutenbrunn(sel: Selector, url: str) -> Bericht:
     return b
 
 
-def _freigabe(text: str) -> str:
-    """"nicht freigegeben" -> "geschlossen", "freigegeben" -> "geöffnet"; alles andere bleibt, wie es ist."""
-    return {"nicht freigegeben": "geschlossen", "freigegeben": "geöffnet"}.get(text.lower(), text)
+def _freigabe(eigen: str, auf_dem_see: bool, kopf: str) -> str:
+    """Eigene Angabe der Karte: "nicht freigegeben (Stand ...)" -> geschlossen, "freigegeben (Stand ...)" -> geoeffnet, anderes ist unklar.
+    Ohne eigene Angabe gilt die Zeile fuer beide Loipen; auf dem Eis aber nie ein "offen", das niemand fuer den See gesagt hat."""
+    if eigen:
+        m = re.match(r"(?:derzeit |aktuell )?(nicht )?freigegeben\b\W*(?:Stand\W*[\d. ]+\W*)?$", eigen, re.I)
+        return _UNKLAR if not m else "geschlossen" if m.group(1) else "geöffnet"
+    return _UNKLAR if auf_dem_see and deute_zustand(kopf)[0] != Status.GESCHLOSSEN else kopf
 
 
 def lese_falkert(sel: Selector, url: str) -> Bericht:
@@ -285,12 +297,13 @@ def lese_falkert(sel: Selector, url: str) -> Bericht:
     kopf = next((m.group(1) for t in sel.css("div.text-area > p") if (m := re.match(r"-\s*(.+?)\s*-$", _text(t)))), "")
     for name in sel.xpath("//p[contains(@class,'headline-h3')][contains(.,'oipe')]"):
         karte = name.xpath("./parent::div")
-        eigen = next((m for p in karte.xpath(".//p") if (m := re.match(rf"(.+?)\s*\(Stand ({_TAG})\)$", _text(p)))), None)
+        eigen = next((t for p in karte.xpath(".//p") if re.search(r"\bfreigegeben\b", t := _text(p), re.I)), "")
+        tag = re.search(_TAG, eigen)
         km = re.search(r"Länge ca\. (\d+(?:,\d+)?) (km|Meter)", _text(karte))
         laenge = float(km.group(1).replace(",", ".")) / (1 if km.group(2) == "km" else 1000) if km else None
         technik = _text(karte.xpath("./p")[:1])
-        b.zeilen.append(Zeile(_text(name), zustand=_freigabe(eigen.group(1)) if eigen else re.sub(r"^aktuell ", "", kopf), laenge_km=laenge,
-                              stand=parse_datum(eigen.group(2)) if eigen else None,
+        b.zeilen.append(Zeile(_text(name), zustand=_freigabe(eigen, "see" in _text(name).lower(), re.sub(r"^aktuell ", "", kopf)), laenge_km=laenge,
+                              stand=parse_datum(tag.group()) if tag else None,
                               technik=Technik.BEIDES if "Skating" in technik else Technik.KLASSISCH))
     return b
 
@@ -302,11 +315,11 @@ def lese_zoebern(sel: Selector, url: str) -> Bericht:
     for p in sel.xpath("//p[.//strong][contains(.,'Schwierigkeit')]"):
         text = _text(p)
         kopf = text.split("Schwierigkeit")[0]
-        m = re.match(r"(.+?)\s*-\s*(?:(\d+(?:,\d+)?) km\b\s*)?(.*?)\s*:\s*(Klassisch(?:\s*,\s*Skating)?|Skating)", kopf)
+        m = re.match(r"(.+?)(?:\s*-\s*(?:(\d+(?:,\d+)?) km\b\s*)?(.*?))?\s*:\s*(Klassisch(?:\s*,\s*Skating)?|Skating)", kopf)
         if not m:
             continue
         art = re.match(r"\s*(leicht|mittel|schwer)", text.split("Schwierigkeit")[1])
-        zu = re.fullmatch(r"derzei(?:t|cht) nicht in betrieb", m.group(3), re.I)
+        zu = re.fullmatch(r"derzei(?:t|cht) nicht in betrieb", m.group(3) or "", re.I)
         b.zeilen.append(Zeile(m.group(1), zustand="geschlossen" if zu else m.group(3) or "-", laenge_km=_laenge(f"{m.group(2)} km") if m.group(2) else None,
                               technik=Technik.BEIDES if "," in m.group(4) else Technik.KLASSISCH, schwierigkeit=art.group(1) if art else "",
                               nachtloipe=True if "Nachtloipe" in text else None))
@@ -385,7 +398,8 @@ def lese_gruenbach(sel: Selector, url: str) -> Bericht:
         return Bericht()
     zustand, spur = felder["Loipenzustand"], felder.get("Loipe präpariert", "")
     if zustand.lower() in ("gut", "sehr gut", "befriedigend", "mäßig"):
-        zustand = "eingeschränkt" if re.search(r"\bgespurt\b", spur) and not re.search(r"\b(?:nicht|keine?)\b", spur) else _UNKLAR
+        gespurt = any(re.search(r"\bgespurt\b", teil) and not re.search(r"\b(?:nicht|kein\w*)\b", teil) for teil in spur.split(","))
+        zustand = "eingeschränkt" if gespurt else _UNKLAR
     stand = _zeitpunkt(re.sub(r"\.\s+", ".", felder.get("Datum", "")))
     return _einer(Zeile("Loipen Grünbach-Muldenberg", zustand=zustand or "-", zusatz=f"Zustand {felder['Loipenzustand']}; präpariert {spur}"), stand)
 
