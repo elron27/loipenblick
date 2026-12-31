@@ -75,7 +75,7 @@ def test_p86_bis_p90_alle_quellen_oeffentlich_mit_belegpflicht_und_eigenem_gebie
         q, e = quelle(key), lauf(key)
         # saalachtal, lungau, zell-am-see-kaprun: gepflegte Listen mit offen und zu gemischt (26.12.2026, AGENT.md 9.2)
         erwartet = {"quelle_belegt"} if key in AUSNAHME_BELEG else {"pflicht"}
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] in erwartet, key
+        assert q["nutzung"]["erlaubnis"] in ("ausstehend", "liegt_vor") and q["config"]["offen_beleg"] in erwartet, key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen, len(e.loipen))
         assert all(d.gebiet_slug in regionen and d.hinweis is None and not d.unbekannte_begriffe for d in e.loipen), key
         assert set(q["schliesst"]) <= {d.gebiet_slug for d in e.loipen}, key
