@@ -48,7 +48,7 @@ def test_p106_ohne_stand_oder_mit_zu_wenig_loipen_warnt_die_quelle():
 def test_p106_quelle_fuehrt_vor_chiemgau_web_und_ist_ausstehend():
     q, cw = quelle("reitimwinkl"), quelle("chiemgau-web")
     assert q["rang"] < cw["rang"] and q["config"]["default_gebiet"] == "reit-im-winkl"
-    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["nutzung"]["robots"] == "erlaubt"
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["nutzung"]["beleg"].endswith("chiemgau-2026-12-08.md") and q["nutzung"]["robots"] == "erlaubt"
 
 
 @pytest.mark.req("P106", ak=2)

@@ -295,8 +295,9 @@ quellen:
     base_url: https://www.reitimwinkl.de
     art: portal
     rang: 1
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: 2026-12-31, erlaubnis: ausstehend,
-              hinweis: "robots.txt sperrt nur /typo3/, /typo3conf/ und /*?id=*; Impressum ohne Nutzungsverbot; Erlaubnis noch nicht angefragt (Mailentwurf im Doc Loipenblick Mail-Ausgang). Öffentlich seit 31.12.2026 (Stefan 29.12.: Quellen öffentlich aufnehmen, bei Widerspruch wieder raus)."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-31, nutzungsbedingungen_geprueft: 2026-12-31, erlaubnis: liegt_vor,
+              beleg: docs/erlaubnisse/chiemgau-2026-12-08.md, bedingung: "nur nicht kommerziell; Quellenangabe (Name und Link)",
+              hinweis: "Stefan 31.12.2026: Reit im Winkl ist durch die Zustimmung der Chiemgau GmbH vom 08.12.2026 gedeckt, keine eigene Anfrage an die Tourist-Info; robots.txt sperrt nur /typo3/, /typo3conf/ und /*?id=*"}
     config:
       offen_beleg: pflicht   # Stand der ganzen Seite (Letzte Aktualisierung), nicht je Loipe
       pfad: /schneebericht
