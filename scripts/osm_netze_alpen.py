@@ -53,6 +53,8 @@ def gebiet(n: dict) -> str:
          f"  lon: {n['lon']}\n  tourist_url: {karte(n)}\n  grenzinfo: '{GRENZE[n['land']]}'\n")
     if n.get("ort_it"):
         t += f"  namen: {{it: {n['ort_it']}}}\n"
+    if g := n.get("loipengebuehr"):
+        t += f"  loipengebuehr:\n    eur: {g['eur']}\n    text: '{g['text']}'\n    geprueft_am: {g['geprueft_am']}\n"
     if s := n.get("station"):
         t += (f"  wetterstation:\n    id: '{s['id']}'\n    name: {s['name']}\n    dienst: geosphere\n    hoehe_m: {s['hoehe_m']}\n")
     return t

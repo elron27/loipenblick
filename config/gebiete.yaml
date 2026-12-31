@@ -8479,6 +8479,10 @@ gebiete:
   lon: 10.0768
   tourist_url: https://www.openstreetmap.org/#map=14/47.197/10.0768
   grenzinfo: 'Österreich: Vignettenpflicht auf Autobahnen und Schnellstraßen, einzelne Strecken mit eigener Maut.'
+  loipengebuehr:
+    eur: 0.0
+    text: 'nein, die Loipen in Lech und Zug sind kostenfrei (laut Lech Zürs Tourismus, 30.12.2026)'
+    geprueft_am: 2026-12-30
   wetterstation:
     id: '11305'
     name: Warth
@@ -10588,6 +10592,10 @@ gebiete:
   lat: 51.21
   lon: 9.86
   tourist_url: https://www.naturparkfrauholle.land/winter
+  parken_gebiet:
+    text: 'Loipenparkplatz: Hoher Meißner Großparkplatz (begrenzte Plätze). Bushaltestelle „Hoher Meißner Großparkplatz“ (Loipe, Winterwanderweg), Verbindungen auf nvv.de. Bei Straßensperrung zwischen Frau-Holle-Teich und Schwalbenthal ist der Loipenparkplatz nur über Vockerode oder Hausen erreichbar (Stand 24.12.2026).'
+    url: https://www.naturparkfrauholle.land/tourismus/aktiv-unterwegs-sein/wintersport/schneebericht
+    geprueft_am: 2026-12-31
   wetterstation:
     id: '19279'
     name: Hessisch Lichtenau-Velmeden

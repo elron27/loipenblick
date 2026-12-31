@@ -208,3 +208,27 @@ def test_b31_tannheimer_faistenau_hochschwarzwald_belegt_ohne_telefonnummern():
     assert "Schnittstelle zu unserem Schneebericht" in hs
     adapter = (CONFIG_DIR.parent / "loipen/adapters/hochschwarzwald.py").read_text(encoding="utf-8")
     assert "mein.toubiz.de" not in adapter.split('"""', 2)[2], "der Zustand wird nicht abgerufen"
+
+
+@pytest.mark.req("B31", ak=2)
+def test_b31_betreiber_antworten_30_12_belegt_und_bedingungen_umgesetzt():
+    """Zustimmungen vom 30./31.12.2026 (Farchant bis Lech Zürs); Scheidegg bleibt ohne ausdrückliche Zustimmung."""
+    quellen = {q["key"]: q for q in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"]}
+    gebiete = {g["slug"]: g for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+    keys = ("farchant", "grainau", "zell-am-see-kaprun", "ahrntal", "alpenregion-klostertal", "alpenregion-brandnertal",
+            "hoher-meissner", "toelzerland", "lossburg", "lech")
+    for key in keys:
+        n = quellen[key]["nutzung"]
+        assert n["erlaubnis"] == "liegt_vor" and n["bedingung"], key
+        beleg = (CONFIG_DIR.parent / n["beleg"]).read_text(encoding="utf-8")
+        assert not re.search(r"\+\d{2}[\d ]{6,}", beleg) and "@" not in beleg.replace("service@loipen-blick.de", ""), key
+    assert quellen["scheidegg"]["nutzung"]["erlaubnis"] == "ausstehend"
+    # Bludenz: mehrmals täglich abrufen; Zell am See: kein Stand wird erfunden
+    for key in ("alpenregion-klostertal", "alpenregion-brandnertal"):
+        assert len(quellen[key]["zeitplan"]["saison_uhrzeiten"]) >= 4, key
+    assert quellen["zell-am-see-kaprun"]["config"]["offen_beleg"] == "quelle_belegt"
+    # Lech Zürs: nur ein Netz (Lech und Zug), Loipen kostenfrei; Frau-Holle-Land: Parkplatz und Haltestelle
+    assert [n["gebiet"] for n in quellen["lech"]["config"]["netze"]] == ["osm-lech-zug"]
+    assert gebiete["osm-lech-zug"]["loipengebuehr"]["eur"] == 0.0
+    park = gebiete["hoher-meissner"]["parken_gebiet"]["text"]
+    assert "Großparkplatz" in park and "Bushaltestelle" in park
