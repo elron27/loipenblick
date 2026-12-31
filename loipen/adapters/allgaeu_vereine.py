@@ -33,6 +33,19 @@ def _wort(text: str) -> str:
     return "geschlossen" if re.fullmatch(r"(?:nicht in|kein|außer) betrieb", text, re.I) else text
 
 
+# Saetze, die am Zustand der Loipen nichts aendern: Gruss, Dank, Verweis und alles, was nur Lift oder Parkplatz betrifft
+_GRUSS = re.compile(r"(?:liebe\b|hallo\b|(?:viel|viele)\s+(?:spaß|freude|grüße)|(?:sportliche|schöne)?\s*grüße|wir (?:wünschen|freuen uns)"
+                    r"|danke|vielen dank|euer\b|eure\b|aktuelle infos der .* finden sie unter)", re.I)
+_LIFT = re.compile(r"\b(?:ski)?lift|parkplatz|hütte|kiosk", re.I)
+_EINWAND = re.compile(r"loipe|runde\b|spur|langlauf(?!freunde)|befahr|präpar|sperr|geschlossen|leider|aber\b|nicht\b|nur\b|kein|\bab\b|regen|tau", re.I)
+
+
+def _belanglos(satz: str) -> bool:
+    if _LIFT.search(satz):  # "Skilift: nicht in Betrieb", "Der Parkplatz ist gesperrt"
+        return not re.search(r"loipe|runde\b|spur|langlauf", satz, re.I)
+    return bool(_GRUSS.match(satz)) and not _EINWAND.search(satz)
+
+
 # Legende Thalhofen: keine Loipe, Langlaufen bedingt moeglich, gute Loipenverhaeltnisse
 _THALHOFEN = {"keine loipe": "geschlossen", "langlaufen bedingt möglich": "eingeschränkt", "gute loipenverhältnisse": "geöffnet"}
 
@@ -47,8 +60,11 @@ def lese_thalhofen(sel: Selector, url: str) -> Bericht:
     Loipe / Laenge / diagonal / skating. Der Zustand steckt in der Hintergrundfarbe, die Bedeutung kommt aus der Legende der Seite."""
     b = Bericht()
     kasten = sel.xpath("//div[@id='loipen-zustandsbericht']")
-    m = re.search(rf"({_TAG})(?:\s*[-–]?\s*(\d{{1,2}}):(\d{{2}}))?", _text(kasten))
-    b.stand = parse_datum(m.group(1) + (f" {m.group(2)}:{m.group(3)}" if m.group(2) else "")) if m else None
+    text = _text(kasten)
+    if m := re.search(rf"({_TAG})\s*[-–]?\s*(\d{{1,2}}:\d{{2}})\s*Uhr", text):
+        b.stand = parse_datum(f"{m.group(1)} {m.group(2)}")
+    elif len(tage := re.findall(_TAG, text)) == 1:  # bei mehreren Daten ohne Uhrzeit ist der Stand nicht eindeutig
+        b.stand = parse_datum(tage[0])
     legende = {_farbe(td): _THALHOFEN[_text(td).lower()] for td in kasten.xpath(".//table//td") if _text(td).lower() in _THALHOFEN}
     for tr in kasten.xpath(".//table//tr"):
         td = tr.xpath("./td")
@@ -61,15 +77,19 @@ def lese_thalhofen(sel: Selector, url: str) -> Bericht:
 
 
 def lese_bidingen(sel: Selector, url: str) -> Bericht:
-    """sv-bidingen.de, Skilift: "Stand 21.02.2026:", darunter je eine Zeile fuer Skilift und Langlauf-Loipe."""
+    """sv-bidingen.de, Skilift: "Stand 21.02.2026:", darunter je eine Zeile fuer Skilift und Langlauf-Loipe. Steht hinter der Loipe
+    noch etwas anderes als Lift und Gruss ("ab Samstag", "Update: wieder gesperrt"), bleibt der Zustand unbekannt."""
     b = Bericht()
     zeilen = _textzeilen(sel.xpath("//div[contains(@class,'cd-block-content')][contains(.,'Stand')][contains(.,'Loipe:')]"))
+    loipe = None
     for zeile in zeilen:
         if m := re.match(rf"Stand:?\s*({_TAG})", zeile):
             b.stand = b.stand or parse_datum(m.group(1))
-        elif m := re.match(r"Langlauf\s*-?\s*Loipe\s*:\s*(.*)", zeile, re.I):
-            b.zeilen.append(Zeile("Loipe Bidingen", key="loipe", zustand=_wort(m.group(1)), technik=Technik.BEIDES))
-            break
+        elif loipe is None and (m := re.match(r"Langlauf\s*-?\s*Loipe\s*:\s*(.*)", zeile, re.I)):
+            loipe = Zeile("Loipe Bidingen", key="loipe", zustand=_wort(m.group(1)), technik=Technik.BEIDES)
+            b.zeilen.append(loipe)
+        elif loipe and not _belanglos(zeile):
+            loipe.zustand = _UNKLAR
     return b
 
 
@@ -97,39 +117,45 @@ def lese_warmisried(sel: Selector, url: str) -> Bericht:
 # Der Satz spricht von allen Loipen des Vereins: "Alle Loipen sind frisch gespurt", "Die Loipe ist geschlossen"
 _ALLE = re.compile(r"(?:aktuell\s+|derzeit\s+)?(?:alle|die|unsere)?\s*loipen?(?:\s+(?:rund um|in|um)\s+(?:vogt|waldburg)"
                    r"(?:\s*(?:und|/)\s*(?:vogt|waldburg))?)?\s*(?:ist|sind|:)?\s+", re.I)
-# Umschreibungen fuer "noch nicht gespurt": Wangen am 07.01.2026, Vogt am 29.12.2026
-_ZU_WENIG = re.compile(r"\bloipen?\b.*\b(?:zu wenig|nicht (?:genug|genügend|ausreichend)|kein(?:en)?) schnee\b"
-                       r"|\bweitere anfahrtswege in kauf\b", re.I)
+# Umschreibungen fuer "noch nicht gespurt": Wangen am 07.01.2026, Vogt am 29.12.2026. "Die Loipe" ohne Namen meint alle.
+_ZU_WENIG = re.compile(r"(?:^|\b(?:die|der|den|unsere[nr]?|allen?|für)\s+)loipen?\b(?!\s+(?-i:[A-ZÄÖÜ]))"
+                       r".*\b(?:zu wenig|nicht (?:genug|genügend|ausreichend)|kein(?:en)?) schnee\b", re.I)
+_ANFAHRT = re.compile(r"\b(?:ski)?lang(?:lauf|laufen)\b.*\bweitere anfahrtswege in kauf\b", re.I)
 _SPUR = re.compile(r"\b(?:gespurt|befahrbar|präpariert|gewalzt|geöffnet|offen|möglich)\b", re.I)
-_TEIL = re.compile(r"\b(?:ist|sind|im|bei|am|nur|außer|in(?! betrieb))\b", re.I)  # der Satz gilt nur fuer einen Teil oder einen anderen Ort
-_LIFT = re.compile(r"\b(?:ski)?lift|parkplatz|hütte|kiosk", re.I)
+# der Satz gilt nur fuer einen Teil, einen anderen Ort oder eine andere Zeit
+_TEIL = re.compile(r"\b(?:ist|sind|im|bei|am|ab|nur|außer|ausgenommen|in(?! betrieb))\b|runde|flutlicht", re.I)
 
 
 def _zustand_aller_loipen(zeilen: list[str]) -> str:
     """Der Zustand aus freien Saetzen. Jeder Satz mit einem klaren Zustand muss von allen Loipen sprechen und alle muessen dasselbe
-    sagen; "In Oberstdorf sind die Loipen gespurt" oder "Die Flutlichtloipe ist gesperrt" macht das Ergebnis unklar."""
+    sagen. Fuer "offen" muss auch jeder uebrige Satz bekannt belanglos sein (Gruss, Lift): "Ausgenommen die Flutlichtloipe", "ab
+    Freitag" oder "Leider hat der Regen alles zerstoert" machen das Ergebnis unklar. Lieber einmal zu oft unbekannt als falsch offen."""
     gefunden: dict[Status, str] = {}
+    fremd = False  # ein Satz, den wir nicht verstehen
     for satz in (s.strip() for z in zeilen for s in re.split(r"(?<=[^\d\s][.!?])\s+", z)):
-        if _LIFT.search(satz) and not re.search("loipe", satz, re.I):
+        if _belanglos(satz):
             continue
-        if _ZU_WENIG.search(satz):
+        if _ANFAHRT.search(satz) or (_ZU_WENIG.search(satz) and not _TEIL.search(satz)):
             if _SPUR.search(satz):
                 return _UNKLAR
             gefunden[Status.GESCHLOSSEN] = "nicht gespurt"
             continue
         m = _ALLE.match(satz)
         rest = _wort(satz[m.end():]) if m else ""
-        status, _ = deute_zustand(rest) if m else deute_zustand(satz)
         if m and _TEIL.search(rest):  # "Die Loipen in Oberstdorf sind gespurt", "Die Loipe Damoos ist gespurt"
             return _UNKLAR
+        status, _ = deute_zustand(rest if m else satz)
         if status == Status.UNBEKANNT:
-            if m and _SPUR.search(satz):  # "Die Loipen sind ab Freitag gespurt"
+            if m and _SPUR.search(satz):
                 return _UNKLAR
+            fremd = True
             continue
         if not m:
             return _UNKLAR
         gefunden[status] = rest
-    return next(iter(gefunden.values())) if len(gefunden) == 1 else _UNKLAR
+    if len(gefunden) != 1 or (fremd and Status.GESCHLOSSEN not in gefunden):
+        return _UNKLAR
+    return next(iter(gefunden.values()))
 
 
 _WANGEN = ("Große Runde", "Nieratzer Runde", "Rund um Berg", "Flutlichtloipe Niederwangen")
@@ -163,11 +189,11 @@ def lese_vogt(sel: Selector, url: str) -> Bericht:
     zeilen = _textzeilen(kasten) if kasten else []
     m = re.match(_TAG, zeilen[0]) if zeilen else None
     b.stand = parse_datum(m.group(0)) if m else None
-    # ein zweites Datum beginnt den aelteren Bericht
-    ende = next((i for i, z in enumerate(zeilen) if i and (z.startswith("Flutlicht täglich") or re.match(_TAG, z))), None)
+    # eine Zeile nur aus einem Datum (auch mit Wochentag) beginnt den aelteren Bericht
+    ende = next((i for i, z in enumerate(zeilen) if i and (z.startswith("Flutlicht täglich") or re.fullmatch(rf"(?:\w+,?\s+)?{_TAG}\s*:?", z))), None)
     if not zeilen:
         return b
-    zustand = _UNKLAR if ende is None else _zustand_aller_loipen(zeilen[:ende])  # None: Dauerhinweise nicht erkannt
+    zustand = _UNKLAR if ende is None else _zustand_aller_loipen(zeilen[1:ende])  # None: Dauerhinweise nicht erkannt
     b.zeilen = [Zeile(n, zustand=zustand, technik=Technik.BEIDES, laenge_km=km, nachtloipe=True if "Flutlicht" in n else None) for n, km in _VOGT.items()]
     return b
 

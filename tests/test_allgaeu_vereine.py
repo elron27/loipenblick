@@ -53,6 +53,7 @@ def test_p109_thalhofen_farbe_je_technik_laut_legende_der_seite():
     assert geaendert("thalhofen", rot, zelle.format("#fbff00")).loipen[0].status_klassisch == ENG
     fremd = geaendert("thalhofen", rot, zelle.format("#0000ff")).loipen[0]
     assert fremd.status_klassisch == FRAGLICH and fremd.unbekannte_begriffe
+    assert geaendert("thalhofen", "<p><strong>21.02.2026", "<p>Saison 01.12.2026</p><p><strong>21.02.2026").loipen[0].quelle_aktualisiert_at.month == 2
     # tauscht der Verein die Farben, gilt seine Legende
     neu = geaendert("thalhofen", "background-color: #14ff00", "background-color: #f70000")
     assert neu.loipen[0].status == OFFEN
@@ -66,6 +67,9 @@ def test_p109_bidingen_liest_die_loipe_und_nicht_den_lift():
     for text, status in (("✅ befahrbar", OFFEN), ("✅ frisch gespurt!", OFFEN), ("in Betrieb", OFFEN), ("nicht in Betrieb", ZU),
                          ("eingeschränkt befahrbar", ENG), ("ab Freitag gespurt", FRAGLICH), ("", FRAGLICH)):
         assert geaendert("bidingen", alt, text).loipen[0].status == status, text
+    for text in ("gespurt<br>ab Samstag", "gespurt</p><p>Update 08.01.: Die Loipe ist wieder gesperrt."):
+        d = geaendert("bidingen", alt, text).loipen[0]
+        assert d.status == FRAGLICH and d.unbekannte_begriffe, text
     assert geaendert("bidingen", "nicht </strong>in Betrieb", "</strong>in Betrieb").loipen[0].status == ZU  # nur der Lift laeuft
 
 
@@ -110,6 +114,11 @@ def test_p109_vogt_datum_und_nur_der_aktuelle_bericht():
     # ein aelterer Bericht darunter zaehlt nicht mit
     neu = geaendert("vogt", "Liebe Langlauffreunde,", "Alle Loipen sind gespurt.</p><p>28.12.2026</p><p>").loipen
     assert {d.status for d in neu} == {OFFEN}
+    # auch mit Wochentag vor dem Datum; ein Satz, der mit einem Datum anfaengt, gehoert zum aktuellen Bericht
+    alt = geaendert("vogt", satz, "Tauwetter</p><p>Sonntag, 28.12.2026</p><p>Alle Loipen sind gespurt").loipen
+    assert {d.status for d in alt} == {FRAGLICH}
+    rennen = geaendert("vogt", "Liebe Langlauffreunde,", "Alle Loipen sind gespurt.</p><p>06.01.2027 ist die Flutlichtloipe gesperrt.</p><p>28.12.2026</p><p>")
+    assert {d.status for d in rennen.loipen} == {FRAGLICH}
     # ohne den Absatz mit den Dauerhinweisen ist unklar, was zum Bericht gehoert
     assert {d.status for d in geaendert("vogt", "Flutlicht täglich", "Beleuchtet").loipen} == {FRAGLICH}
 
@@ -125,7 +134,15 @@ def test_p109_vogt_datum_und_nur_der_aktuelle_bericht():
     ("Alle Loipen sind gespurt. Die Flutlichtloipe ist gesperrt.", FRAGLICH), ("Der Skilift ist geöffnet.", FRAGLICH),
     ("Die Loipen sind gespurt, aber stark vereist.", FRAGLICH), ("Heute wurde frisch gespurt.", FRAGLICH),
     ("Alle Loipen sind gespurt. Alle Loipen sind gesperrt.", FRAGLICH),
-    ("Für die Nieratzer Loipe ist zu wenig Schnee, sonst ist gespurt.", FRAGLICH)])
+    ("Für die Nieratzer Loipe ist zu wenig Schnee, sonst ist gespurt.", FRAGLICH),
+    # Funde des zweiten Blicks: Einschraenkung, Zeitangabe oder Ruecknahme in einem eigenen Satz
+    ("Liebe Freunde, Alle Loipen sind gespurt. Viel Spaß!", FRAGLICH), ("Alle Loipen sind gespurt. Viel Spaß!", OFFEN),
+    ("Alle Loipen sind gespurt. Ausgenommen die Flutlichtloipe.", FRAGLICH), ("Die Loipen sind gespurt! Außer im Ried.", FRAGLICH),
+    ("Die Loipen sind gespurt. Die Nieratzer Runde fällt aus.", FRAGLICH), ("Alle Loipen sind gespurt. Nur klassisch.", FRAGLICH),
+    ("Alle Loipen sind gespurt. Leider hat der Regen alles zerstört.", FRAGLICH), ("Die Loipe ist gespurt. Heute leider keine Spur.", FRAGLICH),
+    ("Ab morgen gilt: Loipen gespurt.", FRAGLICH), ("Loipen gespurt. Ab Freitag!", FRAGLICH), ("Loipen gespurt. (Stand letzte Woche)", FRAGLICH),
+    ("Für die Nieratzer Loipe ist noch zu wenig Schnee.", FRAGLICH), ("Die Loipe Blauensee: zu wenig Schnee.", FRAGLICH),
+    ("Für Alpinfahrer heißt es weitere Anfahrtswege in Kauf nehmen.", FRAGLICH), ("Die Loipen sind ab Freitag geschlossen.", FRAGLICH)])
 def test_p109_freie_saetze_nur_wenn_sie_fuer_alle_loipen_gelten(satz, erwartet):
     text = _zustand_aller_loipen([satz])
     assert deute_zustand(text)[0] == erwartet, text
