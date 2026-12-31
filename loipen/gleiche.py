@@ -23,6 +23,12 @@ def lade(config_dir: Path) -> dict:
     return {"gleich": daten.get("gleich") or [], "teile": daten.get("teile") or []}
 
 
+def seiten(regel: dict) -> list[tuple[str, str, str]]:
+    """(Quelle, Gebiet, Name) je Eintrag einer gleich-Regel; {gebiet, name} statt des Namens, wenn die Quelle ein anderes Gebiet nennt."""
+    return [(quelle, wert["gebiet"], wert["name"]) if isinstance(wert, dict) else (quelle, regel["gebiet"], wert)
+            for quelle, wert in regel.items() if quelle not in KEINE_QUELLE]
+
+
 class Zuordnung:
     """Die Regeln der Datei, bezogen auf die gerade gezeigten Loipen."""
 
@@ -34,8 +40,7 @@ class Zuordnung:
             self._gebiete.add((l.quelle.key, l.gebiet.slug))
         self.paare: dict[int, set[int]] = {}
         for regel in regeln["gleich"]:
-            gefunden = [l for quelle, name in regel.items() if quelle not in KEINE_QUELLE
-                        for l in self._finde(quelle, regel["gebiet"], name)]
+            gefunden = [l for seite in seiten(regel) for l in self._finde(*seite)]
             for a in gefunden:
                 for b in gefunden:
                     if a.quelle_id != b.quelle_id:

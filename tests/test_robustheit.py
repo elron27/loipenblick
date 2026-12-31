@@ -196,6 +196,26 @@ def test_b28_gelesenes_unbekannt_ersetzt_offen_auch_im_teillauf(db, monkeypatch,
     assert Status(letzter_zustand(db, x).status) == erwartet
 
 
+@pytest.mark.req("D19", ak=15)
+@pytest.mark.parametrize("stand, erwartet", [(None, []), (T0, ["schliesst"])])
+def test_d19_geschlossen_ohne_datum_meldet_keine_schliessung(db, monkeypatch, stand, erwartet):
+    q = _quelle(db, "oberoesterreich")
+
+    class Quell:
+        status, stand = Status.OFFEN, T0
+
+        def run(self, base_url, config, fetcher):
+            d = LoipenDaten(source_key="x", name="X-Loipe", source_url=base_url, gebiet_slug="gosau", status=self.status)
+            d.quelle_aktualisiert_at = self.stand
+            return AdapterErgebnis(loipen=[d], vollstaendig=True)
+
+    quell = Quell()
+    monkeypatch.setitem(ADAPTERS, "oberoesterreich", quell)
+    rufe_quelle_ab(db, q, None, T0)
+    quell.status, quell.stand = Status.GESCHLOSSEN, stand
+    assert [e.art for e in rufe_quelle_ab(db, q, None, T0 + timedelta(hours=5)).ereignisse] == erwartet
+
+
 def test_ats_teilergebnis_ohne_datenbank():
     q = next(x for x in lade_yaml(CONFIG_DIR / "sources.yaml")["quellen"] if x["key"] == "tegernsee")
     erg = AtsAdapter().run(q["base_url"], q["config"],

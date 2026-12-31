@@ -2,6 +2,7 @@
 # deshalb stehen sie hier von Hand. Namen genau wie in der Quelle; "beleg" sagt, woran die Zuordnung haengt.
 #
 # gleich: beide Eintraege sind dieselbe Loipe. Es fuehrt wie immer die Quelle mit dem kleineren Rang.
+#         Fuehrt eine Quelle sie in einem anderen Gebiet: {gebiet: <slug>, name: "..."} statt nur des Namens.
 # teile:  eine Quelle fuehrt die ganze Loipe ohne Zustand, die andere meldet jedes Teilstueck. Alle Teile offen = offen, alle
 #         geschlossen = geschlossen, gemischt = eingeschraenkt; ohne Zustand auch nur eines Teils bleibt es bei "unbekannt".
 
@@ -34,6 +35,46 @@ gleich:
   - {gebiet: bad-hindelang, bad-hindelang: "Vorsässrunde Hinterstein", wintersportbericht-oberallgaeu: "Vorsäßrunde", beleg: "4,7 und 4,5 km, Start in Hinterstein"}
   - {gebiet: oberstaufen, loipenportal: "Hündle-Loipe", wintersportbericht-oberallgaeu: "Hündle-Loipe", beleg: "beide 6,6 km, Startpunkte 2 km auseinander"}
   - {gebiet: rettenberg, alpsee-gruenten: "Nachtloipe Emmereiser Moos", wintersportbericht-oberallgaeu: "Nachtloipe in Kranzegg", beleg: "beide 2 km, gleicher Start, Licht 17 bis 21 Uhr"}
+  # Hochschwarzwald (31.12.2026): die Loipenliste nennt keinen Zustand, das Loipenportal schon. Start und Laenge am 31.12. verglichen
+  - {gebiet: hochschwarzwald, loipenportal: "Rundspur", hochschwarzwald: "Rundspur Schluchsee", beleg: "beide 1,4 km, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Flutlicht - Spur", hochschwarzwald: "Rundspur Fischbach", beleg: "beide 1,7 km, gleicher Start in Fischbach"}
+  - {gebiet: hochschwarzwald, loipenportal: "1200 Meter Strecke", hochschwarzwald: "Dörfle Runde", beleg: "beide 1,2 km, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Schönenbach - Spur", hochschwarzwald: "Schönenbacher-Spur", beleg: "6,0 und 6,1 km, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Trainingsloipe", hochschwarzwald: "Trainingsloipe in Langenordnach", beleg: "beide 1,6 km klassisch, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Übungsloipe", hochschwarzwald: "Übungsloipe St. Märgen Klassisch + Skating", beleg: "1,7 und 1,6 km, gleicher Start; das Portal führt klassisch und Skating getrennt"}
+  - {gebiet: hochschwarzwald, loipenportal: "Kapellenrunde", hochschwarzwald: "Todtnauberg Kapellenrunde", beleg: "12 und 11,5 km, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Stübenbachloipe", hochschwarzwald: "Todtnauberg Stübenbachloipe", beleg: "3,9 und 3,7 km, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Rinken - Loipe", hochschwarzwald: "Rinken/Raimartihofweg Loipe", beleg: "8,1 und 8,0 km, einzige Loipe ab Rinken außer dem Fernskiwanderweg"}
+  - {gebiet: hochschwarzwald, loipenportal: "3,75 km Wettkampfstrecke", hochschwarzwald: "Biathlonanlage Nordic-Arena Notschrei 1,7 - 3,75 km", beleg: "das Portal führt die Strecken von 1,7 bis 3,75 km einzeln, gleicher Start"}
+  - {gebiet: hochschwarzwald, loipenportal: "Thurnerspur 4", hochschwarzwald: "Thurnerspur Klassikloipe 15,6 km (Abkürzung: 8 km, 10 km und 12 km)", beleg: "das Portal führt die Runden mit 8, 10, 12 und 15 km als Thurnerspur 1 bis 4"}
+  - {gebiet: hochschwarzwald, loipenportal: "Fernskiwanderweg Hinterzarten - Schluchsee", hochschwarzwald: "Fernskiwanderweg Hinterzarten/Schluchsee - Teilstück ab Äulemer Kreuz", beleg: "Teilstücke 11,8 und 18,5 km, das Portal führt den ganzen Weg mit 30 km"}
+  - {gebiet: hochschwarzwald, loipenportal: "Fernskiwanderweg Hinterzarten - Schluchsee", hochschwarzwald: "Fernskiwanderweg Hinterzarten/Schluchsee - Teilstück bis Äulemer Kreuz", beleg: "Teilstücke 11,8 und 18,5 km, das Portal führt den ganzen Weg mit 30 km"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Neukircher Strecke", hochschwarzwald: {gebiet: hochschwarzwald, name: "Neukircher Loipe"}, beleg: "1,8 und 1,9 km, gleicher Start"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Moos - Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Schonach-Moosloipe"}, beleg: "7,6 und 7,4 km, gleicher Start"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Schaibenloipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Schaibenloipe Escheck"}, beleg: "5,0 und 4,7 km, gleicher Start"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Flutlicht Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Flutlichtstrecke"}, beleg: "beide 2,5 km an der Martinskapelle"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Panorama Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Panoramaloipe Martinskapelle"}, beleg: "6,4 und 6,3 km an der Martinskapelle"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Staudenloipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "St. Georgen - Staudenloipe"}, beleg: "14,1 und 14,5 km klassisch, gleicher Start"}
+  - {gebiet: ferienland-schwarzwald, loipenportal: "Brigachloipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "St. Georgen - Brigachloipe"}, beleg: "13,1 und 12,9 km klassisch, Startpunkte 1 km auseinander"}
+  - {gebiet: suedschwarzwald, loipenportal: "Balzhauser Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Grafenhausen Balzhauser Loipe"}, beleg: "beide 5,5 km klassisch, gleicher Start"}
+  - {gebiet: suedschwarzwald, loipenportal: "Bohlisch Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Grafenhausen Bohlisch Loipe"}, beleg: "2,4 und 2,5 km, gleicher Start"}
+  - {gebiet: suedschwarzwald, loipenportal: "Signau Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Grafenhausen Signau Loipe"}, beleg: "beide 4,8 km klassisch, gleicher Start"}
+  - {gebiet: suedschwarzwald, loipenportal: "Bergwiesen Loipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Birkendorf Bergwiesen Loipe"}, beleg: "beide 3,1 km klassisch, beide in Birkendorf"}
+  - {gebiet: suedschwarzwald, loipenportal: "Mösleloipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Mösleloipe I"}, beleg: "2,7 und 2,8 km, gleicher Start; das Portal führt klassisch und Skating unter einem Namen"}
+  - {gebiet: suedschwarzwald, loipenportal: "Mösleloipe", hochschwarzwald: {gebiet: hochschwarzwald, name: "Mösleloipe II"}, beleg: "2,2 und 2,3 km Skating, gleicher Start"}
+  - {gebiet: hochschwarzwald, notschrei: "Schauinslandspur", hochschwarzwald: "Notschreiloipe - Schauinslandspur 6,2 - 17,1 km", beleg: "16,9 und 17,1 km, gleicher Start"}
+  # Ein Ort und tirol.at oder das Landesportal (31.12.2026): Start und Laenge verglichen
+  - {gebiet: ramsau-am-dachstein, ramsau: "Steirerloipe", steiermark: "Steirerloipe Vorberg", beleg: "beide 4,9 km, gleicher Start"}
+  - {gebiet: bayrischzell, bayrischzell: "Bayrischzell - Stocker - Bayrischzell", tirol: "Bayrischzell-Stocker Runde", beleg: "beide 8,2 km, gleicher Start"}
+  - {gebiet: bayrischzell, regionalentwicklung-oberland: "Bayrischzeller Route 36", tirol: "Route 36", beleg: "36,9 und 35,9 km, gleicher Start"}
+  - {gebiet: wildschoenau, wildschoenau: "Loipe Auffach - Bernau", tirol: "Loipe Bernau", beleg: "beide 2,3 km, gleicher Start"}
+  - {gebiet: walchsee, kaiserwinkl: "Beschneite Loipe Walchsee", tirol: "Loipe Walchsee", beleg: "beide 2,1 km, gleicher Start"}
+  - {gebiet: st-johann-in-tirol, kitzbueheler-alpen: "Dorfrunde", tirol: "Dorfrunde Oberndorf", beleg: "beide 1,2 km, gleicher Start"}
+  - {gebiet: seefeld, seefeld-tourinfra: "A12 Scharnitz", seefeld: "A12 - Scharnitz", beleg: "beide Nr. A12, 7,3 km"}
+  - {gebiet: tiroler-oberland, nauders: "Arsangsloipe", tirol: "Arsangsloipe I Nauders", beleg: "3,6 und 3,5 km, gleicher Start"}
+  - {gebiet: tiroler-oberland, nauders: "Libaneresloipe", tirol: "Libaneresloipe I Nauders", beleg: "beide 3 km, gleicher Start"}
+  - {gebiet: antholz, dolomiti-nordicski: "5 Waldloipe (Antholz Niedertal)", opendatahub: "Waldloipe", beleg: "0,9 und 0,8 km, gleicher Start"}
+  - {gebiet: antholz, dolomiti-nordicski: "6 Seeloipe (Antholzer See)", opendatahub: "Seeloipe", beleg: "beide 2,4 km, gleicher Start"}
 
 teile:
   - gebiet: st-anton

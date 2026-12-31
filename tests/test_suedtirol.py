@@ -325,8 +325,11 @@ def test_p24_dolomiti_fuehrt_und_bekommt_die_lage_vom_open_data_hub(suedtirol_si
     assert l["lat"] == pytest.approx(46.719, abs=0.01) and l["lage_von"] == "Open Data Hub Südtirol (LTS)"
     assert l["ohne_datum"] and l["laenge_km"]
     # Loipen nur im ODH, in einem Gebiet mit Bericht von Dolomiti NordicSki: Hinweis (P22 AK 3)
-    seeloipe = next(l for l in loipen if l["name"] == "Seeloipe")
-    assert seeloipe["nicht_im_bericht"] == "Dolomiti NordicSki (Loipenstatus)"
+    baeren = next(l for l in loipen if l["name"] == 'Talloipe Teilstück "Bärenloipe"')
+    assert baeren["nicht_im_bericht"] == "Dolomiti NordicSki (Loipenstatus)"
+    # Seeloipe: beide Quellen fuehren sie, von Hand zugeordnet (P91, 31.12.2026)
+    seeloipe = next(l for l in loipen if l["name"] == "6 Seeloipe (Antholzer See)")
+    assert "Seeloipe" in [a["name"] for a in seeloipe["auch_bei"]] and not any(l["name"] == "Seeloipe" for l in loipen)
     # Westen nur ueber den ODH: kein Hinweis, eigene Lage
     martell = [l for l in loipen if l["quelle"]["name"].startswith("Open Data Hub") and l["lat"] and l["lon"] < 11]
     assert martell and not any(l["nicht_im_bericht"] for l in martell)
