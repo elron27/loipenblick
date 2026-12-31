@@ -1908,8 +1908,9 @@ quellen:
     art: portal
     rang: 2
     strecke_hinweis: "Der Streckenverlauf der Seite wird nicht uebernommen."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt sperrt nur /admin/, /ServiceInterface/ und /data/; Erlaubnis noch nicht angefragt, Mailentwurf im Doc Loipenblick Mail-Ausgang; Status ohne Datum, offen nur mit Beleg"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-19, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/toelzer-land-2026-12-30.md,
+              bedingung: "keine genannt; der Status wird von den Orten gepflegt, Aktualitaet nicht garantiert (so auch kennzeichnen)",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); Status ohne Datum, offen nur mit Beleg"}
     config:
       offen_beleg: pflicht
       default_gebiet: jachenau
@@ -2730,14 +2731,18 @@ quellen:
         - {pfad: "201154/haibacher-langlaufloipe", gebiet: haibach-donau, name: "Loipennetz Haibach ob der Donau", ohne_liste: true}
 
   - key: alpenregion-klostertal
+    # Betreiber (30.12.2026): Zustimmung nur bei korrekten Livedaten, deshalb alle 2 Stunden
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: montafon
     name: Alpenregion Vorarlberg (Loipenbericht Klostertal)
     base_url: https://www.vorarlberg-alpenregion.at/de/klostertal
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/alpenregion-bludenz-2026-12-30.md,
+              bedingung: "nur mit korrekten Livedaten: Abruf mehrmals taeglich (Seite aktualisiert minuetlich, Bericht taeglich, bei Aenderungen mehrmals)",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); Zustand je Loipe ohne Stand"}
     config:
       pfad: /loipenbericht.html
       default_gebiet: kloesterle
@@ -2749,14 +2754,18 @@ quellen:
         - {muster: "Klösterle|Wald am Arlberg", gebiet: kloesterle}
 
   - key: alpenregion-brandnertal
+    # Betreiber (30.12.2026): Zustimmung nur bei korrekten Livedaten, deshalb alle 2 Stunden
+    zeitplan:
+      saison_uhrzeiten: [7, 9, 11, 13, 15, 17]
     adapter: montafon
     name: Alpenregion Vorarlberg (Loipenbericht Brandnertal)
     base_url: https://www.vorarlberg-alpenregion.at/de/brandnertal
     art: portal
     rang: 3
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf und keinen Startpunkt; die Loipe liegt im Ort."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt alles; Zustand je Loipe ohne Stand. Anfrage steht aus."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/alpenregion-bludenz-2026-12-30.md,
+              bedingung: "nur mit korrekten Livedaten: Abruf mehrmals taeglich (Seite aktualisiert minuetlich, Bericht taeglich, bei Aenderungen mehrmals)",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); Zustand je Loipe ohne Stand"}
     config:
       pfad: /loipenbericht.html
       default_gebiet: buers
@@ -2977,8 +2986,9 @@ quellen:
     schliesst: [hoher-meissner]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt liefert 404 (nichts verboten); Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/frau-holle-land-2026-12-30.md,
+              bedingung: "Infos duerfen uebernommen werden; Parkplatz und Bushaltestelle am Einstieg zusaetzlich zeigen; kein Skiverleih, keine Skischule",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026)"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
       seiten: [/tourismus/aktiv-unterwegs-sein/wintersport/schneebericht]
@@ -3083,8 +3093,9 @@ quellen:
     schliesst: [lossburg]
     rang: 2
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt alles; der Bericht nennt keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/lossburg-2026-12-31.md,
+              bedingung: "keine genannt; der Betreiber aktualisiert bei Schnee taeglich, der Bericht nennt keinen Stand",
+              hinweis: "Zustimmung des Betreibers (31.12.2026): Infos von der Schneebericht-Seite duerfen gezogen werden"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder Schneehoehe
       seiten: [/de/schneebericht/]
@@ -3210,8 +3221,9 @@ quellen:
     schliesst: [zell-am-see-kaprun]
     rang: 2
     strecke_hinweis: "Streckenverlauf laut Zell am See-Kaprun Tourismus."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt ohne Sperre; die Seiten nennen keinen Stand; Impressum ohne Freigabe zur Datenübernahme; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/zell-am-see-kaprun-2026-12-30.md,
+              bedingung: "Quelle nennen; der Betreiber nennt keinen Stand und plant das nicht (er veroeffentlicht den Stand separat bei bergfex), die Seite zeigt deshalb keinen Stand fuer diese Quelle",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); Seiten ohne Stand, offen nur laut Quelle (quelle_belegt)"}
     config:
       offen_beleg: quelle_belegt   # Liste gemischt (26.12.2026: 2 offen, 9 zu); AGENT.md 9.2
       seiten:   # Adressen aus der Sitemap (Touren), die Uebersicht entsteht erst im Browser
@@ -3312,8 +3324,9 @@ quellen:
     base_url: https://www.ahrntal.com
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt ohne Sperre; die übrigen drei Loipen der Seite führt schon der Open Data Hub; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/ahrntal-2026-12-30.md,
+              bedingung: "Quellenangabe",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); Rundloipe Rein in Taufers"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
       default_gebiet: osm-rein-in-taufers
@@ -3465,8 +3478,10 @@ quellen:
     base_url: https://sdds4.intermaps.com/lechzuers_new
     art: portal
     rang: 3
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend, p17_ausnahme: "Stefan 25.12.2026: Intermaps oeffentlich mit Quellenhinweis zeigen, bevor der Betreiber geantwortet hat",
-              hinweis: "keine robots.txt (404); mit Uhrzeit; nicht angefragt (Entwurf im Mail-Ausgang)"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/lech-zuers-2026-12-30.md,
+              bedingung: "nur aktuelle Status von Lech und Zug; Quelle Lech Zuers Tourismus mit direktem Link; Zeitpunkt der letzten Aktualisierung anzeigen; veraltete Daten kennzeichnen; keine Texte, Bilder, Karten oder Logos; keine kommerzielle Nutzung oder Weitergabe ohne Zustimmung; bei Hinweis anpassen oder entfernen",
+              hinweis: "Zustimmung mit Bedingungen (Stand 30.12.2026); Antwort auf die technische Rueckfrage steht im Mail-Ausgang; keine robots.txt (404) = keine Sperre; Stand mit Uhrzeit",
+              p17_ausnahme: "Intermaps (Bezahldienst): Stefan 25.12.2026 oeffentlich mit Quellenhinweis; Lech Zuers Tourismus hat am 30.12.2026 mit Bedingungen zugestimmt"}
     config:
       offen_beleg: pflicht   # offen zaehlt mit Stand der letzten 7 Tage oder offenen Kilometern
       default_gebiet: osm-lech-zug
@@ -4258,8 +4273,9 @@ quellen:
     schliesst: [grainau]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt die Seite; ein Satz mit Stand fuer alle Loipen; nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/grainau-2026-12-30.md,
+              bedingung: "Quelle nennen (vom Betreiber gewuenscht)",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); ein Satz mit Stand fuer alle Loipen; laut Betreiber derzeit keine Schneelage"}
     config:
       offen_beleg: pflicht
       seiten: [/langlaufen/]
@@ -4276,8 +4292,9 @@ quellen:
     schliesst: [farchant, oberau, eschenlohe]
     rang: 4
     strecke_hinweis: "Der Loipenbericht nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "robots.txt erlaubt die Seite; ein Satz mit Datum fuer das Loipennetz von Farchant, Oberau und Eschenlohe; nicht angefragt"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: null, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/farchant-2026-12-30.md,
+              bedingung: "keine genannt; Quelle und Link wie bei allen Quellen",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026); ein Satz mit Datum fuer das Loipennetz von Farchant, Oberau und Eschenlohe"}
     config:
       offen_beleg: pflicht
       seiten: [/erleben-entdecken/aktivitaeten-winter/schneeschuhe-und-langlaufen]

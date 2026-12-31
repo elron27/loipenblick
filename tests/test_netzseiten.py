@@ -81,7 +81,7 @@ def test_p92_bis_p94_oeffentlich_mit_quellenhinweis_und_belegpflicht_und_demselb
     assert {quelle(k)["adapter"] for k in QUELLEN} == set(NETZSEITEN) <= set(ADAPTERS)
     for key, anzahl in QUELLEN.items():
         q, e = quelle(key), lauf(key)
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["config"]["offen_beleg"] == "pflicht", key
+        assert q["nutzung"]["erlaubnis"] in ("ausstehend", "liegt_vor") and q["config"]["offen_beleg"] == "pflicht", key
         assert e.vollstaendig and e.warnungen == [] and len(e.loipen) == anzahl, (key, e.warnungen)
         assert q["rang"] < quelle("osm-lage-alpen")["rang"]
         for d in e.loipen:
