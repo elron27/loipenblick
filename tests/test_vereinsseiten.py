@@ -14,6 +14,7 @@ import pytest
 
 from loipen.adapters import ADAPTERS
 from loipen.adapters import vereinsseiten as verein
+from loipen.adapters.gemeindeseiten import deute_zustand
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
@@ -99,6 +100,21 @@ def test_netze_heissen_wie_in_den_stammdaten_damit_sie_zusammenfallen():
     assert {(d.gebiet_slug, d.name) for d in lauf("osterzgebirge").loipen} <= stamm
 
 
+@pytest.mark.req("P106", ak=4)
+@pytest.mark.req("P107", ak=3)
+@pytest.mark.parametrize("key, alt, neu", [
+    ("schauenberg", "Waldloipe (7 km)", "Waldloipe (ca. 7 km)"), ("gibswil", "Panoramaloipe (0 km)", "Panoramaloipe (12 km offen)"),
+    ("schwedentritt", "<b>4 km", "<b>4km"), ("vaettis", "Nachtloipe:", "Nachtloipe")])
+def test_eine_umgeschriebene_zeile_verschwindet_nicht_still(key, alt, neu):
+    e = lauf(key, (alt, neu))
+    assert len(e.loipen) == BERICHTE[key] - 1 and not e.vollstaendig and "Nur" in e.warnungen[-1]
+
+
+@pytest.mark.parametrize("satz", ["Ob am Wochenende gespurt wird, ist offen.", "Wann wieder gespurt wird, ist derzeit offen", "Die Loipe ist offen? Nein"])
+def test_ist_offen_im_sinn_von_unentschieden_ist_kein_offen(satz):
+    assert deute_zustand(satz)[0] == FRAGLICH
+
+
 # --- P106: Schweiz -----------------------------------------------------------------------------------------------------------
 
 
@@ -167,6 +183,8 @@ def test_schauenberg_stand_ohne_jahr_und_rickenbach_je_stufe():
     assert d["Skatingloipe mit Ebni"].technik == Technik.SKATING and d["Waldloipe Schauenberg"].laenge_km == 7.0
     spaet = je_name(lauf("schauenberg", ("19. November", "2. März")))
     assert spaet["Waldloipe Schauenberg"].quelle_aktualisiert_at == datetime(2026, 3, 2, tzinfo=BERLIN)
+    alt = je_name(lauf("schauenberg", ("19. November", "29. Dezember 2025")))
+    assert alt["Waldloipe Schauenberg"].quelle_aktualisiert_at == datetime(2025, 12, 29, tzinfo=BERLIN)
     r = je_name(lauf("rickenbach-lu", ("Skating mittel: Die Loipe ist geschlossen</span>", "Skating mittel: Die Loipe ist geöffnet</span>")))
     assert (r["Loipe Rickenbach mittel"].status_skating, r["Loipe Rickenbach mittel"].status_klassisch) == (OFFEN, ZU)
     assert r["Loipe Rickenbach schwer"].laenge_km == 8.7 and r["Loipe Rickenbach leicht"].schwierigkeit == Schwierigkeit.LEICHT
@@ -262,4 +280,8 @@ def test_gruenbach_ist_hoechstens_eingeschraenkt():
     assert d.quelle_aktualisiert_at == datetime(2026, 12, 17, tzinfo=BERLIN)
     assert zustaende(lauf("gruenbach-vogtland", ("gewalzt und gespurt", "nicht gespurt"))) == {ENG}  # die 3 km Runde ist noch gespurt
     assert zustaende(lauf("gruenbach-vogtland", ("gewalzt und gespurt", "nicht gespurt"), ("Runde gespurt", "Runde nicht gespurt"))) == {FRAGLICH}
+    for text in ("nichts gespurt", "wird ab Samstag gespurt", "kann erst nach Neuschnee gespurt werden"):
+        assert zustaende(lauf("gruenbach-vogtland", ("gewalzt und gespurt", text), ("Runde gespurt", "Runde"))) == {FRAGLICH}, text
+    assert zustaende(lauf("gruenbach-vogtland", ("gut</strong>", "offen</strong>"), ("gewalzt und gespurt", "nicht gespurt"),
+                          ("Runde gespurt", "Runde nicht gespurt"))) == {FRAGLICH}
     assert zustaende(lauf("gruenbach-vogtland", ("gut</strong>", "geschlossen</strong>"))) == {ZU}

@@ -4357,6 +4357,7 @@ quellen:
               hinweis: "robots.txt sperrt nur /admin; Zustand je Loipe mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 5
       eigener_bericht: true
       seiten: [/home]
       default_gebiet: gibswil
@@ -4372,6 +4373,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; Zustand je Spur mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 4
       eigener_bericht: true
       seiten: [/]
       default_gebiet: osm-heiden
@@ -4404,6 +4406,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 10; Zustand mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 2
       eigener_bericht: true
       seiten: [/]
       default_gebiet: osm-vaettis
@@ -4452,6 +4455,7 @@ quellen:
               hinweis: "robots.txt sperrt nur die Verwaltung; kein Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 2
       eigener_bericht: true
       seiten: [/]
       default_gebiet: sigriswil
@@ -4531,6 +4535,7 @@ quellen:
               hinweis: "robots.txt erlaubt alles; Zustand je Loipe, Stand ohne Jahr; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 3
       eigener_bericht: true
       seiten: [/loipenbericht.html]
       default_gebiet: schauenberg
@@ -4547,6 +4552,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Zustand je Stufe und Technik mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 3
       eigener_bericht: true
       seiten: [/loipe]
       default_gebiet: rickenbach-lu
@@ -4624,6 +4630,7 @@ quellen:
               hinweis: "robots.txt fehlt (404); Zustand je Runde und Technik mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 5
       eigener_bericht: true
       seiten: [/langlauf-einsiedeln-loipenzustand-news]
       default_gebiet: einsiedeln
@@ -4644,6 +4651,7 @@ quellen:
               hinweis: "robots.txt fehlt (404); Zustand je Loipe mit Stand; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 10
       eigener_bericht: true
       seiten: [/]
       default_gebiet: gutenbrunn
@@ -4659,6 +4667,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite; Stand nur bei der Falkertsee-Loipe; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 2
       eigener_bericht: true
       seiten: [/de/winter/wintererlebnisse/langlauf]
       default_gebiet: falkert
@@ -4674,6 +4683,7 @@ quellen:
               hinweis: "robots.txt erlaubt die Seite, Crawl-delay 20; nennt nur, wenn die Loipen nicht in Betrieb sind; nicht angefragt"}
     config:
       offen_beleg: pflicht
+      erwartet: 4
       eigener_bericht: true
       seiten: [/Langlaufloipen_Zoebern]
       default_gebiet: zoebern

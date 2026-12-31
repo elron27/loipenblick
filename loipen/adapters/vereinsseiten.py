@@ -66,7 +66,7 @@ def lese_heiden(sel: Selector, url: str) -> Bericht:
     runden: dict[str, Zeile] = {}
     netz = ""
     for i, z in enumerate(zeilen):
-        m = re.match(r"(?:–\s*)?(.*?)\s*(\d+(?:[.,]\d+)?) km(?:,\s*(klassisch|skating))?$", z, re.I)
+        m = re.match(r"(?:–\s*)?(.*?)\s*(\d+(?:[.,]\d+)?) km(?:,\s*(klassisch|skating))?(?:\s*\(.*\))?$", z, re.I)
         if not m:
             if re.search(r"Bissau|Langenegg", z):
                 netz = "Bissau" if "Bissau" in z else "Langenegg – Bensol"
@@ -173,11 +173,13 @@ def lese_speicher(sel: Selector, url: str) -> Bericht:
     if "Loipenzustand" not in zeilen or stand is None:
         return Bericht()
     werte = {z.lower(): zeilen[i + 1] for i, z in enumerate(zeilen[:-1]) if z in ("Skating", "Klassisch") and i > zeilen.index("Loipenzustand")}
-    return _einer(Zeile("Loipe Speicher", klassisch=werte.get("klassisch", "-"), skating=werte.get("skating", "-"), laenge_km=3.0) if werte else None, stand)
+    return _einer(Zeile("Loipe Speicher", klassisch=werte.get("klassisch", _UNKLAR), skating=werte.get("skating", _UNKLAR), laenge_km=3.0) if werte else None, stand)
 
 
 def _tag_ohne_jahr(text: str) -> datetime | None:
     """"Donnerstag, 19. November" -> der letzte 19. November, der schon vorbei ist (morgen gilt noch als heute: Zeitzone)."""
+    if re.search(r"\b20\d\d\b", text):
+        return _datum_wort(text)
     m = re.search(r"(\d{1,2})\.\s*([A-Za-zä]+)", text)
     if not m or m.group(2).lower() not in _MONATE:
         return None
@@ -315,7 +317,7 @@ def lese_zoebern(sel: Selector, url: str) -> Bericht:
     for p in sel.xpath("//p[.//strong][contains(.,'Schwierigkeit')]"):
         text = _text(p)
         kopf = text.split("Schwierigkeit")[0]
-        m = re.match(r"(.+?)(?:\s*-\s*(?:(\d+(?:,\d+)?) km\b\s*)?(.*?))?\s*:\s*(Klassisch(?:\s*,\s*Skating)?|Skating)", kopf)
+        m = re.match(r"(.+?)(?:\s+[-–]\s*(?:(\d+(?:,\d+)?) km\b\s*)?(.*?))?\s*:\s*(Klassisch(?:\s*,\s*Skating)?|Skating)", kopf)
         if not m:
             continue
         art = re.match(r"\s*(leicht|mittel|schwer)", text.split("Schwierigkeit")[1])
@@ -380,6 +382,9 @@ def lese_osterzgebirge(sel: Selector, url: str) -> Bericht:
                   min(stand) if len(stand) == len(orte) else None)
 
 
+NICHT_JETZT = re.compile(r"\b(?:nichts?|kein\w*|wird|werden|ab|erst|sobald|wenn|falls|bis auf|morgen)\b", re.I)
+
+
 def lese_gruenbach(sel: Selector, url: str) -> Bericht:
     """gruenbach.de, Loipenbericht Grünbach-Muldenberg: Absaetze "Datum: 17.12. 2026", "Loipenzustand: gut", "Loipe präpariert: Ganzjahresloipe
     gewalzt und gespurt, ... und teilweise 3 km Runde gespurt". Offen ist nur, was der Absatz "Loipe präpariert" als gespurt nennt; er steht
@@ -397,8 +402,8 @@ def lese_gruenbach(sel: Selector, url: str) -> Bericht:
     if "Loipenzustand" not in felder:
         return Bericht()
     zustand, spur = felder["Loipenzustand"], felder.get("Loipe präpariert", "")
-    if zustand.lower() in ("gut", "sehr gut", "befriedigend", "mäßig"):
-        gespurt = any(re.search(r"\bgespurt\b", teil) and not re.search(r"\b(?:nicht|kein\w*)\b", teil) for teil in spur.split(","))
+    if zustand and deute_zustand(zustand)[0] != Status.GESCHLOSSEN:
+        gespurt = any(re.search(r"\bgespurt\b", teil) and not NICHT_JETZT.search(teil) for teil in spur.split(","))
         zustand = "eingeschränkt" if gespurt else _UNKLAR
     stand = _zeitpunkt(re.sub(r"\.\s+", ".", felder.get("Datum", "")))
     return _einer(Zeile("Loipen Grünbach-Muldenberg", zustand=zustand or "-", zusatz=f"Zustand {felder['Loipenzustand']}; präpariert {spur}"), stand)
