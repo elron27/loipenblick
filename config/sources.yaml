@@ -1866,15 +1866,16 @@ quellen:
 
   # Lenggries/Jachenau (11.12.2026, Stefan: "muss unbedingt sein"). Lenggries: Liste der Loipen mit Gesamtstatus aus dem Text;
   # Jachenau: nur Gemeinde-Freitext ohne Daten, daher von Hand gepflegte Loipe ohne Zustand mit Link auf den Loipenbericht.
+  # Seit 01.01.2027 nicht mehr abgerufen (B30): die Tourist-Information erlaubt nur das Verlinken. Die Loipen kommen ueber toelzerland.
   - key: lenggries
+    enabled: false
     adapter: lenggries
     name: Tourismus Lenggries (Schneebericht)
     base_url: https://www.lenggries.de
     art: portal
     rang: 2
     strecke_hinweis: "Die Seite von Lenggries nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: ausstehend,
-              hinweis: "Schneebericht lenggries.de/aktiv/winter/schneebericht; robots.txt sperrt nur /neos/. Status je Loipe wird per Skript nachgeladen und nicht abgerufen, nur der Gesamtsatz im Text. Seit 12.12.2026 oeffentlich (Regel 10.12.: ohne Widerspruch kommt die Quelle mit Quellenhinweis dazu); Erlaubnis-Mail als Entwurf im Postfach"}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-11, nutzungsbedingungen_geprueft: null, erlaubnis: abgelehnt}
     config:
       pfad: /aktiv/winter/schneebericht
       default_gebiet: lenggries
@@ -1925,6 +1926,15 @@ quellen:
         - {pfad: /a-loipen-geretsried, gebiet: geretsried, name: "Loipen Böhmwiese Geretsried", technik: klassisch,
            lat: 47.8721, lon: 11.4648, startpunkt: "Böhmwiese, gegenüber dem Rathaus"}
         - {pfad: /a-loipe-bad-heilbrunn, gebiet: bad-heilbrunn, name: "Loipe Bad Heilbrunn", lat: 47.7501, lon: 11.4629}
+        # Lenggries seit 01.01.2027 ueber Toelzer Land statt ueber lenggries.de (Stefan). Fall - Vorderriss hat dort keine Seite.
+        - {pfad: /a-klassische-loipe-lenggries-schlegldorf-10km, gebiet: lenggries, name: "Lenggries - Schlegldorf (klassisch)", technik: klassisch, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-skating-loipe-lenggries-schlegldorf-8km, gebiet: lenggries, name: "Lenggries - Schlegldorf (Skating)", technik: skating, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-klassische-loipe-lenggries-schlegldorf-arzbach-15km, gebiet: lenggries, name: "Lenggries - Schlegldorf - Arzbach", technik: klassisch, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-skating-loipe-lenggries-rundkurs-5km, gebiet: lenggries, name: "Lenggries Rundkurs", technik: skating, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-klassik-skating-loipe-rundkursnachtloipe-gilgenhoefe-2km, gebiet: lenggries, name: "Nachtloipe Gilgenhöfe", technik: beides, lat: 47.6789, lon: 11.5642, nachtloipe: true}
+        - {pfad: /a-skating-loipe-lenggries-schwarzenbachtal, gebiet: lenggries, name: "Lenggries - Schwarzenbachtal", technik: skating, lat: 47.6783, lon: 11.563}
+        - {pfad: /a-klassische-und-skating-loipe-vorderriss-wallgau-9-km, gebiet: lenggries, name: "Vorderriß - Wallgau", technik: beides, lat: 47.5586, lon: 11.4355}
+        - {pfad: /a-klassische-loipe-hinterriss-eng-13-km, gebiet: lenggries, name: "Hinterriß - Eng", technik: klassisch, lat: 47.4722, lon: 11.4674}
 
   # Schweiz Zweitweg (P70, 19.12.2026): Engadin St. Moritz, Davos, Klosters und Goms ein zweites Mal ueber Schweiz Tourismus
   # (infosnow.ch). Die Loipennamen sind zu 100 % dieselben wie bei tourinfra (Befund 19.12.: 102/19/10/40 Namen, kein
@@ -2800,10 +2810,11 @@ quellen:
     name: Nordic-Center Notschrei (Loipenbericht)
     base_url: https://www.notschrei-loipe.de
     art: portal
-    rang: 2
+    rang: 5   # der Betreiber nennt das Loipenportal (rang 4) als bevorzugten Stand
     strecke_hinweis: "Der Loipenbericht des Nordic-Centers Notschrei nennt keinen Streckenverlauf."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: ausstehend,
-              hinweis: "robots.txt sperrt nur /counter/, /editor/ und /album/; Impressum nicht auf Zustimmung geprueft; Anfrage steht aus (Entwurf im Mail-Ausgang) Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-25, nutzungsbedingungen_geprueft: 2026-12-25, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/notschrei-2026-12-31.md,
+              bedingung: "Quellenangabe; Daten moeglichst vom Loipenportal (deshalb Rang hinter loipenportal)",
+              hinweis: "Zustimmung des Betreibers (Stand 31.12.2026)"}
     config:
       pfad: /
       default_gebiet: hochschwarzwald
@@ -2893,8 +2904,9 @@ quellen:
     schliesst: [scheidegg]
     rang: 2
     strecke_hinweis: "Der Schneebericht Scheidegg nennt keinen Streckenverlauf (Outdooractive-Links je Loipe, nicht abgerufen)."
-    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: ausstehend,
-              hinweis: "scheidegg.de hat keine robots.txt (404) = keine Sperre; Impressum ohne Nutzungsbedingungen fuer Daten; nicht angefragt (Entwurf im Mail-Ausgang), Stand je Abruf steht auf der Seite Öffentlich seit 29.12.2026 (Stefan: alle Erlaubnis-Mails versendet; bei Widerspruch zurück auf nur_test oder abgelehnt)."}
+    nutzung: {robots: erlaubt, robots_geprueft: 2026-12-24, nutzungsbedingungen_geprueft: 2026-12-24, erlaubnis: liegt_vor, beleg: docs/erlaubnisse/scheidegg-2026-12-30.md,
+              bedingung: "Zustand von scheidegg.de/schneebericht darf uebernommen werden",
+              hinweis: "Zustimmung des Betreibers (Stand 30.12.2026)"}
     config:
       pfad: /schneebericht/
       offen_beleg: pflicht   # Stand steht auf der Seite; offen zaehlt mit Stand der letzten 7 Tage

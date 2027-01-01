@@ -54,32 +54,6 @@ quellen:
       lat: 47.43398
       lon: 12.13464
       url: https://www.kitzbueheler-alpen.com/de/hosa/touren/verbindungsloipe-roggenboden-und-loipe-penningberg.html
-  lenggries:
-    fall-vorderri:
-      geprueft_am: '2026-12-24'
-      lat: 47.57182
-      lon: 11.53267
-      url: https://www.lenggries.de/touren/klassische-loipe-fall-vorderriss-8km
-    hinterri-eng:
-      geprueft_am: '2026-12-24'
-      lat: 47.47223
-      lon: 11.46737
-      url: https://www.lenggries.de/touren/klassische-loipe-hinterriss-eng-13-km
-    lenggries-rundkurs:
-      geprueft_am: '2026-12-24'
-      lat: 47.68005
-      lon: 11.56251
-      url: https://www.lenggries.de/touren/skating-loipe-lenggries-rundkurs-5km
-    lenggries-schlegldorf:
-      geprueft_am: '2026-12-24'
-      lat: 47.68013
-      lon: 11.56257
-      url: https://www.lenggries.de/touren/skating-loipe-lenggries-schlegldorf-8km
-    vorderri-wallgau:
-      geprueft_am: '2026-12-24'
-      lat: 47.55857
-      lon: 11.43547
-      url: https://www.lenggries.de/touren/klassische-und-skating-loipe-vorderriss-wallgau-9-km
   wintersport-arena-sauerland:
     willingen-loipe-alter-hagen-5:
       geprueft_am: '2026-12-24'

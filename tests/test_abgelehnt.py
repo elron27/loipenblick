@@ -49,7 +49,7 @@ def test_b30_worker_ruft_achensee_nicht_ab(session):
     lade_und_abgleichen(session)
     aktiv = {q.key for q in session.scalars(select(Quelle).where(Quelle.enabled))}
     assert "achensee" not in aktiv and "tirol" in aktiv
-    assert abgelehnte_quellen(SOURCES) == ["achensee", "alb-sphaere"]
+    assert abgelehnte_quellen(SOURCES) == ["achensee", "lenggries", "alb-sphaere"]
     assert "achensee" not in nur_test_quellen(SOURCES)
 
 
@@ -62,6 +62,17 @@ def test_b30_sphaere_alb_abgelehnt_und_ohne_abruf(session):
     lade_und_abgleichen(session)
     assert "alb-sphaere" not in {x.key for x in session.scalars(select(Quelle).where(Quelle.enabled))}
     assert not [g["slug"] for g in GEBIETE["gebiete"] if "biosphaere-alb.com" in (g.get("tourist_url") or "")]
+
+
+@pytest.mark.req("B30", ak=1)
+def test_b30_lenggries_ohne_abruf_die_loipen_kommen_vom_toelzer_land(session):
+    quellen = {q["key"]: q for q in SOURCES["quellen"]}
+    assert quellen["lenggries"]["nutzung"]["erlaubnis"] == "abgelehnt" and quellen["lenggries"]["enabled"] is False
+    seiten = [s for s in quellen["toelzerland"]["config"]["seiten"] if s["gebiet"] == "lenggries"]
+    assert len(seiten) == 8
+    lade_und_abgleichen(session)
+    assert "lenggries" not in {x.key for x in session.scalars(select(Quelle).where(Quelle.enabled))}
+    assert "lenggries" not in lade_yaml(CONFIG_DIR / "stammdaten" / "betreiber-lage.yaml")["quellen"]
 
 
 @pytest.mark.req("B30", ak=1)

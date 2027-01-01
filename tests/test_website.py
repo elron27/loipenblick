@@ -156,7 +156,7 @@ def test_u10_kennzahlen_stimmen_mit_der_datenbank(session, site):
         "tegernsee", "bayrischzell", "fischbachau", "sachrang", "chiemgau-web", "reitimwinkl",  # P57, P106
         "toelzerland", "myswitzerland-zweitweg",  # P58, P70
         "bayerischer-wald", "fichtelgebirge",  # P44
-        "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land", "lenggries", "jachenau",  # P45
+        "ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land", "jachenau",  # P45; lenggries abgelehnt (B30), Loipen ueber toelzerland
         "oberaudorf", "kiefersfelden-tourismus", "fraenkische-schweiz", "osm-lage-bayern", "loipenportal", "passauer-land", "frankenwald-tourismus",  # P46, P47, 09.12.  # Handloipen 30.11.
         "freudenstadt-loipen", "loipenportal-nordschwarzwald", "hochschwarzwald",  # P49-P51; alb-sphaere abgelehnt (B30, 10.12.)
         "regionalentwicklung-oberland",  # P52

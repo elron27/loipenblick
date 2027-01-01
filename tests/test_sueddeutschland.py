@@ -241,7 +241,7 @@ def test_p101_gerstetten_zustand_nach_technik_der_loipe():
 def test_p102_toelzer_land_vier_weitere_orte():
     e = lauf("toelzerland")
     assert e.vollstaendig and e.warnungen == []
-    assert [(d.gebiet_slug, d.laenge_km, d.status) for d in e.loipen[1:]] == [
+    assert [(d.gebiet_slug, d.laenge_km, d.status) for d in e.loipen[1:5]] == [
         ("bad-toelz-ellbach", 4.3, ZU), ("gaissach", 14.7, ZU), ("geretsried", 8.9, ZU), ("bad-heilbrunn", 11.4, ZU)]
 
 

@@ -87,9 +87,10 @@ def test_p71_gespurte_kilometer_sind_offen_und_fehlender_ort_gibt_warnung():
 
 @pytest.mark.req("P71", ak=3)
 def test_p71_quellen_sind_nur_test_gebiete_stehen_in_der_region():
-    for key, gebiete in (("scheidegg", {"scheidegg"}), ("bregenzerwald-loipenbericht", WALD)):
+    # Scheidegg hat am 30.12.2026 zugestimmt
+    for key, gebiete, erlaubnis in (("scheidegg", {"scheidegg"}, "liegt_vor"), ("bregenzerwald-loipenbericht", WALD, "ausstehend")):
         q = quelle(key)
-        assert q["nutzung"]["erlaubnis"] == "ausstehend" and set(q["schliesst"]) == gebiete
+        assert q["nutzung"]["erlaubnis"] == erlaubnis and set(q["schliesst"]) == gebiete
     assert quelle("bregenzerwald-loipenbericht")["config"]["offen_beleg"] == "pflicht"
     regionen = {g["slug"]: g["region"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert {regionen[o] for o in WALD} == {"bregenzerwald"}
