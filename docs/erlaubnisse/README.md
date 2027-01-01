@@ -30,4 +30,6 @@ bleibt in Stefans Postfach.
 | `hoher-meissner` (Naturpark Frau-Holle-Land) | [frau-holle-land-2026-12-30.md](frau-holle-land-2026-12-30.md) | Parkplatz und Bushaltestelle am Einstieg zusätzlich zeigen |
 | `toelzerland` (Tölzer Land Tourismus) | [toelzer-land-2026-12-30.md](toelzer-land-2026-12-30.md) | Aktualität nicht garantiert |
 | `lossburg` (Loßburg Information) | [lossburg-2026-12-31.md](lossburg-2026-12-31.md) | keine |
+| `scheidegg` (Scheidegg-Tourismus) | [scheidegg-2026-12-30.md](scheidegg-2026-12-30.md) | keine genannt |
+| `notschrei` (Nordic-Center Notschrei) | [notschrei-2026-12-31.md](notschrei-2026-12-31.md) | Quellenangabe; möglichst Loipenportal |
 | `lech` (Lech Zürs Tourismus) | [lech-zuers-2026-12-30.md](lech-zuers-2026-12-30.md) | nur Lech und Zug, Quelle mit Link, Stand zeigen, Veraltetes kennzeichnen, keine Texte/Bilder/Karten/Logos, nicht kommerziell |

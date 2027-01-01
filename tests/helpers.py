@@ -144,7 +144,8 @@ ZELL_TOUREN = ["1-schlossloipe~11073", "2-brunnwiesenloipe~11074", "3-nachtloipe
                "6-tauern-spa-loipe~11086", "hoehenloipe-plettsaukopf~10371", "loipe-bruck~10379", "loipen-piesendorf-und-niedernsill~10375"]
 SEITEN_QUELLEN = {
     "berger-hoehe": {"": "2026-12-31/index.html"},  # P109
-    "toelzerland": {n: f"2026-12-25/{n}.html" for n in ("a-loipe-ellbach", "a-loipe-gaissach", "a-loipen-geretsried", "a-loipe-bad-heilbrunn")},  # P102
+    "toelzerland": {n: f"2026-12-25/{n}.html" for n in ("a-loipe-ellbach", "a-loipe-gaissach", "a-loipen-geretsried", "a-loipe-bad-heilbrunn")}
+                    | {n: f"2027-01-01/{n}.html" for n in ("a-klassische-loipe-lenggries-schlegldorf-10km", "a-skating-loipe-lenggries-schlegldorf-8km", "a-klassische-loipe-lenggries-schlegldorf-arzbach-15km", "a-skating-loipe-lenggries-rundkurs-5km", "a-klassik-skating-loipe-rundkursnachtloipe-gilgenhoefe-2km", "a-skating-loipe-lenggries-schwarzenbachtal", "a-klassische-und-skating-loipe-vorderriss-wallgau-9-km", "a-klassische-loipe-hinterriss-eng-13-km")},  # P102, Lenggries 01.01.2027
     "eggenthal": {EGGENTHAL_TABELLE: "2026-12-25/sheet.html"},  # P95
     "wildpoldsried": {"index.php?plink=loipenstatus-und-plan": "2026-12-25/loipenstatus.html"},  # P96
     "innsbruck": {"innsbruck_new/lebensraum_innsbruck.aspx?lang=de": "2026-11-19/lebensraum_innsbruck.html"},  # P32

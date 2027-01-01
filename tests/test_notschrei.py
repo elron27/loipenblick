@@ -63,7 +63,7 @@ def test_p104_seitenaufbau_geaendert_gibt_warnung_und_quelle_ist_nur_test():
     e = lauf({"": "<html></html>"})
     assert not e.loipen and e.warnungen and e.vollstaendig is False
     q = quelle(KEY)
-    assert q["nutzung"]["erlaubnis"] == "ausstehend" and q["nutzung"]["robots"] == "erlaubt"
+    assert q["nutzung"]["erlaubnis"] == "liegt_vor" and q["rang"] > quelle("loipenportal")["rang"] and q["nutzung"]["robots"] == "erlaubt"
     gebiete = {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
     assert q["config"]["default_gebiet"] in gebiete
 
