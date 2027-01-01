@@ -45,7 +45,7 @@ def test_p58_ersetzt_die_handloipe_der_gemeinde():
     assert quelle("toelzerland")["rang"] < quelle("jachenau")["rang"]
     web_id = next(e.id for e in eintraege if e.quelle == "toelzerland")
     hand_id = next(e.id for e in eintraege if e.quelle == "jachenau")
-    assert finde_dubletten(eintraege)[hand_id] == web_id
+    assert finde_dubletten(eintraege) == {hand_id: web_id}
 
 
 @pytest.mark.req("P58", ak=3)

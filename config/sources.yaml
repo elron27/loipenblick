@@ -1927,14 +1927,14 @@ quellen:
            lat: 47.8721, lon: 11.4648, startpunkt: "Böhmwiese, gegenüber dem Rathaus"}
         - {pfad: /a-loipe-bad-heilbrunn, gebiet: bad-heilbrunn, name: "Loipe Bad Heilbrunn", lat: 47.7501, lon: 11.4629}
         # Lenggries seit 01.01.2027 ueber Toelzer Land statt ueber lenggries.de (Stefan). Fall - Vorderriss hat dort keine Seite.
-        - {pfad: /a-klassische-loipe-lenggries-schlegldorf-10km, gebiet: lenggries, name: "Lenggries - Schlegldorf", technik: beides, lat: 47.6789, lon: 11.5642}
-        - {pfad: /a-skating-loipe-lenggries-schlegldorf-8km, gebiet: lenggries, name: "Lenggries - Schlegldorf", technik: skating, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-klassische-loipe-lenggries-schlegldorf-10km, gebiet: lenggries, name: "Lenggries - Schlegldorf (klassisch)", technik: klassisch, lat: 47.6789, lon: 11.5642}
+        - {pfad: /a-skating-loipe-lenggries-schlegldorf-8km, gebiet: lenggries, name: "Lenggries - Schlegldorf (Skating)", technik: skating, lat: 47.6789, lon: 11.5642}
         - {pfad: /a-klassische-loipe-lenggries-schlegldorf-arzbach-15km, gebiet: lenggries, name: "Lenggries - Schlegldorf - Arzbach", technik: klassisch, lat: 47.6789, lon: 11.5642}
         - {pfad: /a-skating-loipe-lenggries-rundkurs-5km, gebiet: lenggries, name: "Lenggries Rundkurs", technik: skating, lat: 47.6789, lon: 11.5642}
-        - {pfad: /a-klassik-skating-loipe-rundkursnachtloipe-gilgenhoefe-2km, gebiet: lenggries, name: "Nachtloipe Gilgenhöfe", technik: beides, lat: 47.6789, lon: 11.5642}
-        - {pfad: /a-skating-loipe-lenggries-schwarzenbachtal, gebiet: lenggries, name: "Lenggries - Schwarzenbachtal", technik: skating}
-        - {pfad: /a-klassische-und-skating-loipe-vorderriss-wallgau-9-km, gebiet: lenggries, name: "Vorderriß - Wallgau", technik: beides}
-        - {pfad: /a-klassische-loipe-hinterriss-eng-13-km, gebiet: lenggries, name: "Hinterriß - Eng", technik: klassisch}
+        - {pfad: /a-klassik-skating-loipe-rundkursnachtloipe-gilgenhoefe-2km, gebiet: lenggries, name: "Nachtloipe Gilgenhöfe", technik: beides, lat: 47.6789, lon: 11.5642, nachtloipe: true}
+        - {pfad: /a-skating-loipe-lenggries-schwarzenbachtal, gebiet: lenggries, name: "Lenggries - Schwarzenbachtal", technik: skating, lat: 47.6783, lon: 11.563}
+        - {pfad: /a-klassische-und-skating-loipe-vorderriss-wallgau-9-km, gebiet: lenggries, name: "Vorderriß - Wallgau", technik: beides, lat: 47.5586, lon: 11.4355}
+        - {pfad: /a-klassische-loipe-hinterriss-eng-13-km, gebiet: lenggries, name: "Hinterriß - Eng", technik: klassisch, lat: 47.4722, lon: 11.4674}
 
   # Schweiz Zweitweg (P70, 19.12.2026): Engadin St. Moritz, Davos, Klosters und Goms ein zweites Mal ueber Schweiz Tourismus
   # (infosnow.ch). Die Loipennamen sind zu 100 % dieselben wie bei tourinfra (Befund 19.12.: 102/19/10/40 Namen, kein

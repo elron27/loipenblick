@@ -74,6 +74,7 @@ class ToelzerlandAdapter:
             d.technik = Technik(ort.get("technik", "unbekannt"))
             d.lat, d.lon = ort.get("lat"), ort.get("lon")
             d.startpunkt = ort.get("startpunkt")
+            d.nachtloipe = ort.get("nachtloipe")
             d.hinweis = ort.get("hinweis")
             ergebnis.loipen.append(d)
         return ergebnis

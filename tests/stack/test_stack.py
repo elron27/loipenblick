@@ -47,8 +47,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "dolomiti-nordicski": 118, "opendatahub": 190,
            "engadin": 108, "davos-klosters": 36, "goms": 39, "gastein": 15, "ramsau": 42, "seefeld-tourinfra": 42,
            "bayerischer-wald": 253, "fichtelgebirge": 75,  # P44
-           "ammergauer-alpen": 27, "alpenwelt-karwendel": 15, "zwei-seen-land": 2,  # P45
-           "lenggries": 8, "jachenau": 1,  # 11.12.2026
+           "ammergauer-alpen": 27, "alpenwelt-karwendel": 15, "zwei-seen-land": 2,  # P45 "jachenau": 1,  # 11.12.2026
            "oberaudorf": 6, "kiefersfelden-tourismus": 2,  # Handloipen 30.11.
            "fraenkische-schweiz": 7, "osm-lage-bayern": 40, "passauer-land": 2, "frankenwald-tourismus": 49,  # P46, P47, 09.12.
            "freudenstadt-loipen": 12, "loipenportal-nordschwarzwald": 39,  # P49
@@ -57,7 +56,7 @@ QUELLEN = {"tegernsee": 26, "bayrischzell": 9, "fischbachau": 7, "sachrang": 4,
            "muensingen": 22,  # P53
            "chiemgau-web": 79,  # P57
            "reitimwinkl": 21,  # P106
-           "toelzerland": 5, "myswitzerland-zweitweg": 171,  # P58, P70
+           "toelzerland": 13, "myswitzerland-zweitweg": 171,  # P58, P70
            "kaunertal": 9,  # P54
            "waldsportpark-ebersberg": 2, "tsv-oberpframmern": 2, "chiemsee-alpenland-zellerreit": 1,  # P55
            "pfaffenwinkel": 22,  # P56
