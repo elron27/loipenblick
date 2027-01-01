@@ -64,6 +64,7 @@ ZUSTAND: dict[str, Status] = {
     "partially_open": Status.EINGESCHRAENKT,
     "partiallyopen": Status.EINGESCHRAENKT,  # Intermaps (isny)
     "open_not_prepared": Status.EINGESCHRAENKT,
+    "in_preperation": Status.GESCHLOSSEN,  # so geschrieben auf der Seite (01.01.2027), "in Vorbereitung"
     "closed": Status.GESCHLOSSEN,
     "unknown": Status.UNBEKANNT,
     # Schweiz (P25, P26): Zustandswoerter von infosnow.ch (Schweiz Tourismus) und tourinfra

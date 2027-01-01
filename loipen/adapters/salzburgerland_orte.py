@@ -10,6 +10,8 @@ Befund der Schnappschuesse vom 24.12.2026:
 - raurisertal.at/de/winter/aktiv-im-winter/langlauf (tests/fixtures/raurisertal/2026-12-24/langlauf.html): ein Absatz
   "Loipen Info: (Stand 21.12.2026) Folgende Langlauf Loipen sind im Raurisertal geoeffnet:" mit einer Liste ("L4 - Bodenhaus"),
   darunter eine Tabelle mit Nummer, Name, Laenge und Einstieg der vier Loipen. Wer nicht in der Liste steht, ist geschlossen.
+  Seit 30.12.2026 (Schnappschuss 2027-01-01) steht der Satz in einem eigenen Absatz und die Liste nennt Namen statt Nummern
+  ("Lohningwiese, Steinbruch", "Buchebenloipe").
 """
 
 import re
@@ -26,6 +28,7 @@ from loipen.models import Status, Technik
 WIEN = ZoneInfo("Europe/Vienna")
 TAG = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
 BEREICH = re.compile(r"\bL\s?\d+\s*(?:bis|-|–)\s*L?\s?\d")
+SPERRE = re.compile(r"geschlossen|gesperrt|\bnicht\b|\bkeine?\b|\bab\b", re.I)
 KARTE_ZUSTAND = {"trail-open": Status.OFFEN, "trail-closed": Status.GESCHLOSSEN, "trail-unknown": Status.UNBEKANNT}
 
 
@@ -93,6 +96,12 @@ class LammertalAdapter:
         return ergebnis
 
 
+def _erstes_wort(name: str) -> str:
+    """'Buchebenloipe' und 'Bucheben Loipe' -> 'bucheben'; '' wenn nichts uebrig bleibt ('alle Loipen')."""
+    worte = re.sub(r"loipen?\b", " ", name.lower()).split()
+    return worte[0] if worte else ""
+
+
 class RaurisAdapter:
     def run(self, base_url: str, config: dict, fetcher: Fetcher) -> AdapterErgebnis:
         ergebnis = AdapterErgebnis()
@@ -101,13 +110,26 @@ class RaurisAdapter:
         info = sel.xpath("//p[contains(., 'Loipen Info')][1]")
         satz = _text(info)
         stand = tag(satz)
+        if "Folgende" not in satz:  # Satz im naechsten Absatz (seit 30.12.2026)
+            info = info.xpath("following-sibling::*[1][self::p][starts-with(normalize-space(), 'Folgende')]")
+            satz = f"{satz} {_text(info)}".strip()
         punkte = [_text(li) for li in info.xpath("following-sibling::*[1][self::ul]/li")]
         punkte = [p for p in punkte if p]
-        offen = {int(n) for p in punkte for n in re.findall(r"\bL\s?(\d+)\b", p)}
+        nummern = {}  # erstes Wort des Namens in der Tabelle -> Nummer
+        for zeile in sel.xpath("//tr[td[1][starts-with(normalize-space(), 'Nr.')]]"):
+            nr, wort = parse_zahl(_text(zeile.xpath("td[1]"))), _erstes_wort(_text(zeile.xpath("td[2]")).split("[")[0])
+            if nr is not None and wort:
+                nummern[wort] = int(nr)
+
+        def genannt(punkt: str) -> set[int]:
+            """Nummern eines Listenpunkts; ohne "L4" nach dem Namen. Ein Zusatz wie "Steinbruch" (Abschnitt der L3) stoert nicht."""
+            mit_nummer = {int(n) for n in re.findall(r"\bL\s?(\d+)\b", punkt)}
+            return mit_nummer or {nummern[w] for teil in re.split(r"[,/;]| und ", punkt) if (w := _erstes_wort(teil)) in nummern}
+        offen = set().union(*(genannt(p) for p in punkte))
         # Nur ein Satz, der offene Loipen ankuendigt, mit Datum und lauter erkannten Nummern sagt etwas ueber die uebrigen
         # ("nicht geöffnet", "L1 bis L4" und Punkte ohne Nummer sind nicht eindeutig)
         klar = "geöffnet" in satz and not re.search(r"geschlossen|\bnicht\b|\bkeine?\b", satz)
-        lesbar = bool(stand) and klar and all(re.search(r"\bL\s?\d+\b", p) and not BEREICH.search(p) for p in punkte)
+        lesbar = bool(stand) and klar and all(genannt(p) and not BEREICH.search(p) and not SPERRE.search(p) for p in punkte)
         if not lesbar or not punkte:
             ergebnis.warnungen.append(f"Loipen Info nicht eindeutig lesbar: {satz[:160]} {punkte}")
         for zeile in sel.xpath("//tr[td[1][starts-with(normalize-space(), 'Nr.')]]"):

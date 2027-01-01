@@ -18,7 +18,7 @@ from loipen.adapters.gemeindeseiten import deute_zustand
 from loipen.dubletten import Eintrag, finde_dubletten
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
-from tests.helpers import FixtureFetcher
+from tests.helpers import FIXTURES, FixtureFetcher
 
 BERLIN = ZoneInfo("Europe/Berlin")
 OFFEN, ENG, ZU, FRAGLICH = Status.OFFEN, Status.EINGESCHRAENKT, Status.GESCHLOSSEN, Status.UNBEKANNT
@@ -285,3 +285,17 @@ def test_gruenbach_ist_hoechstens_eingeschraenkt():
     assert zustaende(lauf("gruenbach-vogtland", ("gut</strong>", "offen</strong>"), ("gewalzt und gespurt", "nicht gespurt"),
                           ("Runde gespurt", "Runde nicht gespurt"))) == {FRAGLICH}
     assert zustaende(lauf("gruenbach-vogtland", ("gut</strong>", "geschlossen</strong>"))) == {ZU}
+
+
+@pytest.mark.req("P110", ak=2)
+def test_p110_alpthal_zum_langlaufen_reicht_es_noch_nicht():
+    """Schnappschuss 01.01.2027: kein Satz "Unsere Loipe ist ...", nur "Zum Langlaufen reicht es noch nicht."."""
+    q = _quellen()["alpthal"]
+    html = (FIXTURES / "alpthal" / "2027-01-01" / "index.html").read_text(encoding="utf-8")
+
+    def lies(text: str):
+        ersetze = {q["config"]["seiten"][0].strip("/"): text}
+        return ADAPTERS[q["adapter"]].run(q["base_url"], q["config"], FixtureFetcher("alpthal", q["base_url"], ersetze=ersetze))
+    d, = lies(html).loipen
+    assert d.status == ZU and d.quelle_aktualisiert_at.date().isoformat() == "2027-01-01"
+    assert not [x for x in lies(html.replace("reicht es noch nicht", "reicht es")).loipen if x.status == OFFEN]

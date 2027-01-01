@@ -350,3 +350,25 @@ def test_belegte_handangaben_der_alpenquellen(gebiet, quelle, key, feld, wert):
          "parken": [], "lat": 47.1, "lon": 13.0}
     loipenfelder.ergaenze(d, quelle, key, None, hand, gebiet)
     assert d[feld] == wert and d["parken"] and d["parken"][0]["name"].startswith("Parkplatz")
+
+
+# Schnappschuss 01.01.2027: Satz im eigenen Absatz, Namen statt Nummern (Zustandspruefung Ines)
+def rauris_januar(alt: str = "", neu: str = ""):
+    html = (FIXTURES / "raurisertal" / "2027-01-01" / "langlauf.html").read_text(encoding="utf-8")
+    assert alt in html
+    return lauf("raurisertal", ersetze={"de/winter/aktiv-im-winter/langlauf": html.replace(alt, neu) if alt else html})
+
+
+@pytest.mark.req("P84", ak=1)
+def test_p84_liste_mit_namen_statt_nummern():
+    r = rauris_januar()
+    assert [(d.name.split()[0], d.status) for d in r.loipen] == [("L1", G), ("L2", O), ("L3", O), ("L4", O)]
+    assert {d.quelle_aktualisiert_at.date() for d in r.loipen} == {date(2026, 12, 30)} and r.warnungen == []
+
+
+@pytest.mark.req("P84", ak=2)
+@pytest.mark.parametrize("alt, neu", [("Buchebenloipe", "Waldrunde"), ("Buchebenloipe", "Buchebenloipe gesperrt"), ("Buchebenloipe", "alle Loipen"),
+                                      ("gespurt und geöffnet", "gespurt"), ("und geöffnet", "und nicht geöffnet")])
+def test_p84_unklare_namensliste_bleibt_unbekannt(alt, neu):
+    r = rauris_januar(alt, neu)
+    assert len(r.loipen) == 4 and {d.status for d in r.loipen} == {U} and r.warnungen
