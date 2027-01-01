@@ -11,7 +11,7 @@ from loipen.adapters.oberland import AlpenweltKarwendelAdapter, ZweiSeenLandAdap
 from loipen.adapters.tourinfra import TourinfraAdapter
 from loipen.konfig import CONFIG_DIR, lade_yaml
 from loipen.models import Schwierigkeit, Status, Technik
-from tests.helpers import FixtureFetcher, SEITEN_QUELLEN
+from tests.helpers import FIXTURES, SEITEN_QUELLEN, FixtureFetcher
 
 NEU = ("ammergauer-alpen", "alpenwelt-karwendel", "zwei-seen-land")
 
@@ -152,3 +152,13 @@ def test_zwei_seen_land_gpx_der_tourenseiten_liefert_den_verlauf():
     e = lauf("zwei-seen-land", ZweiSeenLandAdapter())
     assert len(e.loipen) == 2 and all(d.verlauf and len(d.verlauf) >= 10 for d in e.loipen)
     assert all(47.5 < d.verlauf[0][0] < 47.7 and 11.2 < d.verlauf[0][1] < 11.4 for d in e.loipen)
+
+
+@pytest.mark.req("P45", ak=5)
+def test_lenggries_neuer_wortlaut_im_januar():
+    """Schnappschuss 01.01.2027: "Die Langlaufloipen sind nicht geöffnet." ohne Stand."""
+    from loipen.adapters.oberland import LenggriesAdapter
+    html = (FIXTURES / "lenggries" / "2027-01-01" / "schneebericht.html").read_text(encoding="utf-8")
+    r = lauf("lenggries", LenggriesAdapter(), ersetze={"aktiv/winter/schneebericht": html})
+    assert r.warnungen == [] and len(r.loipen) == 8
+    assert {(d.status, d.quelle_aktualisiert_at) for d in r.loipen} == {(Status.GESCHLOSSEN, None)}

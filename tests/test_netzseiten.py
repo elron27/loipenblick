@@ -260,3 +260,28 @@ def test_p82_boehmerwald_loipen_einzeln_statt_osm_netz():
     assert sorted(k for k, d in n.items() if d.status == OFFEN) == ["Christian-Hoffmann-Loipe", "Glöckelberg-Loipe", "Jägerhütte-Loipe",
                                                                    "Moldaublick-Loipe", "Wilderersteig-Loipe"]
     assert "osm-boehmerwald-schoeneben" not in {g["slug"] for g in lade_yaml(CONFIG_DIR / "gebiete.yaml")["gebiete"]}
+
+
+# Schnappschuss 01.01.2027: Zustand je Pistenfarbe, daneben eine Sperre fuer ein Rennen am 3. Januar bis 13 Uhr
+def campra_januar(alt: str = "", neu: str = "", jetzt: datetime = datetime(2027, 1, 1, 9, tzinfo=BERLIN)):
+    q = quelle("campra")
+    html = (FIXTURES / "campra" / "2027-01-01" / "startseite.html").read_text(encoding="utf-8")
+    assert alt in html
+    fetcher = FixtureFetcher("campra", q["base_url"], ersetze={q["config"]["seiten"][0].strip("/"): html.replace(alt, neu) if alt else html})
+    return NetzseitenAdapter(NETZSEITEN[q["adapter"]].leser, uhr=lambda: jetzt.timestamp()).run(q["base_url"], q["config"], fetcher).loipen[0].status
+
+
+@pytest.mark.req("P92", ak=1)
+def test_p92_campra_zustand_je_pistenfarbe():
+    zu = "Le piste rossa e nera sono chiuse fino a nuovo avviso."
+    assert campra_januar() == ENG
+    assert campra_januar("Aperta la pista blu. " + zu, "Aperte le piste blu, rossa e nera.") == OFFEN
+    assert campra_januar("Aperta la pista blu", "Aperta la pista rossa") == FRAGLICH  # Farbe offen und geschlossen
+    assert campra_januar(zu, "Le piste sono momentaneamente chiuse.") == FRAGLICH
+
+
+@pytest.mark.req("P92", ak=4)
+def test_p92_campra_sperre_bis_zur_genannten_stunde():
+    assert campra_januar(jetzt=datetime(2027, 1, 2, 15, tzinfo=BERLIN)) == ENG
+    assert campra_januar(jetzt=datetime(2027, 1, 3, 9, tzinfo=BERLIN)) == ZU
+    assert campra_januar(jetzt=datetime(2027, 1, 3, 13, tzinfo=BERLIN)) == ENG

@@ -128,7 +128,8 @@ class LenggriesAdapter:
 
     Die Seite fuehrt die Loipen als Liste (Titel "Skating Loipe: Name (km)", Schwierigkeit, Laenge). Der Status je
     Loipe wird erst im Browser nachgeladen (Schnittstelle mit eingebettetem Zugangsschluessel, die rufen wir nicht
-    ab). Im Text steht aber ein Gesamtstatus: "Die Loipen sind aktuell noch nicht geoeffnet" mit "Stand: TT.MM.JJJJ".
+    ab). Im Text steht aber ein Gesamtstatus: "Die Loipen sind aktuell noch nicht geoeffnet" mit "Stand: TT.MM.JJJJ",
+    seit Januar 2027 "Die Langlaufloipen sind nicht geoeffnet."
     Nur dieser Satz wird als geschlossen gelesen; sonst bleibt der Status unbekannt (nie "offen" ohne Beleg).
     Klassisch und Skating derselben Strecke stehen als zwei Eintraege und werden zu einer Loipe mit beiden Techniken.
     """
@@ -142,7 +143,7 @@ class LenggriesAdapter:
         m = re.search(r"Stand:\s*(\d{1,2})\.(\d{1,2})\.+(\d{4})", seite)  # Quelle schreibt teils "11.12..2026"
         if m:
             stand = parse_datum(f"{m.group(1)}.{m.group(2)}.{m.group(3)}")
-        satz = re.search(r"Die Loipen sind aktuell noch nicht ge[öo]ffnet", seite)
+        satz = re.search(r"Die (?:Langlaufl|L)oipen sind (?:aktuell |derzeit )?(?:noch )?nicht ge[öo]ffnet", seite)
         gesamt = Status.GESCHLOSSEN if satz else Status.UNBEKANNT
         gebiet_map = config.get("gebiet_map", {})
         je_name: dict[str, LoipenDaten] = {}

@@ -292,6 +292,9 @@ def _schliesst_heute(satz: str, jetzt: datetime) -> bool | None:
     """Gilt der Schliesssatz heute? Versteht nur "25 dicembre", "25 e 26 dicembre", "dal 24 al 26 dicembre" (auch ueber den Monatswechsel).
     Alles andere ("fino al", "dal 20 dicembre" ohne Ende, kein Tag) ist None: nicht raten."""
     satz = satz.lower()
+    if m := re.search(r"\bfino alle (?:ore )?(\d{1,2})\b", satz):  # "domenica 3 gennaio 2027 ... chiuse fino alle 13.00"
+        heute_zu = _schliesst_heute(satz.replace(m.group(0), " ").replace("al pubblico", " "), jetzt)
+        return False if heute_zu and jetzt.hour >= int(m.group(1)) else heute_zu
     if re.search(r"\bfino\b|\bda (?:oggi|domani)\b", satz):
         return None
 
@@ -314,11 +317,29 @@ def _schliesst_heute(satz: str, jetzt: datetime) -> bool | None:
     return heute in tage if tage else None
 
 
+_CAMPRA_FARBEN = {"blu", "rossa", "nera"}
+
+
+def _campra_farben(text: str) -> Befund | None:
+    """"Aperta la pista blu. Le piste rossa e nera sono chiuse fino a nuovo avviso." (seit Ende Dezember 2026): eingeschraenkt,
+    offen nur, wenn alle drei Farben offen sind. Eine Farbe in beiden Saetzen ist ein Widerspruch: unbekannt."""
+    liste = r"((?:blu|rossa|nera)(?:(?:\s*,\s*|\s+e\s+)(?:blu|rossa|nera))*)"
+    m = re.search(rf"\bApert[ae] (?:la pista|le piste) {liste}\s*\.(?:\s*(?:La pista|Le piste) {liste} (?:è|sono) chius[ae]\b[^.!?]*[.!?]?)?", text, re.I)
+    if not m:
+        return None
+    auf, zu = (set(re.findall(r"blu|rossa|nera", (g or "").lower())) for g in m.groups())
+    status = UNBEKANNT if auf & zu else OFFEN if auf == _CAMPRA_FARBEN else ENG
+    return Befund(status, m.group(0).strip())
+
+
 def lese_campra(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
     """campra.ch, Startseite: Ueberschrift "Aperti 18 km di piste di sci di fondo", kein Stand. "Venerdì 25 dicembre le piste sono chiuse"
     gilt nur an den genannten Tagen. Eine Schliessung, die nicht sicher zu deuten ist, ist neben "Aperti" ein Widerspruch: unbekannt."""
     text = _text(sel.css("body"))
     offen = re.search(r"\bApert[ie] (\d+(?:[.,]\d+)?) km di piste", text)
+    farben = _campra_farben(text)
+    if farben:
+        text = text.replace(farben.roh, " ")
     unklar = None
     for m in re.finditer(r"[^.!?]*\b(?:piste\b[^.!?]*\bchiuse|chiuse\b[^.!?]*\bpiste)\b[^.!?]*", text, re.I):
         satz = m.group(0).strip()
@@ -327,6 +348,8 @@ def lese_campra(sel: Selector, jetzt: datetime) -> dict[str, Befund]:
             return {"Campra": Befund(ZU, satz, jetzt.replace(hour=0, minute=0, second=0, microsecond=0))}
         if heute is None:
             unklar = satz
+    if farben:
+        return {"Campra": Befund(UNBEKANNT, f"{farben.roh}; {unklar}") if unklar else farben}
     if offen:
         km = parse_zahl(offen.group(1).replace(".", ","))
         if unklar:

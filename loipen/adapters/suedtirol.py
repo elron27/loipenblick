@@ -45,7 +45,8 @@ from loipen.models import Schwierigkeit, Status, Technik
 
 SCHWIERIGKEIT_STUFE = {"0": Schwierigkeit.LEICHT, "1": Schwierigkeit.MITTEL, "2": Schwierigkeit.SCHWER}
 STATUS_WORT = {"open": "geöffnet", "partially_open": "teilweise geöffnet",
-               "open_not_prepared": "geöffnet, nicht präpariert", "closed": "geschlossen", "unknown": "nicht bekannt"}
+               "open_not_prepared": "geöffnet, nicht präpariert", "closed": "geschlossen",
+               "in_preperation": "in Vorbereitung", "unknown": "nicht bekannt"}
 
 
 def _text(fragment: str) -> str:

@@ -363,3 +363,11 @@ def test_d28_gemeinsamer_start_und_zielpunkt_ist_ein_rundkurs():
     assert by_name["Loipe Möser"] is True and by_name["Loipe Niederrasen"] is True
     assert by_name["Verbindungsloipe Ritsch - Saltria"] is not True  # Verbindung trotz gemeinsamem Punkt
     assert by_name["Neuhütt Alm – Auerleger Alm"] is False           # zwei Punkte, 2,7 km auseinander
+
+
+@pytest.mark.req("P23", ak=2)
+def test_p23_in_vorbereitung_ist_geschlossen():
+    """Niederdorf am 01.01.2027: data-status="in_preperation" (Schreibweise der Seite)."""
+    erg, _ = dns(ersetze=(FIXTURES / "dolomiti-nordicski" / "2027-01-01" / "loipen-de.html").read_text(encoding="utf-8"))
+    assert [(d.status, d.status_rohtext) for d in erg.loipen] == [(Status.GESCHLOSSEN, "Dolomiti NordicSki: in Vorbereitung")] * 2
+    assert not any(d.unbekannte_begriffe for d in erg.loipen)

@@ -121,11 +121,14 @@ def lese_menzingen(sel: Selector, url: str) -> Bericht:
 
 
 def lese_alpthal(sel: Selector, url: str) -> Bericht:
-    """langlauf-alpthal.ch, Startseite: Brief "Donnerstag, 24.12.2026 6Uhr", darin der Satz "Unsere Loipe ist geschlossen."."""
+    """langlauf-alpthal.ch, Startseite: Brief "Donnerstag, 24.12.2026 6Uhr", darin der Satz "Unsere Loipe ist geschlossen."
+    oder, am 01.01.2027, nur "Zum Langlaufen reicht es noch nicht." (geschlossen)."""
     for block in sel.xpath("//div[contains(@class,'j-text')][contains(.,'Loipe')]"):
         zeilen = _zeilen(block.get())
         satz = next((z for z in zeilen if re.match(r"(?:Unsere|Die) Loipen? (?:ist|sind)\b", z)), None)
-        stand = next((d for z in zeilen[:3] if (d := _zeitpunkt(z))), None)
+        stand = next((d for z in zeilen[:3] if (d := _zeitpunkt(z) or _wort_stand(z))), None)
+        if satz is None and any(re.match(r"Zum Langlaufen reicht es (?:leider )?(?:noch )?nicht[.!]?$", z) for z in zeilen):
+            satz = "geschlossen"
         if satz and stand:
             return _einer(Zeile("Loipe Alpthal", zustand=satz.rstrip(". !")), stand)
     return Bericht()
