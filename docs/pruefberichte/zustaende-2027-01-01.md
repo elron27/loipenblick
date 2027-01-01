@@ -14,7 +14,7 @@ Fünf Loipen standen falsch da, 23 waren grau, obwohl der Betreiber sie geschlos
 | [Dolomiti NordicSki, Niederdorf 27A/27B](https://www.dolomitinordicski.com/de/regionen/alta-badia/geoeffnete-loipen/2.html) | in Vorbereitung | 2 × unbekannt | Zustandswort `in_preperation` fehlte | behoben, PR 382 (P23) |
 | [Oberösterreich](https://www.oberoesterreich.at/) | „Loipen in Betrieb: nein“ | 21 × unbekannt | „nein“ ohne Datum galt als keine Meldung | behoben, PR 375; siehe Nachprüfung |
 
-Ohne falsche Anzeige, aber ebenfalls nicht gelesen und in PR 382 behoben: Lenggries („Die Langlaufloipen sind nicht geöffnet.“) und Alpthal („Zum Langlaufen reicht es noch nicht.“, ergab 0 Loipen).
+Ohne falsche Anzeige, aber ebenfalls nicht gelesen und in PR 382 behoben: Alpthal („Zum Langlaufen reicht es noch nicht.“, ergab 0 Loipen). Die Leseregel für lenggries.de aus PR 382 ist samt Schnappschuss wieder entfernt: Der Betreiber hat den automatischen Abruf abgelehnt, die Loipen kommen künftig über das Tölzer Land (PR 384).
 
 ## Was geprüft wurde
 
